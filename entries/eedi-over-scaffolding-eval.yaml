@@ -1,0 +1,33 @@
+id: eedi-over-scaffolding-eval
+name: Eedi over-scaffolding eval (tutor-prompt-lab)
+kind: benchmark
+year: 2026
+summary: 151 flagged break points from 31 real Eedi math tutoring chats, with a three-way over/appropriate/under-scaffolding rubric, expert labels and golden responses; new tutor replies are scored by an AI judge as the share rated appropriate.
+readme_section: tutoring
+links: {code: 'https://github.com/Eedi/tutor-prompt-lab', report: 'https://github.com/Eedi/tutor-prompt-lab#readme', website: 'https://eedi.github.io/tutor-prompt-lab/'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Anonymized chats from students using Eedi's AI tutor (Year 8 and 9 quizzes); the repository states no student country.
+  localization: native
+  lead_institution_countries: [GBR]
+origin:
+  builder_types: [implementer, industry_lab]
+  item_provenance: [real_user_queries, educator_written, llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, educator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 31 chats, 151 break points, 381 labeled tutor replies (195 expert-written, 186 model-written)
+provenance:
+  records: [r_51f28909fa]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Counts computed from data/scaffolding-judge-only.json (chats: 11 Initial Golden Responses, 10 Codebook Development Labeling, 10 Golden Responses Batch 2; the last is the judge test set). Built by Eedi with support from Anthropic''s Applied AI team; the repo description also names SCALE. No license file. lead_institution_countries is Eedi''s headquarters (not stated in the repo). Year levels come from the session metadata in the data file.'

@@ -1,0 +1,57 @@
+id: testhallvqa
+name: TestHallVQA
+kind: benchmark
+year: 2026
+summary: 10,242 mathematics, physics and chemistry questions from 382 British exam papers (AQA, Edexcel IGCSE, Cambridge Pre-U) with 7,155 page images, answered amid increasing numbers of irrelevant pages and scored by an LLM judge with an F1-R2 metric.
+readme_section: knowledge_exam
+links:
+  paper: https://doi.org/10.1145/3767308.3836521
+  doi: 10.1145/3767308.3836521
+  arxiv: '2609.13158'
+  code: https://github.com/yqyu2317/TestHallVQA-benchmark
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GBR
+  item_origin_note: Exam boards read from the repository's exam IDs (AQA, Edexcel IGCSE, CIE Pre-U); the paper only says the PDFs came from a public website. IGCSE and Pre-U papers are also sat outside the UK.
+  localization: native
+  lead_institution_countries:
+  - CHN
+  curricula:
+  - AQA A-level
+  - AQA AS
+  - AQA GCSE
+  - Edexcel IGCSE
+  - Cambridge Pre-U
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 10,242 questions, 382 exams, 7,155 page images
+provenance:
+  records:
+  - r_0634009f44
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Data and scorer are in the GitHub repository (no license file); the paper itself gives no release link, and the repository was found by name. The paper frames it as a document-level VQA and reasoning benchmark; it is in scope as an exam question set. Education level mapped from the GCSE, AS, A-level and Pre-U exam names.

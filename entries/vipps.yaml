@@ -14,16 +14,16 @@ geography:
   item_languages:
   - Vietnamese
   item_origin_countries:
-  - UNKNOWN
-  item_origin_note: The sources describe Vietnamese-language secondary and high-school physics problems but do not say which exams or textbooks they come from.
-  localization: unknown
+  - VNM
+  item_origin_note: The Springer chapter abstract says the questions were collected from Vietnamese educational Q&A platforms.
+  localization: native
   lead_institution_countries:
-  - UNKNOWN
+  - VNM
 origin:
   builder_types:
   - academic
   item_provenance:
-  - unknown
+  - web_forum
   venue: peer_reviewed
 facets:
   subjects:
@@ -43,7 +43,8 @@ facets:
 provenance:
   records:
   - r_0c0e8d3d84
+  - r_23ec366461
   extracted: '2026-12-23'
   read_full_text: false
   confidence: low
-  notes: Built from the journal abstract (Crossref) and the Hugging Face metadata for quin210/vipps; the paper PDF could not be downloaded and the dataset README is behind Hugging Face's automatic-approval gate, so the problem sources, collection method, split, license and scoring were not read. The HF description gives the 5,520 problems, the answer, unit and chain-of-thought fields, and the image counts; there is only a train split. The abstract says initial experiments show multimodal LLMs struggle with domain reasoning and numerical accuracy; eval_methods is inferred (final answer and unit imply an automatic comparison). The paper is a doctoral-style research outline that plans to expand the dataset, so counts may change. The dataset card names no license; the article itself is CC BY 4.0 per Crossref, which is not the data license. Author affiliations were not seen.
+  notes: Built from the journal abstract (Crossref) and the Hugging Face metadata for quin210/vipps; the paper PDF could not be downloaded and the dataset README is behind Hugging Face's automatic-approval gate, so the problem sources, collection method, split, license and scoring were not read. The HF description gives the 5,520 problems, the answer, unit and chain-of-thought fields, and the image counts; there is only a train split. The abstract says initial experiments show multimodal LLMs struggle with domain reasoning and numerical accuracy; eval_methods is inferred (final answer and unit imply an automatic comparison). The paper is a doctoral-style research outline that plans to expand the dataset, so counts may change. The dataset card names no license; the article itself is CC BY 4.0 per Crossref, which is not the data license. Author affiliations were not seen in the journal article. A Springer chapter (doi 10.1007/978-981-95-4960-3_25, abstract only) also introduces ViPPS, with nearly 500 images and over 5,500 questions from Vietnamese Q&A platforms; item source, country and affiliations (HCMUT, VNU-HCM) come from it.

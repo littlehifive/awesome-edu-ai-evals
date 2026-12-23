@@ -1,0 +1,50 @@
+id: race
+name: RACE
+kind: benchmark
+year: 2017
+summary: 27,933 English passages with 97,687 four-option reading comprehension questions from middle- and high-school English exams for Chinese students aged 12 to 18, split into train, development and test sets and scored by answer accuracy.
+readme_section: knowledge_exam
+links:
+  paper: https://aclanthology.org/D17-1082/
+  arxiv: '1704.04683'
+  doi: 10.18653/v1/D17-1082
+  huggingface:
+  - ehovy/race
+  website: http://www.cs.cmu.edu/~glai1/data/race/
+license: custom
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - reading_literacy
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 97,687 questions on 27,933 passages (4,934 test questions)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Found through the missed-candidates list (search/missed_candidates.txt). Released in 2017, before the 2019 window; included because it is still used to evaluate LLMs (per the candidate note; no specific LLM report was checked here). Counts from Table 2. License from the Hugging Face card: non-commercial research only, and the passages were taken from the Internet and are not CMU''s property.'

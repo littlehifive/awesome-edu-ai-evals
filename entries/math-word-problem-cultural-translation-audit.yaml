@@ -1,0 +1,56 @@
+id: math-word-problem-cultural-translation-audit
+name: Cultural Translation Audit of Math Word Problems
+kind: benchmark
+year: 2026
+summary: 60 English grade-school math word problems that LLMs translate and culturally adapt into seven languages of India, Pakistan and Italy; each entity is labeled preserved, localized, generalized, type-changed or missing and compared across models and languages.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2606.11009
+  arxiv: '2606.11009'
+  doi: 10.1609/aies.v9i4.43321
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  - Bengali
+  - Hindi
+  - Punjabi
+  - Urdu
+  - Sindhi
+  - Italian
+  - Sicilian
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Source problems are GSM8K items (via Karim et al. 2025), origin not stated; adaptations target students in India, Pakistan and Italy.
+  localization: adapted
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  intended_users:
+  - teacher
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 60 source problems, 1,260 translations, 6,489 labeled entity transformations
+provenance:
+  records:
+  - r_fa479685c5
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Not yet released: ''We will release the full entity-level dataset''. rated_responses reflects the human action labels in that planned release. Labels are descriptive, not judgments of cultural appropriateness; a second annotator coded a 15% sample (kappa 0.859).'

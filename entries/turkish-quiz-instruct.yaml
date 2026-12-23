@@ -1,0 +1,38 @@
+id: turkish-quiz-instruct
+name: Turkish-Quiz-Instruct
+kind: benchmark
+year: 2024
+summary: 4,023 Turkish school-subject texts with GPT-4-Turbo-generated multiple-choice and short-answer questions; models write quiz questions from a text, scored by ROUGE against these references and by native speakers on a five-level quality scale.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2406.03397
+  arxiv: '2406.03397'
+  doi: 10.1007/978-3-031-82150-9_19
+  huggingface: [Kamyar-zeinalipour/Turkish-Quiz-Instruct]
+  code: https://github.com/KamyarZeinalipour/Turkish_Quiz_Generator
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages: [Turkish]
+  item_origin_countries: [TUR]
+  item_origin_note: Texts scraped from Turkish educational websites, including government-provided materials.
+  localization: native
+  lead_institution_countries: [ITA]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science, social_studies, reading_literacy]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 4,023 texts with questions (public release); the paper reports 8,000 training and 260 evaluation texts
+provenance:
+  records: [r_398f2370c8]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Built mainly for fine-tuning; kept as a benchmark because the paper evaluates models on held-out texts and the data is in a non-English language. The Hugging Face release has a single train split of 4,023 rows, which conflicts with the paper''s 8,000 + 260, and the 260 evaluation texts are not identified. Education level follows the paper''s ''secondary school students''. Subjects named: chemistry, biology, geography, philosophy, Turkish literature, history. License from the Hugging Face card (code is MIT).'

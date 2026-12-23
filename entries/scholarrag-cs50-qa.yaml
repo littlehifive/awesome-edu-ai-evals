@@ -1,0 +1,48 @@
+id: scholarrag-cs50-qa
+name: ScholarRAG CS50 synthetic QA set
+kind: benchmark
+year: 2025
+summary: 120 LLM-generated question-answer pairs over Harvard CS50 course materials for evaluating retrieval-augmented answering, scored with Ragas metrics and, on 97 of them, one human rater.
+readme_section: learner_qa
+links:
+  code: https://github.com/dev-jonathan/ScholarRAG
+  website: https://github.com/dev-jonathan/ScholarRAG
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+  item_origin_note: Questions were generated from Harvard CS50 lecture transcripts, notes and problem sets.
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - llm_generated
+  - curriculum_textbook
+  venue: grey_literature
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 120 QA pairs (97 with model answers and human ratings)
+provenance:
+  records:
+  - r_1745c8196b
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: From the repository README, data/README.md and data files. The counts of 120 and 97 rows come from the CSVs. One annotator rated faithfulness, relevancy and question quality. English is inferred from the CS50 materials; higher_education from CS50 being a Harvard introductory course.

@@ -1,0 +1,51 @@
+id: mathdial-error-diagnosis-replication
+name: Benchmarking LLMs as Math Tutors (MathDial error-diagnosis package)
+kind: benchmark
+year: 2026
+summary: 2,861 MathDial student error cases with added five-way error-type labels, used to test LLM tutors on error diagnosis (macro-F1), scaffolding without leaking the answer, multi-turn curiosity elicitation, Chinese-English consistency and demographic leakage parity.
+readme_section: tutoring
+adapted_from:
+- mathdial
+links:
+  website: https://zenodo.org/records/23117936
+  doi: 10.5281/zenodo.21997375
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Cases come from MathDial (teachers tutoring an LLM-simulated student on GSM8K problems).
+  localization: unknown
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - unknown
+  item_provenance:
+  - adapted_dataset
+  - role_play
+  - llm_generated
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  modality:
+  - text
+  size: 2,861 student error cases
+  rated_responses: false
+provenance:
+  records:
+  - r_df61b32334
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Anonymous Zenodo replication package (version 3, 2026-10-03); no paper found. Read the README, data/eval_samples.jsonl and task code. eval_samples.jsonl adds error_type_gold in Chinese (conceptual 1,128, computational 949, problem-reading 467, procedural 311, metacognitive 6), grade level 7-8 and cognitive level; the package does not say how these labels were made. Its human-coding comparison file covers 150 samples with low to moderate agreement between coders (kappa 0.07 to 0.55). Problem and dialogue text is English and task prompts are Chinese. The record states no license. eval_methods records the scripted metrics (macro-F1, rule-based answer-leakage detection, curiosity metrics).

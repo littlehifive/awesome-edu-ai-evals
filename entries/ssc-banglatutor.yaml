@@ -1,0 +1,38 @@
+id: ssc-banglatutor
+name: SSC-BanglaTutor
+kind: benchmark
+year: 2025
+summary: 11,286 manually written Bengali biology, chemistry and physics questions for Bangladesh's Secondary School Certificate (SSC) curriculum, each with candidate answers, five ranked hints and convergence scores, used to train and test hint-based tutoring models by accuracy.
+readme_section: tutoring
+links:
+  paper: https://doi.org/10.1016/j.dib.2026.112597
+  doi: 10.1016/j.dib.2026.112597
+  pmcid: PMC12969118
+  website: https://data.mendeley.com/datasets/krn9bzypsn/2
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Bengali]
+  item_origin_countries: [BGD]
+  item_origin_note: Questions were written from government SSC textbooks, study guides and SSC question banks; some English scientific terms are kept.
+  localization: native
+  lead_institution_countries: [BGD]
+  curricula: [Bangladesh Secondary School Certificate (SSC)]
+origin:
+  builder_types: [academic]
+  item_provenance: [researcher_written, curriculum_textbook, exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 11,286 questions (Biology 4,859, Chemistry 3,034, Physics 3,393)
+provenance:
+  records: [r_c71709da20]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: high
+  notes: "License and the dataset archive listed on the Mendeley Data record (version 2); the archive itself wasn't opened. No held-out test split is described. Table 4 reports accuracy, loss and entropy for TigerLLM, mBART-50 and BanglaBERT trained on the data. SSC is taken in grade 10, so the level is upper_secondary by the grade rule (grades 9-10). The paper says questions were not copied directly from the textbooks."

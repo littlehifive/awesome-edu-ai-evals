@@ -1,0 +1,87 @@
+id: americasnlp-2025-educational-materials
+name: AmericasNLP 2025 Shared Task on Educational Materials for Indigenous Languages
+kind: benchmark
+year: 2025
+summary: 3,352 sentence-transformation examples in Bribri, Yucatec Maya, Guarani and Western Sierra Puebla Nahuatl for building grammar exercises for language learners, where a system rewrites a sentence to carry requested grammatical changes, scored by exact accuracy.
+readme_section: teaching_materials
+adapted_from:
+- americasnlp-2024-educational-materials
+links:
+  paper: https://aclanthology.org/2025.americasnlp-1.16/
+  code: https://github.com/AmericasNLP/americasnlp2025
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Bribri
+  - Yucatec Maya
+  - Guarani
+  - Western Sierra Puebla Nahuatl
+  item_origin_countries:
+  - CRI
+  - MEX
+  - PRY
+  item_origin_note: Nahuatl sentences come from the community of Omitlan, Tepetzintla (Mexico); the other three languages continue the 2024 task (Costa Rica, Yucatan, Paraguayan Guarani).
+  localization: native
+  lead_institution_countries:
+  - FIN
+  - DEU
+  subsets:
+  - name: Nahuatl
+    languages:
+    - Western Sierra Puebla Nahuatl
+    countries:
+    - MEX
+    localization: native
+    size: 687 examples (120 test)
+  - name: Maya
+    languages:
+    - Yucatec Maya
+    countries:
+    - MEX
+    localization: native
+    size: 1,043 examples (310 test)
+  - name: Bribri
+    languages:
+    - Bribri
+    countries:
+    - CRI
+    localization: native
+    size: 1,001 examples (480 test)
+  - name: Guarani
+    languages:
+    - Guarani
+    countries:
+    - PRY
+    localization: native
+    size: 621 examples (364 test)
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - curriculum_textbook
+  - researcher_written
+  - programmatic
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3,352 examples (391/176/120 Nahuatl, 584/149/310 Maya, 309/212/480 Bribri, 178/79/364 Guarani train/dev/test)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list. Counts from Table 3 of the findings paper, matching the repository file lengths. Target sentences are withheld in the test files. No license on the repository. The new items over 2024 are the Nahuatl set; its base sentences come from an unreleased corpus of grammatical examples, verified by a native speaker. Provenance of the other three languages follows the 2024 entry. Several submissions used LLMs.

@@ -1,0 +1,51 @@
+id: synthetic-learner-agent-rubric
+name: Synthetic Learner Agent tutor rubric
+kind: eval_framework
+year: 2026
+summary: An agent that plays research-based learner personas against an AI tutor and scores it on five
+  criteria (misconception detection, scaffolding, adaptive response, Socratic method, emotional attunement),
+  each with 1-5 level descriptions.
+readme_section: frameworks
+links:
+  report: https://github.com/rkoblic/synthetic-learner-agent
+  code: https://github.com/rkoblic/synthetic-learner-agent
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - not_applicable
+  venue: grey_literature
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  modality:
+  - text
+  size: 5 criteria with 1-5 levels; 3 learner personas
+  rated_responses: false
+provenance:
+  records:
+  - r_cea6bb2bca
+  - r_badeaeed3b
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The criteria and levels are in src/rubric.py and the personas (fractions, water cycle, essay
+    structure) in src/personas.py. No license, paper or validation against people.
+    The record r_badeaeed3b is the companion frontend, github.com/rkoblic/synthetic-learner-dashboard.

@@ -189,3 +189,22 @@ blocks automated access (a login wall, a bot check, a rate limit), don't work ar
 user agents or unofficial endpoints; say in `provenance.notes` what you couldn't check. Never read or print
 `.env`, and don't run git. Finish every candidate in the batch, then report: entries created,
 merged, excluded, flagged for review, and anything that needs a human look.
+
+## Round 2: candidates the search missed
+
+Round 2 batches (`search/work/rounds/r2/`) come from `search/missed_candidates.txt`: an agent noticed
+each one while working on another candidate. They have no bundle and no records; the `note` says what
+was noticed. For each:
+
+1. Check for an existing entry first: `grep -ril` the name, arXiv ID, Hugging Face ID or repo in
+   `entries/`. If one exists, log `merged` with that `entry_id` (adding any new link or record to it),
+   or `exclude` as `mirror` if it is the same items.
+2. Otherwise find the primary source yourself: the arXiv API (`curl -s
+   "http://export.arxiv.org/api/query?search_query=ti:...&max_results=5"`), the Hugging Face API
+   (`https://huggingface.co/api/datasets/<id>`), GitHub, the ACL Anthology, or WebFetch. Never run
+   `$PC search`; `$PC cat` of a known paper is fine. Up to eight calls per candidate.
+3. Decide by the same rules as round 1. An entry's `provenance.records` may be empty; put the
+   source you used in `links` and say in `provenance.notes` that it came from the missed-candidates
+   list. A candidate you can't find is `exclude` with reason `not_found`.
+
+Log to `search/extraction/r2-bNNN.jsonl` in the same format.

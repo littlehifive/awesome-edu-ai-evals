@@ -1,0 +1,50 @@
+id: xpertbench
+name: XpertBench
+kind: benchmark
+year: 2026
+summary: 1,346 open-ended expert tasks with weighted 15-40 point rubrics across seven professional domains, of which 329 are Education tasks (curriculum and lesson design, teaching and tutoring, assessment reporting); scored by an LLM judge calibrated with expert one-shot exemplars.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2604.02368
+  arxiv: '2604.02368'
+  doi: 10.48550/arxiv.2604.02368
+  website: https://xpert.bytedance.com/leaderboard?id=ExpertLevelTask
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - UNKNOWN
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Experts are mostly (about 61%) from China's 985/211 universities with some from overseas institutions; the paper's example tasks include a request for a script in modern Chinese, but it never states the language of the item set.
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - educator_written
+  venue: preprint
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 1,346 tasks (329 Education across 6 sub-domains); XpertBench-Gold evaluation subset of 245 tasks
+provenance:
+  records:
+  - r_121648d268
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'Only the Education domain (24.4%, 329 tasks: program and project design 106, curriculum design and lesson planning 100, educational consulting 40, subject teaching and tutoring 32, educational research writing 28, assessment reporting 23) is in scope; the other domains (finance, law, healthcare, STEM, HSS) are general professional tasks. Tasks were written by domain experts (researchers and practitioners) from their own work, each with a reference answer; rubrics were drafted by an LLM and refined by experts, with Essential/Important/Optional levels and 1-10 weights, scored as a weighted sum of binary checkpoints. ShotJudge uses Gemini 2.5 Pro as judge with GPT-5 baseline responses annotated by experts as one-shot exemplars; CDR agreement with experts 52.0%. No release found: the paper says ''we release XpertBench'' but the Hugging Face entry ByteSeedXpert/expertbench holds only a README with a CC-BY-4.0 header and no files, and the GitHub repo randomtutu/Xpertbench is a static
+    project page without data or code, so open_data is unknown and license is left null. Education levels and item language are not stated. Flagged: whether an Education-only slice is separable and released.'

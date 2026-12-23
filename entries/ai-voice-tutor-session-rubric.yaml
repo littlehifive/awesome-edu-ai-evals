@@ -1,0 +1,48 @@
+id: ai-voice-tutor-session-rubric
+name: AI Voice Tutor conversation evaluation rubric
+kind: eval_framework
+year: 2026
+summary: Six criteria (answer judgment, feedback quality, changed explanation after a wrong answer, revised explanation quality, fresh understanding check, language following) with pass, fail, not-applicable and insufficient-evidence verdicts, applied by an LLM judge to saved transcripts of voice tutoring lessons in English, Hindi or Hinglish.
+readme_section: frameworks
+links:
+  paper: https://github.com/subhchauhan15/ai-voice-tutor
+  code: https://github.com/subhchauhan15/ai-voice-tutor
+  report: https://github.com/subhchauhan15/ai-voice-tutor/blob/HEAD/docs/SESSION_JUDGE.md
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  - Hindi
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - not_applicable
+  venue: grey_literature
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  - voice
+  size: 6 criteria
+provenance:
+  records:
+  - r_cee3d4ab79
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: A repository built for a Physics Wallah AI engineer intern assignment, with no paper and no stated license. Besides the six-criterion judge, evaluation/rubrics.json holds six question-level answer rubrics and evaluation/scenarios.json five unrun voice test scenarios, too few to count as an item set. The judge reads captions, not audio, and the authors report no validation against human ratings.

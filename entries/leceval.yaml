@@ -1,0 +1,50 @@
+id: leceval
+name: LecEval
+kind: benchmark
+year: 2025
+summary: 2,097 lecture slides from online course videos, each paired with a refined transcript and rated 1 to 5 by three annotators on content relevance, expressive clarity, logical structure and audience engagement, for checking automatic judges of slide explanations.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2505.02078
+  arxiv: '2505.02078'
+  code: https://github.com/JoylimJY/LecEval
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: LPM lecture videos; the paper gives no country.
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - human_teaching_transcripts
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  - image
+  size: 2,097 slide-transcript samples from 56 lectures (420 used to evaluate metrics)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Found through the missed-candidates list (search/missed_candidates.txt). Sections 3.1-3.3. Slides and speech come from the Lecture Presentations Multimodal (LPM) dataset; transcripts were cleaned with GPT-4 and reviewed by hand. The repository's three metadata files (878, 413 and 806 lines) match the 2,097 count; the folders are named ml-1, psy and speaking. Three annotators described as expert in English, multimedia learning and the subjects, not as educators; location not stated. rated_responses is true because the ratings judge explanations of slides, here cleaned human lecture speech and not model output. Level higher_education is inferred from the university-course lectures. MIT is the repository license.

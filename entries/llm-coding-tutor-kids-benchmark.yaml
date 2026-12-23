@@ -1,0 +1,48 @@
+id: llm-coding-tutor-kids-benchmark
+name: LLM Coding Tutor for Kids Benchmark (yail259/benchmark)
+kind: eval_framework
+year: 2026
+summary: A published tutoring rubric of 9 pedagogical dimensions (agency, elicitation, metacognition, discovery, scaffolding, frustration, interaction, error handling, concept boundary) with binary criteria, applied by LLM judges to 16-turn chats between a tutor model and six simulated children learning JavaScript.
+readme_section: frameworks
+links:
+  code: https://github.com/yail259/benchmark
+  report: https://github.com/yail259/benchmark/blob/main/REPORT.md
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - researcher_written
+  venue: grey_literature
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - simulated_learner
+  rated_responses: false
+  modality:
+  - text
+  size: 9 dimensions, 49 to 60 binary criteria; 6 child personas; 131 simulated conversations reported
+provenance:
+  records:
+  - r_959cf1236e
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'Read the README, rubric.md and REPORT.md. The README says 49 binary criteria across 9 dimensions while REPORT.md says 60 criteria (G1-G6, A1-A7, M1-M6, D1-D8, S1-S6, F1-F8, I1-I8, E1-E6, C1-C5); the larger figure is the later report. rubric.md prints every criterion with its definition, so it is kept as an eval_framework (open_data described_only) even though there is no fixed item set; the six personas are the only scenarios. Kid simulator is Grok 3 Mini, judges are Haiku 4.5, 16 turns per chat. Target age is stated as 10-16 (personas 10-13), so education levels are inferred. No license file and no named author or affiliation; country unknown. Grey literature: GitHub repo and report only.'

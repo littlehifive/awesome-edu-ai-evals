@@ -1,0 +1,35 @@
+id: pai-tutor-adaptivity-scenarios
+name: Pedagogical Adaptivity Index (PAI) learner scenarios
+kind: benchmark
+year: 2026
+summary: "2,000 LLM-written English learner scenarios crossing Bloom level, knowledge state, learning stage, learning context and subject, for which an AI tutor proposes five learning activities whose choices are scored by a rule-based pedagogical adaptivity index; the authors show that optimizing the index lowered educators' ratings."
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2610.12125
+  arxiv: "2610.12125"
+  code: https://github.com/MrEricPraline/pedagogical_adaptivity_in_LLM_tutors
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [ESP]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, programmatic]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 2,000 learner scenarios
+provenance:
+  records: [r_3ada3036ae]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The repository's data/stage2/cases_final.jsonl has 2,000 narratives (generated with grok-3-fast). Data are CC BY 4.0 (LICENSE-DATA), code MIT. The PAI matrices are in the code. 31 educators rated 38 cases; those ratings were not found in the repository tree. The narratives span ten subjects (history, literature, psychology, mathematics, computer science, physics, sociology, art history, ethics, biology). The paper names no single school stage. The paper presents the study as an audit and a critique of the metric more than as a benchmark."

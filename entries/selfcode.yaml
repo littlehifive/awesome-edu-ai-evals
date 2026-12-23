@@ -1,0 +1,47 @@
+id: selfcode
+name: SelfCode
+kind: benchmark
+year: 2023
+summary: 1,770 pairs of learner and expert line-by-line explanations of Java code examples, rated 1-5 for semantic similarity by six PhD students, for scoring automated assessment of students' self-explanations.
+readme_section: assessment_feedback
+links:
+  paper: https://journals.flvc.org/FLAIRS/article/view/133385
+  doi: 10.32473/flairs.36.133385
+  code: https://github.com/jeevanchaps/SelfCode
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Explanations were collected through the PCEX web application; the sources read don't say where the learners were.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1,770 sentence pairs
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: From the missed-candidates list. Read the repo README and the authors' slide deck (SelfCode-FLAIRS.pdf in the repo); the FLAIRS article itself was not read. The README calls the learner explanations crowd sourced and the expert explanations benchmarks. Fleiss' kappa 0.33 in the first annotation stage and 0.99 in the second. Label counts 529/507/419/253/62. No license file. Lead country from OpenAlex affiliations. Baselines are feature-based classifiers, so no generative model was tested; explainroute uses SelfCode to evaluate LLM tutors. SelfCode 2.0 is a separate later corpus.

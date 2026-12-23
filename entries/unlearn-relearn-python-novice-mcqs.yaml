@@ -1,0 +1,51 @@
+id: unlearn-relearn-python-novice-mcqs
+name: Unlearning-based novice student simulation Python MCQs
+kind: benchmark
+year: 2026
+summary: Python multiple-choice questions (2,074, from programming websites and GPT generation, with a 730-question test split) for testing whether a language model made to unlearn concepts behaves like a novice student and relearns them under coaching, scored by answer accuracy, F1 and an LLM judge.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2603.26142
+  arxiv: '2603.26142'
+  doi: 10.1007/978-3-032-29744-0_42
+  code: https://github.com/GEMLab-HKU/Unlearn_and_Relearn
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Questions crawled from Sanfoundry, GeeksforGeeks and PyNative, plus GPT-generated ones; no country stated.
+  localization: unknown
+  lead_institution_countries:
+  - HKG
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - web_forum
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 2,074 multiple-choice questions, 730 in the test split
+provenance:
+  records:
+  - r_040491dca1
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper is a method paper; the repository ships the question spreadsheets (questions_test.xlsx has 730 data rows) and judge prompts. web_forum is the closest value for crawled online exercise sites. The repository arrow splits are built from a list of knowledge points and were not checked against the paper. License is the repository MIT license; the crawled questions belong to third-party sites.

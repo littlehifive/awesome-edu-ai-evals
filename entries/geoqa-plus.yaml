@@ -1,0 +1,51 @@
+id: geoqa-plus
+name: GeoQA+
+kind: benchmark
+year: 2022
+summary: An extension of GeoQA with 2,518 newly annotated, harder Chinese geometry problems (including area problems), 7,528 problems with diagrams in total, on which solvers are scored by answer accuracy.
+readme_section: multilingual_regional
+adapted_from:
+- geoqa
+links:
+  paper: https://aclanthology.org/2022.coling-1.130/
+  code: https://github.com/SCNU203/GeoQA-Plus
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: GeoQA part is Chinese middle-school problems; the source of the new problems was not confirmed in the parts read.
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 7,528 problems (2,518 new; 6,027 for training)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Found through the missed-candidates list (search/missed_candidates.txt). Counts from Section 3 of the COLING 2022 paper. exam_questions is inherited from GeoQA; where the new problems were collected was not checked. Education levels are inherited from GeoQA (grades 6 to 12). The repository links Google Drive downloads and says that if the GeoQA archive needs permission, users should request it from the first author; files not opened. No license stated. The paper's solvers are neural models with pretrained text encoders, not prompted LLMs.

@@ -1,0 +1,37 @@
+id: swim-student-writing-simulation
+name: "SWIM (Student Writing Simulation)"
+kind: benchmark
+year: 2026
+summary: A protocol in which a model writes essays for the eight ASAP writing prompts to match a target trait-score profile taken from real student essays, scored by quadratic weighted kappa between the target profile and an automated essay scorer's reading of the generated essay.
+readme_section: tutoring
+adapted_from: [asap-aes, asap-plus-plus]
+links:
+  paper: https://arxiv.org/abs/2609.03215
+  arxiv: "2609.03215"
+  code: https://github.com/doheejin/SWIM
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  item_origin_note: ASAP essay prompts and student essays come from US state writing assessments (see the asap-aes entry).
+  localization: native
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, exam_questions, student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, trained_scorer]
+  rated_responses: false
+  modality: [text]
+  size: 8 ASAP writing prompts with trait-score profiles from ASAP/ASAP++ essays, in five cross-validation folds
+provenance:
+  records: [r_0ac10de8a3]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: high
+  notes: "Simulated-learner evaluation. The fold splits of ASAP/ASAP++ are in the repository; the scorer is ArTS (average prompt-level QWK 0.722 on real test essays), with no human judging of the generated essays. MIT is the repository license; the underlying ASAP essays are under Kaggle competition rules. Venue (EMNLP 2026 Findings) is from the repository README. intended_users is inferred from the stated aim of supporting training and evaluation of educational AI."

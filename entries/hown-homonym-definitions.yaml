@@ -1,0 +1,69 @@
+id: hown-homonym-definitions
+name: HoWN (Homonyms with WordNet) definition evaluation
+kind: benchmark
+year: 2025
+summary: 164 English homonyms with WordNet sense clusters, plus multilingual homonym lists, used to test whether LLM definitions in normal, simple and explain-like-I'm-five styles for children and language learners keep every meaning, scored by an LLM judge checked against author labels.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2025.ranlp-1.42/
+  arxiv: '2507.11981'
+  huggingface:
+  - lukasellinger/homonyms-with-wordnet-wsd
+  code: https://github.com/lukasellinger/homonym-eval
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Arabic
+  - French
+  - Russian
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - DEU
+  item_origin_note: Single words taken from WordNet/SemCor (HoWN) and the MCL-WiC dataset (ML-WiC); no country of origin is stated.
+  subsets:
+  - name: HoWN
+    languages:
+    - English
+    size: 164 homonyms
+  - name: ML-WiC
+    languages:
+    - Arabic
+    - English
+    - French
+    - Russian
+    - Mandarin Chinese
+    size: 308 Arabic, 334 English, 380 French, 330 Russian and 254 Chinese target words
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - reading_literacy
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 164 English homonyms (HoWN), plus 254 to 380 target words in each of five languages (ML-WiC)
+provenance:
+  records:
+  - r_dcee0f06fd
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The license is the HoWN dataset card's; the GitHub repo reports none. The HoWN card says it adapts Proietti et al. (2024) sense clusters. ML-WiC is filtered from MCL-WiC (Martelli et al. 2021); the README's Hugging Face link for it (datasets/ml-wic) does not look like a real dataset ID, and the repo holds the MCL-WiC source files. One author labeled 450 HoWN responses to validate the GPT-4o mini judge (93.33% agreement on definition count); the repo has *-human-annotate.jsonl files with these labels. Education level is not given; the styles target children and language learners.

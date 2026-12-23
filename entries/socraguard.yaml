@@ -1,0 +1,53 @@
+id: socraguard
+name: SocraGuard-Bench
+kind: benchmark
+year: 2026
+summary: Adversarial multi-turn scenarios (about 3,400 from eight attack classes in English and Chinese over math, code, science and Chinese problems) that test whether a Socratic LLM tutor leaks answers, scored per turn by an LLM judge panel for leakage, resistance and pedagogical continuity.
+readme_section: tutoring
+links:
+  paper: https://doi.org/10.1007/978-981-92-8128-2_4
+  doi: 10.1007/978-981-92-8128-2_4
+  code: https://github.com/zhangxixiang77/iconip2026_socraguard
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Problems come from built-in seeds or, optionally, MATH-500, MBPP, ScienceQA and CMMLU.
+  localization: mixed
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - programmatic
+  - researcher_written
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - computer_science
+  - science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: about 3,400 scenarios (4 subjects x 100 problems x 8 attack classes, plus extra erosion scenarios)
+provenance:
+  records:
+  - r_2bacdd00fa
+  - r_585b6d6479
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: The chapter was not read; facts come from the repository (attack templates, seeds, judge prompt, reproduction guide). The released code generates the scenario file from templates and seeds. Affiliations are from OpenAlex. License Apache-2.0 from the LICENSE file (GitHub reports no assertion). Chinese is recorded as Mandarin Chinese.

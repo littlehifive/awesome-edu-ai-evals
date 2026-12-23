@@ -1,0 +1,47 @@
+id: aihub-essay-evaluation
+name: AI-Hub Essay Writing Evaluation Data
+kind: benchmark
+year: 2022
+summary: About 50,000 Korean essays by students in grades 4 to 12, each scored by three expert raters on a rubric of up to 11 traits, with correction labels on 10,000, for automatic essay scoring measured by agreement with the human scores.
+readme_section: assessment_feedback
+links:
+  website: https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=545
+license: null
+open_data: gated
+geography:
+  item_languages:
+  - Korean
+  item_origin_countries:
+  - KOR
+  localization: native
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - government
+  - implementer
+  item_provenance:
+  - student_work
+  venue: grey_literature
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 50,413 essays (38% primary, 39% middle school, 23% high school); 10,000 with correction labels
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Found through the missed-candidates list (search/missed_candidates.txt). From the AI-Hub dataset page (에세이 글 평가 데이터); no paper read. The page says only Korean nationals may apply for the data. Built in 2021, first released 2022-07-28, last revised November 2026. TmaxAI led the collection with education companies; AI-Hub is the government data platform. No license identifier stated and the AI-Hub usage terms were not read. The page reports QWK and Pearson for LSTM and KoBERT scorers; no generative model was tested. Total essay scores run 0 to 30 and the three main trait scores 0 to 3.

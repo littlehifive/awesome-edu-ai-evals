@@ -1,0 +1,50 @@
+id: cybersecurity-exercise-report-grading
+name: Cybersecurity exercise student report grading dataset
+kind: benchmark
+year: 2026
+summary: 70 English reports (35 executive summaries and 35 security advisories with screenshots) written by undergraduate teams in an incident-response exercise at a Czech university, with instructors' rubric scores; model graders are scored by match with the human scores.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2611.01785
+  arxiv: '2611.01785'
+  code: https://gitlab.fi.muni.cz/cybersec/papers/2027-sigcse-rubric-based-assessment
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CZE
+  rater_countries:
+  - CZE
+  localization: native
+  lead_institution_countries:
+  - CZE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  - writing
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 70 reports from 35 teams, four rubric criteria per report type
+provenance:
+  records:
+  - r_4f0d0f7fb4
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: GitLab repository (checked 2026-12-23) holds the reports of 35 teams, images, exemplary reports and human_eval JSON scores; MIT LICENSE covers the repository. The README cites acceptance at SIGCSE TS 2027 (doi 10.1145/3857222.3860169), not yet published. Authors are at Masaryk University, Brno.

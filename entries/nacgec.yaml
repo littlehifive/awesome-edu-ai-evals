@@ -1,0 +1,49 @@
+id: nacgec
+name: NaCGEC
+kind: benchmark
+year: 2022
+summary: 6,767 ungrammatical Chinese sentences by native speakers, from school entrance and civil-service exam error questions and news sites, with corrections and error types, scored with MaxMatch and ChERRANT precision, recall and F0.5.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2022.findings-emnlp.40/
+  arxiv: '2210.10442'
+  doi: 10.18653/v1/2022.findings-emnlp.40
+  code: https://github.com/masr2000/NaCGEC
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - exam_questions
+  - curriculum_textbook
+  - web_forum
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - unspecified
+  intended_users:
+  - unspecified
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 6,767 sentences in the paper; 5,869 test sentences in the NLPCC 2023 shared-task release
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Found through the missed-candidates list (search/missed_candidates.txt). Section 3.4 and Table 3. Sources are secondary-school and university entrance exam questions and teaching materials, civil-service recruitment exams and materials, and Chinese news sites; the share of each source is not reported in the parts read, so the school part cannot be sized. web_forum stands in for the news sentences (no closer value, as in nasgec). The NLPCC 2023 shared-task repository holds the test input and, since August 2023, its references; the paper's code repository is github.com/masr2000/CLG-CGEC. No license stated. Metrics are from the shared-task README.

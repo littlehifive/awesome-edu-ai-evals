@@ -1,0 +1,36 @@
+id: lftutor-fallacy-tutoring-metrics
+name: LFTutor logical fallacy tutoring metrics
+kind: eval_framework
+year: 2026
+summary: Eight criteria for judging an LLM tutor in Socratic dialogues about logical fallacies (such as staying on topic, holding its stance, refuting, asking for evidence and varying strategy), applied pass/fail by an LLM judge to simulated-student dialogues and on 1-to-5 scales by participants.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2606.01020
+  arxiv: "2606.01020"
+  doi: 10.18653/v1/2026.acl-long.2209
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  item_origin_note: The fallacious statements come from Elec2Deb20, a dataset of US presidential debates.
+  localization: native
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [adult_vocational]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, simulated_learner, human_role_play]
+  rated_responses: false
+  modality: [text]
+  size: 8 criteria
+provenance:
+  records: [r_bb5cf50dca]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: high
+  notes: "Judge is QwQ-32B, checked against three annotators on sampled dialogues (F1 over 73% on every criterion). Human ratings came from 20 English-speaking participants, who also rated Helpfulness. The appendix gives research-and-education-only terms of use for LFTutor code and data, but no download link was found. education_levels reflects the target of adult laypeople."

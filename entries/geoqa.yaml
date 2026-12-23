@@ -1,0 +1,51 @@
+id: geoqa
+name: GeoQA
+kind: benchmark
+year: 2021
+summary: 4,998 Chinese multiple-choice geometry problems with diagrams for grades 6 to 12, collected from online education sites and annotated with solution programs, on which solvers are scored by answer accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2021.findings-acl.46/
+  arxiv: '2105.14517'
+  doi: 10.18653/v1/2021.findings-acl.46
+  code: https://github.com/chen-judge/GeoQA
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - exam_questions
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: '4,998 problems (split 7.0 : 1.5 : 1.5 into train, validation and test)'
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Found through the missed-candidates list (search/missed_candidates.txt). Sections 3 and 3.3: problems are described as Chinese middle-school exam problems, collected from two online education websites, for grades 6 to 12; the paper says copyright belongs to the original sites and limits use to academic research. More than ten college students annotated programs, each checked by an author. Data is on Google Drive (link in the repository README; files not opened). The repository states no license. Baselines are neural models, not prompted LLMs. industry_lab reflects the Dark Matter AI affiliation on the paper.'

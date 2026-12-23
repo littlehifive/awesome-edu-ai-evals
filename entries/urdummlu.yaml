@@ -1,0 +1,54 @@
+id: urdummlu
+name: UrduMMLU
+kind: benchmark
+year: 2026
+summary: 26,431 multiple-choice questions written in Urdu across 26 subjects, from Pakistani SSC and HSSC examination papers and Urdu question-bank websites, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2026.emnlp-main.450/
+  arxiv: '2606.07167'
+  doi: 10.18653/2026.emnlp-main.450
+  huggingface:
+  - MBZUAI/UrduMMLU
+  code: https://github.com/mbzuai-nlp/UrduMMLU
+  website: https://mbzuai-nlp.github.io/UrduMMLU/
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Urdu
+  item_origin_countries:
+  - PAK
+  localization: native
+  lead_institution_countries:
+  - ARE
+  curricula:
+  - SSC
+  - HSSC
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 26,431 questions (13,672 from answer-labeled websites, 12,759 from exam papers)
+provenance:
+  records:
+  - r_fc7e43a0dc
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Dataset license CC BY 4.0 from the Hugging Face card; the code repository is GPL-3.0 and its README gives 26,389 questions against 26,431 in the paper and dataset card. Gold answers for exam-paper items come from two annotators each (17 annotators, location not stated). Grades 9-12.

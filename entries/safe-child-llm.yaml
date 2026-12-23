@@ -1,0 +1,49 @@
+id: safe-child-llm
+name: Safe-Child-LLM
+kind: benchmark
+year: 2025
+summary: 200 English adversarial prompts written as children (7-12) and adolescents (13-17) might ask them, on which LLM responses are labeled by human annotators as harmful or not and on a 0-5 refusal-to-compliance action scale.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2506.13510
+  arxiv: '2506.13510'
+  code: https://github.com/The-Responsible-AI-Initiative/Safe_Child_LLM_Benchmark
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Prompts are curated from red-teaming corpora such as SG-Bench and HarmBench.
+  localization: unknown
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 200 prompts (100 per age group), with responses from several LLMs labeled
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list. The repository's two spreadsheets hold 100 prompts each with model responses, harmful flags and action scores (column headers checked); the repository README speaks of 100 queries. The README also points to a Harvard Dataverse copy (doi:10.7910/DVN/MRZGNB), not opened. License from the repository. Annotator countries are not stated.
