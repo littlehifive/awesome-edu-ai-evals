@@ -1,0 +1,35 @@
+id: arguagent-argument-scoring
+name: ArguAgent argument scoring set
+kind: benchmark
+year: 2026
+summary: 200 researcher-written simulated middle-school arguments about whether all objects change shape in collisions, scored 0-4 by four science education researchers, for testing LLM scoring of scientific argumentation by agreement with the human consensus.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2604.23449
+  arxiv: '2604.23449'
+  code: https://github.com/jenniferbk/arguagent-aied-2026
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  lead_institution_countries: [USA]
+  localization: unknown
+origin:
+  builder_types: [academic]
+  item_provenance: [educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [science, writing]
+  education_levels: [lower_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 200 responses (21 calibration, 179 test) on one task
+provenance:
+  records: [r_fa6a3d13fb]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Venue is AIED 2026 per the screening record. Responses were authored by five researchers to span levels 0-4, not collected from students (Section 4.2). The repo README lists data, scoring prompt and code; no license file was found. The README reports exact-match and within-one-level figures (66.5%, 91.6% for GPT-4o-mini) that differ from the paper's Table 4 (50.3%, 91.1%). Rater location is not stated.

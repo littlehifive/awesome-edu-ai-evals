@@ -1,0 +1,49 @@
+id: edge-social-robot-teaching-benchmark
+name: Social Robot Edge LLM Teaching Effectiveness Set
+kind: benchmark
+year: 2026
+summary: Ten tutoring-style questions for a social study-companion robot, with small local models’ answers rated 1-10 on eight teaching criteria (clarity, accuracy, engagement and others) by GPT-4o-mini and, for a subset, five human raters.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2605.03111
+  arxiv: '2605.03111'
+  doi: 10.1109/arso68304.2026.11536131
+  dataset: https://doi.org/10.5281/zenodo.19643021
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - EST
+  - FRA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - unknown
+  venue: peer_reviewed
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 10 questions; human ratings of 40 responses (4 models) by 5 raters
+provenance:
+  records:
+  - r_456e370d38
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The questions were derived from requirements for a robotic tutor (Table I); who wrote them isn't stated. The paper also reports throughput, energy and a six-category MMLU subset, which are not part of this entry. Human ratings (rated_teaching/human_ratings_merged.csv) are in the Zenodo supplement; raters' background isn't stated. Human and judge scores disagreed in absolute terms (Krippendorff alpha 0.21; judge 0.75 points higher).

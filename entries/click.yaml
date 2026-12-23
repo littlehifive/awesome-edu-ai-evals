@@ -1,0 +1,37 @@
+id: click
+name: CLIcK
+kind: benchmark
+year: 2024
+summary: 1,995 Korean multiple-choice questions on culture and language, taken from official Korean exams or generated from the immigration integration textbook, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2403.06412
+  arxiv: '2403.06412'
+  huggingface: [EunsuKim/CLIcK]
+  code: https://github.com/rladmstn1714/CLIcK
+license: null
+open_data: open
+geography:
+  item_languages: [Korean]
+  item_origin_countries: [KOR]
+  localization: native
+  lead_institution_countries: [KOR]
+  curricula: [CSAT, TOPIK, KIIP, Korean History Exam, PSAT]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [social_studies, reading_literacy]
+  education_levels: [upper_secondary, adult_vocational]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 1,995 questions
+provenance:
+  records: [r_f3ebbda7f8]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Sources also include civil service (PSE, PSAT) and Korean-as-a-foreign-language teaching exams. The paper says GPT-4 generated textbook-based questions, the dataset card says ChatGPT. The card carries no license tag. Accepted to LREC-COLING 2024. Education levels are inferred from the exam types (CSAT, TOPIK, KIIP).

@@ -1,0 +1,49 @@
+id: swequad-mc
+name: SweQUAD-MC
+kind: benchmark
+year: 2021
+summary: 1,190 Swedish reading comprehension multiple-choice questions with text-span distractors, written by linguistics students over Swedish government agency web texts, used to evaluate distractor generation with automatic metrics, students and teachers.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2021.inlg-1.43/
+  arxiv: '2108.03973'
+  doi: 10.18653/v1/2021.inlg-1.43
+  code: https://github.com/dkalpakchi/SweQUAD-MC
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Swedish
+  item_origin_countries:
+  - SWE
+  localization: native
+  lead_institution_countries:
+  - SWE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - unknown
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 1,190 MCQs (962 train, 126 development, 102 test) over 543 texts
+provenance:
+  records:
+  - r_e3cc6a5c6d
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The questions were written by three paid linguistics students (not teachers), so item_provenance is unknown, as the schema has no value for researcher- or annotator-written items. Human evaluation had students answer without the text and 5 teachers judge the generated distractors; whether those ratings are in the release wasn't checked, so rated_responses is false. The base texts come from Swedish government agency websites.

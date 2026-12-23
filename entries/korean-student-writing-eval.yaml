@@ -1,0 +1,32 @@
+id: korean-student-writing-eval
+name: Korean student writing LLM-judge set
+kind: benchmark
+year: 2024
+summary: 100 texts in Korean (63) and English (37) written by 32 Korean students aged 11 to 19 across 15 writing types, scored by an LLM judge from 1 to 5 with feedback on grammaticality, fluency, coherence, consistency and relevance, with the students judging whether the verdicts were reasonable.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2407.17022', arxiv: '2407.17022', code: 'https://github.com/seungyoon1/llm-as-a-judge-human-eval'}
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Korean, English]
+  item_origin_countries: [KOR]
+  localization: native
+  lead_institution_countries: [KOR, USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: preprint
+facets:
+  subjects: [writing]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 100 texts
+provenance:
+  records: [r_44a7999d92]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'The repo releases the texts and GPT-4-Turbo scores and feedback; the students'' validity judgments are not in the files, and there are no human scores of the writing, so rated_responses is false. Item origin KOR rests on the writers being described as Korean students. Lead countries: the first author is a school student in Korea, the corresponding author is at Carnegie Mellon. Small, preliminary study.'

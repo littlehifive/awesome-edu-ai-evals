@@ -1,0 +1,35 @@
+id: cjeval
+name: CJEval
+kind: benchmark
+year: 2024
+summary: 26,136 Chinese junior high school exam questions across ten subjects, annotated with type, difficulty, knowledge concepts and explanations, for question answering, concept tagging, difficulty prediction and question generation, scored by exact match, F1 and GPT-4 judging.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2409.16202
+  arxiv: '2409.16202'
+  code: https://github.com/SmileWHC/CJEval
+license: custom
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [lower_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [mcq_exact_match, automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 26,136 questions (20,820 train, 2,106 validation, 3,210 test)
+provenance:
+  records: [r_556f60eb4f]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repo README limits use to academic and research purposes and bars commercial use (recorded as custom license). The paper says GPT-4 was used to improve the data and pedagogical experts curated concepts and explanations. Difficulty labels come from student error rates on an online platform.

@@ -1,0 +1,53 @@
+id: cpg-eval
+name: CPG-EVAL
+kind: benchmark
+year: 2025
+summary: Chinese pedagogical-grammar recognition and discrimination questions built from a Chinese-as-a-foreign-language grammar syllabus, in five task types, scored against an answer key, with LLM and human baselines.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2504.13261
+  arxiv: '2504.13261'
+  doi: 10.3390/informatics13020029
+  report: https://www.mdpi.com/2227-9709/13/2/29
+  code: https://github.com/wd-github-2017/CPG-EVAL
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - JPN
+  curricula:
+  - Chinese Proficiency Grading Standards for International Chinese Language Education
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - pedagogy
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 5,915 questions in the released CPG-EVAL-core file
+provenance:
+  records:
+  - r_1597eca6b1
+  - r_81c6e6b9a5
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The preprint's Table 1 lists about 45,900 questions across banks; the journal version (Informatics 13(2):29) releases CPG-EVAL-core, 5,915 rows, with model and human responses. Grammar items come from the Chinese Grammar Learning Manual (Chinese Testing International, 2022); example sentences were rewritten with DeepSeek-v3 and checked by native speakers. No license in the repository.

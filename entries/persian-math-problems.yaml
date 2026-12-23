@@ -1,0 +1,54 @@
+id: persian-math-problems
+name: Persian Mathematical Problems (Sampad and translated MATH)
+kind: benchmark
+year: 2024
+summary: About 179 Persian math problems from Iranian entrance exams for gifted-student schools (7th and 10th grade) and from questions of the English MATH dataset translated into Persian, scored by answer accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2404.02403
+  arxiv: '2404.02403'
+  doi: 10.63317/4fowgpkvnczr
+  code: https://github.com/Ipouyall/Benchmarking_ChatGPT_for_Persian
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Persian
+  item_origin_countries:
+  - IRN
+  - UNKNOWN
+  item_origin_note: Sampad entrance exams are Iranian; the other problems are translated from the MATH dataset, whose origin the paper doesn't state.
+  localization: mixed
+  lead_institution_countries:
+  - CAN
+  - IRN
+  curricula:
+  - Sampad (National Organization for Development of Exceptional Talents) entrance exams
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: '179 problems per the paper (178 rows in the released math.jsonl: 67 Sampad, 111 MATH)'
+provenance:
+  records:
+  - r_c7cdea8da1
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The released Benchmark/Math/math.jsonl has 178 rows against 179 in the paper; most (111) are translated MATH competition problems, so only the Sampad part is exam-drawn. Levels are those of the Sampad exams. The repository has no license file.

@@ -1,0 +1,56 @@
+id: convolearn
+name: ConvoLearn
+kind: benchmark
+year: 2026
+summary: 2,134 multi-turn middle-school Earth Science dialogues between US certified teachers and an LLM-simulated student, labeled by knowledge-building dimension and LLM-rated for effectiveness and completeness, for training and evaluating dialogic tutors.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2601.08950
+  arxiv: '2601.08950'
+  doi: 10.48550/arxiv.2601.08950
+  huggingface:
+  - masharma/convolearn
+  report: https://purl.stanford.edu/yw829pw2889
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+  curricula:
+  - California Earth Science Standards Test
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - role_play
+  - llm_generated
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - science
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - trained_scorer
+  - educator_rating
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 2,134 dialogues (about 20 turns each)
+provenance:
+  records:
+  - r_8097be391a
+  - r_7824c7dfc3
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Mainly a fine-tuning dataset; included because it is a public dialogue dataset with a held-out split (70/15/15 by seed question, for a Longformer scorer) and ratings. The paper's teacher evaluation used 72 new seed questions rated 1-5 by 31 certified teachers. Dialogue ratings in the release come from GPT-4o and Claude, not people. The Stanford Digital Repository deposit is a psychometric companion with a 1,379-dialogue, three-dimension subset under CC BY-NC 4.0; the Hugging Face card says MIT.

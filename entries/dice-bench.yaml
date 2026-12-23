@@ -1,0 +1,51 @@
+id: dice-bench
+name: DICE-Bench
+kind: benchmark
+year: 2026
+summary: 10,273 English math word problem triplets (easy, source, hard) from GSM8K and MAWPS with 20,477 labelled tutor decision points; tutors are run with a simulated student and scored on success, turns, over-intervention and false acceptance.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2610.04825
+  arxiv: '2610.04825'
+  huggingface:
+  - chocokiddo/DICE-Bench
+  code: https://github.com/Sayantan-world/DICE
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 10,273 problem triplets (250 for tutoring evaluation); 20,477 action-labelled states
+provenance:
+  records:
+  - r_952adf4afd
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repository says the paper is accepted at NeurIPS 2026. Action labels and intervention values are model-generated. Built from SocraTeach (SocraticLM) dialogues. Authors are at the University at Buffalo.

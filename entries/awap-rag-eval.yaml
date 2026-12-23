@@ -1,0 +1,48 @@
+id: awap-rag-eval
+name: AWAP-RAG offline evaluation dataset
+kind: benchmark
+year: 2026
+summary: 107 Spanish secondary-mathematics tutoring queries (calibration, test, adversarial and out-of-scope sets) written for a progressive-hint RAG tutor for fifth-year students in Peru, scored with automatic checks such as topic classification, answer leakage and closing correctness.
+readme_section: tutoring
+links:
+  paper: https://zenodo.org/records/24517345
+  doi: 10.5281/zenodo.24517345
+  report: https://zenodo.org/records/24517345
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Spanish
+  item_origin_countries:
+  - PER
+  localization: native
+  lead_institution_countries:
+  - PER
+  curricula:
+  - Peru MINEDU secondary curriculum
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - educator_written
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 107 queries (35 calibration, 42 held-out test, 15 adversarial, 15 out-of-scope)
+provenance:
+  records:
+  - r_244b6f93a9
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Facts from the Zenodo record and the README in the v1.0 zip. The supporting article ('Guided Hints over Direct Answers') was not found. Queries and simulated student attempts were written by the research team; educator_written is used for the authors, whose teaching background is not stated. Test queries follow problem types from a MINEDU teacher manual, and the topic catalog follows the MINEDU secondary curriculum. Fifth year of Peruvian secondary maps to upper_secondary.

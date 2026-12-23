@@ -1,0 +1,52 @@
+id: airiskeval-edu-db2
+name: AIriskEval-edu-db2
+kind: benchmark
+year: 2026
+summary: 1,639 K-12 explanations of 170 ScienceQA questions (one human and simulated teacher profiles by GPT-5 and Gemini), each labeled on five pedagogical risk dimensions, used to score LLM evaluators on risk detection, localization and description.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2607.01934
+  arxiv: '2607.01934'
+  doi: 10.1109/iccst69642.2026.11833568
+  code: https://github.com/BiometricsAI/AIriskEval-edu
+license: null
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - ESP
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  - reading_literacy
+  - social_studies
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 1,639 explanations, 8,195 binary risk annotations
+provenance:
+  records:
+  - r_fb85ca8a7b
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Access by emailing the authors (repository README). Extends EduEVAL-DB (854 explanations, 139 questions; a separate candidate, add to adapted_from once it has an entry) with 785 Gemini 2.5 Pro explanations and risk localization and description annotations. Labels are semi-automatic, with about 30% reviewed by two teachers (README). English is inferred from the ScienceQA source and examples. ScienceQA's country is not stated.

@@ -1,0 +1,34 @@
+id: collab-scaffold-discourse-quality
+name: Discourse quality coding framework for simulated collaborative learning
+kind: eval_framework
+year: 2026
+summary: A five-dimension binary coding scheme (fluency, repetitiveness, contradiction, relevance, diversity) for utterances by LLM teacher and student agents in simulated group discussion, applied by researchers and then GPT-4o to ten classical Chinese poetry appreciation tasks.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2604.11161
+  arxiv: "2604.11161"
+open_data: described_only
+geography:
+  item_languages: [Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The ten tasks are built on classical Chinese poems; the paper doesn't say where the course or students are.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: preprint
+facets:
+  subjects: [reading_literacy]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [annotator_rating, rubric_llm_judge, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: 5 quality dimensions; 10 tasks with 5 scoring criteria each (one printed)
+provenance:
+  records: [r_292c210df4]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Table 4 prints the five dimensions with 0/1 judgment basis and examples; Table 5 codes student discourse behaviors. The paper says the full ten-task set is in an appendix, but the arXiv PDF read here does not include it (only the Table 3 example), so open_data is described_only. Two researchers coded a 20% sample (Kappa 0.75); LLM coding agreed with manual coding at Kappa 0.80. Task scoring criteria were LLM-generated and revised by course instructors. The paper's main aim is comparing two scaffolds, not releasing a benchmark."

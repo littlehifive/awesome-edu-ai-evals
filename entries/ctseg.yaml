@@ -1,0 +1,36 @@
+id: ctseg
+name: "CTSEG (CEFR-based Targeted Syntactic Evaluation for GEC)"
+kind: benchmark
+year: 2025
+summary: "1,578 minimal pairs of ungrammatical and grammatical English sentences written by two English teachers for 263 CEFR-J grammar items, testing grammatical error correction per item with the ERRANT/M2 scorer (F0.5)."
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2025.acl-long.1026/
+  doi: 10.18653/v1/2025.acl-long.1026
+  code: https://github.com/SDS-NLP/CTSEG
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [JPN]
+  curricula: [CEFR-J Grammar Profile]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: "1,578 minimal pairs over 263 grammar items"
+provenance:
+  records: [r_f24c1d5b69]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Count is from the repository's M2 files (263 files, 1,578 source sentences). Repository license: research use only, no redistribution. EduLab (an education company) is one affiliation, hence implementer. A third certified English teacher checked the pairs. Most models tested are non-generative GEC systems; prompt-based LLMs are also tested."

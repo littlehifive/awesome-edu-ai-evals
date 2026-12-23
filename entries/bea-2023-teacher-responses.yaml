@@ -1,0 +1,49 @@
+id: bea-2023-teacher-responses
+name: BEA 2023 Shared Task on Generating AI Teacher Responses
+kind: benchmark
+year: 2023
+summary: Short English-lesson chatroom dialogues from the Teacher-Student Chatroom Corpus where a model generates the next teacher turn, scored with BERTScore and DialogRPT and, for top systems, pairwise ratings by raters working in education.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2023.bea-1.64/
+  arxiv: '2306.06941'
+  doi: 10.18653/v1/2023.bea-1.64
+license: custom
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - BEL
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 3,325 dialogue samples (2,747 train, 305 development, 273 test)
+provenance:
+  records:
+  - r_f464d1700e
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Data came from the licensed Teacher-Student Chatroom Corpus (Caines et al. 2020, 2022) through CodaLab registration and signed conditions. Samples are capped at 100 tokens for copyright reasons. The 298 Prolific raters were native English speakers from majority English-speaking countries working in education and training; specific countries are not listed, so rater_countries is omitted. Human ratings are not stated to be released.

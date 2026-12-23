@@ -1,0 +1,37 @@
+id: cogbench
+name: CogBench
+kind: benchmark
+year: 2026
+summary: About 2,100 Chinese K-12 math questions, each with several solutions at different grade levels, scoring whether a model's explanation fits the stated learner's level in knowledge use and reasoning depth as well as correctness.
+readme_section: learner_qa
+links:
+  paper: https://aclanthology.org/2026.findings-acl.1068/
+  doi: 10.18653/v1/2026.findings-acl.1068
+  code: https://github.com/kg-bnu/CogBench
+  huggingface: [realEthanTLu/CogBench]
+  website: https://cogbench.lutong.space/
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 2,104 questions (about 2.16 solutions each)
+provenance:
+  records: [r_8ec56dbd0c]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper says 1.2K Olympiad problems from aoshuku.com and 0.9K from CMMath (Li et al. 2025b, i.e. CMMaTH), but 1,260 items in CuratedQA.json cite ECNU-ICALK/EduChat-Math, a different dataset; adapted_from is left empty until resolved. rubric_llm_judge for the knowledge metrics is inferred from the repo's evaluation scripts. No license found.

@@ -1,0 +1,38 @@
+id: aser-reading
+name: ASER reading-level speech dataset
+kind: benchmark
+year: 2019
+summary: 81,330 audio clips of 5,301 Indian children aged 6-14 reading ASER test letters, words, paragraphs and stories in Hindi, Marathi and English, each marked correct or not by trained assessors, for automating reading-level assessment.
+readme_section: voice
+links:
+  paper: https://arxiv.org/abs/1912.04381
+  arxiv: '1912.04381'
+  doi: 10.1109/ICASSP40776.2020.9053380
+  code: https://github.com/PrathamOrg/ASER-Dataset
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [Hindi, Marathi, English]
+  item_origin_countries: [IND]
+  lead_institution_countries: [IND]
+  rater_countries: [IND]
+  localization: native
+  curricula: [ASER]
+origin:
+  builder_types: [implementer]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy, language_learning]
+  education_levels: [primary, lower_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [voice]
+  size: 81,330 labeled clips, 123 hours, 5,301 children
+provenance:
+  records: [r_e3f48eec4c]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'No generative model was tested: the baseline is commercial speech-to-text plus a random forest (86% accuracy on English sentences). Collected in Uttar Pradesh, Maharashtra and Rajasthan; five ASER experts verified random samples of assessor labels. The repo has a Data folder and CC BY-NC-SA 4.0 license in the README.'

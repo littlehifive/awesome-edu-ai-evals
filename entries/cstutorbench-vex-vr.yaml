@@ -1,0 +1,33 @@
+id: cstutorbench-vex-vr
+name: CSTutorBench (VEX VR block-based tutoring)
+kind: benchmark
+year: 2026
+summary: 17 middle school block-programming help scenarios in the VEX VR robotics environment, each with a student question, Blockly code snapshots and an eight-criterion 0-2 pedagogical rubric scored by an LLM judge with human adjudication.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2607.05571', arxiv: '2607.05571', code: 'https://github.com/InviteInstitute/CSTutorBench'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Written by the authors, inspired by errors they observe in students using VEX VR.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [educator_written]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 17 scenarios (8 debugging, 6 iterative debugging, 1 optimization, 2 conceptual)
+provenance:
+  records: [r_bd448a1981, r_349fd7f56a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Small set. The repository releases per-model, per-trial judge results including a hybrid human-adjudicated version (11 models), hence rated_responses true. Although the paper calls items single-turn, the iterative entries include several code snapshots. A different benchmark with the same name is in cstutorbench-forum.

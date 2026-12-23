@@ -1,0 +1,37 @@
+id: smart-mnemonic
+name: SMART mnemonic preference data
+kind: benchmark
+year: 2024
+summary: 2,684 preferences from 45 students over pairs of LLM-generated English keyword mnemonics for GRE vocabulary, with a 500-term test set on which mnemonic generators are compared by GPT-4 pairwise judgment and expert assessment.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2406.15352
+  arxiv: "2406.15352"
+  huggingface: [nbalepur/Mnemonic_Pref, nbalepur/Mnemonic_Test]
+  code: https://github.com/nbalepur/Mnemonic
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Terms come from GRE word lists on seven tutoring sites and seed mnemonics from MnemonicDictionary; the 45 annotating students were recruited from exam forums, ads and university courses, location not stated.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, web_forum, learner_written]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, educator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 472 preference pairs (2,684 labels) and 500 test terms
+provenance:
+  records: [r_216162db8a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Built mainly to train the SMART generator (DPO); the release also has a 500-term test set and student preference labels on model outputs. Row counts from the Hugging Face datasets server (Mnemonic_Pref 472, Mnemonic_Test 500). Related sets Mnemonic_SFT and Mnemonic_Chosen_Rejected are training data and not listed. No license stated on the cards or repo. venue peer_reviewed from the repo README (EMNLP 2024). GPT-4 agreed with users on 80% of 200 held-out pairs (Appendix B.3). Vocabulary study for GRE words is treated as in scope; no GRE exam items are used."

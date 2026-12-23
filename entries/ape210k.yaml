@@ -1,0 +1,32 @@
+id: ape210k
+name: Ape210K
+kind: benchmark
+year: 2020
+summary: 210,488 Chinese elementary-school math word problems with answers, equations and rationales written by teachers, taken from the Yuanfudao online production system and scored by answer accuracy on a 5,000-problem test split.
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/2009.11506', arxiv: '2009.11506', code: 'https://github.com/Chenny0808/ape210k'}
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN, USA]
+origin:
+  builder_types: [implementer, academic]
+  item_provenance: [curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 210,488 problems (200,288 train, 5,000 validation, 5,000 test)
+provenance:
+  records: [r_f3e96a8460]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The paper's release link (github.com/yuantiku/ape210k) returns 404; code points to a third-party copy (Chenny0808/ape210k, created 2020-10) that holds the train, validation and test files. Its README states 'the same license as OpenNMT-py' for the repository, which is ambiguous for the data, so license is null. Problems come from the company's online production system and are human-written; the paper doesn't name textbooks or a country of origin. item_provenance is the nearest category (school exercise problems). No generative LLM was tested (2020 seq2seq baselines). intended_users is inferred.

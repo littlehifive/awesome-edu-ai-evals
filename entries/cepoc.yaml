@@ -1,0 +1,33 @@
+id: cepoc
+name: CEPOC (Cambridge Exams Publishing Open Cloze)
+kind: benchmark
+year: 2022
+summary: 114 open cloze texts with 1,066 gaps from Cambridge English exam practice material at CEFR levels A2 to C2, used to test models at filling gaps (accuracy against accepted answers), placing gaps and classifying level.
+readme_section: knowledge_exam
+links: {paper: 'http://www.lrec-conf.org/proceedings/lrec2022/pdf/2022.lrec-1.456.pdf', doi: 10.63317/2buzn5m5sjsj, code: 'https://github.com/CambridgeALTA/cepoc'}
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GBR]
+  localization: native
+  lead_institution_countries: [GBR]
+  curricula: ['Cambridge English exams (KET, PET, FCE, CAE, CPE)']
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner, teacher]
+  eval_methods: [mcq_exact_match, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 114 cloze texts, 1,066 gaps
+provenance:
+  records: [r_ca9b442e35]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: License allows non-commercial research and educational use only. The tasks were previously published as practice material by Cambridge Exams Publishing. The first gap of each test is an uncalibrated example. The paper tested fine-tuned transformer encoders, not generative models.

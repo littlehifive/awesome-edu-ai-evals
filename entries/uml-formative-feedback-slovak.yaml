@@ -1,0 +1,53 @@
+id: uml-formative-feedback-slovak
+name: XML-based UML Models and Formative Feedback Dataset
+kind: benchmark
+year: 2026
+summary: About 700 UML models in XML by 112 students of a Slovak university software engineering course, with Slovak teacher and GPT-4-Turbo formative feedback, scores and grades, student helpfulness ratings and two teachers' exam scores, for comparing AI and human assessment.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.1016/j.dib.2026.112962
+  doi: 10.1016/j.dib.2026.112962
+  pmcid: PMC13310928
+  code: https://github.com/J-Pecuchova/XML-based-UML-models-dataset
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Slovak
+  item_origin_countries:
+  - SVK
+  localization: native
+  lead_institution_countries:
+  - SVK
+  rater_countries:
+  - SVK
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  rated_responses: true
+  modality:
+  - text
+  - image
+  size: 112 students, about 700 UML models (XML and images)
+provenance:
+  records:
+  - r_1b13776589
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Data in Brief article read from Europe PMC; license of the article is CC BY 4.0, but no dataset license was seen. The feedback CSV's LS columns are students' Likert ratings of feedback helpfulness (basis for rated_responses). Annotators M and J are teachers who scored the exam diagrams (quadratic weighted kappa above 0.90). Data DOI 10.5281/zenodo.19037343. The feedback file has 112 rows, one per student, while the abstract says 448 feedback records (112 x 4 assignments). Full image archive is in the v1.0.0 release. rater_countries assumes the course's teachers are at the university in Nitra.

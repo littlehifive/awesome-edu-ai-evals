@@ -1,0 +1,51 @@
+id: tutor-training-to-practice-rubrics
+name: Tutor Training-to-Practice scoring rubrics
+kind: eval_framework
+year: 2026
+summary: Human scoring rubrics and Gemini prompts for six math tutoring moves, used to grade tutors' open responses in scenario lessons and their moves in real tutoring transcripts with US middle-school students, with sample data in DataShop.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2606.18617
+  arxiv: '2606.18617'
+  doi: 10.1007/978-3-032-37979-5_41
+  code: https://github.com/CMU-PLUS/tutor_training_to_practice
+  website: https://pslcdatashop.web.cmu.edu/DatasetInfo?datasetId=6815
+license: null
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  venue: peer_reviewed
+facets:
+  subjects:
+  - pedagogy
+  - math
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - annotator_rating
+  - real_user_data
+  rated_responses: false
+  modality:
+  - text
+  size: 6 tutor moves; 2,063 transcript lines and 405 tutor-lesson pairs analysed
+provenance:
+  records:
+  - r_524eec184a
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The model role is grading and feedback on human tutors, not tutoring. The repository holds rubric PDFs, lessons, prompts and notebooks; only samples of data are in DataShop, which needs an account (hence gated). No license file. Contents of the DataShop sample were not checked. Human-LLM kappa varies widely (0.0 to 1.00, Tables 1 and 3). ECTEL 2026 (Springer chapter DOI).

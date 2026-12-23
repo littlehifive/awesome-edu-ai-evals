@@ -1,0 +1,33 @@
+id: bncc-benchmark
+name: BNCC hallucination benchmark (bncc-benchmark)
+kind: benchmark
+year: 2026
+summary: 300 Portuguese items built from Brazil's national curriculum (BNCC) that test whether LLMs invent or misquote curriculum skill codes and texts (recall text, accept or reject codes, list skills, find the code), scored by exact match against the official dataset with an LLM judge for non-trivial cases.
+readme_section: multilingual_regional
+links: {website: 'https://bncc.dev', code: 'https://github.com/bncc-dev/bncc-benchmark'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Portuguese]
+  item_origin_countries: [BRA]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+  curricula: [BNCC]
+origin:
+  builder_types: [implementer]
+  item_provenance: [curriculum_textbook, adapted_dataset]
+  venue: grey_literature
+facets:
+  subjects: [multi_subject]
+  education_levels: [early_childhood, primary, lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 300 items (88 text recall, 122 code existence, 40 open generation, 50 reverse lookup), 3 paraphrases each
+provenance:
+  records: [r_d986a93aa3]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Counts from itens/itens-v1.json, README and METODOLOGIA.md. The repo describes a private held-out set as well as the public items; the methodology document was still marked draft. The publisher (bncc-dev, maintainer of the bncc.dev open curriculum data) states no location, so lead country is UNKNOWN and builder type implementer is a judgment. The judge is checked against a human-judged sample by the Equipe Pedagógica Profy. Items are generated deterministically from the BNCC dataset. intended_users teacher is inferred from the planning use in prompts.

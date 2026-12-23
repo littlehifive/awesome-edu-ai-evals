@@ -1,0 +1,48 @@
+id: biomaf
+name: BiomAF
+kind: benchmark
+year: 2026
+summary: 992 expert-student video pairs of sports skills (soccer, basketball, bouldering) with 3D skeletons, biomechanical attributes and expert coaching comments, for scoring models’ corrective feedback with a four-metric LLM judge.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2610.06972
+  arxiv: '2610.06972'
+  doi: 10.48550/arxiv.2610.06972
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - GBR
+  - AUS
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - other_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 992 video pairs across six action categories
+provenance:
+  records:
+  - r_f8fb83541b
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Derived from EgoExo4D and ExpertAF, neither in the catalog; video is coded as image. No release link was found in the paper or arXiv page. The judge (Gemini 3.0) rates Corrective Utility, Expert Alignment, Hallucination Check and Information Density 1-5; a 15-person user study compared systems by preference. Physical-skill coaching is an edge of the education scope.

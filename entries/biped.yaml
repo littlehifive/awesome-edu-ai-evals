@@ -1,0 +1,51 @@
+id: biped
+name: BIPED
+kind: benchmark
+year: 2024
+summary: 112 one-on-one English tutoring sessions between four ESL tutors and 60 Korean learners, with 34 tutor and 9 student dialogue acts, and a 220-scenario test set for predicting the tutor act and generating the reply.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2024.acl-long.186/
+  arxiv: '2406.03486'
+  doi: 10.18653/v1/2024.acl-long.186
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  - Korean
+  item_origin_countries:
+  - KOR
+  item_origin_note: Learners are Korean (the tutoring prompts and dialogues are Korean-English bilingual).
+  localization: native
+  lead_institution_countries:
+  - USA
+  - KOR
+origin:
+  builder_types:
+  - industry_lab
+  - academic
+  - implementer
+  item_provenance:
+  - human_teaching_transcripts
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 112 sessions; 220 test scenarios (10 for each of 22 teaching acts)
+provenance:
+  records:
+  - r_63c33e8a06
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: No download link was found in the paper. Sessions were audio-only and transcribed with Whisper. Scored on tutor-act accuracy, sBLEU, BERTScore and embedding similarity. Learners' age or school level isn't stated in the sections read. Lead countries use Twelve Labs' US headquarters (first author) and Riiid in Korea.

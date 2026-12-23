@@ -1,0 +1,48 @@
+id: concept-tokens-recasting
+name: Concept Tokens Recasting Set
+kind: benchmark
+year: 2026
+summary: Teacher-question and pupil-answer pairs built from English writing by Uruguayan schoolchildren aged 9-11, used to test whether an LLM tutor recasts errors and asks a follow-up question, with responses hand-labeled as recast, explicit correction or no correction.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2026.findings-acl.1319
+  arxiv: '2601.04465'
+  doi: 10.18653/v1/2026.findings-acl.1319
+  code: https://github.com/nsuruguay05/concept_tokens
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - URY
+  localization: native
+  lead_institution_countries:
+  - URY
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - primary
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 306 question-answer pairs in the paper (376 rows in the released CSV)
+provenance:
+  records:
+  - r_72372fe2d5
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper is mainly a method paper (concept tokens); this entry is for the recasting evaluation set in data/recasting_dataset.csv. Pairs were generated with Gemini 2.5 Pro from 63 writings (a 2017 beginner English exam, Brown et al. 2023) and manually curated; 215 of 306 answers were annotated as containing errors. The released CSV has 376 rows (329 distinct), which doesn't match the paper's 306, and holds only question and answer columns, so the error labels and response ratings are not released. No license in the repository.

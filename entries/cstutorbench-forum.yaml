@@ -1,0 +1,33 @@
+id: cstutorbench-forum
+name: CSTutorBench (course forum tutoring)
+kind: benchmark
+year: 2025
+summary: 2,970 multimodal computer science question-answer pairs from real course discussion forums, where model tutor replies are compared with the human tutor on accuracy, clarity, conciseness, personalization and engagement by an LLM judge, automatic metrics and experts.
+readme_section: tutoring
+links: {paper: 'https://doi.org/10.1145/3770761.3777333', doi: 10.1145/3770761.3777333, code: 'https://github.com/Yunfeng-Wan/CSTutorBench'}
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Authentic course discussion forums; the institution and country of the course are not stated.
+  localization: native
+  lead_institution_countries: [AUS]
+origin:
+  builder_types: [academic]
+  item_provenance: [human_teaching_transcripts]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric, educator_rating]
+  rated_responses: false
+  modality: [text, image]
+  size: 2,970 question-answer pairs
+provenance:
+  records: [r_1b8cf5194c, r_4131b62dd5]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: Abstract (OpenAlex), README and evaluation.py read; the ACM page returned 403. The download link is a shorturl.at link in the README that was not opened (bot challenge). The license is the repository LICENSE (CC BY-NC 4.0); whether it covers the linked data is not stated. Higher education is inferred from course forums. A different benchmark with the same name is cstutorbench-vex-vr.

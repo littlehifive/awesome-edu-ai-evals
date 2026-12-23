@@ -1,0 +1,32 @@
+id: codae
+name: CoDAE
+kind: benchmark
+year: 2025
+summary: Tutoring dialogues built from real student conversations with a GPT-4 homework tutor, augmented with chain-of-thought guidance and adversarial or confused student turns, with a 1,000-query test set scored by an LLM judge on answer disclosure, clarity, reasoning progression, helpfulness and scaffolding.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2508.08386', arxiv: '2508.08386', doi: 10.63317/447hbzyohzyf, code: 'https://github.com/faerber-lab/CoDAE'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [DEU]
+origin:
+  builder_types: [academic]
+  item_provenance: [real_user_queries, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [social_studies, math, science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 2,901 dialogues; 1,000-query test set
+provenance:
+  records: [r_0048535a39]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Built mainly for fine-tuning, but the repo has held-out test and evaluation files. The learning platform, its country and the student level aren't named; disciplines are economics (most), mathematics, biology, chemistry and statistics. Repo has no license; the paper says releases are under research-use licenses. Peer-reviewed venue inferred from the ELRA DOI prefix.

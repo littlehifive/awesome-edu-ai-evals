@@ -1,0 +1,35 @@
+id: arscikids
+name: ArSciKids
+kind: benchmark
+year: 2026
+summary: Two Arabic primary-school science sets (999 experiments from Saudi, Syrian and Jordanian textbooks and 2,167 multiple-choice questions with explanations from the Saudi Mnhaji platform) used to test models generating experiments and questions, scored by ROUGE, BLEU, answer accuracy and five-criterion human checks.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2611.01191
+  arxiv: '2611.01191'
+license: null
+open_data: unknown
+geography:
+  item_languages: [Arabic]
+  item_origin_countries: [SAU, SYR, JOR]
+  lead_institution_countries: [SYR]
+  localization: native
+  curricula: [Saudi curriculum, Syrian curriculum, Jordanian curriculum]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [science]
+  education_levels: [primary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 999 experiment records and 2,167 multiple-choice questions, grades 1-6
+provenance:
+  records: [r_0d79a163e3]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper says the datasets 'will be publicly available' and footnotes huggingface.co/datasets/MassaRankoussi/ArSciKids, which was not accessible on 2026-12-23, so open_data is unknown. It was built mainly for fine-tuning; test-split sizes were not found in the excerpts beyond 50 samples per run for human evaluation. Who did the human evaluation is not stated.

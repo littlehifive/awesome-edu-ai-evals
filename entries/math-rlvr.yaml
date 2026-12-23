@@ -1,0 +1,36 @@
+id: math-rlvr
+name: Math-RLVR (K-12 math test set)
+kind: benchmark
+year: 2025
+summary: 9,000 elementary, middle and high school math questions from Chinese educational websites, machine-translated into English, with free-form reference answers against which an LLM judge marks model solutions right or wrong.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2503.23829
+  arxiv: '2503.23829'
+  huggingface: [virtuoussy/Math-RLVR]
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Collected under license from Chinese-language educational websites; no country is stated.
+  localization: translated
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 9,000 test questions (3,000 per school level); 773,114 training pairs
+provenance:
+  records: [r_61319fca98]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The paper is mainly a training method; included for its released test split drawn from school sources. The companion virtuoussy/Multi-subject-RLVR (ExamQA college-level knowledge questions) is out of scope and not listed. item_provenance is the closest value for educational-website QA. The paper's release link (a collection under virtuousyy) returns 404; the datasets are under virtuoussy. Intended users is a reading of the content.

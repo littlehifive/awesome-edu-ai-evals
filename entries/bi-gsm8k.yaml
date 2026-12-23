@@ -1,0 +1,57 @@
+id: bi-gsm8k
+name: Bi-GSM8K
+kind: benchmark
+year: 2026
+summary: 500 elementary math problems in parallel Korean and English, adapted from GSM8K to the Korean curriculum, with expert-written solutions and simulated wrong student solutions labeled at the first error, to test error localization and solution similarity.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2026.findings-eacl.85/
+  doi: 10.18653/v1/2026.findings-eacl.85
+  huggingface:
+  - Tutoruslabs/bi-gsm8k
+  website: https://kaist-mlplab.github.io/bi-gsm8k/
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Korean
+  - English
+  item_origin_countries:
+  - KOR
+  - UNKNOWN
+  item_origin_note: Problems are reconstructed from GSM8K (origin not stated) to fit the Korean curriculum; solutions were written by Korean-side experts.
+  localization: adapted
+  lead_institution_countries:
+  - KOR
+  curricula:
+  - Korean mathematics curriculum
+origin:
+  builder_types:
+  - implementer
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - educator_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 500 problems, each in Korean and English
+provenance:
+  records:
+  - r_926a77e302
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The count of 500 per language is from the Hugging Face card; the paper's text also gives 7,985 JSON entries, which doesn't match the release. Student solutions are expert simulations, not real student work. No license is stated on the card. Tutorus Labs is coded as implementer (the paper calls it an AI lab). Similarity scoring is checked against human judgments (Pearson 0.89).

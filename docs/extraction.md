@@ -30,6 +30,11 @@ its GitHub repo, a blog post or report about it.
    - an **evaluation framework**: a framework, rubric or taxonomy for judging a model's educational
      outputs.
 
+   The kind follows what is described, not whether it was released: test items and scoring make a
+   `benchmark` even when the items are withheld (`open_data: closed`); criteria or a rubric make an
+   `eval_framework`. A student-work dataset counts when it carries human scores, labels or feedback
+   that an AI's output can be checked against; raw student work with none is `training_data`.
+
    Otherwise exclude it, with one of these reasons:
    - `study_no_release`: a one-off evaluation that releases no reusable set or rubric.
    - `user_or_impact_study`: how learners or teachers use or perceive a tool, or its effect on
@@ -48,7 +53,8 @@ its GitHub repo, a blog post or report about it.
      file listing (`curl -s https://huggingface.co/api/datasets/<id>/tree/main`) before excluding.
 
    A dataset mirror or a paper's companion repo or blog post is not a separate entry: add its links
-   and record IDs to the main entry. A translation or adaptation by a different team is its own
+   and record IDs to the main entry, and log it `merged`; if the original has no entry yet, exclude it
+   as `mirror`, naming the original. A translation or adaptation by a different team is its own
    entry, with `adapted_from`. When a page and a paper describe the same evaluation, the paper is the
    entry and the page goes in `links.report`.
 
@@ -84,9 +90,12 @@ its GitHub repo, a blog post or report about it.
      abstract plus dataset card, `low` when key fields are guesses or unknown.
    - `license`: only a license you saw on the dataset card, repository, competition rules or the
      paper's data-availability statement; otherwise null.
-   - `open_data`: `open` or `gated` only from a download link or access statement you saw; otherwise
+   - `open_data`: `open` or `gated` only from a download link or access statement you saw (an
+     abstract's "we release the data" with no link you could find is `unknown`, with a note); otherwise
      `unknown` (or `described_only` for a framework with no items). Never take it from the screening
      label.
+   - `eval_methods`: when the source names no scoring method, give the one the items imply (answer
+     keys mean `mcq_exact_match` or `automatic_metric`) and say in `provenance.notes` that you inferred it.
    - Leave out `card` and `signals`; scripts fill them.
 
 5. **Validate.** Run `uv run scripts/validate.py 2>&1 | grep "<your entry ids>"` and fix every
@@ -124,6 +133,10 @@ when it is large, so the batch fits in your context.
 
 Spend about three to five tool calls per candidate when the bundle is good, up to eight when it
 isn't, so 50 to 90 for a batch of 15; go further only for benchmarks that are clearly in scope and
-missing key facts. Don't edit files outside `entries/` and `search/extraction/`. Never read or print
+missing key facts. Don't edit files outside `entries/` and `search/extraction/`. Several agents
+run at once: put helper scripts and temporary files only in your own folder,
+`search/work/tmp/<batch>/` (for example `search/work/tmp/b042/`), never in a shared one. If a site
+blocks automated access (a login wall, a bot check, a rate limit), don't work around it with spoofed
+user agents or unofficial endpoints; say in `provenance.notes` what you couldn't check. Never read or print
 `.env`, and don't run git. Finish every candidate in the batch, then report: entries created,
 merged, excluded, flagged for review, and anything that needs a human look.

@@ -1,0 +1,34 @@
+id: chinese-middle-school-english-exams
+name: Chinese Middle School English Exam Questions
+kind: benchmark
+year: 2025
+summary: About 35,000 grade 7-9 English exam items (multiple choice, cloze, reading comprehension) collected from Chinese exam papers, with answer keys and partly generated explanations.
+readme_section: multilingual_regional
+links:
+  huggingface: [dry-melon/Chinese-middle-school-English-exam-questions]
+  website: https://huggingface.co/datasets/dry-melon/Chinese-middle-school-English-exam-questions
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English, Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [unknown]
+  item_provenance: [exam_questions, llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [language_learning, reading_literacy]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 35,211 JSONL records (passage records hold several questions)
+provenance:
+  records: [r_e83c77403e]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: Dataset card and files only. Record count from line counts of the 15 JSONL files. The card says some explanations are model-generated. Scoring by answer key is implied by the answer field; no evaluation is reported. Source exam rights are assumed by the uploader.

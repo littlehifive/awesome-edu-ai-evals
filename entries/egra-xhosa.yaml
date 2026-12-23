@@ -1,0 +1,33 @@
+id: egra-xhosa
+name: EGRA-Xhosa child reading audio dataset
+kind: benchmark
+year: 2025
+summary: 14,971 classroom recordings of South African grade 1-4 pupils reading ten Xhosa letters and words from an Early Grade Reading Assessment, each marked correct or incorrect by three fluent speakers, on which speech models are scored for judging pronunciation.
+readme_section: voice
+links: {paper: 'https://arxiv.org/abs/2505.17371', arxiv: '2505.17371', website: 'https://research-data.westernsydney.edu.au/published/7dfe822035f011f096a41d0408cdc7bb'}
+license: CC-BY-NC-SA-3.0-AU
+open_data: gated
+geography:
+  item_languages: [Xhosa]
+  item_origin_countries: [ZAF]
+  curricula: [Early Grade Reading Assessment (EGRA)]
+  localization: native
+  lead_institution_countries: [AUS]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [primary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [voice]
+  size: 14,971 recordings (over 19 hours), 12,747 with marker consensus
+provenance:
+  records: [r_7f9400089c]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Year is the arXiv preprint; accepted to AIED 2025 per arXiv comments. Data collected in 2024. The paper says the data are available on request and cites a Western Sydney University repository record (DOI 10.26183/93x0-qy45), whose DataCite record gives CC BY-NC-SA 3.0 AU; the landing page refused automated access. No generative model was tested: wav2vec 2.0, HuBERT and Whisper were fine-tuned as binary classifiers and scored by false positive and negative rates and diagnostic efficiency. An expert EGRA marker checked a 400-recording sample. Markers'' location is not stated.'

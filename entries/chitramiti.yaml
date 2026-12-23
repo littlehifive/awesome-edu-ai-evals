@@ -1,0 +1,48 @@
+id: chitramiti
+name: ChitraMiti-12.8k and NCTB-500
+kind: benchmark
+year: 2026
+summary: Bengali plane geometry problems with diagrams (12,874 synthetic ones translated from DeepVision-103k and 500 taken from NCTB school textbooks for classes 6 to 10), scored for answer accuracy under diagram-only, diagram-plus-description and description-only inputs.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2609.12509
+  arxiv: '2609.12509'
+  huggingface: [RaiyanKhaan/ChitraMiti]
+license: CC-BY-4.0
+open_data: gated
+geography:
+  item_languages: [Bengali]
+  item_origin_countries: [BGD, UNKNOWN]
+  item_origin_note: NCTB-500 comes from Bangladeshi NCTB textbooks; the synthetic set is translated from DeepVision-103k, which has no stated country.
+  localization: mixed
+  lead_institution_countries: [BGD]
+  curricula: [NCTB]
+  subsets:
+  - name: NCTB-500
+    languages: [Bengali]
+    countries: [BGD]
+    localization: native
+    size: 500 textbook diagram-question pairs
+  - name: ChitraMiti-12.8k
+    languages: [Bengali]
+    countries: [UNKNOWN]
+    localization: translated
+    size: 12,874 problems (11,231 train, 643 validation, 1,000 test)
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated, adapted_dataset]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 12,874 synthetic problems (1,000 test) and 500 textbook problems
+provenance:
+  records: [r_1c9c21cd5d]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Gemini 3.1 Flash Lite translated the questions and wrote the structured descriptions; three bilingual annotators audited 200 items. The Hugging Face repo is gated (manual approval) and tagged cc-by-4.0; the paper says NCTB images are for non-commercial research only. The synthetic part alone would be out of scope (not from a school source); the entry rests on NCTB-500. The paper does not give BGD for NCTB by name; NCTB is the Bangladeshi textbook board.

@@ -83,7 +83,11 @@ apply from extraction on.
 - **Child safety.** Benchmarks of chatbot safety for child users count as safety entries
   (`readme_section: safety`) even outside a classroom, since children are learners of school age.
 - **Simulated learners.** Evaluations of LLMs playing students (for teacher training or tutor
-  testing) count; the educational role is the simulated learner's.
+  testing) count; the educational role is the simulated learner's. They count even when the items
+  come from a general set such as GSM8K, since what is judged is the simulated learner.
+- **Text simplification and readability.** In when aimed at learners: adapting learning materials
+  to a grade or CEFR level, graded readers, explanations for students. General simplification
+  (plain-language news, medical or legal text for adults) is out.
 - **Mirrors and vendor samples.** A Hugging Face mirror or re-upload folds into the original entry
   (`mirror`). A commercial listing that shows a few sample rows and sells the rest is `too_thin`.
 

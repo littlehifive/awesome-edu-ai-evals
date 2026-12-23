@@ -1,0 +1,37 @@
+id: asap-plus-plus
+name: ASAP++
+kind: benchmark
+year: 2018
+summary: Trait scores (such as content, organization, word choice, prompt adherence and narrativity) added by annotators to ASAP student essays on prompts 1 to 6, written by US students in grades 7 to 10; models are scored by quadratic weighted kappa per trait.
+readme_section: assessment_feedback
+adapted_from: [asap-aes]
+links:
+  paper: https://aclanthology.org/L18-1187/
+  website: http://lwsam.github.io/ASAP++/lrec2018.html
+  huggingface: [nlpatunt/D_ASAP_plus_plus]
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  item_origin_note: Essays are the ASAP-AES essays from US state writing assessments (see asap-aes).
+  localization: native
+  lead_institution_countries: [IND]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [writing, reading_literacy]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: Trait scores for the essays of ASAP prompts 1-6 (10,688 essays by Table 1 prompt counts)
+provenance:
+  records: [r_79eca81d52]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper says the resource is available for non-commercial research use under the Creative Commons Attribution-ShareAlike License (no version), hence custom. Essay texts come from the ASAP Kaggle release; the ASAP++ files hold the scores. Three annotators studying or with English MA-level background; each essay scored by one, about a sixth by a second; their location is not stated. Pre-2019 dataset, kept because it is still used to evaluate LLM scoring (S-GRADES). The nlpatunt Hugging Face copy is a re-split for S-GRADES with scores removed. The paper's own baseline is a random forest; no generative model was tested there.

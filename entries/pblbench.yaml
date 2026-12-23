@@ -1,0 +1,36 @@
+id: pblbench
+name: PBLBench
+kind: benchmark
+year: 2025
+summary: 500 university STEM project submissions (reports, images, slides, code and video) that multimodal models score on an expert-weighted rubric of twelve indicators and rank, compared with human experts' scores.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2505.17050
+  arxiv: "2505.17050"
+  doi: 10.1109/taffc.2026.3656971
+  code: https://github.com/shuaizhao95/PBLBench
+open_data: closed
+geography:
+  item_languages: [Chinese, English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Student project submissions; the paper doesn't name the institutions or country.
+  localization: native
+  lead_institution_countries: [CHN, SGP]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [science, computer_science, math, other_subject]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 500 projects
+provenance:
+  records: [r_98d21ba355]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Read from arXiv v2; the journal version (Affective-PBLBench, IEEE Transactions on Affective Computing), which adds a student affective-state branch, was not read. The PBL-STEM data is awaiting IRB review and not released (Appendix); the repo has only code. Weights come from an AHP exercise with ten experts. Videos were converted to summaries."

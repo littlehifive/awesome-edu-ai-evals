@@ -1,0 +1,50 @@
+id: akces-gec
+name: AKCES-GEC
+kind: benchmark
+year: 2019
+summary: A Czech grammatical error correction corpus of 47,371 sentences from essays by non-native learners and Romani pupils, with human corrections and error types and train, development and test splits, scored on corrected output against the edits.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/D19-5545/
+  doi: 10.18653/v1/d19-5545
+  website: http://hdl.handle.net/11234/1-3057
+  code: https://github.com/ufal/low-resource-gec-wnut2019
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - Czech
+  item_origin_countries:
+  - CZE
+  localization: native
+  lead_institution_countries:
+  - CZE
+  item_origin_note: Built from the AKCES acquisition corpora (CzeSL-man essays of non-native speakers of Czech and essays of Czech Romani pupils); CZE is taken from the Czech corpus project.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 47,371 sentences (505,275 words)
+provenance:
+  records:
+  - r_19685684cb
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Size from the LINDAT record. The paper evaluated Transformer translation models, not LLM chat models; no generative pedagogical use was tested. Scoring is GEC edit-based (M2 format).

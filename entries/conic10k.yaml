@@ -1,0 +1,50 @@
+id: conic10k
+name: Conic10K
+kind: benchmark
+year: 2023
+summary: 10,861 Chinese senior-high-school conic-section problems with formal representations, rationales and answers, collected from Chinese education websites; models are scored on semantic parsing (F1, accuracy) and on problem solving judged by human evaluators.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2023.findings-emnlp.427/
+  arxiv: '2311.05113'
+  doi: 10.18653/v1/2023.findings-emnlp.427
+  huggingface:
+  - WenyangHui/Conic10K
+  code: https://github.com/whyNLP/Conic10K
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 10,861 problems (7,758 train, 1,035 validation, 2,068 test)
+provenance:
+  records:
+  - r_306a7802e6
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Included under the rule on reasoning sets drawn from real school sources; the paper presents it as a math understanding and reasoning benchmark. The source websites focus on Chinese high school education (problem images converted with OCR, then annotated). Dataset viewer counts 7,757 training rows. Who judged mathQA answers isn't stated, so annotator_rating is assumed. License MIT from the repository and Hugging Face card.

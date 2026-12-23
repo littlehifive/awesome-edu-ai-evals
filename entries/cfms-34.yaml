@@ -1,0 +1,32 @@
+id: cfms-34
+name: CFMS-34
+kind: benchmark
+year: 2026
+summary: 951 Chinese in-class essays by primary pupils, each scored by two Chinese-language education specialists on an overall score and 34 rubric traits; LLM scorers are compared with them by QWK and MSE.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2608.28407', arxiv: '2608.28407', doi: 10.18653/2026.findings-emnlp.863, code: 'https://github.com/Atiyahsama/HiFTS'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [primary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 951 essays (751 train, 100 dev, 100 test), 34 traits
+provenance:
+  records: [r_d2b4d18ddf]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The school's country is not named. The released feedback.csv is intermediate model-generated data, not human comments. The paper scores LLM feedback by pairwise LLM judge and a rule-based grounding score.
