@@ -1,0 +1,39 @@
+id: bea-2025-ai-tutor-assessment
+name: BEA 2025 Shared Task on Pedagogical Ability Assessment of AI-powered Tutors
+kind: benchmark
+year: 2025
+summary: Shared-task test set of 191 math mistake-remediation dialogue contexts from MathDial and Bridge with 1,547 anonymized responses from seven LLMs and human tutors; systems predict three-level labels for mistake identification, mistake location, guidance and actionability, plus tutor identity, scored by accuracy and macro F1 against the organizers' hidden annotations.
+readme_section: tutoring
+adapted_from: [mrbench, mathdial]
+links:
+  paper: https://aclanthology.org/2025.bea-1.77/
+  doi: 10.18653/v1/2025.bea-1.77
+  code: https://github.com/kaushal0494/UnifyingAITutorEvaluation/tree/main/BEA_Shared_Task_2025_Datasets
+  website: https://sig-edu.org/sharedtask/2025
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Contexts come from Bridge (real tutor-student conversations at the elementary level) and MathDial (teachers tutoring an LLM-simulated student); neither the task page nor the Findings paper gives their country.
+  rater_countries: [ARE, BEL, JPN]
+  localization: native
+  lead_institution_countries: [ARE, JPN]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, human_teaching_transcripts, role_play, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 191 test dialogues with 1,547 tutor responses; 300 annotated development dialogues with 2,476 responses
+provenance:
+  records: [r_dc727625fe]
+  extracted: 2026-12-22
+  read_full_text: true
+  confidence: high
+  notes: "Written as a separate entry because the test set is new data: mrbench_v3_testset.json has 191 dialogues and 1,547 responses, disjoint by conversation_id from the 300-dialogue development set (mrbench_v3_devset.json, which is MRBench_V3) and from MRBench_V1. Counts from the Findings paper (Section 3) and the files; the task web page says 200 test dialogues and over 2,480 development responses. Test gold labels are not in the released file, and tutor identities are hidden in the test set. Development annotations follow Maurya et al. 2025: 200 of 300 dialogues doubly annotated by four annotators (Fleiss' kappa 0.65); further development and all test data were annotated by the six organizers (kappa 0.64 on 83 responses in 10 dialogues, then disagreements discussed) (Findings Section 4). rater_countries are the organizers' affiliations (MBZUAI, KU Leuven, NAIST); the four earlier annotators' location isn't stated. Tracks 1-4 (mistake identification, mistake location, providing guidance, actionability) use macro F1 and accuracy in exact 3-class and lenient 2-class settings; Track 5 (tutor identity, 9 classes) uses accuracy; submissions ran on CodaBench and over 50 teams took part. The systems under test are automatic assessors of tutor responses; intended_users is learner because the tutors being assessed serve learners. adapted_from lists mrbench even though the organizers include all four MRBench authors: the task extends MRBench rather than being another team's adaptation. No separate license is stated for the task data; the repo README releases MRBench, including V3, under CC BY-SA 4.0."

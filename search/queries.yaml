@@ -99,8 +99,29 @@ openalex:
       titles: ["SemEval-2013 Task 7: The Joint Student Response Analysis and 8th Recognizing Textual Entailment Challenge"]
       citing_filter: "{llm}"
 
+arxiv:
+  # arXiv's own API (scripts/search_arxiv.py): every abstract matching the boolean query, not a top
+  # hundred. arXiv stems terms (tutor matches tutoring) and has no wildcards.
+  page_size: 500
+  lists:
+    llm: ["large language model", "large language models", LLM, LLMs, chatbot, chatbots, "conversational agent", GPT, ChatGPT, "generative AI", "foundation model", "language model", "language models", "vision-language model"]
+    edu: [education, educational, student, students, learner, learners, teacher, teachers, tutor, tutors, tutoring, classroom, school, pedagogy, pedagogical, "K-12"]
+    # Words that signal an education task when the abstract has no word from `edu`. Not grading,
+    # scaffolding or curricula: on arXiv they mostly match ML methods.
+    assess: [essay, essays, "short answer", "automated scoring", "lesson plan", textbook, homework, misconception, misconceptions, Socratic]
+    asr: ["speech recognition", ASR]
+    child: [children, child]
+    reading: [reading, literacy, fluency]
+  queries:
+    - {id: ax-core, all: [llm, edu]}
+    - {id: ax-core-title, all: [llm], title: [edu], not: [edu]}
+    - {id: ax-assess, all: [llm, assess], not: [edu]}
+    - {id: ax-reading-asr, all: [asr, child, reading]}
+
 paperclip:
   # arXiv, plus the abstracts corpus, which includes Crossref-indexed education journals.
+  # paperclip allows 30 searches a day, so a run keeps the searches already cached and skips the
+  # rest; the arxiv track above covers arXiv exhaustively, and OpenAlex covers the journals.
   sources: [arxiv, abstracts]
   limit: 100
   queries:
@@ -225,6 +246,15 @@ grey:
     - {id: org-jpal, name: J-PAL, site: povertyactionlab.org}
     - {id: org-gpe, name: Global Partnership for Education, site: globalpartnership.org}
     - {id: org-idinsight, name: IDinsight, site: idinsight.org}
+    # Snowball, one hop: organizations that finds from the batches above pointed to (batch g6).
+    - {id: org-learning-commons, name: Learning Commons, site: learningcommons.org, via: "g1, g4, g5: public evaluators and rubrics funded with Quill, MagicSchool, Leanlab"}
+    - {id: org-fab-ai, name: Fab AI, site: fab-ai.org, via: "g1, g2, g3, g5: LMIC education benchmarks page; may be the team behind AI for Education"}
+    - {id: org-scale-ai, name: Scale AI, site: scale.com, via: "g3: TutorBench"}
+    - {id: org-ai2, name: Allen Institute for AI, site: allenai.org, via: "g5: TutorMoments"}
+    - {id: org-oak, name: Oak National Academy, site: thenational.academy, via: "g4: Oak auto-evaluation of lesson plans, cited by AI for Education"}
+    - {id: org-instruction-partners, name: Instruction Partners, site: instructionpartners.org, via: "g5: review of 20 AI tools for instructional quality"}
+    - {id: org-edtech-tulna, name: EdTech Tulna, site: edtechtulna.org, via: "g2: standards for AI-powered solutions"}
+    - {id: org-lua-vision, name: LUA Vision, site: lua.vision, via: "g3: Portuguese education benchmarks"}
   web:
     - {id: web-tutor-rubric, q: "AI tutor evaluation rubric pedagogy criteria"}
     - {id: web-tutor-evals-blog, q: "how we evaluate our AI tutor LLM evals blog"}

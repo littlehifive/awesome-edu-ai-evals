@@ -1,0 +1,38 @@
+id: mathtutorbench
+name: MathTutorBench
+kind: benchmark
+year: 2025
+summary: Seven math tutoring tasks (solving problems, writing Socratic questions, judging, locating and correcting student mistakes, and writing the next tutor turn) built from GSM8k, StepVerify, MathDial and Bridge, scored by accuracy, BLEU, F1 and a pedagogical reward model's win rate against human teacher turns.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2025.emnlp-main.11/
+  arxiv: "2502.18940"
+  doi: 10.18653/v1/2025.emnlp-main.11
+  code: https://github.com/eth-lre/mathtutorbench
+  website: https://eth-lre.github.io/mathtutorbench/
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA, GBR, CAN, AUS, IND, DEU]
+  item_origin_note: MathTutorBench itself names no countries. Bridge dialogues come from an online tutoring provider serving a Southern U.S. school district (Bridge paper, Sec. 3); MathDial tutor turns were written by Prolific teachers, mostly UK nationals, then USA, Canada, Australia, India and Germany (MathDial paper, Sec. 3.1). The origin of the GSM8k problems is not stated in the sources read.
+  localization: native
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, role_play, human_teaching_transcripts]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric, trained_scorer]
+  rated_responses: false
+  modality: [text]
+  size: 1,319 GSM8k problems (problem solving, Socratic questioning); 2,004 StepVerify student solutions (1,002 for mistake correction); 1,150 MathDialBridge and 327 MathDialBridge[hard] dialogue contexts
+provenance:
+  records: [r_5d2f00a97d, r_8c7bfb8169]
+  extracted: 2026-12-22
+  read_full_text: true
+  confidence: high
+  notes: Task and dataset counts from Table 1 of arXiv 2502.18940 as served by paperclip; not re-checked against the EMNLP 2025 Anthology PDF. Item provenance - MathDialBridge combines MathDial (teachers on Prolific tutoring LLM-simulated students, hence role_play) and Bridge (real online tutoring chats by novice tutors with grade 1-5 students, hence human_teaching_transcripts), split into dialogues of at most 4 utterances and longer [hard] ones (Sec. 4.2); StepVerify adds first-error-step labels to MathDial student solutions. Data - MathDialBridge JSON files are in the repo's datasets/ folder; StepVerify (eth-nlped/stepverify) and GSM8k load from Hugging Face per configs/*.yaml; the README also links the reward-model training data (dmacjam/pedagogical-rewardmodel-data), which is not the benchmark and so is not listed under huggingface. License - the paper's Ethics Statement says code and dataset are released under CC-BY-4.0 and the README badge says CC BY 4.0, but the README footer says CC BY-SA 4.0 and GitHub detects no license file; recorded CC-BY-4.0. Scoring - problem solving and mistake correction compare the final numeric answer with the key (mcq_exact_match); Socratic questioning uses BLEU, solution correctness F1, mistake location micro F1; the four tutor-response tasks use the win rate of a fine-tuned Qwen2.5-1.5B-Instruct reward model ("Scaffolding score") preferring the model turn over the human teacher turn. The reward model is a trained scorer, not a prompted LLM judge, so it is recorded as automatic_metric; it reached 0.84 accuracy at preferring expert over novice teacher responses on 482 held-out Bridge pairs (Sec. 5.2, Table 3), against below 0.7 for prompted LLM judges (Fig. 3). The pedagogical instruction-following tasks reuse the LearnLM extended prompt. Levels - Sec. 4.2 sets "middle school math content" as the inclusion criterion while the Limitations say "high school math tutoring"; Bridge students are grades 1-5. Recorded primary and lower_secondary; upper_secondary left out. Leaderboard is in the GitHub README (submissions by issue) and now includes models added after the paper. First and last authors are at ETH Zurich (the eth-lre GitHub org gives Switzerland); TU Darmstadt co-authors.

@@ -1,0 +1,36 @@
+id: persuade-2
+name: PERSUADE 2.0
+kind: benchmark
+year: 2022
+summary: About 26,000 argumentative essays by US students in grades 6 to 12 on 15 independent and source-based prompts, with expert annotations of discourse elements rated for effectiveness, holistic quality scores from 1 to 6 and writer demographics; models are scored by agreement with the human labels.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.1016/j.asw.2024.100865
+  doi: 10.1016/j.asw.2024.100865
+  dataset: https://github.com/scrosseye/persuade_corpus_2.0
+  website: https://www.kaggle.com/competitions/feedback-prize-effectiveness
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic, research_or_funder]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 25,996 essays (12,875 source-based, 13,121 independent) on 15 prompts
+provenance:
+  records: [r_02f69b4d98, r_64f7635658, r_a4e69f9d7a]
+  extracted: 2026-12-22
+  read_full_text: true
+  confidence: high
+  notes: "Full text read from the open preprint on Zenodo (record 8221504, August 2023, CC-BY-4.0); the published Assessing Writing 61 version (July 2024) is paywalled, and only its abstract (via OpenAlex) was checked, which matches the preprint. Persuasive Essays for Rating, Selecting, and Understanding Argumentative and Discourse Elements. Relation to 1.0 and Kaggle: PERSUADE 2.0 contains all PERSUADE 1.0 essays (Crossley et al. 2022, Assessing Writing 54), which were annotated for seven discourse elements (lead, position, claim, counterclaim, rebuttal, evidence, concluding summary) and formed the core of the Kaggle Feedback Prize - Evaluating Student Writing (December 2021 to March 2022, scored by text-overlap F-beta per the Kaggle competition record). Version 2.0 adds effectiveness ratings (effective, adequate, ineffective) for each discourse element and holistic 1-6 scores for each essay, and releases all essays, where 1.0 linked only the competition training set (2.0 README). The effectiveness ratings were first used in the Kaggle Feedback Prize - Predicting Effective Arguments (May to August 2022), on about 6,900 essays; the preprint also says 'around 80%' of the corpus was released there and calls the date 'late 2022', which conflicts with both figures. Year is 2022 for that first release; the full corpus with holistic scores came out in 2023 (GitHub repo created February 2023, preprint August 2023), and the paper in 2024. The PERSUADE 1.0 repo now points to the 2.0 repo, so this is one entry. Counts from the 'PERSUADE 2.0 Corpus' section: source-based n = 12,875 on seven prompts (grades 6 to 10) and independent n = 13,121; the preprint's next sentence says 'source-based' essays were written on eight prompts by grades 8 to 12, evidently meaning the independent essays. The '280,000 discourse annotations' figure is from the 1.0 README. Rating: raters hired by an outside consulting firm (country not stated) used a double-blind process with a third rater adjudicating; holistic scores used the SAT 1-6 rubric for independent essays and a version modified for source use for source-based essays (weighted kappa .745 before adjudication); effectiveness agreement was .718 exact and weighted kappa .316 overall (Table 1). The Kaggle effectiveness competition was scored by multiclass log loss. Grade 6 sits at the primary/lower-secondary boundary of the schema's levels; the paper calls the writers 6th-12th grade students, so primary is not listed. builder_types lists academic only: per the Zenodo record the first author is at Vanderbilt University and one co-author at Georgia State University, and four of six authors are at The Learning Agency, an education organization that fits none of the schema's builder types. The paper names the Common Core argumentation standards as motivation, not as the standard the prompts follow, so curricula is empty. Writer demographics (gender, race/ethnicity, economic disadvantage, ELL and disability status) support bias checks, which the paper lists as one goal."

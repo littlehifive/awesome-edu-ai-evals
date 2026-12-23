@@ -1,0 +1,48 @@
+id: pedagogy-benchmark
+name: The Pedagogy Benchmark (CDPK and SEND)
+kind: benchmark
+year: 2025
+summary: 1,143 English multiple-choice questions on teaching knowledge, translated from Chile's ECEP teacher evaluation exams (2017-2023) and split into a 920-question cross-domain pedagogy set (CDPK) and a 223-question special educational needs set (SEND), scored by answer accuracy on public leaderboards.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2506.18710
+  arxiv: "2506.18710"
+  huggingface: [AI-for-Education/pedagogy-benchmark]
+  code: https://github.com/AI-for-Education/pedagogy-benchmark
+  website: https://www.fab-ai.org/benchmarks
+license: MIT
+open_data: gated
+geography:
+  item_languages: [English]
+  item_origin_countries: [CHL]
+  item_origin_note: Questions come from the ECEP exams (Evaluación de Conocimientos Específicos y Pedagógicos) of the Chilean Ministry of Education, run by the Agencia de Calidad de la Educación and CPEIP, 2017-2023. They were translated from Spanish to English with GPT-4o-mini, and questions specific to Chile were removed.
+  localization: adapted
+  lead_institution_countries: [UNKNOWN]
+  curricula: ["Chile ECEP teacher evaluation (Evaluación de Conocimientos Específicos y Pedagógicos)"]
+  subsets:
+    - name: CDPK, cross-domain pedagogical knowledge (920 questions, 899 scored)
+      languages: [English]
+      countries: [CHL]
+      localization: adapted
+    - name: SEND, special educational needs and disability (223 questions, 220 scored)
+      languages: [English]
+      countries: [CHL]
+      localization: adapted
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [pedagogy]
+  education_levels: [early_childhood, primary, lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 1,143 multiple-choice questions (920 CDPK, 223 SEND)
+provenance:
+  records: [r_ab73a41c8d]
+  extracted: 2026-12-22
+  read_full_text: true
+  confidence: high
+  notes: Counts from Sec. 3.1 (9,978 MCQs extracted from 192 exams, de-duplicated and curated by one pedagogy expert to 1,143) and Sec. 3.3 (21 CDPK and 3 SEND questions held out as fixed few-shot examples, leaving 899 and 220 scored). Scoring is exact match on the parsed answer letter with 95% bootstrap CIs; models with over 5% unparseable answers are dropped. A human baseline of about 50% is estimated from aggregate results of more than 25,000 Chilean teachers (Sec. 4.1.1), not question-level data. Access - the Hugging Face dataset is gated with automatic approval (the API reports gated "auto", so a login and accepted terms are needed); the card's license tag is mit and the GitHub code repo is MIT; the README asks users not to reveal examples online. Localization recorded as adapted rather than translated because the pedagogy expert also removed Chile-specific questions and edited terms "to reflect international norms" (Sec. 3.2.3). Readme section - items are English and the authors removed Chile-specific content to make the set context-agnostic, so it was not treated as built for Chile (rule 7) and falls to knowledge_exam. Levels - the source exams cover seven Chilean levels including special, adult and technical-vocational education, but the expert's level labels run "from pre-primary to secondary" (Sec. 3.1) and the level distribution is only in Fig. 1, which was not readable as text; adult_vocational is therefore not recorded, and the Chilean later-primary (grades 5-8) and secondary bands are mapped to primary, lower_secondary and upper_secondary. Leaderboards - the paper links rebrand.ly/pedagogy and rebrand.ly/sendpedagogy (both return 403 to automated fetches); fab-ai.org/benchmarks is titled "Fab AI - Pedagogy Benchmark Leaderboard" and also lists Multilingual Pedagogy, Foundational Literacy and Read-aloud Assessment benchmarks, which may be separate entries. Builder - authors are at Fab Inc and AI-for-Education.org (now redirecting to the Fab AI Foundation), an education-sector organization that maps and supports edtech; implementer is the closest builder type. No country is given in the paper, the GitHub or Hugging Face org profiles, or the fab-ai.org pages read, hence UNKNOWN.

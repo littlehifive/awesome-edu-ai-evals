@@ -19,7 +19,8 @@ import sys
 from common import ROOT, WORK
 from validate import load_entries
 
-JUDGED = {"rubric_llm_judge", "expert_human_rating", "simulated_multi_turn", "real_user_data"}
+JUDGED = {"rubric_llm_judge", "trained_scorer", "educator_rating", "annotator_rating", "simulated_learner",
+          "human_role_play", "real_user_data"}
 
 
 def main() -> None:

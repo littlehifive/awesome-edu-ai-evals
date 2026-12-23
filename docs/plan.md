@@ -86,14 +86,25 @@ education values.
   dialogues), `llm_generated`, `adapted_dataset`, `web_forum`, `not_applicable`, `unknown`.
 - `builder_types`: `academic`, `industry_lab` (AI model companies), `implementer` (organizations
   that run education programs or deploy edtech: NGOs, edtech companies, school networks),
-  `government` (including ministries and national assessment bodies), `multilateral`.
-- `eval_methods`: unchanged. `simulated_multi_turn` covers simulated students; `automatic_metric`
-  covers agreement with human scores (QWK, correlation).
+  `research_or_funder` (foundations, research nonprofits and consultancies that build or fund
+  evaluations: Hewlett, The Learning Agency, Ai2, Fab AI), `government` (including ministries and
+  national assessment bodies), `multilateral`.
+- `eval_methods`: `mcq_exact_match`, `automatic_metric` (including agreement with human scores:
+  QWK, correlation), `trained_scorer` (reward models, fine-tuned scorers), `rubric_llm_judge`,
+  `educator_rating` and `annotator_rating` (health's `expert_human_rating`, split because whether
+  teachers rated matters here), `simulated_learner` and `human_role_play` (health's
+  `simulated_multi_turn`, split), `real_user_data`.
+- `rated_responses` (new): whether the release includes human ratings of tutor or model responses,
+  usable to check an automatic judge against people (feeds the `score-edu-transcripts` skill).
 - `modality`: `text`, `voice`, `image`.
-- `curriculum` (new): whose curriculum or standard the items or reference answers follow ("Kenya
+- `curricula` (new): whose curriculum or standard the items or reference answers follow ("Kenya
   CBC", "Common Core", "CBSE"), or null.
 - `found_via` (derived): the search track that first found the entry, so the About page can report
   where education evaluations get published.
+
+The anchor entries (13, written from full text before screening) led to the splits above, a
+grade-to-ISCED rule, a headquarters rule for companies' countries, and clearer `localization`,
+`adapted_from` and staged-release rules (schema/README.md).
 
 Check after the first extraction batch (about 100 candidates): if `other_subject`, `unspecified` or
 `unknown` passes about 10% for any field, revise the values before the remaining batches, then
@@ -106,7 +117,11 @@ label (LMIC, adapted, translated only, high-income, global, unknown), research v
 
 Logged and re-runnable, as in health. Every query, date and hit count is in `search/`.
 
-1. **paperclip**: arXiv, medRxiv, PMC, abstracts corpus.
+1. **arXiv**: every abstract matching LLM terms and education terms since 2019, through arXiv's
+   own API (about 10,700 papers), plus assessment words without an education word and children's
+   reading speech recognition. paperclip, health's full-text search, now allows 30 searches a
+   day, so its 16 searches run before the cap are kept and the other 66 were dropped; paperclip
+   is still used to read full text, which has no cap.
 2. **OpenAlex**: keyword queries (core, frameworks, LMIC, multilingual, tutoring, feedback and
    grading, safety, voice, surveys) plus forward citations of the anchor benchmarks.
 3. **Hugging Face and GitHub**: education evaluation datasets and repositories.

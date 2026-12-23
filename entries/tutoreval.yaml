@@ -1,0 +1,37 @@
+id: tutoreval
+name: TutorEval
+kind: benchmark
+year: 2024
+summary: 834 questions written by 17 STEM researchers with teaching experience, posed as a student about 202 open textbook chapters (LibreTexts) in math, computer science, physics, environmental and life sciences; free-form answers, with the chapter in context or closed-book (370 questions), are graded by GPT-4 for correctness and presentation against expert key points.
+readme_section: learner_qa
+links:
+  paper: https://proceedings.mlr.press/v235/chevalier24a.html
+  arxiv: "2402.11111"
+  huggingface: [princeton-nlp/TutorEval]
+  code: https://github.com/princeton-nlp/LM-Science-Tutor
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: Questions were written to be general, about open-source LibreTexts textbook chapters; the paper doesn't state where the 17 question writers were based.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [educator_written, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [math, computer_science, science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, educator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 834 questions on 202 textbook chapters (370 closed-book)
+provenance:
+  records: [r_24f9c2b721, r_5ac33d2b1b]
+  extracted: 2026-12-22
+  read_full_text: true
+  confidence: high
+  notes: "Counts from Section 3.1 and Table 1 (math 362, CS 205, physics 174, environmental 53, life sciences 40; 241 hard, 113 misleading, 370 closed-book, 308 answer in chapter); the Hugging Face data has the same 834 rows but tags 167 physics and 47 life sciences. Each question has expert-written key points that a good teacher should cover; GPT-4-Turbo (January 2024 version) grades presentation and correctness out of 3 using them, and correctness is the headline score (Section 3.2). As validation, each of the 17 annotators graded four models' answers on their own 50 questions, and the human grades are released in the repo's tutoreval/human_gpt_grades.csv (Section 3.2, Table 2, Appendix C). Education level isn't stated in the paper; higher_education is taken from the LibreTexts shelves in the dataset's path_to_chapter field (Computer Science, Linear Algebra, Probability Theory, Quantum Mechanics, University Physics and similar), with a few chapters from PreAlgebra, Algebra, Precalculus and geometry shelves. readme_section is learner_qa because the items are single-turn learner questions (the paper says TutorEval does not evaluate multi-turn conversations), although 113 questions are deliberately misleading. No license is stated on the Hugging Face card or in the GitHub repo. TutorChat (about 80,000 synthetic GPT-3.5 and GPT-4 tutoring dialogues) is training data from the same paper and is not part of this entry. Venue is ICML 2024 (PMLR 235)."

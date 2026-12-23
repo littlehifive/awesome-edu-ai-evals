@@ -35,11 +35,18 @@ DOI_RE = re.compile(r"https?://doi\.org/(\S+)")
 ARXIV_RE = re.compile(r"arxiv\.org/abs/(\d{4}\.\d{4,5})")
 
 
+class DailyLimit(Exception):
+    """paperclip allows 30 search starts a day; waiting a minute doesn't help."""
+
+
 def run(args: list[str]) -> str:
-    """Run a paperclip command, waiting out its rate limit (up to 5 tries)."""
+    """Run a paperclip command, waiting out its per-minute rate limit (up to 5 tries)."""
     for _ in range(5):
         out = subprocess.run(PAPERCLIP + args, capture_output=True, text=True, timeout=600)
-        if "rate limit" in (out.stderr + out.stdout)[-2000:] and not RESULT_LINE.search(out.stdout):
+        tail = (out.stderr + out.stdout)[-2000:]
+        if "per day" in tail and not RESULT_LINE.search(out.stdout):
+            raise DailyLimit(tail.strip().splitlines()[-1])
+        if "rate limit" in tail and not RESULT_LINE.search(out.stdout):
             time.sleep(60)
             continue
         if out.returncode != 0 and not out.stdout:
@@ -51,16 +58,25 @@ def run(args: list[str]) -> str:
 _last_search = [0.0]
 
 
-def search(source: str, query: str, limit: int, since_year: int) -> str:
+_limit_hit = [False]
+
+
+def search(source: str, query: str, limit: int, since_year: int) -> str | None:
     """One search, cached. paperclip allows 25 search starts a minute, so uncached
-    searches are spaced 2.6 s apart."""
+    searches are spaced 2.6 s apart, and 30 a day: after that, only cached searches
+    return results (None for the rest), and a later run fills them in."""
     key = json.dumps(["search", source, query, limit, since_year])
     text = cache_get("paperclip", key)
-    if text is not None:
+    if text is not None or _limit_hit[0]:
         return text
     time.sleep(max(0.0, _last_search[0] + 2.6 - time.time()))
     _last_search[0] = time.time()
-    text = run(["search", "-s", source, "-n", str(limit), "--min-year", str(since_year), query])
+    try:
+        text = run(["search", "-s", source, "-n", str(limit), "--min-year", str(since_year), query])
+    except DailyLimit as err:
+        print(f"daily search limit reached ({err}); using cached searches only", file=sys.stderr)
+        _limit_hit[0] = True
+        return None
     cache_put("paperclip", key, text)
     return text
 
@@ -157,12 +173,13 @@ def main() -> None:
     since_year = int(cfg["since"][:4])
     jobs = [(q, s) for q in pc["queries"] for s in pc["sources"]]
 
-    def do(job):
-        q, source = job
-        return q, source, parse_results(search(source, q["q"], pc["limit"], since_year))
-
-    hits = []
-    for q, source, results in map(do, jobs):
+    hits, skipped = [], []
+    for q, source in jobs:
+        text = search(source, q["q"], pc["limit"], since_year)
+        if text is None:
+            skipped.append(f"{q['id']}/{source}")
+            continue
+        results = parse_results(text)
         log_query("paperclip", q["id"], source, q["q"], len(results))
         hits += [(q["id"], r) for r in results]
         print(f"{q['id']:<24} {source:<10} {len(results):>4}", file=sys.stderr)
@@ -190,6 +207,8 @@ def main() -> None:
     with (WORK / "paperclip.jsonl").open("w") as f:
         for rec in records:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    if skipped:
+        print(f"{len(skipped)} searches not run (daily limit): {', '.join(skipped)}", file=sys.stderr)
     with_abs = sum(1 for r in records if r["abstract"])
     print(f"wrote {len(records)} hits ({with_abs} with abstracts) to search/work/paperclip.jsonl",
           file=sys.stderr)

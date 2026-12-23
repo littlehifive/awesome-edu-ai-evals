@@ -196,6 +196,9 @@
                   "mixed",
                   "unknown"
                 ]
+              },
+              "size": {
+                "type": "string"
               }
             }
           }
@@ -226,6 +229,7 @@
               "academic",
               "industry_lab",
               "implementer",
+              "research_or_funder",
               "government",
               "multilateral",
               "unknown"
@@ -270,7 +274,8 @@
         "education_levels",
         "intended_users",
         "eval_methods",
-        "modality"
+        "modality",
+        "rated_responses"
       ],
       "properties": {
         "subjects": {
@@ -329,9 +334,12 @@
             "enum": [
               "mcq_exact_match",
               "automatic_metric",
+              "trained_scorer",
               "rubric_llm_judge",
-              "expert_human_rating",
-              "simulated_multi_turn",
+              "educator_rating",
+              "annotator_rating",
+              "simulated_learner",
+              "human_role_play",
               "real_user_data"
             ]
           }
@@ -349,6 +357,9 @@
         },
         "size": {
           "type": "string"
+        },
+        "rated_responses": {
+          "type": "boolean"
         }
       }
     },

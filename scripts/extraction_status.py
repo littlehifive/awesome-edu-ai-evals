@@ -28,6 +28,7 @@ def main() -> None:
                       if row.get("decision") == "exclude" and row.get("reason"))
     print("decisions:", dict(decisions))
     print("exclude reasons:", dict(reasons.most_common(12)))
+    print("flagged for review:", sum(1 for rows in logs.values() for row in rows if row.get("needs_review")))
     print("entries:", len(list((ROOT / "entries").glob("*.yaml"))), file=sys.stdout)
 
 

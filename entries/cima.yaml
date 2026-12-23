@@ -1,0 +1,36 @@
+id: cima
+name: CIMA
+kind: benchmark
+year: 2020
+summary: About 5,850 crowdsourced tutor responses to 741 English-to-Italian translation exercises (colored shapes and prepositional phrases, each grounded in an image), with Mechanical Turk workers role-playing students and tutors and three tutor responses per student turn labeled with tutoring actions; next tutor turn generation is scored with BLEU and BERTScore.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2020.bea-1.5/
+  doi: 10.18653/v1/2020.bea-1.5
+  code: https://github.com/kstats/CIMA
+license: CC-BY-2.5
+open_data: open
+geography:
+  item_languages: [English, Italian]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Dialogues were role-played asynchronously by Amazon Mechanical Turk workers; the paper doesn't state where they were based. Conversations are in English about Italian target phrases, and student role-players were required not to know Italian.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [role_play]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 741 exercises (350 Shape, 391 Prepositional Phrase) with 5,850 crowdworker tutor responses (2,970 and 2,880)
+provenance:
+  records: [r_c265443834]
+  extracted: 2026-12-22
+  read_full_text: true
+  confidence: high
+  notes: "Counts from Section 4 (Shape 182 workers, 350 student exercises, 2,970 tutor responses; Prepositional Phrase 255 workers, 391 exercises, 2,880 tutor responses) and Table 2 (action distributions). The 'about 5,850' in the summary is the sum of the two tutor-response counts. Tutor and student actions (hint, open-ended question, correction, confirmation; guess, clarification question, affirmation) were self-assigned by the workers (Table 1), so there are no separate raters and rater_countries is omitted. First-round tutor responses served to students came from a hand-crafted template set (Section 3.3, Figure 2). The generation model in Section 7 uses a 2,296/217/107 utterance split, and BLEU and BERT F1 take the maximum over the three human tutor references (Table 5); an action classifier then checks whether generated turns match the requested action (89.8% accuracy). The released dataset.json marks no split, and the paper doesn't say which subset the split covers. Learner ages or education level are not stated; the exercises are novice Italian vocabulary and grammar. Image stimuli ship in the repo's pictures folder, but the paper's baseline model takes text only. License from the repo README ('Creative Commons 2.5', linked to CC BY 2.5); there is no LICENSE file or Hugging Face copy. Second author Kao is listed at Facebook, with the work done at UC Berkeley."

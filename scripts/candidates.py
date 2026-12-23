@@ -91,7 +91,8 @@ def main() -> None:
                 "id": r["id"], "label": latest[r["id"]]["label"], "reason": latest[r["id"]]["reason"],
                 "title": r["title"], "year": r["year"], "doi": r["doi"], "arxiv_id": r["arxiv_id"],
                 "pmcid": r["pmcid"], "paperclip_id": r["paperclip_id"], "url": r["url"],
-                "hf_ids": r["hf_ids"], "github_repos": r["github_repos"], "venue": r["venue"],
+                "hf_ids": r["hf_ids"], "github_repos": r["github_repos"], "pages": r.get("pages") or [],
+                "tracks": r.get("tracks") or [], "venue": r["venue"],
                 "cited_by": r["cited_by"], "downloads": r["downloads"],
                 # Abstracts for the first few records only; big groups are mostly dataset mirrors.
                 "abstract": (r["abstract"] or "")[:1500] if i < 5 else "",

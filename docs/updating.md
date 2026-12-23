@@ -1,87 +1,95 @@
 # Updating the catalog
 
-What to run when new benchmarks and frameworks appear, and why each step only pays for new work.
+What to run, in order, and why each step only pays for new work.
 
-Every stage that calls a model keeps its "already done" set in a committed file, so a re-run sends only
-new records, candidates, entries or terms. This holds on a fresh checkout too. The gitignored
-`search/raw/` (API responses) and `search/work/` (full records with abstracts, batch inputs and
-results) are caches: losing them costs time and free API calls, never model calls.
+Every stage that calls a model keeps its "already done" set in a committed file, so a re-run sends
+only new records, candidates, entries or terms. This holds on a fresh checkout too. The gitignored
+`search/raw/` (API responses and fetched source text) and `search/work/` (full records with
+abstracts, batch files, bundles) are caches: losing them costs time and free API calls, never model
+calls. Every OpenAI call is recorded in `costs.csv`, and a run projected to pass the cap in
+`scripts/costs.py` stops before it starts (`--allow-over` to override).
 
-Record IDs are content hashes (DOI, arXiv ID, OpenAlex ID, PMC ID, Hugging Face ID, repo, or the
-normalized title), so a record keeps its ID across runs and the indexes below stay valid.
+Record IDs are content hashes (DOI, arXiv ID, OpenAlex ID, PMC ID, Hugging Face ID, repo, page URL,
+or the normalized title), so a record keeps its ID across runs and the indexes below stay valid.
 
 ## Order
 
-1. **Search.** `uv run scripts/search_openalex.py`, `search_paperclip.py`, `search_hf_github.py`,
-   then `search_survey_refs.py`. Queries live in `search/queries.yaml`; `search/log.csv` records
-   each query's date and hit count, replacing the earlier row. Responses are cached in `search/raw/`.
-2. **Dedup.** `uv run scripts/dedup.py` merges every track into one record per work and writes
+1. **Search.** `uv run scripts/search_openalex.py` (`--count` first to check hit counts),
+   `search_arxiv.py` (`--count` too), `search_hf_github.py`, `search_paperclip.py`. Run them one
+   after another: each rewrites `search/log.csv`. paperclip allows 30 searches a day; a run keeps
+   cached searches, skips the rest, and lists what it skipped. Queries live in `search/queries.yaml`; responses are cached in `search/raw/`.
+2. **Grey literature.** Claude agents sweep the organizations and web queries in `search/queries.yaml`
+   (`grey`) as `docs/grey.md` says, writing `search/grey/finds-*.jsonl` and `log-*.jsonl`. Then
+   `uv run scripts/search_grey.py`.
+3. **Dedup.** `uv run scripts/dedup.py` merges every track into one record per work and writes
    `search/records.csv` (committed, no abstracts) and `search/work/records.jsonl` (with abstracts).
-3. **Screening.** `uv run scripts/screen.py submit --stage title_abstract`, `collect`, then
-   `submit --stage strict`, `collect`. Skips every record in `search/screening.csv`, which holds
-   each record's latest label with the stage, model and prompt that produced it. A record with a
-   strict decision is skipped at both stages. A new prompt name in `STAGES` re-screens the records
-   that never reached the strict stage.
-4. **Candidates.** `uv run scripts/candidates.py --round N`, with N one past the last round in
-   `search/candidates.csv`. Records already grouped in an earlier round, per that file, are skipped.
-5. **Extraction.** Agents work the batches in `search/work/rounds/rN/` as `docs/extraction.md`
-   says, logging one decision per candidate in `search/extraction/rN-bXXX.jsonl` and writing
-   `entries/*.yaml` with `provenance.records`. `uv run scripts/extraction_status.py` shows progress.
-6. **Review.** `uv run scripts/review_lists.py` lists the weak entries with no row yet in
-   `search/extraction/review-*.jsonl`; agents follow `docs/review.md`.
-7. **Terms.** `uv run scripts/terms_mcq.py` writes the generated Accuracy term for multiple-choice
-   entries (only files it generated are rewritten). `uv run scripts/pass2_lists.py` lists entries
-   with no `terms/<id>.yaml`; agents follow `docs/pass2.md`.
-8. **Taxonomy.** `uv run scripts/cluster_terms.py` re-clusters every term (embeddings are cached
-   per text, and the step is cheap). Re-clustering renumbers the clusters; after a small addition
-   use `--append`, which adds the new terms and leaves the clusters alone. `uv run scripts/map_terms.py` maps only the terms with no
-   mapping in `taxonomy/constructs.yaml`. Its `mapping_key` records the constructs and model the
-   mappings came from; a change to either, or `--all`, re-maps every term. Review new constructs
-   against `taxonomy/decisions.md` if the clusters shift.
-9. **Cards.** `uv run scripts/build_cards.py fetch`, then `submit` and `collect` (or `run` for
-   minutes instead of hours at twice the price), then `apply`; repeat with `--pass scoring` for
-   the two rating fields. An entry whose card already carries the pass's fields is skipped;
-   `--force` redoes the given IDs. Source bundles are cached in `search/raw/cards/`.
-10. **Signals and related work.** `uv run scripts/fill_signals.py` refreshes citations, downloads
-    and stars for every entry from cached responses. `uv run scripts/build_related.py` rebuilds
-    `data/related.yaml` from the screening decisions.
-11. **Check and build.** `uv run scripts/validate.py`, `build_site.py`, `build_readme.py`,
+4. **Calibrate the first pass.** `uv run scripts/calibration.py sample --set A`; agents label the
+   batches as `docs/calibration.md` says; `calibration.py merge`. Then
+   `uv run scripts/screen.py flex --stage title_abstract --gold --gold-set A` and
+   `screen.py agree --stage title_abstract --gold-set A`. Fix the prompt (and bump its version in
+   `STAGES`) until recall of the labelled entries is high enough; record the decision in the
+   checkpoint report.
+5. **Surveys first.** `screen.py flex --stage title_abstract --title-regex "survey|review|overview|landscape|systematic|scoping|state of"`,
+   then `uv run scripts/search_survey_refs.py` and `dedup.py` again, so survey references join the
+   one screening run.
+6. **First pass.** `screen.py flex --stage title_abstract` (`--dry-run` prints the projected cost).
+7. **Choose the strict model.** `calibration.py sample --set B`; label; merge. Run
+   `screen.py flex --stage strict --gold --gold-set B --model <m>` for each candidate model and
+   compare with `screen.py agree --stage strict --gold-set B --model <m> --vs-model <other>`. Set
+   the chosen model in `STAGES["strict"]` in `scripts/screen.py`.
+8. **Strict pass.** `screen.py flex --stage strict`.
+9. **Spot-check exclusions.** `calibration.py sample --set C`; label; merge. A record labelled an
+   entry here goes to extraction even though screening dropped it.
+10. **Candidates.** `uv run scripts/candidates.py --round N`, with N one past the last round in
+    `search/candidates.csv`. Records already grouped in an earlier round are skipped.
+11. **Source bundles.** `uv run scripts/bundles.py --round N` fetches each candidate's paper text,
+    dataset card, README or page once into `search/raw/` and writes `search/work/bundles/<cid>.md`
+    for the agents. The card step reuses the same cache.
+12. **Extraction.** Agents work the batches in `search/work/rounds/rN/` as `docs/extraction.md`
+    says, logging one decision per candidate in `search/extraction/rN-bXXX.jsonl` and writing
+    `entries/*.yaml`. The first batch or two is a pilot: check every entry, fix the instructions and
+    the schema, then freeze them. `uv run scripts/extraction_status.py` shows progress.
+13. **Review.** `uv run scripts/review_lists.py` lists weak entries and flagged exclusions with no
+    review row yet; agents follow `docs/review.md`.
+14. **Terms.** `uv run scripts/terms_mcq.py` writes the generated Accuracy term for multiple-choice
+    entries. `uv run scripts/pass2_lists.py` lists entries with no `terms/<id>.yaml`; agents follow
+    `docs/pass2.md`.
+15. **Taxonomy.** `uv run scripts/cluster_terms.py` clusters every term (`--append` after a small
+    addition keeps cluster ids stable); proposer and challenger agents follow `docs/taxonomy.md`;
+    `uv run scripts/map_terms.py` maps only unmapped terms.
+16. **Cards.** `uv run scripts/build_cards.py run` writes every card field in one pass on the Flex
+    tier, after review, so dropped entries cost nothing. Entries whose card is filled are skipped.
+17. **Signals and related work.** `uv run scripts/fill_signals.py`, `uv run scripts/build_related.py`.
+18. **Check and build.** `uv run scripts/validate.py`, `build_site.py`, `build_readme.py`,
     `build_skills_data.py`.
 
 ## Adding entries by hand
 
-Some benchmarks never reach the search: a program publishes them on its own website, with no paper,
-dataset card or repository to find. The nine Global Health AI Benchmarks entries were added this way
-on 2026-11-25. No model calls are needed except the term mapping.
+For evaluations the search can't reach. No model calls are needed except the term mapping.
 
 1. **Entry.** Write `entries/<id>.yaml` as `docs/extraction.md` says, with `provenance.records: []`
    and a note saying where the facts came from. Check every link and set `open_data` from what you
-   can reach today, not from what a report plans. Write the `card` block by hand from the source:
-   `build_cards.py` fetches only papers, Hugging Face cards and GitHub READMEs, and it skips an
-   entry whose card is already filled.
+   can reach today. A page-only evaluation is `venue: grey_literature` with `links.report`.
 2. **Terms.** Write `terms/<id>.yaml` as `docs/pass2.md` says.
 3. **Log.** Add one line per entry to `search/extraction/manual-<source>.jsonl` with the entry id
    and the page it came from.
-4. **Constructs.** `uv run scripts/cluster_terms.py --append` adds the new terms to
-   `taxonomy/terms.jsonl` without re-clustering, so the cluster ids cited in `taxonomy/decisions.md`
-   stay valid. Then `uv run scripts/map_terms.py` maps them (a few requests). Read the new mappings
-   and correct any that are wrong in `taxonomy/constructs.yaml`.
-5. **Featured sets.** To list entries together under "Start here" in the README and on the About
-   page, set `featured: true` on each and add the set to `collections` in `data/about.yaml`.
-6. **Check and build.** Step 11 above.
-
-The headline counts treat an entry with no screening record as added by hand.
+4. **Constructs.** `uv run scripts/cluster_terms.py --append`, then `uv run scripts/map_terms.py`.
+5. **Featured sets.** Set `featured: true` and add the set to `collections` in `data/about.yaml`.
+6. **Check and build.** Step 18.
 
 ## Where each stage's state lives
 
 | Stage | Committed (the done-set) | Local cache (gitignored) |
 |---|---|---|
 | Search | `search/queries.yaml`, `search/log.csv` | `search/raw/<track>/`, `search/work/<track>.jsonl` |
+| Grey literature | `search/grey/finds-*.jsonl`, `log-*.jsonl` | `search/work/grey.jsonl` |
 | Dedup | `search/records.csv` | `search/work/records.jsonl` |
-| Screening | `search/screening.csv` | `search/work/screen_results.jsonl`, batch inputs |
+| Calibration | `search/calibration.csv`, `search/calibration/*.jsonl` | `search/work/calibration/` |
+| Screening | `search/screening.csv` (every stage and model) | `search/work/screen_results.jsonl` |
 | Candidates | `search/candidates.csv` | `search/work/rounds/` |
-| Extraction, review | `search/extraction/*.jsonl`, `entries/*.yaml` | |
-| Terms | `terms/*.yaml` | |
-| Taxonomy | `taxonomy/constructs.yaml` (`mappings`, `mapping_key`), `taxonomy/terms.jsonl` | `search/raw/map_terms/`, `search/work/term_embeddings.npz` |
-| Cards | `card` block in `entries/*.yaml` | `search/raw/cards/`, `search/work/cards_results.jsonl` |
-| Signals | `signals` block in `entries/*.yaml` | `search/raw/openalex/`, `search/raw/hf/`, `search/raw/github/` |
+| Bundles | none (cache only) | `search/raw/`, `search/work/bundles/` |
+| Extraction and review | `entries/`, `search/extraction/*.jsonl` | |
+| Terms | `terms/` | |
+| Taxonomy | `taxonomy/` | `search/work/term_embeddings.npz` |
+| Cards | the `card` block in `entries/*.yaml` | `search/raw/` |
+| Spend | `costs.csv` | |

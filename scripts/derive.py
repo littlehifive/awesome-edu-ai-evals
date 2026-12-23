@@ -109,9 +109,9 @@ def source_type(entry: dict) -> str:
     return "report or web page"
 
 
-TRACK_LABELS = {"openalex": "OpenAlex", "paperclip": "paperclip", "survey_refs": "survey references",
+TRACK_LABELS = {"openalex": "OpenAlex", "arxiv": "arXiv", "paperclip": "paperclip", "survey_refs": "survey references",
                 "hf_github": "Hugging Face or GitHub", "grey": "grey literature", "hand": "added by hand"}
-TRACK_ORDER = ["openalex", "paperclip", "survey_refs", "hf_github", "grey"]
+TRACK_ORDER = ["openalex", "arxiv", "paperclip", "survey_refs", "hf_github", "grey"]
 
 
 @lru_cache

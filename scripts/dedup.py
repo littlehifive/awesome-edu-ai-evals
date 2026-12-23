@@ -22,11 +22,11 @@ from collections import defaultdict
 from common import SEARCH, WORK, cached_get, norm_title, read_jsonl, write_jsonl
 from search_openalex import OpenAlex, to_record
 
-TRACK_FILES = ["openalex", "paperclip", "hf_github", "survey_refs", "grey"]
-PAPER_TRACKS = {"openalex", "paperclip", "survey_refs"}
+TRACK_FILES = ["openalex", "arxiv", "paperclip", "hf_github", "survey_refs", "grey"]
+PAPER_TRACKS = {"openalex", "arxiv", "paperclip", "survey_refs"}
 KEY_ORDER = ["doi", "arxiv_id", "openalex_id", "pmcid", "hf_id", "github_repo"]
 CSV_FIELDS = ["id", "title", "year", "doi", "arxiv_id", "openalex_id", "pmcid",
-              "hf_ids", "github_repos", "venue", "type", "tracks", "queries"]
+              "hf_ids", "github_repos", "pages", "venue", "type", "tracks", "queries"]
 
 
 def norm_url(url: str) -> str:
@@ -95,6 +95,8 @@ def merge(group: list[dict]) -> dict:
         "hf_ids": sorted({h["hf_id"] for h in group if h.get("hf_id")}),
         "github_repos": sorted({h["github_repo"] for h in group if h.get("github_repo")}),
         "url": first("url", papers),
+        # Grey-literature pages keep their own URLs, since `url` prefers the paper's.
+        "pages": sorted({h["url"] for h in group if h["track"] == "grey" and h.get("url")}),
         "venue": first("venue", [h for h in papers if h["track"] == "openalex"]) or first("venue"),
         "type": first("type", papers),
         "authors": first("authors"),
@@ -190,7 +192,7 @@ def main() -> None:
         w.writeheader()
         for r in records:
             w.writerow({**r, "hf_ids": ";".join(r["hf_ids"]),
-                        "github_repos": ";".join(r["github_repos"]),
+                        "github_repos": ";".join(r["github_repos"]), "pages": ";".join(r["pages"]),
                         "tracks": ";".join(r["tracks"]), "queries": ";".join(r["queries"])})
 
     no_abs = sum(1 for r in records if not r["abstract"])
