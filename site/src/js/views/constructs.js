@@ -1,6 +1,7 @@
 // Constructs: the shared qualities evaluations judge, in two views. Browse shows the domains
-// as a treemap and a ruled list; Matrix counts entries per construct by where their questions
-// come from (or another column), with the constructs grouped under their domains.
+// as a treemap and a ruled list; Matrix counts entries per construct by where their items
+// come from (or another column), with the constructs grouped under their domains. Until the
+// taxonomy is built, Browse says so and Matrix offers only the rows that don't need it.
 
 import { D, constructName, tally } from "../data.js";
 import { FACETS, ORIGIN_ORDER, lab } from "../labels.js";
@@ -9,6 +10,7 @@ import { $, $$, catalogHref, esc, fmt, setTitle } from "../util.js";
 
 let S;
 
+const hasTaxonomy = () => D.meta.constructs.length > 0;
 const domainsOf = (e) => [...new Set(e.constructs.map((c) => (D.constructs.get(c) || {}).domain).filter(Boolean))];
 
 // ---------- Browse ----------
@@ -67,7 +69,12 @@ async function treemap(box, counts) {
   }
 }
 
+function emptyHtml() {
+  return `<p class="callout" style="margin-top:18px">The constructs haven't been built yet. Once each entry's scoring terms are extracted, clustered and reviewed, the shared constructs and their domains will appear here. Until then, the <a href="#/constructs?view=matrix">matrix</a> counts entries by subject, education level, scoring method and more.</p>`;
+}
+
 function browseHtml(counts) {
+  if (!hasTaxonomy()) return emptyHtml();
   const domTotals = tally(D.entries, domainsOf);
   const max = Math.max(1, ...counts.values());
   return `${chart({
@@ -88,9 +95,10 @@ function browseHtml(counts) {
 
 // ---------- Matrix ----------
 const ROWS = {
-  constructs: { name: "Constructs, by domain", head: "Construct", get: (e) => e.constructs },
-  domains: { name: "Domains", head: "Domain", get: domainsOf },
-  health_areas: { name: "Health area", head: "Health area", get: FACETS.health_areas.get },
+  constructs: { name: "Constructs, by domain", head: "Construct", get: (e) => e.constructs, taxonomy: true },
+  domains: { name: "Domains", head: "Domain", get: domainsOf, taxonomy: true },
+  subjects: { name: "Subject", head: "Subject", get: FACETS.subjects.get },
+  levels: { name: "Education level", head: "Education level", get: FACETS.levels.get, order: FACETS.levels.order },
   methods: { name: "How it's scored", head: "How it's scored", get: FACETS.methods.get },
   users: { name: "Who it's for", head: "Who it's for", get: FACETS.users.get },
   section: { name: "Main focus", head: "Main focus", get: FACETS.section.get },
@@ -99,9 +107,13 @@ const COLS = {
   income: { name: "Income group", get: FACETS.income.get, order: FACETS.income.order },
   origin: { name: "Origin", get: FACETS.origin.get, order: ORIGIN_ORDER },
   regions: { name: "Region", get: FACETS.regions.get },
+  levels: { name: "Education level", get: FACETS.levels.get, order: FACETS.levels.order },
   methods: { name: "How it's scored", get: FACETS.methods.get },
   users: { name: "Who it's for", get: FACETS.users.get },
 };
+// Rows the matrix can offer: the construct rows only once the taxonomy exists.
+const rowOptions = () => Object.fromEntries(Object.entries(ROWS).filter(([, r]) => !r.taxonomy || hasTaxonomy()));
+const defaultRows = () => (hasTaxonomy() ? "constructs" : "subjects");
 function valName(kind, v) {
   if (kind === "constructs") return constructName(v);
   if (kind === "domains") return (D.domains.get(v) || { name: v }).name;
@@ -151,7 +163,8 @@ function renderMatrix() {
       return `<tr class="dom"><th scope="row" class="rl"><button type="button" class="dom-toggle" data-toggle="${d.id}" aria-expanded="${open}"><i class="ph ph-caret-down" aria-hidden="true"></i>${esc(d.name)}</button> <span class="muted small">${members.length} constructs</span></th>${dcells}<td class="all">${fmt(domTotals.get(d.id) || 0)}</td></tr>${open ? members.map((m) => rowHtml(m, "con")).join("") : ""}`;
     }).join("");
   } else {
-    body = [...rowTotals.entries()].sort((a, b) => b[1] - a[1]).map(([r]) => rowHtml(r)).join("");
+    const order = R.order ? R.order.filter((r) => rowTotals.has(r)) : [...rowTotals.entries()].sort((a, b) => b[1] - a[1]).map(([r]) => r);
+    body = order.map((r) => rowHtml(r)).join("");
   }
   $("#heat").innerHTML = `<table class="heat"><thead><tr><th scope="col">${R.head}</th>${cols.map((c) => `<th scope="col">${esc(valName(ck, c))}</th>`).join("")}<th scope="col" style="text-align:right">All entries</th></tr></thead><tbody>${body}</tbody></table>`;
 }
@@ -159,7 +172,7 @@ function renderMatrix() {
 function matrixHtml() {
   const opt = (obj, sel) => Object.entries(obj).map(([k, v]) => `<option value="${k}"${k === sel ? " selected" : ""}>${v.name}</option>`).join("");
   return `<div class="controls">
-      <label>Rows <select id="rows">${opt(ROWS, S.rows)}</select></label>
+      <label>Rows <select id="rows">${opt(rowOptions(), S.rows)}</select></label>
       <label>Columns <select id="cols">${opt(COLS, S.cols)}</select></label>
       <button type="button" class="btn small quiet" id="fold"${S.rows !== "constructs" ? " hidden" : ""}>Collapse all domains</button>
     </div>
@@ -175,13 +188,13 @@ function switchHtml() {
 function render() {
   $("#view").innerHTML = switchHtml() + (S.view === "matrix" ? matrixHtml() : browseHtml(S.counts));
   if (S.view === "matrix") renderMatrix();
-  else { treemap($("#tm"), S.counts); bindToc(S.app); }
+  else if (hasTaxonomy()) { treemap($("#tm"), S.counts); bindToc(S.app); }
   setTitle(S.view === "matrix" ? "Matrix" : "", "Constructs");
 }
 
 function readQuery(query) {
   S.view = query.get("view") === "matrix" ? "matrix" : "browse";
-  S.rows = ROWS[query.get("rows")] ? query.get("rows") : "constructs";
+  S.rows = rowOptions()[query.get("rows")] ? query.get("rows") : defaultRows();
   S.cols = COLS[query.get("cols")] ? query.get("cols") : "income";
 }
 

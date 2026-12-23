@@ -25,6 +25,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 88 questions over 237 textbook chunks
+card:
+  task: Retrieve textbook passages that answer each physics question.
+  items_built: The benchmark contains 88 questions with gold textbook-chunk annotations and a 237-chunk corpus drawn
+    from five NCERT chapters covering motion, light, electricity and magnetic effects. A paraphrased subset tests
+    retrieval under changes in question wording.
+  example: ''
+  scoring: Retrieved passages are evaluated against the gold annotations using recall and precision; faithfulness
+    checks whether retrieved chunks contain the required textbook facts, formulas or definitions.
+  judge: ''
+  scale: Recall, precision and faithfulness for retrieval; percentage accuracy for the generation pilot.
+  validation: ''
+  score_meaning: Higher recall means more of the required textbook material is retrieved, while higher precision
+    means a larger share of retrieved content is relevant. Faithfulness concerns whether the retrieved chunks contain
+    the facts, formulas or definitions needed to answer the question.
+  annotation_process: ''
+  results: Hybrid retrieval performed best, with recall of 0.818 and precision of 0.348, compared with 0.807 and
+    0.341 for FAISS and 0.682 and 0.280 for BM25. In the 40-question Motion-only generation pilot, Llama-3.1-8B
+    achieved 94.9% accuracy closed-book versus 82.5% with RAG grounding.
+  limitations: The generation pilot was small, and the accuracy difference between closed-book and RAG-grounded
+    generation was not statistically significant.
+  sources:
+  - https://github.com/kgrcbit/NCERT-RAG-Eval
+  - https://doi.org/10.1038/s41598-026-71757-y
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5c9366b3d6]
   extracted: 2026-12-23

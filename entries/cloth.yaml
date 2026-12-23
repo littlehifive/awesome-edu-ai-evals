@@ -29,6 +29,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 99,433 questions (76,850 train, 11,067 validation, 11,516 test)
+card:
+  task: Choose the best of four answer options to fill each missing word in an English passage.
+  items_built: English teachers selected words testing vocabulary, grammar or reasoning and supplied three incorrect
+    options; the authors collected these exams from three Chinese websites. Cleaning reduced 20,605 passages and
+    332,755 questions to 7,131 passages and 99,433 questions by removing inconsistent formats, questions requiring
+    pictures or tables, duplicate passages, and questions whose answer-image transcriptions disagreed between two
+    OCR programs.
+  example: She pushed the door open and found nobody there. "I am the __ to arrive." She thought and came to her
+    desk. A. last B. second C. third D. first
+  scoring: The selected option is compared with the exam answer key, and accuracy is the fraction of questions answered
+    correctly. Results are reported for CLOTH overall and separately for its middle-school and high-school subsets.
+  judge: Exact match with the exam answer key.
+  scale: Correct or incorrect per blank; overall accuracy from 0 to 1.
+  validation: ''
+  score_meaning: Each blank has one best answer among four candidates, even when several seem plausible. Higher
+    accuracy means more correct selections; an accuracy of 0.707 means 70.7% of blanks were answered correctly.
+  annotation_process: Model selections are compared automatically with the answer key.
+  results: The best reported model was 1B-LM with three sentences of context, reaching 70.7% accuracy overall. Amazon
+    Mechanical Turk participants given whole passages achieved 85.9% on 3,000 sampled questions.
+  limitations: The authors note that question-type analyses have high variance because of small sample sizes and
+    depend on how carefully crowdworkers identify the context needed to answer each question.
+  sources:
+  - https://arxiv.org/abs/1711.03225
+  - https://huggingface.co/datasets/AndyChiang/cloth
+  extracted: '2026-12-23'
+signals:
+  citations: 138
+  citations_source: OpenAlex
+  hf_downloads: 414
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_78ae77ea1d]
   extracted: '2026-12-23'

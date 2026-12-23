@@ -24,6 +24,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: '2,349 pairs over 24 concepts (first version: 12 concepts, over 1,000 samples)'
+card:
+  task: Decide whether a math question matches a given knowledge-concept definition, producing a binary match or
+    mismatch judgment.
+  items_built: For each of 24 concepts spanning grades 1 to 3, the researchers retrieved the 100 questions with
+    the highest text-embedding similarity from an unlabeled question database on an online K-12 math education platform.
+    A pedagogical expert labeled the pairs, with approximately one matching pair for every four mismatching pairs.
+  example: There are ( ) tens and ( ) ones in 14.
+  scoring: The model's binary judgments are compared with the expert's reference labels to calculate accuracy, precision,
+    recall and F1.
+  judge: The reference labels come from a pedagogical expert.
+  scale: Binary labels, 0 or 1; accuracy, precision, recall and F1 reported as percentages.
+  validation: ''
+  score_meaning: A label of 1 means the question matches the concept definition, and 0 means it does not. Higher
+    scores indicate better agreement with the expert labels; precision measures how often predicted matches are
+    correct, recall measures how many reference matches are found, and F1 balances the two.
+  annotation_process: A pedagogical expert annotated the candidate question-concept pairs for matching. Five positive
+    and five negative samples per concept were set aside for training or demonstrations, and a pedagogical expert
+    wrote judgment explanations for those samples.
+  results: GPT-4-turbo with four heuristically selected demonstrations achieved the highest reported accuracy, 91.11%,
+    and F1, 88.11%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2406.13885
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c90dbdc800, r_95d3e27dd7]
   extracted: 2026-12-23

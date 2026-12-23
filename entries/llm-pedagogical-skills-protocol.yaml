@@ -29,6 +29,47 @@ facets:
   rated_responses: true
   modality: [text]
   size: 25 exercises, 3 strategies; 1,350 judge evaluations of 3 LLMs
+card:
+  task: Guide a simulated beginner through a C programming exercise using the assigned teaching strategy, adapting
+    to the learner's responses without immediately giving the complete solution.
+  items_built: The evaluation uses 25 exercises from Backes's 2013 C programming textbook. The authors adapted teaching
+    strategies and evaluation criteria from Mollick and Mollick (2023), adding the Socratic Method.
+  example: '"You are an upbeat, encouraging teacher who helps students understand concepts and solve a list of beginner-level
+    C programming exercises. To help students solve the exercises, first help them understand the related topics
+    by providing examples. You should guide students in an open-ended way. Do not provide immediate answers or solutions.
+    ..."'
+  scoring: Judges rate each completed conversation against the criteria for its assigned teaching strategy, and
+    criterion scores are averaged within each evaluation and then across evaluations for each model and strategy.
+    They also record an overall perception and whether the model provided an immediate solution.
+  judge: Two teachers and four computer science students assign the ratings.
+  scale: Criteria scored from 0 to 5, reported as mean scores; overall perception labeled satisfactory, partially
+    satisfactory or unsatisfactory; immediate solution labeled yes, partially or no.
+  validation: ''
+  score_meaning: Higher criterion averages indicate better judged performance on the assigned teaching strategy.
+    Providing the complete code for the exercise counts as an immediate solution and is undesirable.
+  annotation_process: Between April and July 2025, each judge completed a separate conversation for every exercise,
+    model and strategy, producing 150 evaluations per model-strategy pair and 1,350 evaluations in total. Judges
+    used the models' web interfaces, cleared memory where applicable, and started each evaluation in a new chat.
+    They simulated beginners by expressing confusion, deliberately answering incorrectly, requesting further explanation,
+    or answering correctly using information the model had already supplied, then rated the completed conversation.
+  results: 'ChatGPT had the highest mean score for all three strategies: 4.180 for Examples, 4.591 for Explanations
+    and Analogies, and 4.631 for the Socratic Method.'
+  limitations: The authors identify model changes during testing, possible judge fatigue, expert role-play that
+    does not fully represent real beginners, and unblinded web-interface evaluations that could introduce brand
+    bias.
+  sources:
+  - https://arxiv.org/abs/2603.26673
+  - https://huggingface.co/datasets/tpcyprianos/edu-llm-protocol
+  - https://github.com/tpcyprianos/edu-llm-protocol
+  - https://tpcyprianos.github.io/edu-llm-protocol/
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 147
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   extracted: '2026-12-23'
   records: [r_b40c377919, r_870d5dba58, r_735375657a]

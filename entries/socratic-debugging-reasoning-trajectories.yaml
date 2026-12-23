@@ -24,6 +24,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 227 triplets; 10 handwritten reasoning trajectories (57 steps); 22,506 LLM-generated trajectory steps from 14 model configurations
+card:
+  task: Given a problem description, buggy Python code, a failed test case and a student misconception, write deductive
+    reasoning steps that contradict the misconception and a Socratic dialogue that guides the student through those
+    steps without giving away the conclusions.
+  items_built: The authors paired solutions and misconceptions from MCMINING, which contains 501 problems, 558 solutions
+    and 40 misconceptions, and used MCINJECT with up to three LLM-judged refinement rounds to produce 250 buggy
+    samples. They removed 17 samples that passed all unit tests and 26 that did not exhibit the misconception, added
+    20 handwritten samples, and used an LLM with code execution to identify a simple failing test case for each
+    retained item.
+  example: 'Failed test case: assert atox(''a'') == ''x'' fails as atox(''a'') == ''a'' Student misconception: The
+    method replace() modifies the string object.'
+  scoring: An LLM judge checks each reasoning trajectory against criteria for logical soundness, step construction,
+    precision and focus, and checks each instructor turn for eliciting the intended inference without stating it
+    directly. Results are the percentages of trajectories passing every criterion, instructor turns passing both
+    turn criteria, and conversations in which every instructor turn passes.
+  judge: Claude Sonnet-4.5 with extended thinking assigns the scores.
+  scale: Binary validity for each trajectory, instructor turn and conversation; aggregate percentages valid.
+  validation: One author independently checked 30 reasoning trajectories, with 10 each from Claude Sonnet-4.5 with
+    reasoning, Gemini 2.5-pro with reasoning and GPT-5 with medium reasoning effort; agreement with the judge was
+    76.7%. Manual evaluation of 88 instructor utterances agreed with the judge on 96.6%.
+  score_meaning: A valid trajectory must meet every reasoning criterion, and a valid instructor turn must prompt
+    the corresponding inference without revealing it; one invalid turn makes the conversation invalid. Higher percentages
+    mean more outputs meet these requirements, rather than demonstrating greater student learning.
+  annotation_process: The judge evaluates generated trajectories and their associated instructor utterances using
+    separate structured criteria. Each instructor utterance is assessed against its corresponding reasoning step.
+  results: GPT-5 with medium reasoning effort achieved the highest trajectory validity at 91.1%. GPT-5 with low
+    reasoning effort achieved the highest conversation validity at 98.7% and the highest valid-turn rate at 99.4%.
+  limitations: The authors report that the judge sometimes misses reasoning that contradicts the student's misconception
+    or misuses technical terminology, and sometimes penalizes useful conversational framing.
+  sources:
+  - https://arxiv.org/abs/2511.00371
+  - https://github.com/taisazero/debugging_rts
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3ac41fb3ed]
   extracted: '2026-12-23'

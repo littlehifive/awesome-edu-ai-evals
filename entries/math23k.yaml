@@ -28,6 +28,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 23,161 problems
+card:
+  task: Solve a Chinese elementary-school math word problem by producing an equation in one unknown and its numerical
+    answer.
+  items_built: The authors crawled over 60,000 problems from online education websites and used rules to extract
+    equations and structured answers from the natural-language solutions, retaining 23,161 problems with 2,187 equation
+    templates. They describe the extraction as having high precision and medium recall, with many problems dropped.
+  example: Dan have 5 pens and 3 pencils, Jessica have 4 more pens and 2 less pencils than him. How many pens and
+    pencils do Jessica have in total?
+  scoring: Calculated answers are compared with the labeled answers to obtain accuracy. The reported result is average
+    accuracy over five-fold cross-validation, with four folds used for training and one for testing in each run.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per problem; average answer accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means more problems receive the correct numerical answer; the equation template
+    need not match the labeled template if it yields the correct solution.
+  annotation_process: Outputs are checked automatically against the structured reference answers.
+  results: The hybrid model with significant number identification achieved the highest Math23K accuracy, 64.7%,
+    compared with 58.1% for the sequence-to-sequence model with significant number identification. On a separate
+    split with no shared equation templates between training and testing, the hybrid model scored 47.7%.
+  limitations: The authors restrict the task to problems solvable with one linear equation in one unknown, leaving
+    equation systems and nonlinear equations for future work.
+  sources:
+  - https://aclanthology.org/D17-1088/
+  - https://github.com/SCNU203/Math23k
+  extracted: '2026-12-23'
+signals:
+  citations: 481
+  citations_source: OpenAlex
+  hf_downloads: 984
+  github_stars: 23
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: "2026-12-23"

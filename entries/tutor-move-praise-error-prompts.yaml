@@ -41,6 +41,44 @@ facets:
   modality:
   - text
   size: 2 tutor moves; validated on 50 transcripts (not released)
+card:
+  task: Read a tutoring transcript, identify whether praise and student math errors occur, and judge whether the
+    tutor praises effort and guides students to correct their own mistakes.
+  items_built: The study used 50 randomly selected audio transcripts of college students tutoring middle school
+    students remotely in mathematics, mostly in one-to-one sessions. Transcripts were restricted to file sizes of
+    2-11 KB to retain enough content-related dialogue while fitting GPT-4 input limits.
+  example: '"So you''re super close... How can we take this and apply what we''ve been doing so far?"'
+  scoring: 'Model classifications are compared with human coding separately for each skill: a transcript earns 2
+    points when both filter and evaluation decisions agree, 1 when only the filter agrees, and 2 when both classify
+    the situation as absent and skip evaluation. Points across 50 transcripts sum to a maximum of 100 per skill.'
+  judge: The reference labels come from two expert researchers.
+  scale: Binary yes/no classifications; 0-2 agreement points per transcript, totaling 0-100 per skill.
+  validation: Human filter agreement was 96% for praise (Cohen's κ = 0.92) and 96% for errors (κ = 0.80); evaluation
+    agreement was 78% for praise quality and 72% for error responses when both raters agreed the situation occurred.
+    Model accuracy estimates used 10,000 bootstrap samples to calculate 95% percentile confidence intervals.
+  score_meaning: Effective praise acknowledges effort and the learning process rather than ability or outcomes;
+    an appropriate error response guides self-correction rather than directly calling attention to the mistake.
+    Higher scores indicate closer agreement with human coding, and 100 means complete agreement across all 50 transcripts
+    for that skill.
+  annotation_process: Both researchers coded each transcript for a filter question and, when applicable, an evaluation
+    question for each skill. A transcript was labeled correct if it contained at least one effective praise statement
+    or appropriate error response, rather than requiring every response to meet the criterion.
+  results: GPT-4 had the highest reported praise detection and evaluation scores, at 98% and 89%; Gemini 1.5 Pro
+    led error detection at 88%, and LearnLM led error-response evaluation at 77%. No model significantly outperformed
+    the others.
+  limitations: Missing video, screenshots and chat messages limited the view of interactions, and transcripts without
+    speaker identification made tutors and students difficult to distinguish.
+  sources:
+  - https://arxiv.org/abs/2506.17410
+  - https://github.com/conradborchers/real-tutor-moves-ectel25
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0b774e6b0f

@@ -39,6 +39,48 @@ facets:
   modality:
   - text
   size: 70,000+ questions; QA split of 21,175 train and 3,107 each dev and test pairs
+card:
+  task: Write a free-form answer to an English-language question about English using its title and HTML body, without
+    external reference material.
+  items_built: The authors collected community-written posts from English Language & Usage and English Language
+    Learners, removed spam, offensive posts and questions containing images, and filtered by user votes to produce
+    71,052 questions in ELQA-large and 20,711 in ELQA-small. ELQA-small supplied 21,175 training pairs and 3,107
+    pairs each for development and testing; two authors checked 250 pairs and found 99.2% of questions answerable
+    and 91.8% of answers acceptable.
+  example: 'What is difference between the following statements: Did you tell your parents yet? Have you told your
+    parents yet? Haven''t you told your parents yet? Are these questions correct? why do we use one over another
+    in some cases? What is the difference in meaning?'
+  scoring: Generated answers are compared with human-written reference answers using BLEU, ROUGE-1, ROUGE-2, ROUGE-L
+    and BERTScore, reported as percentages. Human evaluation averages ratings for well-formedness and correctness/completeness
+    across raters and answers, and also reports average z-scores normalized using each rater's score distribution.
+  judge: Automatic reference-based metrics and six native English speakers who were senior NLP researchers and graduate
+    students assign the scores.
+  scale: Human ratings use integers from 1 to 5 on two criteria, reported as means and mean z-scores; automatic
+    metrics are reported as percentages.
+  validation: ''
+  score_meaning: Higher well-formedness ratings mean more fluent, coherent and structurally sound answers, regardless
+    of whether they answer the question; higher correctness/completeness ratings mean more valid and complete responses,
+    ignoring formatting and style. Higher automatic scores indicate greater similarity to the reference answers.
+  annotation_process: For 75 questions, evaluators rated 375 answers comprising a top-rated human answer, a low-rated
+    human answer and outputs from three models. Each question and its five answers received ratings from at least
+    two evaluators, with answer sources hidden and answer order randomized; annotation took about 90 minutes on
+    average.
+  results: Few-shot GPT-3, using text-davinci-003, led ROUGE-1/2/L and BERTScore with 31.2/8.5/20.3 and 85.7, while
+    GPT-3 fine-tuned on 1,000 samples led BLEU with 11.8. Few-shot GPT-3 averaged 4.84/5 for well-formedness and
+    3.70/5 for correctness/completeness, compared with 4.83 and 4.49 for top-rated human answers.
+  limitations: The authors identify English-only coverage, demographic biases, web exposure that complicates attributing
+    correct answers to reasoning, and automatic metrics that poorly capture valid free-form explanations as limitations.
+  sources:
+  - https://arxiv.org/abs/2205.00395
+  - https://github.com/shabnam-b/ELQA
+  extracted: '2026-12-23'
+signals:
+  citations: 21
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e0fe8d2f85

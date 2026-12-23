@@ -46,6 +46,40 @@ facets:
   - text
   - image
   size: 14,541 problems (4,998 calculation, 9,543 proving; proving split 6,675 train, 1,421 validation, 1,447 test)
+card:
+  task: Use a geometry problem's text and diagram to generate a calculation program or a multi-step proof sequence
+    containing reasons and mathematical expressions.
+  items_built: Five trained college students translated the GeoQA calculation problems from Chinese into English,
+    retaining their annotated solution programs. The authors crawled high-school textbook proving problems from
+    IXL, and trained workers checked that each had a complete diagram and a clear proof.
+  example: ''
+  scoring: Calculation performance is the percentage of problems solved correctly, reported overall and separately
+    for angle and length problems. Proof performance is the percentage of problems whose reference proof appears
+    among the top 1 or top 10 generated proof sequences, reported overall and across five geometry topics.
+  judge: Automatic comparison with reference answers and proof sequences assigns the scores.
+  scale: Calculation accuracy and proof top-1 and top-10 accuracy, reported as percentages.
+  validation: ''
+  score_meaning: Higher percentages mean more problems meet the correctness criterion; a proof top-10 accuracy of
+    56.4% means the reference proof appears among the model's ten highest-ranked sequences for 56.4% of problems.
+    A different valid proof can fail to match the reference.
+  annotation_process: Generated calculation answers and proof sequences are compared automatically with the corresponding
+    references.
+  results: 'Geoformer + Pretraining achieved the best reported results: 62.5% calculation accuracy, 51.3% proof
+    top-1 accuracy and 56.4% proof top-10 accuracy.'
+  limitations: The authors state that accuracy remains insufficient for real-world use and that heavy manual collection
+    and annotation limit the range and difficulty of geometry problems, restricting models' ability to handle more
+    sophisticated cases.
+  sources:
+  - https://arxiv.org/abs/2212.02746
+  - https://github.com/chen-judge/UniGeo
+  extracted: '2026-12-23'
+signals:
+  citations: 241
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 34
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

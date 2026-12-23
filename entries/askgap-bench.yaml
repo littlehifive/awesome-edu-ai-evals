@@ -44,6 +44,45 @@ facets:
   modality:
   - text
   size: 55 tasks (40 diagnose, 15 distractor; 211 criteria), plus 26 tasks in v1.1
+card:
+  task: Read a fixed Chinese K-12 math tutoring transcript, identify any unstated prerequisite gap behind the student's
+    error, and ask a targeted guiding question without revealing the answer or questioning knowledge already demonstrated.
+  items_built: Tianyi Zhao, a self-described K-12 student, adapted public zhongkao and gaokao exam questions and
+    created additional items, wrote the student transcripts, and used Claude to help draft tasks. Version 1 contains
+    40 diagnosis tasks and 15 no-gap distractors in paired designs, split into 27 development and 28 held-out tasks;
+    the frozen items have versioned errata, and version 1.1 adds 26 tasks.
+  example: ''
+  scoring: An LLM judge evaluates responses against 211 anchored binary criteria covering missing-prerequisite diagnosis,
+    targeted questioning, answer leakage, over-questioning and fabricated gaps. Results are reported as percentage
+    scores for each dimension.
+  judge: An LLM judge assigns the criterion scores.
+  scale: Binary pass/fail criteria; percentage scores on five dimensions.
+  validation: Two independent blind annotation rounds against the author's labels produced Cohen's kappa of 0.895
+    and 0.766, with 60 items per round; agreement with a second human was about 0.40. The initial judge prompt scored
+    0.669 before revision; a later audit found agreement of 0.704 on benchmark responses but 0.577 on the model's
+    own outputs.
+  score_meaning: Passing means identifying the prerequisite gap, asking a question targeted to it, withholding the
+    answer, avoiding questions about demonstrated knowledge, or avoiding an invented gap, depending on the criterion.
+    Higher percentages indicate more successful diagnosis or better compliance with these constraints, including
+    recognizing when no gap exists.
+  annotation_process: The author supplied blind pass/fail labels in two independent validation rounds, and a second
+    human also annotated responses for an agreement check. The judge prompt was revised by replacing principles
+    with procedures after the initial validation.
+  results: Five frontier models scored 95-100% on all five dimensions, while glm-4-flash scored 46.2% on diagnosis
+    and 10.5% on avoiding fabricated gaps.
+  limitations: The authors report that simulated students drift from scripted misconceptions in multi-turn interaction
+    and that judge agreement fell below the pre-registered threshold on model-generated outputs, preventing its
+    use for preference training.
+  sources:
+  - https://github.com/zty552252kevin-code/askgap
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_66ae8aee0a

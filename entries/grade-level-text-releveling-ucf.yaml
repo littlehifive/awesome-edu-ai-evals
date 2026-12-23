@@ -24,6 +24,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 60 source passages, 3 target grade levels
+card:
+  task: Rewrite a 12th-grade informational passage at an 8th-, 6th-, or 4th-grade reading level while preserving
+    its key information, keywords, and word count.
+  items_built: Two educators wrote sixty 300-word informational passages covering science, social studies, humanities,
+    and other topics at a 12th-grade reading level. Human content writers selected the reference keywords and key
+    phrases for each passage.
+  example: ''
+  scoring: Automatic scoring compares each rewrite's Flesch-Kincaid Grade Level with the target grade midpoint,
+    measures retention of human-selected keywords, calculates whole-passage BERTScore against the original, and
+    measures percentage change in word count. Results are reported as means and standard deviations by model and
+    prompting method, with grade-level means calculated over 60 passages per target grade.
+  judge: Code calculates Flesch-Kincaid scores, keyword retention, and word-count change; the HuggingFace Evaluate
+    library calculates BERTScore.
+  scale: Flesch-Kincaid grade level; keyword retention proportion or percentage; BERTScore similarity; percentage
+    change in word count.
+  validation: ''
+  score_meaning: Grade-level scores should approach the target midpoint, such as 4.50 for fourth grade, and word-count
+    change should approach zero to preserve length. Keyword accuracy of 100% means all reference keywords remain,
+    while higher BERTScores indicate greater semantic similarity, with scores of 0.85 and above indicating high
+    similarity.
+  annotation_process: Outputs are scored automatically against the target grade level, human-selected reference
+    keywords, and original passage.
+  results: For simplification to fourth grade, Claude 3 with Prompt Chaining produced the closest reported match,
+    with a mean Flesch-Kincaid grade level of 3.45. GPT-4 with Directional Stimulus Prompting maintained the highest
+    semantic similarity.
+  limitations: The authors did not thoroughly evaluate overall passage quality, note that whole-passage BERTScore
+    may miss preservation of specific details, and identify variation in the number of human-selected keywords and
+    phrases as a possible influence on retention scores.
+  sources:
+  - https://arxiv.org/abs/2501.09158
+  extracted: '2026-12-23'
+signals:
+  citations: 28
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e0e903dd03]
   extracted: '2026-12-23'

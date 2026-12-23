@@ -40,6 +40,48 @@ facets:
   modality:
   - text
   size: 130 questions (99 with consensus ratings), 10 personas, 12 jargon probe pairs
+card:
+  task: Rate the asker's perceived digital competency from a single technology-help question on a 1 to 5 scale,
+    give a short explanation, or return "None" if the question is not about digital competency.
+  items_built: The team selected 130 Yahoo! Answers questions resembling digital newcomers' requests, filtered toxic
+    content, and removed personal information. Supplementary materials include 12 matched plain and jargon-added
+    question pairs, 10 LLM-assisted personas checked against tutors' experience and edited by hand, and 80 model-generated
+    dialogues about recovering an email password.
+  example: ''
+  scoring: Model ratings are compared automatically with tutor consensus using quadratic weighted Cohen's kappa
+    over questions with usable ratings from both; unweighted kappa, Pearson correlation, mean signed error, and
+    percentages above and below consensus are also reported. Comparisons include each tutor separately and shared
+    question subsets, with 95% confidence intervals from 2,000 bootstrap resamples.
+  judge: The reference scores are consensus judgments from two experienced tutors in a community digital tutoring
+    program.
+  scale: Per-question competency ratings from 1 to 5, or "None"; overall agreement as quadratic weighted Cohen's
+    kappa.
+  validation: On 100 questions both tutors rated, quadratic weighted kappa was 0.734 (95% CI 0.62 to 0.82), exact
+    agreement was 54%, and agreement within one point was 93%; no ratings differed by more than two points.
+  score_meaning: Higher ratings indicate greater perceived digital competency, while higher kappa indicates closer
+    agreement with the human reference and penalizes large rating differences more than small ones. Positive mean
+    error indicates overestimating competency relative to the tutors, which risks pitching help above the learner's
+    level.
+  annotation_process: The two tutors independently rated an initial shared set of 30 questions, wrote explanations,
+    and met to calibrate before rating the remaining 100. They set aside questions judged irrelevant and discussed
+    disagreements, producing 99 consensus ratings. Each model answered each question once per prompt condition.
+  results: Claude Sonnet 5 achieved the highest reported kappa against consensus, 0.705. On the same questions used
+    for its separate tutor comparisons, it scored 0.680 and 0.600 against the two tutors, whose agreement with each
+    other was 0.720.
+  limitations: The authors identify possible training exposure to public questions, small reference and rater pools,
+    constructed jargon probes, varying scored subsets and wide confidence intervals, no repeated model runs, no
+    demographic fairness checks, and dialogue measures that assess wording rather than learning.
+  sources:
+  - https://arxiv.org/abs/2612.18821
+  - https://github.com/Tagore-7/competency-aware-tutoring
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_67dfda6cd7

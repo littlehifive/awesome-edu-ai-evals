@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 4,440 entries (about 1,440-2,157 original pairs plus augmentations); 150 test problems
+card:
+  task: Solve a geometry problem using its question and diagram, giving a numerical answer or proof with step-by-step
+    reasoning.
+  items_built: Human experts extracted diagram-based problems and textbook solutions from Indian school textbooks
+    and past examination papers using Mathpix; the abstract counts 2,157 originals augmented to 5,340 problems,
+    while the limitations section counts 1,438 originals and 4,440 augmented entries. Gemini Pro Vision generated
+    two new question-answer pairs per original diagram-question pair and diagram descriptions, and Gemini Pro regenerated
+    structured solutions; evaluation used 150 high-school geometry problems.
+  example: ''
+  scoring: Gemini Pro extracts final answers from the reference and predicted solutions, labels their match Yes
+    or No, and uses a majority vote over three runs to calculate Top-1 accuracy across problems. A separate evaluation
+    scores intermediate steps for mathematical correctness, while diagram captions are compared with subject-matter
+    experts' captions using Jaccard index and cosine similarity.
+  judge: Gemini Pro assigns final-answer and step-correctness scores.
+  scale: 'Final answers: Yes or No, reported as Top-1 accuracy (%); intermediate steps: 0 or 1; captions: Jaccard
+    index and cosine similarity.'
+  validation: ''
+  score_meaning: Top-1 accuracy is the percentage of problems whose first generated solution has a final answer
+    judged to match the reference answer, with higher values indicating more correct answers. Each intermediate
+    step receives 1 for correct or 0 for incorrect.
+  annotation_process: Final-answer grading uses separate extraction and comparison prompts, repeated three times
+    with majority voting. For step grading, Gemini Pro first extracts key steps using a predefined problem-specific
+    template with adaptive extraction, then evaluates them with access to the original question, diagram and reference
+    answer.
+  results: GPT-4 led the zero-shot comparison with 60% accuracy on GPSM4K; the main test-set discussion reports
+    GPT-4 at 56.66%, ahead of Gemini at 35.33%.
+  limitations: The authors identify the dataset's small size relative to PGPS9K and Geo170K as a constraint on training
+    models that generalize to a broader range of geometry problems.
+  sources:
+  - https://arxiv.org/abs/2412.00846
+  - https://github.com/atharvamarathe/GeoVQA
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9c08fb281d, r_96d70c294c]
   extracted: 2026-12-23

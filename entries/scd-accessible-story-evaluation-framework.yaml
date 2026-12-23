@@ -38,6 +38,36 @@ facets:
   modality:
   - text
   size: 3 dimensions; 8 human-written baseline stories
+card:
+  task: Write a short, accessible story for a reading comprehension assessment for students with significant cognitive
+    disabilities.
+  items_built: The framework was applied in an 8-fold cross-validation study of 120 GPT-4o stories generated through
+    one-shot prompting with human-written exemplars, using 7 expert-written stories as the comparison baseline.
+  example: ''
+  scoring: Generated stories were evaluated on simplicity, fluency and coherence, and thematic adherence, with readability
+    and adjacent-sentence similarity results reported as the share falling within the expert-written baseline range.
+  judge: ''
+  scale: Percentage of generated stories within the human baseline range for readability metrics and adjacent-sentence
+    similarity.
+  validation: ''
+  score_meaning: A higher percentage means more generated stories fall within the range observed in expert-written
+    stories on that metric.
+  annotation_process: ''
+  results: Approximately two-thirds of GPT-4o stories fell within the human baseline range for readability metrics,
+    but only 5% did so for adjacent-sentence similarity, consistently across all folds. Thematic adherence was moderate,
+    with adequate diversity across stories.
+  limitations: The authors describe the study as preliminary and state that human expert review remains essential
+    to ensure coherence, testability, and alignment with quality standards for high-stakes alternate assessments.
+  sources:
+  - https://doi.org/10.63317/3b9f4txwp2n2
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c626d3277e

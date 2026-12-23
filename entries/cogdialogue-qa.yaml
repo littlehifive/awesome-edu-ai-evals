@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 23,209 teacher-student turns (90/10 train/test split)
+card:
+  task: Write a Chinese tutor reply to a teacher question and a simulated student's answer, assessing the student's
+    understanding and guiding further learning.
+  items_built: GPT-4o generated 23,209 teacher-student interaction turns from CogNet-KG, which builds on expert-labeled
+    K-12 knowledge points and learning objectives from the SLP dataset. Generation rules linked three simulated
+    mastery levels to knowledge-graph relations that determined the next teaching step; 90% of the turns were used
+    for training and 10% for testing.
+  example: '"So the question is: if the rational number -5 corresponds to point P on the number axis, which rational
+    number is its opposite? How to express its absolute value?"'
+  scoring: Generated replies are compared with the dataset's expected teacher-tutoring replies using ROUGE-1, ROUGE-2,
+    ROUGE-L and BLEU-4. GPT-4o also scores replies separately on nine expert-defined tutoring dimensions.
+  judge: GPT-4o assigns tutoring rubric scores, and automatic metrics measure overlap with reference replies.
+  scale: Nine dimensions scored from 1 to 5; separate reported dimension scores, ROUGE-1, ROUGE-2, ROUGE-L and BLEU-4.
+  validation: Four experts with relevant educational backgrounds rated 100 randomly selected test samples to check
+    GPT-4o's evaluations; reported intraclass correlation coefficients ranged from 0.61 to 0.81.
+  score_meaning: Higher values indicate better performance on every metric, with overlap metrics measuring similarity
+    to reference replies rather than teaching quality. Rubric scores progress from absent or seriously inadequate
+    support at 1, through basic support at 3, to precise, structured and individually responsive support at 5.
+  annotation_process: Each model received only the teacher question and student answer, with explicit knowledge-graph
+    information hidden and generated replies limited to 128 tokens. Reference-based metrics were computed automatically,
+    and GPT-4o applied the tutoring rubric.
+  results: CogTutor-LM was reported as the best-performing model overall, with ROUGE-1 of 41.93, ROUGE-2 of 15.34,
+    ROUGE-L of 32.69 and BLEU-4 of 9.45. Its rubric scores ranged from 2.61 for personalization to 3.85 for expression.
+  limitations: The authors state that applicability to humanities subjects remains unverified and that improvements
+    in diagnosis and motivation are relatively small.
+  sources:
+  - https://aclanthology.org/2026.findings-acl.639/
+  - https://github.com/KCAIED/CogNet-KG
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7122eb78ac]
   extracted: 2026-12-23

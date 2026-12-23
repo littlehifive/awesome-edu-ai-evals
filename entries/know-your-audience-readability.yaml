@@ -26,6 +26,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: "100 questions; 33,600 prompt-response pairs from five models"
+card:
+  task: Answer a science question for a specified age group, education level or explanation difficulty.
+  items_built: The authors repeatedly asked ChatGPT to "Generate 100 questions about science", reviewed the questions
+    for uniqueness and diversity, removed duplicates and selected 100 to balance fields such as math, physics, biology
+    and chemistry. They manually designed prompt templates for the audience categories.
+  example: Answer this question for an 11-year-old, how do we measure the strength of earthquakes?
+  scoring: Automatic Flesch-Kincaid metrics use word, sentence and syllable counts to measure response readability
+    and compare it with the recommended range for the requested audience. The reported performance is the percentage
+    of responses whose average FKRE falls within each target range, averaged across targets for the overall score.
+  judge: Automatic Flesch-Kincaid readability formulas assign the scores.
+  scale: FKRE reading ease on a 1-100 scale and FKGL in US grade levels; final performance is the percentage within
+    the target FKRE range.
+  validation: A separate fine-tuned BERT classifier tested whether audience differences were detectable beyond readability
+    features, achieving F1 of 0.95 for kids versus adults but below 0.05 for fine-grained age and education groups.
+  score_meaning: Higher FKRE means easier reading, while FKGL indicates the US grade level required to understand
+    the passage; difficulty categories use FKRE ranges of 71-100 for easy, 60-70 for medium and 0-59 for hard. A
+    higher within-range percentage means more answers match the requested audience's recommended readability, not
+    that the answers are more accurate or educationally effective.
+  annotation_process: The models generated answers in four runs at different times to reduce output variability,
+    and automatic readability scores were compared with the target ranges.
+  results: GPT3 had the highest overall within-range percentage at 15.70%, followed by Bigscience-T0 at 14.75%,
+    ChatGPT at 14.65% and flan-T5-xxl at 14.60%.
+  limitations: The authors state that surface-based readability metrics can misjudge suitable responses, do not
+    assess broader learning factors such as pedagogical style or individual tailoring, and require adaptation beyond
+    English and the US education system.
+  sources:
+  - https://arxiv.org/abs/2312.02065
+  extracted: '2026-12-23'
+signals:
+  citations: 42
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_629e973238]
   extracted: 2026-12-23

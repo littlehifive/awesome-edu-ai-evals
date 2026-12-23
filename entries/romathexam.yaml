@@ -41,6 +41,40 @@ facets:
   modality:
   - text
   size: 10,592 problems in 600+ exam sets
+card:
+  task: Write a solution to a Romanian high-school mathematics exam problem.
+  items_built: The authors digitized documents from Sorin Borodi's historical collections and Pro-Matematica repositories
+    using Mathpix OCR, then used GPT-5-mini to segment problems and align available marking schemes. A mathematics
+    teacher and 20 volunteers aged 18-19 from a 12th-grade M1 cohort checked rendered items for errors, which the
+    authors corrected.
+  example: Rezolvați în mulțimea numerelor reale ecuația \sqrt{2-x} = \sqrt{x^2+x-1}.
+  scoring: Output Token Complexity counts the tokens in each generated solution, rather than checking its correctness
+    against a marking scheme. The analysis reports mean tokens per problem, total tokens per exam and yearly averages
+    of exam totals.
+  judge: Token usage counts provide the complexity scores; no correctness grader is used.
+  scale: Output tokens per solution; mean tokens per problem and total tokens per exam.
+  validation: Complexity trends from GPT-5-mini, DeepSeek-R1-0528 and Qwen3-235B-Thinking showed cross-model correlation
+    r > 0.72 on Summer and Simulation sessions from 2010-2025.
+  score_meaning: Higher token counts represent longer generated solution paths and are interpreted as greater intrinsic
+    mathematical complexity, not better model performance. The counts are a difficulty proxy rather than a measure
+    of student success.
+  annotation_process: GPT-5-mini generated solutions for all 10,592 problems under a minimal instruction to solve
+    mathematics problems. DeepSeek-R1-0528 and Qwen3-235B-Thinking generated solutions for the 2010-2025 Summer
+    and Simulation subset to check consistency across models.
+  results: ''
+  limitations: The authors state that token-based complexity is protocol-dependent rather than a human psychometric
+    difficulty estimate and can vary with model architecture and generation settings.
+  sources:
+  - https://arxiv.org/abs/2604.16392
+  - https://huggingface.co/datasets/RoMathExam/RoMathExam
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 61
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_92ae6a2fbd

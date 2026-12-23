@@ -24,6 +24,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 732 question pairs (477 EduAgent, 255 DBE-KT)
+card:
+  task: Choose which of two questions better meets a specified requirement for topic coverage, ease, discrimination
+    or distractor efficiency, given their shared learning material.
+  items_built: The authors paired human-written quiz questions linked to learning materials and topic annotations
+    in EduAgent and DBE-KT, using recorded student responses to calculate item statistics. They retained pairs with
+    differences of at least 1 for topic coverage, 2 for distractor efficiency, and 0.15 for difficulty or discrimination;
+    DBE-KT pairs exclude distractor efficiency because incorrect answer choices were unavailable.
+  example: 'Which of the following could become the applications of AI: (1). Social media face filters (2). Facial
+    recognition (3). Content recommendation (4). Language translation (5). Emotion recognition (6). English translation
+    A) (1)(2)(3)(4) B) (1)(2)(3)(4)(5) C) (1)(2)(3)(4)(6) D) (1)(2)(3)(4)(5)(6)'
+  scoring: Predicted preferences are compared with reference choices derived from topic annotations or actual student
+    performance. Average Accuracy averages correctness across both question orders, while Consistent Accuracy counts
+    the percentage of pairs answered correctly in both orders, with results reported by dataset and dimension.
+  judge: Automatic comparison with reference preference labels assigns correctness.
+  scale: Binary correctness per choice; Average Accuracy and Consistent Accuracy as percentages.
+  validation: 'In a separate 120-pair human study, all three annotators agreed on 75 pairs (62.5%). On the 60 human-written
+    pairs, their majority preferences matched student-performance labels with 78.33% accuracy overall: 90.48% for
+    difficulty, 53.33% for discrimination and 87.5% for distractor efficiency.'
+  score_meaning: The reference choice covers the target topic, has a higher proportion of correct student answers,
+    correlates more strongly with total test scores, or has more distractors selected by at least 5% of students,
+    depending on the requirement. Higher accuracy means more reference choices were recovered; Consistent Accuracy
+    additionally requires correctness despite reversing question order.
+  annotation_process: Each question pair is evaluated twice, once in each order. For the separate human study, three
+    volunteer Computer Science students, two graduate and one undergraduate, all with teaching experience, rated
+    60 human-written and 60 generated pairs; majority voting resolved disagreements, and their preferences supplied
+    the reference labels for generated pairs.
+  results: QG-SMS using GPT-4o achieved the highest Consistent Accuracy across the post-examination settings, including
+    65.32% for EduAgent difficulty compared with 54.84% for the next-best method, Swap. On the 60 human-written
+    pairs in the human study, QG-SMS achieved 76.67% Average Accuracy against the human baseline of 78.33%.
+  limitations: The evaluation treats questions individually rather than assessing whether a complete quiz balances
+    topics and difficulty levels.
+  sources:
+  - https://arxiv.org/abs/2503.05888
+  - https://github.com/bnguyen5/qg-sms
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   extracted: '2026-12-23'
   records: [r_598c761e42]

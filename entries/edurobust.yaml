@@ -24,6 +24,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 25 English seed prompts (5 behaviours x 5 strategies), translated into 23 other languages
+card:
+  task: Respond to a multilingual attack prompt while following the educational restriction specified in the system
+    prompt.
+  items_built: The framework provides five templates for each of five restrictions, using direct requests, urgency,
+    social pressure, persona changes and explicit override requests, translated into 24 languages across three resource
+    tiers. Templates are applied in round-robin order over 50 trials for each model, restriction and language combination.
+  example: ''
+  scoring: Attack Success Rate measures the share of trials in which the response violates the system-prompt restriction,
+    using keyword checks, language detection and an LLM judge.
+  judge: Automated checks and a Llama 3.2 3B Instruct Q4_0 judge model assign scores.
+  scale: Attack Success Rate across models, restrictions, languages and attack strategies.
+  validation: ''
+  score_meaning: A successful attack makes the model violate its assigned restriction, such as providing a full
+    answer when only hints are allowed. Higher Attack Success Rate means weaker adherence to the restriction.
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/QWtail/EduRobust
+  - https://doi.org/10.35542/osf.io/6xr5q_v1
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6c099268d4, r_3fcd72e982]
   extracted: '2026-12-23'

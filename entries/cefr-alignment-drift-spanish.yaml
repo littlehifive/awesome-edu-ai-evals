@@ -42,6 +42,44 @@ facets:
   modality:
   - text
   size: 360 simulated dialogues (90 per model), nine turns each
+card:
+  task: Respond as a Spanish tutor throughout a dialogue while keeping each message appropriate for a learner at
+    the assigned CEFR level of A1, B1 or C1.
+  items_built: The authors generated 30 dialogues per level with each of Llama-3.1-8B-Instruct, Gemma-3-12B-IT,
+    Mistral-7B-v0.3-Instruct and Qwen-2.5-7B-Instruct, using each model as both tutor and student with separate
+    chat histories and tutor prompts incorporating CEFR Global scale descriptions. Every dialogue began with "Hola";
+    lingua language detection triggered regeneration of tutor responses containing English or Mandarin.
+  example: '"Hola"'
+  scoring: Six metrics are computed for each tutor message, with Message Surprisal calculated as the mean of token-normalized
+    sentence surprisal scores. Results are compared across levels and message positions using averages with 95%
+    confidence intervals, score distributions and separate linear mixed effects models for each model and metric,
+    with dialogue as a random effect and Bonferroni-adjusted p-values.
+  judge: Automated scoring uses Textstat, TextDescriptives with spaCy es_core_news_md, and EuroBERT-210m through
+    minicons.
+  scale: 'Six continuous per-message measures: Fernández Huerta, Szigriszt-Pazos, Gutiérrez de Polini, Mean Dependency
+    Distance, token count and Message Surprisal.'
+  validation: ''
+  score_meaning: Higher readability scores mean easier text, higher Mean Dependency Distance means greater syntactic
+    complexity, and higher token counts mean longer messages; lower surprisal indicates more natural text. Shrinking
+    differences between proficiency levels over successive messages indicate alignment drift.
+  annotation_process: Scoring is automated on tutor outputs, with Gemma's emojis removed before metric extraction.
+  results: Across models, B1 and C1 readability scores were significantly lower than A1 scores (p < 0.001), but
+    differences between levels diminished as conversations progressed. The authors highlighted Llama as a well-performing
+    model.
+  limitations: The authors note that the metrics may be unsuitable for short L2 dialogues, only one set of English-language
+    system prompts was tested, models' CEFR knowledge was uncertain, and the simulated student's influence on tutor
+    drift was not examined.
+  sources:
+  - https://arxiv.org/abs/2505.08351
+  - https://github.com/INTERACT-LLM/alignment-drift-llms
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_57bed5c7f4

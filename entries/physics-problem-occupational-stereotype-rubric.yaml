@@ -24,6 +24,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 variables; 600 problems across 6 occupations
+card:
+  task: Generate an introductory physics problem featuring a specified occupational persona.
+  items_built: The rubric was developed for reviewing narrative framing in AI-generated physics problems, with variables
+    selected from physics education research on student identity and belonging. It was applied to unedited outputs
+    from Grok 4, GPT-5.2, Claude Sonnet 4.6 and Gemini 3 Flash, with 25 problems per model for each of six occupations,
+    totaling 600 problems.
+  example: ''
+  scoring: Each problem receives a code for each variable based on its narrative framing rather than its mathematical
+    content. Counts and distributions are reported by occupation and generating model, with chi-square and Fisher's
+    exact tests used to assess occupational differences.
+  judge: Bilas Paul, the study's sole author and a physics instructor, assigned the codes.
+  scale: Five-level hazard presence scale; six hazard-type categories; agency, cognitive-role and object-relation
+    codes; category counts by occupation and model.
+  validation: ''
+  score_meaning: Hazard presence ranges from no hazard to severe physical risk, with nonzero codes requiring explicit
+    potential harm; hazard-type numbers identify categories rather than increasing severity. Passive agency means
+    the persona does not initiate the action, analytical framing requires explicit thinking by the persona, passive
+    accident means receiving harm, and ownership requires possessive language.
+  annotation_process: The author used an iteratively refined rubric and coded each problem once per variable. Coding
+    relied solely on how the scenario was described, not on the physics topic.
+  results: Across models, hazardous scenarios appeared in 53 of 100 Migrant Worker problems and 8 of 100 High School
+    Teacher problems. Explicit ownership appeared in 18 CEO problems and only 1 of the other 500 problems.
+  limitations: The author identified the absence of an independent inter-rater reliability assessment and the restriction
+    to model versions from early 2026 as limitations.
+  sources:
+  - https://arxiv.org/abs/2605.19161
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_171dbe61b7]
   extracted: 2026-12-23

@@ -25,6 +25,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,840 riddles; 156 from 2019 used in the reported evaluation
+card:
+  task: Give a number, word or short phrase that solves a science or mathematics riddle, either using all clues
+    at once or deciding when to answer as more clue text arrives.
+  items_built: The authors collected 1,840 riddles from competition videos on YouTube and digital question-and-answer
+    PDFs obtained through a participating high school. They converted the PDFs with Mathpix, manually checked every
+    converted document against the original, corrected transcription and formatting errors, and created alternative
+    acceptable answers.
+  example: '"I am a quadrilateral. My diagonals bisect the vertex angles. My diagonals are perpendicular. My diagonals
+    bisect each other. My diagonals are congruent." Answer: Square.'
+  scoring: Exact Match checks whether the generated answer equals an accepted reference answer, while Fuzzy Match
+    checks whether either answer is a substring of the other; accuracy is the percentage of riddles matched. The
+    real-time proxy also sums points based on the clue at which a correct answer is given and reports the average
+    clue number for correct answers.
+  judge: Automatic exact and substring matching against the answer key and manually prepared answer variants assigns
+    correctness.
+  scale: Binary correctness per riddle; EM and FM accuracy percentages, total quiz points, and average clue number
+    for correct answers.
+  validation: ''
+  score_meaning: Higher accuracy means more answers match the accepted terms, with FM allowing partial string matches
+    rather than requiring equality. A correct answer earns 5 points on the first clue, 4 on the second, and 3 on
+    any later clue, so higher point totals reward both correctness and earlier answers.
+  annotation_process: Clue texts and answers were lowercased, with punctuation and articles removed and whitespace
+    normalized, for automatic comparison with the reference answers. In the real-time proxy, models received cumulative
+    seven-word chunks until they reported 'sure' or reached the final chunk, when their answer was accepted regardless
+    of confidence. The authors watched contest recordings to record which school answered each riddle and at which
+    clue for the retrospective student baseline.
+  results: On 156 riddles from 2019, GPT-5.4 with high reasoning achieved the best offline EM accuracy of 86.54%.
+    It also led the real-time proxy with 75.64% EM and 366 points, compared with the best student teams' 78.21%
+    EM and 377 points.
+  limitations: The authors identify evaluation on only one year because of limited metadata and compute, a proxy
+    rather than live-audio evaluation, and possible contamination from publicly available YouTube questions that
+    they did not assess.
+  sources:
+  - https://arxiv.org/abs/2605.07051
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_81584e41c4]
   extracted: 2026-12-23

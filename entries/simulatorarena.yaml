@@ -26,6 +26,52 @@ facets:
   rated_responses: true
   modality: [text]
   size: 909 conversations (450 math tutoring, 459 document creation)
+card:
+  task: Carry on a multi-turn conversation as a student seeking math help or a user creating a document, reproducing
+    the real user's behavior and the assistant performance observed with that user.
+  items_built: Workers selected challenging problems from 1,000 MATH problems at difficulty levels 3-5, or chose
+    manually prepared or self-proposed document topics; document writers answered at least six pre-writing questions
+    before chatting. The separate assistant benchmark uses 50 math problems and 51 document topics, with fixed user
+    profiles sampled from real conversations.
+  example: '"Biscuits recipe: Making grandma''s homemade biscuits"'
+  scoring: Simulator-based assistant ratings are compared with human ratings using Spearman's ρ, Pearson's r and
+    Kendall's τ, primarily across 27 model-by-difficulty or model-by-document-type groups; human interaction ratings
+    are z-score normalized by annotator, pooling annotators with only one or two conversations. Math outcome agreement
+    uses Macro F1 over correct and incorrect final answers, while message realism uses style-similarity ratings
+    and a paired Turing test.
+  judge: GPT-4o judges message realism and assistant performance, with real users' ratings and final-answer correctness
+    as references.
+  scale: 'Style similarity: 1-5; interaction and document quality: 1-10; alignment: correlations and math Macro
+    F1; Turing-test distance: |accuracy − 50%|.'
+  validation: Among five candidate LLM raters, GPT-4o achieved intermediate-level correlations with human ratings
+    of 0.83 for math interaction, 0.89 for document interaction and 0.83 for document quality, with no detected
+    self-bias.
+  score_meaning: Style scores run from 1, least similar, to 5, most similar, and quality ratings run from 1, very
+    poor, to 10, excellent. Higher correlations and Macro F1 mean closer alignment with human evaluations, while
+    a Turing-test distance closer to zero means simulated and real users are harder to distinguish.
+  annotation_process: The study recruited 107 Amazon Mechanical Turk workers, including 66 for math tutoring and
+    75 for document creation, and paid them $20 per hour. After each conversation, the participating worker rated
+    interaction quality and either submitted a final math solution or rated the finished document; workers could
+    also give individual assistant responses a thumbs up or down. Each Turing-test comparison was judged twice with
+    conversation order reversed, using confidence scores to resolve cases where the judge selected the same position
+    both times.
+  results: The best simulator alignment with human interaction ratings was Spearman's ρ = 0.77 for GPT-4o in math
+    tutoring and 0.74 for Gemini 2.0 Flash in document creation. In the 18-assistant benchmark, GPT-5 ranked highest
+    overall, with math interaction quality of 8.89 and 90% accuracy, and document interaction and quality scores
+    of 9.08 and 8.96.
+  limitations: The evaluation covers single-session conversations, relies mainly on prompting-based simulators and
+    centers on conversation-level rather than turn-level metrics.
+  sources:
+  - https://arxiv.org/abs/2510.05444
+  - https://github.com/microsoft/SimulatorArena
+  extracted: '2026-12-23'
+signals:
+  citations: 91
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 26
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6180403824]
   extracted: 2026-12-23

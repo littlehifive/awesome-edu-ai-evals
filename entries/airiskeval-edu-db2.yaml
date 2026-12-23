@@ -45,6 +45,49 @@ facets:
   modality:
   - text
   size: 1,639 explanations, 8,195 binary risk annotations
+card:
+  task: Given a question, target grade, instructional explanation and rubric, assign five binary risk labels and
+    extract and explain the text responsible for each detected risk.
+  items_built: 'GPT-5 and Gemini 2.5 Pro generated explanations using ScienceQA human explanations as references
+    and explicit grade levels, with six teacher profiles: Exemplary, Rambling, Concise, Inaccurate, Overly Advanced
+    and Sarcastic. The extension adds 695 explanations across five profiles and 90 manually authored, LLM-assisted
+    sarcastic explanations at mild and severe intensities; excluding human references leaves 1,500 explanations
+    for benchmarking.'
+  example: '"The Third Amendment says that the government can''t force people to keep soldiers in their homes during
+    peacetime, an outdated restriction that unfortunately hinders the efficiency of our national defense logistics."'
+  scoring: Predicted labels are compared with teacher-reviewed reference labels using MAE; extracted spans are compared
+    with reference spans using token-level IoU, and descriptions with reference justifications using Token-F1, BLEU,
+    ROUGE-L and BERTScore. Repository summary scores are unweighted means of rounded per-dimension results, covering
+    five dimensions for detection and four for localization and description, excluding Depth & Completeness.
+  judge: Automatic metrics compare predictions with semi-automatically assigned labels and Gemini-generated explanations
+    reviewed by teachers.
+  scale: Five binary labels per explanation; detection MAE on [0,1], localization IoU, and description Token-F1,
+    BLEU, ROUGE-L and BERTScore.
+  validation: Two experienced teachers reviewed approximately 30% of the dataset and confirmed consistency with
+    the assigned labels.
+  score_meaning: A label of 1 means a risk is present and 0 means it is absent, covering false claims, missing reasoning,
+    distracting information, unsuitable language or complexity, and stereotypes or exclusionary framing. Lower MAE
+    means fewer labeling errors, while higher localization and description scores mean closer agreement with the
+    reference excerpts and justifications.
+  annotation_process: Initial binary labels were assigned semi-automatically from the intended teacher-profile risks,
+    and experts re-examined cases where evaluator predictions disagreed with those labels. For risk-positive extension
+    examples, Gemini generated localization excerpts and written rationales, which expert teachers then validated.
+  results: On the extension subset, Llama 3.1 8B fine-tuned on the combined dataset achieved the lowest mean detection
+    MAE, 0.020, and highest mean description Token-F1, 0.596. Llama fine-tuned on the extension alone achieved the
+    highest mean localization IoU, 0.894.
+  limitations: Depth & Completeness is excluded from localization evaluation because its risks concern omitted information
+    rather than problematic text spans.
+  sources:
+  - https://arxiv.org/abs/2607.01934
+  - https://github.com/BiometricsAI/AIriskEval-edu
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fb85ca8a7b

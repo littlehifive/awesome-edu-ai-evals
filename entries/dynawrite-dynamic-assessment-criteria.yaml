@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3 criteria and a 4-level hint scale; applied to 200 learner sentences (8 printed in Appendix A, the rest on request)
+card:
+  task: Identify grammatical errors in an English learner's sentence and provide four stages of feedback that become
+    progressively more explicit and end with an explained correction.
+  items_built: The study used 200 sentences randomly selected from a corpus of modified writing by Japanese university
+    students, with modifications intended to balance correct and incorrect sentences and ensure anonymity. Two authors
+    checked the sentences and agreed after discussion that 100 contained at least one error.
+  example: ''
+  scoring: Feedback on true positives and false positives is classified as usable only when it meets all three feedback
+    criteria, with usable counts reported separately for each group. Error detection is evaluated against the authors'
+    sentence labels using precision, recall and F1 score.
+  judge: Two authors supplied the error-detection reference labels.
+  scale: Binary usable or unusable feedback; usable counts by detection category; error-detection precision, recall
+    and F1.
+  validation: ''
+  score_meaning: Usable feedback stays on the same error, becomes more explicit across four stages and ends by resolving
+    the error and improving the sentence; failure on any criterion makes it unusable. The stages progress from an
+    implicit hint to a probing question, error location and an explained correction, while higher usable-feedback
+    rates indicate more sequences meeting all three criteria.
+  annotation_process: Two authors independently labeled the 200 sentences for grammatical errors, then discussed
+    and resolved discrepancies to reach complete agreement. Feedback was evaluated for correctly flagged erroneous
+    sentences and incorrectly flagged correct sentences; missed errors received no further qualitative evaluation.
+  results: GPT-4o produced usable feedback for 59 of 87 true positives and 38 of 46 false positives, compared with
+    approximately 7 of 59 and 9 of 41 for neural-chat. GPT-4o's error-detection F1 was 0.743, compared with 0.735
+    for neural-chat.
+  limitations: The authors identify limited model coverage, basic evaluation metrics that omit hint complexity and
+    cognitive impact, and limited user-experience research.
+  sources:
+  - https://arxiv.org/abs/2505.00931
+  - https://dynawrite.org
+  extracted: '2026-12-23'
+signals:
+  citations: 14
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_75ff6375cb]
   extracted: "2026-12-23"

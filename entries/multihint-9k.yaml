@@ -29,6 +29,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 9,987 tuples in the paper; the Hugging Face card lists 10,032 (9,732 train, 300 test)
+card:
+  task: Write a Socratic hint for a supplied Wikipedia passage, question and correct answer that guides the learner
+    without revealing the answer.
+  items_built: LLM agents generated question-answer pairs and hints from 10,238 Wikipedia articles selected from
+    the longest third of science, history and geography articles, producing 9,987 tuples in the paper and 10,032
+    in the dataset card. Automated critics checked factual support, ambiguity, format, circular reasoning, answer
+    leakage and vagueness, with rejected items repaired or replaced.
+  example: '"Who is the wife of the Hindu god Shiva?" Answer: "Parvati". Reference hint: "Remember that she is the
+    daughter of the mountain-king Himavan and queen Mena."'
+  scoring: Generated hints are compared automatically with the dataset's reference hints using ROUGE-L and BERTScore.
+    Results are reported as ROUGE-L by language and mean BERTScore across languages on the 300-item test set.
+  judge: ROUGE-L and BERTScore automatically compare generated hints with reference hints.
+  scale: ROUGE-L per language and mean BERTScore across languages.
+  validation: For pipeline calibration, human raters had initial Cohen's kappa of 0.74 for English, 0.73 for Italian
+    and 0.69 for Farsi; selected automated critics achieved 71%-97% precision against human judgments across tasks
+    and languages.
+  score_meaning: Higher scores indicate closer agreement with the reference hints in wording or semantic content.
+    These are proxy measures rather than measures of student learning gains.
+  annotation_process: Test outputs are scored automatically against reference hints. Separately, pipeline calibration
+    used 100 source texts per language, with two annotators per language independently rating candidate outputs
+    as 3 (Acceptable), 2 (Partially Acceptable) or 1 (Unacceptable). Italian and Farsi annotators were native speakers,
+    English annotators had IELTS Band 7 or higher, and disagreements were resolved by consensus.
+  results: Fine-tuned Mistral-Nemo-12B achieved the highest reported Italian ROUGE-L, 0.35; Llama-3.1-8B led English
+    at 0.32, while Qwen2.5-14B and Mistral-Small-24B tied on Farsi at 0.33. Across models and languages, average
+    ROUGE-L rose from 0.19 before fine-tuning to 0.32 afterward.
+  limitations: The authors identify reliance on proxy metrics without a controlled student study, human calibration
+    covering about 3% of outputs, single-turn factoid Wikipedia coverage, no direct comparison with prior systems,
+    some dependence on closed-model APIs, and component estimates based on logs rather than reruns.
+  sources:
+  - https://ceur-ws.org/Vol-4248/short11.pdf
+  - https://huggingface.co/datasets/Kamyar-zeinalipour/MultiHint-9K
+  - https://github.com/KamyarZeinalipour/MultiHint-9K
+  - https://hdl.handle.net/11365/1326834
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 75
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e2cea8968e]
   extracted: '2026-12-23'

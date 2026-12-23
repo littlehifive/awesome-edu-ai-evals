@@ -24,6 +24,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,133 answer pairs on 48 questions
+card:
+  task: Assign a grade from 0 to 5 to an Arabic student short answer using the corresponding question and teacher's
+    model answer.
+  items_built: About 170 native Arabic-speaking master's students in three classes answered three cybercrime course
+    exams under normal examination conditions, with 16 questions per exam. Identical answers to each question were
+    retained only once, producing 2,133 student answers paired with model answers across 48 questions.
+  example: 'Define: Online Organized Crime'
+  scoring: Predicted grades are compared with the average of the two human grades for each answer. Pearson's correlation
+    coefficient and root mean squared error (RMSE) are calculated across answers, treating each question-answer
+    pair as an independent data point.
+  judge: The reference grades are the averages of scores assigned by two computer science teachers.
+  scale: Grades from 0 to 5; Pearson's r and RMSE against average human grades.
+  validation: The two teachers' grades had Pearson r = 0.8384 and RMSE = 0.8381; they agreed exactly on 743 answers
+    (34.83%).
+  score_meaning: A grade of 0 means completely incorrect, and 5 means a perfect answer. Higher Pearson correlation
+    means closer correspondence with human grading, while lower RMSE means smaller grade errors on the 0 to 5 scale.
+  annotation_process: Both teachers independently graded every answer. They received no explicit grading instructions
+    beyond the 0 to 5 scale, and their grades were averaged to produce the gold score.
+  results: The best reported COALS semantic-space system combined term weighting with a shared-word similarity measure
+    and achieved Pearson r = 0.7037 and RMSE = 1.0240.
+  limitations: The authors identify subjectivity in human grading because annotators used different evaluation criteria
+    despite having model answers.
+  sources:
+  - https://aclanthology.org/2020.lrec-1.321/
+  - https://data.mendeley.com/datasets/dj95jh332j/1
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_895d1df237]
   extracted: 2026-12-23

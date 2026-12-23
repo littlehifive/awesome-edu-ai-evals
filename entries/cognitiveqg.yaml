@@ -26,6 +26,36 @@ facets:
   rated_responses: true
   modality: [text]
   size: 120 arguments (10,560 annotation decisions), plus 20 LSAT arguments
+card:
+  task: Generate a reasoning trace across Facione's six critical-thinking phases and Socratic questions for a given
+    argumentative text.
+  items_built: Two experts annotated 120 argumentative texts from the FOCUS development split, dev1-dev12, which
+    reuses SoQG-2023, with 41 reasoning-trace fields and up to three Socratic questions per text, totaling 10,560
+    decisions. A separate extension contains 20 LSAT arguments from AGIEval.
+  example: ''
+  scoring: Model reasoning traces and generated questions are evaluated against expert annotations, and the benchmark
+    also evaluates whether questions follow from their traces and how question quality changes when traces are replaced.
+  judge: Expert annotations provide the reference, and GPT-5.5 is used as a judge.
+  scale: ''
+  validation: The two expert annotators achieved mean Gwet's AC1 of 0.83.
+  score_meaning: ''
+  annotation_process: Two experts annotated the reasoning traces and Socratic questions. Both annotators also reviewed
+    a subset of generated questions for consistency with the model's trace.
+  results: Five of the eight tested models achieved support-weighted F1 scores of 67-77 on reasoning-type classification,
+    with weaker agreement on deeper phases such as logical-fallacy identification. Both annotators judged 35.7%
+    of reviewed questions inconsistent with the model's trace.
+  limitations: ''
+  sources:
+  - https://github.com/cognitiveqg2026-hub/cognitiveQG
+  - https://doi.org/10.1109/access.2026.3753640
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_86232acd59]
   extracted: '2026-12-23'

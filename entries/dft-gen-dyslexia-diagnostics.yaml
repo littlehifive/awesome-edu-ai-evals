@@ -26,6 +26,46 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: Two diagnostics; 1,117 Chinese and 1,163 English items in the study
+card:
+  task: Rewrite an educational exam passage or prompt to reduce reading burden for readers with dyslexia while preserving
+    its meaning, evidence, terminology and task requirements.
+  items_built: Three academic domain experts screened stimuli and comprehension questions for clarity, content validity,
+    dense factual content, multi-part instructions, source-dependent arguments and specialist vocabulary, flagging
+    items whose task depended on exact wording. The diagnostic criteria were developed from interviews with 20 adults
+    reporting dyslexia-related reading difficulties and feedback from five dyslexia, special educational needs and
+    accessibility practitioners.
+  example: '"with reference to Source B, explain two developments"'
+  scoring: DCFI combines accessibility, content preservation, task preservation and safety components, giving content
+    and task preservation 65% of the weight and applying fidelity and copying penalties. B-DVAS-VL compares two
+    rewrites rendered as web reading cards using a visual-accessibility rubric and reports the fraction of comparisons
+    won.
+  judge: DCFI uses rule checks and a fixed-version LLM judge; B-DVAS-VL uses a multimodal judge.
+  scale: DCFI is a gated numerical score with four component scores; B-DVAS-VL reports pairwise win rates.
+  validation: Across 12 condition-by-excerpt aggregates, DCFI correlated with reader accuracy at Pearson r=0.901
+    and perceived effort at Spearman ρ=-0.729. Across 160 candidate ratings, B-DVAS-VL correlated with expert presentation
+    scores at r=0.650 and ρ=0.705, and expert A/B preference at r=0.475 and ρ=0.518.
+  score_meaning: Higher scores indicate better fidelity and task safety for DCFI, or more frequent preference for
+    dyslexia-friendly presentation for B-DVAS-VL. DCFI becomes zero for content loss above 30%, task drift, answer
+    leakage or unsafe formatting, and applies a 0.5 to 1.0 multiplier to near-verbatim copying unless visual restructuring
+    provides the change.
+  annotation_process: DCFI applies dimension-specific judge prompts with few-shot examples alongside automated layout
+    and preservation checks. B-DVAS-VL presents rendered candidate pairs for comparison, rewarding clear separation,
+    short chunks and compact anchors while penalizing crowded text, excessive highlighting and answer-like cues.
+  results: DFT-Claude had the highest English DCFI at 0.935, while DeepSeek-based DFT-GEN led Chinese at 0.910.
+    Against same-backbone controls, DFT-GEN won 93.3% of English and 64.2% of Chinese B-DVAS-VL comparisons.
+  limitations: The authors identify limited stimulus diversity in the 240-observation pilot and the need to recalibrate
+    DCFI when its LLM judge changes.
+  sources:
+  - https://arxiv.org/abs/2608.13583
+  - https://github.com/MorrisYUJQ/DFT-GEN
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_624bcf558c]
   extracted: '2026-12-23'

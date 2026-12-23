@@ -41,6 +41,42 @@ facets:
   modality:
   - text
   size: 10,000 submissions across 155 assignments
+card:
+  task: Generate feedback on a student's computer science assignment submission using the assignment description
+    and rubric.
+  items_built: The authors sampled submissions proportionally by assignment from 45,126 submissions collected in
+    semester 1 of 2021, excluding description-and-submission pairs longer than 7,500 words. Their SAM framework
+    used o3-pro with high reasoning effort to imitate assignment descriptions and rubrics and o4-mini with high
+    reasoning effort to imitate submissions, with iterative self-checks and an external privacy gate; 200 sampled
+    pairs were checked for semantic similarity, length and assignment marks against the originals.
+  example: ''
+  scoring: In the arXiv evaluation, the grader rated feedback content, labeled the presence of feedback-effectiveness
+    components and detected hallucinations across 16 stated dimensions. Scores were averaged by dimension and across
+    the three groups of dimensions.
+  judge: o4-mini with high reasoning effort assigned the feedback-quality scores.
+  scale: Three-point Likert ratings for feedback content and binary labels for effectiveness components and hallucinations;
+    mean scores by dimension and dimension group.
+  validation: ''
+  score_meaning: The binary effectiveness labels indicate whether a component is present, while the hallucination
+    labels indicate whether a type of hallucination occurs. Higher presence rates therefore have different meanings
+    across these groups and do not uniformly indicate better feedback.
+  annotation_process: The grader labeled feedback using few-shot prompts. Each of 10 tested models generated 100
+    feedback responses for synthetic assignments and 100 for corresponding real assignments, producing 2,000 responses
+    for evaluation.
+  results: ''
+  limitations: The authors state that synthetic submissions cluster around the mean and fail to fully reproduce
+    student diversity, particularly unusually long submissions and submissions with higher-than-average marks.
+  sources:
+  - https://arxiv.org/abs/2508.05953
+  - https://osf.io/9pwmx/
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_24fd65614c

@@ -44,6 +44,41 @@ facets:
   modality:
   - text
   size: 1,089 questions
+card:
+  task: Teach a student agent the knowledge points associated with each held-out question through a multi-turn dialogue,
+    without seeing the target question, and decide when the student has mastered them.
+  items_built: The authors retained 1,089 C-Eval questions with successful hierarchical knowledge tagging, using
+    publicly available Gaokao syllabi structured by Gemini-3, reviewed by GPT-5 and manually inspected. Gemini-2.5-Pro
+    retrieved or generated three example problems per knowledge point at easy, medium and hard levels, then checked
+    their alignment, answers, solutions and difficulty, revising or regenerating failed items.
+  example: ''
+  scoring: The Qwen2.5-7B-Instruct student answers target questions before instruction and again afterward with
+    access to the teaching dialogue; the primary score is the change in accuracy across questions. Results include
+    average performance and best-of-N performance at sampling budgets of 1, 4, 16 and 64.
+  judge: ''
+  scale: Absolute accuracy and percentage-point improvement over the no-teaching baseline, reported as Pass@1, Pass@4,
+    Pass@16 and Pass@64.
+  validation: ''
+  score_meaning: A positive improvement means the student answers more questions correctly after teaching, while
+    a negative value means performance worsens. Pass@1 measures performance without repeated sampling, while higher
+    sampling budgets probe the student's performance with multiple attempts.
+  annotation_process: Each teacher agent conducts three independent teaching sessions, with 64 repeated student
+    evaluations per session using the resulting dialogue history. Instruction ends when the teacher emits "Teach
+    Done" or reaches the limit of 30 dialogue turns.
+  results: On mathematics, Qwen3-235B-A22B-Instruct-2507 achieved the highest Pass@1 accuracy of 68.16%, a 7.63-percentage-point
+    gain over the student's 60.53% no-teaching baseline.
+  limitations: The authors note that simulated students may not reflect human learning, human teachers are not included
+    as a baseline, and the example-based teaching analysis covers only one interaction design.
+  sources:
+  - https://arxiv.org/abs/2601.21375
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a83d9fe5b4

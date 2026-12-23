@@ -38,6 +38,38 @@ facets:
   modality:
   - text
   size: 10,000 instances (7,000 train, 1,500 validation, 1,500 test)
+card:
+  task: Answer a Bangla grammar question by choosing among four candidate answers, or generate, rank or select hints
+    at different levels of instructional support.
+  items_built: The creators manually curated textbook material into structured questions, assigned prerequisite
+    concepts and answers, and developed progressively informative hints; records were checked for completeness,
+    consistency, factual accuracy and valid JSON formatting. The JSONL files are split into 70% training, 15% validation
+    and 15% test data, with a separate 20-item sample.
+  example: '"বাক্যে ব্যবহৃত একটি পদের সাথে অন্য পদের অর্থগত সম্পর্ককে অর্থবহ করতে কোন ব্যাকরণিক উপাদানের ভূমিকা
+    প্রধান?" Candidates: বিভক্তি, উপসর্গ, সন্ধি, সমাস.'
+  scoring: ''
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: 'The supplied 0-1 hint convergence scores describe intended guidance toward the correct answer:
+    lower values indicate broader hints and higher values indicate more specific hints. They represent pedagogical
+    progression, not empirical probabilities or model confidence.'
+  annotation_process: The creators assigned stage-wise convergence scores after ordering hints from general guidance
+    to near-explicit support. Questions, answers, hints and annotations underwent consistency checking and error
+    correction before release.
+  results: ''
+  limitations: ''
+  sources:
+  - https://data.mendeley.com/datasets/tsdvtzwwpn
+  - https://doi.org/10.17632/tsdvtzwwpn
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5da6336c6a

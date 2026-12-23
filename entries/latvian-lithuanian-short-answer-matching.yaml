@@ -31,6 +31,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 7,842 triplets
+card:
+  task: Decide whether a candidate answer to a Latvian or Lithuanian question matches the reference answer, returning
+    True for a match and False otherwise.
+  items_built: Gemini 1.5 Pro generated 502 Latvian and 690 Lithuanian question-answer pairs from Wikipedia articles
+    selected for popularity and country relevance, with self-checks for question quality. GPT-4o and LLaMa3 generated
+    synthetic matching and non-matching rewrites using defined alteration rules; duplicates were removed, and generation
+    methods were filtered after native-speaker checks of a sample.
+  example: 'Question: Kad Latvija kļuva neatkarīga? Correct answer: Latvija pasludināja neatkarību 1918. gadā. Incorrect
+    answer: Latvija pasludināja neatkarību 1920. gadā.'
+  scoring: Predicted True or False labels are compared with the dataset's match/non-match labels to calculate overall
+    binary F1 and accuracy by alteration rule. Outputs that do not begin with the required label are searched for
+    True or False; outputs containing neither count as incorrect.
+  judge: Automatic comparison with the dataset's match/non-match labels assigns the scores.
+  scale: Binary True/False predictions; overall F1 and accuracy by alteration rule.
+  validation: ''
+  score_meaning: True means the candidate preserves the reference answer's meaning, while False means it changes
+    a key detail relevant to the question. Higher F1 and accuracy indicate better agreement with these labels, with
+    accuracy measuring the share of correct classifications.
+  annotation_process: Two native speakers were recruited to check Latvian and Lithuanian data samples. They saw
+    a random question, reference answer and generated answer together with its intended match/non-match status,
+    and accepted or rejected the triplet according to whether that status fit the answers.
+  results: QWEN2.5 72b and LLaMa3.1 70b tied at 0.99 F1 in both languages under both zero-shot and few-shot evaluation.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2501.09164
+  - https://github.com/OpenBabylon/NoDaLiDa2025-Latvian-Lithuanian-SAM
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b31d5a173d]
   extracted: 2026-12-23

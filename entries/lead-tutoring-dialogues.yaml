@@ -28,6 +28,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: "Paper Table 1: 2,461 students, 721 problems and 65,490 dialogues (apparently counted by round) across three courses; the released file covers only the C++ course (956 students, 4,762 problem-level dialogues)"
+card:
+  task: Write the next tutor guidance turn in sessions 2-4 of a programming tutoring dialogue, using session 1 as
+    learning history.
+  items_built: GPT-4o generated dialogues in a Dean-Teacher-Student multi-agent setup from real students' PTA code
+    submissions in Data Structures and Algorithms Analysis, C++ Programming, and Multivariate Statistical Analysis.
+    The dialogues underwent manual review and a check that reconstructed the next code submission from the dialogue,
+    yielding CodeBERTScore values of 0.90-0.93.
+  example: ''
+  scoring: Generated tutor turns are evaluated with BLEU and ROUGE, alongside LLM and human judgments of coherence
+    and insight.
+  judge: An LLM judge and five computer science PhD students assign ratings.
+  scale: Human coherence and insight ratings from 0 to 1; BLEU and ROUGE.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Human raters evaluated 100 generated dialogue rounds on coherence and insight.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/PlayerDza/LEAP
+  - https://doi.org/10.1609/aaai.v40i1.36984
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9f07c162d9]
   extracted: "2026-12-23"

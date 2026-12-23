@@ -24,6 +24,50 @@ facets:
   rated_responses: false
   modality: [text, voice]
   size: 16 debates, 67 debaters, 5 expert ratings each on 9 criteria
+card:
+  task: Read a Brazilian Portuguese debate transcript and score each debater's performance to produce a within-debate
+    ranking.
+  items_built: The items come from the DEBISS corpus of classroom debates on "Generative AI and its impacts on society,"
+    transcribed from spoken discussions with three to five debaters per group. DEBISS-eval adds individual performance
+    ratings and qualitative observations to these transcripts.
+  example: ''
+  scoring: 'Model scores are averaged over three runs and converted into within-debate rankings, then compared with
+    expert consensus using Winners Accuracy, Debaters Accuracy, MRR, NDCG, Kendall''s τ and Spearman''s ρ, with
+    results averaged across debates. Two references are used: hard voting averages judges'' ranks before re-ranking,
+    while soft voting averages their scores before ranking.'
+  judge: The reference judgments come from five independent experts with backgrounds in Linguistics and Brazilian
+    Portuguese.
+  scale: Expert ratings from 1 to 5 per criterion; model scales vary by instruction, including 0-10 and −3 to +3;
+    final metrics measure ranking agreement.
+  validation: Overall expert agreement was ICC(2,1) = 0.454, ICC(2,k) = 0.806, ICC(3,k) = 0.915 and Krippendorff's
+    α = 0.438. Mean pairwise correlations were Spearman's ρ = 0.716 and Pearson's r = 0.692.
+  score_meaning: Expert ratings mean Very poor (1), Poor (2), Fair (3), Good (4) and Very good (5); higher ranking
+    metrics indicate closer agreement with experts, with Winners Accuracy measuring correct winners, Debaters Accuracy
+    measuring correct rank positions and MRR rewarding placement of the expert winner near the top. Kendall's τ
+    runs from −1 for complete disagreement to +1 for complete agreement, while NDCG can exceed 0.80 even for moderately
+    accurate rankings because each group has only three to five debaters.
+  annotation_process: Each expert independently listened to every recording, read its transcript and completed a
+    structured Portuguese online form, rating every debater on nine criteria and adding qualitative notes. Each
+    debater's nine ratings were averaged before conversion to a competition ranking, where tied ranks skip subsequent
+    positions, such as 1, 2, 2, 4. For winner-based evaluation, ties for first place are resolved by selecting the
+    debater with the lowest label.
+  results: Gemini 2.5 Flash with the rubric-based instruction performed best, reaching Winners Accuracy = 0.69,
+    Kendall's τ = 0.65 and Spearman's ρ = 0.74 against soft-vote expert consensus. Against hard-vote consensus,
+    it achieved Winners Accuracy = 0.625 and τ = 0.581, compared with participants' self-assessment baseline of
+    0.556 and 0.637 respectively.
+  limitations: Commercial APIs are not fully deterministic even at temperature 0, so new runs will not reproduce
+    the stored outputs exactly.
+  sources:
+  - https://arxiv.org/abs/2612.01856
+  - https://github.com/AINDA-Project-UFCG/DEBISS-Eval
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1ee56a66ec]
   extracted: 2026-12-23

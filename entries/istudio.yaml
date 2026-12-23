@@ -25,6 +25,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6,532 responses (5,226 train, 653 validation, 653 test) from 1,935 students
+card:
+  task: Assign a correctness label to a student's written statistical reasoning answer using the question context
+    and reference answers.
+  items_built: The dataset contains 6,532 responses from 1,935 students to three two-part questions from an assessment
+    developed to measure introductory college statistical reasoning. Preparation included removing non-answers and
+    responses longer than 125 word tokens, and checking human scoring agreement.
+  example: Should statistical inference be used to determine whether Carla has a "good ear for music"? Explain
+  scoring: Predicted correctness labels are compared with human-assigned labels, and accuracy is calculated across
+    test responses. Reported results include 95% bootstrap confidence intervals from eight runs on the test sets.
+  judge: The reference labels were assigned by two co-authors and a graduate student in statistics.
+  scale: Three labels scored 0, 1 or 2; test accuracy.
+  validation: Pairwise quadratic weighted kappa exceeded 0.79, and Fleiss kappa across the three raters was 0.70.
+  score_meaning: A score of 0 means incorrect, 1 means partially correct, and 2 means essentially correct under
+    the question-specific rubric. Higher accuracy means that a larger proportion of model labels match the human
+    labels.
+  annotation_process: All three raters scored 63 responses, and two additional sets of 63 responses were scored
+    by the A-B and B-C rater pairs. The remaining unlabeled responses were assessed independently by the three raters,
+    and all multiply rated responses were placed in the test set.
+  results: ''
+  limitations: ISTUDIO has only six question prompts and covers a single subject domain.
+  sources:
+  - https://aclanthology.org/2023.findings-emnlp.254/
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c2f9438824]
   extracted: '2026-12-23'

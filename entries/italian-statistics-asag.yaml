@@ -27,6 +27,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: "1,069 answer pairs (663 pass, 406 fail)"
+card:
+  task: Label an Italian student's interpretation of a statistical analysis as pass or fail by comparing it with
+    a gold-standard answer, without using the exam question.
+  items_built: 'Students wrote answers in Health Informatics exams across different years in the Medicine and Surgery
+    degree course at the University of L''Aquila, and the teacher prepared correct reference answers. The authors
+    expanded these with 332 pairs made through negation and 297 paraphrases of gold-standard answers, producing
+    1,069 pairs: 663 pass and 406 fail.'
+  example: (Student) Poiché il p-value e maggiore di 0.05 in entrambi i casi, la distribuzione è normale, procediamo
+    con un test parametrico per variabili appaiate. (Gold) Siccome tutti i test di normalità presentano un p>0.05,
+    posso utilizzare un test parametrico.
+  scoring: Predicted pass/fail labels are compared automatically with the reference labels, with performance reported
+    as F1, accuracy and balanced accuracy. The SVM experiments used 10-fold cross-validation for parameter tuning
+    and also tested the tuned models on 77 new answer pairs from a different statistics exam.
+  judge: Automatic comparison with manually assigned reference labels.
+  scale: Binary pass/fail labels; aggregate F1, accuracy and balanced accuracy.
+  validation: ''
+  score_meaning: An answer passes when its manually assigned degree of correctness is at least 0.6 on a 0 to 1 scale
+    and fails below 0.6. Higher evaluation scores mean closer agreement with the reference pass/fail labels.
+  annotation_process: Each answer received a manually assigned degree of correctness, which was converted into a
+    pass/fail label using the 0.6 threshold. When the authors negated correct answers to create additional pairs,
+    they reversed the corresponding pass/fail labels.
+  results: The tuned SVM using sentence embeddings and distance-based features achieved F1 0.914, accuracy 0.891
+    and balanced accuracy 0.876. On the separate 77-pair exam set, the embeddings-only SVM performed best, with
+    F1 0.8780, accuracy 0.7973 and balanced accuracy 0.6349.
+  limitations: The authors limit the approach's applicability to short answers with limited lexical variability
+    and note that more training data are needed for deep-learning approaches.
+  sources:
+  - https://ceur-ws.org/Vol-2481/paper48.pdf
+  - https://hdl.handle.net/11697/141173
+  - https://zenodo.org/record/3257363
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a998a0cbd7]
   extracted: 2026-12-23

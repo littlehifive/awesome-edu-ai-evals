@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 117 essays (about 1,700 sentences)
+card:
+  task: Assign each sentence in a German source-dependent argumentative essay to a functional content zone.
+  items_built: Adult crowdworkers wrote essays using a linked news article, writing instructions and an example
+    essay by the first author; 50 essays concern social media in teaching, 50 concern later school starts and 17
+    concern climate change as a separate subject. The authors manually validated the essays and segmented them into
+    sentences for annotation.
+  example: '1: In dem Text von Cornelia Dieckmann aus dem Jahr 2019 wird die Frage gestellt, ob der "Schulbeginn
+    um 8 Uhr sinnvoll" ist.'
+  scoring: Predicted sentence labels are compared automatically with the agreed human labels to calculate accuracy
+    and class-frequency-weighted precision, recall and F1. Results are averaged over five essay-level cross-validation
+    folds, except for Llama prompting experiments, which are scored over all essays with valid output in each scenario.
+  judge: Automatic comparison with the human-annotated reference labels assigns the scores.
+  scale: Five-class sentence classification; accuracy and frequency-weighted precision, recall and F1.
+  validation: The two annotators achieved Cohen's kappa of 0.78 before adjudication.
+  score_meaning: The five evaluated labels identify introductory information, arguments supporting the source author's
+    position, arguments opposing that position, the essay writer's own views and arguments, and other content. Higher
+    scores mean closer agreement with human labels; accuracy is the proportion of sentence labels predicted correctly.
+  annotation_process: The first author and a research assistant independently annotated all 117 essays, then discussed
+    every disagreement to agree on one annotation. They merged topic and article information into one introductory
+    label and split other double-labeled sentences into separately labeled clauses. For evaluation, they merged
+    the meta and off-topic labels into other; Llama outputs with a different number of labels than input sentences
+    were excluded.
+  results: The ensemble model performed best.
+  limitations: The authors identify the small dataset of 117 essays and its collection from adult crowdworkers rather
+    than school students as limitations.
+  sources:
+  - https://aclanthology.org/2025.konvens-1.7/
+  - https://github.com/XYB1001/GerTE-Konvens-25
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

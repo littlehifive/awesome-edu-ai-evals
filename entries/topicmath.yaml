@@ -42,6 +42,44 @@ facets:
   modality:
   - text
   size: 121 topics, 428 lessons with 428 example questions (grades 1-8 and high school)
+card:
+  task: Generate a math question and its answer for a specified topic, lesson and difficulty level, given a lesson
+    definition and an example.
+  items_built: Six mathematics undergraduates with national high-school mathematics olympiad medals worked in three
+    pairs to collect lesson material from 14 Khan Academy courses, excluding lessons without suitable definitions
+    or examples and reviewing and editing ChatGPT-generated example solutions. Three practicing mathematics teachers
+    with education degrees checked correctness, appropriateness and difficulty, approving 87.70% of the collected
+    material and editing or discarding unsuitable entries.
+  example: 'Define Difficulty Level is:... Define the [subtopic name] topic as: [subtopic definition]. Generate
+    a math problem with its answer at Difficulty Level [difficulty] in the topic of [topic]: [subtopic name].'
+  scoring: Educators rate generated questions for grammaticality, answerability, topic alignment, difficulty alignment
+    and usefulness, comparing alignment with the supplied topic, lesson and requested difficulty. Results are reported
+    as means and standard deviations.
+  judge: Three educators who are native English speakers assign the ratings.
+  scale: Answerability uses 1 or 5; the other four criteria use 1, 3 or 5; results are reported as mean ± standard
+    deviation.
+  validation: ''
+  score_meaning: Grammaticality scores of 1, 3 and 5 indicate severe errors, minor errors and grammatical and factual
+    correctness; answerability is 1 for unanswerable and 5 for answerable. Topic alignment distinguishes neither
+    topic nor lesson, topic only and both; difficulty alignment distinguishes deviations of more than one level,
+    one level and no deviation; usefulness distinguishes unusable, useful with editing and useful without editing,
+    so higher scores indicate better outputs.
+  annotation_process: The human evaluation used 500 randomly selected generated questions, with 100 from each of
+    five requested difficulty levels. The three educators rated these samples using the stated criteria.
+  results: ''
+  limitations: The collection criteria excluded lessons without suitable definitions or examples, with substantial
+    exclusions in grade 1 because definitions were absent and question types were repetitive.
+  sources:
+  - https://arxiv.org/abs/2312.01661
+  - https://github.com/dxlong2000/ChatGPT-as-a-Math-Questioner
+  extracted: '2026-12-23'
+signals:
+  citations: 36
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fb990ff864

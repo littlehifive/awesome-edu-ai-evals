@@ -26,6 +26,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 488 dialogues (425 train, 17 validation, 46 test); 562 verified problems
+card:
+  task: Write a Turkish tutor reply that guides the student with questions without directly giving the answer, using
+    the problem and dialogue history.
+  items_built: glm-5.3 and gemma-4-31b generated 601 unique problems across 20 topics; 562 were retained after gemma-4-31b
+    independently solved them and matched the reference answers. gemma-4-31b generated dialogues for these problems,
+    with rule checks, a separate LLM audit and at most one regeneration, yielding 488 accepted dialogues.
+  example: ''
+  scoring: LLM judges assess tutor replies on guidance, fit to the student, correctness and Turkish quality, alongside
+    pairwise comparisons and automated checks for answer leakage, question use, length, broken output and shifts
+    away from Turkish.
+  judge: LLM judges and automated rule checks assign the scores.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: The authors note possible mathematical or physical errors and unnatural Turkish without human review,
+    verification mostly within the generator's model family, an answer-leak check that ignores numbers in the problem,
+    small validation and test splits, coverage limited to short single-answer problems across 20 topics, and a repaired
+    LaTeX-escaping defect that affected the first adapter's training data.
+  sources:
+  - https://huggingface.co/datasets/momererkoc/turkish-socratic-tutoring-dialogues
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 368
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1bd6e18ddf]
   extracted: '2026-12-23'

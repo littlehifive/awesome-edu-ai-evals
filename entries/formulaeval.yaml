@@ -28,6 +28,31 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: 3,710 formulas (Physics700 710, ChemEquation 1,000, MixMath 2,000)
+card:
+  task: Read a supplied LaTeX formula aloud in the Chinese or English language requested by the prompt.
+  items_built: The three curated subsets are Physics700, ChemEquation and MixMath. Each item pairs a formula-reading
+    prompt with a reference spoken-form transcription and human-recorded reference audio.
+  example: 'Please read the following physics formula symbols: $$v=\frac{ε}{h}$$'
+  scoring: Generated speech is evaluated against reference spoken-form transcriptions using configurable metrics,
+    including word error rate (WER), alongside instruction-following evaluation.
+  judge: The evaluation software computes metrics and supports optional API-based judge models.
+  scale: Word error rate (WER) and instruction-following evaluation.
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/Stephen-Lee/FormulaEval_datasets
+  - https://github.com/ai4ed/FormulaEval
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 666
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fb16de74c6]
   extracted: '2026-12-23'

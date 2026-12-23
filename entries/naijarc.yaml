@@ -27,6 +27,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 357 test questions (82 Hausa, 84 Igbo, 191 Yoruba), plus 50 train and 25 dev in Yoruba
+card:
+  task: Choose the correct answer option for a question about a supplied passage in Hausa, Igbo or Yorùbá.
+  items_built: The authors extracted comprehension passages, questions and answers from West African Examinations
+    Council high-school examinations, which typically included two passages with about five questions each per year.
+    Native speakers and linguists validated, verified and cleaned the data, removing questions about specific italicized
+    or underlined words.
+  example: ''
+  scoring: Predicted option labels are compared with the supplied answers, and accuracy is calculated as the percentage
+    of questions answered correctly.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; percentage accuracy by language.
+  validation: ''
+  score_meaning: Higher accuracy means that the model selected the correct option for a larger share of questions;
+    100% means every question was answered correctly.
+  annotation_process: Model outputs are mapped to option labels and evaluated automatically against the answer key.
+  results: Serengeti had the highest average accuracy across the three Nigerian languages, scoring 50.0% on Hausa,
+    44.3% on Igbo and 33.0% on Yorùbá. OFA-768 led on Igbo with 48.9%, while AfroXLMR-base led on Yorùbá with 34.0%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2308.09768
+  - https://huggingface.co/datasets/Davlan/NaijaRC
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: 308
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5846bbe2bf]
   extracted: '2026-12-23'

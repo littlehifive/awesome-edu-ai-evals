@@ -27,6 +27,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5,161 questions in each of two languages
+card:
+  task: Select the correct answer from four options for a science or mathematics exam question presented in Dzongkha
+    or English.
+  items_built: Three typists proficient in Dzongkha and English digitized national board examination papers and
+    answer guides, formatting equations and chemical formulae in LaTeX and excluding questions with figures. Automated
+    translation and embedding similarity aligned the language versions, two native Dzongkha speakers proficient
+    in English checked every pair, and filtering removed non-parallel items, annotation errors and conflicting answer
+    keys.
+  example: ''
+  scoring: Model outputs are manually checked against the answer key, and accuracy is the percentage of questions
+    answered correctly.
+  judge: Human reviewers compare final answers with the answer key.
+  scale: Correct or incorrect per question; percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more final answers match the answer key; intermediate reasoning does not
+    affect whether an answer counts as correct.
+  annotation_process: Reviewers manually examine each model's final response for consistency with the ground truth.
+  results: GPT-4 performed best in both languages, followed by GPT-3.5, but performed worse in Dzongkha than in
+    English.
+  limitations: The evaluation does not assess the validity of intermediate reasoning steps.
+  sources:
+  - https://arxiv.org/abs/2505.18638
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ccaca61940]
   extracted: 2026-12-23

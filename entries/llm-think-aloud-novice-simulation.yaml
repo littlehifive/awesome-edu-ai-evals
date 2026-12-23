@@ -41,6 +41,46 @@ facets:
   - text
   size: 630 think-aloud utterances
   rated_responses: false
+card:
+  task: Generate the learner's next single-step think-aloud utterance from prior activity and predict whether the
+    learner will complete the next step correctly, as a probability or a binary judgment.
+  items_built: The evaluation uses an existing dataset of 630 step-level chemistry tutoring interactions collected
+    from novice and intermediate students in two intelligent tutoring systems, with graded responses following each
+    think-aloud utterance. Each item provides either the preceding utterance alone or additional problem statements,
+    prior inputs, interface actions and tutor feedback.
+  example: '"Let''s get the second hint"'
+  scoring: Human and generated utterances are embedded with all-MiniLM-L6-v2 and compared using mean cosine similarity;
+    context-to-continuation similarity and linguistic measures are also compared between human and model outputs.
+    Success predictions are compared with tutor-log correctness using accuracy, precision, recall, F1, ROC AUC,
+    point-biserial correlation and calibration bias, with probabilities thresholded at 0.50 for classification metrics.
+  judge: Automated comparisons use all-MiniLM-L6-v2 embeddings, human utterances and tutor-log correctness.
+  scale: Success probabilities from 0 to 1 or binary correctness judgments; aggregate semantic, linguistic, classification
+    and calibration metrics.
+  validation: Across repeated runs, prediction correlations were r = .766-.774 for probabilities and r = .845-.877
+    for binary judgments. With 10,000 bootstrap resamples, ROC AUC was 0.528 [0.480, 0.575] for simple context and
+    0.573 [0.525, 0.619] for extended context.
+  score_meaning: Higher cosine similarity means closer semantic agreement with human utterances, while stronger
+    local coherence does not necessarily mean more realistic novice reasoning. Positive calibration bias means learner
+    success is overestimated; ROC AUC of 0.50 represents random guessing, and lower type-token ratios indicate more
+    repetitive vocabulary.
+  annotation_process: Outputs are compared automatically with recorded learner utterances and correctness labels
+    from tutor logs. Each success-prediction condition is run twice to assess generation reliability.
+  results: GPT-4.1 achieved mean human-model cosine similarity of 0.16 with simple context and 0.19 with extended
+    context, while producing longer and more locally coherent utterances than learners. Its highest classification
+    accuracy was 0.540 for binary predictions with simple context, and all prediction conditions overestimated learner
+    success.
+  limitations: The study uses one chemistry dataset, evaluates general-purpose models without pedagogical fine-tuning,
+    and tests isolated step-level continuations and predictions rather than longer learning trajectories.
+  sources:
+  - https://arxiv.org/abs/2602.01015
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f7ad387c85

@@ -44,6 +44,50 @@ facets:
   - text
   - image
   size: 20 tasks (10 stories, 10 images), 32 personality profiles, 1,920 simulated dialogues; 40 dialogue pairs rated by teachers (120 annotations)
+card:
+  task: Conduct an English tutoring dialogue with a simulated third-grade student, helping them describe and interpret
+    a picture or discuss a story to improve their language skills.
+  items_built: The authors collected 10 stories from ourlittlejoys.com and 10 images from freepik.com using the
+    keywords "Fantasy cartoon characters," then simulated dialogues for all 32 combinations of high or low Big Five
+    traits with PATS and two baseline tutors, producing 640 dialogues per tutor and 1,920 overall. They selected
+    40 dialogue pairs covering both tasks, both baselines and the 10 most common personality profiles for expert
+    evaluation.
+  example: ''
+  scoring: Judges compare complete dialogues about the same subject with the same student personality, choosing
+    between PATS and a baseline; expert comparisons cover Motivation & Support, Suitability to Personality, Proactivity,
+    Engagement and Empathy. Human votes are combined by majority vote for each pair and dimension, and results are
+    reported as win rates.
+  judge: Four expert teachers and three LLM judges, GPT-4o, Llama V3.3 70B and Gemini-2.0-Flash, assign pairwise
+    preferences.
+  scale: Pairwise preference with ties; percentage of comparisons won, reported by task, baseline, judge and evaluation
+    dimension.
+  validation: Agreement among LLM judgments, treating reversed-order evaluations as separate judges, had Fleiss'
+    kappa of 0.35-0.41. An initial Prolific educator study had inter-annotator kappa below 0.2, and only 42% of
+    crowdworkers passed attention checks.
+  score_meaning: A higher win rate means the tutor's dialogues were preferred more often over the specified baseline,
+    rather than demonstrating measured student learning gains. For LLM judgments, a preference that changes when
+    dialogue order is reversed counts as a tie.
+  annotation_process: The expert teachers were recruited through professional educator channels, were fluent in
+    English and held higher-education degrees. Each teacher rated 30 pairs, with three teachers rating each pair.
+    LLM evaluation used 10 runs and presented each pair in both orders to check order bias.
+  results: PATS was preferred over both baselines across all five dimensions by experts and LLM judges. Against
+    the simple baseline, reported win rates across judges were 85-90% for Motivation & Support and 75-85% for Suitability
+    to Personality; experts gave PATS a 75% win rate for Proactivity.
+  limitations: The authors state that simulated personalities do not capture the full complexity of real learners,
+    the student model omits other important learner factors and needs, and long-term effects on learning require
+    evaluation with educators and schools.
+  sources:
+  - https://arxiv.org/abs/2601.08402
+  - https://github.com/donya-rooein/PATS
+  - https://donya-rooein.github.io/PATS/demo.html
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a1a0a6f99a

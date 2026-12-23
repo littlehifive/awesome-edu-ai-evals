@@ -28,6 +28,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 18,332 problem-solution pairs (70:30 train-test split)
+card:
+  task: Solve a college-level textbook problem in English, Spanish or Polish.
+  items_built: Pranav Gupta scraped textbook problems and their answer-key solutions with BeautifulSoup, converted
+    MathML to LaTeX and removed overlapping exercises across textbooks. The resulting dataset was divided into 70%
+    training data and 30% test data.
+  example: ''
+  scoring: GPT-4 assigns each generated response an accuracy rating, and the ratings are averaged to produce the
+    reported model score.
+  judge: GPT-4 assigns the accuracy ratings.
+  scale: Per-response accuracy ratings from 1 to 5; mean rating across responses.
+  validation: ''
+  score_meaning: The ratings mean fully inaccurate (1), mostly inaccurate (2), partially accurate (3), mostly accurate
+    (4) and fully accurate (5). A higher mean indicates more accurate answers.
+  annotation_process: The fine-tuned models generated two responses per test question, which GPT-4 rated.
+  results: Fine-tuned Llemma-7B achieved the highest mean rating of 1.47, compared with 1.41 for fine-tuned Llama-7B
+    and 1.10 for the unfine-tuned Llama-7B.
+  limitations: The authors identify limited Spanish and Polish coverage, heavier representation of math and science,
+    residual problems that depend on images or textbook hyperlinks, and GPT-4's tendency to assign extreme ratings.
+  sources:
+  - https://arxiv.org/abs/2510.06239
+  - https://huggingface.co/datasets/pranav-gupta/openstax-qa
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 1771
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_27e2e0dbec]
   extracted: 2026-12-23

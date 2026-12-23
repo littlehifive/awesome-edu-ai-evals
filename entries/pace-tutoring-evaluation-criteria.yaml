@@ -27,6 +27,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 criteria
+card:
+  task: Write the next mathematics tutor response based on the student's persona profile and conversation history.
+  items_built: The framework evaluates personalized mathematics tutoring responses, with scoring examples developed
+    by domain-expert co-authors through designing and reviewing 30 randomly selected dialogues. Its evaluation dataset
+    contains 1,410 GPT-4-Turbo-8k tutor-student dialogues based on GSM8K questions and six Recess-inspired personas,
+    split into 1,200 training, 60 validation and 150 test dialogues; human reviewers removed short dialogues, unresolved
+    problems and problematic conversations.
+  example: ''
+  scoring: GPT-4 ranks models' responses from lowest to highest on each of six criteria using the conversation history
+    and student persona; for unseen personas, it labels response pairs as win, lose or tie. Separately, outputs
+    are compared with reference responses using BLEU-1 through BLEU-4, ROUGE-1, ROUGE-2, ROUGE-L, METEOR and BERTScore,
+    with their arithmetic mean reported as Avg.
+  judge: GPT-4 assigns the rankings and pairwise judgments, while automatic text metrics compare outputs with references.
+  scale: Lowest-to-highest ranking on six criteria; win, lose or tie for unseen-persona comparisons; nine reference-based
+    metrics and their average.
+  validation: ''
+  score_meaning: Higher rankings indicate better conversational flow, relevance to the student's inquiry, adaptation
+    to the student's characteristics, encouragement of participation, consistency with prior interactions and learning
+    preferences, and stimulation of curiosity. Higher reference-based scores indicate greater similarity to the
+    reference response.
+  annotation_process: Each criterion's GPT-4 prompt includes five ranking demonstrations curated by domain-expert
+    co-authors. The judge receives the student persona, conversation history and competing model responses.
+  results: PACE achieved the highest reference-based average, 34.55, compared with 27.70 for Qwen2-72B-Instruct.
+    It also ranked above the comparison models on all six GPT-4-assessed criteria.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2502.12633
+  extracted: '2026-12-23'
+signals:
+  citations: 47
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8fff2670fb]
   extracted: "2026-12-23"

@@ -30,6 +30,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 2,000 questions (480 testmini released; 1,520 test)
+card:
+  task: Solve a math question, including all its sub-questions, using a photograph containing the question text
+    and relevant figures.
+  items_built: The authors selected 2,000 questions from 1.5 million user-uploaded photographs of textbooks, exam
+    papers and printed exercises, using a math classifier followed by unanimous approval from GPT-4o, Doubao-1.5-vision-pro-32k
+    and Qwen2.5-VL-Instruct-72B. Human annotators then filtered the images and added image-condition labels, question
+    metadata, transcriptions, figure descriptions and reference answers, with each question independently verified
+    by at least two expert annotators.
+  example: ''
+  scoring: The automated pipeline compares extracted answers with reference answers using rules for mathematical
+    equivalence, numerical tolerance, units and symbolic structure. It averages question-level strict and loose
+    scores to report accuracy overall and within each knowledge category.
+  judge: GPT-4.1-nano assigns the answer-comparison scores.
+  scale: Per-question strict scores of 0 or 1 and loose scores from 0 to 1; aggregate accuracy reported as percentages.
+  validation: ''
+  score_meaning: Strict scoring gives credit only when every sub-answer is correct; loose scoring gives the proportion
+    of sub-questions answered correctly within a question. Higher scores mean more correct answers, with loose accuracy
+    giving equal weight to each question rather than each sub-question.
+  annotation_process: An OpenAI API step first extracts final answers from raw model responses, and an automated
+    comparison step then checks those answers against the reference answers.
+  results: Doubao-1.5-thinking-vision-pro led the image-only evaluation with 53.9% loose accuracy and 41.0% strict
+    accuracy. All quantitative results used the 480-question testmini subset.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2508.06009
+  - https://huggingface.co/datasets/junfeng0288/MathReal
+  - https://github.com/junfeng0288/MathReal
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: 1658
+  github_stars: 16
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_324eb660e1]
   extracted: '2026-12-23'

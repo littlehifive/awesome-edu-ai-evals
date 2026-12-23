@@ -40,6 +40,32 @@ facets:
   modality:
   - text
   size: 818 usable MCQs (history 240, civics 240, biology 209, geography 129); 516-item balanced Tier 1 subset (129 per subject)
+card:
+  task: Choose the correct answer from four options for each Vietnamese High School Graduation Examination question.
+  items_built: Hai Dang Vu compiled questions from official exams, with each item containing a question stem, four
+    choices, an answer key, a difficulty label and an exclusion tag. The balanced Tier 1 subset contains 129 items
+    per subject.
+  example: ''
+  scoring: Accuracy is the percentage of model answers that match the answer key.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per item; overall accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means the model answers a larger share of exam questions correctly.
+  annotation_process: Model answers are compared automatically with the answer key.
+  results: Qwen3 235B outperformed Vistral 7B by 15.9 percentage points. Civics was the hardest subject for every
+    model, with peak accuracy of 38-44%.
+  limitations: ''
+  sources:
+  - https://zenodo.org/records/20687385
+  - https://doi.org/10.5281/zenodo.20687384
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_efc8285fa9

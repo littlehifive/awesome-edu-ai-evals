@@ -29,6 +29,46 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,412 questions with 1,438 images
+card:
+  task: Answer a Chinese high-school physics multiple-choice question and provide step-by-step reasoning, with or
+    without its associated images.
+  items_built: The authors collected over 2,000 publicly available exam-paper PDFs covering all three high-school
+    years, used Mathpix OCR to extract text and images, and retained 1,412 image-associated multiple-choice questions
+    with solution analyses after removing duplicates and non-compliant items. Annotators qualified through standardized
+    exams corrected grammar and LaTeX formatting, physics-knowledgeable annotators reviewed GPT-4.1 subject classifications,
+    and GPT-4.1 assigned difficulty levels from 1 to 5.
+  example: As shown in the figure, two small balls A and B, each with a mass of m, are connected by a thin string.
+    Ball A is linked to a light spring, with the other end of the spring fixed to a vertical wall. The balls are
+    connected to the ceiling by a thin string. At the beginning, both balls are stationary...
+  scoring: Final answers are compared with standard answers, and the resulting item scores are averaged as ACC.
+    Gemini-2.5-Flash judges each extracted reasoning step as correct or incorrect; the proportion correct is calculated
+    for each question and averaged across questions as ASA, while the number of steps is averaged as ASC.
+  judge: Automatic comparison with the answer key scores final answers, and Gemini-2.5-Flash grades reasoning steps.
+  scale: Answer scores of 0, 0.5 or 1, reported as ACC percentages; binary step scores, reported as ASA percentages;
+    mean reasoning-step count as ASC.
+  validation: ''
+  score_meaning: An exact answer match earns 1, a non-identical answer that is a subset of the standard answer earns
+    0.5, and any other answer earns 0. Higher ACC means better final-answer performance, higher ASA means a larger
+    average share of steps judged correct, and higher ASC means longer reasoning rather than necessarily better
+    reasoning.
+  annotation_process: Scripts automatically compare generated answers with the answer key. For reasoning evaluation,
+    each response is split into a sequence of steps, and each step is submitted to Gemini-2.5-Flash for a binary
+    correctness judgment.
+  results: Among 20 evaluated models, Gemini-2.5-Pro led with images at 78.4% ACC and 85% ASA, with an average of
+    5.0 reasoning steps per question.
+  limitations: Some deep-thinking models, including QvQ-Max without images, failed to follow the required reasoning
+    template, which interfered with step-by-step evaluation.
+  sources:
+  - https://arxiv.org/abs/2509.15839
+  - https://github.com/luozhongze/Multi-Physics
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_264f06dbb5]
   extracted: 2026-12-23

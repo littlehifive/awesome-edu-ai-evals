@@ -30,6 +30,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,351 questions (115 dev, 424 validation, 3,812 test)
+card:
+  task: Select the correct answer from four options for each Chinese K-12 subject question.
+  items_built: The authors collected questions from thousands of regional homework, practice and mock-exam papers
+    available online, mainly in PDF and Word formats, avoiding Gaokao and Zhongkao papers. They parsed text with
+    scripts and complex formulas manually into LaTeX, standardized questions to four options, checked duplicates,
+    formulas and answers in three manual rounds, and split the collection into 115 development, 424 validation and
+    3,812 test questions.
+  example: 四位同学赛跑，丁丁用了106秒，强强用了1分15秒，明明用了92秒，奇奇用了1分50秒。（ ）跑得最快。 A. 丁丁 B. 强强 C. 明明 D. 奇奇
+  scoring: Regular expressions extract the selected option from each model response, which is compared with the
+    answer key to calculate accuracy. The release reports accuracy for zero-shot, five-shot answer-only and five-shot
+    chain-of-thought prompting, plus the average across these three settings.
+  judge: Exact match with the answer key.
+  scale: Each answer is correct or incorrect; final scores are percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of selected options match the answer key; it measures answer
+    correctness rather than the quality of the model's explanation.
+  annotation_process: Test predictions are submitted to the benchmark website and scored automatically against private
+    test answers.
+  results: Qwen-72B-Chat led with 88.8% accuracy averaged across the three prompting settings, followed by ERNIE-Bot
+    4.0 at 85.5%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2401.15927
+  - https://huggingface.co/datasets/E-EVAL/E-EVAL
+  - https://github.com/AI-EDU-LAB/E-EVAL
+  extracted: '2026-12-23'
+signals:
+  citations: 45
+  citations_source: OpenAlex
+  hf_downloads: 261
+  github_stars: 34
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6b8b6b812f, r_784e40b28a]
   extracted: 2026-12-23

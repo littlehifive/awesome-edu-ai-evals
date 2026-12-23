@@ -24,6 +24,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 6 criteria, 4 levels; applied to 157 feedback messages (314 ratings)
+card:
+  task: Write feedback identifying strengths and mistakes in a student's handwritten mathematics answer and provide
+    two practice exercises, using the question, answer image, worked solution and verified grade.
+  items_built: The evaluation used answers from voluntary, 10-minute undergraduate mathematics bonus tests at Vrije
+    Universiteit Brussel, with GPT-5.1 generating one feedback message per answer after human verification of the
+    grade. From three tasks in the English-taught cohort, the authors sampled 51, 51 and 55 messages across five
+    grade bands to cover different performance levels.
+  example: ''
+  scoring: Reviewers judged each feedback message against the student's answer, question, worked solution and verified
+    grade, assigning separate scores for the six criteria. Results were reported as rating distributions and percentages
+    in each category for each criterion.
+  judge: Six human reviewers assigned the scores.
+  scale: Each criterion is scored from 0 to 3; results are reported as counts and percentages by rating category.
+  validation: ''
+  score_meaning: Scores mean 0 deficient, 1 weak, 2 adequate and 3 strong, judged relative to the student's answer
+    and demonstrated level. The highest ratings require correct evaluation, precise explanations of strengths and
+    errors, targeted next steps, alignment with the expected method, clear and constructive wording, and correctly
+    calibrated practice exercises.
+  annotation_process: Two reviewers independently rated each of the 157 messages. They also checked whether the
+    feedback mentioned a strength, proposed an improvement or extension, gave a concrete next step and included
+    two practice exercises.
+  results: GPT-5.1 received strong ratings for practice-exercise quality in 300 of 314 ratings (95.5%). Mathematical
+    accuracy was rated strong in 195 ratings (62.1%) and deficient in 26 (8.3%).
+  limitations: The authors note that each message had only two reviewers and that important differences remained
+    between reviewers, especially for diagnostic specificity and actionability.
+  sources:
+  - https://arxiv.org/abs/2610.27881
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_174a27eb59]
   extracted: 2026-12-23

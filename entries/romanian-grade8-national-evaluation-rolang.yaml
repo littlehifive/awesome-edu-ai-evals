@@ -28,6 +28,32 @@ facets:
   rated_responses: false
   modality: [text]
   size: 399 questions (110 short answer, 19 fill-in-the-blank, 25 true/false, 138 multiple choice, 107 composition)
+card:
+  task: Answer Romanian-language eighth-grade exam questions using only the question text, across multiple-choice,
+    fill-in-the-blank, true/false, short-answer and composition formats.
+  items_built: The benchmark contains 399 questions drawn from Romanian eighth-grade National Evaluation language
+    tests from 2021 to 2025, with official answer keys and scoring rubrics.
+  example: ''
+  scoring: Responses are evaluated automatically against official scoring rubrics, which specify how points are
+    awarded and give correct answers where applicable, using exact-answer checks and an LLM judge.
+  judge: Exact-answer checks and gemma3-27b-it assign scores.
+  scale: ''
+  validation: Three eighth-grade Romanian teachers reviewed the judge's scores on three tests and found that it
+    overestimated scores.
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.47810/clib.26.10
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_84133b7101]
   extracted: 2026-12-23

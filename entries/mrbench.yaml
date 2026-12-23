@@ -2,6 +2,7 @@ id: mrbench
 name: MRBench
 kind: benchmark
 year: 2024
+featured: true
 summary: 192 math mistake-remediation dialogue contexts (132 from MathDial, 60 from Bridge) with 1,596 responses from seven LLMs and human tutors, each labeled by trained annotators on eight pedagogical dimensions such as mistake identification, guidance and answer revealing; tutors are scored by desired-label match rate and LLM judges by correlation with the human labels.
 readme_section: tutoring
 adapted_from: [mathdial, bridge]
@@ -30,6 +31,46 @@ facets:
   rated_responses: true
   modality: [text]
   size: 192 dialogues, 1,596 tutor responses (1,344 LLM, 252 human), each labeled on 8 dimensions
+card:
+  task: Write the next tutor response in a mathematics dialogue to address the student's mistake or confusion.
+  items_built: The authors selected 60 of Bridge's 700 elementary-level dialogues between real students and tutors,
+    retaining contexts ending in student error or confusion and excluding visual contexts. They also cut MathDial
+    conversations between human tutors and simulated students at a student mistake, kept the next teacher turn as
+    the reference response, and manually inspected the data to retain 132 middle-school examples.
+  example: 'Tutor: What is the name of a 5-sided polygon? Student: a octogon'
+  scoring: For each tutor and dimension, Desired Annotation Match Rate (DAMR) is the percentage of responses receiving
+    the desired human-assigned label. LLM evaluators are assessed separately using Annotation Correlation (AC),
+    the Pearson correlation between their labels and human annotations.
+  judge: Four English-proficient annotators with postgraduate degrees in computer science assigned the gold labels;
+    teaching experience was not required.
+  scale: Three labels per dimension; DAMR reported as a percentage for each dimension, and AC as Pearson correlation.
+  validation: The four-annotator pilot achieved Fleiss' kappa of 0.65; independent double annotation of 40 benchmark
+    dialogues achieved average Cohen's kappa of 0.71. Prometheus2 and Llama-3.1-8B evaluator correlations with human
+    labels were mostly negative, except for human-likeness.
+  score_meaning: The desired labels reward identifying and locating the mistake, correct and relevant guidance,
+    a clear next action, coherence, natural language, an encouraging tone, and withholding the final answer. Higher
+    DAMR means more responses meet that dimension's target; for mistake identification, Yes means accurate identification,
+    No means the mistake was missed, and To some extent means ambiguous or uncertain identification.
+  annotation_process: Annotators received an interactive training document and oral instructions, then independently
+    labeled the same eight pilot dialogues, producing 544 labels each. In the main annotation, each annotator was
+    assigned responses from 48 dialogue contexts, with 40 contexts independently labeled by two annotators; dimensions
+    were judged independently.
+  results: The authors ranked Llama-3.1-405B as the most effective tutor overall, followed by Mistral. Human novice
+    responses achieved only 1.67% DAMR for actionability, while expert responses were judged substantially better
+    than novice responses overall.
+  limitations: The evaluation treats dimensions independently despite possible relationships between them and scores
+    individual tutor turns rather than measuring whole-dialogue effects on student learning.
+  sources:
+  - https://arxiv.org/abs/2412.09416
+  - https://github.com/kaushal0494/UnifyingAITutorEvaluation
+  extracted: '2026-12-23'
+signals:
+  citations: 177
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 36
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3924fc8fab, r_b355e1bb04, r_d4f8b0ce64]
   extracted: 2026-12-22

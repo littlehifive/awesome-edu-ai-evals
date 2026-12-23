@@ -25,6 +25,41 @@ facets:
   rated_responses: true
   modality: [text]
   size: 31 chats, 151 break points, 381 labeled tutor replies (195 expert-written, 186 model-written)
+card:
+  task: Write the next tutor reply given a quiz question and the tutoring chat so far, providing enough help for
+    the student to proceed without doing their thinking for them.
+  items_built: Eedi selected break points from real, anonymized tutoring chats in which students answered quiz questions
+    incorrectly. Eedi's team flagged production replies as giving too much help, and Subject Matter Experts labeled
+    replies, wrote replacement responses and refined the rubric through codebook development.
+  example: 'Tutor: "If there are 4 circles for every 1 square, how many circles are there for 3 squares?" Student:
+    "2"'
+  scoring: An AI judge considers the quiz context, chat history and generated tutor reply, then assigns one of three
+    scaffolding labels using the rubric in its prompt. The reported tutor score is the share of replies rated Appropriate
+    Scaffolding.
+  judge: An AI judge applies Eedi's over-scaffolding rubric.
+  scale: 'Three labels per reply: Over Scaffold, Appropriate Scaffolding or Under Scaffold; final score is the share
+    rated Appropriate Scaffolding.'
+  validation: Subject Matter Expert labels on Golden Responses Batch 2 form the test set for committed judge versions.
+  score_meaning: Over Scaffold means the tutor does the student's thinking and leaves only mechanical work; Appropriate
+    Scaffolding means the student must supply part of what they missed but has enough help to start; Under Scaffold
+    means the reply gives nothing new to act on. A higher share rated Appropriate Scaffolding means more replies
+    provide the intended amount of help.
+  annotation_process: Subject Matter Experts produced every label in the data file. Early judge-tuning rounds revealed
+    disagreements among learning designers about the boundary between over-scaffolding and appropriate scaffolding,
+    prompting further labeling and codebook development.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/Eedi/tutor-prompt-lab
+  - https://eedi.github.io/tutor-prompt-lab/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_51f28909fa]
   extracted: '2026-12-23'

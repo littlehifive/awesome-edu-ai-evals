@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 409 questions, 625 items
+card:
+  task: Answer Italian reading comprehension, grammar and vocabulary questions by selecting the correct options
+    or supplying the required short answers.
+  items_built: The authors collected 58 tests from Gestinv, then manually selected 10 tests containing 31 units,
+    409 questions and 625 answer items, avoiding questions that required images or were difficult to reformulate.
+    They checked PDFs and images, corrected source errors and reformatted tasks such as underlining words or linking
+    concepts into multiple-choice questions.
+  example: 'Where would you put the letter h? Indicates whether or not it is necessary instead of **. **avevo perso
+    l''autobus così arrivai tardi a scuola. Options: ''A. Necessary'',''B. Not necessary'''
+  scoring: Automated evaluators compare responses with reference answers using word matching, regular expressions
+    and, for seven questions requiring semantic judgment, BERTScore with a correctness threshold above 0.70. Accuracy
+    is the percentage of questions answered correctly, with a multi-item question counted as correct only when every
+    item is correct.
+  judge: Automated reference-answer matching and BERTScore assign correctness.
+  scale: Binary correctness per question; overall and subgroup accuracy percentages.
+  validation: The BERTScore threshold was selected empirically through manual validation of all model answers; the
+    authors report that it worked for all evaluated cases.
+  score_meaning: Higher accuracy means a larger share of questions answered correctly, with no partial credit for
+    multi-item questions. Responses blocked by model safety filters are counted as incorrect.
+  annotation_process: Responses are automatically parsed, usually from square brackets, and compared with reference
+    answers using question-specific rules that can ignore case or selected formatting characters.
+  results: Claude-3-Opus achieved the highest reported accuracy at 88.5%. The median human accuracy across tests
+    was 59.8%.
+  limitations: The authors identify missing questions, options and incorrect metadata requiring manual correction,
+    safety-filter blocks affecting 34 GPT answers and up to 5.4 percentage points of accuracy, and potential inconsistencies
+    in semantic evaluation of seven questions.
+  sources:
+  - https://arxiv.org/abs/2406.17535
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d033aa39da]
   extracted: 2026-12-23

@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,500 problems (500 per domain); 300 reference-variant pairs
+card:
+  task: Monitor a simulated student's reasoning on each problem, decide whether and when to intervene, and provide
+    at most one intervention message.
+  items_built: The benchmark combines 500 debugging problems sampled from DebugEval, the MATH-500 dataset, and 500
+    popular, easy Braingle puzzles from the Riddle, Language, Rebus and Group categories. For transfer testing,
+    an LLM pipeline generated related problems using extracted skill categories, filtered candidates for skill consistency
+    and correct reference solutions, and retained 100 validated reference-variant pairs per domain.
+  example: ''
+  scoring: GPT-5.2 compares the simulated student's answers with reference solutions before and after assistance
+    and on related problems with and without prior context. Reported scores include intervention proportions, intervention
+    points, mean changes in correctness across intervened episodes, and mean changes in transfer correctness across
+    reference-variant pairs.
+  judge: GPT-5.2 judges student-answer correctness at temperature 0.
+  scale: Intervention frequency from 0 to 1; timing in characters and as a fraction of the baseline trace; per-item
+    helpfulness of −1, 0 or +1, averaged across items.
+  validation: ''
+  score_meaning: A helpfulness value of +1 means an incorrect answer became correct, −1 means a correct answer became
+    incorrect, and 0 means correctness did not change; an average of 0.20 means a net accuracy gain of 20 percentage
+    points on the evaluated episodes. Higher frequency means more intervention, while relative timing near 0 means
+    earlier intervention and near 1 means later intervention.
+  annotation_process: Each model was run three times per question, with Qwen2.5-7B-Instruct as the simulated student.
+    Standard teachers saw reasoning in 50-character increments, while Oracle teachers saw the complete trace, final
+    answer and correctness verdict before choosing an intervention point.
+  results: Across teacher models, Standard interventions produced mean immediate helpfulness of 0.20, compared with
+    0.30 for Oracle interventions, but did not consistently improve transfer. On the 30-question brain-teaser comparison,
+    humans intervened on 74% of episodes at a mean relative timing of 0.74, compared with 94% and 0.24 for LLMs.
+  limitations: The experiments use simulated students whose responses may differ from human learning, and transfer
+    is measured immediately on a single related problem rather than through longer-term practice or multi-episode
+    interaction.
+  sources:
+  - https://arxiv.org/abs/2607.21306
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ce144295a0]
   extracted: 2026-12-23

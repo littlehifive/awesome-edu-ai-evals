@@ -24,6 +24,47 @@ facets:
   eval_methods: [annotator_rating, rubric_llm_judge]
   rated_responses: false
   modality: [text]
+card:
+  task: Generate feedback explaining a student's predicted course outcome using the supplied behavioral data, explainer
+    results and course context.
+  items_built: The rubric was developed for evaluating explanations of student performance predictions, using decomposed
+    questions checked by a computational social scientist who was not involved in creating the prompts. It was applied
+    to 21,915 explanations generated for 315 students, 105 each from Digital Signal Processing, Villes Africaines
+    and Elements de Geomatique, using three LLMs, three post-hoc explainers and eight prompting strategies.
+  example: '"Given the information above, follow the instructions precisely and write a small report on what you
+    found. Only use the results from the explainable AI approach and the student''s behavior data to justify your
+    conclusions."'
+  scoring: Each explanation receives yes/no judgments against the applicable rubric questions, with the proportion
+    of yes answers averaged across students and courses and reported overall and by criterion. Final feedback is
+    also evaluated using Flesch-Kincaid Grade Level, Gunning Fog Index, SMOG index and LanguageTool Grammar Issues.
+  judge: Three human experts and GPT-4o assign rubric judgments; automated tools calculate readability and grammar
+    metrics.
+  scale: Binary yes/no judgments; mean proportion of yes answers, plus readability indices and grammar issue counts.
+  validation: Human inter-rater agreement was Cohen's κ = 0.71 ± 0.13, and GPT-4o agreed with human judgments on
+    94.68% ± 5.20 of answers. Agreement for using course content and structure was lower, at κ = 0.52.
+  score_meaning: Yes means the explanation satisfies the criterion, so a higher proportion indicates stronger compliance
+    with the rubric. Lower readability scores indicate easier reading, and fewer grammar issues indicate fewer detected
+    errors.
+  annotation_process: All three experts first rated the same 42 responses, after which each independently evaluated
+    84 to 105 additional responses, yielding 315 human-annotated responses and over 2,350 annotations. GPT-4o rated
+    the shared 42-response set using the same questions, then annotated all explanations and the final presentation-stage
+    feedback.
+  results: GPT-4o ranked highest for explanation selection, followed by Gemma2-9B and Llama3-70B, with overlapping
+    95% confidence intervals. Llama3-70B ranked highest for explanation presentation and made the fewest grammatical
+    errors, while GPT-4o had the best readability scores.
+  limitations: The authors identify variability between explainers and difficulty evaluating natural-language explanations
+    independently of prior beliefs and knowledge.
+  sources:
+  - https://arxiv.org/abs/2409.08027
+  - https://github.com/epfl-ml4ed/iLLuMinaTE
+  extracted: '2026-12-23'
+signals:
+  citations: 34
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_433ad7233c]
   extracted: '2026-12-23'

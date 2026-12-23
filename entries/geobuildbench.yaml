@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 489 problems
+card:
+  task: Write an executable geometry-construction DSL program that turns each natural-language problem into a diagram
+    containing the required objects and satisfying the specified geometric constraints.
+  items_built: The authors curated 489 Chinese plane-geometry problems from GeoQA and online textbook repositories,
+    using GPT-4.1 to reject diagram-dependent or incomplete problems, remove answer queries and extract required
+    objects and verification conditions. Human annotators checked the extracted representations and geometric realizability,
+    removing inconsistent cases.
+  example: '"PA and PB are tangents to circle O, with A and B as the points of tangency, and AC is a diameter. Given
+    angle APB = 40 degrees."'
+  scoring: An automatic verifier checks program execution, required-object coverage and geometric constraint satisfaction;
+    the success rate is the percentage of problems passing all three checks within five iterations. Additional measures
+    track iteration counts, structural hallucinations, missing objects and unsatisfied constraints.
+  judge: A Python geometry kernel and an automatic verification module assign the scores.
+  scale: Binary success per problem; overall success percentage, iteration statistics and error counts.
+  validation: ''
+  score_meaning: Success requires error-free execution, every required object and every annotated constraint; alternative
+    diagrams and auxiliary objects are allowed. Higher success rates mean more problems were constructed correctly,
+    while lower iteration and error counts indicate fewer attempts and structural failures.
+  annotation_process: Two graduate-level annotators with formal mathematics training followed shared guidelines
+    for object types, condition schemas and rejection criteria. Every retained item received at least one review,
+    a subset received independent second reviews, and disagreements were resolved through discussion. During evaluation,
+    programs were checked automatically against these verified object lists and conditions, with rendered diagrams
+    and structured error feedback returned for revision.
+  results: GPT-5.1 achieved the highest success rate at 78.9%, followed by Gemini-3-Flash at 75.3%, under the five-iteration
+    limit.
+  limitations: The authors limit the benchmark to Chinese plane geometry, a closed set of object and relation types
+    and a construction DSL, and note that results depend on the interaction budget, visual feedback, prompting and
+    evaluation setup.
+  sources:
+  - https://arxiv.org/abs/2605.13167
+  - https://github.com/ooongs/GeoBuildBench
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_aa1a27abcf]
   extracted: 2026-12-23

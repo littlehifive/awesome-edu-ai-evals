@@ -40,6 +40,40 @@ facets:
   modality:
   - text
   size: 12,000 questions (paper); 2,716 rows in the released test file
+card:
+  task: Assign a score to a supplied answer to a Chinese subjective question using the question and its reference
+    answer, scoring points or rubric.
+  items_built: The 12,000 questions were generated through a pipeline using GPT-4o for knowledge points, Qwen-2.5-72B
+    for questions and GPT-4o-Mini for answers, followed by manual validation. The dataset was split into training,
+    validation and test sets in a 10:1:1 ratio.
+  example: ''
+  scoring: Predicted scores are compared with reference scores attributed to human graders, with squared errors
+    averaged across evaluated answers to obtain MSE. Scores are also converted into binary labels at a 0.5 threshold
+    for accuracy and F1, and into five ordinal levels for quadratic weighted kappa against the reference scores.
+  judge: Human graders provide the reference scores used for automatic metric calculation.
+  scale: Scores from 0 to 1; binary threshold of 0.5; ordinal levels of 0, 0.25, 0.5, 0.75 and 1; final metrics
+    are MSE, accuracy, F1 and QWK.
+  validation: ''
+  score_meaning: Zero denotes a zero-credit answer, 1 denotes full credit and intermediate scores denote partial
+    credit; scores of at least 0.5 receive the positive binary label. Lower MSE and higher accuracy, F1 and QWK
+    indicate closer agreement with reference grading, with QWK ranging from −1 for worse-than-random agreement to
+    1 for perfect agreement.
+  annotation_process: Generated questions and answers underwent manual validation.
+  results: The proposed four-module framework achieved an MSE of 0.019 on GT, compared with 0.038 for the strongest
+    LLM-based baseline.
+  limitations: The authors note that GT questions and answers are LLM-generated, well-structured and typically well-aligned,
+    limiting the additional benefit of reverse matching and direct textual similarity.
+  sources:
+  - https://arxiv.org/abs/2510.07912
+  - https://github.com/EIInfo/LASQ
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e4378e3c53

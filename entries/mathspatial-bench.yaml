@@ -30,6 +30,40 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 2,000 benchmark problems (plus 8,000 training problems)
+card:
+  task: Answer a spatial-geometry question using its diagrams, either selecting an answer option or filling in a
+    numeric answer.
+  items_built: The authors collected 35,428 candidates from sources including Baidu Wenku, Zujuan and textbooks,
+    then filtered and deduplicated them to produce 10,000 verified problems, with 2,000 reserved for evaluation.
+    Checks included GPT-4.1-assisted visual similarity analysis, semantic text filtering, manual verification and
+    rule-based geometric checks with human review.
+  example: ''
+  scoring: Final answers are compared with the reference answers to calculate percentage accuracy overall and by
+    subtype. Model results are averaged over two independent runs.
+  judge: ''
+  scale: Correct or incorrect per answer; percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of problems answered correctly.
+  annotation_process: Official solutions were retained where available; for about 800 problems across the full dataset
+    without official solutions, graduate students trained in geometry and engineering drawing wrote solutions that
+    underwent dual-reviewer cross-validation. Items were discarded when annotators could not reach consensus on
+    geometric validity. For the human baseline, 80 students worked under closed-book conditions, with each problem
+    answered by 20 independent participants and results micro-averaged.
+  results: GPT-5 achieved the highest model accuracy at 58.5%, compared with 96.3% for humans.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2602.11635
+  - https://huggingface.co/datasets/shuolucs/MathSpatial
+  - https://github.com/shuolucs/MathSpatial
+  - https://shuolucs.github.io/MathSpatial
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: 19231
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_76e89a13d6]
   extracted: '2026-12-23'

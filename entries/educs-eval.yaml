@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: 1,439 texts (EduCS-eval); 697 texts with 1,252 IPA spans (EduCS-eval-IPA)
+card:
+  task: Generate speech from each Mandarin-English teaching text using a reference voice, including any phonetic
+    demonstrations marked with IPA.
+  items_built: The authors constructed EduCS-eval with 1,439 bilingual texts and EduCS-eval-IPA with 697 texts containing
+    1,252 IPA spans, using sources different from the training texts and checking for exact and normalized whole-text
+    matches against both training corpora. Reference audio was randomly selected from the Mandarin subset of Seed-TTS-Eval.
+  example: ''
+  scoring: FireRedASR2-AED transcriptions of generated speech are compared with the input text for WER, using Mandarin
+    characters and English words as scoring units; SIM is the cosine similarity between generated and reference
+    speech embeddings from a WavLM-based speaker verification model. Listening tests report the percentage of sentences
+    with entirely correct IPA pronunciation and the shares of paired naturalness judgments favoring each model or
+    neither.
+  judge: FireRedASR2-AED and a WavLM-based speaker verification model provide automatic scores; listeners judge
+    IPA pronunciation, and 15 listeners judge naturalness.
+  scale: WER (%), speaker-embedding cosine similarity, IPA sentence accuracy (%), and A/B/no-preference judgment
+    shares (%).
+  validation: ''
+  score_meaning: Lower WER means fewer transcription errors, while higher SIM means greater similarity to the reference
+    speaker. An IPA sentence passes only when all its IPA content is pronounced correctly, ignoring surrounding
+    words and naturalness; a higher naturalness preference share means listeners more often chose that model's speech.
+  annotation_process: IPA listening tests used the same 100 texts containing 179 IPA spans for all evaluated models.
+    For naturalness, 50 sentences were randomly selected, and 15 listeners each judged every pair of synthetic utterances,
+    producing 750 judgments per comparison with particular attention to fluent language switching.
+  results: Dots.tts-soar fine-tuned on EduCS-sub achieved the lowest EduCS-eval WER at 2.431%, while the original
+    dots.tts-soar achieved the highest SIM at 0.821. On the IPA subset, dots.tts-soar fine-tuned on EduCS achieved
+    93% sentence accuracy, compared with 87% for CosyVoice3 fine-tuned on EduCS and 13%-25% for the three original
+    baselines.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2612.05123
+  - https://ryuclc.github.io/EduCS-demo/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_34dca03e84]
   extracted: 2026-12-23

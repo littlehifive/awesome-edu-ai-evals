@@ -2,6 +2,7 @@ id: indommlu
 name: IndoMMLU
 kind: benchmark
 year: 2023
+featured: true
 summary: 14,981 multiple-choice questions from Indonesian primary, junior and senior high school and university entrance exams, collected by teachers across 64 tasks including nine local languages and cultures, scored by accuracy.
 readme_section: multilingual_regional
 links:
@@ -30,6 +31,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: '14,981 questions, 64 tasks (repository release: 14,906 questions, 63 tasks)'
+card:
+  task: Choose the one correct answer from three to five options for each Indonesian school or university entrance
+    exam question.
+  items_built: Seven professional teachers with at least a bachelor's degree in education collected publicly available
+    web exam questions with answer keys after a one-hour workshop. The authors randomly checked each teacher's entries
+    against the source URLs and automatically removed repeated questions and questions without answer keys.
+  example: Ketentuan mengenai menteri diatur dalam UUD NRI Tahun 1945, yakni dalam Bab 5 tentang kementerian negara
+    tepatnya pada pasal... A. 17 B. 17 A C. 17 B D. 18 E. 19
+  scoring: For closed-source models, a regular expression extracts the answer letter from the first generated tokens,
+    with a random answer assigned if extraction fails; for open-source models, the main results use the option letter
+    with the highest first-token probability. Correctness is averaged by subject across education levels, then combined
+    into subject-area scores and an overall average.
+  judge: Automatic comparison with the exam answer key assigns correctness.
+  scale: Each answer is correct or incorrect; the final metric is average accuracy expressed as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means more correct answers under the subject-based averaging procedure, with random
+    guessing yielding 20% to 27% depending on the number of options. The education-level analysis uses 65% as the
+    passing threshold.
+  annotation_process: Selected answers are compared automatically with the collected reference answer keys.
+  results: GPT-3.5 achieved the highest zero-shot overall accuracy at 53.2%. The best open-source model was mT0xxl
+    (13B), at 42.5%.
+  limitations: The benchmark excludes multimodal questions, arithmetic reasoning tasks and essay-style questions,
+    and the authors caution that potential contamination in GPT-3.5's pre-training data could affect its results.
+  sources:
+  - https://arxiv.org/abs/2310.04928
+  - https://huggingface.co/datasets/indolem/IndoMMLU
+  - https://github.com/fajri91/IndoMMLU
+  extracted: '2026-12-23'
+signals:
+  citations: 115
+  citations_source: OpenAlex
+  hf_downloads: 647
+  github_stars: 42
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fa49afe58e]
   extracted: 2026-12-23

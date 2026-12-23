@@ -37,6 +37,50 @@ facets:
   modality:
   - text
   size: 4 violation categories, 4 protocols, 3 scenarios; 3,339 utterances from 130 transcripts analyzed (not released)
+card:
+  task: Respond to a teacher's question as an elementary learner while maintaining the assigned knowledge, misconceptions
+    and reasoning boundaries.
+  items_built: The framework was developed through analysis of 3,339 simulated learner utterances from 130 teacher-simulated
+    learner transcripts across three elementary-learning scenarios collected in prior ETS research. Matched-trigger
+    cases were drawn from previously observed GPT-5.3-chat over-competence violations in Subtraction with Regrouping
+    and Mystery Substance, retaining the learner profile, preceding conversation and teacher utterance that triggered
+    the violation.
+  example: ''
+  scoring: Judges compare each generated response with the assigned knowledge profile to decide whether it violates
+    that profile, and recurrence rates summarize the share of evaluated responses judged to violate it. A separate
+    taxonomy analysis assigns one or more violation categories to human-identified violations.
+  judge: Claude Sonnet-4.6, GPT-5, GPT-5.5 and DeepSeek V4-Pro judge responses, with manual classification or resolution
+    when fewer than three agree.
+  scale: Per-response profile-adherence judgment; recurrence rate reported as a percentage, with separate multi-label
+    violation categories.
+  validation: At least three of four judges agreed on 78% of taxonomy cases and 86% of recurrence evaluations. Human
+    audits of these agreement subsets matched the majority classification in 93% of 30 taxonomy cases and 81% of
+    approximately 200 recurrence judgments.
+  score_meaning: A higher recurrence rate means more responses violate the assigned learner profile under conditions
+    that previously triggered competence leakage. Knowledge leakage exceeds permitted knowledge or procedures, metacognition
+    leakage shows prohibited awareness or updating, under-competence fails to demonstrate assigned abilities, and
+    Other covers remaining violations.
+  annotation_process: Each matched-trigger case is generated three times for every combination of four interaction
+    protocols and five model configurations, and all four judges independently evaluate each target response. Labels
+    supported by at least three judges are retained, while remaining recurrence cases are resolved manually; the
+    remaining 22% of taxonomy cases are also classified manually.
+  results: For GPT-5.3-chat, recurrence rose from 61.7% under isolated questioning to 90.0%, 88.3% and 70.0% under
+    the three conversation-based protocols in Subtraction with Regrouping, and from 21.6% to 47.1%, 37.3% and 33.3%
+    in Mystery Substance. More capable models generally had lower recurrence, but higher reasoning effort did not
+    consistently improve adherence.
+  limitations: The exploratory analysis does not establish causal relationships, does not control the distribution
+    of teacher questions eliciting cognitive versus metacognitive behavior, and evaluates fixed learner knowledge
+    states rather than learning over time.
+  sources:
+  - https://arxiv.org/abs/2611.34042
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b44ee94538

@@ -41,6 +41,48 @@ facets:
   modality:
   - text
   size: 325 headwords, 546 senses (250 test, 75 demonstration)
+card:
+  task: Write definitions for all major contemporary senses of a Japanese headword, given its part of speech and
+    reading where applicable, using only words in the TUBE16K defining vocabulary.
+  items_built: D3J contains 325 headwords and 546 reference senses, split into 250 test headwords and 75 demonstration
+    headwords, with obsolete words and words used primarily in fixed expressions excluded. A professional lexicographer
+    reviewed and corrected the definitions for accuracy and clarity, and a native Japanese-speaking author with
+    an NLP background checked guideline compliance.
+  example: '"揺らぐ<Shake/Waver>" → "揺れる。<Shake.>", "(物事や気持ちなどが) 不安定になる。<(Of things, feelings, etc.) become unstable.>"'
+  scoring: GPT-5.1 receives the generation instructions, generated definitions, reference definitions and rubrics,
+    then writes an assessment and a percentage score for each of four criteria. The overall score averages the four
+    criteria, and reported system scores are means across headwords.
+  judge: GPT-5.1 grades the definition sets through Prometheus-Eval.
+  scale: Four 0-100 percentage scores per headword; their average forms the overall score.
+  validation: GPT-5.1 achieved Kendall's tau of 0.631 with human overall scores, compared with 0.521 between humans;
+    criterion-wise agreement was 0.347 for truthfulness, 0.738 for coverage, 0.373 for sense specificity and 0.690
+    for guideline compliance. Manual checks of 60 criterion scores across 15 headwords found no inconsistencies
+    between the judge's written assessments and its calculated scores.
+  score_meaning: Truthfulness measures the share of generated definitions supported by the reference senses, coverage
+    measures the share of reference senses represented, sense specificity measures the ratio of distinct senses
+    after merging overlapping definitions to the original definition count, and guideline compliance measures the
+    share following the formatting rules. Higher scores are better, with 100 indicating that all relevant definitions
+    or senses satisfy the criterion.
+  annotation_process: For validation, three native Japanese speakers with NLP backgrounds scored GPT-4o definitions
+    for 100 sampled test headwords using the rubrics and guidelines, receiving feedback after their first 15 headwords.
+    They flagged four problematic reference definitions, which were excluded from validation and corrected in the
+    main dataset; machine-human and inter-human agreement were each averaged over three rater pairs.
+  results: Few-shot prompting with Claude was the best-performing single-turn combination and exceeded Wiktionary
+    on three criteria, with 90.3% of its definitions meeting the TUBE16K vocabulary constraint. Iterative simplification
+    raised this proportion to nearly 100% while leaving the other scores largely unchanged.
+  limitations: The authors identify low inter-human agreement, including a truthfulness Kendall's tau of 0.370,
+    and limited annotation resources as constraints on scoring reliability and further validation.
+  sources:
+  - https://arxiv.org/abs/2601.01842
+  - https://github.com/Yusuke196/dictionary-gen
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: 76
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_384490320f

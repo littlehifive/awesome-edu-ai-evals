@@ -40,6 +40,33 @@ facets:
   modality:
   - text
   size: 240 items with three experts' ratings
+card:
+  task: Generate a German university mathematics free-text assessment item and sample solution for a specified mathematical
+    concept and Anderson-Krathwohl taxonomy cell.
+  items_built: GPT-4 generated 240 items with sample solutions, covering 24 Anderson-Krathwohl taxonomy cells for
+    10 mathematical concepts.
+  example: ''
+  scoring: Experts rated taxonomy alignment, concept fit, and the completeness and correctness of each task and
+    solution. Taxonomy-level fit is reported using precision, recall and F1.
+  judge: Three mathematics experts assigned the ratings.
+  scale: Five-point ratings with question-specific anchors; precision, recall and F1 for taxonomy-level fit.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Only two experts rated every aspect of every item. The repository includes individual rater
+    files, a combined JSON file and a rating manual with five-point anchors for each rating question.
+  results: ''
+  limitations: Only two experts rated every aspect of every item.
+  sources:
+  - https://gitlab.com/Tech4Comp/itemforge-study-documents
+  - https://doi.org/10.3389/feduc.2024.1427502
+  extracted: '2026-12-23'
+signals:
+  citations: 40
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b87935d008

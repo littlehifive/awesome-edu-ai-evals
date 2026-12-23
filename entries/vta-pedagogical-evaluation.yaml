@@ -43,6 +43,44 @@ facets:
   modality:
   - text
   size: 5 levels; 600 annotated post-response pairs from 300 academic questions
+card:
+  task: Answer a student's academic question in a university discussion forum with a pedagogically appropriate teaching-assistant
+    reply.
+  items_built: The framework translates learning-science goals into observable teaching behaviors, refined through
+    review of forum discussions and a pilot on 20 responses. Its initial application used 300 academic questions
+    from 116 students across 85 courses and 40 departments, with Llama-3-70B-Instruct generating replies with and
+    without similar peer posts.
+  example: ''
+  scoring: Human raters assign a separate rubric score to each response on each pedagogical dimension. Automated
+    evaluator predictions are compared with the finalized human ratings using F1 and classification accuracy for
+    each dimension.
+  judge: Two master's students in education at Teachers College assign the human reference scores.
+  scale: Each dimension receives 0, 1, 2 or NA; automated evaluators are assessed with per-dimension F1 and accuracy.
+  validation: Inter-rater intraclass correlation was 0.81 at the 80-response checkpoint and 0.78 after the full
+    annotation.
+  score_meaning: A score of 2 means strong, content-specific pedagogical support, 1 means a weak or incomplete attempt,
+    and 0 means the behavior is absent; NA marks an inapplicable dimension. Higher F1 and accuracy mean closer agreement
+    between an automated evaluator and the human reference ratings.
+  annotation_process: The two volunteer annotators independently scored 20 practice responses, discussed disagreements
+    with an author, and helped clarify the rubric before independently rating the full set. Differences greater
+    than one point, found in 1.8% of the sample, were discussed with an author and resolved by majority agreement.
+    Cases differing by one point were divided equally among the author and the two annotators for a second review;
+    context-free responses were not rated on collaborative knowledge construction.
+  results: ''
+  limitations: The authors identify limited annotation data and annotator numbers, training examples drawn from
+    one response-generating model, lack of course-specific materials, and evaluation of pedagogical quality rather
+    than factual accuracy as limitations; student data cannot be released for privacy reasons.
+  sources:
+  - https://aclanthology.org/2025.findings-emnlp.518/
+  - https://github.com/Columbia-NLP-Lab/VTA_qa_evaluation
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_38064a00e7

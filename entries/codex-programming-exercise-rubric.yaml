@@ -39,6 +39,45 @@ facets:
   modality:
   - text
   size: 7 manual and 3 automated checks (demonstrated on 240 exercises, 120 rated by hand, and 20 explanations)
+card:
+  task: Generate an introductory programming exercise with a sample solution and tests, or write a step-by-step
+    natural-language explanation of supplied code.
+  items_built: The framework was developed to assess generated introductory programming exercises and code explanations,
+    and was applied to 240 exercises and 20 explanations produced by OpenAI Codex. Generation used two existing
+    exercises as prompts for new exercises and four programs as prompts for explanations; 120 generated exercises
+    were randomly selected for manual review, and all 240 underwent automated checks.
+  example: ''
+  scoring: Researchers assigned exercise rubric labels and checked explanations for completeness and line-level
+    correctness, reporting counts and percentages. Automated checks measured whether sample solutions ran, whether
+    they passed the generated tests, and the statement coverage of those tests.
+  judge: The four authors conducted manual assessments, and programmatic checks assessed solution execution, test
+    passing and coverage.
+  scale: 'Exercise labels: Yes, No or Maybe; explanation completeness: Yes or No; aggregate percentages, including
+    correctly explained lines and statement coverage.'
+  validation: ''
+  score_meaning: A sensible exercise has clear requirements in a logically coherent context, a novel exercise returns
+    no valid Google or GitHub matches, and a matching solution implements its description. Higher correctness and
+    coverage percentages indicate more accurately explained lines and more solution statements exercised by tests,
+    respectively.
+  annotation_process: Exercise cases labeled Maybe were jointly reviewed by at least two researchers to reach a
+    Yes or No consensus. All four researchers collaboratively assessed every explanation and agreed on strict line-level
+    correctness criteria, treating inaccurate comparisons and omitted conditional relationships as errors but allowing
+    omitted variable initializations.
+  results: OpenAI Codex explanations covered all parts of the code in 90% of cases, with 117 of 174 explanation
+    lines correct (67.2%). Around 90% of generated sample solutions ran and around 30% passed the generated tests;
+    passing test sets achieved 98% mean statement coverage.
+  limitations: The authors identify the small sample, limited prompt variety, absence of inter-rater reliability
+    calculations for exercise assessments, and the risk of generated materials perpetuating human biases.
+  sources:
+  - https://arxiv.org/abs/2206.11861
+  extracted: '2026-12-23'
+signals:
+  citations: 842
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_9702eed543

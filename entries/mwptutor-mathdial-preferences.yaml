@@ -25,6 +25,47 @@ facets:
   rated_responses: true
   modality: [text]
   size: 210 annotated dialogue pairs
+card:
+  task: Choose which tutor in a pair of five-turn math tutoring snippets is better on engagement, empathy, scaffolding
+    and conciseness, or mark them equal.
+  items_built: The authors selected 210 grade-school math word problems, including all 45 GSM8K test-set problems
+    used in the study, and paired the earliest MathDial human-tutor conversation for each problem with an MWPTutorliveGPT4
+    conversation. Both used an InstructGPT simulated student; MWPTutor conversations came from its published test-set
+    data or were generated with its public code, and all conversations were truncated to five turns.
+  example: ''
+  scoring: LLM preference judgments were compared with human judgments through correlations between average scores
+    for the four dimensions. For the study's tutor comparison, each vote was coded +1 for MWPTutor, -1 for MathDial
+    and 0 for equality, then summed within each pair and dimension and averaged across pairs.
+  judge: The reference judgments came from 35 Prolific annotators recruited for teaching experience, English fluency
+    and computer access.
+  scale: Three-way preferences on four dimensions; summed human scores from -5 to +5 per pair, reported as mean
+    scores across pairs.
+  validation: Human inter-rater Fleiss kappa was 0.11 for conciseness, 0.22 for engagement, 0.25 for empathy and
+    0.17 for scaffolding, treating each equal vote as two opposing votes.
+  score_meaning: Positive scores favor MWPTutor and negative scores favor MathDial; +5 or -5 means all five human
+    raters favored the same tutor. Engagement concerns student involvement, empathy concerns responding to hardship
+    while sustaining motivation, scaffolding concerns helping students reach answers themselves, and conciseness
+    concerns progress without redundant steps.
+  annotation_process: Five people independently rated each pair in seven batches of 30 pairs, with randomized left-right
+    placement, tutor identities hidden and instructions to focus on tutor utterances. Raters received task and metric
+    descriptions and could choose either tutor or equality, with equality discouraged. GPT-4o-2024-08-06, Qwen2.5-72B-Instruct-Turbo
+    and Llama-3.1-405B-Instruct-Turbo also judged every pair twice with reversed ordering; order-dependent judgments
+    were treated as equal.
+  results: MWPTutor received mean human preference scores of +0.55 for conciseness, +0.25 for engagement, +0.65
+    for empathy and +0.55 for scaffolding against MathDial's human tutors. Its advantage was statistically significant
+    for all dimensions except engagement, and 80% of annotators preferred it more often than human tutors on empathy.
+  limitations: The authors limit their findings to text-only math word problems and one tutor system, note that
+    Prolific teaching qualifications were unverified, and describe their explanations of annotator choices as speculative.
+  sources:
+  - https://arxiv.org/abs/2506.08702
+  extracted: '2026-12-23'
+signals:
+  citations: 13
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_afe52ab61f]
   extracted: 2026-12-23

@@ -29,6 +29,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 120,874 samples (96,501 train, 12,089 development, 12,284 test)
+card:
+  task: Generate plausible wrong answer options for a reading comprehension question given its passage and correct
+    answer, keeping the options relevant to the passage and grammatically consistent with the question.
+  items_built: The authors extracted passage, question, answer and distractor quadruples from RACE, tokenized and
+    lowercased them, and filtered distractors using weighted content-word overlap with the passage, also removing
+    questions with blanks at the beginning or middle. The processed splits contain 96,501 training, 12,089 validation
+    and 12,284 test samples.
+  example: ''
+  scoring: Generated distractors are compared with reference distractors using BLEU1-4 and ROUGE1, ROUGE2 and ROUGEL,
+    reported separately for three generated options and averaged across those positions. Human evaluation counts
+    how often annotators select each method's distractor as the most suitable answer when choosing among four wrong
+    options.
+  judge: Automatic text-overlap metrics and three human annotators with good English backgrounds and at least a
+    bachelor's degree assign the scores.
+  scale: BLEU1-4, ROUGE1, ROUGE2 and ROUGEL scores; total human selections of each method's distractors.
+  validation: ''
+  score_meaning: Higher automatic scores indicate greater word-sequence overlap with reference distractors. A higher
+    human selection count means the distractors more often appeared to be the best answer among the wrong options
+    presented, rather than that they fooled readers when the correct answer was available.
+  annotation_process: Each annotator received 60 articles with three questions per article, producing 540 question
+    judgments in total. Each question offered one reference distractor and one distractor from each of three models,
+    with the correct answer omitted; annotators were told to select the most suitable option. Multiple selections
+    were allowed for identical or very similar options, yielding 552 selections.
+  results: The authors' static-and-dynamic-attention model led all automatic metrics, with average BLEU4 of 5.21
+    and ROUGEL of 14.54 across the three generated distractors. Its distractors received 124 human selections, compared
+    with 108 for HRED, 96 for Seq2Seq and 224 for human-written reference distractors.
+  limitations: A spaCy bug allowed examples through the intended filter, so the repository releases both original
+    and corrected datasets and states that training on the smaller corrected version produces worse performance.
+  sources:
+  - https://arxiv.org/abs/1809.02768
+  - https://github.com/Yifan-Gao/Distractor-Generation-RACE
+  extracted: '2026-12-23'
+signals:
+  citations: 111
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 70
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5889110c4b]
   extracted: 2026-12-23

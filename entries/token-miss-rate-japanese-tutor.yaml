@@ -41,6 +41,47 @@ facets:
   modality:
   - text
   size: 15 simulated dialogues per method (3 per JLPT level); 24 user-study transcripts from 6 learners
+card:
+  task: Write the next Japanese conversation turn on a given topic while keeping the language within the learner's
+    specified JLPT level.
+  items_built: Simulated conversations use three topics per JLPT level from N1 to N5, based on official JLPT sample
+    exams. Six learners from Japanese courses at the University of Pennsylvania also each completed four six-turn
+    voice conversations, choosing topics matched to their course-based proficiency level.
+  example: introduce yourself (such as your name, job/school, where you're from, etc.)
+  scoring: Automatic TMR divides the number of words above the target JLPT level by all words in each utterance,
+    using dictionary-form matches against chyyran's jlpt-anki-decks vocabulary lists based on tanos.co.uk. Human-study
+    TMR uses learners' highlighted incomprehensible spans; reported results also aggregate rounds marked not understood
+    and average post-conversation ratings.
+  judge: Vocabulary matching assigns automatic TMR, and the six learners judge their own comprehension and conversation
+    experience.
+  scale: Per-utterance TMR reported as a percentage; percentage of rounds not understood; mean 1-10 conversation
+    ratings.
+  validation: TMR correlated with learners marking a round as not comprehensible at ρ = 0.78.
+  score_meaning: Lower TMR means fewer words exceed the learner's level or were marked as incomprehensible; an 11.9%
+    TMR corresponds to roughly 88% token comprehension. Higher conversation ratings indicate greater understanding,
+    comfort, naturalness and willingness to chat again, while lower effort ratings are better.
+  annotation_process: Automatic scoring uses Sudachi mode C to tokenize responses into dictionary forms and removes
+    punctuation before vocabulary matching. Learners were recruited through course instructors, completed a three-turn
+    tutorial, and encountered the four chatbot conditions in shuffled, hidden order. After each response, the learner
+    highlighted anything they did not understand and judged overall comprehension; after each conversation, they
+    answered five rating questions.
+  results: FUDGE with λ = 0.9 achieved the lowest automatic TMR, 11.9%. In the learner study, Qwen2.5-72B-Instruct
+    with FUDGE at λ = 0.8 achieved 8.0% TMR, 16.7% of rounds not understood and a mean understandability rating
+    of 7.67 out of 10.
+  limitations: The authors note that their difficulty criteria may not capture learners' actual proficiency or the
+    full complexity of language, and that words absent from the vocabulary lists count as understood, potentially
+    biasing TMR.
+  sources:
+  - https://arxiv.org/abs/2506.04072
+  - https://github.com/EmmaJin0210/ChatLingual
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_71cc505c76

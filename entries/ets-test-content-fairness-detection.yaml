@@ -27,6 +27,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 601 annotated stimuli over seven item types (about 19.6% with fairness issues)
+card:
+  task: Classify each generated English proficiency test stimulus as containing a fairness issue or not.
+  items_built: GPT-4 generated 601 stimuli using prompts iteratively revised to improve quality, and test content
+    development experts reviewed and rejected them for use in actual tests. The evaluation holds out 48 stimuli
+    from training item types and 66 stimuli from two unseen types, Conversations and Respond to a Written Request.
+  example: 'Question: You went to one of The Eras Tour shows, didn''t you? Response: Yes,I love Taylor Swift!'
+  scoring: Model predictions are compared automatically with the experts' binary fairness labels to calculate precision,
+    recall and F1 separately for the in-domain and unseen-type test sets. Recall is also reported separately for
+    Knowledge, Skill, and Ability issues and Emotion issues.
+  judge: Test content development experts provide the reference labels.
+  scale: Binary fairness issue/no fairness issue labels; test-set precision, recall and F1 from 0 to 1.
+  validation: ''
+  score_meaning: A positive label marks content that requires knowledge or abilities outside the intended language
+    construct, or could evoke distracting negative emotions. Higher F1 means a better balance between correctly
+    flagging fairness issues and avoiding false alarms.
+  annotation_process: Content development experts labeled each rejected stimulus according to whether its rejection
+    involved a fairness issue. They tagged fairness-positive stimuli as involving Knowledge, Skill, and Ability,
+    Emotion, or both.
+  results: GPT-4 with a data-driven prompt, self-correction and few-shot examples achieved the best in-domain F1
+    of 0.773. On unseen item types, the best reported F1 was 0.462, using GPT-4 with a short generic prompt, self-correction
+    and few-shot examples.
+  limitations: The evaluation covers a small set of item types under specific fairness constraints, and performance
+    drops substantially on unseen types even when the same fairness guidelines apply.
+  sources:
+  - https://arxiv.org/abs/2404.15104
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8c6102672c]
   extracted: 2026-12-23

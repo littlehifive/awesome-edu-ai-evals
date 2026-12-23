@@ -36,6 +36,39 @@ facets:
   modality:
   - text
   size: 3 criteria, 15 guiding questions; 60 course questions (not released)
+card:
+  task: Answer a student's university database course question, using the course context and any preceding conversation.
+  items_built: 'The question bank contains 60 questions collected during office hours and over email in a previous
+    study of CS304: Introduction to Databases and CS404: Database Implementation at a research-intensive university.
+    Expected answers were manually added from lecture content, and 20 questions were sampled for the question-answering
+    evaluation.'
+  example: Can each table have multiple foreign keys?
+  scoring: Evaluators rate each answer for relevance, accuracy and helpfulness using five guiding questions per
+    criterion, with manually prepared expected answers based on lecture content available for the evaluation. Scores
+    are averaged across the tested questions separately for each criterion.
+  judge: The course instructor and teaching assistants assign the scores.
+  scale: Each answer receives a 1 to 5 rating on each of three criteria; results are mean scores by criterion.
+  validation: ''
+  score_meaning: A score of 5 is best, and higher averages indicate more relevant, factually correct and useful
+    answers. The criteria cover alignment with the student's question and conversational context, correctness against
+    course documents, and clear, supportive answers with source citations.
+  annotation_process: Evaluators used the question text, manually added expected answer and chatbot response. Identical
+    questions were posed to ChatEd and ChatGPT v3.5 for side-by-side comparison.
+  results: On the 20-question evaluation, ChatEd averaged 5 for relevance, 5 for accuracy and 4.5 for helpfulness,
+    compared with ChatGPT v3.5's 4.4, 4.4 and 3.4, respectively. In the conversational-depth evaluation, ChatEd
+    averaged 4.19 for relevance, 5.00 for accuracy and 4.06 for helpfulness.
+  limitations: The authors state that ChatEd's improvement over ChatGPT depends on the supplied source material
+    and that it can misinterpret follow-up references or lose context from earlier questions.
+  sources:
+  - https://arxiv.org/abs/2401.00052
+  extracted: '2026-12-23'
+signals:
+  citations: 50
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_65574d7f42

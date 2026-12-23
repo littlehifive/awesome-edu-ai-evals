@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3 dimensions; applied to feedback on ASAP++ essays (six prompts)
+card:
+  task: Choose the better feedback for a student essay on specificity, helpfulness and validity, using the essay
+    and rubric score descriptions.
+  items_built: The framework was developed using 41K GPT-4o-generated specificity training examples, 14K helpfulness
+    pairs adapted from existing feedback datasets and human-written ASAP++ feedback, and 99K validity pairs derived
+    from the GPT-4-generated Prometheus dataset. Expert-alignment tests used pairs of GPT-5.1 feedback generated
+    under three prompting settings for ASAP++ English essays across six prompts.
+  example: ''
+  scoring: Specificity and helpfulness evaluators produce reward scores, while validity uses the probability that
+    rubric score descriptions entail the feedback; scores are softmax-normalized across candidates within each dimension
+    and averaged to select feedback per essay trait. For expert alignment, the higher-scoring feedback in each pair
+    is compared with expert preferences, with accuracy and F1 reported separately for each dimension.
+  judge: Three educational experts provide the reference preferences for evaluating the feedback evaluators.
+  scale: Continuous candidate scores, normalized and averaged across three dimensions; pairwise accuracy and F1
+    against expert preferences.
+  validation: The adopted Llama3-3B-Instruct evaluators achieved Cohen's kappa of 0.52 for specificity, 0.62 for
+    helpfulness and 0.59 for validity against expert judgments. The GPT-4o specificity computation used to build
+    SpecEval achieved 89.2% accuracy, 92.0% F1 and kappa of 0.72.
+  score_meaning: Higher candidate scores favor feedback that references concrete essay content, gives actionable
+    revision guidance and matches the rubric-defined performance level. Pairwise accuracy is the share of comparisons
+    in which the evaluator agrees with expert preference, rather than an absolute measure of feedback quality.
+  annotation_process: Three educational experts selected the better feedback in pairwise comparisons separately
+    for each dimension. Annotators were paid approximately 30% above the average U.S. minimum wage.
+  results: The highest dimension-specific accuracy/F1 results were 0.832/0.893 for specificity with Gemma3-Inst.,
+    0.871/0.920 for helpfulness with Phi-3-Mini and 0.835/0.709 for validity with Llama3-3B-Instruct. The adopted
+    Llama3-3B-Instruct backbone scored 0.820/0.880 on specificity and 0.864/0.912 on helpfulness.
+  limitations: The authors identify sensitivity of downstream essay scoring to whether scores or feedback are generated
+    first, and evaluation restricted to English essay writing.
+  sources:
+  - https://arxiv.org/abs/2601.04574
+  - https://github.com/BBeeChu/FeedEval
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_32baf3f54a]
   extracted: 2026-12-23

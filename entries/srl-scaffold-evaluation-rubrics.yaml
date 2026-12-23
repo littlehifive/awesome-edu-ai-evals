@@ -39,6 +39,46 @@ facets:
   rated_responses: false
   modality:
   - text
+card:
+  task: Identify the self-regulated learning processes supported by a scaffold, or compare two scaffolds for the
+    same prompt and choose the better one or a tie.
+  items_built: GPT-4-Turbo, GPT-3.5-Turbo and Gemini-Pro generated 594 scaffolds, 198 each, for a secondary-school
+    reading-writing task. Two researchers in self-regulated learning and educational technology developed the COPES-based
+    coding rubric and refined it through two rounds of inter-rater testing.
+  example: ''
+  scoring: Predicted process labels are compared with expert labels using accuracy and Cohen's kappa; pairwise preferences
+    are compared with expert hallucination labels, with judges expected to prefer scaffolds without hallucinations.
+    Pairwise accuracy and agreement are averaged across original and swapped scaffold positions, while generator
+    win rates exclude ties.
+  judge: Two expert coders with deep knowledge of the COPES model provide the reference labels.
+  scale: Multiple process labels from 14 categories; pairwise preference for A, B or neither; accuracy, Cohen's
+    kappa and win rate.
+  validation: Process-coding inter-rater kappa was 0.879 in the first round and 0.900 for the processes retested
+    in the second round. Hallucination-labeling kappa rose from −0.09 to 1.00 across two rounds of 81 scaffolds
+    each.
+  score_meaning: A hallucination label marks an apparent violation of the scaffold-generation instructions. Higher
+    accuracy and kappa indicate closer agreement with expert labels, while a higher win rate means a generator's
+    scaffolds were preferred more often in comparisons without ties.
+  annotation_process: The coders first labeled training examples together, discussed disagreements and refined the
+    rubrics; they merged two indistinguishable process categories before independently labeling 72 scaffolds, 24
+    per generator. For hallucination labeling, coders received labels and explanations from three GPT-4-Turbo API
+    calls per scaffold and independently evaluated the final 432 scaffolds, identifying 48 with apparent hallucinations.
+  results: The GPT-4-Turbo multi-agent parser performed best, with accuracy 0.931 and kappa 0.808, compared with
+    human inter-rater accuracy 0.956 and kappa 0.869. GPT-4-Turbo also led pairwise hallucination rejection, with
+    accuracy 0.70 and kappa 0.40.
+  limitations: The authors identify untested student and educator preferences, general rather than education-specific
+    judge prompts, limited expert participation, no real-world classroom trial, proprietary-API privacy and availability
+    concerns, and persistent judge biases.
+  sources:
+  - https://arxiv.org/abs/2508.05929
+  extracted: '2026-12-23'
+signals:
+  citations: 92
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_977570bf6f

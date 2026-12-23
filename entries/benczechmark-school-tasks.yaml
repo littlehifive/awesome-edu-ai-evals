@@ -41,6 +41,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: "2,752 test questions (2,052 CERMAT, 700 Umíme to) out of BenCzechMark's 50 tasks"
+card:
+  task: Answer each Czech school question by selecting an offered answer or generating a short answer, depending
+    on the item format.
+  items_built: 'Jan Kapsa and Pavel Smrž semi-manually extracted CERMAT assignments from official PDFs, with student
+    co-worker Jan Kapsa doing most of the collection across three tiers: 6-year and 9-year primary-school tests
+    and maturita exams. The Masaryk University team acquired the Umíme to datasets and adapted them for the evaluation
+    software.'
+  example: ''
+  scoring: The highest-scoring choice is compared with the answer key for choice-based items, while generated open
+    answers must exactly match one of the accepted answers; accuracy is the proportion of items answered correctly.
+    The leaderboard also reports each model's proportion of statistically significant wins against other models
+    on each task.
+  judge: Automatic comparison with the answer key.
+  scale: Correct or incorrect per item; task accuracy and Duel Win Score.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly, with no partial credit for open answers
+    that fail exact matching. A higher Duel Win Score means statistically significant wins against a larger share
+    of the evaluated models, rather than a larger share of questions answered correctly.
+  annotation_process: Outputs are scored automatically against reference answers using the extended Language Model
+    Evaluation Harness. Evaluation uses three randomly selected examples in the prompt, a maximum prompt length
+    of 2,048 tokens and no chat template; open answers are generated using greedy decoding.
+  results: ''
+  limitations: The evaluation metrics restrict the benchmark to open-weight models.
+  sources:
+  - https://arxiv.org/abs/2412.17933
+  - https://huggingface.co/datasets/CZLC/cermat_czech_mc
+  - https://huggingface.co/datasets/CZLC/cermat_czech_open
+  extracted: '2026-12-23'
+signals:
+  citations: 23
+  citations_source: OpenAlex
+  hf_downloads: 1436
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_cdbed1e7cf]
   extracted: 2026-12-23

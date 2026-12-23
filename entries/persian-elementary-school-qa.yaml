@@ -39,6 +39,33 @@ facets:
   modality:
   - text
   size: 50 questions per the paper; the released elem_q.xlsx has 200 rows (198 distinct strings)
+card:
+  task: Answer each Persian elementary-school math question by choosing one of two options and returning only the
+    letter A or B.
+  items_built: The authors collected questions from public elementary-level math exams of the Ghalamchi Institute
+    in Iran. The paper describes 50 questions, while the released spreadsheet contains 200 data rows.
+  example: ''
+  scoring: The selected answers are compared with the correct answers, and accuracy is the proportion of questions
+    answered correctly.
+  judge: Answer matching against the correct answers.
+  scale: Correct or incorrect per question; overall accuracy from 0 to 1.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; an accuracy of 0.740 means 74% of answers
+    are correct.
+  annotation_process: Model answers are compared with the answer key automatically.
+  results: GPT-4 achieved the highest accuracy, 0.740, with an English prompt and three examples.
+  limitations: The dataset was developed for evaluation only and has no training set.
+  sources:
+  - https://arxiv.org/abs/2404.02403
+  - https://github.com/Ipouyall/Benchmarking_ChatGPT_for_Persian
+  extracted: '2026-12-23'
+signals:
+  citations: 35
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 21
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c7cdea8da1

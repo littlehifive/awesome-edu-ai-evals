@@ -13,8 +13,8 @@ export async function mount({ app }) {
   <section class="hero">
     <div class="wrap">
       <div class="hero-text">
-        <h1>Benchmarks and frameworks for evaluating health AI</h1>
-        <p class="sub">${fmt(C.benchmarks)} benchmarks and ${fmt(C.frameworks)} frameworks for evaluating health AI across ${fmt(C.countries)} countries and ${fmt(C.languages)} languages.</p>
+        <h1>Benchmarks and frameworks for evaluating AI in education</h1>
+        <p class="sub">${fmt(C.benchmarks)} benchmarks and ${fmt(C.frameworks)} frameworks for evaluating AI in education, with items from ${fmt(C.countries)} countries in ${fmt(C.languages)} languages.</p>
         <div class="actions"><a class="btn primary" href="#/catalog">Browse the catalog</a><a class="btn" href="#/about">How it was built</a></div>
       </div>
       ${chart({

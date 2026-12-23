@@ -28,6 +28,39 @@ facets:
   rated_responses: false
   modality: [image, text]
   size: 837 questions (378 Yoruba, 269 English, 114 Igbo, 76 Hausa)
+card:
+  task: Read a multiple-choice exam question in an image and select the correct option from A, B, C, D or E.
+  items_built: The authors obtained physical examination papers from students and bookshops, scanned them and manually
+    cropped individual questions, yielding 378 Yoruba, 269 English, 114 Igbo and 76 Hausa items. They used official
+    answer keys where available; otherwise, fluent linguistic and subject experts supplied answers that were cross-checked
+    for accuracy.
+  example: ''
+  scoring: The model's highest-probability option is compared with the gold-standard answer, and the percentage
+    of matching answers is calculated overall and by language and prompting condition.
+  judge: Exact match with the official or expert-verified answer key.
+  scale: Binary item scores of 0 or 1; percentage accuracy.
+  validation: ''
+  score_meaning: A correct choice earns 1 and any other choice earns 0, so higher accuracy means more questions
+    answered correctly. An accuracy of 60% means the model selected the keyed answer for 60% of the questions.
+  annotation_process: Model choices are scored automatically against the answer key. Each African-language question
+    is answered once with an English instruction and once with an instruction in the question's language, using
+    a temperature of 0.1.
+  results: GPT-4o achieved the highest English accuracy, 90.33% (243/269); the best African-language results were
+    Gemini-1.5 Pro's 33.86% for Yoruba, 44.74% for Hausa and 35.96% for Igbo. Student participants from an independent
+    NLP community, selected for language fluency, scored 56.0% in Yoruba, 68.0% in Hausa and 52.3% in Igbo.
+  limitations: The authors limited testing to three models because of time and resource constraints and describe
+    the student comparison as qualitative rather than a rigorous human benchmark.
+  sources:
+  - https://aclanthology.org/2025.africanlp-1.22/
+  - https://huggingface.co/datasets/LyngualLabs/Nigerian-Language-Exams-VQA
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 1471
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_658331e0b0, r_7090967c90]
   extracted: 2026-12-23

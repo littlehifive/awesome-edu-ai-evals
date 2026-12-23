@@ -40,6 +40,33 @@ facets:
   modality:
   - text
   size: 66 help cases (42 dev, 24 holdout), plus 40 textbook retrieval queries
+card:
+  task: Respond to a Calculus I derivative help request with a hint, mistake feedback or explanation, citing supporting
+    OpenStax passages without revealing the problem's answer.
+  items_built: The set contains 66 drafted help requests reviewed by the repository's author, based on OpenStax
+    Calculus I derivative problems, with 42 development cases and 24 holdout cases.
+  example: ''
+  scoring: An LLM judge applies a rubric to tutor responses, assessing answer leaks, attention to the student's
+    error, endorsement of wrong answers, citation support, mathematical errors and usefulness.
+  judge: An LLM judge assigns the rubric labels.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: Audit files record model responses and judge labels, alongside the author's labels for a sample
+    of responses.
+  results: ''
+  limitations: The evaluations measure hint usefulness and answer leaks, not learning gains.
+  sources:
+  - https://github.com/tgragossian/tutor
+  - https://github.com/tgragossian/Tutor
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8c30d16a38

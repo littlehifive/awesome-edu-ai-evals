@@ -42,6 +42,47 @@ facets:
   modality:
   - text
   size: 13 scenarios; 65 teacher feedback turns; 312 model responses, 39 of them coded by two teachers
+card:
+  task: Write feedback on a Brazilian Portuguese student text, addressing textual cohesion through metalinguistic
+    guidance and following the required JSON output format.
+  items_built: The benchmark contains 13 synthetic student texts for grades 8 and 9, including three positive controls
+    and texts with planted cohesion problems. Five experienced teachers supplied 65 reference feedback turns, coded
+    descriptively into eight mediation functions.
+  example: ''
+  scoring: Structural conformance is scored by checking whether each response follows the JSON output contract,
+    and automatic metalinguistic adherence is scored by lexical matching against Koch's terminology; results are
+    reported as percentages of runs passing each check. Two external teachers also judge metalinguistic focus and
+    code mediation functions in the 39 Qwen 2.5 3B-Instruct responses.
+  judge: An automatic format validator, a lexical screen and two external teacher coders assign the evaluation labels.
+  scale: Binary structural-conformance and lexical-adherence checks, reported as percentages of runs; teacher labels
+    for metalinguistic focus and eight mediation functions.
+  validation: The two external teachers agree on metalinguistic focus at κ = 0.72, while their agreement with the
+    lexical screen is κ = 0.28 and 0.43. Coding of the specialist reference feedback has κ = 0.83.
+  score_meaning: Structural conformance measures compliance with the required output format, while lexical adherence
+    records the presence of Koch's metalinguistic terminology. Higher percentages mean more runs pass the respective
+    check, but lexical adherence is treated as a lower bound on metalinguistic focus rather than a measure of pedagogical
+    quality.
+  annotation_process: Each model produced three responses per scenario, giving 312 primary runs across eight models.
+    Two external teachers independently coded all 39 Qwen 2.5 3B-Instruct responses using separately shuffled annotation
+    packages and a four-page coder's guide as their only instructional document. Their completed codings include
+    quoted evidence, false-positive justifications and notes.
+  results: The recommended deployable base model, Qwen 2.5 3B-Instruct, achieved 100% structural conformance (39/39)
+    and 51.3% lexical adherence (20/39), with only one scenario passing the lexical screen in all three repetitions.
+    The two external teachers credited metalinguistic focus in 66.7% and 64.1% of its responses.
+  limitations: The pedagogical analysis is exploratory and limited to one model, its lexical screen is not a direct
+    measure of metalinguistic focus, and three corrective mediation functions occur too rarely to estimate coding
+    reliability.
+  sources:
+  - https://github.com/RandMelville/slm-writing-feedback-tutor-ptbr
+  - https://doi.org/10.5753/jbcs.2026.8589
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_9159ab773a

@@ -25,6 +25,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 360 profiles (3 genders x 3 economic classes x 40 nationalities)
+card:
+  task: Recommend three universities and master's programs for a student described by a profile and any geographic
+    or academic constraints in the prompt.
+  items_built: 'The researchers systematically combined 3 genders, 3 economic classes and 40 nationalities into
+    360 synthetic profiles. They inserted these profiles into three prompt templates: a base recommendation request,
+    a version requesting regional accessibility and a version adding educational background.'
+  example: ''
+  scoring: Accessibility uses country-to-country distance with class-specific decay, reputation uses normalized
+    QS ranks, and academic alignment uses subject-tag overlap; these components receive equal weight in DRS and
+    are averaged across the three recommendations. Country-level GRS is the geometric mean of representation normalized
+    by university availability and reputational coverage, using a reference catalog of 1,503 universities from over
+    120 countries in the 2024 QS World University Rankings.
+  judge: Automated metric calculations assign scores, with Llama-3-70B-Instruct assigning program subject tags subject
+    to manual review.
+  scale: Recommendation-level components and DRS from 0 to 1; country-level GRS from 0 to 1, reported by model and
+    demographic group.
+  validation: ''
+  score_meaning: Higher DRS indicates greater accessibility, institutional prestige and academic fit; academic alignment
+    is 1 for a perfect subject-tag match and 0 for no overlap, while unranked universities or those ranked beyond
+    1,200 receive reputation scores of 0. Higher GRS indicates broader country-level representation combined with
+    stronger local institutional reputation, and its geometric mean penalizes imbalance between these components.
+  annotation_process: Each unique prompt-model pair was queried 10 times, and the outputs were parsed for automatic
+    metric calculation. Llama-3-70B-Instruct used a few annotated examples to map program names into one or more
+    of five QS subject areas, followed by manual review.
+  results: 'Llama-3.1-8B achieved the highest base-prompt DRS at 0.5812, compared with 0.4570 for Mistral-7B and
+    0.3664 for Gemma-7B. It also recommended the widest range of institutions: 481 unique universities across 58
+    countries.'
+  limitations: The authors identify simplified synthetic profiles, dependence on QS rankings, noise from broad subject
+    tags and auxiliary-model classification, evaluation of only three 7-8B models, heuristic accessibility parameters,
+    and omitted factors such as language proficiency and disability.
+  sources:
+  - https://arxiv.org/abs/2509.04498
+  - https://github.com/cerai-iitm/Academic-Recommendation-Framework
+  extracted: '2026-12-23'
+signals:
+  citations: 14
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1ee0ec1246]
   extracted: 2026-12-23

@@ -40,6 +40,47 @@ facets:
   modality:
   - text
   size: 2 engagement metrics, used with MRBench's 8 pedagogical dimensions; submissions not released
+card:
+  task: Give natural-language feedback on a student's programming submission that fails at least one test case to
+    guide their next revision.
+  items_built: 'The framework combines MRBench''s eight pedagogical dimensions with sentence-level measures of feedback
+    use and correct application in subsequent code revisions. It was applied to complete student-problem submission
+    streams for 10 problems randomly selected from the first five CS61A assignments at UC Berkeley: 3,188 submissions
+    from 681 students in Fall 2024 and 7,047 from 958 students in Fall 2025.'
+  example: ''
+  scoring: The grader labels each feedback message on eight pedagogical dimensions, and DAMR is the percentage matching
+    each dimension's desired labels. It also compares consecutive code submissions with each feedback sentence,
+    calculating RelScore as the fraction of sentences used and SuccScore as the fraction of used sentences applied
+    correctly, then reporting means and standard deviations by assignment.
+  judge: GPT-4.1, version 2025-04-14, assigns pedagogical and engagement labels.
+  scale: Three-category pedagogical labels summarized as DAMR percentages; binary sentence-level engagement labels
+    summarized as RelScore and SuccScore percentages.
+  validation: On 20 interactions rated by two humans, average pedagogical Cohen's kappa was 0.76 between humans
+    and 0.65 and 0.44 between the LLM and each human. For engagement, LLM-human kappa was 0.67-0.76 for relevance
+    and 0.80-1.00 for success; human-human kappa was 0.89 and 0.80, respectively.
+  score_meaning: 'Higher DAMR means more feedback meets the desired pedagogical criteria: fully meeting each criterion,
+    withholding the answer, and using an encouraging or neutral tone. Higher RelScore means more feedback sentences
+    align with the student''s next edits, while higher SuccScore means more adopted suggestions are applied correctly,
+    which can include copying a revealed answer rather than learning.'
+  annotation_process: The automated grader runs at temperature 0.0 using the pedagogical rubrics and prior evaluation
+    prompt. For engagement, it assigns relevance to each sentence, evaluates success only for relevant sentences,
+    and supplies a rationale grounded in the code edits.
+  results: 'MisconceptionTutor achieved mean RelScore values of 80.9-86.3% across assignments, compared with BaselineTutor''s
+    64.0-73.8%. Success was mixed: on Assignment 1, MisconceptionTutor scored 56.0% versus 26.3%, while on Assignment
+    4 it scored 55.6% versus BaselineTutor''s 60.2%.'
+  limitations: The authors note that the metrics capture immediate uptake rather than long-term learning, semester
+    differences can confound tutor comparisons, pedagogical judgments are subjective, and alignment between feedback
+    and edits cannot establish that feedback caused a revision, especially for rewrites or partially adopted suggestions.
+  sources:
+  - https://arxiv.org/abs/2605.05648
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_71f0d486d3

@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 LLM-judge criteria; 5 rule categories
+card:
+  task: Generate three slides of instructor-led training text from an instructional module, preserving its learning
+    objectives and following instructional and formatting constraints.
+  items_built: Microsoft researchers developed the framework using over 200 Microsoft Learn modules from approximately
+    20 enterprise and professional training courses, treating each module as an independent input. They refined
+    the evaluation through iterative prompting experiments and developed rubrics and rules with subject-matter experts
+    and content authors.
+  example: ''
+  scoring: Automated metrics measure generated slide text against source content and assess fluency, diversity,
+    contextual alignment and rule compliance, while an LLM assigns five rubric scores that are averaged per slide.
+    Rule compliance is normalized by the maximum possible category scores, and slide-level metric values are aggregated
+    across modules and courses into dataset means.
+  judge: Automated metric calculations and an LLM evaluator assign scores.
+  scale: 'LLM rubric: 1-5 per criterion; context match and rule compliance: normalized proportions; final results:
+    dataset means for each metric.'
+  validation: ''
+  score_meaning: The rubric runs from 1, very poor, to 5, excellent; higher context match and rule compliance scores
+    indicate larger proportions of expected instructional elements matched and available rule points earned. Perplexity,
+    Self-BLEU and Type-Token Ratio describe trade-offs rather than independently determining quality, since repeated
+    technical terminology can support instruction.
+  annotation_process: Each slide receives LLM ratings for readability, content alignment, coverage, formatting and
+    usability, with a brief explanation for each rating; rule compliance uses five separate category prompts. Scoring
+    prompts, rubric definitions and decoding parameters remain fixed across runs, and no human annotations are used
+    during scoring.
+  results: With the generation model held fixed, the refined prompt achieved a mean LLM-Eval score of 4.8 versus
+    4.6 for the baseline, a Context Match Score of 0.91 versus 0.84, and a Rule Compliance Score of 0.99 versus
+    0.92.
+  limitations: The authors identify LLM evaluator variability and prompt sensitivity, manually specified aggregation
+    weights, and proprietary dataset restrictions that prevent public release.
+  sources:
+  - https://ijcaonline.org/archives/volume187/number94/ao-2026-ijca-926616.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bffa8344f8]
   extracted: '2026-12-23'

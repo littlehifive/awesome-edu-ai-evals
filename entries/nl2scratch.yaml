@@ -28,6 +28,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 800 diagnostic items; 31,166 test pairs of 311,648 in total
+card:
+  task: Generate a Scratch program in normalized scratchblocks notation that implements a given student-style natural-language
+    description.
+  items_built: The authors extracted scripts from the public Scratch project corpus of Aivaloglou et al. (2017),
+    removed exact duplicates, checked them with the Scratch VM parser, and paired them with rule-generated descriptions
+    rewritten by an LLM, producing 311,648 pairs. From 31,166 test pairs, they retained 23,594 with SAC scores of
+    at least 0.85 and selected 800 to cover diverse program structures, semantic attributes and linguistic complexity.
+  example: ''
+  scoring: Generated programs are compared with reference programs using exact match and token-level F1, and checked
+    for parser acceptance. SAC averages agreement across comparable behavioral slots using exact match for scalar
+    values and Jaccard overlap for sets; SACnl compares programs with input descriptions, while SACref compares
+    them with references, with dataset means and shares reaching 100% and at least 85% reported.
+  judge: Automatic comparison code, the Scratch parser and a rule-based SAC scorer assign the scores.
+  scale: Exact-match and parser-success rates; token-level F1; SAC from 0 to 1, reported as a mean and percentages
+    at 100% and at least 85%.
+  validation: ''
+  score_meaning: Higher scores indicate greater reference agreement, token overlap, parser validity or agreement
+    across the eleven behavioral slots, depending on the metric. SAC of 1 means perfect agreement across comparable
+    slots, while at least 0.85 counts as high alignment; parser acceptance alone does not establish behavioral correctness.
+  annotation_process: Generated scratchblocks are normalized and automatically compared with reference programs
+    and checked by the Scratch parser. SAC extracts program slots structurally and description slots through pattern-based
+    rules before comparing them.
+  results: GPT-4.1 with few-shot prompting achieved the strongest overall results, with token-level F1 of 97.1 but
+    perfect SACnl alignment on only 18.9% of predictions. The strongest open-weight model, fine-tuned Qwen2.5-7B-Instruct,
+    achieved 61.6% exact match, 94.6 F1 and 96.8% parse success.
+  limitations: The authors did not explicitly evaluate whether the generated descriptions reproduce real learners'
+    vocabulary, ambiguity and instruction styles.
+  sources:
+  - https://arxiv.org/abs/2606.22061
+  - https://huggingface.co/datasets/Heejindo/nl2scratch
+  - https://github.com/doheejin/NL2Scratch
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 39
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0ba7c0d022]
   extracted: 2026-12-23

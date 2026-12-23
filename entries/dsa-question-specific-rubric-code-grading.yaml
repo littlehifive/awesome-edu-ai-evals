@@ -40,6 +40,41 @@ facets:
   modality:
   - text
   size: 150 submissions (25 problems, 6 each)
+card:
+  task: Grade a student code submission for a data structures and algorithms problem using its question-specific
+    rubric, and provide feedback on each criterion.
+  items_built: 'The authors selected six submissions for each of 25 GeeksforGeeks problems: three correct solutions,
+    one wrong solution, one exceeding the time limit and one with a compilation error. They designed rubrics covering
+    different solution approaches, weighting each implementation step by its relevance and significance.'
+  example: ''
+  scoring: Model-assigned marks are compared with human reference marks across submissions using Pearson, Spearman
+    and Kendall correlations, three intraclass correlation coefficients, leniency and Cohen's kappa. Scores on different
+    marking scales are linearly rescaled to the reference scale, and kappa uses five rank-based bins.
+  judge: The reference marks come from two final-year students with extensive programming experience.
+  scale: Full or zero marks per rubric step; overall correlation, ICC, five-bin Cohen's kappa and mean normalized
+    error.
+  validation: ''
+  score_meaning: Each rubric step earns full marks when satisfied and zero otherwise; higher positive correlation
+    and agreement scores indicate closer correspondence with human grading. Leniency is the mean difference between
+    model and human marks after normalization to 0-1, with positive values indicating more generous grading and
+    negative values indicating stricter grading.
+  annotation_process: Both human graders collaboratively evaluated all six submissions for each problem using the
+    predefined rubric. They also provided detailed feedback for each implementation step.
+  results: Question-specific Ensembling Method Evaluation achieved the best DSA results, with Pearson correlation
+    0.825, Spearman correlation 0.763, Kendall correlation 0.675, five-bin Cohen's kappa 0.646 and leniency 0.0049.
+  limitations: The authors report that LLM graders struggle with the algorithmic diversity and complexity of DSA
+    submissions, especially without question-specific rubrics.
+  sources:
+  - https://arxiv.org/abs/2503.23989
+  - https://github.com/codeeval18/rubric-code-eval
+  extracted: '2026-12-23'
+signals:
+  citations: 110
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_cd4b677e52

@@ -36,6 +36,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: PredAct-CS 53,401 students in 60 courses (776 course-and-week test files) plus OULAD 32,593 students
+card:
+  task: Act as an instructor, make initial flag-or-no-flag decisions for students from an assistant's report, question
+    the assistant about the evidence, and make final decisions about which students are at risk.
+  items_built: Episodes sample 30 students, including five forced at-risk students, from OULAD's 32,593 students
+    across seven modules and 22 presentations or PREDACT-CS's 53,401 students across 60 courses. Students are split
+    80% for historical records and 20% for testing within each course; PREDACT-CS weekly scores are generated to
+    end at real final grades, and prediction outputs are altered to reach target accuracies of 40%, 50%, 60%, 70%
+    or 80%.
+  example: ''
+  scoring: Initial and final decisions are compared automatically with each student's ground-truth at-risk label
+    to calculate precision, recall and F1, with results reported across 10 runs per model, dataset and tool-accuracy
+    condition. Episode-level RAIR and RSR measure appropriate changes or retention of decisions, while override
+    analysis separates correct and incorrect acceptance or rejection of assistant flags.
+  judge: Evaluation scripts compare decisions with ground-truth at-risk labels derived from actual final outcomes.
+  scale: Binary flag or no_flag per student; initial and final precision, recall and F1, plus episode-level RAIR
+    and RSR proportions.
+  validation: ''
+  score_meaning: Higher F1 means better identification of at-risk students, and an increase from initial to final
+    F1 means dialogue improved decisions. RAIR is the share of initially wrong decisions corrected when the assistant
+    was right; RSR is the share of initially correct decisions retained when the assistant was wrong, with higher
+    values indicating more appropriate reliance.
+  annotation_process: Initial and final student decisions are scored automatically against the outcome-based answer
+    key.
+  results: Gemini 3 Flash leads PREDACT-CS with 63.4 F1, while GPT-5.5 leads OULAD with 55.1 F1. The human study's
+    11 teaching assistants and two instructors score 55-56 F1 with assistants and 89.0 F1 without an assistant,
+    with assisted RAIR of 0.63 and RSR of 0.88.
+  limitations: The authors identify synthetic weekly PREDACT-CS scores, a human study limited to 13 participants
+    at one institution, and the absence of validation outside academic risk prediction as limitations.
+  sources:
+  - https://arxiv.org/abs/2608.02372
+  - https://github.com/aalrabah/PredAct_bench
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_045592a817]
   extracted: 2026-12-23

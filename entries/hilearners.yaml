@@ -38,6 +38,39 @@ facets:
   modality:
   - text
   size: 2,500 learner sentences (24 error types); 5,500 synthetic sentences used for training
+card:
+  task: Correct grammatical errors in a Hindi learner's sentence, leaving error-free sentences unchanged.
+  items_built: A university Hindi linguist collected 2,500 sentences from consenting non-native speakers; 1,750
+    were used for training, 375 for validation and 375 for testing. ChatGPT generated another 5,500 synthetic sentence
+    pairs using error patterns from the training and validation splits, and native speakers checked that they reflected
+    learner mistakes.
+  example: ''
+  scoring: Generated corrections are compared automatically with human-corrected reference sentences using GLEU
+    and token-alignment precision, recall and F0.5. Evaluation uses 375 human-annotated learner sentences and a
+    separate set of 375 error-free sentences.
+  judge: Automatic reference-based metrics assign the scores.
+  scale: GLEU, precision, recall and F0.5 reported over the test set.
+  validation: The three native Hindi linguists achieved a Cohen's kappa of 0.96 on error classification.
+  score_meaning: Higher scores indicate closer agreement with reference corrections; F0.5 gives precision more weight
+    than recall. Performance on error-free sentences measures whether a model avoids unnecessary corrections.
+  annotation_process: Three native Hindi linguists independently reviewed all 2,500 learner sentences and classified
+    their errors. Model outputs are scored automatically against the corrected references.
+  results: mBART-large-50 achieved the best reported performance, with 76.92 GLEU and 0.693 F0.5. Its baseline trained
+    only on human-annotated data scored 74.98 GLEU and 0.558 F0.5.
+  limitations: The authors identify limited coverage of learner language backgrounds, synthetic data that misses
+    cultural and pragmatic nuances, sentence-level evaluation that misses discourse coherence and contextual appropriateness,
+    incomplete error-category coverage, and computational constraints on model evaluation.
+  sources:
+  - https://aclanthology.org/2025.findings-ijcnlp.78/
+  - https://github.com/Souravakb24/HiLearners
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_cc7cdf3b6b

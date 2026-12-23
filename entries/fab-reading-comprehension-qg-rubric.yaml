@@ -25,6 +25,31 @@ facets:
   rated_responses: false
   modality: [text]
   size: 'v0.3: 15 pair criteria and set criteria; no items released'
+card:
+  task: Write a set of reading comprehension questions and answer keys for a supplied passage for grades 1 to 4.
+  items_built: The framework is intended for evaluating generated question-answer sets about early-grade passages.
+  example: ''
+  scoring: An LLM judge evaluates the generated question-answer pairs against pair-level criteria and evaluates
+    the collection against set-level criteria.
+  judge: An LLM judge assigns the scores.
+  scale: Pass/fail criteria for individual pairs, plus set-level criteria.
+  validation: ''
+  score_meaning: Pair-level criteria check whether the passage supports the question, the question avoids giving
+    away the answer, and the answer key is correct and complete. Set-level criteria check the requested count, skill
+    balance, repetition, cueing between questions, passage coverage and question order.
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/Fab-Inc/qa-benchmarks-monorepo
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

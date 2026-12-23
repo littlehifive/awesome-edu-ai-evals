@@ -29,6 +29,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 23,640 multi-select questions in five task families
+card:
+  task: Select all correct labels from four options for a curriculum-relationship question, using only the question
+    and options without access to the knowledge graph.
+  items_built: The authors instantiated graph-query templates, using true graph neighbors as answers and structurally
+    nearby non-answer nodes as distractors. Character 3-gram similarity filtering removed near-duplicates, and a
+    GPT-5.2 pedagogical filter removed distractors synonymous with correct answers.
+  example: '"Before learning about Transposing Terms, what knowledge should we learn first? (A) Solution Procedure
+    for Linear Equations (B) Basic Properties of Equations (C) Combining Like Terms (D) Solving Practical Problems
+    using Linear Equations"'
+  scoring: Predicted option-label sets are compared with the graph-derived gold sets using exact match and precision,
+    recall and F1 calculated separately for each item. Task scores average their item scores, and overall scores
+    average task scores weighted by item count.
+  judge: Automatic comparison with the graph-derived answer key assigns the scores.
+  scale: Per-item exact match is 0 or 1 and F1 ranges from 0 to 1; overall EM and instance-level macro F1 are reported
+    as percentages.
+  validation: Twelve subject-qualified annotators verified the underlying graph, with overall Fleiss' kappa of 0.84;
+    a stratified benchmark spot-check found 98.4% of sampled items fully correct.
+  score_meaning: Exact match awards credit only when the complete predicted set equals the gold set, while F1 gives
+    partial credit for overlap and penalizes missing or extra labels. Higher scores indicate better identification
+    of curriculum relationships, and an EM of 57.1% means the model selected exactly the right set on 57.1% of questions.
+  annotation_process: Each output is automatically compared with an answer key containing one to three correct labels.
+  results: Gemini-3-Flash led with 57.1% overall EM and 73.0% F1 in zero-shot, answer-only evaluation. Gemma-4-31B-IT
+    was the strongest open-source model by EM, scoring 46.4%.
+  limitations: The release is aligned with the People's Education Press curriculum and should be understood within
+    that scope.
+  sources:
+  - https://arxiv.org/abs/2605.09635
+  - https://huggingface.co/datasets/lhpku20010120/K12-KGraph
+  - https://github.com/haolpku/K12-KGraph
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: 2604
+  github_stars: 518
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f8ee751878, r_159d850284, r_44d80ad6ec, r_e2095337a7]
   extracted: 2026-12-23

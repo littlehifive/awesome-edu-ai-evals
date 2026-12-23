@@ -30,6 +30,38 @@ facets:
   rated_responses: true
   modality: [text]
   size: 21 bugs; 936 graded LLM explanations
+card:
+  task: Explain a synthesis error from faulty VHDL or Verilog code and its tool error message in language a novice
+    can understand, without supplying replacement code.
+  items_built: The authors created 21 short buggy files covering 10 error categories they had frequently encountered
+    while teaching introductory digital hardware design. They ran the files through Vivado and Quartus and extracted
+    error messages from the synthesis logs using regular expressions; three bugs produced errors in only one tool.
+  example: 'ERROR: [Synth 8-2715] syntax error near elsif [path/to/bug_1/rtl/top1.vhd:46]'
+  scoring: Each explanation receives five binary judgments, with "Correct & complete" used as the overall success
+    criterion. Results are reported as the percentage of explanations receiving Yes on each criterion, including
+    breakdowns by tool, language, prompt and model.
+  judge: The first author, Siyu Qiu of the University of New South Wales, assigned all scores.
+  scale: Five Yes/No judgments per explanation; percentage receiving Yes on each criterion.
+  validation: ''
+  score_meaning: Yes means the explanation identifies the right concepts, contains no factual inaccuracies, is relevant,
+    or provides everything needed to understand and fix the error, according to the respective criterion. Higher
+    percentages are better on those four criteria, while "Solution is provided" flags excessive help through copy-and-paste
+    code, even when that code is wrong.
+  annotation_process: All 936 explanations were manually graded by one rater using binary questions adapted from
+    prior work. The authors used a single rater to avoid inter-rater reliability challenges.
+  results: On first responses, gpt-3.5-turbo had the highest correct-and-complete rate at 69.23%, compared with
+    53.85% for gpt-4 and 57.69% for gpt-4-turbo-preview. Across all 936 explanations, 71.26% were correct and complete.
+  limitations: The study covers synthesis-time bugs only, excluding more complex run-time and logic errors.
+  sources:
+  - https://arxiv.org/abs/2404.07235
+  extracted: '2026-12-23'
+signals:
+  citations: 40
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1007ac543e]
   extracted: 2026-12-23

@@ -41,6 +41,45 @@ facets:
   modality:
   - text
   size: 8 dimensions
+card:
+  task: Guide a simulated student through a mathematics problem in a multi-turn dialogue using progressive hints
+    and questions rather than giving away the answer.
+  items_built: Evaluation problems come from GSM8K, MATH-500, MathTutorBench and MathDial. Tutor models interact
+    with simulated students whose knowledge mastery and five cognitive and behavioral traits control their responses.
+  example: Two coprime composite numbers have a least common multiple of 90. What are the two numbers, in ascending
+    order?
+  scoring: A judge evaluates each complete dialogue using the problem, reference solution and the student's evolving
+    cognitive state, assigning criterion scores within eight dimensions. The external evaluation reports dimension
+    scores and their average; blind teacher preference is calculated as the win percentage plus half the tie percentage.
+  judge: PEARL-RM assigns the trained reward scores, Gemini-3.1-Pro assigns independent external scores, and expert
+    teachers provide preference judgments.
+  scale: Discrete criterion scores across eight dimensions; reported dimension scores and an overall average, plus
+    teacher preference percentages.
+  validation: PEARL-RM achieved 88.36% average dimension-wise accuracy against Gemini-3-Pro labels on a held-out
+    split. On 100 high-margin dialogue pairs, it agreed with expert teacher preferences 90% of the time, compared
+    with 88% for both GPT-5.1 and Gemini-3-Flash.
+  score_meaning: Higher rubric scores indicate better tutoring quality, including correctness, avoiding answer leakage
+    and supporting the student's learning process. In blind comparisons, a preference percentage above 50 favors
+    PEARL over the compared tutor.
+  annotation_process: Gemini-3-Pro scores were used to select high-margin dialogue pairs for preference evaluation,
+    and expert teachers supplied the final preference labels. The repository also reports blind teacher comparisons.
+  results: Gemini-3-Flash had the highest independent external average at 90.4, while PEARL-30B led the evaluated
+    open-source models at 84.2, up from its backbone's 69.1. Teachers preferred PEARL over its backbone at 66.47%,
+    but over Gemini-3-Flash at 41.15%.
+  limitations: The authors state that simulated students do not capture the full complexity or long-term learning
+    of real students, evaluation mainly covers mathematics, and model-generated reward annotations can transfer
+    annotator biases.
+  sources:
+  - https://arxiv.org/abs/2605.29582
+  - https://github.com/JingMog/PEARL
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_88ee80fedd

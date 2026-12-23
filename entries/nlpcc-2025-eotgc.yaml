@@ -44,6 +44,30 @@ facets:
   - text
   size: 185 test essays on 14 prompts (two per grade, grades 3-9)
   rated_responses: false
+card:
+  task: Assign each essay a topic-relevance category and predicted score, and write a comment focused solely on
+    its central idea and relevance to the given topic.
+  items_built: The test set contains 185 Chinese essays written by students in grades 3 to 9.
+  example: ''
+  scoring: Relevance predictions are evaluated using Approximate Accuracy and Pearson correlation; generated comments
+    are evaluated using PPLscore, BERTScore and expert ratings.
+  judge: Automatic metrics and experts in school essay writing assign the scores.
+  scale: 'Five relevance categories: Excellent, Good, Average, Qualified and Unqualified.'
+  validation: ''
+  score_meaning: The categories describe how well an essay aligns with its topic, ordered from Excellent to Unqualified.
+  annotation_process: Experts in school essay writing rate the generated comments for one essay in ten.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/cubenlp/EOTGC-2025NLPCC
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_29221fb3a3

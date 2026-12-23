@@ -25,6 +25,42 @@ facets:
   rated_responses: true
   modality: [text]
   size: 176 code snippet and question pairs
+card:
+  task: Generate code-tracing questions for student practice from a Java code snippet and an optional description
+    of its context.
+  items_built: 'The researchers collected 176 unique code-snippet and human-written question pairs: 158 from CSAwesome,
+    an online Java course aligned with AP Computer Science A, and 18 from YouTube videos.'
+  example: What is the output of the method redo(9, 3)?
+  scoring: Evaluators rated human-written and GPT-4-generated questions, with means and medians reported for four
+    quality criteria, alongside tracing labels, authorship guesses and pairwise preferences. BLEU, ROUGE-1/2/L and
+    BERTScore compared randomly selected GPT-4 questions with the corresponding human-written questions.
+  judge: Four computer science graduate students with at least one year of programming teaching or tutoring experience
+    assigned the human ratings.
+  scale: Four quality ratings from 1 to 5, Yes/No tracing labels, Human-created/AI-generated authorship labels and
+    pairwise preferences; reported means, medians and reference-based similarity metrics.
+  validation: ''
+  score_meaning: Higher quality ratings indicate greater relevance to learning objectives, clearer wording, more
+    appropriate difficulty and greater relevance to the code. The similarity metrics measure overlap with human-written
+    questions rather than question quality directly.
+  annotation_process: Each evaluator received 44 randomly selected code snippets, each paired with one human-written
+    and one GPT-4-generated question. Question order was randomized and authorship was hidden; evaluators rated
+    both questions, guessed their authorship and selected the preferred question.
+  results: GPT-4 received mean ratings of 4.62 for learning-objective relevance, 4.42 for clarity, 4.43 for appropriate
+    difficulty and 4.64 for code relevance. The corresponding human-written question ratings were 4.78, 4.72, 4.75
+    and 4.72; both groups had medians of 5 on all four criteria.
+  limitations: The study focused primarily on GPT-4 and introductory Java, did not personalize questions to individual
+    student submissions and did not test educational effectiveness with actual students.
+  sources:
+  - https://arxiv.org/abs/2310.15317
+  - https://github.com/aysafanxm/llm_code_tracing_question_generation
+  extracted: '2026-12-23'
+signals:
+  citations: 21
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_432601eed0]
   extracted: 2026-12-23

@@ -29,6 +29,45 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 205 prompts over 60 concepts
+card:
+  task: Generate a video that visually explains the physics teaching point described in each prompt.
+  items_built: Gemma-3 extracted concepts from standard K-12 and undergraduate physics curricula, and physics experts
+    retained essential, visually realizable concepts while excluding abstract, redundant or highly mathematical
+    topics. The resulting 60 concepts were divided into one to five teaching points each, with Gemma-3 generating
+    candidate prompts that humans refined into 205 final prompts.
+  example: '"A rolling ball continues in a straight line."'
+  scoring: Automatic evaluators compare each video with its prompt for semantic alignment and assess physical phenomena,
+    event order and naturalness for physics commonsense; motion smoothness and temporal flickering are scored separately.
+    Results are reported by physics domain and as overall averages for each metric.
+  judge: InternVL3.5 scores semantic alignment, LLaVA-Interleave checks physical event order, and InternVideo2 assigns
+    naturalness categories.
+  scale: 'Semantic alignment: 0-3 per video; naturalness: four categories; final results: separate average SA, PC,
+    MS and TF scores.'
+  validation: Automatic scores were checked against human judgments on 500 videos rated by annotators who had studied
+    physics through grade 12. Semantic alignment achieved Spearman's ρ = 0.509 and Kendall's τ = 0.462; physics
+    commonsense achieved ρ = 0.392 and τ = 0.363.
+  score_meaning: Semantic alignment adds an object score of 0 for no key objects, 1 for some and 2 for all, plus
+    an action score of 0 for an absent main action or 1 for its presence. Naturalness categories are fantastical,
+    clearly unrealistic, slightly unrealistic and realistic; higher reported scores indicate better prompt alignment,
+    physical correctness, smoother motion or greater visual stability, including less flicker.
+  annotation_process: For automatic naturalness evaluation, GPT generated four descriptions representing different
+    levels of physical realism for each prompt, and InternVideo2 compared the video against them to select a category.
+  results: Wan2.1 was the strongest overall model, with average scores of 0.832 for semantic alignment, 0.602 for
+    physics commonsense, 0.987 for motion smoothness and 0.982 for temporal flickering. PhyT2V had a slightly higher
+    physics commonsense score of 0.605.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2601.00943
+  - https://github.com/meghamariamkm/PhyEduVideo
+  - https://meghamariamkm.github.io/phyeduvideo26/
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c3199c9908]
   extracted: 2026-12-23

@@ -38,6 +38,43 @@ facets:
   - text
   size: 90 questions (30 per language) and 3 textbooks
   rated_responses: false
+card:
+  task: Write an explanatory answer to a programming question, grounding its statements in the corresponding textbook
+    and citing the source pages.
+  items_built: 'The authors queried Stack Exchange Data Explorer for up to 200 most-viewed questions under each
+    of the java, python and pharo tags, excluded questions without accepted answers, manually removed out-of-scope
+    questions, and selected the top 30 per tag. The reference books are Introduction to Programming Using Java (2022),
+    Think Python: How to Think Like a Computer Scientist (2015), and Pharo By Example 5 (2018).'
+  example: '"How do I convert a String to an int in Java?"'
+  scoring: Generated answers are split into grammatical clauses, embedded with text-embedding-3-large, and matched
+    against textbook clauses; source adherence is the fraction exceeding the 0.7 similarity threshold, reported
+    as a median across questions. The evaluation also reports the number of adherent clauses and mean semantic similarity
+    between generated and textbook clauses.
+  judge: An automated clause-matching scorer uses text-embedding-3-large embeddings.
+  scale: Per-answer adherence from 0 to 1; median adherence reported as a percentage, alongside adherent-clause
+    counts and mean semantic similarity.
+  validation: ''
+  score_meaning: An adherence score of 40% means that 40% of the answer's clauses pass the textbook-matching threshold,
+    with higher scores indicating greater textbook traceability rather than greater correctness or teaching quality.
+    Mean semantic similarity of 1 indicates nearly identical clauses.
+  annotation_process: Generated answers are compared automatically with clauses extracted from the corresponding
+    textbook.
+  results: GPT-3.5-turbo had the highest baseline RAG median adherence at 40%, while non-RAG models had median adherence
+    of 0%. Adding chain-of-illocution prompting produced adherence gains of up to 63%, although some models showed
+    weak or non-significant gains.
+  limitations: The authors note that adherence scores depend on an imperfect similarity metric and threshold, and
+    that traceability to one textbook does not measure completeness, brevity or pedagogical usefulness.
+  sources:
+  - https://arxiv.org/abs/2604.06211
+  - https://github.com/Francesco-Sovrano/chain-of-illocution
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a89ac9048e

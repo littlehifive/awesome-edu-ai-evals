@@ -42,6 +42,34 @@ facets:
   modality:
   - text
   size: 6,980 EvAU exam questions, 340 literary comprehension pairs, 47 legal FAQs, 913 to 923 LLM-generated pairs with teacher and student ratings
+card:
+  task: Generate Spanish question-answer pairs aligned with a curriculum or based on literary or legal source material.
+  items_built: Experts curated 6,980 exam questions aligned with Spain's EvAU university-entrance exam, while automatic
+    generation produced 340 comprehension items from Don Quijote and 47 FAQs from Laws 39/2015 and 40/2015. The
+    automatically generated portion used Bloom-guided prompts and LLMs; teachers and students evaluated a pilot
+    subset listed as 923 pairs in the release description and 913 in the abstract.
+  example: ''
+  scoring: Generated pairs are evaluated using computational metrics and human ratings of clarity, complexity and
+    pedagogical value, with intended difficulty compared against perceived difficulty.
+  judge: Teachers and students assign the pilot study's human ratings.
+  scale: Ratings from 1 to 3 for clarity, complexity and pedagogical value.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Teachers and students evaluated automatically generated question-answer pairs during a classroom
+    pilot, recording ratings, perceived difficulty and free-text comments.
+  results: ''
+  limitations: Control over cognitive level was reliable for factual recall but only partial for higher-order reasoning.
+  sources:
+  - https://zenodo.org/records/16351733
+  - https://doi.org/10.1016/j.knosys.2025.115255
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_dd07bb0d1e

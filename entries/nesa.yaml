@@ -24,6 +24,29 @@ facets:
   rated_responses: false
   modality: [text]
   size: 485 essays
+card:
+  task: Assign a score from 1 to 10 to a Nepali student essay.
+  items_built: NESA contains 485 Nepali student essays annotated by experts.
+  example: ''
+  scoring: Model-assigned essay scores are compared with expert scores using Quadratic Weighted Kappa (QWK).
+  judge: Expert-assigned essay scores are the reference.
+  scale: Essay scores from 1 to 10; agreement measured by QWK.
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: The multi-agent workflow achieved up to a 7% improvement in QWK over zero-shot prompting baselines across
+    the open-source LLMs tested.
+  limitations: ''
+  sources:
+  - https://doi.org/10.1109/bigdata66926.2025.11402339
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_84c9c1779c]
   extracted: 2026-12-23

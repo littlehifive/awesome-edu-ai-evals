@@ -24,6 +24,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 220 descriptions (circles, triangles, quadrilaterals)
+card:
+  task: Generate a geometric diagram that satisfies the points, shapes and geometric constraints in a textual description.
+  items_built: 'The authors collected 220 plane-geometry questions from high school entrance examinations: 70 on
+    circles, 70 on triangles and 80 on quadrangles. They retained self-contained question text and added information
+    from diagrams when needed to make each description sufficient for diagram generation.'
+  example: The quadrilateral ABCD is inscribed in circle O, with E being a point on the extension of AD. ∠AOC =
+    128°, and ∠CDE = 64°
+  scoring: CLIP cosine similarity compares generated diagrams with input text and reference images, with scores
+    reported by shape category and as averages. A user study reports average rankings for image quality and textual
+    adherence, while ablations measure the accuracy of manually checked points and constraints.
+  judge: CLIP, 20 user-study participants and manual reviewers assign the scores.
+  scale: Average image-text and image-image CLIP scores; average user ranks from 1 to 3; autoformalization accuracy
+    as a percentage.
+  validation: ''
+  score_meaning: Higher CLIP scores indicate greater similarity to the text or reference image, while user ranks
+    run from 1 for best to 3 for worst, so lower average ranks are better. Higher autoformalization accuracy means
+    more outputs have correct points and constraints.
+  annotation_process: The user study used 60 samples, with 20 from each shape category, each pairing one text input
+    with three output images; participants ranked the images independently on both criteria. In the ablations, reviewers
+    manually checked extracted points and constraints and visually inspected generated diagrams.
+  results: MagicGeo achieved the highest average image-image CLIP score, 89.85, and the best average user ranks,
+    1.13 for textual alignment and 1.23 for image quality. SD3.5-Large achieved the highest average image-text CLIP
+    score, 33.99, compared with MagicGeo's 32.65.
+  limitations: The authors state that LLM translation into formal representations and TikZ remains imperfect, and
+    that solving very intricate diagrams can take more than one hour.
+  sources:
+  - https://arxiv.org/abs/2502.13855
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8f5d623fbd]
   extracted: '2026-12-23'

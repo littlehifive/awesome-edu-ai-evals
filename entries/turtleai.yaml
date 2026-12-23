@@ -44,6 +44,44 @@ facets:
   - image
   - text
   size: 823 tasks (102 real, 102 hand-drawn, 619 synthetic)
+card:
+  task: Write a Python function draw(t) that reproduces a target Turtle Graphics image and follows the accompanying
+    instructions.
+  items_built: Experts originally designed the 102 XLogoOnline tasks for grades 3-6, and the authors manually wrote
+    and checked Python reference solutions. The authors hand-drew versions of all 102 images while retaining their
+    reference code, then generated 619 synthetic tasks from the real tasks through code mutation, deduplication
+    and image-quality selection, followed by manual selection.
+  example: ''
+  scoring: A custom Turtle emulator executes the generated and reference programs, then normalizes drawing size,
+    position and line width before comparing pixel agreement or image-embedding similarity against a threshold.
+    Each method's success rate is the number of successful predictions divided by the number of tasks.
+  judge: TURTLEAI-Eval assigns scores automatically using pixel comparison or a pretrained image encoder such as
+    ResNet18.
+  scale: Binary success or failure per task; symbolic and embedding-based success rates, supplementary Pass@K, and
+    mean code-length ratio with standard error.
+  validation: Thresholds chosen to maximize agreement with human judgments yielded 99.1% accuracy for symbolic comparison
+    and 98.1% for embedding-based comparison.
+  score_meaning: Success means drawing similarity exceeds the selected threshold after normalization, so a higher
+    success rate means more reproduced patterns. A length ratio of 1 means the generated code has as many lines
+    as the reference after comments and blank lines are removed; larger values indicate longer code.
+  annotation_process: Generated outputs are compared automatically with reference-program drawings, using one greedily
+    decoded output per task in the main experiments. Additional Pass@K experiments use random sampling.
+  results: On DSReal, the top-performing model, o3, achieved a 40.2% symbolic success rate. On the full benchmark,
+    o4-mini had the highest symbolic success rate among base models at 15.9%.
+  limitations: The authors note that length ratio captures only code compactness, normalization can discard meaningful
+    geometric variation, data-generation methods were not systematically compared or ablated, and fine-tuned models
+    remain weak on hand-drawn inputs.
+  sources:
+  - https://arxiv.org/abs/2606.03626
+  - https://github.com/machine-teaching-group/acl2026-turtleai
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2c51ed836d

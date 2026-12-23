@@ -31,6 +31,42 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 3,113 problems (969 multiple-choice, 2,144 open-ended)
+card:
+  task: Solve a solid geometry problem using its text and diagrams, giving a multiple-choice answer or an open-ended
+    single-step or multi-step answer.
+  items_built: The team extracted structured questions, answers, analyses and diagrams from Zujuan PDFs with Mathpix,
+    producing 10,932 keyword-filtered candidates. They removed incomplete items and poor-quality images, used DeepSeek
+    to filter for solid geometry, checked for near-duplicates across sources, and manually verified the retained
+    problems for correctness.
+  example: ''
+  scoring: Model answers are evaluated with prompts tailored to multiple-choice, single-step and multi-step questions,
+    and performance is reported as the percentage answered correctly. A separate error analysis classifies 300 randomly
+    sampled incorrect predictions each from Gemini-2.5-pro and OpenAI-o1 into five error categories.
+  judge: The DeepSeek API evaluates answers.
+  scale: Correct or incorrect per problem; overall accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of problems answered correctly; 50% accuracy means half the
+    evaluated problems were answered correctly.
+  annotation_process: Subject and difficulty labels were assigned by majority voting among GPT-4o, Claude-3.7-Sonnet
+    and Qwen-VL-Max, with experienced human annotators deciding cases without consensus. Three expert annotators
+    then independently reviewed every problem's subject and difficulty labels.
+  results: OpenAI-o1 achieved the highest model accuracy at 49.5%. High school students completing the questions
+    independently achieved a human baseline of 77.5%.
+  limitations: The benchmark covers only English and Chinese, limiting multilingual evaluation, and the absence
+    of a widely adopted formal language for solid geometry makes symbolic reasoning difficult to standardize.
+  sources:
+  - https://arxiv.org/abs/2505.21177
+  - https://huggingface.co/datasets/SolidGeo/SolidGeo
+  - https://github.com/HarryYancy/SolidGeo
+  - https://solidgeo.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 28
+  citations_source: OpenAlex
+  hf_downloads: 357
+  github_stars: 13
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d160af1ef6]
   extracted: '2026-12-23'

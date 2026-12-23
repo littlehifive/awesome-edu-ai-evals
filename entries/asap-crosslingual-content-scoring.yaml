@@ -26,6 +26,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 4,400 newly collected or added-language answers in 5 languages (repository files), plus the original ASAP answers for the three prompts and machine translations
+card:
+  task: Assign a content score to a learner's short answer, including when the answer is in a different language
+    from the model's training data.
+  items_built: The collection uses ASAP-SAS science prompts 1, 2 and 10, with 903 German, 906 English, 672 French,
+    1,015 Spanish and 942 Chinese answer records. Crowdworkers answered in place of students except in the Chinese
+    and original ASAP sets; the repository also includes machine-translated versions across languages.
+  example: ''
+  scoring: ''
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: The best results came from combining languages by first training on the large English ASAP dataset and
+    then fine-tuning on smaller amounts of target-language data. Combining machine translation with multilingual
+    models outperformed either method alone.
+  limitations: ''
+  sources:
+  - https://github.com/andreahorbach/CrosslingualScoring
+  - https://doi.org/10.1007/s40593-023-00370-1
+  extracted: '2026-12-23'
+signals:
+  citations: 31
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8a91e4d640]
   extracted: 2026-12-23

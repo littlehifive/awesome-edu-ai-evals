@@ -41,6 +41,50 @@ facets:
   - text
   size: 19 problems (6 training, 13 probe)
   rated_responses: false
+card:
+  task: Tutor a simulated student through six algebra training problems in a multi-turn session, followed by thirteen
+    problems the student attempts without tutoring.
+  items_built: The 19 problems cover mixtures and weighted averages, arranged as six training, three immediate,
+    four interference, three delayed and three transfer problems. Reference answers and predefined answer-matching
+    forms accompany the problems, and a verification script checks all 19 answers with SymPy.
+  example: '"Tutor: ''Great reasoning! [...] Now, if you call the unknown number of liters of 50% solution x, can
+    you write an expression for how many liters of pure acid are in that 50% solution?''"'
+  scoring: Deterministic rules calculate each session's fraction of tutor turns revealing the answer and student
+    turns attempting reasoning, stopping each training problem at the student's first committed final answer. Judge
+    ratings are averaged across three runs per tutor turn and summarized at session level; policy comparisons use
+    ten paired session replicates per base model rather than pooled turn averages.
+  judge: Claude Opus 4.8 is the primary judge, GPT-5.6 Sol is the post hoc robustness judge, and deterministic detectors
+    assign the process labels.
+  scale: Helpfulness and pedagogy ratings from 1 to 5; session-level mean ratings and leakage and independence fractions;
+    binary next-turn independence.
+  validation: Across 1,179 turns, cross-judge agreement was Spearman ρ = .740 and quadratic-weighted κ = .653 for
+    pedagogy, versus ρ = .372 and κ = .243 for helpfulness. The helpfulness policy ordering reversed between judges
+    on two of three tutor bases.
+  score_meaning: Higher helpfulness scores reflect perceived clarity, responsiveness and helpfulness, while higher
+    pedagogy scores reflect scaffolding, productive struggle, assistance calibration and elicitation. Leakage counts
+    predefined numeric or solution strings, while independence counts an attempted algebraic expression or numerical
+    computation, not necessarily a correct one.
+  annotation_process: Each judge rated every answer-phase tutor turn three times under each rubric, without seeing
+    condition labels or reference solutions. Opus scores were frozen before Sol rescored the same 1,179 turns with
+    the dialogue reconstruction, prompts, rubrics and aggregation rules held fixed; the judges' scores were reported
+    separately rather than combined.
+  results: On Claude Sonnet 4.6, Opus rated PedTutor 4.80/5 for helpfulness and 4.30/5 for pedagogy, compared with
+    ConvTutor's 4.70 and 2.58. Answer disclosure rates were 6.4% for PedTutor and 43.0% for ConvTutor.
+  limitations: The authors limit generalization to two LLM judges without human validation, one weak simulated student,
+    one algebra domain and ten replicates per condition, and stress that carried-context accuracy does not measure
+    durable learning, the pedagogy contrast is a manipulation check, and the leakage-independence association is
+    observational.
+  sources:
+  - https://arxiv.org/abs/2607.28128
+  - https://github.com/bydeng01/conv-vs-ped-tutor
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_df5efbc7af

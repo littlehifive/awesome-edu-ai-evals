@@ -61,6 +61,44 @@ facets:
   modality:
   - text
   size: 13 languages, 8 domains; up to 500 sampled PISA responses per language, topped up to 1,000 with machine translations
+card:
+  task: Assign a score to a short answer using its source material and question, either on a 0-4 scale without a
+    rubric or as no, partial or full credit using a question-specific rubric.
+  items_built: The PISA test items pair OECD-provided contexts, questions and scoring rubrics with deidentified
+    student responses collected during test administration. Additional items combine responses from students and
+    annotators with LLM-generated answers; Charles University students created law questions and good and bad answers,
+    and the organizers manually modified PISA rubrics to test grading with altered instructions or fewer examples.
+  example: ''
+  scoring: Predicted grades are compared with reference grades using quadratic weighted Cohen kappa (QWK) as the
+    main metric and accuracy as an additional metric, reported overall and for subsets. Out-of-range predictions
+    are mapped to the nearest valid grade, and simple-track predictions are also mapped to three credit levels for
+    comparison with the rubric-based track.
+  judge: Automatic comparison with human reference grades for PISA responses and with reference grades that include
+    LLM-generated labels for generated items.
+  scale: 'Simple track: 0-4; rubric-based track: NC (0), PC (1), FC (2); final metrics: QWK and accuracy.'
+  validation: PISA's annual inter-rater statistics showed agreement above 92.7% for all items outside creative thinking,
+    but these statistics were not specific to the benchmark subset.
+  score_meaning: NC means no credit, PC partial credit and FC full credit according to the question's rubric; on
+    the simple scale, 2 means valid reasoning for core parts but flawed execution, 3 correct methodology with minor
+    slips or omissions, and 4 a clearly correct, complete answer. Higher QWK means closer agreement with reference
+    grades while penalizing larger grading errors more heavily; accuracy is the proportion of exact grade matches.
+  annotation_process: PISA responses retain their existing human grades and question-specific rubrics. For sources
+    without reference rubrics, the organizers automatically generated rubrics and corresponding ratings on both
+    scales together; generated answers also received automatically generated reference grades.
+  results: WSE-Research's Qwen3.5-27B achieved the best overall rubric-based QWK of 0.648, with 0.583 QWK on the
+    PISA test set. ASTeam's qwen35_fewshot achieved the best Additional test set QWK of 0.718.
+  limitations: The authors note that human-agreement estimates are unavailable for the non-PISA domains and the
+    simple track, and that machine translation may not adequately preserve features of student responses.
+  sources:
+  - https://ceur-ws.org/Vol-4283/paper98.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_eb4f11a2fb

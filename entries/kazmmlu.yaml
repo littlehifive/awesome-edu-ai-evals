@@ -27,6 +27,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: "23,000 questions (19,399 high school: 9,906 Kazakh and 9,493 Russian; 3,601 university or professional in Russian)"
+card:
+  task: Select the correct answer to a five-option multiple-choice question in Kazakh or Russian.
+  items_built: The authors collected questions through automated crawling (85%), transcription from scanned books
+    and manual online extraction, using sources including iTest.kz, ymnik.kz, oltest.kz and Shyn Kitap books. Two
+    bilingual professional annotators checked correctness and completeness, discarded faulty items and retained
+    only questions with valid answer keys; scripts checked duplicates, metadata and formatting.
+  example: '"Cities producing tractors and agricultural machinery: A. Temirtau, Pavlodar B. Astana, Temirtau C.
+    Arkalyk, Pavlodar D. Balkhash, Aktau E. Astana, Pavlodar"'
+  scoring: For open-weight models, the option with the highest next-token probability is selected; for closed-weight
+    models, the answer is extracted from generated text by string matching. Selected answers are compared with the
+    answer keys to calculate accuracy, reported by subject group, language, educational level and overall.
+  judge: Automatic comparison with the answer key.
+  scale: Correct or incorrect per question; accuracy reported as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 100% means every evaluated answer matches
+    its key. The score measures answer selection, not the reasoning used to reach the answer.
+  annotation_process: Model answers are scored automatically against the supplied answer keys.
+  results: GPT-4o led the full benchmark with 75.7% average accuracy using English prompts, followed by DeepSeek
+    V3 at 75.6%. For high-school questions, GPT-4o led in Kazakh at 76.90%, while DeepSeek V3 led in Russian at
+    81.8%.
+  limitations: The authors identify text-only coverage, no explicit evaluation of reasoning beyond answer selection
+    and static questions that may not capture dynamic language use or adaptive reasoning.
+  sources:
+  - https://arxiv.org/abs/2502.12829
+  - https://huggingface.co/datasets/MBZUAI/KazMMLU
+  extracted: '2026-12-23'
+signals:
+  citations: 64
+  citations_source: OpenAlex
+  hf_downloads: 917
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f5e5613815]
   extracted: 2026-12-23

@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 29 failure codes in 4 categories; 1,726 conversations (dataset promised under a data use agreement)
+card:
+  task: Conduct an educational conversation according to the teacher's system prompt, responding to the user while
+    following the required workflow, boundaries and instructional approach.
+  items_built: Educators built chatbots as a required activity in a nine-week professional development program,
+    then voluntarily shared them with students, colleagues and the public; collection excluded research-team tests,
+    a bot without an educational purpose and empty conversations, and personal information was replaced with placeholders.
+    The taxonomy combined prior educational evaluation, learning-science and human-AI interaction frameworks with
+    refinement against observed conversations, including two codes derived from the data.
+  example: ''
+  scoring: The judge checks each conversation against the teacher's instructions and assigns every applicable failure
+    code; prevalence is the percentage of conversations carrying each code. The harness evaluation counts distinct
+    occurrences of six target codes per conversation and averages them with equal weight across chatbots, with 95%
+    confidence intervals obtained by bootstrapping participants within each chatbot and condition.
+  judge: GPT-5.6-Sol assigns failure labels using a human-calibrated annotation prompt.
+  scale: Presence or absence of each of 29 failure codes per conversation; code prevalence and a mean count of six
+    target codes, ranging from 0 to 6.
+  validation: Two authors reached Cohen's kappa of 0.71 across conversation-code pairs on 45 randomly selected conversations.
+    The judge reached kappa of 0.85 against their consensus labels on that sample, which was excluded from its prompt.
+  score_meaning: A label means that the conversation contains at least one instance of that failure, regardless
+    of how often or how severely it occurs. Lower prevalence and fewer distinct target codes indicate fewer observed
+    failure types, but do not establish better learning outcomes.
+  annotation_process: Two authors independently coded a 45-conversation evaluation sample and a separate pool of
+    10 example conversations, resolved disagreements through discussion and refined the codebook. The refined codebook
+    and the 10 example conversations formed the judge's prompt, which was then used to annotate the remaining conversations.
+  results: In a study with 200 participants, the harness reduced the mean number of distinct target failure codes
+    per conversation from 1.406 to 0.489, a 65.2% reduction. Early answer dumping increased from 6.0% to 9.8%.
+  limitations: The authors identify limits from adult-only data on one platform, a role-play study covering the
+    ten most-used bots, subjective LLM judgments without a separate validation sample, conversation-level labels
+    that omit frequency and severity, and no assessment of learning outcomes or individual harness components.
+  sources:
+  - https://arxiv.org/abs/2610.23530
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e08cab2687]
   extracted: 2026-12-23

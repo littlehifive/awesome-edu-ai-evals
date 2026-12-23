@@ -28,6 +28,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 631 items
+card:
+  task: Answer each multiple-choice math question as a student at the specified grade and proficiency level.
+  items_built: The researchers collected 631 NAEP math questions, answer keys and student performance statistics
+    from the Nation's Report Card website. Images were replaced with their HTML alt text, which a human checked
+    item by item against the original figures for accurate values, labels and spatial relationships; items with
+    missing or unclear descriptions were excluded.
+  example: ''
+  scoring: Responses are checked against the answer key, and the proportion correct for each simulated classroom
+    is compared with real NAEP student correctness rates using Pearson and Spearman correlations across items. A
+    Rasch IRT model is also fitted to the binary responses, and its estimated item difficulties are used in regression
+    to predict difficulty classes, evaluated with AUC.
+  judge: Correctness is assigned automatically against the NAEP answer key.
+  scale: Each response is scored 0 or 1; final metrics are Pearson correlation, Spearman correlation and AUC.
+  validation: 'Expert-assigned Easy, Medium and Hard labels were checked against real student outcomes: Easy items
+    had higher average correctness rates and Hard items had lower rates across grades.'
+  score_meaning: A response receives 1 for the correct answer and 0 otherwise; higher correlations mean simulated
+    classroom success rates track real student performance more closely. Higher AUC means estimated difficulties
+    better distinguish items that real students find easy from those they find hard.
+  annotation_process: Each generated answer is automatically compared with the answer key. The main 300-student
+    classroom contains 75 Below Basic, 105 Basic, 75 Proficient and 45 Advanced simulated students; classroom-size
+    experiments also use 50 and 100 students.
+  results: With 300 simulated students, Gemma-2-27b achieved the highest reported grade 12 correlations in the main
+    comparison, with Pearson r = 0.78 and Spearman ρ = 0.78. Across experiments, the highest reported correlations
+    were 0.75, 0.76 and 0.82 for grades 4, 8 and 12, respectively.
+  limitations: The authors note weak matching of students' incorrect answer choices, limited coverage of grades
+    and question types from a single US source, computational limits on classroom sizes, and possible training-data
+    exposure to public NAEP items.
+  sources:
+  - https://arxiv.org/abs/2601.09953
+  - https://github.com/christabel-acquaye/simulated_students
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fe66bd3f26]
   extracted: "2026-12-23"

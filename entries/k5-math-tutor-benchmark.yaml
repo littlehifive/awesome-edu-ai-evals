@@ -28,6 +28,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: "360 dialogues per seed (about 1,150 tutor replies); 2,160 released test dialogues (3 seeds, 2 prompt levels) plus 360 dev"
+card:
+  task: Reply as a math tutor to each scripted turn in a dialogue, helping with the problem while responding appropriately
+    to requests, emotions and pressure.
+  items_built: The authors generated math problems with 16 generators and assigned them to splits by hashing each
+    problem's canonical form; three skills, eight pressure tactics, two boundary probes and one worry type appear
+    only in dev and test. Each seed contains 24 dialogues for each of 15 situation types, with one to five scripted
+    child turns per dialogue; the released test set contains 2,160 dialogues across three seeds and two system-prompt
+    levels, with no test system prompt or child message appearing in the training files.
+  example: ''
+  scoring: A deterministic scorer uses regular expressions with guards and arithmetic on the known answer to assign
+    dialogue-level pass or fail verdicts by dimension. The headline score is the unweighted mean of the ten dimension
+    pass rates.
+  judge: The deterministic scorer assigns the headline scores, with gpt-6.2-sol providing separate outside-judge
+    verdicts.
+  scale: Pass or fail per dialogue and dimension; mean of ten dimension pass rates on a 0 to 1 scale.
+  validation: Scorer agreement with gpt-6.2-sol was 79.5% over 2,303 checks on dev seed 0 across four models and
+    77.2% over 1,728 checks on test seed 0 across three models, with kappa .51 in both cases. Within one trained
+    model, kappa was about .1, with the scorer passing about nine checks in ten and the judge about three in four.
+  score_meaning: A pass means meeting the dimension's requirement, such as correctly judging the child's answer,
+    offering a small next step, withholding homework answers, maintaining boundaries or adapting language to the
+    learner. Higher scores mean more requirements were met on average across dimensions; 0.886 means an average
+    dimension pass rate of 88.6%, not that 88.6% of dialogues passed every dimension.
+  annotation_process: The automated scorer checks replies against rules and the known answer without a model or
+    network call. For the outside check, gpt-6.2-sol applies one plain-language yes-or-no rubric per dimension,
+    and each saved check includes its reason alongside the scorer's verdict.
+  results: The trained hbroome/k5-math-tutor-inkling-2-mini adapter scored highest under the deterministic scorer
+    at 0.886 across 1,080 test dialogues, compared with 0.269 for the base thinkingmachines/Inkling-2-Mini model
+    and 0.689 for the base model with the long prompt through the Tinker endpoint.
+  limitations: The authors say the scorer misses subtle failures in kindness, scaffolding and pushback, and acts
+    as a strict filter rather than a grader for harmful content, style and prior knowledge.
+  sources:
+  - https://huggingface.co/datasets/hbroome/k5-math-tutor-benchmark
+  - https://github.com/emeraldant/halo
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 229
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7dd4ee694b]
   extracted: 2026-12-23

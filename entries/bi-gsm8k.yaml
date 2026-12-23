@@ -48,6 +48,52 @@ facets:
   modality:
   - text
   size: 500 problems, each in Korean and English
+card:
+  task: Compare a simulated student's math solution with a teacher's solution to score their step-level similarity
+    or identify the first erroneous step.
+  items_built: Education experts adapted GSM8K problems to the Korean curriculum, wrote step-by-step teacher solutions
+    and simulated student misconceptions, and used GPT-4o to translate the Korean material into English, producing
+    500 parallel problems per language. Mathematics education experts cross-validated the solutions and first-error
+    annotations for computational accuracy, pedagogical validity and realistic error patterns.
+  example: '"James decided to run 3 sprints of 40 meters each. A non-athlete burns 5 calories per meter when sprinting.
+    James burns 10 calories per meter. How many more calories does James burn compared to a non-athlete?"'
+  scoring: For Ground Truth Alignment, semantic similarity scores and the Needleman-Wunsch algorithm align teacher
+    and student steps, and the fraction of matched steps is compared with human similarity scores using Pearson
+    and Spearman correlations. For Solution Error Detection, the predicted first-error step is compared with the
+    expert annotation, and accuracy is reported across 500 problems in each language.
+  judge: Five human annotators provide the alignment reference; expert-labeled first-error steps provide the error-detection
+    answer key.
+  scale: Alignment similarity from 0 to 1, evaluated by Pearson and Spearman correlation with human scores; first-error
+    detection accuracy as a percentage.
+  validation: BERTScore with bert-large-uncased achieved Pearson correlations with human judgments of 0.8942 in
+    English and 0.8929 in Korean, and a Spearman correlation of 0.8752 in English.
+  score_meaning: Each aligned step receives 1 and each unmatched or extra step receives 0, so a higher normalized
+    similarity score means more of the solution steps match the teacher's reasoning. Higher correlations mean closer
+    agreement with human similarity judgments, while error-detection accuracy is the percentage of solutions whose
+    first erroneous step is identified correctly.
+  annotation_process: Five evaluators independently aligned student and teacher steps one-to-one, leaving unmatched
+    steps blank and ignoring minor arithmetic mistakes when the reasoning remained valid. For first-error labels,
+    dataset construction experts prepared drafts under a mathematics education Ph.D.'s supervision, and mathematics
+    education experts reviewed and cross-validated the earliest invalid step, ignoring stylistic differences and
+    omissions that did not affect logical validity.
+  results: GPT-4o achieved first-error detection accuracy of 94.4% in English and 95.8% in Korean. The best open-source
+    results were 86.4% for DeepSeek-R1-Distill-Qwen-7B-Multilingual in English and 86.0% for Qwen2.5-7B-Instruct
+    in Korean.
+  limitations: The authors note that the benchmark covers only elementary mathematics and two languages, uses simulated
+    rather than authentic student solutions, has alignment difficulties when reasoning spans multiple steps, and
+    has not been evaluated in real classrooms or tutoring settings.
+  sources:
+  - https://aclanthology.org/2026.findings-eacl.85/
+  - https://huggingface.co/datasets/Tutoruslabs/bi-gsm8k
+  - https://kaist-mlplab.github.io/bi-gsm8k/
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 68
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_926a77e302

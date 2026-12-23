@@ -24,6 +24,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 rubric categories; applied to feedback on 4,142 incorrect answers (5,142 answers from 117 students)
+card:
+  task: Write feedback explaining why a student's decimal self-explanation is incorrect and directing the student
+    to the correct answer, given the question, grading rubric and student's response.
+  items_built: The evaluation used responses from 117 students in a spring 2021 classroom study, selecting 4,076
+    answers previously coded as incorrect and 66 coded as off-topic. One researcher developed the feedback coding
+    rubric by analyzing 1.5% of the generated responses, and three team members refined it after independently coding
+    20%.
+  example: '"When adding two decimal numbers, how should you line up the numbers and add them?" Student answer:
+    "On top of the same values." Rubric: "A correct response should mention aligning numbers by either the decimal
+    point or decimal place values."'
+  scoring: Human coders assign a separate label in each category by checking the feedback against the student's
+    answer, decimal mathematics and the question's grading rubric. Results are reported as counts and distributions
+    of labels within each category, rather than as one combined score.
+  judge: Three research team members coded the feedback.
+  scale: 'Accuracy and Regulation: Yes, No or N/A; Fluency and Encouragement: Yes or No; Solution and Rationale:
+    Yes, No or Incorrect; category-level label distributions.'
+  validation: Per-category Cohen's kappa was 61.7% for Accuracy, 99.8% for Fluency, 87.3% for Regulation, 69.9%
+    for Solution, 94.2% for Rationale and 79.6% for Encouragement.
+  score_meaning: Yes marks accurate recognition of partial correctness, fluent English, coverage of all expressed
+    misconceptions, a correct solution, an appropriate rationale or encouragement, depending on the category; No
+    marks failure or absence, and Incorrect marks an erroneous solution or rationale. N/A applies when partial credit
+    is unavailable or no misconception is clear, so category distributions describe distinct feedback properties
+    rather than an overall quality ranking.
+  annotation_process: Three team members independently coded the initial 20% of feedback responses, then met to
+    resolve disagreements and refine the rubric. They applied the updated rubric to the remaining 80%.
+  results: The March 23 version of ChatGPT, using GPT-3.5, received Yes for Fluency on all 4,142 feedback messages
+    and provided appropriate rationales in 3,549 cases. It supplied incorrect solutions in 659 cases and omitted
+    solutions in 794.
+  limitations: The authors state that mathematical inaccuracies make ChatGPT unsuitable as a standalone student-facing
+    application and that a domain expert should check all outputs.
+  sources:
+  - https://arxiv.org/abs/2306.16639
+  - https://github.com/McLearn-Lab/ECTEL2023-DP-SE
+  extracted: '2026-12-23'
+signals:
+  citations: 85
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b8be39dc16]
   extracted: '2026-12-23'

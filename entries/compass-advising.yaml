@@ -24,6 +24,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,768 QA pairs (515 test, 300 human-annotated)
+card:
+  task: Answer a student's computing academic-advising question using the institution's policies, links and contact
+    information.
+  items_built: The authors scraped and hand-curated 78 FAQs from Computer Science, Information Sciences and Technology,
+    the University Registrar and the College of Science at one public university, then used Claude (claude-opus-4-8)
+    to generate 17,501 pairs across 12 personas, seven intents and five question framings. Checks for source-grounded
+    entities, near-duplicate removal and a Claude faithfulness check retained 4,768 pairs, split by source FAQ into
+    3,792 training, 461 validation and 515 test items.
+  example: ''
+  scoring: Claude grades each answer against the question, reference answer and source FAQ using the five-metric
+    rubric; accuracy and source relevance are averaged over all 515 test answers, while binary checks are reported
+    over applicable answers. BERTScore-F1 is computed against reference answers using deberta-xlarge-mnli and reported
+    separately.
+  judge: Claude (claude-opus-4-8) assigns automatic rubric scores, and four graduate-student annotators provide
+    human ratings.
+  scale: 'Accuracy and source relevance: 1-5; link/contact correctness, yes/no exact match and risk of harm: binary
+    on applicable items; separate BERTScore-F1.'
+  validation: The judge was compared with human ratings on 300 answers using Spearman correlation and mean absolute
+    error for graded metrics and percentage agreement for binary checks. Only yes/no exact match agreed well with
+    humans; accuracy and source relevance correlated weakly, link agreement fell below the 50% chance baseline,
+    and harm agreement was at that baseline.
+  score_meaning: Higher accuracy, source relevance, link/contact correctness and yes/no exact-match scores indicate
+    better answers, while a positive risk-of-harm label flags harm. BERTScore measures wording similarity to the
+    reference answer and does not detect negation or factual errors.
+  annotation_process: For each of 300 test items, four graduate-student annotators viewed answers from the three
+    leading fine-tuned models, selected the best answer and scored it using the five-metric rubric. The study also
+    used 100 double-rated items to assess human agreement.
+  results: Fine-tuned Gemma-4-12B achieved the highest BERTScore-F1, 0.641. Fine-tuned Llama-3.1-8B achieved the
+    highest reported yes/no exact-match rate, 0.65 across 187 eligible answers.
+  limitations: The authors limit the findings to one institution's advising pages, an offline human study of 300
+    items with four annotators, weak validation of most judge metrics, and a privacy claim based on local deployment.
+  sources:
+  - https://arxiv.org/abs/2612.32342
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7f94c47fa7]
   extracted: '2026-12-23'

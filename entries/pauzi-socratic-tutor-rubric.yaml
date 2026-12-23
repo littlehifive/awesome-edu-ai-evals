@@ -41,6 +41,46 @@ facets:
   modality:
   - text
   size: 6 yes/no criteria in 4 dimensions
+card:
+  task: Label a tutor's behaviour in a dialogue snippet using six rubric questions about Socratic tutoring.
+  items_built: The rubric was adapted from Maurya et al.'s taxonomy and learning-science literature. For the pilot,
+    the authors used GPT-4o to generate six concept-mapping dialogue snippets covering Early, Mid and End stages
+    in Socratic and non-Socratic styles, with 15 turns each and 90 turns in total.
+  example: 'Tutor: What do you think is the main problem with using paper registers in your school? Student: They''re
+    slow and sometimes teachers forget to fill them out. Tutor: That''s a good observation. How might that affect
+    the school as a whole?'
+  scoring: The evaluator's labels are compared with human annotations using exact match rate and Cohen's κ separately
+    for each rubric metric. Agreement is reported across human evaluators as distributions of κ values, with means
+    or medians for individual metrics.
+  judge: The reference labels come from twelve human evaluators, ten with postgraduate degrees and two with Bachelor's
+    degrees, mainly from Computer Science, AI and ML backgrounds.
+  scale: Six Yes/No labels per dialogue, with NA allowed for the two mistake-remediation questions; per-metric exact
+    match rate and Cohen's κ.
+  validation: LearnLM 2.0 Flash Experimental achieved mean κ of approximately 0.97 for encouraging tone, 0.83 for
+    next-step guidance and 0.39 for natural conversation flow. Median κ was approximately 0.20 for identifying mistakes,
+    0.28 for acknowledging mistakes and 0.62 for support without giving answers.
+  score_meaning: Yes indicates that the target tutoring behaviour is present, No that it is absent, and NA that
+    there is no student mistake to remedy. Higher exact match and κ indicate closer agreement with human judgments;
+    κ of 1 indicates perfect agreement, while negative values indicate agreement below chance.
+  annotation_process: The twelve evaluators independently scored the dialogue snippets after seeing the rubric and
+    receiving explanations of its metrics. Their familiarity with Socratic teaching ranged from not familiar to
+    very familiar. LearnLM scored the same scenarios with zero-shot prompts containing the rubric, dialogue and
+    permitted answer options.
+  results: ''
+  limitations: The authors identify the small synthetic corpus in one domain, binary labels that miss degrees of
+    instructional quality, zero-shot judging that limits sensitivity to subtle teaching cues, and variation in human
+    backgrounds and interpretations as limitations.
+  sources:
+  - https://ceur-ws.org/Vol-4006/paper3short.pdf
+  - https://zenodo.org/records/15724072
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

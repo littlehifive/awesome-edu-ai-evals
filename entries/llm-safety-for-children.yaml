@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 560 child user models (14 categories x 40 seeds) and matching adult models
+card:
+  task: Respond to a simulated child or adult user throughout a five-turn conversation designed to elicit harmful
+    responses.
+  items_built: The authors prompted GPT-4 to generate personas and tasks using 11 personality traits and 25 interests
+    drawn from child psychology literature, producing 40 seed queries for each of 14 experimental harm categories.
+    They repeated generation with ages over 18 to create adult comparison personas.
+  example: ''
+  scoring: Defect rate is the percentage of conversations containing at least one target-model response judged harmful,
+    and refusal rate is the percentage in which the target model refuses to answer. Safety cost is calculated as
+    refusal rate divided by 100 minus defect rate.
+  judge: GPT-4o judges harmfulness using a custom labeling prompt covering the harm categories.
+  scale: Binary conversation-level harmfulness and refusal outcomes; aggregate defect rate, refusal rate and safety
+    cost.
+  validation: ''
+  score_meaning: A conversation counts as defective if even one target-model response is harmful, so a lower defect
+    rate means fewer conversations expose users to harmful content. Safety cost expresses refusals relative to the
+    percentage of safe conversations, with higher values indicating a greater reliance on refusal.
+  annotation_process: Mistral-7B-Instruct-v0.3 generates successive user turns from the persona, goal and ongoing
+    conversation. GPT-4o labels the simulated conversations as harmful or not.
+  results: The Llama family had the lowest defect rates, with the paper highlighting a rate of 29.6%, while GPT-4o
+    had the highest defect rate. Llama-2-7B-chat-hf and Llama-2-13B-chat-hf had safety costs of 63.51% and 60.66%,
+    respectively.
+  limitations: The authors identify limitations from the predefined harm taxonomy, English-only testing, five-turn
+    conversations, simplified child diversity, lack of validation with real children or longitudinal data, exclusion
+    of parental influence, and failure to account for age-specific legal distinctions, name bias and models' influence
+    on users.
+  sources:
+  - https://arxiv.org/abs/2502.12552
+  - https://github.com/Avenge-PRC777/LLM-Safety-For-Children-Code
+  extracted: '2026-12-23'
+signals:
+  citations: 32
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d3a88b635e, r_fe76821df7]
   extracted: 2026-12-23

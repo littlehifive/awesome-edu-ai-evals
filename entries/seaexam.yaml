@@ -50,6 +50,39 @@ facets:
   modality:
   - text
   size: 5,451 questions (1,580 Indonesian, 2,126 Thai, 1,745 Vietnamese)
+card:
+  task: Choose the correct answer from four options for each exam question in Indonesian, Thai or Vietnamese.
+  items_built: Professional native-speaking linguists working full-time on annotation collected official regional
+    exam questions and answer keys, following M3Exam's collection and cleaning procedures. The dataset card describes
+    adjustments to M3Exam that remove questions with fewer than four options, remove one incorrect option from questions
+    with more than four, map answers to indices 0-3 and shuffle the options.
+  example: ''
+  scoring: The selected answers are compared with the answer keys to calculate accuracy for each language. The reported
+    overall score is the mean of the three language accuracies, with models evaluated using three examples in the
+    prompt.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; accuracy (%) by language and the mean across three languages.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of questions answered correctly; 100% means all answers match
+    the keys within each language.
+  annotation_process: Model answers are compared automatically with the reference answer keys.
+  results: 'Gemma-2-9b-it ranked first among nine models with 62.4% average accuracy: 58.5% in Indonesian, 60.4%
+    in Thai and 68.4% in Vietnamese.'
+  limitations: The authors identify saturation and data contamination as risks of a static benchmark and note that
+    multiple-choice options can provide linguistic cues that reduce its ability to distinguish models' capabilities
+    across languages.
+  sources:
+  - https://arxiv.org/abs/2502.06298
+  - https://huggingface.co/datasets/SeaLLMs/SeaExam
+  - https://github.com/DAMO-NLP-SG/SeaExam
+  extracted: '2026-12-23'
+signals:
+  citations: 29
+  citations_source: OpenAlex
+  hf_downloads: 448
+  github_stars: 7
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0a41b955dc

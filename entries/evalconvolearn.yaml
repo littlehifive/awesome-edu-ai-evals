@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 28 practice items over 14 skills in the repository; paper results use 66 Eedi conversations
+card:
+  task: Act as a learner in a math problem-solving conversation with a tutor, responding according to an assigned
+    prior skill profile for up to seven turns.
+  items_built: The Eedi demonstration retained 66 student-tutor conversations with at least 50% student utterances
+    and tutors with at least five conversations, keeping the first seven turns and using GPT-4.1-mini to assign
+    each practice item one B.E.S.T. curriculum skill. Evaluations covered three skills with eight conversations
+    per skill, assuming students initially lacked the target skill but had mastered its prerequisites.
+  example: A number line from 0 to 1 split into 5 parts with a red arrow pointing to the marker for the value 0.4
+  scoring: The learning-behavior score is the L1 distance between simulated and real solution outcomes, averaged
+    equally across skills within each scenario; the conversational score equally averages distances for talk moves,
+    error types, question rate and turn length, using Jensen-Shannon divergence for categorical metrics and Wasserstein-1
+    distance for continuous metrics. The final ECL score gives learning behavior and conversational realism equal
+    weight, with scenarios weighted by their frequency in real dialogues.
+  judge: Claude Sonnet-4.6 evaluates dialogue metrics, and distance calculations produce the scores.
+  scale: Distribution distances for each scenario; final ECL reported as mean ± standard error across three runs.
+  validation: Manual checking of LLM labels on 50 conversations produced per-label Cohen's kappa of 0.73-1.0 for
+    talk moves and 0.79-1.0 for error types, with exact match of 0.96 and 0.88 respectively.
+  score_meaning: Lower scores mean simulated learners behave more like real students, and zero distance means the
+    compared distributions match. The score measures similarity to student behavior rather than mathematical accuracy
+    alone.
+  annotation_process: Real and simulated dialogues are tagged for whether the learner found a solution, talk moves
+    and error types, with question counts and words per learner turn also extracted. The talk-move labels are Asking
+    for information, Making a claim and Providing evidence/reasoning; error labels are Numerical calculation, Conceptual
+    understanding, Problem comprehension, Strategic decision and Step omission.
+  results: The GPT-4.1-mini Binary Skills learner had the lowest ECL, 0.494 ± 0.009, compared with 0.503 ± 0.008
+    for the conversation-history learner. Both solved around 90% of items, 56 percentage points more than real students.
+  limitations: The authors describe the framework as work in progress, with a need to expand the scenarios and further
+    validate the metrics against human ratings.
+  sources:
+  - https://arxiv.org/abs/2608.07497
+  - https://github.com/RenaissancePhilanthropy/EvalConvoLearn
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f34109d9c3]
   extracted: '2026-12-23'

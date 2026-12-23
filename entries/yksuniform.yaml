@@ -29,6 +29,36 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: "1,854 questions across 309 topics"
+card:
+  task: Answer each Turkish high-school exam-preparation multiple-choice question using its text and image, selecting
+    one option from A to E.
+  items_built: Egemen Sert and Şeyda Ertekin at METU Computer Engineering selected the first six questions from
+    each topic test in a publisher's publicly available e-books, producing 1,854 questions across 309 TYT and AYT
+    curriculum topics. All questions form a single held-out test set.
+  example: ''
+  scoring: The selected answers are compared with the answer key, and overall accuracy is the percentage of questions
+    answered correctly.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; overall accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 100% means every selected answer matches
+    the key.
+  annotation_process: Model answers are checked automatically against the answer key.
+  results: Gemini 2.5 Flash ranked first with 84.68% accuracy. EduMix-QMSA was the highest-scoring open-weight model
+    at 78.59%, ranking third overall.
+  limitations: The experiments focus on the Turkish high-school setting.
+  sources:
+  - https://arxiv.org/abs/2512.00042
+  - https://huggingface.co/datasets/esrt/yksuniform
+  - https://yks-uniform.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 208
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_cfb9418e98]
   extracted: 2026-12-23

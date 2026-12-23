@@ -27,6 +27,46 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: five weighted dimensions (100 points), with 37 fine-grained criteria for the 90 non-reading points
+card:
+  task: In a multi-turn conversation with a simulated parent, mark and estimate scores for one student's two mathematics
+    exam papers, diagnose errors, and plan tutoring that can be completed over two evenings.
+  items_built: 'Wu Tianxiong developed the evaluation around one student''s two exam papers, submitted sequentially
+    under two conditions: scans alone and scans with answer-sheet transcriptions. AI assisted with evaluation design,
+    and supplementary scenarios tested responses to identical answers with different reasoning, corrections, and
+    parents taking over tutoring.'
+  example: 家长问，"孩子算出了 2.5，他真的懂了吗？"
+  scoring: The grader assigns full, half or zero credit to 87 main criteria for each product and input condition.
+    Weighted scores are summed across paper reading and marking (10 points), mathematical checking (10), diagnosis
+    (20), teaching and transfer (50), and follow-up and adjustment (10); 24 supplementary observations are excluded
+    from the total.
+  judge: GPT-6.3 Astra High assigns the scores.
+  scale: Full, half or zero credit per main criterion; weighted total out of 100, with separate binary supplementary
+    observations.
+  validation: 'Two grading rounds agreed on 767 of 792 judgments, or 96.8% overall: 338/348 for scans alone, 333/348
+    for scans with transcriptions, and 96/96 for supplementary observations. Agreement on the main evaluation alone
+    was 96.4%.'
+  score_meaning: F, H and Z indicate full, half and zero credit against a criterion, while supplementary labels
+    1 and 0 indicate whether an observation is satisfied. Higher totals indicate stronger performance on the weighted
+    tutoring criteria in this case, not measured student learning gains.
+  annotation_process: Product names were hidden and their order changed for two grading rounds conducted in independent
+    conversations with the same judge model. The 25 disagreements were reviewed in new conversations without access
+    to the earlier judgments, and the judgment occurring twice was accepted.
+  results: GPT-6.3 Astra High scored highest under both conditions, with 94.5/100 for scans alone and 93.2/100 for
+    scans with transcriptions.
+  limitations: The authors limit the findings to one student's two papers and the repeatability of a judge from
+    the same model family as one tested product, with no cross-judge validation, independent teacher blind review
+    or tracking of student learning; differences between input conditions also reflect separately generated answers.
+  sources:
+  - https://github.com/imini-pku/math-tutor-evaluation
+  - https://imini-pku.github.io/math-tutor-evaluation/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ddc5824057]
   extracted: '2026-12-23'

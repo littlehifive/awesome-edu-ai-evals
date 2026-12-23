@@ -56,6 +56,44 @@ facets:
   modality:
   - text
   size: 2,260 items in 7 tests (Blas 1,500, Tonada 760); v2 core leaderboard uses 4 tests, 1,260 items; 20 public sample items per test
+card:
+  task: Produce the requested word form, exercise answer, translation, or learner-error correction and explanation
+    for each language-tutoring item.
+  items_built: The 2,260 items comprise 1,500 Blas items drawn from course content, dictionaries and parallel corpora,
+    and 760 Tonada items drawn from language-learning app content. The app content is largely machine-authored,
+    and no item was reviewed by a human expert.
+  example: ''
+  scoring: Outputs are scored using accepted-answer lists, chrF++, rules and model judgments of tutor explanations.
+    Correct-answer scores are averaged over repeated asks, translation receives partial credit, and each test receives
+    equal weight in the reported overall score.
+  judge: Automated answer matching and rules score answers, while deepseek/deepseek-v4.1-flash-1017 and qwen/qwen3.8-flash
+    grade tutor explanations.
+  scale: Accepted-answer accuracy, chrF++, tutor accuracy and separate explanation scores; overall performance reported
+    as a percentage with a 95% interval.
+  validation: ''
+  score_meaning: Higher scores indicate more correct answers or greater translation credit under the benchmark's
+    scoring rules. Scores on app-derived tests measure agreement with the source app content rather than human-validated
+    tutoring quality.
+  annotation_process: Answers are checked automatically against accepted-answer lists or translation references,
+    with rules used for additional checks and model judges marking explanations. The archived release evaluated
+    each model over three epochs, totaling 6,780 item-epochs; the v2 configuration uses one epoch.
+  results: In the archived seven-test release, anthropic/claude-fable-5.2 ranked first among nine models with 87.5%
+    overall accuracy and a 95% interval of 86.4%-88.5%.
+  limitations: The full item sets are private, the public samples are exposed to training-data contamination and
+    cannot produce scores comparable with the full-set leaderboard, and the explanation scores have not been validated
+    by humans.
+  sources:
+  - https://huggingface.co/datasets/johnconway114/teanga-bench
+  - https://github.com/johnway114/teanga-bench
+  - https://research.blasapp.com
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 68
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7c588ad2ec

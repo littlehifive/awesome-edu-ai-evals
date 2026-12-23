@@ -24,6 +24,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 11 criteria; applied to 99 responses (33 student submissions, 3 generations each)
+card:
+  task: Generate feedback on an erroneous introductory programming submission in response to a student's request
+    for help.
+  items_built: The scheme was developed through iterative analysis of feedback on 33 erroneous student submissions
+    from four exercises in the first four weeks of a CS1 course with about 300 students. Submissions were selected
+    for diverse compiler errors, logical errors identified by test cases, and stylistic issues.
+  example: '"What''s wrong with my code?" followed by the code of the student''s submission.'
+  scoring: Each response is manually assigned a value for each criterion, recording feedback features and quality
+    issues. Results are reported as counts of responses with particular features and as variation across repeated
+    generations.
+  judge: Two authors coded each response.
+  scale: Eleven categorical judgments per response using Yes, No, Snippet or Not applicable; counts across responses.
+  validation: ''
+  score_meaning: 'Yes and No indicate whether a feature is present, Snippet identifies partial code, and Not applicable
+    excludes an inapplicable judgment. These labels are descriptive rather than a higher-is-better scale: compilation
+    indicates that supplied code compiles, while misleading information means an answer contains something incorrect
+    or unhelpful for improving the solution.'
+  annotation_process: One author generated three responses per submission using ChatGPT's regenerate option, on
+    the same machine and browser, with one chat per student. Each of the 99 responses was analyzed by two authors,
+    who discussed disagreements and resolved them by consensus.
+  results: ChatGPT's March 23 version gave textual explanations of error causes in 88 of 99 responses and fixes
+    in 83, but included misleading information in 61. Coding differed across repeated generations in 116 of the
+    363 submission-by-criterion triples.
+  limitations: The authors limited their study to one general-purpose LLM, four tasks from one introductory programming
+    course, and one open prompt that omitted some task constraints, and noted difficulties selecting independent
+    tasks and diverse submissions without redundant errors.
+  sources:
+  - https://arxiv.org/abs/2309.00029
+  extracted: '2026-12-23'
+signals:
+  citations: 159
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2274b47d25]
   extracted: 2026-12-23

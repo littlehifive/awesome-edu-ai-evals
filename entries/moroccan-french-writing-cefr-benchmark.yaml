@@ -25,6 +25,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 60 essays
+card:
+  task: Score a student's French essay on a CEFR-aligned global scale out of 20 and on six criteria rated from 0
+    to 4.
+  items_built: The benchmark uses 60 authentic essays written by Moroccan students in general secondary education
+    in the first and second years of the baccalaureate.
+  example: ''
+  scoring: Predicted global scores are compared with human reference scores using mean absolute error as the primary
+    metric and quadratic weighted kappa as a secondary metric, with 95% bootstrap confidence intervals.
+  judge: Human reference scores provide the comparison standard.
+  scale: Global score out of 20 and six criterion scores from 0 to 4; overall agreement measured by MAE and QWK.
+  validation: ''
+  score_meaning: Lower MAE means that predicted global scores are closer to the human reference scores on average.
+    Negative scoring bias indicates systematic under-scoring relative to the human reference.
+  annotation_process: ''
+  results: GPT-4o achieved the lowest MAE at 3.77, with a systematic under-scoring bias of −2.68. Grammalecte had
+    a near-zero mean bias of approximately −0.02.
+  limitations: ''
+  sources:
+  - https://doi.org/10.37870/mhrx7882
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fd18621b5d]
   extracted: 2026-12-23

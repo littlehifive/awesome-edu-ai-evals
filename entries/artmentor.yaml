@@ -30,6 +30,47 @@ facets:
   rated_responses: true
   modality: [image, text]
   size: 20 artworks, 9 dimensions, 380 teacher-model sessions
+card:
+  task: Identify objects, features and art styles in a student's artwork, assign scores from 1 to 5, and write reviews
+    and improvement suggestions across nine artistic dimensions.
+  items_built: The artworks came from first- and second-grade primary-school students, who could also provide audio
+    explanations of their creative intentions. The recorded interactions produced 20 JSON files for entity and style
+    recognition and 360 JSON files for dimension-specific reviews and suggestions.
+  example: ''
+  scoring: Entity predictions are compared with teacher-corrected lists using accuracy, precision, recall and F1-score,
+    while art style acceptance is measured through teacher deletions. Generated scores are compared with teacher-adjusted
+    scores using Score Difference, Spearman rank correlation and score standard deviation across rounds; reviews
+    and suggestions are compared with teacher-edited versions using character modification rates and cosine similarity
+    between word-bag vectors.
+  judge: Five art teachers from the first and second grades of a primary school provide the reference corrections
+    and scores.
+  scale: Artwork scores are integers from 1 to 5; evaluation metrics cover entity recognition, art style acceptance,
+    score agreement and stability, and text acceptance.
+  validation: ''
+  score_meaning: Higher entity recognition metrics, art style acceptance, score correlation and text similarity
+    indicate closer agreement with teachers. Lower score differences, score volatility and text modification rates
+    indicate fewer scoring discrepancies, more stable scores and less editing.
+  annotation_process: Teachers received detailed instructions and were required to spend at least ten minutes on
+    each artwork evaluation, covering multiple dimensions and considering students' audio explanations. They added
+    or deleted entities, edited reviews and suggestions, and adjusted extracted scores, with model regeneration
+    available in subsequent rounds before final submission.
+  results: GPT-4o's post-interaction score correlations with teachers were 0.9655 for Deformation, 0.9438 for Realism,
+    0.6555 for Transformation and 0.5209 for Imagination. Review text similarity reached 0.993 for Picture Organization
+    and 0.999 for Transformation.
+  limitations: The authors identify missed broader entities, overly fine-grained entity recognition, and weaker
+    alignment with teachers on complex dimensions such as Imagination and Transformation.
+  sources:
+  - https://arxiv.org/abs/2502.13832
+  - https://github.com/SAL-Lab-ECNU/ArtMentor
+  - https://artmentor.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 23
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6540f5fd75]
   extracted: '2026-12-23'

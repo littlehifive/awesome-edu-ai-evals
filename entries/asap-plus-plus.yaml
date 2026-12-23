@@ -29,6 +29,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: Trait scores for the essays of ASAP prompts 1-6 (10,688 essays by Table 1 prompt counts)
+card:
+  task: Predict the human-assigned attribute scores for a student essay using the traits and score range for its
+    prompt.
+  items_built: The authors added attribute scores to nearly 10,400 existing ASAP essays across two argumentative
+    prompts and four source-dependent prompts. The essays were written by native English-speaking students in grades
+    7 to 10.
+  example: ''
+  scoring: Predicted scores are compared with the human-assigned attribute scores using quadratic weighted kappa,
+    calculated separately for each trait and prompt. The release baseline uses five-fold cross-validation.
+  judge: Quadratic weighted kappa measures agreement with reference scores assigned by three annotators who had
+    studied or were studying English at MA level.
+  scale: Attribute scores of 1 to 6 for prompts 1-2, 0 to 3 for prompts 3-4, and 0 to 4 for prompts 5-6; QWK per
+    trait and prompt.
+  validation: ''
+  score_meaning: Higher QWK means closer agreement with human scores after accounting for chance, with larger score
+    differences penalized more heavily. A majority-class prediction receives a kappa of 0.
+  annotation_process: Each essay was initially scored by one annotator, working in batches of about 100 essays.
+    If an attribute score differed from either original ASAP overall score by at least two points, a second annotator
+    scored the essay, and the annotation closest to the original overall scores was retained; about a sixth of essays
+    received a second rating. Annotators were instructed not to penalize anonymized names and to replace them with
+    placeholders when applicable.
+  results: The release baseline, a Random Forest within Weka's Ordinal Class Classifier, achieved attribute QWK
+    scores from 0.56 to 0.67 across prompts 1-6. Its highest overall-score QWK was 0.76 on prompt 5.
+  limitations: The authors identify anonymized named entities as a major difficulty for annotators.
+  sources:
+  - https://aclanthology.org/L18-1187/
+  - https://huggingface.co/datasets/nlpatunt/D_ASAP_plus_plus
+  - http://lwsam.github.io/ASAP++/lrec2018.html
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 89
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_79eca81d52]
   extracted: 2026-12-23

@@ -27,6 +27,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,499 buggy/fixed pairs (229 practice exercises, 1,270 final project)
+card:
+  task: Identify faulty clauses in a student's Prolog program or produce a repair that makes at least one failing
+    test pass without making any passing tests fail.
+  items_built: The authors selected 1,499 pairs from 2,495 student Git commits that increased the number of passing
+    tests, excluding syntax errors and changes that only added an unimplemented predicate. The set contains 229
+    practice-exercise pairs averaging 2.9 clauses and 1,270 final-project pairs averaging 33.3 clauses.
+  example: Consider the task of defining a predicate duplicate/2 that duplicates every element of a list. For instance,
+    the query ?- duplicate([1,2], [1,1,2,2]). should succeed.
+  scoring: Fault-localization rankings are compared with the reference faulty clauses using MinRank, Accuracy@k
+    and Expense, with results reported separately for practice exercises and projects. Repair rate is the percentage
+    of instances for which a candidate makes at least one failing test pass without making any passing test fail.
+  judge: Automated comparison with reference faulty clauses and execution of the assignment's unit tests assign
+    the scores.
+  scale: MinRank; Accuracy@k as a percentage; Expense as MinRank divided by clause count; repair rate as a percentage.
+  validation: ''
+  score_meaning: Lower MinRank and Expense mean less code must be inspected before finding the first fault; higher
+    Accuracy@k means more faulty clauses appear among the first k positions. Higher repair rate means more submissions
+    receive a test-improving patch, not necessarily a complete fix.
+  annotation_process: Reference faulty clauses are the clauses changed by the student that belong to predicates
+    invoked by newly passing tests, including predicates those tests can call indirectly. Candidate repairs are
+    checked automatically against the test suite, with each evaluation instance limited to 10 minutes and 60 GB
+    of RAM.
+  results: The best overall fault-localization method was spectrum-based fault localization, with Accuracy@1 of
+    83.6% on practice exercises and 56.8% on projects among instances completed within the time limit. With simulated
+    perfect fault localization, the fine-tuned Qwen 2.5 Coder repair method achieved repair rates of 81.7% on exercises
+    and 34.3% on projects.
+  limitations: The repair implementation supports clause-level rather than term-level repairs, and LLM fault localization
+    struggles with the longer context of project submissions.
+  sources:
+  - https://arxiv.org/abs/2605.27124
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a7fb82957a]
   extracted: 2026-12-23

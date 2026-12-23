@@ -44,6 +44,42 @@ facets:
   - text
   - image
   size: 1,045 questions (845 multiple-choice, 200 free-response)
+card:
+  task: Answer a college-entrance-level science question using its text and essential image, selecting one of four
+    or five options or producing a numerical value, yes/no answer or fill-in-the-blank term.
+  items_built: Annotators collected 1,045 questions from publicly available online college-entrance-level test materials
+    and reviewed each for high-school and pre-college difficulty. Domain experts verified the annotations and knowledge-point
+    tags, and more than 90% of questions have detailed, human-verified solution explanations.
+  example: Shown is a graph of f'', the second derivative of function f. The curve is given by the equation f''
+    = (x - a)^2(x - d)^3. The graph of f has inflection points at which values of x? A. b only B. c only C. a and
+    d D. a and c E. d only
+  scoring: Final answers are compared with the reference answers using exact-match-based accuracy. The percentage
+    correct is reported separately for multiple-choice and free-response questions, both by subject and overall.
+  judge: Rule-based answer extraction is used for multiple-choice questions, and GPT-4 evaluates free responses.
+  scale: Correct or incorrect per question; percentage accuracy.
+  validation: ''
+  score_meaning: A response counts as correct when its final answer matches the single correct option or free-response
+    answer, rather than receiving partial credit for its reasoning. Higher accuracy means a larger share of questions
+    answered correctly.
+  annotation_process: Multiple-choice answers are extracted automatically using rules and compared with the answer
+    key; free-response answers are checked against the reference answers by GPT-4.
+  results: Zero-shot GPT4-V performed best, with 60.83% accuracy on multiple-choice questions and 36.00% on free-response
+    questions.
+  limitations: The authors identified inaccuracies or inconsistencies in some dataset annotations and answer-extraction
+    errors during their error analysis.
+  sources:
+  - https://arxiv.org/abs/2402.05138
+  - https://huggingface.co/datasets/Haozy/SceMQA-main
+  - https://github.com/SceMQA/SceMQA
+  - https://scemqa.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 58
+  citations_source: OpenAlex
+  hf_downloads: 715
+  github_stars: 9
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

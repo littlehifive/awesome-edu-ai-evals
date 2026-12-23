@@ -55,6 +55,33 @@ facets:
   modality:
   - text
   size: 15,938 answer pairs (31,876 graded answers), 7 languages
+card:
+  task: Grade student answers so that the scores can be compared with human grades and used to rank each pair of
+    answers.
+  items_built: The benchmark groups 31,876 human-graded answers from public short-answer grading datasets into 15,938
+    pairs across seven languages.
+  example: ''
+  scoring: Model grades are compared with human grades using weighted root mean square error, and model rankings
+    of answer pairs are compared with human rankings using pairwise ranking consistency.
+  judge: Human grades provide the reference.
+  scale: Pairwise ranking consistency (%) and overall weighted root mean square error (wRMSE).
+  validation: ''
+  score_meaning: Higher pairwise ranking consistency means the model orders more answer pairs as human graders did.
+    Lower wRMSE means the model's grades are closer to the human grades.
+  annotation_process: ''
+  results: All evaluated models substantially outperformed a random baseline; pairwise ranking consistency reached
+    81.84%, and overall wRMSE was as low as 0.269.
+  limitations: ''
+  sources:
+  - https://doi.org/10.6084/m9.figshare.31292422
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3e9fa35eba

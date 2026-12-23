@@ -30,6 +30,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5,085 title-story pairs (split about 80/10/10; 508 test)
+card:
+  task: Write a Social Story for an autistic child or teenager from a given title describing the story's intervention
+    goal.
+  items_built: GPT-4o expanded 179 expert-written stories across 14 chapters from Carol Gray's seed collection into
+    new themes, titles and stories. New chapters and titles required ROUGE-L similarity below 0.7 to existing entries,
+    and manual screening and refinement retained 74.3% of generated data.
+  example: '"What Is A Mistake?"'
+  scoring: Generated stories are compared with reference stories using BLEU-4, ROUGE-1, ROUGE-2, ROUGE-L and BERTScore,
+    with results averaged across three generation runs. Separate quality assessments use GPT-4 ratings on five dimensions
+    and human checklist ratings, reporting the mean structural-clarity score and the proportions of stories meeting
+    all descriptive-orientation or situational-safety requirements.
+  judge: Automatic reference-based metrics, GPT-4 and three trained psychology students assign scores.
+  scale: GPT-4 dimensions and human structural-clarity questions use 1 to 5; other human checklist questions use
+    Yes/No, reported as compliance proportions.
+  validation: Pearson correlations between GPT-4 and human ratings showed a positive relationship for coherence
+    versus structural clarity, descriptiveness versus descriptive orientation, and empathy versus situational safety.
+  score_meaning: Higher reference-based scores indicate greater similarity to reference stories, and 5 is the best
+    quality rating. Descriptive compliance requires at least twice as many descriptive as coaching sentences; safety
+    compliance requires every check on perspective, positive tone, clear expression and comfortable vocabulary to
+    pass.
+  annotation_process: GPT-4 evaluated 200 randomly selected test stories. Three psychology students received comprehensive
+    training on the criteria and used a dedicated website to assess outputs for 50 randomly selected test stories,
+    rating four structural questions and six binary descriptive and safety checks.
+  results: Fine-tuned Gemma models were selected as the best-performing models at both 2B and 7B sizes across traditional
+    metrics and GPT-4 evaluations. Fine-tuned Gemma (2B) improved over its zero-shot version by 42.32% on BLEU-4,
+    25.77% on ROUGE-1, 15.50% on ROUGE-2, 20.07% on ROUGE-L and 9.8% on BERTScore.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2406.15695
+  - https://github.com/MIMIFY/SS-GEN
+  extracted: '2026-12-23'
+signals:
+  citations: 22
+  citations_source: OpenAlex
+  hf_downloads: 64
+  github_stars: 13
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0689bdd38c]
   extracted: "2026-12-23"

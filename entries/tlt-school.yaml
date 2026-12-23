@@ -29,6 +29,38 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: 47 speaking prompts (24 English, 23 German) at CEFR A1, A2 and B1, answered by about 3,000 pupils in grades 5, 8, 10 and 11 (2017 try-out and 2018 campaign), plus written answers
+card:
+  task: Predict the expert proficiency scores for a pupil's spoken or written answer to an English or German language-test
+    prompt.
+  items_built: ISIT supplied pupils' answers and reference scores from the 2017 try-out and 2018 Trentino school
+    evaluation campaign. The speaking tests used 47 written prompts, comprising 24 English and 23 German questions,
+    with introductory questions, everyday-life questions and role-play activities.
+  example: What's your favourite pet?
+  scoring: Model predictions are compared with the expert-assigned proficiency scores. Each answer's reference total
+    is the sum of its six indicator scores.
+  judge: Human experts supplied the reference scores.
+  scale: Six indicator scores from 0 to 2, summed to an answer total from 0 to 12.
+  validation: ''
+  score_meaning: For each indicator, 0 means bad, 1 means medium and 2 means good; higher totals indicate stronger
+    assessed language proficiency.
+  annotation_process: Each answer was scored by one expert. For the speech-transcription subset, about 30 students
+    from two Italian linguistic high schools received joint training and independently transcribed an initial five-minute
+    block before discussing it in pairs to agree on a transcription. Subsequent utterances had one transcriber each,
+    with automatic checks for formal errors and manual validation by FBK researchers.
+  results: ''
+  limitations: The authors identify restrictive or suggestive prompts, bilingual prompts that encourage language
+    mixing, indicators designed for expert rather than automatic evaluation, and few responses per speaker; they
+    also state that the test cannot assign a precise proficiency score to an individual pupil.
+  sources:
+  - https://arxiv.org/abs/2001.08051
+  extracted: '2026-12-23'
+signals:
+  citations: 34
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b2feea891f]
   extracted: "2026-12-23"

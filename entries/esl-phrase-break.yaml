@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [voice]
   size: 800 clips, 11,570 rated break positions
+card:
+  task: Assign an overall phrase-break rating to a learner's utterance and rate each interval between adjacent words,
+    including inappropriate pauses and missing breaks.
+  items_built: The corpus contains recordings from read-after-me exercises covering 19 English sentences of different
+    lengths, with 11,570 between-word intervals. Forced alignment converts each recording into words and four pause-duration
+    tokens for input to language models.
+  example: '"Their poor parents were just starving as usual."'
+  scoring: Model predictions are compared automatically with the final human ratings using accuracy, weighted F-score
+    and macro F-score, with means and standard deviations reported across five-fold cross-validation. For the binary
+    comparison with ChatGPT, Poor and Fair are combined as inappropriate and Great as appropriate, and precision
+    and recall are reported for each category.
+  judge: The reference ratings come from two linguists, with a third linguist deciding disagreements.
+  scale: Three-point utterance and interval ratings; accuracy, weighted F-score, macro F-score, and binary precision
+    and recall.
+  validation: ''
+  score_meaning: At utterance level, 3 means fluent speech with reasonable breaks, 2 means fluent speech with no
+    pauses at phrase breaks, and 1 means inappropriate breaks interfere with understanding; at interval level, 3
+    means perfect, 2 means fair but improvable, and 1 means wrong. Higher evaluation metrics mean closer agreement
+    with the human ratings, which ignore word pronunciation accuracy.
+  annotation_process: Speech Ocean selected teachers with extensive teaching experience to annotate the recordings.
+    They rated both the whole sentence and each individual break, with disagreements referred for final scoring.
+  results: Fine-tuned Break-BERT led the reported comparisons, with overall accuracy of 82.5%, weighted F-score
+    of 81.7% and macro F-score of 52.3%. Its fine-grained accuracy was 92.8%, weighted F-score 91.6% and macro F-score
+    44.3%.
+  limitations: ChatGPT overlooked slight pauses between semantic groups and remained unstable when correcting inappropriate
+    breaks, even with few-shot examples.
+  sources:
+  - https://arxiv.org/abs/2306.04980
+  - https://github.com/Chris0King/phrasing-break-assessment
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d08e579e38, r_05a577b671]
   extracted: '2026-12-23'

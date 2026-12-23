@@ -28,6 +28,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 425 code-feedback triplets (85 bug types, 5 each)
+card:
+  task: Write feedback for a buggy Java snippet that explains the mistakes and guides the learner on how to proceed,
+    using separate KM and KH sections.
+  items_built: The authors identified and deduplicated 85 introductory-programming bug types from programming education
+    papers published between 2005 and 2024, excluding unclear or incomplete descriptions. DeepSeek-R1 generated
+    five code-and-feedback triplets per bug type, and the first author checked feedback correctness, discarding
+    and regenerating unsuitable triplets to produce 425 samples.
+  example: ''
+  scoring: Human raters apply four binary criteria to generated feedback, reported as the percentage of responses
+    meeting each criterion. BLEU, ROUGE-L and BERTScore-F1 compare generated KM and KH feedback separately with
+    the validated reference feedback across the test samples, using five-fold cross-validation with held-out bug
+    categories.
+  judge: The first author, a CS1 instructor, assigns rubric scores, with cross-annotation by a second researcher;
+    automated metrics compare outputs with reference feedback.
+  scale: Four binary criteria reported as percentages; BLEU, ROUGE-L and BERTScore-F1 for KM and KH separately;
+    student ratings from 1 to 5 for usefulness, clarity and structure.
+  validation: ''
+  score_meaning: A rubric score of 1 means the feedback addresses the core issue, provides a meaningful hint, contains
+    a wrong fix or irrelevant advice, or follows the KM/KH structure, respectively. Higher percentages are better
+    except for misleading suggestions, where lower is better; higher automated similarity scores indicate closer
+    agreement with the reference feedback.
+  annotation_process: The instructor examined responses for each rubric criterion, checking each component for misleading
+    information when an output contained multiple KM or KH responses. A second researcher cross-annotated, and discussions
+    refined the labeling criteria. In a separate student evaluation, seven first- and second-year undergraduate
+    volunteers rated compiler messages, ChatGPT feedback and fine-tuned-model feedback on four snippets, then discussed
+    their ratings in an audio-recorded focus group.
+  results: CL7B-LoRA-JavaFB performed best on the instructor rubric, with 61% KM accuracy, 60% KH helpfulness, 47%
+    misleading suggestions and 95% prompt adherence. For both KM and KH feedback, its reported BLEU was 0.08, ROUGE-L
+    was 0.30 and BERTScore-F1 was 0.88.
+  limitations: The authors identify dependence on DeepSeek-R1-generated data, the small dataset, coverage restricted
+    to Java and selected literature-derived bugs, and the small student focus group as limits on generalizability.
+  sources:
+  - https://arxiv.org/abs/2605.12610
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ee65b34fc8]
   extracted: 2026-12-23

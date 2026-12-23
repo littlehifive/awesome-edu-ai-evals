@@ -42,6 +42,39 @@ facets:
   modality:
   - text
   size: 5 criteria, 1 to 5 scale
+card:
+  task: Generate a middle-school math question and its answer for a specified Common Core knowledge component and
+    requested difficulty level of easy, medium or hard, using example questions when supplied.
+  items_built: The framework was developed to evaluate automatically generated math questions, drawing on G-Eval
+    and QGEval. Experiments used example questions from Problem Bodies, an extension of ASSISTments, with difficulty
+    categories assigned using the percentage of students who answered each question correctly.
+  example: ''
+  scoring: Generated questions are evaluated against the target knowledge component, example questions, requested
+    difficulty and middle-school students' needs. Results report a mean for each criterion and an overall average
+    across the five criteria.
+  judge: GPT-4 assigns the scores through prompted automated evaluation.
+  scale: Each criterion is scored from 1 to 5; results include criterion means and an overall average.
+  validation: ''
+  score_meaning: The endpoints are not relevant to highly relevant, least important to essential, unclear to exceptionally
+    clear, no difficulty alignment to perfect alignment, and unanswerable to clearly answerable. Higher scores indicate
+    better judged question quality; difficulty alignment distinguishes basic factual recall, moderate conceptual
+    reasoning and advanced analytical skills.
+  annotation_process: An automated evaluation module uses criterion-specific prompts to rate generated questions.
+  results: The curated Collective Consensus workflow achieved the highest overall average, 4.65, followed by the
+    curated Teacher-Critic Cycle at 4.64; the zero-shot and few-shot baselines scored 4.40 and 4.42.
+  limitations: The authors identify potential bias in GPT-4 evaluation and a ceiling effect that masks finer differences
+    between systems, and warn that misalignment with human judgment could affect all conclusions.
+  sources:
+  - https://arxiv.org/abs/2511.03958
+  - https://github.com/aminsmd/QA_GEN
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4c6f24843e

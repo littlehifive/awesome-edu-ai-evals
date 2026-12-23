@@ -27,6 +27,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 binary dimensions; the 268 source items are not released
+card:
+  task: Generate a multiple-choice question targeting a specified morphological skill, word difficulty and task
+    difficulty for students in grades 3 to 5.
+  items_built: The framework was applied to questions generated using 268 WordChomp diagnostic assessment items
+    spanning 13 morphological question types, with an 80/10/10 stratified training, validation and test split. Experts
+    evaluated a subset of zero-shot outputs, and their labeled examples guided GPT-4.1 scoring of all generated
+    items.
+  example: '"Generate a Grade 3 question on the prefix un-"'
+  scoring: Generated questions receive five binary rubric scores, reported as dimension-level averages from 0 to
+    1 and a total from 0 to 5. Separate automatic scores use LanguageTool error density for grammar, spaCy syntactic
+    depth for complexity, Flesch Reading Ease for readability and GPT-2 perplexity for fluency.
+  judge: Human experts and GPT-4.1 assign the rubric scores.
+  scale: Five binary scores of 0 or 1 per question; reported dimension averages from 0 to 1 and total scores from
+    0 to 5.
+  validation: ''
+  score_meaning: 'Higher rubric totals indicate that more criteria are met: unambiguous instructions, an unequivocally
+    correct answer, challenging but clearly incorrect distractors, word difficulty matching morphological familiarity
+    and complexity, and task difficulty matching cognitive demands.'
+  annotation_process: Experts rated a subset of zero-shot questions across different question types. GPT-4.1 then
+    received human-labeled examples and the evaluation criteria to score all outputs from Gemma and GPT-3.5, returning
+    binary ratings and explanations in structured JSON.
+  results: Fine-tuned Gemma 2B with chain-of-thought plus sequential prompting achieved the highest reported total
+    score, 4.08 out of 5, compared with 3.55 for GPT-3.5 using the same prompting strategy.
+  limitations: The authors identify the small, morphology-specific dataset, dependence on carefully designed prompts,
+    automatic metrics that miss educational validity, and GPT-4.1 judgments that can overlook nuanced standards
+    or edge cases as limitations.
+  sources:
+  - https://arxiv.org/abs/2508.20217
+  - https://github.com/mhmdamini/NLP
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f0434209ee]
   extracted: 2026-12-23

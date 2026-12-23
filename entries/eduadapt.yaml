@@ -30,6 +30,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 47,734 QA pairs in train, development and test splits
+card:
+  task: Answer each science question for the specified grade band, either by writing a grade-appropriate answer
+    or selecting the correct option from four choices.
+  items_built: The authors generated approximately 166,000 question-answer pairs from cleaned, grade-classified
+    Wikipedia passages using prompts informed by the Next Generation Science Standards, then retained 47,734 pairs
+    scoring at least 8 out of 10 on every self-review criterion. They split these into 28,640 training, 9,547 development
+    and 9,547 test pairs, with human reviewers checking 1,000 test pairs.
+  example: '"What can you spread peanut butter on?"'
+  scoring: Multiple-choice accuracy is the percentage of answers matching the answer key. For open-ended questions,
+    three LLM judges compare each response with the reference answer, rate it from 1 to 10 across qualitative criteria,
+    and average the ratings into reported scores by model and grade band.
+  judge: The open-answer judges are Qwen2.5-72B, LLaMA3.3-70B and GPT-4o; multiple-choice answers are checked against
+    the answer key.
+  scale: Multiple-choice accuracy as a percentage; open-answer ratings from 1 to 10, averaged across criteria and
+    three judges.
+  validation: For human checks of dataset quality, Fleiss' kappa across three reviewers was 0.668 for Grades 1-2,
+    0.706 for Grades 3-5, 0.741 for Grades 6-8 and 0.860 for Grades 9-12.
+  score_meaning: Higher multiple-choice accuracy means more correct selections. Higher open-answer scores indicate
+    closer alignment with the reference answer and the linguistic and cognitive expectations of the target grade
+    band.
+  annotation_process: Each open-ended model response was scored independently by all three LLM judges. Separately,
+    three reviewers with educational content development backgrounds, hired through Upwork, each independently rated
+    the same 1,000 test pairs for language appropriateness, grade alignment, relevance, clarity and subject fit
+    on 1-10 scales.
+  results: 'Mistral-Small-24B had the highest open-answer scores in every grade band: 6.22 for Grades 1-2, 7.09
+    for Grades 3-5, 7.70 for Grades 6-8 and 8.38 for Grades 9-12.'
+  limitations: The authors identify fewer lower-grade items, limited generalizability beyond the K-12 curriculum
+    framework, and a lack of adjustment for regional differences in curricular relevance.
+  sources:
+  - https://arxiv.org/abs/2510.17389
+  - https://huggingface.co/datasets/notefill/eduadapt
+  - https://github.com/NaumanNaeem/EduAdapt
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: 645
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d421bab143, r_9b07fd6c62, r_f895e18afe]
   extracted: 2026-12-23

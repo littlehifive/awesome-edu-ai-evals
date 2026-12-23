@@ -26,6 +26,48 @@ facets:
   rated_responses: true
   modality: [text]
   size: 456 annotated learner sentences; 2,312 teacher ratings of feedback comments
+card:
+  task: Write an explanation and an edit suggestion for a marked error in an English learner's sentence, given the
+    corrected sentence and, in some settings, an error-type label.
+  items_built: Examples were randomly sampled across CEFR A1-C2 from EXPECT's training set, ultimately drawn from
+    Write&Improve+LOCNESS, then retokenized and filtered to contain one unique, contiguous error. Two co-authors
+    with English teaching experience annotated 456 examples in parallel; excluding examples rejected by either annotator
+    left 189 training and 197 test instances.
+  example: '"My clients was very impolite." Corrected sentence: "My clients were very impolite."'
+  scoring: Teachers rate each feedback comment on six binary criteria, classify its directness, and assign an overall
+    quality score; ratings are averaged by feedback source. Template selection is also compared with reference template
+    choices using accuracy, F1 and recall, while hint classification is compared with human directness labels using
+    F1.
+  judge: Four English teachers from the first author's university, none co-authors, each had at least seven years
+    of teaching experience, including high-school and university writing instruction.
+  scale: Six binary ratings; direct, hint or not applicable; overall quality from 1 to 5; mean ratings by feedback
+    source.
+  validation: Across the three annotation batches, error-tag agreement rose from 63.16% to 76.32% exact match and
+    from 0.601 to 0.794 Krippendorff's alpha. Highlight token F1 rose from 0.375 to 0.778, generalizability agreement
+    from 70.18% to 80.26%, and directness agreement from 62.28% to 80.26%.
+  score_meaning: Higher mean ratings indicate more relevant, factual, explanatory, actionable and comprehensible
+    feedback and better overall quality; lower out-of-scope rates are better. A direct correction supplies the exact
+    edit, while a hint gives a metalinguistic clue without supplying it.
+  annotation_process: The two dataset annotators worked in batches of 114, 114 and 228 examples, discussing disagreements
+    and revising guidelines between batches. For feedback evaluation, each comment was rated by two teachers, producing
+    2,312 ratings; teachers received written instructions and paid practice training, and feedback sources were
+    hidden. Quality reviews covered a 10% sample of each batch plus flagged cases, low-rated human feedback and
+    disagreements with reference directness labels.
+  results: The GPT-4o-2024-11-20 system using EXPECT tags had the highest mean overall quality, 4.500 out of 5,
+    compared with 4.449 for human-written feedback. The template-guided system achieved hint-feedback F1 of 0.78.
+  limitations: The evaluation did not include student ratings or learning outcomes and used human-provided error
+    locations and classifications rather than testing a fully automated pipeline.
+  sources:
+  - https://arxiv.org/abs/2508.06810
+  - https://github.com/coynestevencharles/annotating-errors-wcf
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b12d679a73]
   extracted: '2026-12-23'

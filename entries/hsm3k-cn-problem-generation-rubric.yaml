@@ -27,6 +27,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 9 scoring dimensions (0-10); SIMU-90 test set of 90 problem design requirements; HSM3K-CN holds 3,160 problems
+card:
+  task: Generate a Chinese high school mathematics problem and its solution for a specified chapter, difficulty
+    level and problem type.
+  items_built: The rubric is intended for generated mathematics problems and their solutions and was applied to
+    the SIMU-90 test set of 90 problem design requirements.
+  example: ''
+  scoring: Gemini-3.0-Pro directly scores each generated problem and solution across nine dimensions. Reported results
+    include the mean across all nine dimensions and a separate mean for Correctness-P, Correctness-S and Innovation.
+  judge: Gemini-3.0-Pro assigns the rubric scores.
+  scale: Dimension scores from 0 to 10; overall nine-dimension mean and three-core-dimension mean.
+  validation: ''
+  score_meaning: Higher scores indicate better problem and solution quality under the rubric; the core-dimension
+    mean focuses on problem correctness, solution correctness and innovation.
+  annotation_process: The judge uses the scoring prompt in Appendix A to assess generated problems and solutions.
+    In a separate human comparison, 18 students with excellent mathematics scores rated anonymized human-written
+    and model-generated problems and solutions on five dimensions using a five-point Likert scale.
+  results: Ours-E, using a fine-tuned Qwen3-32B generator with Gemini-2.5-Pro evaluation guidance, ranked first
+    on both the overall and core-dimension means and scored 9.58 for optimization, 4.71 for innovation and 6.80
+    for discrimination. Human ratings showed similar correctness and fluency for model-generated and expert-written
+    problems, with greater preference for model-generated problems on innovation.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2601.11792
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_25a90c9c6f]
   extracted: 2026-12-23

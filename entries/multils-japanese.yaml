@@ -31,6 +31,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 600 instances (30 trial, 570 test)
+card:
+  task: Predict the complexity of a target word in a Japanese sentence for non-native readers, or propose simpler
+    replacements that preserve its meaning in context.
+  items_built: The authors sampled sentences from Japanese Wikipedia, government websites, fiction and news under
+    Creative Commons licenses or in the public domain, then selected 600 target words.
+  example: ''
+  scoring: ''
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: Each target word was rated for complexity by the same ten non-native readers, all living in
+    Japan, holding JLPT N1 or N2 qualifications and having first languages other than Chinese or Korean. Ten native
+    Japanese speakers with at least one year of experience teaching Japanese as a foreign language supplied substitutes,
+    with instructions to simplify for language learners. Only the original annotations were used in the MLSP 2024
+    shared task; separate trial-set annotations supported replication and analysis of Chinese first-language readers.
+  results: ''
+  limitations: Differences in perceived complexity between individual non-Chinese readers make personalization desirable
+    but difficult with the available data.
+  sources:
+  - https://github.com/naist-nlp/multils-japanese
+  - https://naist.repo.nii.ac.jp/records/2001212
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: 130
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_906858edaf]
   extracted: '2026-12-23'

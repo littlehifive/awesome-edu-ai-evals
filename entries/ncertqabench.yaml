@@ -29,6 +29,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 222,880 question-answer pairs (78.7% English, 21.3% Hindi); 6,042 held out for evaluation (4,712 English, 1,330 Hindi)
+card:
+  task: Answer questions grounded in Indian school textbook content in English or Hindi.
+  items_built: An unnamed LLM generated one question-answer pair per passage parsed from NCERT textbook PDFs, after
+    which short answers and duplicates were filtered out.
+  example: ''
+  scoring: Generated answers are compared with the reference answers using ROUGE-L and Exact Match, with results
+    reported separately for English and Hindi; Hindi ROUGE-L is calculated at the character level.
+  judge: Automatic comparison with reference answers assigns the scores.
+  scale: ROUGE-L overlap score and percentage Exact Match, reported separately by language.
+  validation: ''
+  score_meaning: Higher ROUGE-L means greater overlap with the reference answer, while Exact Match counts only verbatim
+    matches. An Exact Match score of 0% means no generated answer reproduced its reference answer verbatim.
+  annotation_process: Outputs are compared automatically with the dataset's LLM-generated reference answers.
+  results: QLoRA-fine-tuned Qwen2.5-3B-Instruct achieved ROUGE-L scores of 0.4373 in English and 0.5303 in Hindi,
+    compared with 0.2017 and 0.4266 for the same model without fine-tuning. Exact Match rose from 0% in both languages
+    to 0.93% in English and 0.30% in Hindi.
+  limitations: ''
+  sources:
+  - https://www.kaggle.com/datasets/abhinav072/ncertqabench-2-2-lakh-qa-pairs-drawn-from-ncert
+  - https://doi.org/10.1145/3874842
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_15b5c9a558]
   extracted: 2026-12-23

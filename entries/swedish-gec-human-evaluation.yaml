@@ -29,6 +29,48 @@ facets:
   rated_responses: true
   modality: [text]
   size: 192 sentences (64 each at CEFR A, B and C), 960 rated and post-edited outputs
+card:
+  task: Correct a Swedish learner sentence to improve its grammaticality and fluency while preserving its intended
+    meaning.
+  items_built: 'The authors sampled 64 sentences from each of CEFR levels A, B and C from Nyberg''s development
+    split of SweLL, a collection of 502 student texts from Swedish second-language education. Human comparison versions
+    were made by a native Swedish annotator who revised SweLL''s minimal corrections under two instructions: stay
+    close to the original or rewrite freely for idiomatic expression.'
+  example: ''
+  scoring: Human ratings are averaged by system for each dimension, and normalized character-level Levenshtein distance
+    measures how much each output differs from its human post-edit. Separate automatic evaluations use GLEU against
+    SweLL's minimal human corrections and a normalized Scribendi score based mainly on whether GPT-SW3 prefers the
+    output to the original sentence.
+  judge: Native Swedish co-authors assign human ratings and post-edits; automatic scoring uses GLEU and GPT-SW3-based
+    Scribendi scores.
+  scale: Human ratings from 1 to 4, with an additional "other" option; mean ratings and normalized character-level
+    Levenshtein distance, plus GLEU and normalized Scribendi scores.
+  validation: Across two pilot rounds, quadratically weighted kappa rose from 0.45 to 0.84 for grammaticality, from
+    0.69 to 0.81 for fluency, and from 0.51 to 0.71 for meaning preservation.
+  score_meaning: Higher human ratings indicate better grammaticality, fluency or meaning preservation; meaning-preservation
+    categories distinguish identical meaning from minor, moderate and substantial differences. Lower post-edit distance
+    means fewer changes were needed to reach native-level quality while preserving meaning.
+  annotation_process: Two native Swedish co-authors independently annotated two pilot sets of ten sentences and
+    discussed their judgments before Katarina completed the full set used in the paper. Outputs were randomized
+    in a custom tool, where the annotator first minimally post-edited each output, then checked its meaning against
+    the SweLL reference and revised it again if needed. The annotator then saw the original sentence, unedited output
+    and reference together and assigned the three ratings.
+  results: GPT-3 text-davinci-002 led the tested automatic systems with mean grammaticality, fluency and meaning-preservation
+    ratings of 3.7, 3.6 and 3.4, and a post-edit distance of 0.076. Human fluent and Human free scored 3.9/3.8/3.9
+    and 3.9/3.8/3.8 respectively, with post-edit distances of 0.034 and 0.029.
+  limitations: Sentence-level inputs deprived models of context available to human reference writers, minimal references
+    reduced the diversity of human corrections, and automatic metrics showed biases or ceiling effects.
+  sources:
+  - https://arxiv.org/abs/2308.08982
+  - https://github.com/robertostling/gec-evaluation
+  extracted: '2026-12-23'
+signals:
+  citations: 14
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8e77e584a9]
   extracted: 2026-12-23

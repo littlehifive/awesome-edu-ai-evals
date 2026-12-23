@@ -40,6 +40,42 @@ facets:
   - text
   - image
   size: 7 criteria; applied to 390 generated questions (78 knowledge points x 5)
+card:
+  task: Generate a mathematics question, its answer and explanation, and an accompanying diagram from a specified
+    knowledge point, subject, grade level and diagram requirements.
+  items_built: The criteria were developed by extending five text-only question-generation metrics to cover questions
+    with diagrams. For evaluation, manually crafted prompts simulated teacher instructions across 78 junior and
+    senior high school mathematics knowledge points, with five generated questions per knowledge point producing
+    390 candidate problems.
+  example: '"I''m a seventh-grade math teacher preparing a unit test. Create an applied problem on complementary/supplementary
+    angle properties with a figure, requiring reasoning based on the diagram."'
+  scoring: Generated questions are assessed against the instructional input, mathematical correctness requirements
+    and text-diagram alignment criteria, with results reported as percentages for each criterion. Avg-Text is the
+    arithmetic mean of the six textual metric percentages; image-text consistency is reported separately.
+  judge: Text Validator and Image Validator agents apply the quality criteria.
+  scale: Criterion scores reported as percentages; Avg-Text averages six textual metrics, while ITC measures passage
+    of three verification stages.
+  validation: ''
+  score_meaning: Higher scores indicate better compliance with instructional requirements, readable language, feasible
+    questions, sound explanations, correct answers, accurate image descriptions or consistent diagrams. A question
+    passes image-text consistency only when it passes code quality, code-text alignment and multimodal reasoning
+    checks.
+  annotation_process: The Text Validator automatically checks generated question text against the textual criteria.
+    The Image Validator parses drawing code and checks code-text and image-description alignment through multimodal
+    reasoning, including OCR-based comparison of embedded labels.
+  results: MAGMA-Edu with Gemini 2.5 Pro achieved the highest reported Avg-Text score of 96.20% and ITC score of
+    99.12%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2511.18714
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_02d8f35c69

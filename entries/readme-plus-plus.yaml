@@ -46,6 +46,45 @@ facets:
   modality:
   - text
   size: 9,757 sentences (public test files of about 1,000 per language)
+card:
+  task: Predict how difficult each sentence is for a second-language learner to read, using the six-level CEFR scale.
+  items_built: The authors collected text from websites, PDFs, existing datasets and manually gathered examples,
+    sampling 50 paragraphs per domain or 100 for unstructured sources, then one sentence per paragraph. They manually
+    removed low-quality, toxic, hateful or offensive sentences and retained up to three preceding sentences as optional
+    context.
+  example: ''
+  scoring: Predictions are compared automatically with the final human ratings using Pearson correlation per language,
+    with additional F1 results for domain and cross-language evaluations. Main benchmark results report the minimum,
+    maximum and average across five runs with different fine-tuning seeds or randomly sampled prompting examples.
+  judge: Automatic comparison with the human reference ratings.
+  scale: Sentence ratings from 1 to 6; Pearson correlation with human ratings, with additional F1 results.
+  validation: Krippendorff's alpha and average pairwise Pearson correlation were respectively 0.67 and 0.78 for
+    Arabic, 0.78 and 0.81 for English, 0.76 and 0.78 for French, 0.67 and 0.71 for Hindi, and 0.68 and 0.72 for
+    Russian.
+  score_meaning: Levels 1-6 correspond to A1, A2, B1, B2, C1 and C2, from easiest to hardest; A denotes basic, B
+    independent and C proficient language ability. Higher correlation means model predictions track human-rated
+    difficulty more closely, while higher F1 means better classification of the readability levels.
+  annotation_process: For each language, one author and two recruited annotators rated each sentence; recruits were
+    university students with linguistic annotation experience or Prolific workers. Recruits received training and
+    completed 250 trial sentences, with selection requiring correlation above 0.7 with the initial author annotations.
+    Annotators ranked batches of five sentences from most to least readable before assigning individual CEFR ratings,
+    and majority voting produced the final labels.
+  results: Fine-tuned models achieved Pearson correlations in the 0.7-0.9 range, with mT5-L among the best-performing
+    models across languages. Five-shot prompted models performed below fine-tuned models in every language.
+  limitations: The authors note that some domains lack coverage in every language, clinical reports appear only
+    in English, low-resource languages are excluded, and the effects of genuinely difficult rare words need further
+    study.
+  sources:
+  - https://arxiv.org/abs/2305.14463
+  - https://github.com/tareknaous/readme
+  extracted: '2026-12-23'
+signals:
+  citations: 65
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 14
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

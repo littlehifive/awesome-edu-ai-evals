@@ -45,6 +45,45 @@ facets:
   modality:
   - text
   size: 26,431 questions (13,672 from answer-labeled websites, 12,759 from exam papers)
+card:
+  task: Select the correct answer option for each Urdu multiple-choice question.
+  items_built: The MBZUAI team extracted examination questions using Claude Opus 4.7 for OCR and scraped answer-labeled
+    Urdu practice websites, yielding 12,759 exam-derived and 13,672 web-derived items in the paper's release. They
+    normalized text and metadata, removed malformed items and exact or near duplicates, and used human annotation
+    or answer verification before release.
+  example: لیوس ایسڈ۔ بیس ری ایکشن کی پروڈکٹ اڈکٹ میں کون سا بانڈ ہوتا ہے؟
+  scoring: Generated answers are parsed and compared with the gold option keys, with accuracy reported as the percentage
+    of questions answered correctly overall and by subject or academic level. The evaluation also reports the percentage
+    of outputs that are unparsable, malformed or errors.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per item; accuracy and invalid-output rate as percentages.
+  validation: Human answer annotation achieved 89.98% observed agreement, with simplified Cohen's kappa of 0.8663.
+  score_meaning: Higher accuracy means more selected answers match the gold keys; random selection among four options
+    gives a 25% baseline. A lower invalid-output rate means fewer responses fail the required output format.
+  annotation_process: Seventeen annotators participated, with two annotators familiar with the relevant subject
+    assigned to each exam-derived question; 94.1% were native Urdu speakers, and most held bachelor's or master's
+    degrees. They selected answers, marked uncertainty, flagged problems and suggested light corrections; only items
+    with matching valid answers and no flags or uncertainty were retained. Of 17,565 exam questions entering annotation,
+    14,459 met this rule before final verification and deduplication, and annotators also checked the published
+    answers for web-derived items.
+  results: In the paper's release, Gemini-3.5-Flash led with 90.20% accuracy under English instructions and 90.34%
+    under Urdu instructions. DeepSeek-V4-Flash was the strongest open-source model at 82.41% and 81.42%, respectively.
+  limitations: The authors limit score interpretation to Pakistani secondary-school educational content, noting
+    restricted source coverage, missing linguistic and curricular diversity, possible residual answer-key errors,
+    the exclusion of open-ended abilities, and untested option-order robustness and specialized prompting.
+  sources:
+  - https://arxiv.org/abs/2606.07167
+  - https://huggingface.co/datasets/MBZUAI/UrduMMLU
+  - https://github.com/mbzuai-nlp/UrduMMLU
+  - https://mbzuai-nlp.github.io/UrduMMLU/
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 495
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fc7e43a0dc

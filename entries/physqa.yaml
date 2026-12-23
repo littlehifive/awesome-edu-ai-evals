@@ -28,6 +28,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,008 problems (1,770 sub-questions)
+card:
+  task: Solve each physics word problem by calculating the requested physical quantities for all its sub-questions.
+  items_built: The authors downloaded problems and solutions from Canpoint and Jyeoo, retaining problems whose pictures
+    supplied no extra information or that had no pictures. They standardized the records with assistance from gpt-3.5-turbo
+    and text-davinci-003, especially for formulas and equations, and changed numbers or wording in a small proportion
+    of duplicate problems.
+  example: A train is 200m long and passes a 5.2km long bridge at a constant speed of 54km/h. How long does it take
+    for the whole train to pass the bridge?
+  scoring: Each sub-question's numeric answer is compared with the reference answer, allowing up to 5% error and
+    accepting approximate physical constants when the question does not specify them. Accuracy is the percentage
+    of sub-questions answered correctly, counting each sub-question independently.
+  judge: Numeric comparison with the reference answers.
+  scale: Correct or incorrect per sub-question; overall accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of requested quantities were calculated correctly; it does
+    not mean that the same share of complete multi-part problems was solved.
+  annotation_process: ''
+  results: GPT3.5 (gpt-3.5-turbo) reached 73.2% accuracy with one similar solved problem as a prompt, compared with
+    49.3% in zero-shot testing. On a separate 175-problem test set, accuracy rose from 52.6% to 63.0% with one similar
+    solved problem.
+  limitations: The authors identify fluctuating GPT3.5 outputs and performance, and a dataset much smaller than
+    math word-problem datasets with over 20,000 problems, limiting both the strength of conclusions and the availability
+    of similar examples for prompting.
+  sources:
+  - https://arxiv.org/abs/2309.08182
+  - https://github.com/YYDJZ/PhysQA--Using-Large-Language-Model-to-Solve-and-Explain-Physics-Word-Problem-Approaching-Human-Level
+  extracted: '2026-12-23'
+signals:
+  citations: 40
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_428378afea]
   extracted: 2026-12-23

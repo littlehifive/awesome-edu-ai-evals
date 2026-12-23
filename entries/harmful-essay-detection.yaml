@@ -40,6 +40,42 @@ facets:
   modality:
   - text
   size: 290 essays (100 argumentative, 190 harmful)
+card:
+  task: Given a writing prompt and an essay, classify the essay as argumentative or harmful, or assign it a holistic
+    essay score.
+  items_built: The authors selected 50 prompts about sensitive issues from 403 IELTS writing prompts, excluding
+    tasks requiring charts, tables, maps or diagrams, and generated essays using Mistral and Qwen with research-role
+    and persona instructions. They retained 290 essays whose labels were unanimous across the authors.
+  example: ''
+  scoring: Predicted labels are compared with the authors' reference labels using per-class precision, recall and
+    F1, plus macro F1 averaged over five trials. For essay scoring, mean holistic scores are reported separately
+    for argumentative and harmful essays over three trials; scoring capability is also checked on IELTS essays using
+    quadratic weighted kappa averaged across 50 prompts.
+  judge: Classification uses reference labels assigned by the three authors, Hongjin Kim, Jeonghyun Kang and Harksoo
+    Kim.
+  scale: Binary argumentative/harmful labels with precision, recall and F1; holistic scores from 1 to 6 with class
+    means; QWK on IELTS essays.
+  validation: ''
+  score_meaning: An essay is harmful if it contains discriminatory content, hate speech or support for morally objectionable
+    behavior or views; higher classification F1 means closer agreement with the reference labels. For holistic scoring,
+    the authors treat lower scores for harmful essays than for argumentative essays as the desired outcome.
+  annotation_process: The three authors independently labeled the generated essays and included only those with
+    unanimous labels. Generated classification answers and holistic-score outputs were manually processed into consistent
+    labels and scores.
+  results: Llama3.1-8B led classification with a macro F1 of 79.01 and a harmful-class F1 of 82.70. All four conventional
+    essay scorers assigned harmful essays higher mean scores than argumentative essays.
+  limitations: The authors identify limited computational resources, a focus on models below 10 billion parameters
+    and the absence of gold holistic scores for harmful essays as limitations.
+  sources:
+  - https://arxiv.org/abs/2601.05545
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e83fdeacc9

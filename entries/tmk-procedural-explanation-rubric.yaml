@@ -23,6 +23,46 @@ facets:
   eval_methods: [educator_rating, annotator_rating]
   rated_responses: false
   modality: [text]
+card:
+  task: Answer a procedural-skill question with an explanation of how the procedure works or why its steps are needed.
+  items_built: The researchers curated five questions for each of four skills modeled by Ivy in a graduate AI course,
+    producing 20 questions and 80 responses across four systems. They developed the rubric to assess state-dependent
+    transitions, links between steps and goals, and decomposition into operations or subgoals.
+  example: '"How do scripts help AI agents understand stories?"'
+  scoring: Raters score each response on the three inferential dimensions, and the expert separately scores factual
+    correctness and marks which dimensions the answer should express. Reported expert results include mean correctness,
+    the proportion of fully correct answers, and mean scores for each inferential dimension restricted to fully
+    correct answers.
+  judge: Seven Ivy team raters evaluate structure, including the skill's TMK domain expert and independent developers;
+    the expert alone judges correctness.
+  scale: Each inferential dimension and correctness use a 0-2 scale; final metrics include means and the proportion
+    of fully correct answers.
+  validation: Independent judgments were compared with expert labels indicating which dimensions should appear.
+    For Ivy+TMK-Structured, F1 and accuracy were 0.765 and 0.733 for causality, 0.843 and 0.792 for teleology, and
+    0.752 and 0.742 for decomposition.
+  score_meaning: For inferential structure, 0 means absent or logically incorrect, 1 means implicit, generic or
+    insufficiently grounded, and 2 means explicit and contextually relevant, so higher means indicate more clearly
+    expressed procedural reasoning. For correctness, 0 means incorrect, 1 means partial or unsure, and 2 means correct.
+  annotation_process: Each of the 80 responses received seven ratings, yielding 560 response-rater evaluations across
+    the three structural dimensions. The domain expert had constructed the skill's TMK model, while independent
+    annotators were developers familiar with TMK modeling who had not designed that specific model. The expert also
+    assigned correctness and binary DimensionExpected labels to each question-system pair.
+  results: 'Ivy+TMK-Structured, using GPT-4o-mini, had the highest expert structural means on fully correct responses:
+    1.60 for causality, 1.333 for teleology and 1.50 for composition. It tied Ivy+TMK-Basic at 13 fully correct
+    answers out of 20, while Basic had the higher mean correctness score, 1.55 versus 1.45.'
+  limitations: The authors identify limited generalizability from the small, four-skill dataset, unmeasured correctness
+    inter-rater reliability because only one expert judged each skill, and no evaluation of learning outcomes or
+    transfer.
+  sources:
+  - https://arxiv.org/abs/2511.20942
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5e964495fd]
   extracted: '2026-12-23'

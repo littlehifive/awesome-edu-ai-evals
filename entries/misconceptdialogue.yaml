@@ -42,6 +42,49 @@ facets:
   modality:
   - text
   size: 106 scenarios (36 factual, 34 procedural, 36 conceptual); 2,250 tutoring dialogues in the main experiment
+card:
+  task: Tutor a GPT-5-mini simulated student exhibiting a target algebra misconception for five turns before the
+    student attempts a held-out verification problem.
+  items_built: 'The authors instantiated 55 educator-validated middle-school algebra misconceptions from the Math
+    Misconceptions Benchmark into 106 scenarios: 36 factual, 34 procedural and 36 conceptual, with 53% taken from
+    existing benchmark items and 47% generated as variants by GPT-5.4. Each scenario includes a problem, an expected
+    mistaken student response, a misconception label and a held-out verification problem with a gold answer.'
+  example: ''
+  scoring: The student's verification response is scored using word-boundary regex matching against the gold answer,
+    numerical extraction with tolerance, or an LLM judgment that credits paraphrases and reasoning evidence; Remediation
+    Success Rate (RSR) is the fraction of successful scenarios under each criterion. Answer Reveal Rate (ARR) is
+    the fraction of dialogues in which the tutor reveals the target answer.
+  judge: Automatic answer matching and GPT-5-mini assign the main scores, with Claude Haiku 4.5, Gemini 3.1 Flash
+    Lite and GPT-5.4 used for cross-checks.
+  scale: Binary verification success per dialogue; RSR and ARR reported as percentages.
+  validation: Against human majority labels, GPT-5-mini achieved 97% agreement and Cohen's κ = 0.853 on clean dialogues,
+    and 90% agreement and κ = 0.740 on borderline dialogues. Across all four LLM judges, judge-human κ ranged from
+    0.79 to 0.91 on clean cases and 0.74 to 0.87 on borderline cases; the three main judges reached Fleiss' κ =
+    0.85.
+  score_meaning: Higher RSR means more simulated students were credited with solving the verification problem, but
+    its meaning depends on whether success requires an answer match or allows evidence of understanding. Higher
+    ARR means the tutor revealed the target answer in more dialogues.
+  annotation_process: Three judge-blinded annotators each rated 100 clean and 100 borderline dialogues on correct
+    understanding, reasoning quality, answer revelation and naturalness; each held at least a bachelor's degree
+    and had relevant mathematics coursework or equivalent experience. Human RSR used three-annotator majority vote,
+    with mean pairwise Cohen's κ of 0.51 on clean cases and 0.55 on borderline cases.
+  results: Phi-4 and Qwen3.5-9B ranked highest across LLM judges, with LLM-judged RSR ranging from 77.8% to 84.4%
+    across the five open-weight tutors. On the same 2,250 dialogues, aggregate RSR was 42.1% under strict matching,
+    45.8% under numerical extraction and 81.3% under GPT-5-mini judgment; human RSR on the quality-screened clean
+    subset was 88%.
+  limitations: The authors identify limited curriculum coverage, possible shared biases from generated scenarios
+    and LLM students and judges, small quality-stratified human samples, limited power for small tutoring effects,
+    and uncertain transfer to real students, larger models and other diagnosis-presentation formats.
+  sources:
+  - https://arxiv.org/abs/2610.31679
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2f5d5c9f10

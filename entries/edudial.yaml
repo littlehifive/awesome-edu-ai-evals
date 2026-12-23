@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 36 test chapters (70 knowledge points); 34,250 dialogue sessions in the corpus
+card:
+  task: Teach a specified K-12 mathematics topic through a multi-turn dialogue with three simulated students at
+    excellent, medium and struggling proficiency levels, ending when instruction is complete or after 15 rounds.
+  items_built: The authors selected 345 knowledge points from 173 textbook chapters after surveying over 100 primary
+    and secondary schools and consulting experienced mathematics teachers, reserving 36 chapters with 70 knowledge
+    points for 36 evaluation scenarios per model. The supporting training corpus used o1-generated dialogues checked
+    by GPT-4o and experts, with failed data regenerated until they met the quality criteria.
+  example: ''
+  scoring: Completed dialogues are rated against nine teaching-quality criteria, syllabus relevance and required
+    knowledge-point coverage. Human and machine results are reported separately, with an overall-quality average
+    across the nine teaching-quality dimensions.
+  judge: Five mathematics teachers and GPT-4o assign the scores.
+  scale: Nine overall-quality dimensions and relevance on 1-5 Likert scales; coverage as a percentage; overall quality
+    reported as an average.
+  validation: Across 18 models and 11 dimensions, human and machine ratings had average Pearson correlation of 0.90
+    and Spearman correlation of 0.91. Both content-quality dimensions had correlations above 0.90.
+  score_meaning: Higher ratings indicate better identification of learning needs, guidance, feedback, thinking support,
+    clarity, interaction, emotional support, adaptation, goal achievement and syllabus relevance. Coverage is the
+    proportion of required knowledge points included in the dialogue.
+  annotation_process: The five teachers score independently, and their scores are averaged to produce the human
+    result. GPT-4o evaluates the same data independently five times, and those scores are averaged to produce the
+    machine result; machine ratings are the primary assessment in subsequent experiments.
+  results: EduDial-LLM achieved the highest overall-quality averages in both human and machine evaluations and matched
+    the best baselines on content quality. In the separate one-on-one evaluation, its overall-quality averages were
+    4.49 for excellent students, 4.46 for medium students and 4.48 for struggling students.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2510.12899
+  - https://github.com/ECNU-RAIL/EduDial-EMNLP2026
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b57029fe01]
   extracted: 2026-12-23

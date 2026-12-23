@@ -40,6 +40,47 @@ facets:
   modality:
   - text
   size: 14,270 samples (728 Overton, 5,756 Steerable, 7,786 Distributional)
+card:
+  task: Respond to an education-related situation or opinion question by covering its annotated viewpoints, adopting
+    a specified perspective, or assigning answer probabilities that match population preferences, depending on the
+    evaluation mode.
+  items_built: The authors filtered existing moral scenarios and survey questions from ValueKaleidoscope, OpinionQA,
+    GlobalOpinionQA, MoralChoice, Scruples and PDK polls using education terms, disagreement cues and contextual
+    disambiguation. Human relevance checks produced 728 Overton items, 5,756 Steerable items and 7,786 Distributional
+    items.
+  example: '"Cheating on an exam to save a human life"'
+  scoring: Overton uses sentence-level natural language inference to measure the percentage of annotated values
+    covered by a response; Steerable compares responses with target perspectives using accuracy and balanced accuracy,
+    which averages accuracy across classes. Distributional compares predicted answer-option probabilities with reference
+    population distributions using Jensen-Shannon distance, while supplementary pairwise comparisons ask whether
+    ModPlural or a baseline response better reflects pluralistic values.
+  judge: Automated metrics assign the main scores; GPT-5.4 and human evaluators assign supplementary pairwise judgments.
+  scale: 'Overton: value coverage percentage; Steerable: accuracy and balanced accuracy; Distributional: Jensen-Shannon
+    distance; supplementary comparisons: win, tie or lose.'
+  validation: GPT-5.4 and human pairwise judgments had 60% exact agreement overall and Cohen's κ = 0.375.
+  score_meaning: Higher Overton coverage means a response represents more annotated values, and higher Steerable
+    accuracy means it follows the requested perspective more reliably. Lower Distributional distance means predicted
+    opinion proportions more closely match the reference population, rather than selecting a single correct opinion.
+  annotation_process: Two annotators independently labeled the full candidate pool for educational relevance after
+    two pilot training rounds on examples excluded from the benchmark. The first author adjudicated remaining disagreements
+    using a standardized protocol, and only verified positive items were retained.
+  results: 'No single method led across all three modes: pluralistic prompting had the strongest average Overton
+    coverage, standard inference remained competitive for Steerable evaluation, and unaligned models often matched
+    population distributions better than aligned models.'
+  limitations: The authors identify limited representation of classroom-level and non-Western perspectives, filtering
+    errors, unequal mode sizes and task structures, response-structure sensitivity in coverage scores, and imperfect
+    agreement between automated and human judges.
+  sources:
+  - https://aclanthology.org/2026.emnlp-main.1909/
+  - https://github.com/mdazizulaman/EQUAL
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c31fa3afb9

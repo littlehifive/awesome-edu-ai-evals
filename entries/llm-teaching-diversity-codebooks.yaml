@@ -41,6 +41,51 @@ facets:
   modality:
   - text
   size: 3 codebooks; demonstrated on 1,477 human math problems and 3,021 teacher feedback comments
+card:
+  task: Generate practice problems for a specified mathematics unit or inline feedback comments for a student essay
+    and its writing assignment.
+  items_built: The codebooks were adapted from educational research to classify mathematical activity, revision
+    work and feedback delivery. Human reference sets contain 1,477 unique text-only practice problems from MathFish
+    covering 20 Illustrative Mathematics units from Grade 6 through Algebra II, and 3,021 excerpt-comment pairs
+    written by 61 experienced U.S. middle and high school ELA teachers on 448 essays across 18 PERSUADE and ASAP-AES
+    assignments.
+  example: ''
+  scoring: After quality screening, each math problem receives one task-type label, while each feedback comment
+    receives all applicable revision-type and rhetorical-strategy labels; category percentages are compared with
+    human reference distributions. Pairwise BLEU-3 and embedding cosine similarity are computed on original and
+    masked text, averaged over 20 model-output samples matched to each human reference set's size, then averaged
+    across units or assignments.
+  judge: Claude-Sonnet-5 assigns domain labels; GPT-5-nano, Claude-Haiku-4.5 and Gemini-2.5-Flash-Lite assess acceptability,
+    and automated metrics measure textual similarity.
+  scale: One categorical task label per math problem; multiple categorical labels per feedback comment; category
+    percentages, mean pairwise BLEU-3 and mean pairwise embedding cosine similarity.
+  validation: On stratified random samples of 100 outputs per task, manual annotations agreed with the domain judge
+    on 88% of math task labels, 96% of feedback revision labels and 92% of rhetorical-strategy labels. Manual review
+    agreed with 96% of 5,000 feedback acceptability decisions in which the adjudicator overturned the panel majority.
+  score_meaning: Lower Self-BLEU and embedding similarity indicate greater lexical and semantic diversity, while
+    category percentages show which instructional activities dominate rather than forming a single ranked score.
+    Acceptable outputs must be understandable; math problems must also be solvable and unit-relevant, and feedback
+    must be accurate and context-relevant.
+  annotation_process: All outputs undergo three-judge acceptability screening, with disagreements sent for adjudication.
+    Researchers manually reviewed all 1,616 math disagreements and overturned the majority in 26.2%; Claude-Sonnet-5
+    adjudicated 37,056 feedback disagreements, informed by a manual audit of 200 randomly sampled cases.
+  results: Among directly prompted models, Qwen-3.6-27B had the lowest unmasked Self-BLEU for math problems at 0.683
+    and essay feedback at 0.391, compared with human values of 0.394 and 0.270. Across directly prompted models,
+    computation accounted for 81% of math problems versus approximately 49% of human problems, while mechanical-fix
+    feedback appeared in 73% of model comments versus 48% of human comments.
+  limitations: Masking cannot fully remove essay-specific language, human reference distributions are themselves
+    constrained, and stock feedback can pass acceptability checks while remaining unhelpful or inappropriate in
+    context.
+  sources:
+  - https://arxiv.org/abs/2611.14828
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_cc081ada64

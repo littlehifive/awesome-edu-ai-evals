@@ -26,6 +26,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 dimensions on a 1-5 scale
+card:
+  task: Generate an educational output by following a STEM education prompt with its supplied input variables.
+  items_built: The framework applies to outputs from STEM education prompts, including lesson plans, assessment
+    items, feedback scaffolds and inquiry-based activities. PEDAL supports prompts generated from a researcher's
+    pedagogical intent or adapted from existing educational materials such as textbook chapters and lab protocols.
+  example: ''
+  scoring: An external LLM scores each output on five rubric dimensions, and PEDAL calculates their unweighted mean.
+    Prompt versions are compared using average quality scores and a Mann-Whitney U test against the baseline version.
+  judge: An external LLM is the sole judge, with no human scoring.
+  scale: Each dimension receives 1-5 points; the aggregate quality score is the unweighted mean out of 5.0.
+  validation: ''
+  score_meaning: The scale runs from Insufficient (1) to Exceptional (5), with higher scores indicating better rubric-rated
+    quality. A version receives LAB PREFERRED status when it has the highest average quality score in its lineage
+    and differs significantly from the baseline at p < 0.1.
+  annotation_process: The researcher copies a PEDAL-generated evaluation prompt into an external LLM alongside the
+    output being evaluated. The LLM returns structured JSON, which the researcher imports into PEDAL for parsing
+    and score calculation.
+  results: ''
+  limitations: The authors state that PEDAL's statistical engine has undergone internal testing but lacks large-scale
+    empirical validation.
+  sources:
+  - https://arxiv.org/abs/2610.00001
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1bfef883a3]
   extracted: 2026-12-23

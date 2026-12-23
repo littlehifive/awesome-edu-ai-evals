@@ -45,6 +45,39 @@ facets:
   modality:
   - text
   size: 445 test questions (144 concept, 301 application), plus 9 development questions
+card:
+  task: Select the single correct answer from four options for a question about spoken-language concepts or their
+    application to language learning.
+  items_built: The authors collected and designed 445 questions, sampling the concept questions mainly from A Course
+    in Phonetics and designing application questions around pronunciation, pauses, stress and intonation. They assigned
+    one correct answer per question and balanced the answer positions.
+  example: '"how many classifications of consonants are there for the manner of articulation?"'
+  scoring: The selected answer is compared with the question's correct answer, and accuracy is the percentage of
+    questions answered correctly. Figure 3 reports each model's best result across four prompting methods after
+    subtracting the 25% random-guessing baseline.
+  judge: Answer-key matching is used, with manual review of answers that regular expressions cannot identify.
+  scale: Correct or incorrect per question; percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly, with random guessing expected to achieve
+    25%. The authors interpret the scores as reflecting both spoken-language knowledge and the ability to follow
+    answer-format instructions.
+  annotation_process: Regular expressions extract model answers for comparison with the answer key, and the authors
+    manually review answers that cannot be extracted.
+  results: GPT-4 was the strongest model, achieving 77.4% accuracy.
+  limitations: The evaluation uses text rather than speech or images, and the authors identify acoustic-feature
+    evaluation and multilingual language-learning settings as areas needing further assessment.
+  sources:
+  - https://arxiv.org/abs/2308.14536
+  - https://github.com/vocaliodmiku/SLI-LL
+  - https://vocaliodmiku.github.io/SLI-LL/
+  extracted: '2026-12-23'
+signals:
+  citations: 44
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_6979297bef

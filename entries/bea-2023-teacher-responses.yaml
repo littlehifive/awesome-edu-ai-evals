@@ -40,6 +40,49 @@ facets:
   modality:
   - text
   size: 3,325 dialogue samples (2,747 train, 305 development, 273 test)
+card:
+  task: Write the next teacher turn given a short dialogue context from an English language lesson.
+  items_built: The organizers extracted 7,047 samples from Teacher-Student Chatroom Corpus conversations between
+    ESL teachers and students, retaining windows with at least two utterances and more than one speaker. Selection
+    favored eliciting or scaffolding responses, varied conversational functions and longer samples; repeated conflict
+    checks prevented test references from appearing in other samples, yielding 2,747 training, 305 held-out and
+    273 test items.
+  example: 'Teacher: plug it __? Student: in Teacher: yes, good. And when the battery is full, you need to ____(disconnect
+    it)'
+  scoring: BERTScore precision, recall and F1 compare generated responses with teacher references using distilbert-base-uncased,
+    while DialogRPT scores responses against their dialogue contexts; scores are averaged across test items, and
+    leaderboard position is the mean rank on BERTScore F1 and DialogRPT's weighted ensemble score. For the top three
+    submissions, human pairwise preferences are converted into response ranks using a Bayesian Bradley-Terry model,
+    with mean ranks, standard deviations and 95% highest density intervals estimated through HMC-NUTS sampling.
+  judge: Automated graders are BERTScore and Microsoft's DialogRPT models; human judges were 298 Prolific recruits
+    who were native English speakers working in education and training.
+  scale: Mean BERTScore precision, recall and F1 and DialogRPT scores; automated ranks from 1 to 10; human A/B choices
+    on three dimensions converted to ranks from 1 to 4.
+  validation: ''
+  score_meaning: Higher BERTScore means greater similarity to the teacher reference, while higher DialogRPT scores
+    indicate predicted upvotes, contextual relevance or likelihood of human authorship. Lower ranks are better;
+    human ranks reflect preferences for speaking like a teacher, understanding the student and helping the student.
+  annotation_process: Each test item produced six response pairs covering the three systems and the teacher reference,
+    with three raters assigned per pair for 4,914 evaluations. Raters received an introduction and example, then
+    judged 20 randomly and evenly selected items with randomized response order, choosing A or B for each pedagogical
+    question. Five raters were removed for consistently choosing the same option throughout the survey.
+  results: NAISTeacher, based on GPT-3.5 Turbo, ranked first automatically with a mean rank of 1.5, BERTScore F1
+    of 0.71 and DialogRPT final score of 0.46, and led all three human-rated dimensions. The teacher references
+    scored 1.00 on BERTScore F1 and 0.32 on DialogRPT final, but ranked below all three evaluated systems in human
+    judgments.
+  limitations: The authors identify automated metrics that fail to reward pedagogical skill and react to irrelevant
+    wording changes, costly human evaluation, truncated dialogue contexts, potential leakage from naive sampling
+    and teacher turns that do not always follow student turns.
+  sources:
+  - https://arxiv.org/abs/2306.06941
+  extracted: '2026-12-23'
+signals:
+  citations: 80
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f464d1700e

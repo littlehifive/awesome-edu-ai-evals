@@ -45,6 +45,38 @@ facets:
   - text
   - image
   size: 540 questions (180 per year)
+card:
+  task: Choose the correct answer from five options for each Brazilian ENEM university entrance exam question.
+  items_built: Nunes and colleagues parsed and annotated the 2022 exam questions, and the repository later added
+    the 2023 and 2024 editions. Each exam covers languages and codes, human sciences, natural sciences, and mathematics.
+  example: In the excerpt, the philosopher Hannah Arendt shows the importance of language in the process of A. understanding
+    of culture. B. increased creativity. C. perception of individuality. D. improvement of technique. E. construction
+    of sociability.
+  scoring: The selected answer is compared with the correct option, and accuracy is the percentage of evaluated
+    questions answered correctly. Results are reported overall and by subject area.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; percentage accuracy overall and by subject area.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 100% means every evaluated question was
+    answered correctly.
+  annotation_process: Answers are checked automatically against the correct options, with regular-expression rules
+    used in the original study to extract the selected letter from responses containing additional text.
+  results: At the original 2022 release, GPT-4 with three-shot chain-of-thought prompting achieved 87.29% accuracy
+    on the 118 questions remaining after image-comprehension questions were removed.
+  limitations: The original study excluded questions requiring image comprehension, and the later repository reports
+    that mathematics remains challenging even when images or captions are supplied.
+  sources:
+  - https://arxiv.org/abs/2303.17003
+  - https://huggingface.co/datasets/maritaca-ai/enem
+  - https://github.com/piresramon/gpt-4-enem
+  extracted: '2026-12-23'
+signals:
+  citations: 98
+  citations_source: OpenAlex
+  hf_downloads: 1405
+  github_stars: 54
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

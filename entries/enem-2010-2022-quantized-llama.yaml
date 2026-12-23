@@ -36,6 +36,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,006 questions
+card:
+  task: Choose the single correct answer from five alternatives for each ENEM question and return its letter, A
+    to E.
+  items_built: Santos and Campelo extracted text from official INEP exam PDFs using PyMuPDF and heuristics to group
+    passages, questions and alternatives, retaining 1,006 questions after filtering out visual content, unclear
+    alternatives and extraction errors. No questions were extracted for 2010 or 2021 because of PDF-reading problems.
+  example: '"Spiders, scorpions, ticks and mites are representatives of the arachnid class. These animals are terrestrial
+    mostly and occupy the most varied habitats, such as high mountains, marshes, deserts and sandy soils. They may
+    have been the first representatives of the Arthropoda phylum to inhabit the dry land. ..."'
+  scoring: Heuristics extract the selected answer letter from the model's output and compare it with the official
+    answer key. Accuracy is the number of correct answers divided by the total number of questions, reported separately
+    for Portuguese and English and by subject area.
+  judge: Automatic comparison with the official answer key.
+  scale: Correct or incorrect per question; overall and subject-area accuracy from 0 to 1.
+  validation: Manual inspection checked that the extraction heuristics identified all available answer selections;
+    reported extraction coverage was 0.993 for Portuguese and 0.990 for English.
+  score_meaning: Higher accuracy means a larger share of questions answered correctly; an accuracy of 0.468 means
+    46.8% of questions were answered correctly.
+  annotation_process: Correct answers were manually copied from the official PDF answer keys into JSON files. Model
+    outputs were compared automatically with these answers after extracting the selected letter.
+  results: Q4-quantized LLaMA 2 13b performed best, with 46.8% accuracy in Portuguese and 49.3% in English.
+  limitations: Filtering out questions with graphs, equations and tables left mathematics and natural sciences with
+    the fewest questions.
+  sources:
+  - https://arxiv.org/abs/2309.12071
+  - https://github.com/wineone/tcc-matheus-lisboa
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_effe34bdca]
   extracted: '2026-12-23'

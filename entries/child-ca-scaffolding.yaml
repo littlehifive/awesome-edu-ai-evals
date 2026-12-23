@@ -41,6 +41,42 @@ facets:
   modality:
   - text
   size: 140 prompts with gold answers (1,200 simulated exchanges in the paper)
+card:
+  task: Respond to a simulated child's prompt with grade-appropriate explanations, hints or guiding questions that
+    support learning or puzzle solving.
+  items_built: The authors created 60 school prompts and 60 discovery prompts by combining five prompts, three subjects
+    (math, science and Brazilian social sciences) and four grades, plus 20 entertainment puzzles. The scaffold design
+    drew on a seven-week study of Brazilian children aged 9-11, parents and teachers, using interviews, observations
+    and Cognitive Work Analysis.
+  example: ''
+  scoring: Each reply is compared with a gold scaffolded answer using cosine similarity and assessed for Flesch-Kincaid
+    readability, question count, question depth, question diversity and response time in seconds. Structured and
+    unstructured conditions are compared statistically for each measure.
+  judge: Automated similarity, readability and question-scaffolding measures assign the scores.
+  scale: Cosine similarity; Flesch-Kincaid readability level; question count, depth and diversity; latency in seconds.
+  validation: ''
+  score_meaning: Higher similarity means closer correspondence to the gold scaffolded answer, while readability
+    is assessed against the target grade level. Question count measures how many questions are asked, diversity
+    measures the variety of interrogative forms, and depth measures cognitive demand.
+  annotation_process: Replies are scored automatically against gold scaffolded answers and with readability and
+    question-scaffolding measures. The automated depth and diversity measures rely on interrogative words.
+  results: Structured-prompt GPT-4o-mini achieved higher similarity than vanilla GPT-4o-mini across grades 1-9 (Welch's
+    t = 6.16, p < .0001). Vanilla outputs had a question-count incidence rate ratio of 0.004 relative to structured-prompt
+    outputs (p < .001).
+  limitations: The authors used simulated exchanges rather than classroom interactions, which can omit peer collaboration
+    and teacher cues, and their interrogative-word-based depth and diversity measures need validation through educator
+    ratings.
+  sources:
+  - https://arxiv.org/abs/2508.21209
+  - https://github.com/explorailab/child-ca-scaffolding-recipe
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c496bfc0b8

@@ -29,6 +29,49 @@ facets:
   rated_responses: false
   modality: [text]
   size: 680 test and 68 dev word-context pairs
+card:
+  task: Generate substitutes for a target word in a sentence that preserve its meaning, fit grammatically and naturally,
+    and have equal or higher language proficiency.
+  items_built: The authors selected frequently repeated content words and their sentences from low- and medium-scoring
+    TOEFL-11 essays, corrected basic grammar errors with a fine-tuned GPT-2 model, and used GPT-4 to propose five
+    substitutes per target. Human acceptance judgments and CEFR filtering produced 680 test items and 68 development
+    items, with separate reference lists for acceptable and proficiency-oriented substitutes.
+  example: 'Target word: "promotion" (B2). Context: "This promotion has a beautiful and effective visual part, but
+    they miss the real point: the product." Proficiency-oriented substitute: "publicity" (B2).'
+  scoring: The top 10 predictions are compared automatically with the acceptable reference substitutes and, separately,
+    with the proficiency-oriented reference substitutes to calculate precision, recall and their harmonic mean,
+    F-score. Soft evaluation lemmatizes predictions before comparison, while hard evaluation requires exact matches
+    without lemmatization.
+  judge: Automatic reference matching uses human-approved substitutes and proficiency labels from Cathoven AI's
+    CEFR Checker.
+  scale: Precision, recall and F-score at 10 for appropriateness and proficiency, under soft and hard matching.
+  validation: Two annotators achieved Cohen's kappa of 0.60 on 625 candidate substitutions from 125 word-sentence
+    pairs, excluding uncertain labels.
+  score_meaning: Higher precision means a larger share of predictions matches the reference list, while higher recall
+    means more reference substitutes are recovered; F-score balances the two. Acceptable substitutes preserve meaning,
+    follow common English usage and are grammatically correct; proficiency-oriented substitutes also meet or exceed
+    the target word's CEFR level, with acceptable phrases treated as proficiency-oriented.
+  annotation_process: Two linguistics PhD students specializing in English language teaching and education first
+    both rated the agreement sample, then separately annotated 2,500 candidate substitutions each. They assigned
+    accept, reject or uncertain labels and could consult COCA for doubtful collocations, accepting expressions with
+    a frequency greater than five. Accepted candidates formed the reference lists, targets with no accepted candidates
+    were removed, and the CEFR Checker filtered out lower-level substitutes from the proficiency-oriented lists.
+  results: GPT-4 with 32 in-context examples performed best across all evaluation settings. Llama-2-13B fine-tuned
+    on the combined synthetic and modified Swords data achieved soft F-scores of 54.2 for appropriateness and 48.4
+    for proficiency, approaching GPT-4's performance.
+  limitations: The authors identify the benchmark's small size, incomplete coverage of valid substitutes, and the
+    CEFR Checker's inability to assess phrases, which are instead treated as proficiency-oriented whenever acceptable.
+  sources:
+  - https://arxiv.org/abs/2401.11356
+  - https://github.com/BillyZhang24kobe/LS_Proficiency
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1d4c7996a7]
   extracted: 2026-12-23

@@ -26,6 +26,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,430 essays (1,701 train, 243 dev, 486 test)
+card:
+  task: Evaluate a student essay against its local curriculum by assigning content, structure, language and holistic
+    scores, identifying errors and writing teacher feedback.
+  items_built: National examination centres supplied 820 Malay SPM/UEC, 780 Hindi CBSE and 830 Arabic MOE essays
+    with school, student and guardian consent, and all essays were anonymised. The corpus has 1,701 training, 243
+    development and 486 test essays, with disjoint prompts across splits and each curriculum evaluated separately.
+  example: '"Hari jadi saya datang... Tapi mak bagi buku tulis... Moral: jangan sombong." [My birthday came... But
+    mum gave me a notebook... Moral: don''t be arrogant.]'
+  scoring: Predicted holistic scores are compared with expert reference scores using QWK, MAE, Pearson r and Mean
+    Error, with results reported by language and averaged over three random seeds. Generated feedback receives expert
+    conformance ratings; a separate revision experiment averages scores from a 3-shot GPT-5 evaluator and RL-CRAF++
+    to calculate mean improvement and the share of revisions that outperform the original essays.
+  judge: Curriculum experts provide the reference essay scores, and one independent curriculum consultant per language
+    rates feedback conformance.
+  scale: Content 0-40, structure 0-30 and language 0-30, summed to 0-100; QWK, MAE, Pearson r and Mean Error for
+    scoring; 1-5 for feedback conformance; score improvement and win rate for revisions.
+  validation: Human inter-rater holistic QWK was 0.86 for Malay, 0.83 for Hindi and 0.81 for Arabic; error-list
+    agreement was Cohen's κ = 0.82-0.87.
+  score_meaning: Content covers relevance, elaboration and maturity; structure covers paragraphing, cohesion and
+    logical flow; language covers morphosyntactic quality. Higher QWK and Pearson r and lower MAE indicate closer
+    agreement with experts, Mean Error near zero indicates little systematic over- or underscoring, and higher feedback
+    ratings indicate greater curriculum conformance.
+  annotation_process: Two native curriculum experts annotated each essay using a language-specific protocol, recording
+    rationales and sub-scores, an error list, teacher comments and a summed holistic score. Differences exceeding
+    10 holistic points or any error-attribution conflict went to a senior examiner for adjudication. The independent
+    consultants blind-rated all generated teacher comments.
+  results: 'The 4B RL-CRAF++ model achieved the highest QWK: 0.843 for Malay, 0.838 for Hindi and 0.835 for Arabic,
+    averaging 0.839. It also received the highest mean feedback-conformance rating, 4.07 out of 5.'
+  limitations: The authors identify roughly threefold expert annotation costs, evaluation focused on expository
+    and argumentative writing with Qwen3-4B, unvalidated generalization to other settings and annotator groups,
+    and risks of reinforcing curriculum biases or penalizing dialectal and code-mixed writing.
+  sources:
+  - https://aclanthology.org/2026.findings-emnlp.883/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a6170df113]
   extracted: 2026-12-23

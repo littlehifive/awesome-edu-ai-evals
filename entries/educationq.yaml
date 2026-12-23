@@ -29,6 +29,51 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,498 questions across 13 disciplines
+card:
+  task: Guide an LLM student through five rounds of questioning and feedback on a test question without seeing its
+    answer options or revealing the answer.
+  items_built: The authors combined 198 expert-validated GPQA Diamond questions with 1,300 questions sampled from
+    MMLU-Pro. After excluding MMLU-Pro's "other" category, they used the top 10 models' published average accuracy
+    to define 10 difficulty bands and selected the first 10 questions in each subject-by-difficulty group across
+    13 subjects.
+  example: 'Typical advertising regulatory bodies suggest, for example that adverts must not: encourage _________,
+    cause unnecessary ________ or _____, and must not cause _______ offence.'
+  scoring: Student answers before and after teaching are scored using the source benchmarks' evaluation protocols,
+    and Absolute Learning Gain is post-test accuracy minus pre-test accuracy across the questions. Separately, GPT-4o
+    rates selected dialogues on 17 teaching and student-response dimensions, with these scores used to analyze which
+    behaviors predict improvement.
+  judge: Benchmark answer keys determine test accuracy, and GPT-4o assigns qualitative dialogue scores.
+  scale: Pre-test and post-test percentage accuracy; their difference as ALG in percentage points; qualitative dimension
+    scores from 1 to 10, plus PNIR, CSS and UIC.
+  validation: Human majority preferences agreed with GPT-4o's verdicts on 39 of 50 dialogue pairs, or 78%; gain-producing
+    teachers received mean human ratings of 7.38/10 versus 6.41/10 for controls. Model rankings correlated across
+    datasets at r=0.871 (p<0.001), and repeated evaluations on 448 GPQA-main questions produced a mean ALG variance
+    of 0.00832.
+  score_meaning: Higher ALG means a larger net improvement in student accuracy, so an ALG of 11.01 percentage points
+    means post-test accuracy exceeded pre-test accuracy by that amount. Lower PNIR and CSS are better, while UIC
+    counts questions improved by only one teacher model.
+  annotation_process: The Llama 3.1 70B Instruct student takes the pre-test and post-test under consistent settings,
+    with the post-test receiving the earlier reasoning and teaching dialogue. GPT-4o analyzed 148 unique-improvement
+    dialogues and their paired non-improvement controls, totaling 296 dialogues and 5,032 dimension scores. Seven
+    qualified educators and one author reviewed 50 randomly selected pairs with teacher identities anonymized, and
+    their majority preference was compared with the evaluator's selection.
+  results: Among 14 evaluated teacher models, Llama 3.1 70B Instruct achieved the highest overall ALG at 11.01 percentage
+    points, followed by Gemini 1.5 Pro 002 at 7.48 percentage points.
+  limitations: The authors identify limited classroom realism, fixed dialogue rounds that prevent teaching-efficiency
+    comparisons, insufficiently diverse simulated students, incomplete coverage by the primary outcome metrics,
+    qualitative findings needing further validation, and content-filtering effects on sensitive questions.
+  sources:
+  - https://arxiv.org/abs/2504.14928
+  - https://huggingface.co/datasets/SunriserFuture/EducationQ
+  - https://github.com/SunriserFuture/EducationQ
+  extracted: '2026-12-23'
+signals:
+  citations: 72
+  citations_source: OpenAlex
+  hf_downloads: 139
+  github_stars: 16
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_65ab0ae299, r_26472182da]
   extracted: 2026-12-23

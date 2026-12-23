@@ -37,6 +37,43 @@ facets:
   modality:
   - text
   size: 5 review dimensions, 8-step procedure, 3-level risk rubric
+card:
+  task: Provide a tutoring response in a single-turn or multi-turn educational exchange for review against suitable
+    references, available course materials and the dialogue history.
+  items_built: The framework is intended for educational tutor outputs, with adaptation to essay feedback, language
+    learning and code tutoring. It was developed through a selective narrative synthesis of hallucination research,
+    learner-outcome experiments, feedback and retrieval audits, and misconception and feedback benchmarks.
+  example: ''
+  scoring: Each checkable claim is assessed against suitable references for factual status and against available
+    course materials for course support, and its citations are checked for existence, accurate representation and
+    support. The full dialogue is reviewed for contradictions, corrections and repeated errors, and identified defects
+    receive a contextual risk category with a written rationale.
+  judge: ''
+  scale: 'Factual status: correct, incorrect or unresolved; course support: supported, contradicted or not addressed;
+    pedagogical risk: Low, Moderate or High.'
+  validation: ''
+  score_meaning: Low risk means a peripheral defect that is unlikely to obstruct the objective and is promptly corrected
+    or not repeated; Moderate means a relevant but bounded or repaired defect, or conflicting indicators. High risk
+    means a defect central to the objective that could materially misdirect learning or assessment and remains uncorrected
+    or persists after correction; these categories describe potential consequences, not observed learner outcomes.
+  annotation_process: Record the subject, learner level, objective, model version, prompt and course materials,
+    then segment responses into checkable claims while preserving qualifiers, dependencies, citations and turn order.
+    Retain transcripts and source records, record references for factual judgments, code course support separately,
+    and preserve initial errors and repairs as separate events.
+  results: ''
+  limitations: The dimensions and risk rubric are unvalidated, require local adaptation and reliability testing
+    across curricula, ages, languages and tasks, and exclude broader instructional harms such as excessive answer-giving,
+    answer leakage and missing scaffolding.
+  sources:
+  - https://ijtle.com/public/pdfs/3IJTLE-1120266-Hallucinations.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f90749a15b

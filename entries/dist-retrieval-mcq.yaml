@@ -44,6 +44,45 @@ facets:
   modality:
   - text
   size: 298 test questions (50 per subject, 48 for French); 77k distractor pool
+card:
+  task: Rank candidates from a supplied multilingual pool to suggest plausible wrong answers for a question with
+    a given correct answer.
+  items_built: Experts created the original questions in assessmentQ and WeZooz Academy; the test combines randomly
+    selected English and French assessmentQ questions with 50 questions each in natural sciences, geography, biology
+    and history from WeZooz, with two English duplicates removed. The candidate pool contains 77,505 answer keys
+    and distractors from the assessmentQ training data, filtered to exclude entries longer than six tokens.
+  example: '"What is the capital of Belgium?" Answer: "Brussels". Distractors: "Ghent", "Amsterdam", "Antwerp".'
+  scoring: Automatic evaluation compares ranked candidates with the original distractors using Recall@k, Precision@k,
+    MRR and MAP. Teacher evaluation reports the proportions of the top 10 candidates rated good or nonsense as GDR@10
+    and NDR@10.
+  judge: Automatic matching against the original distractors and eight teachers rating candidates in their subjects
+    of expertise assign the scores.
+  scale: 'Automatic ranking metrics; four teacher labels: True Answer, Good distractor, Poor distractor and Nonsense
+    distractor; GDR@10 and NDR@10 reported as percentages.'
+  validation: Teacher agreement measured by Cohen's kappa was 0.293 for English and 0.405 for History. Teachers
+    rated 79% of the original distractors as good, including 83% for factoid questions and 70% for language exercises.
+  score_meaning: Higher automatic ranking scores indicate better recovery or ranking of the original distractors;
+    higher GDR@10 and lower NDR@10 indicate better teacher-rated suggestions. A poor distractor is ineffective as
+    written but may become useful after editing.
+  annotation_process: Teachers saw a randomly shuffled, deduplicated list combining each model's top 10 candidates
+    with the original distractors, and rated each candidate independently according to its usefulness for preparing
+    that question. English and History candidates were rated by at least two teachers.
+  results: DQ-SIM was the best context-aware model and produced an average of three teacher-rated high-quality distractors
+    among its top 10 suggestions. Human-created distractors received better quality ratings than system suggestions,
+    with Fisher's exact test yielding p < 1 × 10⁻¹⁰.
+  limitations: The authors note that automatic evaluation can mark valid suggestions as wrong because the original
+    distractor sets contain only a small subset of the viable answers.
+  sources:
+  - https://arxiv.org/abs/2210.13964
+  - https://github.com/semerekiros/dist-retrieval
+  extracted: '2026-12-23'
+signals:
+  citations: 56
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_d4d46a4f09

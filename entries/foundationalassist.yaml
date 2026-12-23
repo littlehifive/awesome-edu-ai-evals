@@ -30,6 +30,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 1.7 million interactions, 5,000 students, 3,400 problems (mostly grades 6-8, spanning 3-8)
+card:
+  task: Predict a student's correctness or exact answer from their learning history, choose the harder or more discriminating
+    of two math problems, or identify a problem's most or least frequently chosen wrong answer.
+  items_built: The authors curated ASSISTments practice records from January 2019 through July 2024, retaining Common
+    Core aligned problems and sampling 500 students for about 27,000 student-performance predictions per model.
+    Assessment-item tests use 10,000 stratified problem pairs drawn from 2,548 problems with estimated item parameters,
+    plus 236 multiple-choice problems with at least 10 responses and one wrong response.
+  example: ''
+  scoring: Predicted correctness and exact answers are compared with recorded student outcomes, and accuracy is
+    the proportion of matching predictions; correctness prediction also uses AUC-ROC. Item-property choices are
+    compared with rankings from a two-parameter logistic Item Response Theory model fitted using py-irt, while distractor
+    choices are compared with observed student selection frequencies, reporting accuracy separately for each task.
+  judge: Recorded student outcomes, fitted item parameters and observed distractor frequencies provide the reference
+    answers.
+  scale: Accuracy percentages for six tasks; AUC-ROC also specified for binary correctness prediction.
+  validation: ''
+  score_meaning: Higher accuracy means more predictions match the reference outcomes or item properties; discrimination
+    measures how well an item separates higher- and lower-ability students. Always predicting student correctness
+    scores 51.3% on the evaluation sample, and chance accuracy for either paired comparison is 50%.
+  annotation_process: Predictions are checked automatically against reference outcomes rather than rated by humans.
+    Item-parameter estimation retains problems with at least 50 responses, and comparison pairs are sampled equally
+    across small, medium and large parameter differences, with a minimum difference of 0.1.
+  results: GPT-OSS-120B led correctness prediction at 56.2%, and Llama-3.3-70B led exact-answer prediction at 44.3%.
+    Relative-difficulty accuracy reached 68.6%, while every model scored below chance on discrimination comparisons.
+  limitations: The authors limit their findings to zero-shot evaluation and note that uncertainty in estimated item
+    parameters, especially discrimination for items with limited responses, introduces measurement error into the
+    reference labels.
+  sources:
+  - https://arxiv.org/abs/2602.00070
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: 938
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d3619e3327, r_b64e30fbcc]
   extracted: 2026-12-23

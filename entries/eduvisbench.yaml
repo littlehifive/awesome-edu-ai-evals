@@ -29,6 +29,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,154 questions (732 math, 215 chemistry, 207 physics)
+card:
+  task: Produce a step-by-step visual explanation of a STEM problem supplied as text or an image, using a diagram
+    or interactive webpage to explain the reasoning.
+  items_built: The authors curated 532 questions from Illustrative Mathematics, 200 from MATH-500, 215 from C-MHChem
+    and 207 from high-school-physics, covering 15 subdomains and three difficulty levels. They translated the chemistry
+    questions from Chinese into English with attention to scientific accuracy and terminology, adapted the materials
+    for visualization tasks and standardized all sources into a unified format.
+  example: ''
+  scoring: GPT-4o assesses each rendered output against manually constructed pedagogical rubrics, assigning five
+    dimension scores that are summed out of 25 and normalized to 0-100. Model performance is reported as an average
+    score across benchmark questions.
+  judge: GPT-4o assigns the scores.
+  scale: Five dimension scores from 0 to 5; their sum is normalized to 0-100 and averaged across questions.
+  validation: ''
+  score_meaning: Higher scores indicate clearer problem context, more accurate and effective diagrams, stronger
+    coherence between text and graphics, better guidance through reasoning, and more opportunities for student engagement,
+    reflection or manipulation.
+  annotation_process: Static image outputs are evaluated directly, while SVG and HTML outputs are rendered before
+    scoring. For interactive webpages with buttons, an automated script visits all accessible subpages and captures
+    screenshots for evaluation.
+  results: EduVisAgent achieved the highest overall average, 81.6/100, compared with 58.2/100 for the strongest
+    baseline, v0. This is a gain of 23.4 points, or 40.2% relative improvement.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2505.16832
+  - https://huggingface.co/datasets/Lekr0/EduVisBench
+  - https://github.com/aiming-lab/EduVisBench
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: 611
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_24c01a8fbc, r_01e7993db4]
   extracted: 2026-12-23

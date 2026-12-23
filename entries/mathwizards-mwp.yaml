@@ -29,6 +29,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 4,000 error-annotated word problems
+card:
+  task: Generate the requested number of math word problems for a specified grade from 1 to 6 and a specified Common
+    Core mathematics section.
+  items_built: The error-annotated collection contains about 4,000 LLM-generated problems collected across experiments
+    with model selection, prompting, fine-tuning and other generation improvements. The researchers checked them
+    using eight error categories from earlier research and four additional categories identified in preliminary
+    experiments.
+  example: '"The school library has 15 books on the shelves. If 3 books are added to the collection, how many books
+    does the library now have?"'
+  scoring: Evaluators mark whether each generated problem has each of 12 errors, and each category score is the
+    percentage of problems free of that error. The reported overall average is the arithmetic mean of the 12 category
+    percentages.
+  judge: Seven computer-science students and graduates rated problems, with checks against two mathematics teachers;
+    Copilot using G-Eval rated incomplete sentences and topic unsafety in subsequent experiments.
+  scale: Binary error labels per problem; error-free percentages by category and an average across 12 categories.
+  validation: Human agreement measured with Gwet's AC1 was 0.9256 and 0.90427 in two randomly formed evaluator groups.
+    On 312 problems rated by three humans and by ChatGPT, Gemini and Copilot using G-Eval, Copilot had the highest
+    correlation with human ratings, especially for incomplete sentences and topic unsafety.
+  score_meaning: Higher percentages mean fewer problems with the specified error or more problems meeting the requested
+    grade and section requirements. The overall average combines category-level success rates rather than measuring
+    the percentage of problems free of all errors.
+  annotation_process: The human evaluators worked in two randomly formed groups over 10 rounds, evaluating about
+    520 problems per round, and reviewed 8,561 questions in total over the evaluation process. After the judge comparison,
+    humans rated ten categories and Copilot rated incomplete sentences and topic unsafety; trivial problems and
+    non-word problems were excluded from AI judging.
+  results: Table 10 gives the highest overall average, 92.66%, to fine-tuned Llama-2 with five-shot prompting, including
+    79.62% grade relevance and 81.15% section relevance. Adding the solvability checker increased solvability from
+    81.92% to 84.17% but lowered the overall average to 92.28%.
+  limitations: The authors found that grade and section alignment remained far from optimal and that AI judges could
+    not accurately evaluate trivial problems or whether an output was a word problem.
+  sources:
+  - https://arxiv.org/abs/2506.05950
+  - https://huggingface.co/datasets/MathWizards/MathWizard-mathword-problem-dataset-with-grade-section
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: 107
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f6ab5d47ed]
   extracted: '2026-12-23'

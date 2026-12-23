@@ -30,6 +30,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 38,139 questions in the full set (8 languages); the Hugging Face TUMLU-mini release has 6,017 rows including dev examples and Kyrgyz
+card:
+  task: Select the correct answer to each native-language multiple-choice school question.
+  items_built: The authors collected questions from publicly available books and websites, incorporating TurkishMMLU
+    for Turkish and community-written questions from students and teachers for Azerbaijani and Kazakh. Native speakers
+    checked random samples from each subject, and TUMLU-mini was built by randomly selecting and manually verifying
+    up to 100 questions per language and subject, shuffling answer choices and excluding subjects available in fewer
+    than three languages.
+  example: ''
+  scoring: Pattern matching extracts the model's selected answer for comparison with the answer key. Accuracy is
+    reported by subject and language, with mean performance across languages.
+  judge: Automated answer-key comparison assigns the scores.
+  scale: Correct or incorrect per question; percentage accuracy and mean accuracy across languages.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly, rather than better quality of generated
+    explanations or native-language writing. Incorrect output formatting can lower the score even when the answer
+    is correct.
+  annotation_process: Model outputs are processed automatically with generalizable pattern-matching methods and
+    compared with the answer key, without manual validation.
+  results: In the paper's release results, Claude 3.5 Sonnet led all models with 79.0% mean accuracy across eight
+    languages using five examples per prompt. It reached 82.2% mean accuracy with five chain-of-thought examples
+    across Azerbaijani, Kazakh, Turkish and Uzbek.
+  limitations: The authors identify mismatched subject content and difficulty across languages, including middle-school-only
+    Kazakh mathematics, and the absence of major Turkic languages such as Turkmen, Kyrgyz and Bashkir.
+  sources:
+  - https://arxiv.org/abs/2502.11020
+  - https://huggingface.co/datasets/jafarisbarov/TUMLU-mini
+  - https://github.com/ceferisbarov/TUMLU
+  extracted: '2026-12-23'
+signals:
+  citations: 40
+  citations_source: OpenAlex
+  hf_downloads: 7128
+  github_stars: 27
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_36eb571022]
   extracted: '2026-12-23'

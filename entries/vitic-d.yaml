@@ -28,6 +28,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 8,000 aligned text pairs (64/16/20 train, validation and test split)
+card:
+  task: Rewrite an Italian Wikipedia general-description paragraph in simpler Italian suitable for children aged
+    8 to 11.
+  items_built: The authors removed HTML tags from Italian Wikipedia and Vikidia content from 2012 to 2024, discarded
+    pages without a general description in either encyclopedia, and aligned descriptions by URL and title to obtain
+    approximately 8,000 pairs. They split the pairs into 64% training, 16% validation and 20% test data.
+  example: ''
+  scoring: BLEU compares generated text with the Vikidia reference through token n-gram overlap, while SARI compares
+    it with both the Wikipedia input and the reference to assess additions, deletions and retained text. BERTScore
+    measures semantic similarity, and Italian Flesch measures readability, with the difference between generated
+    and original text also reported.
+  judge: Automatic metrics assign the benchmark scores, with XLM-RoBERTa-base used for BERTScore F1.
+  scale: BLEU, SARI, BERTScore F1, Italian Flesch and the change in Italian Flesch from the input.
+  validation: ''
+  score_meaning: Higher BLEU and BERTScore indicate greater reference overlap and semantic similarity, while higher
+    SARI indicates more appropriate simplification operations. Higher Italian Flesch indicates shorter sentences
+    and fewer syllables per word, and a positive change from the input indicates improved readability.
+  annotation_process: Benchmark outputs are scored automatically against the aligned inputs and references. In a
+    separate assessment of the full pipeline, nine primary school teachers working with 9- to 10-year-olds completed
+    structured questionnaires and provided qualitative feedback on four upper secondary school textbook passages
+    covering history, geography, science and civic education. Ratings used a four-point scale from complete disagreement
+    (1) to full agreement (4), without a neutral option, and were averaged by subject and assessment dimension.
+  results: The selected BART-IT model, trained for 60 epochs and decoded with four beams, achieved test scores of
+    0.24 BLEU, 53.91 SARI, 0.91 BERTScore and 58.40 Italian Flesch, with readability improving by 4.3 points over
+    the inputs.
+  limitations: The authors identify the absence of comparisons with other state-of-the-art approaches, low teacher
+    participation, information loss and problems with syntactic simplification as limitations.
+  sources:
+  - https://iris.polito.it/bitstream/11583/3009794/1/CAI26_0557_FI%20%281%29.pdf
+  - https://github.com/marostiri/italian-children-text-simplification
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a175bd552b]
   extracted: 2026-12-23

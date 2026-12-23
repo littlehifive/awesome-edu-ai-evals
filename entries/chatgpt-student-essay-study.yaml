@@ -46,6 +46,44 @@ facets:
   modality:
   - text
   size: 270 essays, 658 ratings
+card:
+  task: Write an argumentative essay of about 200 words on a given topic.
+  items_built: The authors took 90 topics and their non-native student essays from Stab and Gurevych's corpus, which
+    sampled the writing-feedback section of essayforum.com. They generated one essay per topic with each of the
+    browser versions of ChatGPT-3 and ChatGPT-4 available on 22 March 2023, using a single prompt without examples
+    or follow-up instructions.
+  example: '"Write an essay with about 200 words on ''Should students be taught to cooperate or to compete?''"'
+  scoring: Teachers rated essays using seven criteria from the Lower Saxony Ministry for Education's essay-assessment
+    guidelines. Results are reported as mean ratings for each essay source and criterion, with bootstrap 95% confidence
+    intervals; source differences were tested with two-sided Wilcoxon rank-sum tests and Holm-Bonferroni correction.
+  judge: 111 teachers permanently employed at secondary schools assigned the ratings.
+  scale: 0 to 6 per criterion; mean ratings by essay source and criterion.
+  validation: Reported inter-rater reliability was Cronbach's α > 0.9 for all criteria except language mastery,
+    where α = 0.89. Teachers' self-assessed English skills and rating confidence were not correlated with their
+    ratings.
+  score_meaning: Higher scores indicate better essay quality on the criterion being rated. Zero is the worst level,
+    such as having no relation to the topic, and six is the best, such as addressing the topic to a special degree.
+  annotation_process: 'Teachers were recruited from registrants for a two-hour online training session on ChatGPT
+    and received written scoring guidance. Each was shown six randomly selected essays without being told whether
+    they were human-written or AI-generated, and rated their confidence after each essay. The study collected 658
+    ratings: 121 essays received three ratings, 144 received two, and five received one.'
+  results: ChatGPT-4 performed best, averaging about one point above the student essays on the seven-point scale.
+    It significantly outperformed ChatGPT-3 in logical structure, language complexity, vocabulary richness and text
+    linking.
+  limitations: The authors identify non-native English writers and raters, potentially unrepresentative essay topics,
+    uncertain generalization beyond ChatGPT-3 and ChatGPT-4, and possible inclusion of the source essays in model
+    training as limitations.
+  sources:
+  - https://arxiv.org/abs/2304.14276
+  - https://github.com/sherbold/chatgpt-student-essay-study
+  extracted: '2026-12-23'
+signals:
+  citations: 647
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_373c530293

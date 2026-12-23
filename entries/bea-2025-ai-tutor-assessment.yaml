@@ -31,6 +31,49 @@ facets:
   rated_responses: true
   modality: [text]
   size: 191 test dialogues with 1,547 tutor responses; 300 annotated development dialogues with 2,476 responses
+card:
+  task: Given a mathematics dialogue and a tutor response, predict its human-assigned labels for mistake identification,
+    mistake location, guidance and actionability, or identify which model or human tutor produced it.
+  items_built: The organizers extracted dialogue contexts from MathDial and Bridge and generated responses using
+    GPT-4, Gemini, Sonnet, Mistral, Llama-3.1-8B, Llama-3.1-405B and Phi-3, retaining expert and novice human responses
+    where available. They shuffled the responses and released 300 development dialogues with 2,476 responses, followed
+    by 191 test dialogues with 1,547 responses.
+  example: 'Tutor: What is 5 times 6? Student: 50 Tutor response: Ah, not quite. 5 \times 10 is 50. 5 \times 6 is
+    something else. Could you give it another try? Question: Has the tutor identified the mistake in the above response?'
+  scoring: Predicted labels are compared automatically with hidden human annotations, with macro F1 as the primary
+    metric and accuracy as the secondary metric for each track. The four pedagogical tracks use both exact three-class
+    scoring and lenient scoring that merges "Yes" with "To some extent"; tutor identification uses exact nine-class
+    scoring.
+  judge: Automatic comparison against human-assigned pedagogical labels and the tutor identity key determines the
+    scores.
+  scale: Three pedagogical labels or nine tutor identities per response; macro F1 and accuracy per track.
+  validation: Development responses in 200 dialogues were doubly annotated by four annotators, with average Fleiss'
+    kappa of 0.65. All six organizers annotated a calibration subset of 83 responses in 10 dialogues, reaching Fleiss'
+    kappa of 0.64.
+  score_meaning: '"Yes" means the pedagogical aspect is good, "To some extent" means medium quality, such as unclear
+    mistake identification, and "No" means poor quality or absence of that aspect. Higher macro F1 indicates better
+    agreement with the reference labels across classes, while accuracy is the share of predictions matching the
+    reference.'
+  annotation_process: Annotators followed the scheme and guidelines from Maurya et al. (2025). The six organizers
+    annotated the additional development and test responses, first rating a shared subset and discussing and resolving
+    disagreements before annotating the remaining data.
+  results: The exact macro F1 winners were BJTU for mistake identification (0.7181), BLCU-ICALL for mistake location
+    (0.5983), MSA for guidance (0.5833), and bea-jh for actionability (0.7085). Phaederus won tutor identification
+    with macro F1 of 0.9698 and accuracy of 0.9664.
+  limitations: The authors limit the benchmark to selected pedagogical dimensions in English mistake-remediation
+    dialogues, short dialogue contexts rather than full conversations, and a limited set of LLM tutors.
+  sources:
+  - https://arxiv.org/abs/2507.10579
+  - https://github.com/kaushal0494/UnifyingAITutorEvaluation
+  - https://sig-edu.org/sharedtask/2025
+  extracted: '2026-12-23'
+signals:
+  citations: 59
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 36
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_dc727625fe]
   extracted: 2026-12-22

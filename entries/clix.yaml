@@ -25,6 +25,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 'EPIE-ME: 628 idioms (200 test); Oxford-ME: 6,218 idioms (933 test)'
+card:
+  task: Write an explanation in the requested target language of an English idiomatic expression, with optional
+    context showing its use.
+  items_built: The authors filtered the EPIE corpus to retain idioms with both explanations and usage examples,
+    and supplemented dictionary entries with Llama 3.1-generated usage sentences where context was missing. They
+    translated English reference explanations into Spanish and German with Google Translate, then had native-speaking
+    computational linguists inspect and correct the test references, producing random train/development/test splits
+    of 278/150/200 for EPIE-ME and 4,352/933/933 for Oxford-ME.
+  example: '"One''s flesh and blood"'
+  scoring: Multilingual SBERT measures similarity between generated explanations and gold English explanations;
+    SacreBLEU and ROUGE-L compare outputs with gold translated explanations. Human evaluation reports average fluency
+    and accuracy ratings for the best model, and LLM test results are averaged across three runs.
+  judge: Automatic metrics and two native Spanish-speaking computational linguists who are fluent in English assign
+    the scores.
+  scale: Semantic similarity, BLEU and ROUGE-L; separate 1 to 5 human ratings for fluency and accuracy, reported
+    as averages.
+  validation: Inter-rater agreement was Krippendorff's alpha of 0.642 for fluency and 0.417 for accuracy.
+  score_meaning: Higher automatic scores indicate closer correspondence to reference explanations. Higher human
+    ratings indicate more fluent language and closer agreement with the idiom's meaning.
+  annotation_process: Two annotators independently rated the generated Spanish explanations using task-specific
+    guidelines inspired by the American Council on the Teaching of Foreign Languages proficiency guidelines. One
+    annotator was from Europe and the other from South America.
+  results: GPT-3.5 Turbo consistently outperformed Llama 3.1 across the reported metrics, and random demonstration
+    selection performed best among the few-shot selection strategies. The best model's Spanish explanations received
+    average human ratings of 4.70 for fluency and 4.78 for accuracy.
+  limitations: The authors identify the small publishable dataset, restricted language coverage and metrics that
+    do not fully capture explanation quality as limitations.
+  sources:
+  - https://arxiv.org/abs/2501.03191
+  - https://github.com/blast-cu/CLIX
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2ce8bf38d7]
   extracted: 2026-12-23

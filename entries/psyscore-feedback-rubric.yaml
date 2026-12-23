@@ -27,6 +27,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 dimensions, each with 5 described levels
+card:
+  task: Generate instructional feedback on a student's essay that helps the student revise it.
+  items_built: The framework was applied to a stratified random sample of 400 ASAP++ essays, with 50 from each of
+    eight prompts and representation of narrative, persuasive and expository writing. A stratified random sample
+    of 80 essays and their corresponding feedback was used for expert evaluation.
+  example: ''
+  scoring: Experts rate feedback on five dimensions, with results reported as a mean and standard deviation for
+    each dimension. Separate evaluations report aggregate win rates from pairwise feedback comparisons and normalized
+    revision gains, calculated by dividing the change in the simulated student's essay score by the prompt-specific
+    score range.
+  judge: Three senior education experts rate feedback; GPT-5 and Gemini-3-pro judge pairwise preferences, and the
+    fine-tuned PsyScore-AES scores simulated revisions.
+  scale: Expert ratings from 1 to 5 on five dimensions; pairwise Win, Tie or Loss judgments summarized as win rates;
+    normalized revision gains from -1 to 1.
+  validation: Fleiss' kappa was 0.733 for Specificity and 0.690 for Accuracy among the three experts, and all pairwise
+    weighted Cohen's kappa values exceeded 0.60.
+  score_meaning: Higher expert ratings indicate better feedback, and higher win rates indicate more frequent preference
+    over a comparison system. A positive normalized revision gain indicates an improved essay score, with 0.1738
+    representing an increase equal to 17.38% of the prompt's full score range.
+  annotation_process: The three experts assessed essays and feedback in a double-blind study. For pairwise judging,
+    feedback was anonymized as Response A and Response B, and each pair was evaluated twice with randomized ordering
+    on specificity, actionability and pedagogical value. An ability-conditioned LLM student agent revised each essay
+    using the feedback, and the same trained scorer evaluated the original and revised versions.
+  results: 'PsyScore had the highest expert means: 4.01 for Accuracy, 4.13 for Actionability, 4.21 for Adaptivity,
+    4.17 for Specificity and 4.25 for Tone. Its normalized revision gains were 0.1738 for low-proficiency students,
+    0.1139 for mid-proficiency students and 0.0111 for high-proficiency students.'
+  limitations: The simulated revision protocol assumes idealized adherence and cannot model motivation, trust or
+    cognitive fatigue, so classroom trials are needed to establish whether the benefits persist in authentic instruction.
+  sources:
+  - https://arxiv.org/abs/2606.20287
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c5aa04bac1]
   extracted: 2026-12-23

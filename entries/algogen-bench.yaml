@@ -27,6 +27,44 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 200 tasks (38 easy, 123 medium, 39 hard) in six algorithm families
+card:
+  task: Generate a video, figure or interactive visualization showing an algorithm's step-by-step execution for
+    a given problem and accompanying metadata.
+  items_built: The authors collected LeetCode problems through its GraphQL endpoint, converted them into a unified
+    task format and stratified a sample across sorting, arrays, dynamic programming, trees, graphs and hash tables.
+    They manually relabeled tasks and verified test cases, producing 38 Easy, 123 Medium and 39 Hard items.
+  example: Minimum Cost to Merge Stones
+  scoring: Rendering success is the fraction of tasks completed without unrecoverable exceptions, although the main
+    success table counts valid trace generation for ALGOGEN and rendered videos for end-to-end baselines. A code-level
+    LLM evaluator rescales algorithm-logic scores from 0-50 to 0-100; visual quality uses Code2Video AES averaged
+    over sampled frames per video and the auxiliary TEA rubric.
+  judge: A code-level LLM evaluator judges correctness, Code2Video's automatic aesthetic scoring model assigns AES
+    scores, and a multimodal evaluator applies the TEA rubric.
+  scale: Success percentage; algorithm correctness from 0 to 100; five AES dimensions from 0 to 20, totaling 100;
+    TEA dimensions from 0 to 5.
+  validation: ''
+  score_meaning: Higher correctness scores indicate better algorithm logic, while higher AES scores indicate better
+    element layout, attractiveness, logic flow, visual consistency, and accuracy and depth. Success measures completion
+    rather than correctness or educational effectiveness.
+  annotation_process: The code-level evaluator applies a rubric covering algorithm logic, VTA compliance and presentation
+    to each tracker. The AES scorer rates sampled video frames, and the TEA evaluation assesses visual and textual
+    quality.
+  results: ALGOGEN with VTA+RSL and DeepSeek-V3.1 achieved 99.8% algorithm correctness and an AES score of 90.17.
+    DeepSeek-V3.1 and GLM-4.6 each generated valid traces for 200 of 200 tasks, compared with 199 of 200 for Qwen3-235B.
+  limitations: The benchmark emphasizes structured algorithm states, evaluation focuses mainly on Manim videos,
+    dense content can reduce legibility, performance and cost vary across models, and large-scale classroom learning
+    gains were not evaluated.
+  sources:
+  - https://arxiv.org/abs/2605.12159
+  - https://github.com/MAC-AutoML/ALGOGEN-lab
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f26335caf7]
   extracted: 2026-12-23

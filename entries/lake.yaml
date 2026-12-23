@@ -40,6 +40,30 @@ facets:
   - voice
   - text
   size: 675 dialogues (19.6K utterances, 43.9 hours); ASR subset 668 utterances (4.9 hours)
+card:
+  task: Transcribe learner speech from English-practice conversations that include switches between Korean and English.
+  items_built: Learner audio was collected through a study system in which South Korean university students practised
+    speaking with LLM conversation partners, and the test-set transcripts were verified by humans.
+  example: 'Learner: Just Korean food? For example, 알밥[Al-bap] or 김치찌개[Kimchi-jjigae]?'
+  scoring: Model transcriptions are compared with human-verified transcripts using Mixed Error Rate and Point of
+    Interest Error Rate.
+  judge: Automatic comparison with human-verified transcripts.
+  scale: Mixed Error Rate and Point of Interest Error Rate.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Model transcriptions are compared automatically with the human-verified reference transcripts.
+  results: ''
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2512.23136
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_dfab8472f5

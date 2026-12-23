@@ -1,7 +1,7 @@
-// awesome health ai evals: a single-page app over data/entries.json.
+// awesome edu ai evals: a single-page app over data/entries.json.
 // Routes (hash): #/ home, #/catalog?filters, #/e/<id>, #/constructs[?view=matrix], #/c/<id>,
 // #/compare?ids=a,b,c, #/glossary[/<id>], #/about. Filters live in the URL so views can link to them.
-// A second hash names a section: #/e/healthbench#judged scrolls to it after the page mounts.
+// A second hash names a section: #/e/mrbench#judged scrolls to it after the page mounts.
 
 import { loadEntries } from "./data.js";
 import { clearPops, hidePop, initCompare, initCopy, initPop, renderTray } from "./ui.js";

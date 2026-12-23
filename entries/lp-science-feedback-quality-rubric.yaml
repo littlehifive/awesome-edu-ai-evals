@@ -39,6 +39,44 @@ facets:
   modality:
   - text
   size: 10 sub-dimensions scored 0-2; feedback on 207 student responses (not released)
+card:
+  task: Generate formative feedback on a middle school student's written scientific explanation using the task data
+    and the student's response.
+  items_built: The framework was adapted and modified from the instrument attributed to Field et al. (2025) to evaluate
+    feedback on written scientific explanations. It was applied to 414 feedback responses generated from 207 student
+    answers randomly selected from 1,200 responses to a Next Generation Science Assessment task about gas properties.
+  example: '"Which, if any, of the gases listed in the data table could be the same? Using information from the
+    table, explain your answer."'
+  scoring: Human coders rate each feedback response against the rubric's ten sub-dimensions, whose scores sum to
+    a maximum of 20. Reported results are mean sub-dimension scores for each pipeline, with paired-samples t-tests
+    comparing feedback on the same student answers.
+  judge: Two human coders assign the feedback-quality scores.
+  scale: Each sub-dimension is scored 0-2; maximum total 20; results reported as mean sub-dimension scores.
+  validation: Independent double-coding of a random 20% sample yielded 89%-100% agreement. Table 2 reports Cohen's
+    kappa of .66 for Language, .84 for Structure, .82 for Tone, −.01 for Actionable, and .88 for Prompting; other
+    values were not estimable.
+  score_meaning: Higher scores indicate feedback that better meets criteria for age-appropriate language, concise
+    structure, scientific accuracy, precise terminology, responsiveness, task alignment, supportive tone, task engagement,
+    actionable guidance, and reflective prompting. A score of 2 represents the highest quality level.
+  annotation_process: The coders trained with a shared codebook, independently scored 20 feedback responses, and
+    discussed discrepancies until they reached 100% agreement on this calibration set. They then independently double-coded
+    a randomly selected 20% of the dataset to measure reliability. The remaining responses were randomly and equally
+    divided between the coders for independent scoring.
+  results: 'GPT-5.1 achieved mean scores of 2.00 for scientific Correctness and Terminology under both pipelines,
+    with no statistically significant differences between pipelines on any sub-dimension. Reflective Prompting had
+    the lowest means: 1.61 with the expert-authored rubric and 1.53 with the learning-progression-derived rubric.'
+  limitations: The study covers one middle school chemistry task, limiting generalization across subjects, grades
+    and task formats, and evaluates feedback quality rather than students' use of feedback or learning gains.
+  sources:
+  - https://arxiv.org/abs/2603.03249
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_da28d66d2d

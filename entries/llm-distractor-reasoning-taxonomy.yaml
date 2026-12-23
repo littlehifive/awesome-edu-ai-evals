@@ -41,6 +41,48 @@ facets:
   modality:
   - text
   size: 10 strategies
+card:
+  task: Generate three incorrect but plausible answer choices for a multiple-choice question, with a reasoning trace
+    that can be annotated for distractor-generation strategies.
+  items_built: The framework was developed by combining learning-science literature with manual open coding of 24
+    model reasoning traces and DEEPSEEK-V3.2-assisted coding of another 500 traces, followed by manual reconciliation
+    of the codes. The math evaluation used 429 Eedi questions with expert-written answer choices and misconception
+    descriptions, excluding questions that referenced images or depended on seeing the answer choices.
+  example: '"You will be given a math question. Please generate 3 incorrect distractor answers for the question
+    to be used as multiple-choice options in a multiple-choice exam."'
+  scoring: Generated choices are compared with the three reference distractors using exact matching, followed by
+    LLM judgments of semantic equivalence when exact matching fails. Proportional match, the number of generated
+    choices equal to the correct answer, and the number of repeated choices are averaged across problems, with confidence
+    intervals based on t-distributions.
+  judge: Exact matching and gpt-4-1-mini judge answer equivalence; an LLM assigns strategy labels to reasoning spans.
+  scale: Proportional match from 0 to 1; correct-answer counts from 0 to 3; repetition counts from 0 to 2; categorical
+    strategy labels for reasoning spans.
+  validation: Answer-equivalence judgments achieved 98% precision and 92% recall over 500 comparisons. Strategy
+    annotations achieved average precision of 0.97 and recall of 0.95 against manual annotations on 32 traces; detection
+    of solve-first and related properties achieved κ = 0.85, with p < 0.001.
+  score_meaning: 'Higher proportional match means greater coverage of the reference distractors: 1 means all three
+    were recovered, while 0 means none were recovered. Lower correct-answer and repetition counts are better; strategy
+    labels describe the reasoning process rather than rank its quality.'
+  annotation_process: The annotating LLM first extracts up to three problem-specific examples per strategy from
+    the full trace, then labels non-overlapping chunks using those examples, the taxonomy and general examples.
+    The labeled chunks are merged, and manual validation uses traces stratified by model, prompting condition and
+    distractor-matching performance.
+  results: DEEPSEEK-V3.2 and GLM-4.7 tied at a proportional match of 0.52 ± 0.03 under reasoning prompting, with
+    95% confidence intervals. Providing the correct answer increased DEEPSEEK-V3.2's proportional match to 0.56
+    ± 0.03.
+  limitations: Reference distractors do not cover every plausible incorrect answer, and an error description can
+    support multiple answers, so more reliable benchmarking requires a larger set of reference distractors.
+  sources:
+  - https://arxiv.org/abs/2603.15547
+  - https://github.com/eth-lre/llm-student-modeling-strategies
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e3b7a0cdbe

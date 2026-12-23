@@ -25,6 +25,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3,502 context-prompt-question quadruples
+card:
+  task: Generate a descriptive or reasoning-based question from a textbook context, with a long cue, a short cue
+    or no additional cue.
+  items_built: Two graduate students with subject knowledge and experience read selected textbook chapters line
+    by line and manually wrote question-answer pairs, using the explanatory answers as contexts. They selected words
+    or phrases covering each context's main theme as the long prompt and a noun phrase near its beginning as the
+    short prompt.
+  example: '"Why is urban waste disposal a serious problem in India?"'
+  scoring: Automatic metrics compare each generated question with its reference question using ROUGE-2 and ROUGE-L
+    precision, recall and F1, METEOR, CHrF, BLEU and BERTScore. Human evaluators separately rate grammaticality,
+    appropriateness, relevance, complexity and novelty, with results reported by criterion, model and prompt setting.
+  judge: 'Automatic reference-comparison metrics and five human evaluators: two high school teachers and three high
+    school students.'
+  scale: Human ratings from 1 to 5 on five criteria; automatic reference-similarity scores, including BLEU from
+    0 to 1.
+  validation: Fleiss's kappa across the five evaluators was 0.49 for grammaticality, 0.43 for appropriateness, 0.44
+    for relevance, 0.39 for complexity and 0.32 for novelty.
+  score_meaning: 'Human ratings run from 1 (worst) to 5 (best): grammaticality measures grammatical correctness,
+    appropriateness measures semantic correctness, relevance measures alignment with the context or prompt, complexity
+    measures the reasoning needed to answer, and novelty measures distinctiveness from the reference question. Higher
+    automatic scores indicate greater similarity to the reference, rather than necessarily greater question quality.'
+  annotation_process: Each of the five evaluators rated 1,800 questions covering six models and three prompt settings;
+    none had participated in dataset annotation or human-baseline question generation. For the human baseline, two
+    other high school teachers generated questions for every test item and prompt setting, collaborating to reach
+    consensus.
+  results: T5 with long prompts led all automatic metrics, while Text-Davinci-003 led most human criteria. With
+    long prompts, Text-Davinci-003 scored 4.91 for grammaticality against the human baseline's 4.95, and 3.73 for
+    novelty against 3.10.
+  limitations: The authors state that current automatic metrics cannot fully capture generated-question quality.
+  sources:
+  - https://arxiv.org/abs/2312.01032
+  - https://github.com/my625/PromptQG
+  extracted: '2026-12-23'
+signals:
+  citations: 50
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8b5c60cf1e, r_bfa89722d3]
   extracted: 2026-12-23

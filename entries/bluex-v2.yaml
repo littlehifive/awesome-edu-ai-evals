@@ -30,6 +30,46 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 395 questions (919 subquestions)
+card:
+  task: Write a free-form answer in Portuguese to each exam subquestion using the question context, image captions,
+    and the model's answers to preceding subquestions.
+  items_built: Official Comvest and Fuvest question and expected-answer PDFs were processed with automated text
+    extraction and OCR, yielding 470 candidate questions that four independent annotators checked for extraction
+    errors, segmentation, associated images, capability tags and duplicates. Removing duplicates and essays left
+    395 questions with 919 subquestions; Gemini 3.1 Flash Lite Preview generated context-aware image captions, and
+    Sabiá-4 generated binary grading criteria from the official expected answers.
+  example: '"Explique o papel do ATP na contração muscular."'
+  scoring: The judge checks the response against each generated rubric criterion, and the subquestion score is the
+    fraction of equally weighted criteria met, multiplied by 10. The final score is the macro-average across 880
+    subquestions, with API errors, timeouts and content-filter rejections scored as zero; 39 subquestions whose
+    expected answers contained images are excluded.
+  judge: Sabiá-4 assigns the criterion-level judgments.
+  scale: Binary true/false judgments per criterion; subquestion and final model scores from 0 to 10.
+  validation: On 200 criterion-level judgments, judge agreement with the two human reviewers was 89.5% and 87.0%,
+    with Cohen's kappa of 0.690 and 0.640. Human-human agreement was 94.5%, with kappa of 0.820.
+  score_meaning: True means a response satisfies a criterion, while false means it does not; 10 means all criteria
+    are met and 0 means none are met or the response failed. Higher scores indicate greater average rubric coverage,
+    so a final score of 9 represents 90% coverage averaged equally across subquestions.
+  annotation_process: For each response, the judge receives the question context, response and rubric, and returns
+    a verdict and a brief justification citing the response for each criterion. Two independent human reviewers
+    applied the same binary rubric to responses from five models on 11 subquestions for validation. The judge prompt
+    was refined through multiple rounds of disagreement analysis against human annotations.
+  results: Gemini 3.1 Pro Preview ranked first among 21 models with 9.10/10.
+  limitations: The authors identify potential circularity from Sabiá-4 generating rubrics, judging responses and
+    being evaluated, noise in borderline judgments, caption-based evaluation that measures reasoning over visual
+    descriptions rather than direct perception, and a risk of top scores approaching the ceiling.
+  sources:
+  - https://arxiv.org/abs/2606.22723
+  - https://huggingface.co/datasets/Tropic-AI/BLUEX-v2
+  - https://github.com/TropicAI-Research/BLUEXv2
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 159
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: 2026-12-23

@@ -29,6 +29,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 500 essays coded on 6 subskills
+card:
+  task: Assign a rubric-based proficiency level to each of six critical thinking subskills in a student's argumentative
+    essay.
+  items_built: The released dataset contains 500 human-coded essays selected from the PERSUADE 2.0 essays released
+    through the Kaggle Feedback Prize competition. The coding rubric was adapted from the Skills for the Future
+    Critical Thinking Progression.
+  example: ''
+  scoring: Predicted proficiency labels are compared with human labels using accuracy, RMSE, macro F1, frequency-weighted
+    F1 and ordinal Krippendorff's alpha. Essay-based evaluation uses a 70/10/20 train/validation/test split and
+    averages results over five random seeds; a separate evaluation trains on two skill groups and tests on the held-out
+    third.
+  judge: Human-assigned proficiency labels are the reference scores.
+  scale: Five levels, coded 0-4; accuracy, RMSE, macro F1, weighted F1 and ordinal Krippendorff's alpha.
+  validation: In the earlier 200-essay study, second-round human agreement was alpha = 1.00 for Synthesizing Multiple
+    Sources, .68 for Evaluating Evidence Strength, .70 for Using Counterarguments, .57 for Using Facts and Opinions,
+    .75 for Drawing Conclusions and .79 for Using Logical Fallacies.
+  score_meaning: The levels are 0 = Not Applicable, 1 = Below Emerging, 2 = Emerging, 3 = Expanding and 4 = Exemplifying;
+    Drawing Conclusions does not use Not Applicable. Higher accuracy, F1 and alpha indicate closer agreement with
+    human labels, while lower RMSE indicates smaller scoring errors.
+  annotation_process: The earlier 200-essay study used four advanced educational psychology PhD students with master's
+    degrees, who completed training and two calibration rounds of 10 essays each. Between rounds, they discussed
+    disagreements and revised the rubric; after calibration, each independently coded 50 essays, assigning one holistic
+    rating per subskill. They retained Using Facts and Opinions despite agreement below their alpha ≥ .60 threshold
+    because disagreements involved distinguishing facts from opinions without the students' source materials.
+  results: In the earlier 200-essay evaluation, GPT-5 with few-shot prompting had the highest macro F1 (.476) and
+    Krippendorff's alpha (.593), with accuracy .554 and RMSE .990.
+  limitations: The authors identify missing essay prompts and source materials, imbalanced proficiency categories,
+    difficulty distinguishing subtle rubric levels and poor transfer to unseen skills as limitations.
+  sources:
+  - https://arxiv.org/abs/2510.12915
+  - https://github.com/augmented-org/critical-thinking
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_30f15fbe8d]
   extracted: 2026-12-23

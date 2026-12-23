@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,724 CLEAR passages, 8 target levels each
+card:
+  task: Rewrite each source passage into eight versions with target Flesch reading-ease scores of 5, 20, 40, 55,
+    65, 75, 85 and 95 while preserving its meaning.
+  items_built: The test uses 4,724 existing passages from the CLEAR corpus, selected because they span the full
+    range of Flesch reading-ease scores. The passages average 179 words, 9.6 sentences and 2.5 paragraphs.
+  example: ''
+  scoring: For each passage, the eight measured readability scores are compared with their targets using Spearman
+    rank correlation, root mean square error and target-range accuracy, with means and standard deviations reported
+    across passages. For each target level, Pearson correlation and linear regression measure dependence on source
+    readability, while self-WER and BERTScore F1 compare generated passages with their sources for lexical divergence
+    and semantic similarity.
+  judge: Automatic readability calculations and text-comparison metrics assign the scores.
+  scale: Eight numeric readability targets; mean Spearman correlation, RMSE and percentage accuracy, plus population-level
+    Pearson correlation and regression, self-WER and BERTScore F1.
+  validation: ''
+  score_meaning: Higher Flesch scores mean easier text, from professional-level reading at 0-10 to fifth-grade reading
+    at 90-100; target-range accuracy counts a rewrite as correct when its measured score falls in the requested
+    band, such as 60-70 for target 65. Better control means higher rank correlation and accuracy, lower RMSE, and
+    source-output correlation and regression slope closer to zero; higher self-WER indicates more lexical change,
+    while higher BERTScore indicates greater semantic similarity.
+  annotation_process: Generated passages are scored automatically against the numeric readability targets and compared
+    with their source passages, without human annotation.
+  results: ChatGPT 2-step was the best overall baseline, with RMSE 19.2 and target-range accuracy of 24.2%. ChatGPT
+    1-step achieved the highest Spearman rank correlation, 87.5%.
+  limitations: The findings rely on a single dataset, CLEAR, and one readability formula, FRES, so observations
+    may not generalize to other domains or readability measures.
+  sources:
+  - https://arxiv.org/abs/2309.12551
+  - https://github.com/asma-faraji/text-readability-control
+  extracted: '2026-12-23'
+signals:
+  citations: 50
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7740fcd095]
   extracted: "2026-12-23"

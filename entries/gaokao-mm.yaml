@@ -41,6 +41,35 @@ facets:
   - text
   - image
   size: 646 questions, 897 images
+card:
+  task: Choose the correct answer to a Chinese exam question by interpreting its text and accompanying images.
+  items_built: The authors manually extracted image-based multiple-choice questions from online exam PDFs using
+    OCR and converted mathematical formulas to LaTeX. They retained questions that require images to answer, removed
+    duplicates and enlarged low-resolution images using Lanczos resampling so that at least one dimension reached
+    512 pixels.
+  example: 执行下面的程序框图, 输出的 B=( ) A. 21 B. 34 C. 55 D. 89
+  scoring: A rule-based method extracts the final answer from each model response and compares it with the answer
+    key. Accuracy is the percentage of questions answered correctly, reported overall and by subject.
+  judge: Answers are scored automatically against the answer key.
+  scale: Each answer is correct or incorrect; the final metric is percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 100% means every answer matches the key.
+  annotation_process: Extracted model answers are compared automatically with the reference answers.
+  results: GPT-4V ranked first among the 10 models evaluated at release with 48.1% accuracy, followed by Qwen-VL-Plus
+    at 41.2% and Gemini-Pro-Vision at 35.1%.
+  limitations: The authors identify limited scalability and data balance due to collection costs, along with a lack
+    of detailed analysis of models' reasoning processes.
+  sources:
+  - https://arxiv.org/abs/2402.15745
+  - https://github.com/OpenMOSS/GAOKAO-MM
+  extracted: '2026-12-23'
+signals:
+  citations: 21
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 84
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2efe3ddcda

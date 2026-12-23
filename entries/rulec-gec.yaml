@@ -39,6 +39,43 @@ facets:
   modality:
   - text
   size: 12,480 sentences (206,258 words, 13,047 corrections), split into train, dev and test
+card:
+  task: Correct errors in each sentence written by a learner of Russian.
+  items_built: The authors selected essays from 12 foreign-language learners and 5 heritage writers in RULEC, taking
+    essays in filename order and sentences in essay order, with more essays selected from foreign-language learners.
+    The resulting 12,480 sentences contain 206,258 tokens, including 13,047 erroneous tokens that were corrected
+    and assigned error categories.
+  example: ''
+  scoring: System corrections are compared with one human reference annotation per sentence, and precision, recall
+    and F0.5 are reported over the test set. The overall evaluation counts all error types, including types that
+    a system does not target.
+  judge: Automatic comparison with corrections supplied by native Russian-speaking annotators.
+  scale: Test-set precision (P), recall (R) and F0.5.
+  validation: On a second-pass review by the other annotator, 68.5% of sentences corrected by annotator A and 91.5%
+    of those corrected by annotator B required no additional corrections. The corresponding second-pass error rates
+    were 2.40% and 0.67%.
+  score_meaning: Precision measures how many proposed corrections match the reference, while recall measures how
+    many reference errors the system corrects. Higher F0.5 indicates better correction performance, with greater
+    weight given to precision than recall.
+  annotation_process: Two native Russian speakers with linguistics backgrounds produced the reference corrections;
+    one was an English-as-a-second-language teacher and the other a translator. They corrected and error-tagged
+    separate portions using an annotation tool and a 23-tag error scheme developed through pilot annotation. Samples
+    from each annotator's corrected sentences were then reviewed by the other annotator for additional corrections.
+  results: The minimally supervised classifiers trained with learner and native data achieved 38.0 precision, 7.5
+    recall and 21.0 F0.5, compared with 10.6 F0.5 for the machine translation system.
+  limitations: The authors state that evaluation against a single reference understates performance because multiple
+    corrections can be acceptable and annotators can disagree about whether a usage is erroneous.
+  sources:
+  - https://aclanthology.org/Q19-1001/
+  - https://github.com/arozovskaya/RULEC-GEC
+  extracted: '2026-12-23'
+signals:
+  citations: 146
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 7
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_90cf75efad

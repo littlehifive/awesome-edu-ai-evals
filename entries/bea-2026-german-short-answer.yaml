@@ -40,6 +40,43 @@ facets:
   modality:
   - text
   size: 12,993 answers (7,899 train, 2,008 unseen answers, 3,086 unseen questions)
+card:
+  task: Assign a score to a German student's short answer by applying the supplied question-specific textual rubric.
+  items_built: Students wrote the answers during teacher-guided classroom lessons using interactive Moodle activities
+    in the ALICE project, covering physics, mathematics, biology and chemistry. The split contains 7,899 training
+    answers, 2,008 test answers to training questions and 3,086 test answers to unseen questions; one question with
+    82 responses was removed because grading required a reference answer.
+  example: '"Name consequences that the gas shortage could have for Germany and your school." Student answer: "The
+    school might have to close because it can no longer be heated. It could also be that students just have to wear
+    jackets during lessons."'
+  scoring: Predicted labels are compared with human-assigned reference scores using quadratic weighted kappa, weighted
+    precision, weighted recall and weighted F1. Leaderboards rank systems by quadratic weighted kappa separately
+    for the four combinations of seen or unseen questions and two-way or three-way scoring.
+  judge: The reference scores were assigned by student assistants enrolled in teacher-education programmes for the
+    relevant subjects.
+  scale: Two-way or three-way score labels; quadratic weighted kappa is the primary final metric.
+  validation: Raters had to reach agreement of κ ≥ .65 on training answers for each question.
+  score_meaning: The three-way labels are 0 for incorrect, 1 for partially correct and 2 for correct; two-way scoring
+    merges partially correct and incorrect answers. Higher quadratic weighted kappa means closer agreement with
+    human scores.
+  annotation_process: Multiple student assistants trained on a subset of answers for each question until they reached
+    the required agreement threshold. The remaining answers were then distributed among the raters.
+  results: IWM-DKM led the unseen-questions three-way track with quadratic weighted kappa of .681, weighted precision
+    of .680, weighted recall of .664 and weighted F1 of .669.
+  limitations: The authors identify limited domains and simple three-level holistic rubrics, evaluation within one
+    dataset, no systematic assessment of scoring explanations, underspecified rubrics for some answers and legally
+    restricted contextual materials unavailable to models.
+  sources:
+  - https://aclanthology.org/2026.bea-1.85/
+  - https://edutec.science/bea-2026-shared-task/
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_90b411087d

@@ -38,6 +38,34 @@ facets:
   modality:
   - text
   size: 222 word problems
+card:
+  task: Solve an algebra word problem and give its final answer.
+  items_built: The authors curated 222 word problems from Basic Algebra with Applications and Elementary Algebra
+    2e, both open-access textbooks. The selection covers topics leading up to systems of equations, excluding geometry,
+    graphing and inequalities.
+  example: ''
+  scoring: Performance is measured as the percentage of problems solved correctly, reported as the mean and standard
+    deviation across three runs.
+  judge: ''
+  scale: Problem solve rate as a percentage.
+  validation: ''
+  score_meaning: A higher score means that more problems were solved correctly.
+  annotation_process: ''
+  results: Codex (code-davinci-002) with DECLARATIVE3-shot + principles + SymPy achieved the highest ALGEBRA solve
+    rate, 76.3% with a standard deviation of 0.93 percentage points. PAL with the authors' three-shot prompt achieved
+    56.2% with a standard deviation of 0.21 percentage points.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2304.09102
+  - https://github.com/joyheyueya/declarative-math-word-problem
+  extracted: '2026-12-23'
+signals:
+  citations: 198
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 51
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a087c1fcb6

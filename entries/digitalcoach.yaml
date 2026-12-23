@@ -30,6 +30,49 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 72 sessions (22,752 dialogue turns, 28.1 hours of recordings)
+card:
+  task: Generate the next coach utterance from the preceding dialogue, sampled screen frames and a task description
+    specifying learning objectives, intermediate goals and the expected outcome.
+  items_built: Forty participants took part in expert-novice coaching over Zoom, with novices operating the software
+    and experts providing verbal guidance, screen annotations or remote control; audio transcripts underwent correction,
+    segmentation and annotation. The evaluation set randomly selected one complete coaching session for each of
+    18 tasks.
+  example: '"Up at the top, do you see the big white square and then the little gray square? That''s extrude. Go
+    ahead and click it."'
+  scoring: Generated utterances are compared with human references using CLAIR, BLEU, METEOR, ROUGE-L and BERTScore,
+    with mean CLAIR and 95% confidence intervals reported over 1,427 sampled pairs per run. Separate evaluations
+    report mean normalized expert rankings and ratings, coaching-behavior distributions and utterance diversity,
+    and learners' mean improvement on matched independent pre- and post-tasks.
+  judge: GPT-4.1 assigns CLAIR scores, and 15 software experts, three per application, assign human rankings and
+    ratings.
+  scale: 'CLAIR: 1 to 100; expert ratings: 1 to 3, reported as normalized means alongside rankings; learning gain:
+    change in pre/post-task percentage scores.'
+  validation: ''
+  score_meaning: Higher CLAIR means greater similarity to the human reference, while expert ratings use 1 for not,
+    2 for partially and 3 for very relevant, correct or natural. Relevance covers grounding in the screen and conversation,
+    and a larger pre/post-task gain indicates greater improvement in independent task performance.
+  annotation_process: Experts evaluated 100 sampled instances, 20 per application, with each instance independently
+    assessed by all three experts assigned to that application. After viewing the task description, prior dialogue
+    and screen context, they ranked the human, Gemini-3.1-Pro Vanilla and Gemini-3.1-Pro Oracle utterances, then
+    rated each on relevance, correctness and naturalness.
+  results: Gemini-3.1-Pro achieved the best next-utterance CLAIR score, 41.4, when given the human reference's coaching
+    method. In live coaching, Gemini-3-Flash produced a mean learning gain of 31.67 percentage points, compared
+    with 54.75 percentage points for human coaching.
+  limitations: The authors identify Windows-only collection, limited coverage of sessions, applications and participants,
+    ambiguous spoken-utterance segmentation and annotation, and pre/post tasks that cannot fully measure long-term
+    skill retention.
+  sources:
+  - https://arxiv.org/abs/2606.31980
+  - https://huggingface.co/datasets/berkeley-hci/digital-coach
+  - https://project-digital-coach.vercel.app
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 2988
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_34f9bad772]
   extracted: 2026-12-23

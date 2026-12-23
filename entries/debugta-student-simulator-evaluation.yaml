@@ -25,6 +25,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: Simulator protocol with AC rate, AC@all and plagiarism rate; 109, 100 and 87 questions in the study
+card:
+  task: Generate suggestions for correcting a student's erroneous program using the problem description, reference
+    solutions and execution feedback.
+  items_built: The evaluation uses real student submissions covering 109 CodeApex questions, 100 ACMOJ questions
+    and 87 Code4Bench questions. Each question has a pool of correct reference submissions, averaging 11.84, 85.12
+    and 78.71 solutions, respectively.
+  example: ''
+  scoring: StuBot revises the erroneous code using the model's suggestions, and the revised programs are tested
+    to calculate the percentage of test cases passed (AC Rate) and the rate of solutions passing every test case
+    (AC@all). SequenceMatcher compares the tokenized final code with the reference solution and original erroneous
+    code to detect copying; flagged problems receive a score of zero.
+  judge: Automated test-case execution determines correctness, and SequenceMatcher detects copying.
+  scale: 'AC Rate: percentage of test cases passed; AC@all: percentage of solutions passing all tests; plagiarism
+    rate: share flagged for copying.'
+  validation: On eight programming problems with identical inputs and suggestions, StuBot achieved an AC Rate of
+    46.25, compared with 71.25 for a Computer Science Ph.D. student and 43.75 for a C++ beginner.
+  score_meaning: Higher AC Rate and AC@all indicate that the suggestions lead to more correct code, with AC@all
+    requiring every test case to pass. Lower plagiarism rate indicates less copying of reference solutions; copying
+    means excessive similarity to the reference combined with sufficient divergence from the original erroneous
+    code.
+  annotation_process: StuBot iteratively implements the model's modification suggestions, and the resulting code
+    is checked automatically against test cases. The copying check automatically compares tokenized code with the
+    reference solution and the original submission.
+  results: ''
+  limitations: The authors state that small reference-code pools make suitable solutions harder to retrieve and
+    that DebugTA identifies bug locations without guiding deeper reflection or generalization of problem-solving
+    strategies.
+  sources:
+  - https://arxiv.org/abs/2510.11076
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3691b70b5e]
   extracted: '2026-12-23'

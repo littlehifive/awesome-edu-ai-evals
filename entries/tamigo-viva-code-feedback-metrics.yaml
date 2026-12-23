@@ -37,6 +37,47 @@ facets:
   modality:
   - text
   size: metric sets for 5 output types
+card:
+  task: Generate viva questions and model answers from assignment context, give feedback on student viva answers,
+    or summarize and give feedback on student code snippets.
+  items_built: The framework was developed through iterative researcher ratings and instructor feedback for evaluating
+    outputs collected by teaching assistants during two take-home distributed systems assignments. The final evaluation
+    covered 120 viva questions with associated model answers and feedback, plus summaries and feedback for 66 student
+    code snippets.
+  example: ''
+  scoring: Researchers rate each generated output against the criteria defined for its output type, including assignment
+    relevance, factual accuracy, coverage and alignment with the instructor's code rubric. Ratings are reported
+    separately for each metric as means and standard deviations, with viva results separated by assignment.
+  judge: Two researchers with expertise in Distributed Systems who were familiar with TAMIGO assign the ratings.
+  scale: Binary ratings of 0 or 1 and integer ratings from 1 to 5; mean and standard deviation for each metric.
+  validation: Calibration achieved inter-rater reliability above 0.8 using ICC3K for viva outputs and above 0.75
+    for code outputs.
+  score_meaning: The 1 to 5 scale runs from very poor to excellent; binary ratings indicate whether a property is
+    present, with any incorrect information making a model answer's correctness 0. Higher ratings indicate better
+    quality except for Overwhelming, where lower values mean less excessive feedback; a mean binary correctness
+    score of 0.90 means 90% of rated outputs were judged correct.
+  annotation_process: Both researchers first rated 20 randomly selected viva questions using instructor-suggested
+    criteria, discussed disagreements and instructor feedback, refined the criteria, and rated another 20 questions;
+    the same procedure was used for model answers and answer feedback. They then divided the final viva evaluation
+    equally, with 60 questions per researcher. For code outputs, both rated 11 randomly selected snippets for calibration
+    before dividing the final 66 snippets equally, with 33 per researcher.
+  results: TAMIGO, using GPT-3.5-Turbo, achieved question correctness of 1.00 and clarity of 4.87/5 on Assignment
+    3, but its feedback on student viva answers had correctness of 0.55. Its code summaries scored 0.98 for correctness,
+    while code feedback scored 0.68 for rubric alignment.
+  limitations: The authors identify incomplete analysis of collected data because of resource constraints, lack
+    of numerical student grades, workflow and usability difficulties, dependence on development-stage expertise,
+    and no evaluation of student perceptions of AI-generated feedback.
+  sources:
+  - https://arxiv.org/abs/2407.16805
+  - https://github.com/tamigo-research/tamigo
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_193f2cd6fc

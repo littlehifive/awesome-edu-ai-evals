@@ -43,6 +43,46 @@ facets:
   modality:
   - text
   size: 3,516 in-scope questions (plus 667 USMLE items)
+card:
+  task: Estimate how difficult an exam question is for students, given its passage, question, answer options and
+    correct answer.
+  items_built: The benchmark reuses 667 USMLE items developed by NBME and FSMB, 793 questions across 120 passages
+    from the Cambridge Multiple-Choice Questions Reading Dataset, 1,338 SAT Reading and Writing questions after
+    removing figure-dependent questions, and 1,385 SAT Math questions. All four datasets have difficulty labels
+    from student field testing, with over 300 medical students answering each USMLE item.
+  example: ''
+  scoring: Generated difficulty estimates are parsed into numerical scores and compared with student difficulty
+    labels using Spearman rank correlation for each dataset, with an average across the four datasets also reported.
+    Separate analyses correlate Rasch difficulty estimates fitted to models' answer correctness with student difficulty
+    and use AUROC to test whether predicted difficulty distinguishes a model's own incorrect answers from its correct
+    answers.
+  judge: Automated comparison with field-test difficulty labels assigns alignment scores, and exact match with the
+    answer key determines answer correctness.
+  scale: 'Reference difficulty: USMLE 0-1.3, Cambridge 0-100, and SAT Easy, Medium or Hard; final metrics: Spearman
+    ρ_pred, Spearman ρ_irt and AUROC.'
+  validation: ''
+  score_meaning: Higher Spearman correlation means closer agreement with the students' ordering of questions from
+    easier to harder, regardless of systematic differences in numerical scale. AUROC is the probability that a model
+    assigns greater difficulty to an item it answers incorrectly than to one it answers correctly, with 0.5 indicating
+    random alignment.
+  annotation_process: Reference labels use transformed p-values for USMLE, rescaled IRT b-parameters for Cambridge,
+    and difficulty categories for SAT. Model answers in the separate problem-solving evaluation are automatically
+    compared with the answer key.
+  results: GPT-4.1 achieved the highest reported average correlation when predictions were averaged across all four
+    proficiency configurations, at 0.51 across the four datasets; its baseline average was 0.44.
+  limitations: Proficiency simulation used only zero-shot prompts, without testing few-shot examples of real student
+    errors or fine-tuning on student response logs.
+  sources:
+  - https://arxiv.org/abs/2512.18880
+  - https://github.com/MingLiIII/Difficulty_Alignment
+  extracted: '2026-12-23'
+signals:
+  citations: 18
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_629616dd36

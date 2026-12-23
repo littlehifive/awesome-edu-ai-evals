@@ -44,6 +44,42 @@ facets:
   - text
   - image
   size: 112 students, about 700 UML models (XML and images)
+card:
+  task: Evaluate a student's XML-encoded UML model and produce formative feedback in Slovak, a score from 0 to 10,
+    and a letter grade from A to Fx.
+  items_built: Students created models during four semester assignments and up to three final-exam tasks in the
+    2024/2025 Software Engineering course, and their submissions were exported from Enterprise Architect v16 as
+    XML. Each released XML artifact has a matching preview image; incomplete submissions account for the difference
+    between the 784 possible artifacts and approximately 700 released files.
+  example: ''
+  scoring: Predicted UML scores can be compared with the linked human-assigned scores, while feedback can be compared
+    with teacher comments and students' perceived-helpfulness ratings.
+  judge: Human reference scores for exam diagrams come from two teachers, identified as M and J.
+  scale: UML scores from 0 to 10 and grades A-Fx; student-rated feedback helpfulness from 1 to 5.
+  validation: The two teachers' exam grades achieved quadratic weighted Cohen's kappa above 0.90, described as almost
+    perfect agreement.
+  score_meaning: Higher UML scores indicate stronger rubric-based performance, with grade thresholds of A at 95-100%,
+    B at 90-94%, C at 85-89%, D at 80-84%, E at 70-79%, and Fx at 0-69%. Helpfulness ratings mean 1 = not at all,
+    2 = only minimally, 3 = partially, 4 = to some extent, and 5 = a lot, and measure perceived usefulness rather
+    than learning improvement.
+  annotation_process: Teachers M and J independently evaluated the final-exam submissions. After each semester task,
+    students gave one helpfulness rating indicating how much the feedback helped them understand what they had done
+    correctly and what they could improve.
+  results: ''
+  limitations: The authors identify limited generalizability from one institution and course, loss of visual and
+    stylistic information in XML inputs, possible evaluation effects from mixed Slovak-English terminology, and
+    no long-term tracking beyond the course.
+  sources:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13310928/
+  - https://github.com/J-Pecuchova/XML-based-UML-models-dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1b13776589

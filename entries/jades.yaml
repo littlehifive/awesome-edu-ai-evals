@@ -25,6 +25,45 @@ facets:
   rated_responses: true
   modality: [text]
   size: 3,907 sentence pairs (2,959 train, 448 validation, 500 test)
+card:
+  task: Rewrite a Japanese news sentence so that a non-native speaker at former JLPT Level 3 can understand it while
+    preserving its main meaning.
+  items_built: An external Easy Japanese expert simplified 3,991 sentences from the WMT20 Japanese-English news
+    translation development and test sets, excluding sentences that needed no simplification and using the former
+    JLPT Level 3 vocabulary and grammar profiles. The resulting pairs were split into 2,959 training, 448 validation
+    and 500 test items, keeping sentences from the same article in the same split but simplifying each sentence
+    independently.
+  example: ''
+  scoring: System simplifications are compared with the expert reference using BLEU, SARI and BERTScore. Human raters
+    separately score fluency, meaning preservation and simplicity, with results reported by system and dimension.
+  judge: Automatic metrics and six in-house native Japanese speakers assign scores.
+  scale: Automatic BLEU, SARI and BERTScore scores; separate human ratings from 1 to 4 on three dimensions.
+  validation: Weighted averages of pairwise Cohen's kappa were 0.255 for fluency, 0.231 for meaning preservation
+    and 0.250 for simplicity. Excluding reference sentences, Pearson correlations with human ratings were highest
+    for BERTScore on fluency (0.230) and meaning preservation (0.275), and for SARI on simplicity (0.294).
+  score_meaning: Fluency ratings run from obviously not fluent to fluent, and meaning preservation ratings run from
+    a completely changed main idea to almost complete retention. Simplicity ratings mean harder to understand (1),
+    almost equal (2), slightly easier (3) or easier (4), so higher ratings indicate better performance on each dimension.
+  annotation_process: The authors randomly sampled 600 sentences from each of the validation and test subsets, drawn
+    from expert references and the best BART and EditNTS systems selected by automatic evaluation. Each annotator
+    rated 300 sentences from each subset, giving every sampled sentence three ratings; fluency was judged from the
+    simplified sentence alone, while meaning preservation and simplicity were judged alongside the original.
+  results: BART-SJ performed best on JADES, scoring 36.03 BLEU, 58.12 SARI and 83.90 BERTScore, with human ratings
+    of 2.84 for fluency, 2.38 for meaning preservation and 1.95 for simplicity. Expert references received 3.17,
+    3.09 and 2.45 on those human dimensions, respectively.
+  limitations: Each item has only one reference from a single expert, creating potential annotator bias and workload-related
+    quality issues, and the intended non-native readers did not double-check the simplifications.
+  sources:
+  - https://aclanthology.org/2022.tsar-1.17/
+  - https://github.com/naist-nlp/jades
+  extracted: '2026-12-23'
+signals:
+  citations: 13
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b5118c5b56]
   extracted: 2026-12-23

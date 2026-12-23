@@ -41,6 +41,33 @@ facets:
   - text
   - image
   size: 4,998 traces (1,500 labelled train, 3,498 test) on 499 questions, plus 50,000 unlabelled
+card:
+  task: Identify the root mathematical misconception in a photograph of a student's handwritten working using the
+    supplied misconception taxonomy.
+  items_built: The data contains 1,500 labelled workings, 3,498 test workings and 50,000 unlabelled workings from
+    an Indonesian practice app, covering 499 questions across 61 curriculum topics in grades 4-12. CoLearn's teachers
+    defined the 75-code misconception taxonomy.
+  example: ''
+  scoring: Predicted misconceptions are compared with the annotated root misconception using MAP@3, with 1,000 test
+    workings used for the public leaderboard and 2,498 for the private leaderboard.
+  judge: Submissions are scored against the annotated root misconception.
+  scale: Mean average precision at 3 (MAP@3).
+  validation: ''
+  score_meaning: ''
+  annotation_process: 'Annotation followed three steps: transcription of the student''s working, an independent
+    solution to the question, and coded findings identifying a root misconception.'
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/colearnlab/misconception-detection
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 62
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4eb5a5ae8e

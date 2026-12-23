@@ -30,6 +30,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: Invalsi MATE 420 questions, Invalsi ITA 1,279, Olimpiadi MATE 619
+card:
+  task: Select the correct answer to an Italian mathematics or language-understanding question, using the accompanying
+    reading passage when provided.
+  items_built: ISTI-CNR researchers collected questions and answer keys from the original INVALSI tests and Italian
+    high school Math Olympics, excluding questions requiring images. They collected 420 Invalsi MATE questions,
+    1,264 Invalsi ITA questions in the arXiv version and 1,279 in the CALAMITA version, and 619 Olimpiadi MATE questions;
+    two annotators manually checked every item and its answer.
+  example: ''
+  scoring: The option with the highest model likelihood is selected and compared with the answer key, and accuracy
+    is calculated overall and by question type or grade. The evaluated sets contain 400 Invalsi MATE questions,
+    excluding fill-the-gap items, 1,117 multiple-choice or binary Invalsi ITA questions, and all 619 Olimpiadi MATE
+    questions.
+  judge: Scores are assigned automatically by comparison with the answer key.
+  scale: Correct or incorrect per question; aggregate accuracy from 0 to 1.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of questions answered correctly; 0.71 means 71% correct. Random-choice
+    baselines are 0.28 for the evaluated Invalsi MATE set, 0.27 for Invalsi ITA and 0.20 for Olimpiadi MATE.
+  annotation_process: The two item checkers held an MSc in Mathematics and an MSc in Computer Science, respectively.
+    Wrong answer options were manually added to numerical-answer mathematics questions to make them multiple choice.
+    Model selections were then compared automatically with the checked answer keys.
+  results: Llama 3.1 70b instruct achieved 71% accuracy on Invalsi MATE and 88% on Invalsi ITA, while Llama 3.1
+    405b instruct led Olimpiadi MATE at 45%. Italian students averaged 56% on mathematics multiple-choice and true-or-false
+    questions and 65% on Italian multiple-choice and binary questions, using a broader question set than the model
+    evaluation.
+  limitations: The authors identify near-ceiling performance on Invalsi ITA, evaluation limited to openly available
+    models, possible training-data contamination, and an imperfect student comparison because student results include
+    visual questions and cannot be matched question by question.
+  sources:
+  - https://arxiv.org/abs/2403.18697
+  - https://huggingface.co/datasets/ai4text/Invalsi
+  - https://ceur-ws.org/Vol-3878/129_calamita_long.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: 150
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8e2dd9b8db, r_96ffbb85d4, r_8455d78d82]
   extracted: 2026-12-23

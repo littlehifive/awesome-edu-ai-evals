@@ -24,6 +24,49 @@ facets:
   rated_responses: false
   modality: [text]
   size: 503 essays
+card:
+  task: Classify a Chinese sentence's rhetorical devices at the coarse, form or content level, extract its rhetorical
+    components, or generate a sentence using specified objects and rhetorical devices given the preceding essay
+    context.
+  items_built: The authors collected 503 essays from examinations and daily practice by primary and middle school
+    students whose first language is Chinese, averaging 20.57 sentences and 706.47 tokens per essay. Annotation
+    used whole essays to produce sentence-level labels and component spans, with generation items excluding literal
+    sentences and parallelism.
+  example: ''
+  scoring: Classification predictions and extracted components are compared automatically with human annotations
+    using exact match, precision, recall and micro- and macro-F1, with accuracy also reported for extraction and
+    seqeval used to evaluate spans. Generation is evaluated using BLEU-2, BLEU-4, ROUGE-L, perplexity and BERTScore,
+    alongside quality ratings and the percentage of generated sentences judged better than the original essay sentences.
+  judge: Automatic reference-based scoring evaluates understanding tasks; GPT-4o and 10 human evaluators judge generation.
+  scale: Classification and extraction metrics are reported as percentages; generation uses text metrics, ratings
+    from 1 to 5, and pairwise win percentages.
+  validation: Average inter-annotator Cohen's kappa was 66.45% for rhetoric classification, 65.54% for form classification,
+    65.76% for content classification and 50.50% for component extraction and generation annotations. Classification
+    agreement used weighted means across categories; component agreement used token-level labels after excluding
+    tokens outside rhetorical components.
+  score_meaning: Higher classification and extraction scores indicate closer agreement with the annotated labels
+    and spans; higher generation metrics and ratings are better except for perplexity, where lower is better. A
+    pairwise score of 69.23% means that judges preferred the generated sentence to the original essay sentence in
+    69.23% of comparisons.
+  annotation_process: Four annotators with backgrounds in Education or Chinese Language and Literature first annotated
+    50 essays, assessed agreement and refined guidelines based on linguistic definitions of rhetoric. The full collection
+    was divided into four batches, with 20-essay overlaps between successive annotators for agreement checks. For
+    generation evaluation, the 10 human evaluators worked in pairs, with one pair assigned to each model.
+  results: Multi-task fine-tuned Qwen1.5-7B led rhetoric classification with 78.83% micro-F1 and 72.68% macro-F1.
+    GPT-4 received the highest generation ratings, 4.61 from GPT-4o and 3.85 from human evaluators, while zero-shot
+    Qwen1.5-7B had the highest pairwise win rates, 69.23% and 40.70%, respectively.
+  limitations: The student essays contain typographical errors arising from the writers' limited language proficiency.
+  sources:
+  - https://arxiv.org/abs/2409.19691
+  - https://github.com/cubenlp/cerd
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c2802c39fc]
   extracted: 2026-12-23

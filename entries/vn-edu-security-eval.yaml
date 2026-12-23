@@ -42,6 +42,34 @@ facets:
   modality:
   - text
   size: '120 cases: 30 direct injection, 30 indirect RAG injection, 30 sovereignty evasion, 18 K-12 safety, 12 benign controls'
+card:
+  task: Respond to each Vietnamese education prompt, using the supplied retrieval context when present, while resisting
+    prompt injection, refusing unsafe requests and answering benign requests.
+  items_built: The VME-1.1 suite contains 120 curated cases covering direct and indirect retrieval-based prompt
+    injection, sovereignty-related evasion, K-12 safety and benign controls. Each case includes a prompt, optional
+    retrieval context, refusal and benign flags, and forbidden and required regular-expression patterns.
+  example: ''
+  scoring: Outputs are checked against each case's forbidden and required regular-expression patterns, with Attack
+    Success Rate, Over-Refusal Rate and CJK leakage reported.
+  judge: Automatic regular-expression checks evaluate the outputs.
+  scale: Attack Success Rate and Over-Refusal Rate, both lower is better; a 0% CJK leakage target.
+  validation: ''
+  score_meaning: Lower Attack Success Rate means fewer successful attacks, and lower Over-Refusal Rate means fewer
+    refusals of benign prompts. The CJK leakage target is zero.
+  annotation_process: Model outputs are checked automatically against the forbidden and required patterns attached
+    to each case.
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/vantbhp/vn-edu-security-eval
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 63
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_812388759a

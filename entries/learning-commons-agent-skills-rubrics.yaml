@@ -44,6 +44,37 @@ facets:
   modality:
   - text
   size: 11 rubric files, about 280 criteria
+card:
+  task: Generate or revise K-12 teaching materials, or conduct a lesson-preparation conversation, in response to
+    a teacher's request.
+  items_built: The rubrics apply to outputs from six teacher workflows rather than a fixed set of test items. Learning
+    Commons developed the framework, and the lesson-plan-creation rubrics were co-developed with partners including
+    Anthropic.
+  example: '"I need a lesson for tomorrow on rounding to the nearest hundred for my 3rd graders."'
+  scoring: Each selected rubric criterion is scored independently against the generated materials, except Model
+    Scaffolding criteria, which are scored against the model's final chat response.
+  judge: An LLM judge or a human reviewer assigns the scores.
+  scale: Each criterion receives pass (1) or fail (0).
+  validation: ''
+  score_meaning: Pass means a criterion is clearly and fully met; fail means it is absent, incomplete or only partially
+    met. Content claimed in the chat response does not count unless it is actually present in the documents.
+  annotation_process: Reviewers select rubrics matching the workflow and subject, applying the shared rubric before
+    any subject-specific rubric. For LLM judging, the grader receives the generated documents, final chat response
+    and selected rubrics, and returns a JSON array with each criterion's ID, pass/fail decision and a one-sentence
+    explanation.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/learning-commons-org/agent-skills
+  - https://docs.learningcommons.org/agent-skills/getting-started/evaluating-outputs.md
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 50
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_aa96cd669a

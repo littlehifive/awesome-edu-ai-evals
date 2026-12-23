@@ -47,6 +47,42 @@ facets:
   modality:
   - text
   size: 894 general, 1,000 safety, 45 basic-education and 1,000 cultivation items
+card:
+  task: Answer knowledge and reasoning questions, respond to safety-sensitive requests, produce teaching materials
+    or multi-turn tutoring, and make pedagogical judgments for the given item.
+  items_built: The authors sampled 894 general-capability items from MMLU-Pro, C-Eval, IFEval, MATH-500 and AIME
+    2024-2026, 250 safety items from EduGuardBench, and 45 teaching scenarios from ELMES. For another 750 safety
+    items and 1,000 cultivation items, experts wrote seeds that multiple LLMs expanded, followed by automated filtering,
+    expert cross-review, revision and final verification of facts, references and category labels.
+  example: ''
+  scoring: Closed-form outputs are checked against reference answers or deterministic rules, while open-ended outputs
+    receive rubric-based LLM scores. Each module score is its mean per-item score expressed as a percentage, and
+    the overall ELBench score is the unweighted mean of the four module scores.
+  judge: Reference matching and deterministic checks score closed-form tasks; Qwen3.6 judges open-ended responses.
+  scale: Module scores and overall score range from 0 to 100; teaching-safety items receive 0, 0.5 or 1.
+  validation: Qwen3.6 had the highest agreement with expert human annotations in every task family among five candidate
+    judges, with mean quadratic weighted Cohen's kappa of 0.83.
+  score_meaning: Higher scores mean better performance under the task-specific checks and rubrics, rather than a
+    measured improvement in student learning. For teaching-safety items, selecting exactly the correct option set
+    earns 1, selecting a non-empty subset with no incorrect options earns 0.5, and including any incorrect option
+    earns 0.
+  annotation_process: Each open-ended item receives nine independent judge calls, with the final label determined
+    by majority vote. Presentation order is randomized to control position bias.
+  results: The top six models scored approximately 83.1-83.7 overall, with overlapping 95% confidence intervals
+    and no statistically distinguishable adjacent pair. Gemini-3.5-Flash led General Capability at 93.4, Basic Education
+    at 94.6 and High-Level Cultivation at 75.3.
+  limitations: The authors identify uneven module sizes, imperfect rubric judging, synthetic self-built data, text-only
+    coverage, a nine-model sample and a safety specification containing region-specific norms as limitations.
+  sources:
+  - https://arxiv.org/abs/2608.09548
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_10a06c7fc8

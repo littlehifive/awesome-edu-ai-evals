@@ -48,6 +48,37 @@ facets:
   modality:
   - text
   size: 3,000 public K-12 MCQs (of 7,000 in Lao-7k); 10,000+ held-out MCQs and 500 open-ended prompts across all dimensions
+card:
+  task: Choose the single correct answer to each Lao-language multiple-choice question aligned with the Lao K-12
+    curriculum.
+  items_built: Expert linguists and domain specialists wrote questions, distractors and answer keys directly in
+    Lao using textbooks, curriculum guidelines and other authoritative materials. Domain specialists cross-checked
+    questions over multiple rounds, while automated agents checked duplicates, coherence and dependence on the supplied
+    context; questions that failed review were revised or discarded.
+  example: ''
+  scoring: Model answers are compared with the correct answers, and the percentage answered correctly is reported
+    separately for each K-12 subject area.
+  judge: Answers are scored against the answer key.
+  scale: Correct or incorrect per question; percentage accuracy by subject area.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly, so 90% means nine out of ten answers were
+    correct. The reported random-choice baseline is 25%.
+  annotation_process: Model outputs are compared automatically with the answer key.
+  results: GPT-5-High led four of the five K-12 subject areas, scoring 90.03% in Natural Sciences, 82.91% in Social
+    Sciences, 95.08% in Humanities and Arts, and 99.53% in Health and Environment; Gemini-2.5-Pro led Thinking and
+    Philosophy at 82.20%. Human experts scored between 97.29% and 99.92% across the five areas.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2511.11334
+  - https://huggingface.co/datasets/BAAI/LaoBench
+  extracted: '2026-12-23'
+signals:
+  citations: 19
+  citations_source: OpenAlex
+  hf_downloads: 94
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_14e2f2716a

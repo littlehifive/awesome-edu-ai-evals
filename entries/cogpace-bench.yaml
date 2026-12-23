@@ -41,6 +41,34 @@ facets:
   modality:
   - text
   size: 125 scenarios (120 generated, 5 hand-written)
+card:
+  task: Tutor a simulated student through a Chinese math or physics scenario while adapting the pace and explanations
+    to the student's knowledge gaps and working-memory limits.
+  items_built: 'An LLM drafted 120 scenarios across four topics and two difficulty levels, with 15 scenarios per
+    topic and difficulty: quadratic inequalities, derivatives and monotonicity, pressure and buoyancy, and Newton''s
+    second law. Five additional scenarios were handwritten.'
+  example: ''
+  scoring: The automated evaluation computes CIR, SJD and MAP and exports separate penalties for information dumping
+    and pedagogical dogmatism.
+  judge: Automated checks include regular-expression rules and an LLM-based detector of robotic tutoring language.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: The evaluation workflow combines regular-expression MAP detection with the LLM semantic detector,
+    which can be disabled or configured with a confidence threshold.
+  results: ''
+  limitations: The repository describes the benchmark as a prototype with basic implementations of its three core
+    metrics.
+  sources:
+  - https://github.com/PZQ-ship-it/CogPace-Bench
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_290c9cec2d

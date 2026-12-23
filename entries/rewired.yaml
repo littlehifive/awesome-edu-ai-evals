@@ -42,6 +42,44 @@ facets:
   modality:
   - text
   size: 130 dialogues on 26 topics
+card:
+  task: Identify text spans within each explanatory dialogue turn and assign teaching-act labels to them.
+  items_built: The authors extended the WIRED corpus with transcripts covering 13 additional topics, producing 130
+    dialogues across 26 topics. Four education experts added span-level teaching-act annotations.
+  example: '"So machine learning is a way that we teach computers to learn things about the world by looking at
+    patterns and looking at examples of things. So can I show you an example of how a machine might learn something?"'
+  scoring: Predicted teaching-act labels and extracted spans are compared with the consolidated human annotations,
+    reporting Macro-F1 across teaching-act classes and Span Alignment. Separately, IXQUISITE evaluates whole dialogues
+    using static linguistic and teaching-act measures or GPT-4o ratings on 13 didactic-quality metrics.
+  judge: Consolidated human annotations are the reference for teaching-act prediction; GPT-4o assigns the prompt-based
+    IXQUISITE ratings.
+  scale: 'Teaching-act prediction: Macro-F1 and Span Alignment, reported as percentages; prompt-based IXQUISITE:
+    0 to 10 per metric.'
+  validation: Teaching-act annotators achieved Fleiss' kappa of 0.44. For IXQUISITE, GPT-4o ratings reproduced the
+    human-rated patterns across learner expertise levels more closely than static function metrics.
+  score_meaning: Higher Macro-F1 means closer agreement with the human teaching-act labels, while higher Span Alignment
+    means closer agreement with the human span boundaries. Higher prompt-based IXQUISITE ratings indicate stronger
+    performance on the named teaching function or greater appropriateness for the learner's expertise.
+  annotation_process: Four annotators with a Master of Education or equivalent and classroom teaching experience
+    were recruited through LinkedIn and a university forum and received written definitions, examples and a recorded
+    Label Studio walkthrough. Each half of the dataset was labeled by two experts, with earlier non-expert annotations
+    used as a third opinion to consolidate disagreements. As a follow-up, the four experts rated the presence of
+    each IXQUISITE metric in every dialogue on a Likert scale.
+  results: Fine-tuned GPT-4o-mini achieved the best reported teaching-act results, with 99.04% Macro-F1 and 95.49%
+    Span Alignment under five-fold cross-validation.
+  limitations: The authors identify overlapping teaching-act categories, dependence on human annotations or a prediction
+    model, variation in LLM-judge agreement across domains, and the narrow dialogue domain as limitations.
+  sources:
+  - https://aclanthology.org/2025.codi-1.15/
+  - https://github.com/nfelnlp/InstruX
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2e5c397e01

@@ -27,6 +27,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,415 questions (8:1:1 split); the repository has a 407-question test file
+card:
+  task: Read a literary Chinese passage and select the one of four options that answers a question about its main
+    idea or details.
+  items_built: Native Chinese-speaking graduate students from the authors' research lab selected passage-understanding
+    questions from ACRE, CCLUE, WYWEB, AGIEval, AC-Eval, E-Eval and 2021-2024 Gaokao papers, excluding questions
+    about rote facts. Curation included duplicate removal, answer balancing and LLM-generated translations and background
+    annotations.
+  example: '下列对原文有关内容的概述，不正确的一项是:'
+  scoring: The selected option is compared with the answer key, and accuracy is the percentage of questions answered
+    correctly.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; overall accuracy (%).
+  validation: ''
+  score_meaning: Higher accuracy means that the model answers a larger share of passage-understanding questions
+    correctly.
+  annotation_process: Outputs are compared automatically with the answer key.
+  results: ''
+  limitations: The authors identify possible answer-label errors, errors in translations and annotations, limited
+    few-shot examples, and the exclusion of LLM stability from the study's scope.
+  sources:
+  - https://aclanthology.org/2025.emnlp-main.177/
+  - https://github.com/fip-lab/VIRTUAL
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 7
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b8fdd57d10]
   extracted: 2026-12-23

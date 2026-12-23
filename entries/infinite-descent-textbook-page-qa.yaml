@@ -39,6 +39,42 @@ facets:
   modality:
   - text
   size: 477 question-answer pairs
+card:
+  task: Answer a mathematics question using the textbook and retrieve the page on which the question is based.
+  items_built: GPT-4o-mini generated one question and concise answer for each of 628 pages of Clive Newstead's An
+    Infinite Descent into Pure Mathematics, after GPT Vision converted the PDF pages to LaTeX-based Markdown. Two
+    authors familiar with the textbook through coursework removed front and back matter and manually filtered irrelevant
+    pages and questions, leaving 477 pairs; the repository file identified for evaluation contains 300 pairs.
+  example: ''
+  scoring: Retrieval Page Accuracy is the mean of whether each retrieved page set contains the reference page, tested
+    at top-1, top-3, top-5 and top-10 for embedding-based retrieval. Question Answer Similarity F1 compares words
+    shared by the generated answer and reference answer, balancing the fraction of output words shared with the
+    reference and the fraction of reference words recovered.
+  judge: Automated matching checks reference page numbers and computes word-overlap F1 against reference answers.
+  scale: Binary retrieval success per question, averaged as accuracy; answer word-overlap F1 from 0 to 1.
+  validation: ''
+  score_meaning: Higher retrieval accuracy means the designated source page appears in more retrieved sets, so 0.994
+    means it was found for 99.4% of questions at the specified retrieval depth. Higher F1 means greater word overlap
+    with the reference answer, with 1 indicating a perfect match under this measure.
+  annotation_process: Retrieved page numbers and generated answers are compared automatically with the stored reference
+    page and answer for each question.
+  results: Voyage-3-large achieved the highest retrieval accuracy, with 0.686 at top-1 and 0.994 at top-10. GPT-4o-mini
+    using gte-large retrieval at top-10 achieved the highest answer F1 in the results table, 0.552, compared with
+    0.475 without retrieval.
+  limitations: The authors note that resource limits led to LLM-generated rather than human-authored items, that
+    alternative relevant pages can be penalized by the designated-page metric, and that single-page questions do
+    not align well with GraphRAG's entity-based retrieval.
+  sources:
+  - https://arxiv.org/abs/2509.16780
+  - https://github.com/anonymousStars/ectel25
+  extracted: '2026-12-23'
+signals:
+  citations: 13
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a9e21742f7

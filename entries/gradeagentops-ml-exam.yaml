@@ -37,6 +37,35 @@ facets:
   modality:
   - text
   size: 1,000 responses (100 students, 10 questions), two graders each
+card:
+  task: Assign a rubric-based score to a student's short open-ended answer to a university-level machine-learning
+    exam question.
+  items_built: The dataset contains 1,000 exam responses written by 100 university students across 10 questions,
+    with reference answers, weighted rubric points and scores from two independent expert graders.
+  example: ''
+  scoring: Model scores are compared with one expert grader's scores as the operational reference, using mean absolute
+    error, root mean squared error, quadratic weighted kappa and the proportion within two points of the reference.
+  judge: One expert human grader's scores provide the operational reference.
+  scale: MAE, RMSE, QWK and agreement within ±2 points.
+  validation: Agreement between the two expert graders was ICC(2,1) = 0.678 and QWK = 0.678.
+  score_meaning: Lower MAE and RMSE mean smaller differences from the reference scores, while higher QWK and within-two-point
+    agreement mean closer agreement. Within ±2 = 0.667 means that 66.7% of model scores fall within two points of
+    the reference.
+  annotation_process: Two expert human graders independently scored the student responses.
+  results: 'The FULL configuration achieved the strongest model-human agreement: MAE = 1.935, RMSE = 2.500, QWK
+    = 0.652 and Within ±2 = 0.667. The consistency-memory configuration with repair, C1, was the closest alternative.'
+  limitations: The evaluation covers a single course, and improvements were greater on argumentative items than
+    on technical items.
+  sources:
+  - https://doi.org/10.3390/ai7060198
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b3d6c36a4d

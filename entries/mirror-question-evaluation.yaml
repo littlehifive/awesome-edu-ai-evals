@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 criteria; applied to questions from 1,000 EduProbe and 500 SciQ contexts
+card:
+  task: Rate a generated open-ended question and its context on grammaticality, appropriateness, relevance, novelty
+    and complexity using scores from 1 to 5.
+  items_built: GPT-3.5 Turbo generated questions from 1,000 EduProbe contexts and 500 SciQ contexts covering humanities,
+    social science and science subjects. EduProbe supplied gold-standard questions, and an educator wrote reference
+    questions for the SciQ contexts.
+  example: What does purchasing power parity do?
+  scoring: Model ratings are compared with the mean educator rating for each question and criterion using Pearson's
+    correlation, reported separately by dataset and criterion. An error analysis also reports the percentage of
+    model ratings that match human ratings.
+  judge: The reference scores are the mean ratings of three educators.
+  scale: Scores from 1 to 5 on five criteria; Pearson's correlation with educator ratings and percentage agreement.
+  validation: Educator agreement measured by Fleiss' kappa was 0.67 for grammaticality, 0.64 for appropriateness,
+    0.66 for relevance, 0.45 for novelty and 0.59 for complexity. Feedback-based ratings matched human ratings in
+    67%, 62%, 64%, 61% and 55% of cases, respectively, compared with 54%, 36%, 39%, 46% and 42% for direct prompting.
+  score_meaning: The criteria measure grammatical correctness, semantic correctness independent of context, alignment
+    with the context, originality relative to the gold-standard question, and reasoning effort required to answer.
+    Higher correlation means closer alignment with educator judgments, rather than higher question quality.
+  annotation_process: Three educators rated the generated questions on every criterion, and their scores were averaged
+    to form the human reference. In MIRROR, two LLMs alternately revised their ratings using the other model's listed
+    strengths and flaws until their scores were identical for two consecutive iterations.
+  results: 'GPT-4 was the best-performing model: with MIRROR, its correlations with educator ratings for grammaticality,
+    appropriateness, relevance, novelty and complexity were 0.62, 0.48, 0.51, 0.42 and 0.38 on EduProbe. On SciQ,
+    the corresponding correlations were 0.65, 0.44, 0.55, 0.44 and 0.34.'
+  limitations: The experiments focused on short and medium-length contexts.
+  sources:
+  - https://arxiv.org/abs/2410.12893
+  extracted: '2026-12-23'
+signals:
+  citations: 13
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b285eca672, r_c3b1d13351]
   extracted: '2026-12-23'

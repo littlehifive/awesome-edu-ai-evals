@@ -43,6 +43,48 @@ facets:
   modality:
   - text
   size: 9 criteria; 77 released PISA items in 16 units; 12 submitted runs, 60 items rated by the expert
+card:
+  task: Generate a PISA-style reading passage for 15-year-olds and 3 to 5 multiple-choice questions, each with four
+    options, one correct answer, a cognitive-process label, estimated difficulty and an answer explanation.
+  items_built: The framework was developed with the OECD using its 2018 reading framework to assess generated passages,
+    individual questions and whole question sets. Its reference collection contains 77 released PISA items from
+    2000, 2015 and 2018, including 43 multiple-choice and 34 open-ended items, restricted to questions answerable
+    from text alone.
+  example: '"After reading the three sources, what do you think caused the disappearance of the large trees on Rapa
+    Nui? Provide specific information from the sources to support your answer."'
+  scoring: Human and LLM judges apply shared criteria to passages, questions and question sets; human scores are
+    normalized to 0-100 and averaged over 20 submitted items per system. Separate automatic analyses measure diversity,
+    average passage readability, self-estimated difficulty and the best surface-cue solver's accuracy minus the
+    25% chance baseline.
+  judge: One OECD expert, Prometheus-2 7B and Gemma-3-27B-IT assign rubric scores, with a separate round-robin experiment
+    using generating models as judges.
+  scale: Criterion-specific rubric maxima include 5 for question quality, 3 for alignment, answerability, non-guessability
+    and distractor quality, 1 for cognitive-process correctness and 2 for difficulty correctness; reported human
+    scores are normalized to 0-100.
+  validation: Across eight criterion means, Gemma 3 correlated with the OECD expert at Pearson r = 0.49 and Spearman
+    ρ = 0.43; Prometheus 2 reached r = −0.05 and ρ = 0.23.
+  score_meaning: Higher rubric scores indicate better quality or closer alignment with the reading framework, while
+    lower guessability means fewer answers can be recovered from surface cues; a guessability score of 0.25 means
+    the best cue-based solver scores 25 percentage points above chance. Higher Distinct-n and lower Self-BLEU or
+    cosine similarity indicate greater diversity, while higher Flesch Reading Ease indicates easier text.
+  annotation_process: The OECD expert evaluated anonymized submissions identified as System 1, System 2 and System
+    3, with metadata revealing the generator or prompt variant removed. The expert assessed question wording, content,
+    alignment and declared labels at item level, and the balance of the question set at test-form level.
+  results: Mistral-Small-24B-Instruct-2501 received the highest overall human score, 79.6 out of 100, followed by
+    Claude Opus 4.6 at 76.5 and Qwen3-32B at 75.4.
+  limitations: The authors identify weak agreement and systematic overrating by LLM judges as requiring calibration,
+    and caution that readability measures calibrated on US English should be interpreted relatively.
+  sources:
+  - https://ceur-ws.org/Vol-4283/paper97.pdf
+  - https://github.com/eloquent-lab/eloquent-lab.github.io
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ab3e1a869d

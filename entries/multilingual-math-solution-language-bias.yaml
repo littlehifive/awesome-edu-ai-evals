@@ -29,6 +29,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 628 exercises in each of 3 languages
+card:
+  task: Write a step-by-step explanation of how to solve each math exercise in the language of the prompt.
+  items_built: The authors used ChatGPT-4o in a manual, iterative process to create 628 English exercises across
+    five topic areas, guided by German curriculum topics and learning objectives, then manually reviewed and revised
+    or removed unclear, repetitive or misaligned items. GPT-4o-mini translated the exercises into German and Arabic,
+    and all translations were manually audited and edited for semantic and linguistic consistency.
+  example: A triangle has sides 7, 24, and 25 cm. Prove it is a right triangle.
+  scoring: Judges compare the same model's English, German and Arabic solutions to each exercise using nine educational
+    criteria, rank them and provide short justifications. A language wins when at least two judges place it first;
+    otherwise the outcome is TIE, and results are reported as counts of best, middle and worst placements by language
+    and model.
+  judge: Three LLM judges are drawn from GPT-4o-mini, Gemini 2.5 Flash, Qwen-plus and Claude 3.5 Haiku, excluding
+    the model whose solutions are being evaluated.
+  scale: Per-judge ranks from 1 to 3; aggregate counts of best, middle and worst placements and ties.
+  validation: ''
+  score_meaning: Rank 1 means best, rank 2 means middle and rank 3 means worst relative to the other language versions,
+    rather than an absolute level of quality. More first-place finishes indicate a stronger language preference
+    in the evaluations, not higher performance against other solver models.
+  annotation_process: Each set of three language versions was presented in randomized order to each of the three
+    judges. Before judging, a script used GPT-4o-mini to extract relevant mathematical terms for each exercise.
+  results: 'English received the most best placements for every solver: 493 for GPT-4o-mini, 233 for Gemini 2.5
+    Flash and 254 for Qwen-plus. Arabic received the most worst placements for GPT-4o-mini and Qwen-plus, while
+    German received the most for Gemini 2.5 Flash.'
+  limitations: The authors note that the full experiment was not repeated under fixed conditions and that language-specific
+    differences in phrasing and explanation length could influence judges' perceptions of educational quality even
+    when solutions were correct.
+  sources:
+  - https://arxiv.org/abs/2509.17701
+  - https://github.com/iug-htw/solution_evaluator
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1bcb4b2649]
   extracted: "2026-12-23"

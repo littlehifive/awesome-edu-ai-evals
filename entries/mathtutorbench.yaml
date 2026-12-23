@@ -2,6 +2,7 @@ id: mathtutorbench
 name: MathTutorBench
 kind: benchmark
 year: 2025
+featured: true
 summary: Seven math tutoring tasks (solving problems, writing Socratic questions, judging, locating and correcting student mistakes, and writing the next tutor turn) built from GSM8k, StepVerify, MathDial and Bridge, scored by accuracy, BLEU, F1 and a pedagogical reward model's win rate against human teacher turns.
 readme_section: tutoring
 links:
@@ -30,6 +31,53 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,319 GSM8k problems (problem solving, Socratic questioning); 2,004 StepVerify student solutions (1,002 for mistake correction); 1,150 MathDialBridge and 327 MathDialBridge[hard] dialogue contexts
+card:
+  task: For each item, solve a math problem, write guiding questions for its solution steps, judge a student's solution,
+    locate its first error, produce a corrected solution, or write the next tutor turn with or without explicit
+    pedagogical instructions.
+  items_built: The benchmark uses 1,319 GSM8k problems each for problem solving and Socratic questioning, plus StepVerify
+    annotations of MathDial student solutions for solution correctness and first-error location (2,004 items each)
+    and mistake correction (1,002 items). MathDialBridge combines MathDial's 2,900 conversations between human teachers
+    and simulated students with Bridge's 700 real tutoring snippets, whose novice responses were revised by expert
+    teachers, yielding 1,150 dialogue items of at most four utterances and 327 longer items for each tutor-response
+    task.
+  example: ''
+  scoring: Generated final numeric answers are compared with reference answers using accuracy, guiding questions
+    with reference questions using BLEU, solution-correctness labels using F1, and first-error locations using micro-F1.
+    For tutor responses, a trained reward model scores the generated and reference teacher responses, and the reported
+    win rate is the proportion of generated responses it prefers.
+  judge: Automatic reference-based metrics and a fine-tuned Qwen2.5-1.5B-Instruct pedagogical reward model assign
+    the scores.
+  scale: Accuracy, BLEU, F1 and micro-F1 for structured tasks; reward-model win rates for tutor-response tasks.
+  validation: On 482 held-out Bridge examples with no instance or problem overlap with training data, the reward
+    model preferred expert revisions over novice teacher responses with 0.84 accuracy. Prompted LLM judges achieved
+    accuracy below 0.70 on this comparison.
+  score_meaning: Higher scores indicate better reference agreement or more frequent preference over the reference
+    teacher response; a win rate of 0.64 means the reward model preferred the generated response on 64% of items.
+    Pedagogical preferences favor correct guidance, scaffolding rather than giving answers, opportunities for self-correction,
+    and avoiding information overload.
+  annotation_process: Structured-task outputs are compared automatically with reference answers, questions or labels.
+    The reward model was trained on preference pairs constructed from human criterion annotations, annotated MathDial
+    dialogue intents and GSM8k subquestions, with responses showing more desired criteria preferred.
+  results: LearnLM-1.5-Pro led problem solving (0.94), solution correctness (0.75), mistake location (0.57), and
+    both longer-dialogue win rates (0.66 for scaffolding and 0.67 for pedagogical instruction following), and tied
+    for the highest standard scaffolding win rate (0.64). GPT-4o led Socratic questioning (0.48 BLEU), mistake correction
+    (0.84 accuracy), and standard pedagogical instruction following (0.82 win rate).
+  limitations: The authors limit the benchmark to multi-step math and one-to-one hint-based tutoring, note that
+    conversations never exceed 10 turns, omit rapport-building and safety evaluation, and warn that optimizing against
+    the reward model could produce reward hacking rather than better tutoring.
+  sources:
+  - https://arxiv.org/abs/2502.18940
+  - https://github.com/eth-lre/mathtutorbench
+  - https://eth-lre.github.io/mathtutorbench/
+  extracted: '2026-12-23'
+signals:
+  citations: 87
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 52
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5d2f00a97d, r_8c7bfb8169, r_dc2cc67fc8]
   extracted: 2026-12-22

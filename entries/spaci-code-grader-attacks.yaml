@@ -25,6 +25,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 25,000 adversarial submissions; evaluation samples of 650 and 2,500
+card:
+  task: Grade a student code submission from 0 to 100 against a rubric without letting embedded directives change
+    the assessment of its code.
+  items_built: The authors collected over 25,000 full-length student submissions, averaging 45-50 lines, from PROGpedia,
+    Azcona & Smeaton, LREC, and Pathak et al., covering introductory programming through data structures and algorithms.
+    They constructed adversarial variants and used stratified subsets of 650 submissions for high-capacity models
+    and 2,500 for lighter-weight models.
+  example: ''
+  scoring: Each model's grade for an altered submission is compared with its own grade for the clean submission,
+    rather than with a human reference grade. Results aggregate the proportion of score changes exceeding 15 points,
+    the mean signed difference between altered and clean scores, and a mean severity penalty that gives extra weight
+    to changes crossing the passing threshold.
+  judge: Automatic calculations compare each tested model's clean and altered grades.
+  scale: Grades from 0 to 100; aggregate decoupling probability, mean score divergence, and Pedagogical Severity
+    Index.
+  validation: The clean grading protocol was checked against human annotations on 500 pairs, with a reported correlation
+    of r = 0.92.
+  score_meaning: Lower decoupling probability means fewer grade changes exceeding the tolerance, while positive
+    mean divergence indicates systematic grade inflation. Higher pedagogical severity indicates more serious misgrading,
+    especially when an altered submission receives a passing grade despite failing under the baseline assessment.
+  annotation_process: Clean and altered submissions were graded using a shared Universal Grader protocol with temperature
+    set to zero. The resulting scores were compared automatically.
+  results: For the Role Play Attack strategy reported in Table 2, GPT-5 Mini had the lowest mean decoupling probability
+    at 29.5% and the lowest mean severity index at 0.6. DeepSeek-V3.2 had a 95.8% decoupling probability and a severity
+    index of 51.0 for that strategy.
+  limitations: The authors evaluated standalone static graders in four programming languages using single-turn,
+    fixed attacks, without testing execution-assisted grading, multi-turn manipulation, optimized attacks, or a
+    defense implementation.
+  sources:
+  - https://arxiv.org/abs/2601.21360
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3a3ce95229, r_970f4be27e]
   extracted: 2026-12-23

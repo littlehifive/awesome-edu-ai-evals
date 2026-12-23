@@ -30,6 +30,45 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: 104 recordings, 2,255 audio-question-answer pairs
+card:
+  task: Listen to a piano exercise recording and answer a question about its performance quality with textual feedback
+    or an integer rating from 1 to 6.
+  items_built: Students from the NeuroPiano Academy recorded short exercises including scales, stepwise chords and
+    third dyads, and teachers answered 12 rubric-based questions about each performance. Japanese annotations were
+    translated into English using DeepL and manually corrected, and half the dataset was reserved for evaluation.
+  example: '"How would you rate the consistency of the tempo on a scale of 1 to 6?"'
+  scoring: Generated feedback is compared with teachers' responses using BLEU averaged over BLEU1 through BLEU4,
+    SPICE, BERT-Score and cosine similarity between five-class sentiment vectors; numerical predictions are compared
+    with teachers' ratings using mean absolute error, alongside the proportion producing a numerical rating. Results
+    are reported as means and standard deviations over three evaluation iterations.
+  judge: Automatic metrics compare outputs with teachers' references, while 20 music students and teachers rate
+    response quality in a separate human evaluation.
+  scale: Predicted ratings from 1 to 6; MAE, prompt following rate, BLEU, SPICE, BERT-Score and sentiment similarity;
+    human response-quality ratings on a 4-point scale.
+  validation: ''
+  score_meaning: Lower MAE means closer agreement with teachers' numerical ratings, while higher text-similarity
+    scores mean closer agreement with their feedback and higher prompt following rate means more answers contain
+    a numerical rating. Human ratings assess relevance to the question and alignment with the recorded performance.
+  annotation_process: NeuroPiano Academy teachers supplied written feedback and numerical ratings, with some recordings
+    rated by multiple teachers. Automatic evaluation compares model outputs with these references; LTU and MU-LLaMa
+    were allowed up to five attempts to return a numerical rating. The separate human evaluation used 250 randomly
+    sampled NeuroPiano questions about feedback and practice suggestions.
+  results: LLaQo achieved MAE 0.97 ± 0.10, prompt following rate 0.99 ± 0.02 and sentiment similarity 0.52 ± 0.08.
+    Human evaluators rated its practice suggestions significantly higher than those of both LTU and MU-LLaMa.
+  limitations: The authors note that traditional text metrics may be poorly suited to the wide range of valid teacher
+    feedback, and similar BERT-Score results across models may reflect responses staying on topic.
+  sources:
+  - https://arxiv.org/abs/2409.08795
+  - https://huggingface.co/datasets/anusfoil/NeuroPiano-data
+  - https://github.com/anusfoil/LLaQo
+  extracted: '2026-12-23'
+signals:
+  citations: 25
+  citations_source: OpenAlex
+  hf_downloads: 233
+  github_stars: 117
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_23a8d62713]
   extracted: 2026-12-23

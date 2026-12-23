@@ -42,6 +42,48 @@ facets:
   modality:
   - text
   size: 150 chapters (25 per subject), 1,640 questions
+card:
+  task: Generate a question that helps a learner understand a textbook section, using that section and the preceding
+    chapter content.
+  items_built: The released dataset contains 25 sequential chapters each from OpenStax chemistry, economics, microbiology,
+    psychology, sociology and US history textbooks, with the first 20 chapters per subject used for training and
+    the last five for testing. The authors extracted chapter content and review questions, used gpt-4o-mini to segment
+    content, classify questions by Bloom's taxonomy and map them to sections, and manually annotated the first 2-5
+    sections of one sample per subject as segmentation examples.
+  example: ''
+  scoring: An answer generator supplies answers to the generated questions, and a simulated learner takes the chapter
+    exam using only those question-answer pairs; an evaluator scores its responses against reference answers where
+    available or its own knowledge otherwise. Individual question utility is estimated through repeated simulations
+    using only that question-answer pair and using all pairs except that pair, averaging the two resulting scores.
+  judge: gpt-4o-mini is both the simulated learner and the evaluator, and also assigns saliency ratings.
+  scale: Simulated end-of-chapter exam score; individual question utility; saliency from 1 to 5; expected information
+    gain from changes in token-distribution entropy.
+  validation: ''
+  score_meaning: Higher exam scores indicate that the generated question-answer pairs better support the simulated
+    learner on the chapter exam, rather than demonstrating gains in human learning. Saliency 1 means the question
+    is unrelated to the content read so far and contributes minimally to understanding, while 5 means strong relevance
+    and essential support for understanding the current section.
+  annotation_process: Exam responses are graded automatically against available reference answers or the evaluator's
+    own knowledge. Expected information gain is calculated from the change in the model's token-distribution entropy
+    before and after conditioning on the first token of the correct answer.
+  results: QUEST-trained gpt-4o-mini achieved the highest simulated exam performance across the five subjects evaluated
+    in the paper, with an average improvement of approximately 20%. In the comparison of training selection criteria,
+    its exam scores were 0.76 for microbiology, 0.46 for chemistry, 0.58 for economics, 0.65 for sociology and 0.31
+    for US history.
+  limitations: Budget constraints limited generation and rejection-sampling experiments to one question per section,
+    and the authors caution that utility depends on the exam's educational priorities and should not be used directly
+    to judge students' classroom questions.
+  sources:
+  - https://arxiv.org/abs/2502.17383
+  - https://github.com/usc-isi-i2/quest
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a8159e1fdd

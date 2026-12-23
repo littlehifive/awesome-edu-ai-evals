@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,268 word problems, 1,903 visuals (1,268 formal, 635 intuitive); 257-instance visual-language test set
+card:
+  task: Generate a structured visual-language representation or a teaching image that depicts the quantities and
+    mathematical relationships in a given math word problem.
+  items_built: The authors selected 1,268 ASDiv problems, covering 94.4% of its Grade 1-3 problems, and manually
+    wrote 30 visual-language examples to prompt o1-mini to generate the remaining representations. Two researchers
+    checked each representation against its problem, and the authors collected SVG icons to render 1,903 visuals
+    in Formal and Intuitive styles.
+  example: '"4 birds are sitting on a branch. 1 flies away. How many birds are left on the branch?"'
+  scoring: Generated visual language is compared automatically with the annotated reference using exact agreement
+    on operations and entity quantities and tree edit distance, with results averaged over 257 instances per method.
+    Generated images receive ratings on Accuracy, Completeness, Clarity and Cognitive Load Optimization, averaged
+    across the two researchers and evaluated visuals.
+  judge: Automatic reference comparison scores visual language, and two researchers rate generated images.
+  scale: Logic Match Ratio as a percentage and mean tree edit distance; image ratings from 1 to 5 on four criteria.
+  validation: ''
+  score_meaning: A higher Logic Match Ratio means more representations exactly reproduce the reference operations
+    and quantities, while a lower edit distance means fewer tree edits are needed to match the reference. Higher
+    image ratings indicate more accurate quantities, more complete information needed to solve the problem, clearer
+    presentation and fewer distracting or redundant details.
+  annotation_process: The two researchers independently rated each image, initially evaluating 48 visuals per method,
+    split equally between Formal and Intuitive designs. An expanded evaluation of the best-performing methods used
+    another 144 visuals per method, with 72 in each style.
+  results: With the solution expression provided, o3-mini achieved a 96.89% Logic Match Ratio and a mean tree edit
+    distance of 2.82.
+  limitations: The authors state that the predefined visual language limits generation flexibility.
+  sources:
+  - https://aclanthology.org/2025.findings-acl.586/
+  - https://huggingface.co/datasets/junling24/Math2Visual-Generating_Pedagogically_Meaningful_Visuals_for_Math_Word_Problems
+  - https://github.com/eth-lre/math2visual
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: 118
+  github_stars: 16
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_70329f6948, r_284d3b5b91]
   extracted: 2026-12-23

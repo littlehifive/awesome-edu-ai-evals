@@ -24,6 +24,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 190,000 Python and 168,000 C++ submissions; 200 expert-graded submissions
+card:
+  task: Grade a C++ or Python programming submission as correct or incorrect, or assign it a partial-credit mark
+    from 1 to 5.
+  items_built: The dataset contains submissions to Codeforces competitive-programming problems, with correctness
+    labels determined by test cases. Two experts graded 200 randomly selected submissions from 10 problems for the
+    partial-credit evaluation.
+  example: ''
+  scoring: Predicted correctness labels are compared with test-case labels using accuracy and F1. Predicted partial-credit
+    marks are compared with expert marks using correlation and mean squared error.
+  judge: Test-case outcomes supply the correctness references, and two experts supply the partial-credit references.
+  scale: Correct or incorrect, evaluated with accuracy and F1; partial-credit marks from 1 to 5, evaluated with
+    correlation and mean squared error.
+  validation: ''
+  score_meaning: Higher accuracy and F1 mean better agreement with test-case correctness labels. Higher correlation
+    means closer tracking of expert marks, while lower mean squared error means smaller numerical differences from
+    those marks.
+  annotation_process: Correctness labels were assigned from test-case outcomes. Two experts assigned partial-credit
+    marks to the randomly selected submissions.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/peter-nagy1/Deep-Grader
+  - https://ontariotechu.scholaris.ca/bitstreams/aa93e9c7-ca75-4635-8a38-404959751aa0/download
+  - https://doi.org/10.1109/dsaa60987.2023.10302571
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fa444d706b]
   extracted: '2026-12-23'

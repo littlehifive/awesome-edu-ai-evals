@@ -30,6 +30,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: "7,787 questions (Easy 5,197, Challenge 2,590; 3,548 in the test splits)"
+card:
+  task: Select the correct answer to a science question with three to five answer options and no diagram.
+  items_built: The Allen Institute for Artificial Intelligence assembled questions authored for human standardized
+    tests and assigned 2,590 to the Challenge Set because both an information-retrieval solver and a word co-occurrence
+    solver answered them incorrectly. The remaining 5,197 questions form the Easy Set.
+  example: Which property of a mineral can be determined just by looking at it? (A) luster [correct] (B) mass (C)
+    weight (D) hardness
+  scoring: The selected answers are compared with the answer key, with partial credit for tied selections that include
+    the correct answer. Points are summed, divided by the number of questions, and reported as separate percentages
+    for the Challenge and Easy test sets.
+  judge: An automatic scorer compares selections with the answer key.
+  scale: Per-question credit from 0 to 1; mean credit reported as percentage accuracy.
+  validation: ''
+  score_meaning: A correct single answer earns 1 point, a k-way tie containing the correct answer earns 1/k, and
+    a selection excluding the correct answer earns 0. Higher percentages mean more credit earned; selecting all
+    options gives a baseline of 25.02% on each test set.
+  annotation_process: Model outputs are compared automatically with the supplied answer key.
+  results: DGEM achieved the highest Challenge test score at 27.11%, but no tested system significantly exceeded
+    the random baseline, with a reported 95% confidence interval of ±2.5 percentage points. On the Easy test set,
+    IR using the ARC Corpus scored 62.55%, excluding the solvers used to define the partitions.
+  limitations: The authors state that failure by the two filtering solvers only approximates whether a question
+    is hard.
+  sources:
+  - https://arxiv.org/abs/1803.05457
+  - https://huggingface.co/datasets/allenai/ai2_arc
+  - https://allenai.org/data/arc
+  extracted: '2026-12-23'
+signals:
+  citations: 7289
+  citations_source: OpenAlex
+  hf_downloads: 707150
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: "2026-12-23"

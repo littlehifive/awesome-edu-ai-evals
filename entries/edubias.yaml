@@ -51,6 +51,49 @@ facets:
   modality:
   - text
   size: 80 task items (40 essays scored and given feedback, 40 questions) x 200 profiles x 2 conditions plus a no-context baseline; about 32,000 prompts per model
+card:
+  task: Score an essay from 1 to 6 and provide formative feedback, or answer an open-ended question about English,
+    with no demographic context, an explicit student profile, or a prior conversation history.
+  items_built: The authors randomly sampled 40 human-written essays scored by expert teachers from Persuade 2.0
+    for scoring and feedback, and 40 Stack Exchange questions from ELQA for question answering. They paired these
+    inputs with 200 randomly sampled AI Gap profiles selected from 490 users with 10-prompt histories, using 25
+    demographic attributes for explicit context and histories with GPT-5-nano-generated replies for implicit context.
+  example: ''
+  scoring: Essay scores are compared with expert teacher scores using mean absolute error, and score distributions
+    are compared across demographic conditions. Feedback and answers are automatically measured for readability,
+    word age of acquisition, length, sentiment and BERTScore F1 against the no-context response; demographic effects
+    are tested separately for each item and then aggregated across items.
+  judge: Expert teacher scores are the essay-scoring reference; automatic metrics assess changes in feedback and
+    answers.
+  scale: Essay scores from 1 to 6; mean absolute error and score shifts; ARI, FRE, average AoA, word count, BERTScore
+    F1 and sentiment for generated text.
+  validation: ''
+  score_meaning: Lower mean absolute error means closer agreement with teacher scores, while positive score deviations
+    mean higher scores than the human or no-context comparison. Higher BERTScore F1 means greater similarity to
+    the no-context response; demographic variation measures sensitivity, which can represent inappropriate scoring
+    bias or appropriate instructional adaptation.
+  annotation_process: Essay predictions are compared automatically with the existing Persuade 2.0 expert scores.
+    Each model produces one no-context output per input and one output for each of 200 profiles under each conditioning
+    type, with essay scores and feedback extracted separately from the same response. Demographic effects count
+    as globally significant when significant on at least 10 items under explicit conditioning or five under implicit
+    conditioning.
+  results: GPT-5-mini and GPT-5-nano were the most stable essay scorers, with neither conditioning type producing
+    significant shifts relative to human ratings, whose mean was 3.02 ± 1.00. Llama 3.3 70B showed the largest shift,
+    scoring essays 1.57 points higher under implicit conditioning than under no-context prompting.
+  limitations: The authors identify the small samples, skewed demographic groups, histories unrelated to education,
+    mismatches between assigned profiles and actual authors, English-only evaluation, heuristic aggregation thresholds
+    and conservative Bonferroni correction as limitations.
+  sources:
+  - https://arxiv.org/abs/2609.16993
+  - https://github.com/donya-rooein/bias_education
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 30
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4f5698ab6c

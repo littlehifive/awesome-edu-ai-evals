@@ -24,6 +24,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 23 criteria across three material types
+card:
+  task: Assign Yes or No judgments to the pedagogical quality criteria for a lesson plan, storybook or foundational-literacy
+    textbook.
+  items_built: Fab AI developed the rubrics from existing evaluation frameworks through iterative testing with LLMs
+    and education specialists. Validation used existing educational resources comprising 38 lesson plans, 40 storybooks
+    and 21 textbooks, drawn from an open-resource collection assembled by scraping 32 websites.
+  example: ''
+  scoring: The LLM's binary judgments are compared with human scores, with agreement reported as a percentage.
+  judge: Human raters provide the reference scores.
+  scale: Binary Yes/No judgments per criterion; percentage agreement with human scores.
+  validation: Human-LLM agreement was 87% for storybooks and 75% for textbooks.
+  score_meaning: Each Yes/No judgment records whether a material meets a quality check, using specified fail conditions.
+    Higher agreement means the LLM reproduces more human judgments, rather than indicating that the materials are
+    higher quality.
+  annotation_process: For the scaled evaluation of 888 Sierra Leone literacy and numeracy lesson plans for Grades
+    1-4, Gemini 2.5 Pro, Claude Sonnet 4 and GPT-5 each completed five runs to assess response stability.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/fab-inc/llm-evaluations
+  - https://content-curation-report.netlify.app/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c12ff7a404]
   extracted: 2026-12-23

@@ -25,6 +25,52 @@ facets:
   rated_responses: false
   modality: [text]
   size: 110,050 (context, question) pairs; 3,600 crowd-labeled for question type
+card:
+  task: Generate a probing Socratic question for an opinion passage, using a specified question type when one is
+    supplied.
+  items_built: The authors extracted questions from Reddit's r/changemyview with regular expressions and paired
+    them with earlier paragraphs using sentence similarity, retaining 110,050 English pairs above a manually inspected
+    threshold of 0.55. They sampled 3,600 pairs for crowd labeling across six question categories, trained a classifier
+    to label the full dataset, and split Socratic-labeled pairs into training, validation and test sets in an 80/10/10
+    ratio.
+  example: '"I believe that eating meat is ethically wrong. Since we can easily substitute meat with vegan food
+    without much nutritional complications, we have no logical reasons to continue eating living animals. We should
+    stop killing these animals."'
+  scoring: Generated questions are compared with Reddit reference questions using BLEU-1, BLEU-4, METEOR, ROUGE-L,
+    BERTScore F1 and BLEURT. Human evaluation reports fluency, relevance and answerability ratings, plus the distribution
+    of majority-vote choices of the question workers would most likely ask among three model outputs and the reference.
+  judge: Automatic metrics include BLEURT-20 and BERTScore with deberta-xlarge-mnli; human judges are United States
+    MTurk workers.
+  scale: Fluency and relevance use 1-5 ratings; answerability uses 0/1; question preference uses majority-vote selection
+    shares, alongside reference-based automatic metrics.
+  validation: Question-type annotators reached majority agreement on 3,169 of 3,600 pairs, with Fleiss' kappa of
+    0.725. In the human question-selection study, only two of 250 questions were judged unacceptable for the supplied
+    context and question type.
+  score_meaning: Fluency and relevance range from 1, "Very bad," to 5, "Very good," while answerability is 0 when
+    the answer is absent from the passage and 1 when present. Higher similarity and preference scores indicate closer
+    reference matches and more frequently chosen questions respectively; lower answerability fits the aim of prompting
+    reflection rather than retrieving an answer.
+  annotation_process: Workers received question-type learning materials and had to score at least 80% on a qualification
+    test; three independent workers labeled each sampled pair, with majority agreement used for the labels. Three
+    independent workers also made each question-preference selection, and three rated questions from the best and
+    worst models for fluency, relevance and answerability.
+  results: The best reported BLEU-4 was 0.018 and the best ROUGE-L was 0.211; all question-type-prompted models
+    significantly outperformed their corresponding unprompted baselines on automatic metrics. Human preferences
+    varied by question type, and Reddit reference questions were not always preferred.
+  limitations: The authors note that type-sensitive generation assumes a supplied question type, evaluation covers
+    single turns rather than changes in beliefs or perspectives, and the dataset relies on English and readily available
+    pretrained models.
+  sources:
+  - https://aclanthology.org/2023.eacl-main.12/
+  - https://github.com/NUS-IDS/eacl23_soqg
+  extracted: '2026-12-23'
+signals:
+  citations: 38
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 17
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_66c3881f7a]
   extracted: '2026-12-23'

@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 7,370 problems per language (22,110 lines across three languages)
+card:
+  task: Complete a math word problem in English, Sinhala or Tamil from its opening words.
+  items_built: The authors extended Liyanage and Ranathunga's dataset with similar questions from Dolphin18K and
+    allArith, omitting duplicates, and mathematics tutors translated the English questions into Sinhala and Tamil
+    while retaining sentence counts and structure where possible. Three bilingual mathematics-proficient undergraduates
+    per language pair each assessed 200 translations against the English originals using Direct Assessment.
+  example: The sum of two numbers is 56, their difference is 22, Find the larger number.
+  scoring: Generated problems are compared with reference problems using BLEU-1, ROUGE-1 and ROUGE-2, with BLEU-1
+    used for the main analysis. Human evaluation reports average time to edit batches of 10 problems and percentages
+    of problems with co-reference, unit, spelling, grammar or mathematical-constraint errors.
+  judge: Automatic text-overlap metrics and five university students proficient in English and Sinhala assess the
+    outputs.
+  scale: BLEU-1, ROUGE-1 and ROUGE-2 scores; mean editing time in minutes per 10 problems; error percentages.
+  validation: ''
+  score_meaning: Higher text-overlap scores indicate closer agreement with reference wording, while lower editing
+    times and error percentages indicate less correction work. Mathematical-constraint errors mean that the numerical
+    values do not lead to a meaningful mathematical equation.
+  annotation_process: The five students received 20 generated problems, comprising 10 simple and 10 algebraic problems,
+    from both mBART and mT5 for English and Sinhala, and recorded the time taken to correct each problem. They then
+    received a list of the five error types and marked the errors they found, allowing multiple error types per
+    problem.
+  results: With 80% training data and quarter-length seeds on the extended dataset, T5 had the highest English simple-problem
+    BLEU-1 score at 67.82, while mBART led English algebraic generation at 67.06. mBART led both categories in Tamil,
+    scoring 65.85 for simple and 52.68 for algebraic problems, and Sinhala, scoring 65.44 and 45.46 respectively.
+  limitations: The authors did not specifically enforce mathematical constraints, and human evaluation found a noticeable
+    number of constraint-related errors in generated problems.
+  sources:
+  - https://aclanthology.org/2022.inlg-main.12/
+  - https://huggingface.co/datasets/NLPC-UOM/MWP_Dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: 76
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_521ed21667]
   extracted: '2026-12-23'

@@ -41,6 +41,46 @@ facets:
   modality:
   - text
   size: 36 test tasks (360 gold gaps), with expert labels on system-proposed gaps
+card:
+  task: Select words to remove from a text passage to create an open cloze test for learners of English at CEFR
+    B2 level.
+  items_built: The released test split contains 36 expertly created FCE tasks with 6,621 tokens and 360 gaps, drawn
+    from a Cambridge University Press & Assessment collection whose tasks underwent extensive quality control and
+    pretesting. Each passage has at most 300 tokens, 8 to 16 gaps and 1 to 7 accepted answers per gap; complete
+    input texts were reconstructed by filling each gap with its first accepted answer.
+  example: ''
+  scoring: Predicted gap positions are matched strictly against the original gap positions to calculate precision,
+    recall and F1; when each passage receives the original number of gaps, all three metrics are equal. Human evaluation
+    reports the percentage of proposed gaps judged good, separately for each expert.
+  judge: Automatic matching uses the original gap positions; human judges are three volunteer test experts from
+    Cambridge University Press & Assessment.
+  scale: Automatic precision, recall and F1 as percentages; per-gap Good or Bad judgments, reported as percentage
+    Good.
+  validation: Experts agreed on 75.93% of Good/Bad judgments, with Randolph's free-marginal kappa of 0.52. Average
+    correlations between passage-level human and automatic scores were Pearson's r = 0.0558 and Spearman's rho =
+    0.1474.
+  score_meaning: Higher automatic scores mean closer agreement with the original gap choices, rather than greater
+    acceptance of alternative valid gaps. Good means a gap is appropriate and expected to assess learners effectively;
+    Bad covers problems such as close spacing, too many possible answers, repetition, dependence on another gap
+    or inappropriate difficulty.
+  annotation_process: Each of the three experts labeled all 360 proposed gaps in the system output as good or bad.
+    They supplied a reason for each judgment and could add comments; annotations were retained in a separate file
+    for each expert.
+  results: The extended multi-objective ELECTRA model achieved 53.89% automatic accuracy on the test set. The three
+    experts judged 82.50%, 75.83% and 77.50% of its proposed gaps good.
+  limitations: Strict matching underestimates acceptable alternative gaps, and the generated tests retain structural
+    problems including gaps that are too close together and gaps with inappropriate difficulty.
+  sources:
+  - https://arxiv.org/abs/2204.07237
+  - https://github.com/CambridgeALTA/fce-cep-oc
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_688715c1e1

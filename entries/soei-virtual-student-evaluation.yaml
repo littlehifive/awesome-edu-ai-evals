@@ -24,6 +24,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4 primary and 15 secondary criteria; 1,051 comprehension items (BCUAE), 120 human-rated and 12,232 GPT-4-rated responses
+card:
+  task: Respond to instructional questions and teacher dialogue as a junior-high student expressing one assigned
+    Big Five personality trait.
+  items_built: Evaluation tasks specify course content, instructional phase, question type, linguistic constraints
+    and one target personality trait, producing 120 human-scored samples and 12,232 GPT-4-rated samples. Live evaluation
+    added 50 sessions with 10 pre-service teachers, five with classroom teaching experience and five without, yielding
+    1,288 dialogue turns.
+  example: ''
+  scoring: Human evaluators judge whether responses plausibly embody students, using real student responses as controls,
+    and their scores are averaged; GPT-4 separately applies interview-derived behavioral criteria, with results
+    reported by personality, instructional phase and question type. Reference-free text measures supplement these
+    judgments, while dialogue personality identification is scored by whether the assigned trait appears among GPT-4's
+    top one, two or three predictions.
+  judge: Ten human evaluators and GPT-4 assign behavioral ratings; automatic calculations provide reference-free
+    text measures.
+  scale: Human recognition probabilities and GPT-4 rating percentages; text length, type-token ratio, inverse perplexity
+    and sentiment polarity; Top-1, Top-2 and Top-3 personality identification accuracy.
+  validation: Human inter-rater agreement was Fleiss's kappa = 0.6917, and human-GPT-4 agreement was Fleiss's kappa
+    = 0.6806. The two-level qualitative coding used to develop the scoring criteria achieved reliability of 0.876.
+  score_meaning: Higher human recognition probabilities indicate that responses are more often accepted as student-like.
+    Higher personality identification accuracy means that the assigned trait is more often included among GPT-4's
+    highest-ranked predictions.
+  annotation_process: Each human-scored sample underwent a questionnaire, think-aloud protocol and semi-structured
+    interview. Two trained evaluators used ATLAS.ti to code real student responses into four primary and 15 secondary
+    criteria, which were incorporated into GPT-4's step-by-step scoring prompts. For interaction analysis, GPT-4
+    generated initial behavioral labels and human reviewers refined them.
+  results: Fine-tuned InternVL achieved the highest personality-level GPT-4 score at 78.24%; the real-student baseline
+    received an average human score of 0.951. Across the live dialogue turns, personality identification accuracy
+    was 44.2% Top-1, 65.5% Top-2 and 83.4% Top-3.
+  limitations: The authors identify weak low-conscientiousness modeling, hallucinations and safety-filter constraints,
+    uneven gains across question types, cross-lingual mismatch, type-token ratio inflation on short texts and keyword-sensitive
+    sentiment analysis as limitations.
+  sources:
+  - https://arxiv.org/abs/2410.15701
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_66a9bdd3a5]
   extracted: 2026-12-23

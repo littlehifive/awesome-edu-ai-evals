@@ -41,6 +41,45 @@ facets:
   modality:
   - text
   size: 105,553 comment-reply pairs from 7,522 videos; evaluation subset of 440 labeled comments, 220 of them questions with rated creator and model answers
+card:
+  task: Answer a viewer's follow-up question about a programming video tutorial using the tutorial as context.
+  items_built: The authors used 55 Java and 78 Python topics from W3Schools as YouTube search seeds, retained English
+    videos with transcripts, and paired each top-level comment with the creator's first reply. They sampled 440
+    comments from 82 videos, balanced across programming languages, eleven duration buckets, and question status,
+    with at most five comments per video, and had two software developers independently label question status.
+  example: ''
+  scoring: Generated answers and creator replies are rated for correctness and completeness, with results reported
+    as percentages of the 220 answers in each category. Auxiliary language-identification and question-classification
+    predictions are compared with manual labels using accuracy, precision, recall and F1; user preferences are reported
+    as shares of reviews.
+  judge: Two programmers with MS degrees in computer science rate answer quality, a third evaluator resolves disagreements,
+    and 46 computer science students judge preference.
+  scale: Correct, partially correct or incorrect; percentage complete; preference for the generated answer, creator
+    answer or neither; auxiliary accuracy, precision, recall and F1.
+  validation: Question-status labeling achieved Cohen's kappa of 0.97, and answer evaluation reported a final Cohen's
+    kappa of 0.86. Open coding of preference rationales achieved Krippendorff's alpha of 0.93.
+  score_meaning: Higher correct and complete percentages mean more answers received those judgments, while a higher
+    preference share means students chose that response source more often. Higher auxiliary accuracy and F1 indicate
+    closer agreement with the manual labels.
+  annotation_process: The two programmers independently rated both answers to each question with the response source
+    hidden, and a third evaluator resolved disagreements. For the preference study, students recruited through a
+    departmental mailing list reviewed subsets of 173 questions whose two answers had already been judged correct
+    and complete, producing 438 reviews and free-text rationales.
+  results: The GPT-4-based VidTutorAssistant produced 98% correct answers (216/220) and 99.5% complete answers (219/220),
+    compared with 89% correct (195/220) and 90% complete (198/220) for creators. Students preferred VidTutorAssistant
+    in 66% of reviews, creators in 27%, and neither in 7%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2609.29129
+  - https://vidtutor.softengpaper.com
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5c69c9eefb

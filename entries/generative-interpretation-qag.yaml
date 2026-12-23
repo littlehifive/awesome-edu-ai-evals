@@ -25,6 +25,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: Validated on 240 QA pairs from 20 passages
+card:
+  task: Generate question-answer pairs based on a given story passage for educational use.
+  items_built: The evaluation used 20 passages from the expert-created FairytaleQA test set, with three question-answer
+    pairs per passage from each of three generation systems and the gold answers, giving 240 pairs. Education graduates
+    rated the pairs for passage relevance, question-answer matching, educational usability and grammatical correctness.
+  example: 'Q: who lived in a house called kittlerumpit ? A: a poor young widow woman .'
+  scoring: GI uses a trained question-answer generation model to calculate the probabilities of the candidate question
+    and answer tokens, given the passage and preceding tokens, and combines these into a score for the candidate
+    set. It excludes question-start tokens and, in the Skip variant, beginning-of-sequence and end-of-sequence tokens
+    rather than comparing candidates with reference answers.
+  judge: T5 and BART question-answer generation models assign GI scores.
+  scale: Probability-based GI scores; Pearson's r and Kendall's tau measure agreement with human ratings.
+  validation: GI-BART with four question-start tokens and boundary tokens excluded achieved Pearson correlations
+    of 0.64526 for passage relevance, 0.46689 for question-answer matching, 0.40834 for usability and 0.44439 for
+    readability, with an overall average of 0.49122. Human ratings had Krippendorff's alpha of 0.5900 overall and
+    0.6355 for question-answer matching.
+  score_meaning: Higher GI scores mean the trained evaluator assigns greater probability to the generated question-answer
+    pairs. Higher correlations mean closer agreement with human judgments, rather than a higher proportion of acceptable
+    pairs.
+  annotation_process: Human evaluators held bachelor's degrees in education, were recruited through a university
+    community site, and had English proficiency scores equivalent to at least 90 on TOEFL. Each evaluator rated
+    the same 240 pairs through an identical interface, received $0.34 per pair and had one week to complete the
+    work.
+  results: The strongest reported GI variant was GI-BART with four question-start tokens and boundary tokens excluded,
+    with an overall average Pearson correlation of 0.49122; the corresponding GI-T5 variant reached 0.44817.
+  limitations: The authors identify resource constraints and the human evaluation sample of 240 question-answer
+    pairs as limitations.
+  sources:
+  - https://aclanthology.org/2024.findings-eacl.145/
+  extracted: '2026-12-23'
+signals:
+  citations: 21
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_387d1beb92]
   extracted: '2026-12-23'

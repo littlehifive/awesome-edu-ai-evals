@@ -38,6 +38,44 @@ facets:
   modality:
   - text
   size: 11 linguistic features
+card:
+  task: Continue a dialogue naturally while completing a specified conversational task and matching the requested
+    language difficulty.
+  items_built: The authors sampled 900 test conversations across 300 topics from a textbook-dialogue application
+    used by students in Grades 3 to 9, keeping test topics separate from training topics. They randomly selected
+    one turn per conversation and used the dialogue before the AI response as context.
+  example: '"[CURRENT DIALOGUE TASK] 2. Ask Anna if she can ride a bike [CONTEXT] Ming: Hi Anna, can you play the
+    piano? Anna: Yes, I can."'
+  scoring: Dilaprix averages 11 linguistic features after normalizing each using corpus-based 5th and 95th percentiles,
+    clipping to 0-1 and reversing features associated with easier language; results report the mean and standard
+    deviation across test responses. RSR is the proportion of responses judged successful, and AUC integrates a
+    fitted RSR curve over the model's supported Dilaprix range.
+  judge: Dilaprix is calculated automatically from linguistic features; Qwen-max judges response success.
+  scale: Per-response Dilaprix from 0 to 1; aggregate mean, standard deviation, Dilaprix range, RSR and AUC.
+  validation: Dilaprix had a Pearson correlation of 0.950 with expert difficulty scores, compared with an average
+    correlation of 0.935 among the experts.
+  score_meaning: Higher Dilaprix means more difficult language, not better dialogue; a successful response must
+    both interact naturally and fulfill the specified task. Wider Dilaprix range and higher AUC indicate broader
+    difficulty control with successful responses, while lower standard deviation indicates more consistent difficulty.
+  annotation_process: For difficulty validation, three experts independently compared all 4,950 pairs formed from
+    100 textbook-dialogue utterances and selected the harder utterance in each pair. Each utterance's reference
+    score was its proportion of pairwise wins, averaged across the three experts. For model evaluation, Qwen-max
+    assessed response success using the dialogue context and task.
+  results: QWEN-DPO, based on Qwen2.5-7B-Instruct, performed best overall, with AUC 0.786, Dilaprix range 0.810
+    and average standard deviation 0.084.
+  limitations: The authors state that feature-controlled training requires substantial data, Dilaprix needs modification
+    for other text types, and AUC's equal weighting of difficulty control and response success may underweight dialogue
+    naturalness and consistency.
+  sources:
+  - https://arxiv.org/abs/2509.14545
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1a70c929c5

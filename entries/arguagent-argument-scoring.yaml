@@ -27,6 +27,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 200 responses (21 calibration, 179 test) on one task
+card:
+  task: Score each simulated student argument about object deformation during collisions on a 0-4 argumentation-quality
+    rubric.
+  items_built: Five researchers collaboratively wrote 200 responses of 1-4 sentences, drawing on their experience
+    with middle-school writing to vary language, complexity, scientific accuracy and rubric level. They reserved
+    21 responses for coder calibration and excluded them from the 179-response test set.
+  example: '"Someone said ''all objects change shape when they collide.'' Do you think they are right? Use evidence
+    from the videos to support your argument."'
+  scoring: Model scores are compared with human consensus scores across the test set using quadratic weighted kappa,
+    exact-match percentage, percentage within one level, mean absolute error, Pearson correlation and mean signed
+    bias.
+  judge: The reference scores come from two graduate research assistants with science education backgrounds, one
+    postdoctoral researcher and one faculty researcher.
+  scale: Integer scores from 0 to 4; test-set agreement, correlation and error metrics.
+  validation: On 27 responses independently scored by all four coders, ordinal Krippendorff's alpha was 0.817, exact
+    agreement was 74.2%, and agreement within one level was 90.6%.
+  score_meaning: Level 0 means no relevant claim, evidence or reasoning; Level 1 is a claim alone; Level 2 adds
+    explicit evidence; Level 3 connects the claim and evidence through reasoning; and Level 4 additionally addresses
+    counterarguments or alternative positions. Higher agreement and correlation and lower error indicate closer
+    reproduction of human judgments; positive bias means the model scores higher than humans.
+  annotation_process: After rubric training, all four coders independently scored the 21 calibration responses and
+    discussed disagreements to establish shared scoring principles. They then independently scored the first 27
+    test responses, while the remaining 152 were each scored independently by two coders. For those paired ratings,
+    the reference score was the average of the two scores rounded to the nearest integer.
+  results: GPT-5.2 with the calibrated prompt performed best, with quadratic weighted kappa of 0.708, exact agreement
+    of 68.7% and mean absolute error of 0.44.
+  limitations: The authors caution that researcher-written responses on one topic may not capture real student language
+    and misconceptions, that the rubric assesses argument construction rather than critique, and that use across
+    diverse student populations or for summative assessment needs stronger validation.
+  sources:
+  - https://arxiv.org/abs/2604.23449
+  - https://github.com/jenniferbk/arguagent-aied-2026
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fa6a3d13fb]
   extracted: '2026-12-23'

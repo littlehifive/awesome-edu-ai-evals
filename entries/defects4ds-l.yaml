@@ -42,6 +42,39 @@ facets:
   modality:
   - text
   size: 4,623 test and 40,663 training buggy programs
+card:
+  task: Repair a student's buggy C program so that it passes the assignment's instructor-provided test cases.
+  items_built: The authors reorganized student submissions released with Defects4DS, including programs with semantic,
+    time-limit, compilation and presentation errors. Fine-tuning examples pair an incorrect submission with a correct
+    submission by the same student for the same problem, excluding pairs with an edit distance greater than 10.
+  example: ''
+  scoring: Generated repairs are executed against the instructor-provided test suite, and repair performance is
+    reported as the number of fixed programs and the fix rate. Inference efficiency is measured during decoding
+    with batch size 1 on two NVIDIA GeForce RTX 3090 GPUs and averaged over the entire test set.
+  judge: Automated execution against instructor-provided test cases determines repair correctness.
+  scale: Program-level test-suite success; Number of Fixed Programs and Fix Rate, plus Speedup, Tokens/s, Step Efficiency
+    and Avg. Time.
+  validation: ''
+  score_meaning: A successful repair passes the instructor's test suite, so higher fixed-program counts and fix
+    rates mean more submissions were repaired successfully. Higher speedup and tokens per second, and lower average
+    time, indicate faster repair generation.
+  annotation_process: Each generated program is evaluated automatically against the test cases supplied by the assignment
+    instructor.
+  results: ''
+  limitations: The authors identify possible training-data leakage, a restriction to repairs differing from the
+    buggy program by at most 10 lines, reduced generalization when training and test tasks are less related, and
+    test-suite checking that is less robust than formal verification.
+  sources:
+  - https://arxiv.org/abs/2410.21285
+  - https://github.com/LiuFang816/FastFixer
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_d03d8e60ac

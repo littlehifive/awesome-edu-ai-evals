@@ -24,6 +24,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6,600 rows over 22 question ids in the released CSV (the record describes 270 responses)
+card:
+  task: Predict a score from 0 to 5 for an Arabic student answer to a sociology question using the model answer
+    as a reference.
+  items_built: Third-year secondary students wrote answers for a sociology course, extending the dataset introduced
+    by Shehab et al. in 2018. The dataset description counts 270 responses across 27 questions with 10 responses
+    each, while the released CSV contains 6,600 rows, 22 distinct IDs and 4,289 distinct rows.
+  example: ''
+  scoring: ''
+  judge: ''
+  scale: Reference scores range from 0 to 5 and are averaged across two human graders.
+  validation: ''
+  score_meaning: A score of 0 means completely incorrect, and 5 means completely correct; higher scores indicate
+    more correct answers.
+  annotation_process: Two human graders independently scored each response using predefined model answers, without
+    seeing each other's evaluations. Their scores were averaged to produce the reference score.
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.5281/zenodo.18621766
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_39c8acdfb7]
   extracted: 2026-12-23

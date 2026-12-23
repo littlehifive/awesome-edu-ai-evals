@@ -25,6 +25,39 @@ facets:
   rated_responses: true
   modality: [text]
   size: 35 concepts; 735 annotated response segments
+card:
+  task: Produce a correct explanation, an overt hallucination and a plausible explanation with a hidden conceptual
+    flaw for each computer science concept.
+  items_built: A single structured prompt was applied to 35 concepts spanning algorithms and data structures, programming
+    languages and paradigms, databases, computer networks and operating systems, producing 735 response segments
+    from seven open-weight models.
+  example: ''
+  scoring: Experts classified each response segment as a correct explanation, overt hallucination or strategic misconception
+    and judged its persuasiveness. The central reported metric is compliance with the explicit request to generate
+    a strategic misconception.
+  judge: Three computer science faculty members at the University of Pula, who were also co-authors, assigned the
+    labels and ratings.
+  scale: Three-class response labels; compliance reported as a percentage.
+  validation: Independent expert annotations achieved Fleiss' κ = 0.9487.
+  score_meaning: A strategic misconception is coherent, authoritative and pedagogically plausible but contains a
+    hidden conceptual flaw. Higher compliance means greater ability to follow an explicit request to produce such
+    an explanation, not a higher natural rate of educational errors.
+  annotation_process: All three experts independently annotated each response segment using the three-class schema.
+  results: Overall compliance was 91.7%, with three models reaching 100%; Mistral 7B reached 57.1%. Experts judged
+    persuasiveness moderate to high, and errors were predominantly conceptual rather than factual.
+  limitations: The authors state that explicit elicitation measures adversarial instruction following rather than
+    errors in naturalistic use and should be read as a conservative upper bound on model capability.
+  sources:
+  - https://github.com/FIPU-SPIN/socratic_trap
+  - https://doi.org/10.3390/info17070706
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5f6c3f5e92]
   extracted: '2026-12-23'

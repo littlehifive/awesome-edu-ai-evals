@@ -27,6 +27,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 7 criteria; applied to 400 error explanations
+card:
+  task: Explain a student's C compile-time or run-time error using the source code and error context, giving novice-friendly
+    guidance without supplying solution code.
+  items_built: The researchers randomly sampled 200 compile-time and 200 run-time error/explanation pairs from over
+    64,000 dcc --help uses during regular CS1 and CS2 coursework at an Australian university. They anonymised source
+    code and logs, preserved comments describing intended functionality, and filtered out staff testing logs.
+  example: '"Help me understand this message from the C compiler: <<DCC Enhanced Explanation>> Error location: Line
+    6 Values: <<GDB Stack Frame for run-time>> Remember, you are tutor helping a student. Do not write code for
+    the student."'
+  scoring: Reviewers assessed each generated explanation against the student's source code, compiler output and
+    available run-time context on seven criteria. Results are the percentages of explanations receiving each label,
+    reported separately for compile-time and run-time errors.
+  judge: 'Four reviewers assigned labels: three authors with substantial introductory computing teaching experience
+    and a student researcher with two years of introductory computing teaching experience.'
+  scale: Six Yes/No judgments and one Peer/Tutor judgment per explanation; label percentages by error type.
+  validation: Light's kappa was 0.56 for conceptual accuracy, 0.45 for inaccuracy, 0.66 for correctness, 0.45 for
+    relevance, 0.43 for completeness, 0.73 for providing a code solution and 0.45 for response type.
+  score_meaning: Conceptual accuracy concerns the explanation's concepts, correctness concerns whether its technical
+    guidance can solve the problem, relevance concerns the encountered error, and completeness concerns information
+    needed to understand it. Higher accuracy, correctness, relevance, completeness and tutor-quality percentages
+    indicate better explanations; inaccuracy flags errors, while code-solution labels flag supplying code despite
+    instructions against it.
+  annotation_process: The four reviewers jointly categorised 15 separate examples to agree on interpretations before
+    rating the evaluation set. Each reviewer was randomly assigned 100 pairs, split equally between compile-time
+    and run-time errors; 10% of each assignment was also rated by all other reviewers, bringing each reviewer's
+    total to 130 pairs.
+  results: The evaluated model, gpt-3.5-turbo-0301, achieved 90% conceptual accuracy and 93% technical correctness
+    for compile-time explanations, compared with 75% and 66% for run-time explanations. Reviewers rated 72% of compile-time
+    explanations and 45% of run-time explanations as tutor-quality.
+  limitations: The authors identify subjective category interpretations as a reliability limitation and state that
+    they had not assessed students' interpretations of the explanations or whether the tool helped students understand
+    and solve errors.
+  sources:
+  - https://arxiv.org/abs/2308.11873
+  extracted: '2026-12-23'
+signals:
+  citations: 90
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: 2026-12-23

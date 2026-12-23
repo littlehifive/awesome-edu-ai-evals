@@ -43,6 +43,43 @@ facets:
   modality:
   - text
   size: 3,005 questions over 2,205 textbook passages
+card:
+  task: Choose the multiple-choice answer supported by a textbook passage whose facts have been deliberately changed,
+    combining passage information with background knowledge when required.
+  items_built: Claude-3.5-Sonnet drafted 3,005 questions from knowledge-graph triplets derived from open-access
+    textbook passages, covering five reasoning types. The curation process replaced correct answers with plausible
+    but false alternatives and revised the passages for consistency, with postgraduate NLP researchers checking
+    the questions and updates.
+  example: '"What type of light is detected by night vision goggles?" Original answer: Infrared Light. Updated answer:
+    Ultraviolet Light.'
+  scoring: Selected answers are compared with the updated answer key and reported as percentage accuracy. Retrieval
+    is evaluated at paragraph level using Recall@1 and Recall@5, measuring whether the corresponding passage appears
+    among the first one or five retrieved results.
+  judge: Answers are scored against the updated answer key, and retrieval is checked against the corresponding source
+    passage.
+  scale: Answer accuracy (%); paragraph retrieval Recall@1 and Recall@5 (%).
+  validation: ''
+  score_meaning: Higher accuracy means more answers follow the altered textbook knowledge, rather than necessarily
+    being factually correct in the real world. Higher retrieval recall means the relevant passage is found for a
+    larger share of questions.
+  annotation_process: Model answers are compared automatically with the answer key, and retrieved passages are checked
+    against the corresponding source passages.
+  results: With the corresponding documents provided, o1-preview achieved the highest reported answer accuracy at
+    91.68%. Fine-tuned Contriever-msmarco led retrieval with Recall@1 of 87.95% and Recall@5 of 99.50%.
+  limitations: The authors identify the use of hypothetical rather than real-world knowledge conflicts, the exclusion
+    of hierarchical retrieval methods such as GraphRAG and HippoRAG, and the lack of experiments with tailored reasoning
+    frameworks as limitations.
+  sources:
+  - https://arxiv.org/abs/2412.08985
+  - https://github.com/HKUST-KnowComp/KnowShiftQA
+  extracted: '2026-12-23'
+signals:
+  citations: 19
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a80f490aeb

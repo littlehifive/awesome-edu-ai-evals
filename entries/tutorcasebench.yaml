@@ -50,6 +50,50 @@ facets:
   modality:
   - text
   size: 923 dialogues; 1,560 open-ended and 2,537 multiple-choice items
+card:
+  task: Given a brief setting and a six-turn tutor-student dialogue ending in challenging student behavior, write
+    the tutor's next response or a weeks-long intervention plan, or select an intervention from four options.
+  items_built: An automated pipeline screened 4,755 ERIC candidates published in 2010-2026 and retained 300 papers
+    covering 518 student profiles, using gemini-3-flash-preview for extraction and gemini-3.1-pro-preview for generation.
+    It linked scenarios and rubrics to extracted evidence, kept documented effective strategies hidden during dialogue
+    generation, and built MCQs with one case-supported strategy and three strategies from other scenarios as distractors.
+  example: ''
+  scoring: For open-ended responses, the grader checks each case-derived rubric criterion independently; the success
+    rate is the proportion of responses satisfying at least one criterion, with average criterion satisfaction rate
+    also reported. MCQ accuracy is the proportion of selections matching the answer key.
+  judge: gemini-3.1-pro-preview grades open-ended responses; MCQs use exact match with the answer key.
+  scale: Binary 0-1 scores per rubric criterion; response success rate, average criterion satisfaction rate and
+    four-option MCQ accuracy.
+  validation: Human validation of pipeline outputs gave mean ratings of 2.62 for student categories, 2.42 for evidence,
+    2.57 for scenarios, 2.48 for instructional strategies, 2.60 for dialogues and 2.69 for rubrics on a three-point
+    scale; challenge-type validation averaged 0.76 on a binary scale. Alternative construction models and evaluation
+    judges produced consistent findings.
+  score_meaning: A criterion receives 1 when satisfied and 0 otherwise; criteria represent alternative supported
+    approaches, so meeting one is enough for success. Higher scores indicate greater alignment with documented interventions,
+    while an incorrect MCQ choice does not establish that the selected strategy is ineffective; random selection
+    has 25% accuracy.
+  annotation_process: The open-ended grader receives the rubric, student description, dialogue, full scenario context
+    and model response. For pipeline validation, 12 students recruited through South Korean university forums, comprising
+    three undergraduates and nine graduates with academic-paper analysis experience, each reviewed five of 30 sampled
+    papers, with two independent reviewers per paper. Reviewers read and summarized each paper before rating stage
+    outputs and providing rationales, using No, Partly and Yes labels for most outputs and binary labels for challenge
+    types.
+  results: Claude Opus 4.7 led the 11 evaluated models with a 55.8% open-ended success rate and 63.0% four-option
+    MCQ accuracy.
+  limitations: The authors identify reliance on Gemini for construction, uneven population and educational-context
+    coverage, text-only evaluation that cannot fully capture real interactions, and paper-specific student categories
+    that limit analysis of recurring patterns across cases.
+  sources:
+  - https://arxiv.org/abs/2610.30828
+  - https://github.com/kixlab/TutorCaseBench
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1d5ff1f69c

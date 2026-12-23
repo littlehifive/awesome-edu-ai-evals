@@ -2,11 +2,11 @@
 // and shape. Cells name the source's own term; the popover quotes its definition. The
 // selection is saved in this browser, so leaving and coming back keeps it.
 
-import { accessText, usersText, whereText } from "../cards.js";
+import { accessText, levelText, subjectsText, usersText, whereText } from "../cards.js";
 import { D, constructName, languageName, loadDetails } from "../data.js";
 import { LABELS, help, lab, originTag, relationshipSentence } from "../labels.js";
 import { DEFAULT_COMPARE, getSlots, hasSavedCompare, mark, normalizeSlots, pageHead, registerPop, setSlots, slotsParam, tag } from "../ui.js";
-import { $, $$, esc, fmt, lower, setTitle } from "../util.js";
+import { $, $$, esc, fmt, lower, setTitle, someOf } from "../util.js";
 
 let S;
 const cite = (e) => (e.signals && e.signals.citations) || 0;
@@ -26,7 +26,7 @@ function go(slots) {
 function slotHtml(id, i) {
   if (!id) {
     return `<div class="slot empty" style="--sc:var(--s${i + 1})"><div class="sh">${mark(i, 16)}<span class="muted">Add a benchmark or framework</span></div>
-      <div class="srch"><input type="search" data-add="${i}" placeholder="Type a name, like MedQA" aria-label="Add an entry to the ${["first", "second", "third"][i]} slot" autocomplete="off"><div class="suggest" data-suggest="${i}" role="listbox" hidden></div></div>
+      <div class="srch"><input type="search" data-add="${i}" placeholder="Type a name, like MathDial" aria-label="Add an entry to the ${["first", "second", "third"][i]} slot" autocomplete="off"><div class="suggest" data-suggest="${i}" role="listbox" hidden></div></div>
       <button type="button" class="btn small quiet" data-pickfor="${i}"><i class="ph ph-list-bullets" aria-hidden="true"></i>Choose from the list</button></div>`;
   }
   const e = D.byId.get(id);
@@ -42,11 +42,14 @@ const FACTS = [
   ["Year", (e) => String(e.year)],
   ["Type", (e) => esc(lab("kind", e.kind))],
   ["Origin", (e) => originTag(e)],
-  ["Where the questions come from", (e) => esc(whereText(e, 6))],
+  ["Where the items come from", (e) => esc(whereText(e, 6))],
   ["Languages", (e) => esc(e.languages.map(languageName).join(", "))],
   ["Who it's for", (e) => esc(usersText(e))],
-  ["Health areas", (e) => esc(e.health_areas.map((h) => lab("health_areas", h)).join(", "))],
+  ["Subjects", (e) => esc(subjectsText(e))],
+  ["Education levels", (e) => esc(levelText(e))],
+  ["Curriculum or exam", (e) => esc(someOf(e.curricula, 3))],
   ["How it's scored", (e) => esc(e.methods.map((m) => lab("methods", m)).join(", "))],
+  ["Rated responses", (e) => esc(lab("rated", e.rated ? "yes" : "no"))],
   ["Size", (e) => esc(e.size || "")],
   ["Data access", (e) => esc(accessText(e))],
   ["Who built it", (e) => esc(e.builders.map((b) => lab("builders", b)).join(", "))],
@@ -118,15 +121,15 @@ function renderBody() {
 
   const total = hits.size;
   body.innerHTML = `
-    ${filled.length > 1 ? `<div class="overlap" role="group" aria-label="Filter constructs by overlap"><span class="lbl">${total} constructs in all:</span>
+    ${filled.length > 1 && total ? `<div class="overlap" role="group" aria-label="Filter constructs by overlap"><span class="lbl">${total} constructs in all:</span>
       <button type="button" class="chip${S.region == null ? " on" : ""}" data-region="">All <b>${total}</b></button>
       ${order.map((m) => `<button type="button" class="chip${S.region === m ? " on" : ""}" data-region="${m}"><span class="marks">${filled.filter(({ i }) => m & (1 << i)).map(({ i }) => mark(i, 12)).join("")}</span>${esc(regionLabel(m, filled))} <b>${regions.get(m)}</b></button>`).join("")}</div>`
-      : `<p class="muted" style="margin-top:18px">Add one more entry to see what they share.</p>`}
+      : filled.length > 1 ? "" : `<p class="muted" style="margin-top:18px">Add one more entry to see what they share.</p>`}
     ${total ? `<div class="matrix-wrap"><table class="matrix">
       <thead><tr><th class="mh">${help("construct", "Construct")}</th>${S.slots.map((id, i) => `<th class="mh">${id ? `<span class="mt">${mark(i)}${esc(clip(D.byId.get(id).name, 28))}</span>` : `<span class="mt muted">${mark(i)}Empty</span>`}</th>`).join("")}</tr></thead>
       <tbody>${rows}</tbody></table></div>
       <p class="chart-note">Cells show each entry's own term. Hover or tap one for its definition and ${help("match", "how closely it matches")}.</p>`
-      : `<p class="muted" style="margin-top:14px">None of these entries had scoring terms extracted, so there are no constructs to compare. The facts below still apply.</p>`}
+      : `<p class="muted" style="margin-top:14px">${D.constructs.size ? "None of these entries had scoring terms extracted, so there are no constructs to compare. The facts below still apply." : "Scoring terms haven't been matched to constructs yet, so for now only the basic facts below can be compared."}</p>`}
     <div class="cmp-facts"><h2 style="font-size:22px;margin-bottom:10px">Basic facts</h2><div class="list-wrap"><table><thead><tr><th></th>${filled.map(({ e, i }) => `<th><span class="mt" style="display:inline-flex;gap:6px;align-items:center">${mark(i)}${esc(e.name)}</span></th>`).join("")}</tr></thead>
       <tbody>${FACTS.map(([k, f]) => `<tr><td class="k">${k}</td>${filled.map(({ e }) => `<td>${f(e)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
 }
@@ -169,7 +172,7 @@ export async function mount({ app, query }) {
   if (!S.example) setSlots(S.slots);
   app.innerHTML = `<div class="wrap">
     ${pageHead({ title: "Compare", lede: "Compare benchmarks or frameworks side by side." })}
-    <p class="callout" id="example-note" hidden style="margin-top:18px">This is an example: a global benchmark from an industry lab, a pan-African question set, and a vignette benchmark for community health workers in Rwanda. Change any slot to compare your own picks. Your choices are saved in this browser.</p>
+    <p class="callout" id="example-note" hidden style="margin-top:18px">This is an example: tutor responses rated on how well they teach, school exam questions from nine countries, and teacher-exam questions from Chile. Change any slot to compare your own picks. Your choices are saved in this browser.</p>
     <div class="slots" id="slots"></div>
     <div id="picker-box"></div>
     <div id="cmp-body"></div></div>`;

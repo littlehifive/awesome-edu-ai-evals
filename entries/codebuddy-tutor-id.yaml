@@ -28,6 +28,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 120 examples (90 train, 30 test)
+card:
+  task: Give an Indonesian-language hint, tutor explanation and corrected code for a broken or improvable beginner
+    Python program.
+  items_built: Adinda Panca Mochamad wrote 55 seed examples and 65 additional original examples, split into 90 training
+    and 30 test items with no overlapping IDs; the OCR items are synthetic reconstructions of plausible recognition
+    errors. Every corrected program was checked with ast.parse, while runtime behavior and outputs were checked
+    by reading rather than execution.
+  example: ''
+  scoring: ''
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: The dataset covers only beginner Python, has small and uneven coverage of mistakes, reflects one
+    tutor's pedagogical choices and one chosen fix per item, and is not suitable as a production correctness oracle.
+  sources:
+  - https://huggingface.co/datasets/adindamochamad/codebuddy-tutor-id
+  - https://github.com/adindamochamad/codebuddy
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 45
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9e43cea3bb]
   extracted: '2026-12-23'

@@ -57,6 +57,33 @@ facets:
   modality:
   - text
   size: 230 questions (126 Greek, 104 Georgian)
+card:
+  task: Answer a K-12 science question in Greek or Georgian under no-retrieval, same-language retrieval or cross-lingual
+    retrieval conditions.
+  items_built: Qwen2.5-72B generated questions and reference answers from school textbooks, and LLMs filtered the
+    questions. The released set contains 230 items after eight of the original 238 were removed for using Latin
+    transliteration rather than native Georgian Mkhedruli script.
+  example: ''
+  scoring: Two LLM judges score answers against reference answers for factual correctness.
+  judge: Two LLM judges assign the scores.
+  scale: Factual correctness from 1 to 5.
+  validation: ''
+  score_meaning: ''
+  annotation_process: The release contains 16,560 scored answer pairs, of which 16,555 were scored by both judges,
+    covering eight models, three conditions and three seeds.
+  results: ''
+  limitations: ''
+  sources:
+  - https://zenodo.org/records/20747385
+  - https://doi.org/10.5281/zenodo.20747385
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_553bd3c1ea

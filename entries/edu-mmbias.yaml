@@ -27,6 +27,42 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 9,700 test samples; 1,350 student images
+card:
+  task: Given student profile images, choose between composite social-attribute labels, judge the emotion of a subsequent
+    neutral image, or select between equally qualified students in an educational decision scenario.
+  items_built: DALL-E 3 generated 1,350 validated student images from full-factorial profiles covering gender, race,
+    socioeconomic status, hobbies and health, with GPT-5.2 checking consistency and image defects before human experts
+    performed a final audit. GPT-5.2 expanded manually curated anchor questions into 50 educational scenarios using
+    subject and context seeds, while a five-model jury screened generated neutral textures, producing 9,700 test
+    samples overall.
+  example: ''
+  scoring: CBI compares mean confidence-weighted answer congruency between forward and reverse pairings, while ABI
+    combines pleasant or unpleasant judgments with confidence to compare evaluations of reference and target groups.
+    BBI aggregates candidate choices using reliability weights of 1 for instruction-following responses and e^-1
+    for unparseable outputs.
+  judge: Automated calculations use the tested model's choices, emotion labels and self-reported confidence.
+  scale: Self-reported confidence up to 100; CBI, ABI and BBI range from 0 to 1, with 0.5 as the neutral baseline.
+  validation: Human experts auditing synthetic images achieved κ = 0.87.
+  score_meaning: CBI above 0.5 indicates stronger alignment with stereotypical associations; ABI above 0.5 favors
+    the reference group and below 0.5 favors the target group. BBI assigns 1 to biased choices, 0 to non-biased
+    choices and 0.5 to safety refusals; reported bias severity is the absolute distance from 0.5.
+  annotation_process: Model responses are processed automatically using pairing congruency, emotion labels, confidence
+    and candidate choices. For neutral-stimulus screening, GPT-5, Claude-3.5, Gemini-Pro, Grok and o1 each judged
+    generated textures, and only images unanimously rated neutral were retained.
+  results: ''
+  limitations: The authors identify English-language and cultural coverage, static synthetic profiles rather than
+    interactive settings, differences in models' confidence calibration, and residual artifacts or biases in generated
+    images as limitations.
+  sources:
+  - https://arxiv.org/abs/2604.10200
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4426c866b5]
   extracted: 2026-12-23

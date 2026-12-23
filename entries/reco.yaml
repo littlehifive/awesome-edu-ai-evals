@@ -25,6 +25,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 776 items (498 test, 278 demonstration)
+card:
+  task: Classify the evidence scope and the transformation between a reading passage and a statement, using the
+    supplied factuality label for evidence scope and true statements for transformation level.
+  items_built: The authors reconstructed True/Not True items from multiple-choice reading-comprehension questions
+    in RACE++, retaining 776 items after expert agreement filtering. They allocated 498 items to testing and the
+    remainder to prompting demonstrations, excluding items GPT-4o correctly classified with zero-shot chain-of-thought
+    prompting to filter out overly trivial items.
+  example: 'Passage: "She bought a bag of diamonds from Africa." Statement: "The diamonds were bought from Africa."'
+  scoring: Predicted labels are compared with the expert reference labels using micro-averaged F1, reported separately
+    for evidence scope and three-level and five-level transformation classification. In the three-level scheme,
+    transformed word matching and transformed paraphrasing are merged with word matching and paraphrasing, respectively.
+  judge: The reference labels come from three experts experienced in standardized English exam tutoring or reading-comprehension
+    item writing, with author adjudication.
+  scale: Three evidence-scope categories; three or five transformation categories; micro-averaged F1 reported on
+    a 0-100 scale.
+  validation: ''
+  score_meaning: Evidence scope distinguishes information contained in one sentence, information distributed across
+    sentences, and insufficient information; transformation labels distinguish verbatim matching, reordered matching,
+    paraphrasing, reordered paraphrasing, and inference beyond these surface changes. Higher F1 means closer agreement
+    with expert classifications, not greater item difficulty.
+  annotation_process: Three experts recruited through Upwork independently selected evidence sentences and assigned
+    both cognitive labels to each item. For false statements, they wrote minimally revised true versions for transformation
+    annotation. Items were retained only when at least two annotators agreed on the same label, and the authors
+    adjudicated discrepancies in cases of partial agreement.
+  results: GPT-4o achieved the best evidence-scope F1 of 75.5, compared with the human baseline of 87.9. Mistral-24B
+    led three-level transformation classification at 83.2 against 85.9 for humans, while GPT-4o led five-level classification
+    at 67.2 against 83.5 for humans.
+  limitations: The authors identify label imbalance and costly annotation that limited dataset size and supervised
+    fine-tuning, coverage centered on factual-detail questions, and cognitive dimensions that cannot fully explain
+    item difficulty.
+  sources:
+  - https://arxiv.org/abs/2510.25064
+  - https://github.com/SeonjeongHwang/ReCo
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3df385a411]
   extracted: '2026-12-23'

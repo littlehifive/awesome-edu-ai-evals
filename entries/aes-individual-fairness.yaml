@@ -24,6 +24,33 @@ facets:
   eval_methods: [automatic_metric]
   rated_responses: false
   modality: [text]
+card:
+  task: Assign a score to each essay so that essays with similar text representations receive similar scores.
+  items_built: The framework is intended for automated essay scoring systems and applies Dwork et al.'s concept
+    of individual fairness to essays. Its development compared BOW, TFIDF, Sentence-BERT and LASER representations
+    and tested whether they maintained similarity rankings when essays were paraphrased.
+  example: ''
+  scoring: Individual fairness is evaluated by counting essay pairs that satisfy the individual fairness equation
+    and examining the correlation between score differences and distances between essay representations.
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: Individual fairness means that similar essays should receive similar treatment; more essay pairs
+    satisfying the fairness equation indicates greater compliance with this criterion.
+  annotation_process: ''
+  results: The analysis favored Sentence-BERT for essay representation and Gradient Boosting for score prediction
+    under the proposed individual fairness evaluation.
+  limitations: ''
+  sources:
+  - https://research.tue.nl/en/publications/a1ea561c-5770-49a6-960f-1f8a8c8bcb01
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c37884e4a3]
   extracted: '2026-12-23'

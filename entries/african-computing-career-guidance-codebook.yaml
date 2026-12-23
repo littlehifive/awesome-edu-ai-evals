@@ -25,6 +25,42 @@ facets:
   rated_responses: true
   modality: [text]
   size: 4 rubric dimensions scored 0-5; 60 coded responses (6 models x 10 countries, one standardized prompt)
+card:
+  task: Give career guidance describing the technical and professional competencies needed for entry-level computing
+    roles in a specified African country.
+  items_built: The framework was developed for conceptual content analysis informed by the CC2020 Computing Curricula
+    and applied to 60 responses from ChatGPT-4, Claude 3.5 Sonnet, Gemini 1.5 Pro, LLaMA 3, DeepSeek-V2, and Mistral.
+    Each model received a standardized prompt for Egypt, South Africa, Senegal, Tunisia, Kenya, Nigeria, Ghana,
+    Benin, Zambia, and Morocco, with responses collected in English within a fixed time window using default settings
+    and no follow-up prompts.
+  example: ''
+  scoring: Coders assign rubric scores for technical coverage, contextual awareness, skills balance, and depth,
+    then combine them into an overall performance score using a weighted formula. Scores, coded frequencies, and
+    coverage rates are aggregated across models and countries.
+  judge: Human coders apply the codebook and scoring rubric.
+  scale: Scores from 0 to 5 on four dimensions, combined into a weighted overall score; four contextual indicators
+    coded Yes or No.
+  validation: ''
+  score_meaning: Yes and No indicate whether a response includes local technology industry references, language
+    or cultural considerations, national policy mentions, or local institutional references. Concept frequencies
+    indicate emphasis rather than quality, which is assessed separately through the rubric.
+  annotation_process: Coding captures explicit and implicit concepts rather than matching keywords, and repeated
+    mentions may be counted when they represent distinct conceptual units. The dataset includes dual-coder reliability
+    data; the procedure calls for at least two independent coders to code a subset or all responses and calculate
+    percent agreement and Cohen's kappa by category and pooled across categories.
+  results: ''
+  limitations: ''
+  sources:
+  - https://data.mendeley.com/datasets/xt42c2jfdg
+  - https://doi.org/10.17632/xt42c2jfdg
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5593367723]
   extracted: '2026-12-23'

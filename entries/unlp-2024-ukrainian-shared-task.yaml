@@ -45,6 +45,45 @@ facets:
   modality:
   - text
   size: 751 test and 3,063 training exam questions; 100 test and 20 sample open prompts
+card:
+  task: Select the correct answer to each Ukrainian multiple-choice exam question, or write a Ukrainian response
+    to an open-ended instruction or knowledge question.
+  items_built: Organizers extracted single-answer multiple-choice questions from ZNO exams, removed image-dependent
+    questions, and split them into 3,063 training items from 2006-2019 and 751 test items from 2020-2023. Two native
+    Ukrainian speakers wrote the open-question set, with 20 development prompts and 100 hidden test prompts evenly
+    divided among knowledge questions, composition, rewriting, and text evaluation.
+  example: 'На другий склад падає наголос у слові А: начинка Б: випадок В: дрова Г: загадка Д: русло'
+  scoring: Codabench automatically compared submitted exam answers with the hidden answer key and ranked systems
+    by the proportion answered correctly. For open questions, human preferences between pairs of responses were
+    combined into model ratings using the TrueSkill Python library.
+  judge: Exam answers use automatic comparison with the answer key; open responses were judged by 63 native Ukrainian-speaking
+    volunteers from the Ukrainian NLP community.
+  scale: Exam items are correct or incorrect, aggregated as accuracy; open-response comparisons are wins, losses
+    or ties, aggregated as TrueSkill ratings.
+  validation: ''
+  score_meaning: An exam accuracy of 0.49 means that 49% of questions were answered correctly. Higher TrueSkill
+    ratings indicate stronger relative performance in human comparisons, rather than a percentage of correct responses.
+  annotation_process: Exam outputs were compared automatically with the hidden answers. For open questions, a Gradio
+    application displayed a prompt and two randomly selected, anonymized model responses, and volunteers selected
+    the better response or declared a tie. Each competing model received more than 300 judgments.
+  results: Sherlock with retrieval-augmented generation led the official exam track with 0.49 accuracy, while Sherlock
+    without retrieval led the open-question track with a TrueSkill rating of 26.77. In an unofficial comparison,
+    GPT-4-0613 achieved 0.61 exam accuracy and led the expanded open-question ranking with a TrueSkill rating of
+    28.48.
+  limitations: ''
+  sources:
+  - https://aclanthology.org/2024.unlp-1.9/
+  - https://huggingface.co/datasets/osyvokon/zno
+  - https://github.com/unlp-workshop/unlp-2024-shared-task
+  - https://www.codabench.org/competitions/2046/
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: 146
+  github_stars: 17
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ddaae72cd9

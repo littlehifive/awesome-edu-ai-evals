@@ -39,6 +39,49 @@ facets:
   modality:
   - text
   size: 5 criteria, 14 components; applied to 30 items (15 generated, 15 human-written)
+card:
+  task: Generate a science assessment item aligned with a target NGSS performance expectation that elicits evidence
+    of students' knowledge and skills.
+  items_built: The rubric was developed for item-level judgments by adapting Depth of Knowledge, a performance-assessment
+    engagement framework, and multimedia learning theory, then adding NGSS alignment and language criteria. It was
+    applied to 30 existing human-developed NGSA items and 30 matched MAS-generated items, with each pool containing
+    15 life science and 15 physical science items.
+  example: '"Which, if any, of the gases listed in the data table could be the same? Using information from the
+    table, explain your answer."'
+  scoring: Raters judge each assessment item component by component, and consensus ratings are summarized as counts
+    in each rating category for each item source. Results are reported separately by component rather than as a
+    combined overall score.
+  judge: Two science education experts, one with a doctorate and one with a master's degree, both experienced in
+    NGSS curriculum and assessment design, assign the ratings.
+  scale: Four binary Satisfies/Does Not Satisfy ratings; DOK categories 3-4, 2, or 1; nine Evident/Partially Evident/Not
+    Evident ratings; final results are category counts by component.
+  validation: On 10 randomly selected training items, agreement was unanimous for the binary components and DOK,
+    with reported AC1 = 1.00; agreement across the nine three-point components was AC2 = 0.90 (95% CI 0.85-0.96),
+    while evidence collectability had AC2 = 0.68 (95% CI 0.46-0.90). After decision-rule refinement, a further 20
+    items yielded AC1 = 1.00 and AC2 = 1.00.
+  score_meaning: Satisfies indicates that an alignment requirement is met, while Evident, Partially Evident and
+    Not Evident indicate how fully a quality feature is present. DOK 3-4 denotes strategic or extended thinking;
+    larger counts in the desired categories indicate that more items meet that component's requirements, not a higher
+    overall model score.
+  annotation_process: The raters first scored 10 randomly selected items, then met to resolve discrepancies, clarify
+    rubric language and refine shared decision rules. They independently scored another 20 training items, split
+    equally between MAS-generated and human-developed items. They then independently scored the remaining 30 items,
+    again split equally by source, and resolved disagreements through discussion to produce consensus ratings.
+  results: The GPT-4o-mini-based MAS and human items each satisfied all four binary alignment components on 30 of
+    30 items; DOK 3-4 applied to 30 MAS items and 29 human items. Inclusivity was Evident for 30 MAS items versus
+    27 human items, but clarity was Evident for 2 versus 29 and multimodal coherence for 2 versus 30.
+  limitations: The authors identify unstable coherence and multimodal performance, including text-image inconsistencies,
+    as reasons the MAS requires human support rather than end-to-end use.
+  sources:
+  - https://arxiv.org/abs/2602.18451
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bcbe4835c8

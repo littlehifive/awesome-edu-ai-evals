@@ -30,6 +30,44 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 770 problems with 1,414 images (the arXiv text reports 685 problems)
+card:
+  task: Given images of handwritten mathematical work, explain the key insight, specify the operation to use, and
+    demonstrate the immediate next step without completing the whole solution.
+  items_built: The release contains 770 problems with 1,414 images; the paper describes 685 problems with 1,370
+    images drawn from 276 instructional videos across 11 YouTube channels. Gemini-2.5-Pro identified key-step timestamps,
+    people checked the selections and reconstructed missing visual context, and student-style questions were constructed
+    around those steps.
+  example: ''
+  scoring: The LLM judge evaluates each response against six problem-specific criteria grounded in reference answers
+    derived from the instructor's explanation. The six binary scores are summed for each problem, then averaged
+    across problems, with averages also reported for each criterion.
+  judge: GPT-o4-mini assigns the reported scores.
+  scale: Six binary criteria per response; total score from 0 to 6, averaged across problems.
+  validation: Agreement with human expert scores was Pearson r = 0.725 and Spearman rho = 0.652. Scores from GPT-o4-mini
+    and Qwen3-30B-A3B-Instruct-2507 had Pearson correlation above 0.98.
+  score_meaning: Each criterion receives 1 when its problem-specific condition is met and 0 otherwise, covering
+    conciseness, logical and factual consistency, the correct insight, the appropriate operation, correct execution,
+    and staying within the current step. Higher averages mean more criteria are satisfied per response, so an average
+    of 4.77 means 4.77 of the six criteria are met on average.
+  annotation_process: Human annotators constructed three reference answers per problem from the instructor's explanation
+    after the key step, retaining only content relevant to the immediate next step. During evaluation, the judge
+    receives the response and its problem-specific rubric and returns scores in the required JSON format.
+  results: Gemini-2.5-Pro led the default zero-shot evaluation with 4.77 out of 6. Human expert responses averaged
+    5.85 on a 66-problem subset.
+  limitations: The benchmark measures single-turn immediate feedback rather than tutoring effectiveness over multiple
+    sessions and covers only English-language mathematics.
+  sources:
+  - https://arxiv.org/abs/2510.23477
+  - https://huggingface.co/datasets/Tangchiu/mmtutorbench
+  - https://github.com/TangciuYueng/MMTutorBench
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: 863
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_608d05904e]
   extracted: 2026-12-23

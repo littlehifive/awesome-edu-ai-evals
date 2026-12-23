@@ -30,6 +30,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 700 conversations (420 train, 70 validation, 210 test)
+card:
+  task: Write the next tutor response to help a student address a math mistake, using the lesson topic and preceding
+    chat messages.
+  items_built: The researchers selected 700 de-identified excerpts across 120 lesson topics by finding tutor questions
+    followed by student text answers and tutor expressions signaling a mistake; they checked the signaling expressions
+    on 100 randomly sampled conversations. Each excerpt has two expert-written responses and decision annotations,
+    with 420 excerpts assigned to training, 70 to validation and 210 to testing.
+  example: 'Novice: We need to subtract 6 from 15. Student: oh okay... Novice: What is is value of 15 - 6? Student:
+    it is 11?'
+  scoring: Teachers compare an expert-written or model-generated response with the original tutor response on usefulness,
+    care, human-soundingness and which response they would prefer to use as the tutor. Ratings are converted to
+    integers from -2 to 2 and summarized by dimension and an Overall score across the four dimensions.
+  judge: Teachers recruited through Prolific assign the response-quality scores.
+  scale: Five-point pairwise ratings converted to -2 through 2; dimension scores and an Overall score.
+  validation: ''
+  score_meaning: A score of -2 means the rater much more prefers the original tutor response, while 2 means the
+    rater much more prefers the alternative response. Positive reported scores favor the alternative over the original
+    tutor response, and higher scores indicate stronger preference.
+  annotation_process: For each evaluated model condition, a random sample of 40 response pairs is rated by three
+    annotators per pair. Raters are identified as teachers through Prolific screening and are blind to the sources
+    of the responses.
+  results: GPT-4 with self-generated decisions had the highest model Overall score at 0.84, compared with 0.83 using
+    expert decisions and 0.51 without decisions. Expert-written responses scored 1.02 Overall against the original
+    tutor responses.
+  limitations: The authors identify loss of expert knowledge when reducing it to decision steps, a small US-based
+    expert pool, missing questions displayed on whiteboards, uncertain transfer beyond mathematics, and evaluation
+    by teachers rather than students or learning outcomes.
+  sources:
+  - https://arxiv.org/abs/2310.10648
+  - https://huggingface.co/datasets/rose-e-wang/bridge
+  - https://github.com/rosewang2008/bridge
+  extracted: '2026-12-23'
+signals:
+  citations: 150
+  citations_source: OpenAlex
+  hf_downloads: 333
+  github_stars: 47
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_affe1b52d7]
   extracted: '2026-12-23'

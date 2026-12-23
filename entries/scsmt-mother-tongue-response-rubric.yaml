@@ -45,6 +45,38 @@ facets:
   - text
   - image
   size: 4 criteria; speech corpus of 659 children, about 30 hours (not released)
+card:
+  task: Assign scores for content relevance, answer completeness, vocabulary richness and grammatical accuracy to
+    a child's picture-description response using a provided sample answer.
+  items_built: The picture-description task used six images with four to seven questions each, curated from vocabulary
+    in Primary 1 textbooks and educational resources using the Who, What, When, Where, Why and How framework. Questions
+    were written in English, translated into the three Mother Tongue languages and recorded for playback to children
+    from 10 primary schools.
+  example: ''
+  scoring: An LLM compares each response with a sample answer for relevance and coverage of key ideas, and evaluates
+    its vocabulary and grammar. Scores are reported as averages for each criterion by language and across the three
+    languages.
+  judge: An LLM assigns the scores.
+  scale: Four scores per response, each from 1 to 5; mean scores by criterion.
+  validation: ''
+  score_meaning: Scores range from 1 (poor) to 5 (excellent), with higher scores indicating greater relevance, fuller
+    coverage of key ideas, more varied and appropriate vocabulary, or fewer and less severe grammatical errors.
+    Simple vocabulary and sentence structures are considered appropriate for the children's age.
+  annotation_process: Responses were assessed automatically with an LLM prompt refined through systematic prompt
+    tuning to produce more coherent and linguistically valid scoring distributions.
+  results: ''
+  limitations: The LLM can assign a relatively high vocabulary-richness score to a single-word answer.
+  sources:
+  - http://www.apsipa.org/proceedings/2025/papers/APSIPA2025_P102.pdf
+  - https://github.com/zbowen0225/SG-children-dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5eb017281f

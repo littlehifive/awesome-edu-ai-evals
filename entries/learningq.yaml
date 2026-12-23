@@ -44,6 +44,32 @@ facets:
   modality:
   - text
   size: over 230,000 document-question pairs; test sets are 10% of the Khan Academy questions and all TED-Ed questions
+card:
+  task: Generate an educational question from a lecture transcript or article.
+  items_built: Questions and their source materials were crawled from TED-Ed and Khan Academy. Khan Academy questions
+    were filtered using a classifier trained on questions manually labeled as useful or not useful for learning,
+    and the filtered data were divided into training, validation and test sets.
+  example: ''
+  scoring: Generated questions are compared automatically with the reference questions using BLEU-1 through BLEU-4,
+    Meteor and ROUGE-L, with results reported separately for Khan Academy and TED-Ed.
+  judge: Automatic BLEU, Meteor and ROUGE-L metrics assign the scores.
+  scale: BLEU-1, BLEU-2, BLEU-3, BLEU-4, Meteor and ROUGE-L.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Generated questions are automatically compared with the reference questions.
+  results: Attention Seq2Seq scored highest on all six metrics for both sources, achieving BLEU-4 scores of 3.63
+    on Khan Academy and 1.15 on TED-Ed.
+  limitations: ''
+  sources:
+  - https://github.com/AngusGLChen/LearningQ
+  extracted: '2026-12-23'
+signals:
+  citations: 120
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 65
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

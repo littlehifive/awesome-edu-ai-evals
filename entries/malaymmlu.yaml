@@ -29,6 +29,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 24,213 questions
+card:
+  task: Choose the correct answer to each Malay-language multiple-choice school question.
+  items_built: Teachers created practice exam questions and answer keys and voluntarily uploaded them to an online
+    learning platform. The researchers removed non-text questions, non-Latin characters, missing options or answers,
+    external URLs and duplicates above 85% string similarity, added missing option letters, and had experts manually
+    verify the processed questions.
+  example: Mengapakah orang laut di Melaka sangat penting semasa pemerintahan Parameswara? A. Menjaga keselamatan
+    laut Melaka B. Menangkap Ikan
+  scoring: Model answers are compared automatically with the answer key to calculate first-token and full-answer
+    accuracy. Results include accuracy by topic and an overall average.
+  judge: Automatic comparison with the answer key assigns the scores.
+  scale: Correct or incorrect per question; first-token and full-answer accuracy reported as percentages.
+  validation: ''
+  score_meaning: Higher accuracy means more answers match the key; 100% means every answer is correct under the
+    chosen scoring method.
+  annotation_process: Outputs are compared automatically with the reference answers supplied with the questions.
+  results: GPT-4o achieved 84.98% average zero-shot first-token accuracy, and GPT-4 achieved 80.11%; these were
+    the only two models above 80% in the paper's evaluation.
+  limitations: The authors identify the exclusion of multimodal questions, essay-format questions and local colloquialisms
+    as limitations that restrict coverage of real-world examinations and Malay language use.
+  sources:
+  - https://aclanthology.org/2024.findings-emnlp.36/
+  - https://huggingface.co/datasets/UMxYTLAILabs/MalayMMLU
+  - https://github.com/UMxYTL-AI-Labs/MalayMMLU
+  extracted: '2026-12-23'
+signals:
+  citations: 25
+  citations_source: OpenAlex
+  hf_downloads: 477
+  github_stars: 75
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9f6ab35277]
   extracted: 2026-12-23

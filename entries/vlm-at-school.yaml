@@ -42,6 +42,41 @@ facets:
   - image
   - text
   size: 2,038 questions on 486 images; nine domains (maths 308, arts 286, history 264, geography 251, physics 234, religion 206, biology 169, music 166, sports 154)
+card:
+  task: Answer an open-ended German question using the supplied image and school-subject knowledge, or state that
+    the requested information is not shown.
+  items_built: The authors mostly wrote the questions themselves, with some taken from books, using German grades
+    8 to 10 textbooks, books for pupils and intermediate practitioners, and additional internet images for music
+    and religion. Questions were created by native German speakers and filtered to exclude those answerable without
+    the image.
+  example: '"Which limb belongs to a whale? State the number!"'
+  scoring: LLM judges compare each answer with a known ground-truth answer using question-specific scoring hints.
+    The reported accuracy uses the average of the Llama and Mistral scores.
+  judge: Llama 3.3 70B and Mistral 2 Large 123B assign the final scores.
+  scale: Overall and subject-specific accuracy, reported as percentages.
+  validation: ''
+  score_meaning: Higher accuracy means better agreement with the ground-truth answers; adversarial questions require
+    recognizing that the requested content is absent from the image.
+  annotation_process: 'Three judges initially scored model answers independently: Mistral 2 Large, Llama 3.3 and
+    Qwen 2.5 72B. Qwen was excluded from the final average because the authors found it overly critical, and public
+    question-specific hints were used to address cases of overly strict or generous scoring.'
+  results: Across thirteen open-weight VLMs, the highest overall accuracy was below 45% and the lowest was about
+    24%.
+  limitations: The authors identify quantization of models above 70B parameters, overlap between subject categories,
+    residual opportunities to guess answers, the absence of a human baseline, and the exclusion of commercial API-only
+    models as limitations.
+  sources:
+  - https://arxiv.org/abs/2506.11604
+  - https://github.com/iisys-hof/vlms-at-school
+  - https://iisys-hof.github.io/vlms-at-school/
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8f4d2e31da

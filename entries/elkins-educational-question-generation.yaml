@@ -41,6 +41,46 @@ facets:
   modality:
   - text
   size: 68 context passages; 612 generated questions
+card:
+  task: Generate an educational question from a passage at a specified Bloom's taxonomy or difficulty level.
+  items_built: The authors selected 68 Wikipedia passages of 6-9 sentences, comprising 31 machine-learning passages
+    and 37 biology passages. InstructGPT generated nine questions per passage using five hand-crafted examples per
+    prompt, producing 612 candidates, of which 540 were unique.
+  example: ''
+  scoring: Teachers assign binary labels for relevance, grammar, adherence to the requested category and answerability
+    from the passage, reported as mean scores by domain. Each question's usefulness score is the average of two
+    teachers' ratings, and these question scores are averaged across candidates within each domain.
+  judge: The judges were 11 annotators with biology teaching experience at high-school level or above and eight
+    with university teaching experience in CS, ML, AI, mathematics or statistics.
+  scale: Four binary quality metrics, reported as means; usefulness from 1 to 4, reported as a mean.
+  validation: On a shared passage in each domain, observed agreement for ML/BIO was 100%/100% for relevance, 92.6%/100%
+    for grammar, 62.2%/79.9% for adherence, 94.4%/86.7% for answerability and 62.7%/62.8% for usefulness. Usefulness
+    Cohen's kappa was 0.537 for ML and 0.611 for biology, with kappa of 1 on usefulness distractors.
+  score_meaning: Positive binary labels mean the question references a passage concept, contains no grammatical
+    errors, matches the requested category or can be answered using the passage without other information, respectively;
+    higher means indicate more questions meeting each criterion. Usefulness levels are 1, not useful; 2, useful
+    with major edits taking more than a minute; 3, useful with minor edits taking less than a minute; and 4, useful
+    without edits.
+  annotation_process: Biology annotators were recruited through Upwork and ML annotators through word of mouth at
+    McGill and Mila; a pilot checked the training and metrics, and each annotator was trained on two quality metrics
+    plus usefulness. Each annotated questions from six passages plus a shared seventh passage, with candidate order
+    randomized and one metric rated at a time. Annotators failing to agree with at least 80% of unmarked distractors
+    were excluded, and ratings of not useful or useful with major edits required a reason.
+  results: InstructGPT's mean usefulness was 3.509 for machine learning and 3.593 for biology, between useful with
+    minor edits and useful without edits in both domains.
+  limitations: The authors identify the use of a single LLM, the treatment of duplicate questions as independent
+    candidates and the lack of comparison with human-authored questions as limitations.
+  sources:
+  - https://arxiv.org/abs/2304.06638
+  - https://github.com/sabina-elkins/educational_CQG
+  extracted: '2026-12-23'
+signals:
+  citations: 130
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 10
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5c5790ca0d

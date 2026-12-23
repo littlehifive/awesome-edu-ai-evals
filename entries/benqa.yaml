@@ -43,6 +43,37 @@ facets:
   modality:
   - text
   size: 5,161 questions, each in Bengali and English (447 grade 8, 1,857 grade 10, 2,857 grade 12)
+card:
+  task: Answer each Bengali or English science or mathematics exam question by choosing one of four options.
+  items_built: Four typists proficient in Bengali and English digitized printed board-exam questions and solution-book
+    answers, preserving the official English versions. Automated translation and embedding matching aligned the
+    language pairs, two native Bengali speakers proficient in English verified every pair, and filters removed noisy
+    items and inconsistent answer keys.
+  example: ''
+  scoring: Model outputs are manually compared with the solution-book answer key, and accuracy is the share of final
+    answers that match the key.
+  judge: Human evaluators check final answers against the answer key.
+  scale: Each answer is correct or incorrect; the final metric is accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; a correct final answer receives credit
+    even when intermediate reasoning is invalid.
+  annotation_process: Evaluators manually inspect the model's final answer rather than relying on automated answer
+    extraction.
+  results: GPT-4 (gpt-4-1106-preview) performed best in both languages, with a smaller Bengali-English performance
+    gap than GPT-3.5.
+  limitations: The authors note that excluding figure-based questions limits coverage of visual reasoning and that
+    multiple-choice questions can allow models to use shortcuts.
+  sources:
+  - https://arxiv.org/abs/2403.10900
+  - https://github.com/sheikhshafayat/BEnQA
+  extracted: '2026-12-23'
+signals:
+  citations: 35
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_33f0851af9

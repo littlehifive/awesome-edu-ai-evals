@@ -41,6 +41,43 @@ facets:
   modality:
   - text
   size: 4,918 essay-feedback pairs (500 test, 400 dev, 4,018 train)
+card:
+  task: Write essay-level feedback for an English learner's essay, addressing its content, organization and language.
+  items_built: The released second version contains feedback from educational consultant Mary Rose, split into 4,018
+    training, 400 development and 500 test pairs. The authors removed essays requiring reference images and short
+    feedback posts, and used heuristics and named entity recognition to remove noise, forum information and personal
+    names.
+  example: '"It is widely believed that all people who are entitled to university education should have provision
+    of free-of-charge education for all, whether rich or poor. From my perspective, I totally disagree with this
+    statement."'
+  scoring: Generated feedback is compared with reference feedback using BERTScore, ROUGE-1, ROUGE-2, ROUGE-L and
+    BLEU. Human evaluators separately score relevance and accuracy, coverage of weaknesses, coverage of strengths,
+    specificity and actionability, and helpfulness, with the two ratings for each sample averaged.
+  judge: Automatic text-comparison metrics and six human evaluators experienced in NLP or linguistics assign scores.
+  scale: Human ratings from 1 to 3 on five criteria; BERTScore, ROUGE-1, ROUGE-2, ROUGE-L and BLEU.
+  validation: ''
+  score_meaning: For relevance, scores 1, 2 and 3 mean mainly incorrect or irrelevant, mixed, and fully correct
+    and relevant; for strengths they mean none, one, and more than one; for weaknesses they mean none relevant or
+    only minor issues, 1-2 including major issues, and more than 2 including major issues. Specificity ranges from
+    general to partly specific to mostly specific and actionable, while helpfulness ranges from not helpful to somewhat
+    helpful to helpful, so higher human ratings indicate better feedback on each criterion.
+  annotation_process: The human evaluation covered 20 essays with feedback from four baselines, totaling 80 feedback
+    samples. Each sample was rated by two evaluators using written instructions with anchors for all five criteria.
+  results: ''
+  limitations: The authors note that forum feedback providers are not necessarily qualified, AI-augmented feedback
+    can be inaccurate or irrelevant, the corpus covers only English, learner backgrounds and proficiency were not
+    studied, and some noise, names and misplaced prompts remain after cleaning.
+  sources:
+  - https://aclanthology.org/2024.naacl-short.36/
+  - https://github.com/shabnam-b/LEAF
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_68c642838b

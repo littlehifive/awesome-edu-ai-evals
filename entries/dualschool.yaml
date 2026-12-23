@@ -38,6 +38,42 @@ facets:
   modality:
   - text
   size: over 1,300 primal-dual pairs plus error-injected variants
+card:
+  task: Given a linear program, write its dual in gurobipy code, or verify, correct or classify an error in a supplied
+    primal-dual pair.
+  items_built: The authors combined two-dimensional bounded toy polytopes, continuous relaxations of small combinatorial
+    optimization problems, and instances from ComplexOR, Easy LP, NL4OPT and NLP4LP. They generated reference duals
+    by automatic symbolic dualization and injected labeled errors for correction, verification and classification.
+  example: ''
+  scoring: For generation and correction, automatic evaluation compares the produced dual with the reference using
+    CGED, NGED and objective-value matching, reporting the percentage marked correct by each measure. Verification
+    and classification use the percentage of correct choices; code that crashes or cannot be parsed counts as incorrect.
+  judge: Automatic comparison with symbolically generated reference duals and known correctness or error labels
+    assigns the scores.
+  scale: Binary correctness per item, aggregated as percentage accuracy; Exec% measures successful production of
+    an MPS file.
+  validation: ''
+  score_meaning: Zero CGED means the candidate matches the reference after allowing changes in variable and constraint
+    order, sign conventions, objective and inequality senses, and slack-variable use. Higher accuracy means more
+    correct responses, while a high Exec% indicates executable output rather than mathematical correctness.
+  annotation_process: Generated gurobipy code runs in a sandbox, and the resulting model is exported to MPS for
+    automatic reference comparison. Verification and classification answers are extracted either from XML within
+    free-flowing responses or through an enforced JSON schema.
+  results: Phi 4-14B achieved the best reported generation result, with 47.8% CGED accuracy and 53.7% objective-match
+    accuracy on NL4OPT under zero-shot prompting. Correction accuracy remained below 60% across all tested models
+    and error types.
+  limitations: Resource limits restricted experiments to small and medium-sized open-weight models, and CGED does
+    not treat variable or constraint scaling and variable substitutions as equivalent.
+  sources:
+  - https://arxiv.org/abs/2505.21775
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e958bb3329

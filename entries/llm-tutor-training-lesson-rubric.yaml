@@ -27,6 +27,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 17 binary codes over four lesson sections (title page 2, each of two scenarios 4, instruction 5, conclusion 2)
+card:
+  task: Generate an English scenario-based lesson that trains novice tutors to teach middle-school mathematics online,
+    including learning objectives, two scenarios with questions and feedback, research-backed instruction, and a
+    conclusion with references.
+  items_built: The rubric adapts Vai and Sosulski's Essentials of Online Course Design (2011) to scenario-based
+    tutor-training lessons. It was applied to 15 GPT-4o lessons covering three topics across five prompting strategies,
+    using research articles retrieved by a lesson designer.
+  example: ''
+  scoring: Human coders award one point for each of 17 criteria met, then sum the points for each lesson and average
+    lesson totals across the three topics for each prompting strategy. Results also report how many of the three
+    lessons met each criterion after consensus.
+  judge: Two human coders with middle-school mathematics tutoring experience assign the ratings.
+  scale: Binary criteria worth 0 or 1 point; lesson totals from 0 to 17, averaged across three lessons per strategy.
+  validation: Independent ratings achieved Cohen's kappa of 0.72, described as substantial agreement.
+  score_meaning: Higher totals mean a lesson meets more of the rubric's design criteria, rather than demonstrating
+    greater learning gains. A criterion score of 3/3 means all three lessons met that standard, while 0/3 means
+    none did.
+  annotation_process: Both coders had completed more than ten lessons on the tutor-training platform and attended
+    multiple training sessions, collaboratively rating sample lessons until they reached sufficient agreement. They
+    then independently rated each generated lesson and resolved disagreements through discussion with a third reviewer
+    who had the same tutoring experience and platform-training background.
+  results: GPT-4o (gpt-4o-2024-05-13) achieved its highest average with three-segment generation, scoring 14.67
+    out of 17, compared with 10.67 for one-segment generation.
+  limitations: The authors note that the rubric draws primarily on one course-design resource and needs further
+    validation against established rubrics, and that human judgments of lesson quality do not establish effects
+    on learning outcomes.
+  sources:
+  - https://arxiv.org/abs/2506.17356
+  - https://osf.io/wafnm/files/osfstorage?view_only=e6dfcb2c31854245b4882621f7469be5
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_21ab71cf79]
   extracted: 2026-12-23

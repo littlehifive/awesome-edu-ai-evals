@@ -46,6 +46,35 @@ facets:
   modality:
   - voice
   size: 122 hours, 130,733 recordings, 10 languages
+card:
+  task: Transcribe a recording of a child reading a word, phrase, sentence or passage.
+  items_built: Filipino seed prompts were arranged in increasing difficulty, and translators recommended by MBHTE
+    created corresponding prompts following syllable structures and difficulty rather than translating word for
+    word. Grade 1-3 pupils read the prompts under teacher supervision, and teachers asked them to repeat recordings
+    when they heard mistakes.
+  example: ''
+  scoring: The recognized words are compared with the recorded prompts used as ground-truth transcriptions, and
+    recognition performance is reported as word error rate on each language's test subset.
+  judge: Automatic comparison with the ground-truth prompt transcriptions assigns the scores.
+  scale: Word error rate (WER), reported as a percentage for each language's test subset.
+  validation: ''
+  score_meaning: Lower WER means closer agreement between the recognized speech and the reference transcription.
+  annotation_process: Each recording was paired with the prompt presented to the child, and these reference transcriptions
+    were used for automatic comparison with recognition outputs.
+  results: XLSR-Wav2Vec2 with language-model boosting achieved 33.31% WER on 5.86 hours of English test audio. The
+    fine-tuned Filipino model with language-model boosting scored 50.59% WER in the prose and 50.69% in Table 2
+    on 14.71 hours of test audio.
+  limitations: ''
+  sources:
+  - http://www.lrec-conf.org/proceedings/lrec-coling-2024/sigul/pdf/2024.sigul-1.8.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f22011215d

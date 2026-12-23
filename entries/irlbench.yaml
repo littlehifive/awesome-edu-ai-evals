@@ -30,6 +30,44 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,700 question and marking-scheme pairs (850 per language); 18.11% with images
+card:
+  task: Write a long-form answer in the question's language, English or Irish, interpreting any accompanying figures,
+    tables or diagrams.
+  items_built: The authors used gemini-2.0-flash to extract 1,700 question and marking-scheme pairs from official
+    2024 Higher Level Leaving Certificate PDFs, selecting three subjects from each of four subject groups and excluding
+    Languages. The same model checked extraction errors before human annotators corrected duplicated text, typographical
+    errors and missing pairs; 18.11% of samples contain graphical illustrations.
+  example: ''
+  scoring: The judge compares each generated answer with the original question and official marking scheme and labels
+    it correct or incorrect; accuracy is the percentage labeled correct, reported by language and subject group.
+    Language fidelity is the percentage of responses to Irish questions classified as Irish.
+  judge: gemini-2.5-flash judges correctness, and a FastText-based language identification model classifies response
+    language.
+  scale: Binary correctness and Irish-language labels per response; percentage accuracy and percentage language
+    fidelity.
+  validation: ''
+  score_meaning: Correctness is a binary judgment rather than the partial-credit score available under the official
+    marking scheme. A response is classified as non-Irish if more than 50% of its sentences are detected as English;
+    higher accuracy and language fidelity mean more correct answers and more Irish-language responses, respectively.
+  annotation_process: For each correctness judgment, the automated grader receives the question, official marking
+    scheme and candidate answer together in a prompt. For language identification, each answer to an Irish question
+    is split into sentences and classified sentence by sentence.
+  results: o4-mini achieved the highest English accuracy at 76.17%, while gpt-4.1 achieved the highest Irish accuracy
+    at 58.43%. o4-mini scored 55.82% on Irish.
+  limitations: The authors identify coverage of only one extremely low-resource language, Irish, and scalability
+    and robustness challenges with LLM-based judging.
+  sources:
+  - https://arxiv.org/abs/2505.13498
+  - https://huggingface.co/datasets/ReliableAI/IRLBench
+  - https://github.com/ReML-AI/IRLBench
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: 246
+  github_stars: 13
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2936e05150]
   extracted: 2026-12-23

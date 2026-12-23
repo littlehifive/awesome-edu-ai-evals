@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: over 11,000 items, 24 task types
+card:
+  task: Answer an educational question, classify classroom dialogue, score a student essay, or generate questions,
+    a teaching design or a text, according to the item's instructions.
+  items_built: Items combine Gaokao, Zhongkao and primary and middle school assessments, real student essays, classroom
+    transcripts, and expert-written creative prompts and ethical dilemmas. A multi-agent pipeline converted and
+    standardized the materials, with human expert review and a classifier checking their assignment to cognitive
+    dimensions.
+  example: ''
+  scoring: Multiple-choice answers and dialogue labels are compared with reference answers using accuracy, while
+    poetry appreciation and reading comprehension use ROUGE-L against reference responses. Essay scores are compared
+    with certified instructors' scores using RMSE, and creative outputs receive GPT-based evaluations.
+  judge: Automatic reference-based scoring handles objective tasks and essays; a GPT-based evaluator judges creative
+    outputs.
+  scale: Task-level accuracy percentages, ROUGE-L, essay-score RMSE and GPT-based scores; an overall average is
+    also reported.
+  validation: Subjective-label cross-review used an inter-annotator agreement threshold above 90%.
+  score_meaning: Higher accuracy means more answers match the reference, and higher ROUGE-L means greater text overlap
+    with reference responses. Lower RMSE means predicted essay scores are closer to instructors' scores.
+  annotation_process: Twelve educational experts participated in annotation, with AI agents routing items and suggesting
+    labels that experts could accept or override. Certified instructors scored essays using official grading rubrics,
+    and experienced educators labeled classroom transcripts using a predefined taxonomy of pedagogical discourse.
+    Subjective labels underwent double-blind cross-review coordinated by a consensus agent.
+  results: Spark-X1 ranked first with a reported overall average of 81.1% in zero-shot evaluation and 77.4% with
+    three examples per task.
+  limitations: The authors identify limited international applicability from the Chinese educational focus, GPT-based
+    assessment that can miss creative and ethical nuances, and the absence of multimodal components.
+  sources:
+  - https://arxiv.org/abs/2512.00290
+  - https://github.com/Maerzs/E_edueval
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fbe2f2cf2a]
   extracted: 2026-12-23

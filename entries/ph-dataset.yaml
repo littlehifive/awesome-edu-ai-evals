@@ -25,6 +25,33 @@ facets:
   rated_responses: true
   modality: [text]
   size: 2,193 physics and 2,000 history questions, plus two history exam papers with rated model answers
+card:
+  task: Answer Chinese secondary-school physics and history multiple-choice questions and complete junior and senior
+    secondary history exam papers.
+  items_built: The multiple-choice collection contains 2,193 physics questions, including 36 with multiple correct
+    answers, and two sets of 1,000 history questions with no shared IDs.
+  example: ''
+  scoring: Multiple-choice answers are compared with answer keys to calculate accuracy. History exam answers receive
+    human scores and ratings of factual errors, knowledge completeness, logical soundness, language fluency, consistency
+    with values, off-syllabus knowledge and unnecessary or irrelevant content.
+  judge: Answer keys determine multiple-choice correctness, and human raters score the history exam answers.
+  scale: Multiple-choice accuracy; human-assigned exam scores, score rates and qualitative ratings.
+  validation: ''
+  score_meaning: Higher multiple-choice accuracy means a larger share of answers match the answer key.
+  annotation_process: Multiple-choice outputs are checked against the answer key. Human scoring sheets record assessments
+    of three models' answers to junior and senior secondary history papers.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/hcffffff/PH-dataset-OMC
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1ace7095cc]
   extracted: '2026-12-23'

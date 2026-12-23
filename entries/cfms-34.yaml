@@ -24,6 +24,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 951 essays (751 train, 100 dev, 100 test), 34 traits
+card:
+  task: Assign an overall score and rubric-based trait scores to a Chinese primary-school essay.
+  items_built: Primary-school pupils wrote 951 essays in 50-minute classroom examinations using unit-level writing
+    prompts from textbooks. The essays were anonymized and split into training, development and test sets in an
+    8:1:1 ratio, with the test set restricted to essays whose two raters agreed exactly on the overall score.
+  example: ''
+  scoring: Predicted scores are compared automatically with the resolved human scores using quadratic weighted kappa
+    (QWK) and mean squared error (MSE). Overall QWK is calculated across essays, while trait QWK is calculated separately
+    for each of the 20 evaluated core traits and then averaged.
+  judge: The reference scores come from two trained Chinese-language education specialists from the collaborating
+    education team.
+  scale: Human annotations use 0-5; the main training and evaluation sum the two ratings to 0-10, reporting overall
+    QWK, average trait QWK and MSE.
+  validation: The two experts' overall ratings were within one point for 97.4% of essays, with human-human QWK of
+    0.57. Across the 34 traits, average exact agreement was 0.48, agreement within one point was 0.90, and QWK was
+    0.41.
+  score_meaning: Higher QWK means closer agreement with human ratings, while lower MSE means smaller numerical scoring
+    errors. The 34 traits cover Content, Structure, Expression and Conventions.
+  annotation_process: Two experts independently scored every essay using predefined rubric guidelines, assigning
+    an overall score and 34 sub-trait scores. For the main experiments, their two ratings were summed for each evaluated
+    score.
+  results: HiFTS with Qwen3-4B and GRPO achieved the best reported overall QWK of 0.677 and MSE of 0.741. Human-human
+    overall QWK was 0.57, but this is not strictly comparable because model QWK uses resolved human scores rather
+    than one rater's scores against the other's.
+  limitations: The authors state that evaluation across Chinese and English essay-scoring datasets needs extension
+    to more writing genres, learner populations and real classroom interactions to assess scalability and educational
+    impact.
+  sources:
+  - https://arxiv.org/abs/2608.28407
+  - https://github.com/Atiyahsama/HiFTS
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d2b4d18ddf]
   extracted: 2026-12-23

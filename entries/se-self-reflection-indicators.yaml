@@ -25,6 +25,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 indicators; applied to 1,518 annotated reflections (not released)
+card:
+  task: Label each student reflection response for the presence or absence of each of the eight independent reflection
+    indicators.
+  items_built: The framework was adapted from existing reflection frameworks through iterative author review and
+    refinement of definitions, exemplars and confounding phrases. It was applied to 1,518 responses written by 91
+    students answering weekly reflection prompts in a university software engineering project course.
+  example: ''
+  scoring: Predicted labels are compared with human reference labels using Hamming loss and exact match accuracy
+    across the eight indicators, plus accuracy, precision, recall and F1 for each indicator. Encoder classifiers
+    were evaluated with 10-fold cross-validation and per-indicator means and standard deviations; zero-shot models
+    were evaluated on all 1,518 responses, including macro and micro averages.
+  judge: Reference labels were assigned by the first author and two teaching staff from the project course.
+  scale: Eight independent presence-or-absence labels per response; exact match accuracy, Hamming loss, per-indicator
+    classification metrics, macro and micro averages, and Krippendorff's alpha.
+  validation: After guideline refinement, human agreement exceeded Krippendorff's alpha of 0.8 for six indicators,
+    with Reasoning at 0.72 and Perspective at 0.68. On the final 100-response calibration set, adding RoBERTa as
+    a fourth rater maintained or increased agreement on six indicators, while Description fell from 0.872 to 0.773
+    and Understanding from 0.835 to 0.715.
+  score_meaning: The labels indicate which forms of reflection are present, rather than levels on a single quality
+    scale. Higher F1 and exact match accuracy mean closer reproduction of human labels, with exact match requiring
+    all eight labels to agree; lower Hamming loss means fewer incorrect indicator labels.
+  annotation_process: All three annotators first labeled 100 responses, discussed every disagreement, agreed on
+    final decisions and refined the guidelines before completing a second 100-response agreement round. They then
+    labeled separate portions independently, with the first author re-annotating one in every five items to check
+    ongoing reliability.
+  results: Fine-tuned RoBERTa performed best, with F1 scores of at least 0.80 on six indicators, 0.732 for Reasoning
+    and 0.595 for Perspective. Among zero-shot models, Qwen3:14b achieved macro F1 of 0.745 and exact match accuracy
+    of 0.229, compared with 0.734 and 0.189 for GPT-OSS:20b.
+  limitations: The authors caution that Reasoning and Perspective have only moderate human agreement, the three-question
+    reflection format may influence which indicators appear, and the 1,518-response dataset limits confidence in
+    transfer to other writing styles or differently structured reflections.
+  sources:
+  - https://arxiv.org/abs/2606.22683
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_55cf2689b7]
   extracted: '2026-12-23'

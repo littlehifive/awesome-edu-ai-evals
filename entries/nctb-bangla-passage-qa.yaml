@@ -41,6 +41,35 @@ facets:
   modality:
   - text
   size: about 3,000 question-answer pairs
+card:
+  task: Answer a Bangla question using the accompanying textbook passage.
+  items_built: Human annotators selected approximately 3,000 question-answer pairs from NCTB textbooks for classes
+    6 to 10 and collected the reference answers; passages average 387 words. The authors removed incomplete entries
+    and attempted manual corrections of spelling mistakes.
+  example: 'Question: কোনটি দেহ পরিপোষক খাদ্য? Answer: আমিষ'
+  scoring: Predicted answers are compared automatically with the reference answers using Exact Match and F1. Exact
+    Match is the percentage of questions answered with an exact match, while F1 combines precision and recall based
+    on overlap between predicted and reference answers.
+  judge: Automatic comparison with human-annotated reference answers assigns the scores.
+  scale: Exact match or mismatch per answer, plus overlap-based F1; reported EM and F1 scores.
+  validation: ''
+  score_meaning: 'Higher scores mean closer agreement with the reference answers: EM requires an exact match, while
+    F1 gives credit for partial overlap. An EM of 0.53 means 53% of predicted answers exactly match the references.'
+  annotation_process: Outputs are compared automatically with the reference answers.
+  results: Bangla-BERT achieved the best reported results, with F1 of 0.75 and EM of 0.53.
+  limitations: The authors identify limited dataset size, remaining spelling mistakes, non-factoid questions without
+    precise answers in their passages, repeated passages, tokenizer compatibility problems and computational constraints.
+  sources:
+  - https://arxiv.org/abs/2412.18440
+  - https://data.mendeley.com/datasets/gktc5y2sy2/1
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a2c0e90d82

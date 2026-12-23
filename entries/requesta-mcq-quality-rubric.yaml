@@ -37,6 +37,48 @@ facets:
   modality:
   - text
   size: two binary criteria and six four-point criteria; applied to 200 MCQs from 20 passages
+card:
+  task: Generate multiple-choice questions from an academic passage that test explicit information, inference or
+    the main idea.
+  items_built: ReQUESTA and a single-pass GPT-5 baseline each generated two text-based, two inferential and one
+    main idea question for each of 20 OpenStax textbook passages, yielding 200 questions balanced across four academic
+    domains. The expert rubric was refined over three rounds of scoring 100 practice questions before being applied
+    to this set.
+  example: ''
+  scoring: Experts assess each question against its source passage for answer correctness, distractor incorrectness
+    and question-quality criteria. Final ratings are summarized as means and standard deviations by generation method
+    and question type.
+  judge: Two expert raters assign the scores, occasionally consulting a third rater about disagreements.
+  scale: Two binary checks scored 0 or 1 and four-point quality ratings; results reported as criterion-level means
+    and standard deviations.
+  validation: Final Cohen's weighted kappa was 1 for distractor incorrectness, .80 for overall relevance, .88 for
+    writing clarity, .85 for distractor linguistic features, .80 for distractor semantic plausibility and .91 for
+    distractor semantic uniqueness.
+  score_meaning: A correctness score of 1 means the keyed answer is clearly correct, or the distractors are clearly
+    incorrect, to readers who understand the passage. Higher quality ratings indicate stronger performance on the
+    rated criterion, with higher topic relevance reflecting greater emphasis on central concepts rather than peripheral
+    details.
+  annotation_process: Both raters scored all 200 questions in randomized order with the generation method hidden.
+    Reliability was calculated after every 50 questions, followed by discussion of disagreements and separate score
+    revisions. Remaining disagreements were resolved by taking the lower score.
+  results: ReQUESTA scored higher than the GPT-5 baseline on topic relevance, distractor linguistic features and
+    distractor semantic plausibility, while GPT-5 scored higher on writing clarity. All 200 questions received 1
+    for answer correctness, and the systems did not differ significantly on distractor incorrectness or semantic
+    uniqueness.
+  limitations: The authors identify the need to validate automated evaluation against expert judgments, extend the
+    targeted cognitive categories to application and evaluation, and test generalizability across more domains,
+    text types and populations.
+  sources:
+  - https://arxiv.org/abs/2602.03704
+  - https://github.com/terryyutian/requesta_evaluation
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e1c7dbabc1

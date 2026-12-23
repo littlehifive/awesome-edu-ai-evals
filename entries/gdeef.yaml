@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 criteria, 21 parameters; applied to examples for 100 Oxford 5000 headwords
+card:
+  task: Generate dictionary-style English example sentences for a given headword and part of speech for language
+    learners.
+  items_built: The framework extends established GDEX criteria using lexicographic and computational research to
+    evaluate learner-facing examples. Its reference data cover 100 headwords randomly sampled from the Oxford 5000,
+    retaining the first-listed part of speech, with 1,101 sentence examples from OALD, 748 from LDOCE and 736 from
+    COBUILD.
+  example: ''
+  scoring: 'Automatic measurements are compared with a reference mean and interval for each parameter: the mean
+    averages the three dictionary means, and the interval runs from the lowest to the highest dictionary mean. Significant
+    deviations are flagged and checked against the interval, with statistical tests, direction of difference and
+    qualitative examination informing the interpretation.'
+  judge: Automated NLP tools, Sketch Engine using the British National Corpus, and OpenAI's Moderation API assign
+    the measurements.
+  scale: Separate parameter values, ratios and rates compared with dictionary-derived means and intervals.
+  validation: ''
+  score_meaning: Closeness to the dictionary reference values indicates alignment with established example-writing
+    practices, but higher values are not uniformly better and significant differences do not necessarily indicate
+    poorer quality. Moderation scores above 0.8 classify examples as unsafe for learners.
+  annotation_process: The automated pipeline measures linguistic features and checks sensitivity using the Moderation
+    API. Researchers manually examined 83 examples flagged at the default moderation threshold of 0.2 and used this
+    review to select the 0.8 threshold.
+  results: GPT-4o performed better than GPT-3.5 and was selected for the detailed comparison with dictionary examples.
+    It matched or surpassed the reference standards on 11 of 21 measures, underperformed on three, and had inconclusive
+    results on seven.
+  limitations: The authors identify a need for lexicographer or teacher judgments and learner performance data to
+    support parameter weighting, resolve uncertain evaluations and strengthen reliability.
+  sources:
+  - https://arxiv.org/abs/2612.06930
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ab9a823614]
   extracted: '2026-12-23'

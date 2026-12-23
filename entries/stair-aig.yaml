@@ -24,6 +24,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3-point scale over 4 item components; applied to 24 items (18 multiple choice, 6 fill-in-the-blank)
+card:
+  task: Review an AI-generated critical-thinking assessment item for Grade 7-8 learners, rating its passage, question,
+    answer choices and overall quality and providing feedback and revision suggestions.
+  items_built: 'MACAT developed 24 AI-generated items based on its PACIER critical-thinking framework: 18 multiple-choice
+    items with 10 choices each and six fill-in-the-blank items with six choices each. The extra choices were deliberately
+    requested to allow reviewers to reject poor options, and the items underwent expert and LLM review.'
+  example: ''
+  scoring: LLM ratings are compared with the human expert's reference ratings using means, standard deviations and
+    rating frequencies, reported separately by item type and review dimension. Automatic linguistic measures provide
+    additional information for review rather than a combined quality score.
+  judge: One human expert specializing in critical-thinking assessment supplies the reference ratings for GPT-4o,
+    GPT-4.5-preview, o1-mini and o3-mini.
+  scale: Three-point ratings for each component and overall quality; mean ratings and category frequencies by evaluator
+    and item type.
+  validation: ''
+  score_meaning: A score of 1, Dissatisfied, means fundamentally flawed and to be discarded; 2, Neutral, means revisions
+    are required; and 3, Satisfied, means ready for use or needing only minimal edits. Higher means indicate more
+    favorable quality judgments, not necessarily closer agreement with the expert.
+  annotation_process: The human expert completed one review round, assigning ratings, writing comments and directly
+    suggesting revisions for items rated Neutral or Satisfied. Each of the four LLMs independently reviewed the
+    same items using criteria aligned with the human guidelines, without task-specific examples or access to the
+    human evaluations.
+  results: The LLM judges gave consistently more favorable ratings than the expert, with o3-mini assigning Satisfied
+    in nearly every category. The expert's mean overall quality ratings were 2.22 for multiple-choice items and
+    2.17 for fill-in-the-blank items.
+  limitations: The study tested only one review round with one expert, did not implement or test the full iterative
+    refinement pipeline, relied on superficial linguistic measures for automated screening, and did not measure
+    time savings against tool-free review.
+  sources:
+  - https://aclanthology.org/2025.bea-1.69/
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a7346db64f]
   extracted: 2026-12-23

@@ -29,6 +29,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: "489 multiple-choice items"
+card:
+  task: Choose an answer to each multiple-choice mathematics or reading question, either without a student role
+    or while acting as an average student in the specified grade.
+  items_built: The researchers selected publicly released NAEP questions and aggregate student response statistics,
+    retaining 249 mathematics and 240 reading items in English after excluding questions with diagrams, tables,
+    multimedia or free-form answers. Each record includes answer options, the correct answer and percentages of
+    students selecting each option or omitting the question.
+  example: ''
+  scoring: The selected option is compared with the answer key to assign binary correctness and calculate accuracy.
+    A Rasch item response model uses item difficulties estimated from student percent correct to estimate each model's
+    ability, which is converted to a percentile using the standard normal cumulative distribution; mean absolute
+    deviation from the 50th percentile summarizes alignment across settings.
+  judge: Correctness is determined by matching the extracted option with the answer key, and grade alignment is
+    calculated with a Rasch model.
+  scale: Per-item correctness of 0 or 1; accuracy, Rasch ability θ and percentile rank from 0 to 100; mean absolute
+    percentile deviation from 50.
+  validation: ''
+  score_meaning: An ability of θ = 0, equivalent to the 50th percentile, represents the average student in the target
+    grade and subject. Higher percentiles indicate greater ability, while a smaller absolute distance from 50 indicates
+    better simulation of average student performance.
+  annotation_process: A unified follow-up prompt extracts the model's selected option from its response, and that
+    option is automatically compared with the answer key.
+  results: No model-prompt pair matched average student performance across all grades and subjects. Among the reported
+    grade-enforced results, SocraticLM reached the 49.3rd percentile in grade 12 reading, compared with the average-student
+    reference of 50.
+  limitations: The authors identify limited item and subject coverage, exclusion of visual and free-response questions,
+    reliance on prompted answer extraction, absence of student performance data across grades, and evaluation of
+    prompting rather than fine-tuning or in-context learning.
+  sources:
+  - https://arxiv.org/abs/2507.08232
+  - https://github.com/kvadityasrivatsa/IRT-for-LLMs-as-Students
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_96bb52dbe3]
   extracted: 2026-12-23

@@ -27,6 +27,47 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 2,197 student answers to 181 questions
+card:
+  task: Given a question, a reference answer and a student answer containing text and a diagram, label the answer's
+    correctness and diagram relevance and write feedback explaining the labels, identifying errors and suggesting
+    corrections.
+  items_built: The authors took 160 question-reference answer pairs from NCERT high school science textbooks and
+    generated 21 more with Gemini, checked by a subject matter expert. They constructed 2,197 simulated student
+    responses by combining Gemini-generated text, including deliberately introduced hallucinations, with reference
+    diagrams, manually altered diagrams or unrelated same-subject images.
+  example: ''
+  scoring: Predicted correctness and image-relevance labels are compared with the dataset labels using macro-averaged
+    accuracy, precision, recall and F1-score. Experts rate feedback on four dimensions and mark each item-specific
+    error-detection rubric True or False; ratings are averaged by model and subject, with rubric results reported
+    as proportions.
+  judge: Classification uses the dataset labels; nine subject matter experts, three per subject, score the feedback.
+  scale: Three correctness labels and two relevance labels; classification accuracy, precision, recall and F1-score;
+    four feedback ratings from 1 to 5 and binary error-detection rubric judgments.
+  validation: ''
+  score_meaning: Correctness labels are Correct, Partially Correct or Incorrect; correct and partially correct diagrams
+    count as Relevant, while incorrect diagrams count as Irrelevant. Higher feedback scores mean better grammar,
+    more encouraging feedback, more errors detected and more corrections supplied, with 1 marking the poorest outcome
+    and 5 the best; a higher rubric proportion means more specified errors were detected.
+  annotation_process: 'Dataset correctness labels were assigned from a matrix combining text and image correctness,
+    while recorded synthetic errors were used to template sample feedback and error-detection rubrics. Three experts
+    per subject evaluated model outputs for a random sample of 221 items: 130 biology, 56 chemistry and 35 physics
+    items. Disagreements were resolved by majority vote.'
+  results: Gemini-1.5-flash led correctness classification with 55% accuracy and 0.48 F1, while GPT-4o mini led
+    image-relevance classification with 75% accuracy and 0.74 F1. Expert feedback ratings favored GPT-4o mini in
+    physics and chemistry and Pixtral in biology.
+  limitations: The synthetic responses cover only a subset of real student mistakes, the content is limited to high
+    school physics, chemistry and biology, and manually annotating partially correct diagrams limits the generation
+    pipeline's scalability.
+  sources:
+  - https://arxiv.org/abs/2412.19755
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_764c0f92f4]
   extracted: 2026-12-23

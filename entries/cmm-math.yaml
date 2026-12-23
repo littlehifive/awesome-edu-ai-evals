@@ -29,6 +29,40 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 28,069 problems (22k+ training, 5k+ evaluation)
+card:
+  task: Solve a Chinese school mathematics problem using its text and any accompanying images, giving an answer
+    and, for analysis problems, a worked solution.
+  items_built: The authors extracted questions, answers and solutions from over 10,000 real Chinese exam papers
+    using the Mathpix API, producing 22,248 training items and 5,821 evaluation items. They corrected text and image
+    recognition errors, had students check format and context, and assigned subject labels by majority vote among
+    GPT-4o, Gemini and Qwen-VL-max.
+  example: 妈妈在水果商店买了一些水果。(1) 雪梨和葡萄一共多少克? 合多少千克?(2) 西瓜比草莓多买多少克?
+  scoring: Choice and yes-no responses are compared with the answer key to calculate accuracy. For fill-in-the-blank
+    and analysis responses, GPT-4o assigns a score after receiving the problem, reference solution, reference answer
+    and generated response.
+  judge: Answer-key comparison grades choice and yes-no items, and GPT-4o grades fill-in-the-blank and analysis
+    items.
+  scale: Accuracy as a percentage; GPT-4o scores with a maximum of 10.
+  validation: ''
+  score_meaning: Higher accuracy means more choice and yes-no answers are correct, so 65.98% means roughly 66 out
+    of 100 answers are correct. Higher GPT-4o scores indicate better answers and analytical work.
+  annotation_process: Choice and yes-no outputs are compared automatically with the answer key. GPT-4o receives
+    the problem, solution, answer and model response through a scoring prompt for the other question types.
+  results: GPT-4o with three-shot prompting achieved the highest accuracy at 65.98%. Among open-source models, Math-LMM
+    (72B) led accuracy at 48.57%, while Qwen2-VL-Instruct led the GPT-4o score at 5.26 out of 10.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2409.02834
+  - https://huggingface.co/datasets/ecnu-icalk/cmm-math
+  - https://github.com/ECNU-ICALK/EduChat-Math
+  extracted: '2026-12-23'
+signals:
+  citations: 36
+  citations_source: OpenAlex
+  hf_downloads: 3056
+  github_stars: 62
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8394e00df7]
   extracted: '2026-12-23'

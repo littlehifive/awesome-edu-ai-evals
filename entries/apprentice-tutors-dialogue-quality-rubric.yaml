@@ -24,6 +24,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 criteria, 4 levels each; applied to 150 dialogues (30 problems, 5 models)
+card:
+  task: Guide a learner through a college algebra problem in a multi-turn dialogue using questions and hints rather
+    than giving the answer.
+  items_built: Evaluators acted as students on the same 30 problems taken directly from Apprentice Tutors, producing
+    150 tutoring dialogues across five ChatGPT models. They adapted a tutoring prompt from Salman Khan's ChatGPT
+    interview and responded to each model's hints and questions.
+  example: I'd love you to tutor me on this following math problem, but don't give me the answer. You can ask questions
+    and nudge me in the right direction. I want to make sure I understand it. Here is the problem below. <Problem>
+  scoring: Reviewers summed the five criterion scores for each dialogue and converted the total into a good-quality
+    Yes/No label, reporting the percentage labeled Yes. They separately labeled whether the entire dialogue was
+    correct and compared its final answer with the Apprentice Tutors solution.
+  judge: Two independent human reviewers assigned the dialogue quality and correctness ratings.
+  scale: Each criterion receives 1 to 4 points, totaling 5 to 20; reported metrics are percentages of high-quality
+    dialogues, fully correct dialogues and correct final answers.
+  validation: Cohen's kappa was approximately 0.85 for binary quality labels and 0.82 for whole-dialogue correctness
+    labels.
+  score_meaning: Criterion ratings run from 1 (Poor) through 2 (Fair) and 3 (Good) to 4 (Excellent), with higher
+    scores reflecting clearer explanations, more useful feedback, better-calibrated support, stronger strategy instruction
+    and more consistent encouragement. Totals above 10 count as good quality; any error anywhere in a dialogue makes
+    it incorrect, even if its final answer is right.
+  annotation_process: Both reviewers independently scored each dialogue and examined every model response for mistakes.
+    Evaluators logged chat-history links, final answers and whether those answers matched the tutor-generated answers;
+    results retained separate reviewer assessments, with the headline fully correct result averaged across reviewers.
+  results: GPT-4o had the highest whole-dialogue correctness at 75%, averaged across reviewers, and the highest
+    interactive final-answer accuracy at 93.3%. Across all five models, 90% of dialogues were classified as high
+    quality, but only 56.6% were entirely correct.
+  limitations: The evaluation used simulated learner interactions rather than actual students and covered only mathematics,
+    limiting its coverage of authentic student behavior and other subjects.
+  sources:
+  - https://arxiv.org/abs/2503.16460
+  extracted: '2026-12-23'
+signals:
+  citations: 71
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_50ea84c3e3]
   extracted: '2026-12-23'

@@ -28,6 +28,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1.7k problems (600 released in cmath_dev), plus 60 distractor examples
+card:
+  task: Solve a Chinese elementary-school math word problem and give its numerical answer, including when the problem
+    contains irrelevant numerical information.
+  items_built: The authors converted online workbook and exam files from PDF or Word into text, removed problems
+    with graphics, deduplicated and cleaned the questions, and conducted several rounds of human validation; the
+    initial public release contains 600 problems, with 100 per grade. They also manually built 60 distractor examples,
+    10 per grade, each containing an original problem and five variants with one to five irrelevant numbers.
+  example: 商店里有 9 个蛋糕，卖出去 5 个，还剩多少个？
+  scoring: A regular-expression script extracts numerals likely to be the final answer and marks a response correct
+    if any extracted numeral numerically matches the annotated answer. Accuracy is the proportion marked correct,
+    reported by grade, reasoning-step count, digit count and distractor count.
+  judge: A regular-expression-based script compares extracted answers with the human-annotated answer key.
+  scale: Correct or incorrect per response; percentage accuracy for each evaluated group.
+  validation: Manual examination of a random sample of 200 problems and model responses found 96% precision and
+    98% recall for the automated evaluation.
+  score_meaning: Higher accuracy means more responses contain a matching numerical answer, without requiring correct
+    reasoning. A grade-level accuracy of at least 60% counts as passing that grade.
+  annotation_process: Model outputs are compared automatically with reference answers recorded as integers, decimals,
+    fractions or percentages.
+  results: GPT-4 was the only model to reach at least 60% accuracy in all six grades and maintain robustness against
+    distractors. ChatGPT passed grades 1 through 4 but failed grades 5 and 6.
+  limitations: The authors acknowledge that the annotated number of reasoning steps depends on the chosen solution
+    for a small fraction of problems.
+  sources:
+  - https://arxiv.org/abs/2306.16636
+  - https://huggingface.co/datasets/weitianwen/cmath
+  - https://github.com/XiaoMi/cmath
+  extracted: '2026-12-23'
+signals:
+  citations: 150
+  citations_source: OpenAlex
+  hf_downloads: 4806
+  github_stars: 61
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_65b70b144e]
   extracted: '2026-12-23'

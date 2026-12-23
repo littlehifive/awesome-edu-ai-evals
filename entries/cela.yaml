@@ -28,6 +28,45 @@ facets:
   rated_responses: true
   modality: [text]
   size: "150 cloze tests (3,000 questions); 2,597 reliability and 1,730 validity instances"
+card:
+  task: Classify each four-option cloze question in a passage as reliable or unreliable and as measuring grammar,
+    measuring reading comprehension, or invalid.
+  items_built: 'The authors collected and generated 150 cloze tests containing 3,000 questions, using expert-designed
+    CLOTH tests and four distractor-generation methods: Randomized, Hill, Jiang and Panda. All five versions shared
+    passages, blanks and correct answers; native English speakers labeled question quality, and retaining only agreed
+    annotations left 2,597 reliability labels and 1,730 validity labels.'
+  example: '"I remember sitting in that dark hall listening to Mr. Zigler ____ everyone''s spirits up to the ceiling."
+    Options: [raise, rise, educate, disappointed].'
+  scoring: Predicted labels are compared with the retained human labels across questions. Reliability is evaluated
+    with precision, recall and F1, treating unreliable questions as positive; validity is evaluated with micro-
+    and macro-averaged F1 and separate F1 scores for each of its three classes.
+  judge: The references are labels from native English-speaking Amazon Mechanical Turk workers living in the United
+    States.
+  scale: Binary reliability labels and three-class validity labels; reliability precision, recall and F1, plus validity
+    micro F1, macro F1 and per-class F1.
+  validation: Fleiss' kappa among annotators was 0.67 for reliability and 0.45 for validity.
+  score_meaning: A reliable question has exactly one correct option; a valid question requires grammar alone or
+    reading comprehension alone to distinguish the answer from distractors, while other questions are invalid. Higher
+    F1 means closer agreement with the human quality labels, with reliability F1 specifically measuring detection
+    of unreliable questions.
+  annotation_process: Three different workers annotated each question, selecting the number of correct answers and
+    the language ability measured, with instructions and examples. Workers needed approval rates above 98%, and
+    attention checks screened for bots and inattentive work. All annotations with disagreement were discarded.
+  results: ''
+  limitations: The authors identify fixed expert-designed blanks, difficulty scaling human annotation, and English-only
+    task definitions as limitations, noting that other languages may require different definitions and language-specific
+    resources or experts.
+  sources:
+  - https://aclanthology.org/2023.findings-eacl.39/
+  - https://github.com/zz-zhang/cloze-quality-estimation
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2803e0465d]
   extracted: 2026-12-23

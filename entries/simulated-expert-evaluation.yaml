@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 120 student personas in the replication experiments
+card:
+  task: Predict the probability that a student with a specified skill profile will answer each post-test question
+    correctly after receiving the supplied instructional material.
+  items_built: The worksheet experiment used GPT-4 to generate three worksheets per step over 19 optimization steps
+    and six randomly selected ALGEBRA problems as a fixed post-test. A separate experiment used 120 student personas,
+    split by initial skill levels and assigned to practice or worked-example instruction.
+  example: In a class, there are twice as many girls as boys. If the total number of students in the class is 45,
+    how many boys and girls are there in the class? Set up and solve a system of equations to answer the question.
+  scoring: The predicted success percentages are extracted and averaged across post-test questions to produce a
+    post-test score. In the worksheet optimization experiment, the final worksheet score is the mean of three independent
+    evaluations.
+  judge: The evaluator is gpt-3.5-turbo-16k with temperature set to 0.
+  scale: Success probability from 0 to 100 per question; mean predicted post-test score from 0 to 100.
+  validation: Predicted worksheet scores correlated with human teacher preferences at Pearson r = 0.661, p < 0.05.
+    The evaluations also reproduced the Expertise Reversal Effect and the Variability Effect.
+  score_meaning: A higher score means the evaluator predicts better student performance after instruction, rather
+    than measuring actual student learning. A score of 70 represents an average predicted probability of answering
+    correctly of 70% across the post-test questions.
+  annotation_process: Post-test questions are presented sequentially in the same conversation, retaining earlier
+    questions and predictions as context. For the human check, 95 US-based Prolific participants with teaching backgrounds
+    were recruited to compare worksheet pairs using a preference slider, with two sample test questions shown; the
+    correlation figure reports 56 teachers.
+  results: ''
+  limitations: The authors caution that teacher judgments sometimes fail to distinguish worksheets with predicted
+    scores from 60 to 90, that other educational findings may not be replicated, and that teacher-based validation
+    cannot replace direct studies of student learning.
+  sources:
+  - https://arxiv.org/abs/2403.02795
+  - https://github.com/StanfordAI4HI/ed-expert-simulator
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 7
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_57068734fc]
   extracted: '2026-12-23'

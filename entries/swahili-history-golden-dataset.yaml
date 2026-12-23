@@ -43,6 +43,31 @@ facets:
   modality:
   - text
   size: 500 question-answer pairs (about 60% English, 30% Swahili, 10% code-switched)
+card:
+  task: Answer a Tanzanian secondary-school History question in English, Swahili or code-switched language using
+    retrieved curriculum material.
+  items_built: The stratified dataset contains 500 question-answer pairs drawn from Forms 1-4 textbooks, the national
+    syllabus and NECTA examinations.
+  example: ''
+  scoring: ''
+  judge: Two secondary school teachers rated faithfulness on 120 responses.
+  scale: ''
+  validation: The two teachers' faithfulness ratings had a Cohen's kappa of 0.714.
+  score_meaning: ''
+  annotation_process: ''
+  results: Under the curriculum-aware pipeline, Qwen2.5-0.5B achieved the best reported answer quality, with F1
+    of 32.7% and faithfulness of 83.0%. Its end-to-end latency was at most 1.24 seconds.
+  limitations: The code-switched evaluation subset was small.
+  sources:
+  - https://doi.org/10.3390/technologies14020129
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_13d439464f

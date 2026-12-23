@@ -42,6 +42,43 @@ facets:
   - text
   - image
   size: 40,971 exercises (15,297 with solutions; 7,195 multiple choice)
+card:
+  task: Select the correct answer letter for each multiple-choice textbook exercise, with full multimodal instructional
+    context, text-only context or no instructional context.
+  items_built: The authors scraped OpenStax textbook HTML, cleaned exercise and official solution text, normalized
+    equations, and retained figures and alternative text. For exercises with solutions, Qwen2-VL-7B-Instruct selected
+    the subsection that gave the official solution the highest likelihood; these alignments were not human-verified.
+  example: ''
+  scoring: Multiple-choice answers are compared with the correct options, and accuracy is the percentage of exercises
+    answered correctly. A separate evaluation computes the likelihood assigned to each official solution and reports
+    median within-exercise probability ratios comparing full multimodal context with text-only or no context.
+  judge: Automatic comparison with the answer key scores multiple-choice responses, while the model under test supplies
+    reference-solution likelihoods.
+  scale: Correct or incorrect per multiple-choice item, aggregated as percentage accuracy; median solution-probability
+    ratios across exercises.
+  validation: ''
+  score_meaning: Higher accuracy means more exercises answered correctly. A median probability ratio above 1 means
+    full multimodal context increases the likelihood assigned to the official solution relative to the comparison
+    condition, rather than measuring absolute answer accuracy.
+  annotation_process: Structured decoding restricts each multiple-choice response to one available answer letter,
+    which is checked automatically against the answer key.
+  results: Qwen3-VL-32B-Instruct achieved the highest overall multiple-choice accuracy, 41.04% with full multimodal
+    context, compared with 40.89% without context. On exercises whose instructional context contained an image,
+    it reached 58.97% with full multimodal context.
+  limitations: Coverage is concentrated on widely taught undergraduate subjects, model-based subsection selection
+    cannot distinguish informative context from increased confidence in particular token sequences, one chemistry
+    chapter was excluded because of corrupted source data, and image collection was limited to scraped JPEGs.
+  sources:
+  - https://aclanthology.org/2026.bea-1.25/
+  - https://huggingface.co/datasets/upb-nlp/EduMUSE
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 248
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f603d6df4d

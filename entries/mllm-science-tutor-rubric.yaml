@@ -26,6 +26,38 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 4-5 criteria, 1-5 scale; about 2,020 test and 6,220 training questions
+card:
+  task: Write a single-turn tutorial for a science question with an image and answer choices, guiding a K-12 student
+    through the reasoning and explicitly stating the correct answer.
+  items_built: The evaluation uses 2.02k ScienceQA test questions retained after removing items without images,
+    covering elementary through high school science. The framework applies an educational rubric to tutorials generated
+    for these existing questions.
+  example: '"Which bird''s beak is also adapted to tear through meat? A. bateleur B. roseate spoonbill"'
+  scoring: The simulated student assigns each tutorial an overall rubric-based rating and gives reasons. Ratings
+    are averaged across all test questions to produce each tutor's reported score.
+  judge: GPT-4o assigns the ratings while acting as a K-12 student.
+  scale: Overall tutorial ratings from 1 to 5; mean rating across test questions.
+  validation: ''
+  score_meaning: Ratings mean 1, very poor and confusing or inappropriate; 2, poor with weak connections and minimal
+    engagement; 3, fair with basic concepts but gaps in clarity, scaffolding or encouragement; 4, good, clear and
+    reasonably structured; and 5, excellent, age-appropriate and highly engaging. A higher mean indicates stronger
+    alignment with the tutoring rubric, rather than a higher percentage of correct answers.
+  annotation_process: The judge reads each tutorial under a rubric prompt and returns a rating and short reasons
+    in JSON format. The method lists four criteria, while the judge prompt adds Summary & Takeaways as a fifth criterion.
+  results: GPT-4o achieved the highest mean tutoring score, 4.88 out of 5.
+  limitations: The authors identify reliance on ScienceQA alone, unexamined effects of rubric choice, potentially
+    unreliable judgments from a single simulated student, and evaluation limited to one interaction rather than
+    a multiturn conversation.
+  sources:
+  - https://arxiv.org/abs/2505.06418
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b4e018eee5]
   extracted: '2026-12-23'

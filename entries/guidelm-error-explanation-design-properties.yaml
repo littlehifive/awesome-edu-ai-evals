@@ -37,6 +37,41 @@ facets:
   modality:
   - text
   size: 9 binary criteria and a 4-way ranking; applied to 400 error samples
+card:
+  task: Explain a C program's compile-time or run-time error to a novice student without fixing the program or supplying
+    code.
+  items_built: The evaluation used 400 randomly selected DCC error samples, split equally between compile-time and
+    run-time errors, with prompts containing the full program, error information and applicable run-time context.
+    The framework adapted six criteria from Taylor et al. and added overhelpfulness, economy of words and Socratic
+    guidance, drawing on constructivism and cognitive load theory.
+  example: '"You are a tutor helping a student. Do not fix the program. Do not give code."'
+  scoring: Evaluators marked each response True or False on nine properties and ranked the four models' responses
+    to each error against one another. Ratings were aggregated into average acceptance rates for each property and
+    the percentage of responses receiving each rank, separately for compile-time and run-time errors.
+  judge: Three academics experienced with the CS1 course assigned the ratings and rankings.
+  scale: Nine binary property ratings and ranks from 1 to 4 per response; aggregate property acceptance rates and
+    ranking percentages.
+  validation: ''
+  score_meaning: True indicates that the named property is present, so higher rates are desirable except for Inaccuracy
+    Present and Overhelpful. Rank 1 means best and rank 4 means worst; the first-place percentage shows how often
+    a model's response was preferred over the other three.
+  annotation_process: Before independent evaluation, the academics jointly rated 12 responses outside the evaluation
+    set to establish consensus. Each academic then evaluated an allocated subset in a spreadsheet, without knowing
+    which model produced each response.
+  results: GuideLM was most often ranked first, with first-place rates of 32.6% for run-time errors and 44.6% for
+    compile-time errors.
+  limitations: The authors state that improved Socratic guidance and economy of words came at the cost of conceptual
+    accuracy, while effects on student learning remained a subject for ongoing evaluation.
+  sources:
+  - https://arxiv.org/abs/2502.20527
+  extracted: '2026-12-23'
+signals:
+  citations: 24
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4baffa8471

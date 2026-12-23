@@ -44,6 +44,46 @@ facets:
   modality:
   - text
   size: 28,426 Kor-Learner, 109,559 Kor-Lang8 and 17,559 Kor-Native sentence pairs
+card:
+  task: Correct the grammatical errors in each Korean sentence.
+  items_built: Kor-Learner contains 28,426 sentence pairs from NIKL learner essays corrected by professional Korean
+    tutors; the authors reconstructed word-level corrections, manually inspected the pairs and discarded sentences
+    with insufficient annotations. Kor-Native contains 17,559 filtered pairs made by native speakers transcribing
+    Google Text-to-Speech readings of correct sentences, while Kor-Lang8 contains 109,559 pairs from learner writing
+    corrected by native speakers on Lang-8 and filtered with Korean-language cleanup rules.
+  example: 'Original: 저는 더 한국어를 배우고 싶어요. Corrected: 저는 한국어를 더 배우고 싶어요.'
+  scoring: The M² scorer compares model edits with reference edits aligned by KAGAS and reports precision, recall
+    and F0.5; GLEU measures n-gram matching against the corrected sentences. Test results use checkpoints selected
+    by validation GLEU, with KoBART scores averaged over three training seeds.
+  judge: The automatic M² and GLEU scorers compare outputs with reference corrections.
+  scale: Test-set M² precision, recall and F0.5, plus GLEU.
+  validation: Three Korean GEC experts majoring in Korean linguistics checked KAGAS error-type annotations, with
+    weighted acceptance rates of 87.34% for Kor-Learner, 93.93% for Kor-Native and 87.06% for Kor-Lang8. Agreement
+    was 0.4386 by Fleiss' kappa and 0.4392 by Krippendorff's measure.
+  score_meaning: Higher scores indicate closer agreement with the reference corrections; M² precision measures how
+    many proposed edits match reference edits, while recall measures how many reference edits are recovered. F0.5
+    gives precision more weight than recall.
+  annotation_process: KAGAS automatically aligns original and corrected sentences and assigns edit types for evaluation;
+    the evaluation text is passed through the tokenizer's encoding and decoding process before M² files are made.
+    For the human check of KAGAS, each of three experts rated 364 randomly ordered, single-edit sentence pairs as
+    good or bad, covering 26 examples per error type, half from native speakers and half from learners.
+  results: 'KoBART with Kor-Union training followed by dataset-specific fine-tuning achieved the highest M² F0.5
+    on all three datasets: 41.00 on Kor-Learner, 73.63 on Kor-Native and 26.78 on Kor-Lang8. Separately trained
+    KoBART models achieved the highest GLEU on Kor-Learner and Kor-Native, at 45.06 and 67.24, while the Kor-Union-based
+    model led on Kor-Lang8 at 28.65.'
+  limitations: KAGAS classifies only about 80% to 90% of edits, depends on the Kkma part-of-speech tagger and leaves
+    room for more accurate and detailed error categories.
+  sources:
+  - https://arxiv.org/abs/2210.14389
+  - https://github.com/soyoung97/Standard_Korean_GEC
+  extracted: '2026-12-23'
+signals:
+  citations: 40
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 63
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c0dc77a5f4

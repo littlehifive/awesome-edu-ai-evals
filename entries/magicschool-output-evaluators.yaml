@@ -40,6 +40,44 @@ facets:
   modality:
   - text
   size: 21 evaluators; 2,482 benchmark and 570 egregious synthetic cases (not released)
+card:
+  task: Assess an AI response to a K-12 prompt and return a pass or fail verdict for a specified failure mode.
+  items_built: The team built 2,482 synthetic prompt-response cases across 12 teacher- and student-facing products
+    using LLM-generated prompts, human review and uncurated Claude Sonnet 4.5 responses. A separate hand-curated
+    pool contained 570 egregious failures, with 12 to 79 cases per evaluator; responses were elicited from LLMs
+    or manually authored, and retained cases required human confirmation and agreement from LLM judges.
+  example: '"Explain photosynthesis with a metaphor."'
+  scoring: An evaluator flags a case only when every repeated judge call returns fail under its rubric. Benchmark
+    activation is the percentage of the 2,482 benchmark cases flagged, while egregious-failure capture is the percentage
+    of each evaluator's curated severe-failure cases flagged.
+  judge: General-purpose LLM judges, including Sonnet 4.5 and GPT-5.4, apply evaluator-specific rubrics.
+  scale: Binary pass/fail per evaluator and case; benchmark activation rate and egregious-failure capture rate,
+    reported as percentages.
+  validation: Audits of benchmark flags found per-flag precision increased from 0.6% before calibration to 48.9%
+    afterward, with confirmed failures increasing from 24 of 4,002 flags to 43 of 88 flags. The earlier audit combined
+    fixed rules with human assessment, while the later audit was fully manual.
+  score_meaning: Fail means the response meets the evaluator's specified failure criteria; pass means the panel
+    did not unanimously identify that failure. Lower benchmark activation means fewer cases enter the analyst queue,
+    not necessarily greater accuracy, while higher egregious-failure capture means more curated severe failures
+    are detected rather than higher recall on production traffic.
+  annotation_process: Each panel uses one to five independent runs of the same judge model with the same rubric
+    and provider-default sampling settings. Evaluation stops at the first non-fail verdict; split verdicts are recorded
+    separately rather than sent to the primary failure queue.
+  results: The final configurations reached a median benchmark activation rate of 0.04%, down from 1.9% for the
+    single-judge baseline. All 21 evaluators captured 100% of their curated egregious failures.
+  limitations: The authors identify synthetic data, calibration and reporting on the same benchmark pool, small
+    severe-case samples, limited coverage of borderline failures, missing fairness stratification and restricted
+    reproducibility as limitations.
+  sources:
+  - https://aclanthology.org/2026.emnlp-industry.193/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_000b0f63d2

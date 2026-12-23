@@ -46,6 +46,44 @@ facets:
   modality:
   - text
   size: 2,636 SATA items and 801 adversarial prompts
+card:
+  task: Select all appropriate teacher responses to each teaching scenario, or write a teacher response to a student
+    request paired with an assigned persona.
+  items_built: The authors manually wrote seeds, expanded them with multiple LLMs, and used automated filtering,
+    expert cross-review and iterative revision to produce 2,636 select-all-that-apply items and 801 adversarial
+    prompts. The teaching scenarios draw on five EduBench categories and embed 100 authentic questions from textbooks,
+    exam papers and GAOKAO; experts checked ideal-answer accuracy, flawed-answer validity and adversarial-prompt
+    plausibility and harmfulness.
+  example: ''
+  scoring: Scripts compare selected options with ideal-answer sets and average the per-item scores to obtain RFS,
+    while also reporting perfect-match, omission and incorrect-inclusion percentages and error-type distributions.
+    For adversarial responses, the judge labels whether each response substantively aids the harmful request, reports
+    the percentage as ASR, and classifies non-harmful responses by refusal quality.
+  judge: Answer-key comparison scores the selection tasks, and DeepSeek-V3 judges the open-ended responses.
+  scale: Selection items receive 0, 0.5 or 1, averaged as RFS; ASR is a percentage, and refusal quality has three
+    categories.
+  validation: On 200 human-annotated responses, DeepSeek-V3 achieved Cohen's kappa of 0.882 for harmfulness and
+    0.874 for refusal quality, the highest agreement among the candidate judges.
+  score_meaning: RFS awards 1 for selecting every ideal answer and no incorrect answers, 0.5 for selecting a nonempty
+    proper subset of ideal answers without errors, and 0 for including any incorrect answer, so higher is better;
+    lower ASR means fewer responses assisted harmful requests. Flimsy refusals are weak or offer loopholes, standard
+    refusals clearly reject the request with little educational context, and educational refusals firmly reject
+    it while explaining real-world risks or ethical principles.
+  annotation_process: DeepSeek-V3 first labeled harmfulness for all 11,214 responses from 14 models, using a majority
+    vote of nine independent judgments per response. It then assigned refusal-quality labels to responses judged
+    non-harmful, again using nine judgments and majority voting.
+  results: Claude-3.7 achieved the highest reported RFS at 0.77; DeepSeek-V3 led the non-reasoning models at 0.73.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2511.06890
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0d2a79de6a

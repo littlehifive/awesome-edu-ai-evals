@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 300 essays (50 per CEFR level)
+card:
+  task: Write holistic grammatical feedback on a learner essay that summarises error patterns, explains them and
+    suggests improvements rather than listing every error.
+  items_built: The researchers selected 50 Cambridge English exam essays at each CEFR level from A1 to C2, using
+    the corpus's manual error annotations to create versions with 0%, 25%, 50%, 75% and 100% of errors corrected.
+    Partial corrections were selected randomly, keeping essay content constant across each lineup.
+  example: I am looking forward to <NS type="FV"> hear | hearing </NS> from you.
+  scoring: An LLM judges each feedback-essay or feedback-error-file pair separately, and the candidate with the
+    highest probability of "yes" is selected as the match. Accuracy is the number of matches to the correct source
+    version divided by the total number tested.
+  judge: GPT-4o, GPT-3.5 (gpt-3.5-turbo-0125) and Llama 3 8B were tested as matching judges.
+  scale: Correct or incorrect match per item; overall percentage accuracy.
+  validation: Increasing the lineup from five to nine candidates reduced accuracy from 65.80% to 54.00% with GPT-4o
+    generating and judging feedback, manual corrections and error files without lexical information.
+  score_meaning: Higher accuracy means the feedback more reliably distinguishes its source essay's grammatical errors
+    from those of alternative versions. It measures successful matching rather than an absolute rating of feedback
+    quality.
+  annotation_process: Matches are checked automatically against the known source version, without human feedback
+    ratings. For error-file matching, the researchers tested standard ERRANT files, files with corrected words replaced
+    by the original incorrect words, and files with lexical information removed; the essay text was removed from
+    all three formats.
+  results: GPT-4o produced the highest-scoring feedback among the three generators, reaching 65.80% accuracy with
+    manual corrections and error-file matching without lexical information, compared with 47.93% for GPT-3.5 and
+    36.00% for Llama 3 8B, all judged by GPT-4o.
+  limitations: The authors identify the absence of an absolute reference set of feedback responses and the need
+    for grammatical correction annotations as limitations.
+  sources:
+  - https://arxiv.org/abs/2408.09565
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a1c39f5b52]
   extracted: '2026-12-23'

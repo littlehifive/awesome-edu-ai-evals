@@ -25,6 +25,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 119 student diagrams with ground truth on 3 exercises (21 library, 57 calendar, 41 event management); 382 usable model evaluations across 5 prompting strategies
+card:
+  task: Identify present, missing and extra elements in a student's UML class diagram relative to the official solution.
+  items_built: Students drew the diagrams in real Software Engineering exams at Politecnico di Torino across three
+    exercises. The archive includes official solutions and ground truth computed by calcola_ground_truth.py by comparing
+    each student diagram with its official solution; the study used 382 usable evaluations.
+  example: ''
+  scoring: The model's element judgments are compared with the script-computed ground truth to calculate true positives,
+    false negatives, false positives, precision, recall and F1 by category and in total for each evaluation.
+  judge: Automated comparison with script-computed ground truth assigns the scores.
+  scale: Precision, recall and F1 by category and in total for each evaluation.
+  validation: ''
+  score_meaning: ''
+  annotation_process: The ground truth is generated automatically by comparing each student diagram with the official
+    solution, rather than using human grades.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/vivianrattazzi/uml-app
+  - https://doi.org/10.6084/m9.figshare.34955047
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fcf2f39b29]
   extracted: '2026-12-23'

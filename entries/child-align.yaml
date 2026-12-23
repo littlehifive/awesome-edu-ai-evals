@@ -41,6 +41,52 @@ facets:
   modality:
   - text
   size: 6,000 essays; 1,200-prompt test set
+card:
+  task: Generate a teacher-reviewable Chinese example essay that follows a classroom prompt, its target genre, rubric
+    requirements and requested length.
+  items_built: The authors collected 10,746 handwritten essays from Shanghai public elementary schools, transcribed
+    them with commercial OCR, cleaned them to 8,268 essays and sampled 1,500 per genre. They split the resulting
+    corpus 60/20/20 with no shared prompts across training, validation and test sets, leaving 1,200 held-out test
+    prompts.
+  example: ''
+  scoring: Eight dimension-specific reward models assign each generated essay its two genre-relevant scores; the
+    reported 8-Avg is the mean of the eight dimension-level averages, with genre-routing accuracy reported separately.
+    Complementary evaluations use holistic LLM ratings, BERTScore-F1 against student-written reference essays, and
+    teacher rubric scores and pairwise preferences.
+  judge: Eight trained reward models provide the main scores; gpt-4.1-2025-04-14, GPT-5.5 and six primary-school
+    Chinese teachers provide complementary ratings.
+  scale: Rubric scores from 1 to 5; macro-average across eight dimensions and genre-routing accuracy as a percentage.
+  validation: The reward models averaged QWK 0.864 against adjudicated labels, compared with human weighted κ of
+    0.76. On a separate 800-essay panel with three new raters per dimension, reward-model agreement with human scores
+    averaged Pearson r 0.821 and QWK 0.816; teacher scores for generated essays correlated with reward-model scores
+    at cell-level Pearson r 0.87.
+  score_meaning: Higher rubric averages indicate stronger compliance with the genre-specific criteria, rather than
+    greater authenticity as a child's writing. Routing accuracy is the percentage of outputs whose predicted genre
+    matches the target genre; rubric anchors include 3 for basically correct format with minor issues and 4 for
+    accurate descriptions of an object's features.
+  annotation_process: The three graduate-student corpus annotators had formal language-pedagogy training and completed
+    written rubric training; two independently scored each essay, with a Ph.D. candidate adjudicating disagreements
+    of at least two points, affecting 4.2% of essays, and labels taken as rounded means of the primary scores. In
+    the output study, each item was assigned to two randomly selected teachers from an external panel with 4-9 years
+    of experience, blinded to system identity; a senior reviewer resolved disagreements of at least two points,
+    affecting 5.7%. The GPT-4.1 evaluation used one temperature-zero rating per essay on 200 essays per system,
+    evenly divided across genres.
+  results: RA-MOPD reached 4.21/5 on the main rubric average and 97.8% routing accuracy, while student-written reference
+    essays averaged 3.48 on the reward-model rubric. Its rubric score was 0.03 above the four-expert logit-averaging
+    baseline, a difference that was not statistically significant (p=0.18).
+  limitations: The authors limit the findings to Shanghai grades 3-6 and local annotation conventions, note that
+    cross-regional, unseen-genre and out-of-distribution rubric transfer were not tested, and caution that comparisons
+    between domain-trained RA-MOPD and inference-only frontier models are asymmetric.
+  sources:
+  - https://aclanthology.org/2026.emnlp-main.1115/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_431b8099d6

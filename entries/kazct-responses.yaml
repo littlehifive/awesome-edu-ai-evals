@@ -28,6 +28,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: "1,840 responses from 368 students (1,110 Kazakh, 730 Russian)"
+card:
+  task: Score a student's written response to an open-ended reasoning prompt in Kazakh or Russian on a 0 to 4 reasoning-quality
+    scale.
+  items_built: Between 10 and 17 October 2026, 260 undergraduates at KATRU and 108 at L. N. Gumilyov ENU answered
+    five prompts, producing 1,110 responses in Kazakh and 730 in Russian. The modelling set contains 1,726 responses
+    after excluding 87 responses with no letters or digits and 27 verbatim copies of another participant's response.
+  example: ''
+  scoring: Model predictions are compared with the final human scores using quadratic weighted kappa on a fixed
+    80/20 train/test split grouped by student.
+  judge: The reference scores come from two trained raters, with a third rater scoring a subset and the project
+    lead adjudicating large disagreements.
+  scale: Per-response scores from 0 to 4; quadratic weighted kappa against final human scores.
+  validation: Agreement between the two main raters on the full corpus was 0.866 QWK for Kazakh and 0.790 for Russian.
+  score_meaning: The rubric measures reasoning quality, and responses containing no letter or digit receive 0 by
+    rule. Higher QWK indicates closer agreement with the human reference scores.
+  annotation_process: Two raters scored every response, and a third scored a stratified subset of 200 responses.
+    Disagreements of two or more points were adjudicated by the project lead, covering 18 responses.
+  results: Jointly trained mBERT performed best with QWK 0.81, reported as 0.04 below the human ceiling. Prompted
+    LLMs performed near a length-only baseline.
+  limitations: Small per-prompt training sets limited single-language training, and response texts are available
+    only on request under a research-only data-use agreement.
+  sources:
+  - https://github.com/DarkhanGit/KazCT-Responses
+  - https://doi.org/10.5281/zenodo.24047376
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_41544ca0c4, r_9baf8c28c1]
   extracted: 2026-12-23

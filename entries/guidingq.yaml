@@ -39,6 +39,50 @@ facets:
   modality:
   - text
   size: 10,577 questions (3,593 from 621 textbook documents, 6,964 from 1,501 research articles)
+card:
+  task: Given a document with its guiding questions removed, choose where to insert questions and write questions
+    that promote active reading.
+  items_built: The authors extracted questions from 621 OpenStax textbook chapters and 1,501 arXiv and PubMed research
+    articles, retaining documents with at least three questions and removing those questions to create model inputs.
+    ChatGPT completed context-dependent questions, supplied answers and assigned question roles; supporting sentences
+    were extracted automatically, and human annotators reviewed low-confidence outputs before an overall quality
+    review.
+  example: What central point might constitute such a code?
+  scoring: Generated questions and author-written questions are each concatenated into one sequence per document
+    for ROUGE-L, METEOR and BERTScore comparison, while Dist-1/2 measures distinct n-gram percentages. Position
+    evaluation uses average word perplexity for the inserted question and three sentences on either side, with each
+    sentence conditioned on its preceding three sentences.
+  judge: Automatic reference-based metrics score generation, and Prolific participants rate questions in the separate
+    reading study.
+  scale: ROUGE-L, METEOR, BERTScore, distinct unigram and bigram percentages, average generated question count,
+    and local average word perplexity.
+  validation: ''
+  score_meaning: Higher reference-based scores indicate closer agreement with author-written questions, while higher
+    Dist-1/2 indicates less repetition rather than necessarily better questions. Perplexity profiles assess how
+    questions fit their context, with human textbook questions producing a local peak and scientific-article questions
+    showing lower perplexity.
+  annotation_process: Reference questions come from the original authors rather than newly assigned ratings, and
+    automatic evaluation compares generated text with these references. In the separate reading study, each of five
+    textbook chapters was assigned to three participants per condition; participants read for up to 20 minutes,
+    wrote a summary of at least 100 words without the article, and then rated individual questions for relevance,
+    position and importance and each article's questions for usefulness.
+  results: The JointR model's generated questions received mean relevance, position and importance ratings of 4.2,
+    4.3 and 4.2, compared with 4.0, 4.2 and 4.4 for expert-written questions. Overall perceived usefulness was 3.9
+    for generated questions and 4.3 for expert-written questions.
+  limitations: The authors limit their conclusions to contemporary textbooks and scientific articles, note that
+    author-written questions may not suit individual readers' goals or prior knowledge, and leave changes in question
+    use over time unexamined.
+  sources:
+  - https://arxiv.org/abs/2407.14309
+  - https://github.com/eth-lre/engage-your-readers
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4a1df3db34

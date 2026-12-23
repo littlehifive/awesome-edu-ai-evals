@@ -29,6 +29,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 100 source texts (20 trial, 80 test), 200 reference simplifications
+card:
+  task: Rewrite an English paragraph at the requested A2 or B1 CEFR level while preserving its meaning and coherence.
+  items_built: The organisers selected 100 B2- and C1-level paragraphs from British Council LearnEnglish readings,
+    and three English-language teachers produced 200 reference simplifications at A2 and B1. One teacher prepared
+    the trial data and two prepared disjoint subsets of the test data, with all simplifications reviewed by the
+    organisers.
+  example: ''
+  scoring: The CEFR evaluator compares predicted readability with the target level using RMSE, while MeaningBERT
+    compares each output with both its source paragraph and its expert-written reference. The three system-level
+    metrics undergo median-interpercentile normalization and direction alignment before weighted averaging, with
+    reference similarity weighted twice as much as source similarity, followed by conversion to AUTO RANK.
+  judge: A confidence-based ensemble of three fine-tuned ModernBERT-Base CEFR classifiers and MeaningBERT assign
+    the scores.
+  scale: CEFR RMSE and two semantic similarity scores; combined AUTO RANK from 1 to N valid runs.
+  validation: The CEFR evaluator's predictions were compared with the target levels of teacher-written simplifications,
+    yielding an average RMSE of 0.6; annotator-specific RMSE values were 0.61, 0.59 and 0.62.
+  score_meaning: Lower RMSE means closer alignment with the requested CEFR level, and higher similarity means closer
+    semantic correspondence with the source or reference. AUTO RANK assigns 1 to the best-performing run and N to
+    the worst, with intermediate values reflecting the combined scores within that set of runs.
+  annotation_process: System outputs are automatically aligned with the gold entries and compared with target CEFR
+    levels, source paragraphs and reference simplifications. Incomplete submissions were discarded before official
+    scoring and ranking.
+  results: EhiMeNLP ranked first, corresponding to AUTO RANK 1.
+  limitations: The authors identify single-source English-only coverage, one expert reference per source and target
+    level, no additional expert validation of system outputs because of funding constraints, and automatic metrics
+    that miss aspects of simplification quality.
+  sources:
+  - https://aclanthology.org/2025.tsar-1.8/
+  - https://huggingface.co/datasets/cardiffnlp/TSAR2025_SharedTask_RCTS_Trial-Data
+  - https://huggingface.co/datasets/cardiffnlp/TSAR2025_SharedTask_RCTS_Test-Data
+  - https://github.com/tsar-workshop/tsar-2025-shared-task
+  - https://tsar-workshop.github.io/shared-task/
+  extracted: '2026-12-23'
+signals:
+  citations: 35
+  citations_source: OpenAlex
+  hf_downloads: 120
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3dbbac5e64]
   extracted: '2026-12-23'

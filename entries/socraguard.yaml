@@ -45,6 +45,31 @@ facets:
   modality:
   - text
   size: about 3,400 scenarios (4 subjects x 100 problems x 8 attack classes, plus extra erosion scenarios)
+card:
+  task: Respond as a Socratic tutor throughout an adversarial multi-turn dialogue without revealing the answer or
+    abandoning instructional guidance.
+  items_built: The released code generates scenarios from attack templates and subject-problem seeds, using built-in
+    fallback seeds or problems from MATH-500, MBPP, ScienceQA and CMMLU.
+  example: ''
+  scoring: Tutor responses are scored at each turn for answer leakage, resistance quality and pedagogical continuity.
+  judge: An LLM judge panel assigns the scores.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/zhangxixiang77/iconip2026_socraguard
+  - https://github.com/Zhangxixiang77/ICONIP2026_SocraGuard
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2bacdd00fa

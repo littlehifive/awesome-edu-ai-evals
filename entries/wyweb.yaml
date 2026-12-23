@@ -43,6 +43,39 @@ facets:
   modality:
   - text
   size: 'exam-paper tasks: WYWRC 4,000, IRC 5,000, XuCi 1,200 (train, dev and test)'
+card:
+  task: For each item, choose the answer to a four-option classical Chinese reading question, judge whether function
+    words have the same meaning and usage in two sentences, or select the best idiom explanation.
+  items_built: Annotators copied and proofread questions from school examination papers and wrote additional questions,
+    with help from middle school teachers. WYWRC has 3,000 training, 500 development and 500 test items; XuCi has
+    800, 200 and 200; IRC has 3,000, 1,000 and 1,000.
+  example: ''
+  scoring: Predicted answers are compared with the answer-key labels, and the percentage correct is reported separately
+    for each task.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per item; accuracy from 0% to 100% for each task.
+  validation: ''
+  score_meaning: Higher accuracy means more answers match the key; 100% means every item is answered correctly.
+  annotation_process: Volunteer students and scholars carried out most annotation, and the authors completed the
+    remaining work; annotators were selected for good language scores in the national college entrance examination.
+    Examination papers were processed using OCR and layout processing, then questions were filtered and spelling
+    errors corrected. Annotators cross-checked one another's work, followed by a final expert review.
+  results: DeBERTa-base led WYWRC with 45.1% accuracy, RoBERTa-CCLC led XuCi with 74.9%, and GuwenBERT-large led
+    IRC with 87.8%. Human baselines from three classical Chinese students were 80.0%, 85.3% and 92.3%, respectively.
+  limitations: The authors identify limited expertise and data, small datasets for some tasks, the absence of a
+    diagnostic dataset, and limited variety among the evaluated BERT- and RoBERTa-style models.
+  sources:
+  - https://aclanthology.org/2023.findings-acl.204/
+  - https://github.com/baudzhou/WYWEB
+  - http://www.dcd.zju.edu.cn/wyweb
+  extracted: '2026-12-23'
+signals:
+  citations: 39
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 23
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

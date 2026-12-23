@@ -24,6 +24,47 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 3,945 student-question records scored against TA grades (3,851 independently reviewed), from Math 2A and 2B quizzes
+card:
+  task: Assign a rubric-based partial-credit score and write explanatory feedback for each handwritten single-variable
+    calculus quiz answer.
+  items_built: UC Irvine undergraduates wrote the answers during Math 2A and Math 2B quizzes in Spring 2025, with
+    five quizzes used for detailed evaluation. Planned benchmark subsets include a clean track with corrected transcriptions
+    and instructor- or TA-approved reference grades, and a noisy track retaining original OCR outputs and reviewer
+    labels.
+  example: ''
+  scoring: Predicted grades are compared with official TA grades across 3,945 student-question records using mean
+    absolute error, the mean signed gap and the percentage within one point, with gaps also summarized by quiz.
+    Independent review of 3,851 records compares model and reviewer scores and reports the proportions of feedback
+    evaluations labeled fully correct, acceptable or incorrect.
+  judge: Official course TAs provide reference grades, and over 20 trained graduate, undergraduate and advanced
+    high school student reviewers assess scores and feedback.
+  scale: Problem-specific point scores; mean absolute error, mean signed gap, percentage within one point, and proportions
+    labeled fully correct, acceptable or incorrect.
+  validation: More than 90% of model scores were within one point of independent reviewer scores. In a voluntary
+    survey of 301 Math 2A students, 60-61% rated feedback very or mostly accurate and 62-63% rated it very or mostly
+    clear across two sections.
+  score_meaning: Lower mean absolute error and a higher within-one-point percentage indicate closer agreement with
+    human grades; a negative mean gap means the model grades more strictly than TAs. The feedback labels distinguish
+    fully correct evaluations from acceptable and incorrect ones.
+  annotation_process: TA grades remained the official course grades, while model grades were provided for reference
+    only. Independent reviewers checked OCR legibility, assigned their own scores using the same rubrics as the
+    model, and assessed rubric fidelity and feedback accuracy.
+  results: The deployed system, primarily using GPT-4.1-mini with o3-mini on selected difficult cases, scored answers
+    0.40 points below TAs on average, with a gap standard deviation of 1.12 points. Independent reviewers labeled
+    79.79% of its evaluations fully correct, 9.55% acceptable and 10.67% incorrect.
+  limitations: The authors limit generalization to low-stakes single-variable calculus quizzes at one institution
+    and identify unresolved OCR errors, reliance on human reviewers to resolve competing outputs, heuristic review
+    triggers and incomplete comparison of rubric aggregation rules.
+  sources:
+  - https://arxiv.org/abs/2603.00895
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_131081f430]
   extracted: '2026-12-23'

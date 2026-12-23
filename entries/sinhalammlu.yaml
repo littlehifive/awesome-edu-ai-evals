@@ -30,6 +30,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 7,044 questions, 30 subjects, 6 domains
+card:
+  task: Select the single correct answer from four or five options for each Sinhala school-exam question.
+  items_built: Four annotators with undergraduate or higher qualifications spent two months extracting questions
+    from OCR-processed government exam PDFs and educational websites, including e-Thaksalawa, retaining items with
+    defined choices and an identified correct answer. They removed exact duplicates and questions exceeding 95%
+    cosine similarity; Claude 3.7 Sonnet supplied a fourth option for 44 three-option geography questions.
+  example: '''Rajya Mantrana Sabha'' system of government was introduced to Sri Lanka 1. by McCallum Constitutional
+    Reforms. 2. by Donoughmore Constitutional Reforms. 3. by Soulbury Constitutional Reforms. 4. by Manning Constitutional
+    Reforms.'
+  scoring: For open-source models, the selected answer is the option with the highest probability; for closed-source
+    models, a regular expression extracts the answer from the first generated token. Selected answers are compared
+    with the answer keys to calculate percentage accuracy.
+  judge: Automatic comparison with the answer keys assigns correctness.
+  scale: Correct or incorrect per question; percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more selected answers match the answer keys; 100% means every evaluated question
+    was answered correctly.
+  annotation_process: Model answers are compared automatically with the reference answers collected alongside the
+    exam questions.
+  results: Claude 3.5 Sonnet achieved the highest zero-shot average accuracy at 67.65%, followed by GPT-4o at 62.95%.
+    Qwen2.5-72B-chat led the open-source models at 41.18%.
+  limitations: The authors identify text-only multiple-choice coverage, exclusion of mathematics, restricted educational
+    scope, domain imbalance and sampling bias, no human performance baseline, and limited exploration of prompting
+    strategies as limitations.
+  sources:
+  - https://arxiv.org/abs/2509.03162
+  - https://github.com/naist-nlp/SinhalaMMLU
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: 332
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e8a4f6a30b]
   extracted: '2026-12-23'

@@ -24,6 +24,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 criteria; applied to 360 feedback instances on 90 student responses
+card:
+  task: Write feedback on a student's explain-in-plain-English answer to an introductory Python code-reading question,
+    helping the student improve on a reattempt without revealing the answer.
+  items_built: The researchers developed the rubric from educational literature, instructor interviews and analysis
+    of feedback problems, then refined it during calibration and labeling. They applied it to 360 feedback instances
+    from nine teaching assistants and OpenAI o1 for 90 historical student responses to 15 questions, selecting six
+    responses per question to cover varied student difficulties.
+  example: ''
+  scoring: For each feedback instance, the median of three human ratings was taken separately for each criterion,
+    and the five medians were summed into an overall score; OpenAI o1 also assigned its own criterion scores. Mean
+    overall scores were reported for feedback sources.
+  judge: Three researchers and OpenAI o1 independently rated the feedback.
+  scale: Each criterion is scored 0-2; the summed overall score is 0-10, reported as a mean across feedback instances.
+  validation: Human-pair quadratic weighted Cohen's kappa for overall scores ranged from 0.548 to 0.582, compared
+    with 0.305 to 0.414 for human-LLM pairs. Mean exact agreement across criteria was approximately 0.8 between
+    humans and 0.7 between humans and the LLM.
+  score_meaning: Higher totals indicate better feedback under the rubric, with scores of 8 or more described as
+    good and scores of 5 or less described as poor. For answer concealment, 2 means giving hints or probing questions
+    without revealing anything beyond the student's existing understanding, while 0 means supplying the answer,
+    the exact missing piece or an incorrect answer.
+  annotation_process: The human raters completed three calibration rounds of 20 feedback instances each, equally
+    split between TA and LLM feedback, independently scoring them before meeting to reconcile disagreements and
+    refine the rubric. They then independently rated the remaining feedback without reconciliation, blinded to its
+    source but given the question and student response. OpenAI o1 received the detailed rubric without the human
+    calibration experience.
+  results: Human ratings gave OpenAI o1 feedback a mean overall score of approximately 8.5/10, compared with approximately
+    8.0/10 for TA feedback, although one TA often produced the best feedback. OpenAI o1 rated its own feedback at
+    approximately 9.5/10.
+  limitations: The authors state that criterion weights and the importance of concealing answers depend on context,
+    and that the rubric needs adaptation and validation across other question types and domains.
+  sources:
+  - https://arxiv.org/abs/2608.21850
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5bdf5703d7]
   extracted: '2026-12-23'

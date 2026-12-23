@@ -29,6 +29,44 @@ facets:
   rated_responses: false
   modality: [voice]
   size: 'Test: 98 verses from 18 speakers, about 2.2 hours (1,642 clips on Hugging Face)'
+card:
+  task: Predict the phonemes actually pronounced in a Qur'anic speech recording, given the audio and reference transcript,
+    to identify and locate pronunciation errors.
+  items_built: The released test split contains 1,642 recordings totaling approximately 2.2 hours, covering 98 verses
+    read by 18 native Arabic speakers, including 14 women and 4 men. Speakers followed highlighted text and on-screen
+    instructions to produce errors selected from literature on common Qur'anic mispronunciations, and three Arabic
+    linguistic annotators annotated the recordings.
+  example: ''
+  scoring: Automatic evaluation aligns the predicted phonemes with the annotated spoken sequence and the canonical
+    reference sequence, then counts correctly accepted, correctly rejected, falsely rejected and falsely accepted
+    phonemes. These counts produce precision, recall and their harmonic mean, F1, alongside false rejection, false
+    acceptance and diagnosis error rates.
+  judge: Automatic evaluation scripts compare predictions with annotated phoneme sequences and canonical references.
+  scale: Phoneme-level decisions; aggregate F1, precision, recall, false rejection rate, false acceptance rate and
+    diagnosis error rate on a 0 to 1 scale.
+  validation: ''
+  score_meaning: Higher precision means fewer correct pronunciations are wrongly flagged, higher recall means more
+    actual mispronunciations are detected, and higher F1 means a better balance between these two measures. Lower
+    error rates mean fewer correct phones rejected, fewer mispronounced phones accepted, and fewer incorrect diagnoses
+    among detected errors.
+  annotation_process: Submitted phoneme predictions are evaluated automatically against the reference sequences
+    using the official evaluation scripts.
+  results: BAIC's Wav2Vec2-BERT system achieved the highest F1 of 0.4726, with precision of 0.3713 and recall of
+    0.6501.
+  limitations: The authors identify Saudi-dialect-only test speakers, deliberately produced errors that do not capture
+    natural recitation mistakes, and the absence of public children's recitation corpora as limitations.
+  sources:
+  - https://aclanthology.org/2025.arabicnlp-sharedtasks.61/
+  - https://huggingface.co/datasets/IqraEval/QuranMB.v2
+  - https://huggingface.co/datasets/IqraEval/test_references
+  extracted: '2026-12-23'
+signals:
+  citations: 18
+  citations_source: OpenAlex
+  hf_downloads: 4010
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c2bab2c8e9]
   extracted: 2026-12-23

@@ -43,6 +43,42 @@ facets:
   modality:
   - text
   size: 670 students; 10,628 labeled student turns
+card:
+  task: Predict a student's next utterance in a math tutoring dialogue from the current question, preceding dialogue
+    turns and the student's earlier question-answering and tutoring history.
+  items_built: The researchers collected 1,775 dialogues with human tutors and 66,705 multiple-choice question-answering
+    records from 670 students on an online math learning platform, covering topics including Algebra, Geometry and
+    Number. Students were split 80/10/10 into training, validation and test sets, with five-fold cross-validation.
+  example: ''
+  scoring: Generated turns are compared with the student's actual turns for matching dialogue acts, correctness
+    status and, on incorrect reference turns, the underlying error; cosine similarity and ROUGE-L compare the wording.
+    Reported performance is averaged over five cross-validation folds.
+  judge: Fine-tuned classifiers assign dialogue-act and knowledge-related scores, alongside automated text-similarity
+    metrics.
+  scale: Binary turn-level Acts, Correctness and Errors scores; cosine similarity and ROUGE-L; five-fold average
+    performance.
+  validation: ''
+  score_meaning: For the three binary metrics, 1 means the simulated turn matches the actual student's dialogue
+    act, correctness status or underlying mistake, and 0 means it does not. Higher scores mean closer reproduction
+    of the student's response, rather than better mathematical performance; correctness matching alone is less informative
+    because correct responses are the majority class.
+  annotation_process: GPT-4.1 annotated the reference dialogue acts and correctness labels. Automated scorers compare
+    generated turns with the reference turns, with Errors evaluated only when the reference turn is incorrect.
+  results: ''
+  limitations: Evaluation uses one private math dataset, learning histories are trimmed to the most recent interactions
+    because of training memory limits, and turn-level evaluation does not establish the faithfulness of fully simulated
+    dialogues.
+  sources:
+  - https://arxiv.org/abs/2605.30051
+  - https://github.com/umass-ml4ed/dialogue_student_sim
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f4c7d27d59

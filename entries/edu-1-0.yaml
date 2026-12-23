@@ -29,6 +29,50 @@ facets:
   rated_responses: false
   modality: [text]
   size: 10,012 items in the paper (NTCE 4,688, KVS 3,421, Praxis 1,903); the public release has 5,392
+card:
+  task: Answer teacher-entry examination questions by selecting options or writing responses to written, structured-interview
+    and teaching-demonstration tasks.
+  items_built: 'Education experts and practising teachers curated 10,012 items from official examination archives
+    and recognized preparation materials, retaining only items whose original assessment intent and scoring criteria
+    could be verified. The separate Hugging Face release contains 5,392 items: 1,793 from China, 1,898 from the
+    United States and 1,701 from India.'
+  example: '"A teacher notices that students consistently perform well on recall items but struggle with questions
+    requiring transfer to novel contexts. Which instructional adjustment is most consistent with constructivist
+    learning theory?"'
+  scoring: Selected responses are compared exactly with official answer keys; constructed responses are scored against
+    official rubrics and reference answers, with judges' percentage scores averaged per item. Results include an
+    equal-weight item average and a response-balanced average that gives each country one-third of the weight, split
+    equally between response types within that country.
+  judge: Selected responses use exact match with the answer key; constructed responses use Kimi-K25 and Qwen3.5-397B.
+  scale: 'Selected responses: 0 or 100; constructed responses: rubric scores normalized to 0-100; final metrics:
+    item-average and response-balanced percentage scores.'
+  validation: Three education experts independently scored 500 constructed responses across 14 evaluation subsets,
+    achieving Krippendorff's alpha of 0.898. Agreement between the two-model judge panel and experts was Spearman
+    correlation 0.864 and quadratic weighted kappa 0.783.
+  score_meaning: Higher scores mean more correct selections or more rubric credit earned; incomplete multiple-select
+    answers and unparseable selections receive zero credit. These percentages cannot be converted into teacher-certification
+    outcomes or interpreted as readiness for classroom deployment.
+  annotation_process: Fixed rules extract answer options from model outputs and normalize option sets before automatic
+    comparison. For constructed responses, the two judges score each response independently using task-specific
+    rubrics; structured interviews use four text-assessable dimensions worth 40 points, while teaching demonstrations
+    assess lesson objectives, instructional organization, explanation quality and learner-oriented adaptation.
+  results: Gemini 3.1 Pro achieved the highest reported weighted overall score, 96.4%, followed by Qwen3.5-397B
+    at 94.1% and Qwen3.6-27B at 91.1%.
+  limitations: Coverage is limited to the three included teacher-entry systems, with Indian items restricted to
+    multiple-choice questions; adversarial moral dilemmas, multi-agent classroom simulations and French CAPES evaluations
+    remain outside the reported results.
+  sources:
+  - https://arxiv.org/abs/2609.28484
+  - https://huggingface.co/datasets/EDU-Foundation/EDU-1.0
+  - https://ecnu-innospark.github.io/EDU
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 100
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2b7fef0dc1, r_c5dbedb379]
   extracted: 2026-12-23

@@ -2,6 +2,7 @@ id: scienceqa
 name: ScienceQA
 kind: benchmark
 year: 2022
+featured: true
 summary: 21,208 multimodal multiple-choice questions on natural, social and language science from US elementary and high school curricula (via IXL), with lectures and explanations, scored by answer accuracy and explanation quality.
 readme_section: knowledge_exam
 links:
@@ -50,6 +51,44 @@ facets:
   - text
   - image
   size: 21,208 questions (12,726 train, 4,241 validation, 4,241 test)
+card:
+  task: Select the correct option for a science question using any accompanying text or image context, and generate
+    a natural-language explanation for the answer.
+  items_built: The authors collected questions from elementary and high school science curricula, with general background
+    lectures and answer-specific explanations attached to most questions. They randomly split the collection into
+    12,726 training, 4,241 validation and 4,241 test examples.
+  example: ''
+  scoring: Predicted options are compared with the answer key to calculate accuracy; for text-generating models,
+    the most similar option is selected as the prediction. Generated lectures and explanations are compared with
+    references using BLEU-1, BLEU-4, ROUGE-L and Sentence-BERT cosine similarity, alongside human-rated percentages
+    for relevance, correctness, completeness and Gold.
+  judge: Automatic answer-key and reference-text comparisons score predictions, and human annotators rate explanation
+    quality.
+  scale: Answer accuracy as a percentage; BLEU-1, BLEU-4, ROUGE-L and sentence similarity; percentages of explanations
+    rated relevant, correct, complete and Gold.
+  validation: ''
+  score_meaning: Accuracy is the percentage of questions answered correctly, so 75% means three quarters of predictions
+    match the answer key. Gold means an explanation is relevant, correct and complete; higher reference-similarity
+    scores indicate closer agreement with the supplied lectures and explanations.
+  annotation_process: Answer predictions and generated texts are compared automatically with the answer key and
+    reference texts. Human annotators separately rate generated explanations for relevance, correctness and completeness.
+  results: At release, two-shot GPT-3 (text-davinci-002) generating answers, lectures and explanations achieved
+    the best standard-test accuracy of 75.17%, compared with 88.40% for humans. Its generated explanations received
+    a Gold rating in 65.2% of cases.
+  limitations: The authors state that automatic text-generation metrics provide only a partial view of explanation
+    quality and require a complementary human study.
+  sources:
+  - https://arxiv.org/abs/2209.09513
+  - https://github.com/lupantech/ScienceQA
+  - https://scienceqa.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 3383
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 741
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_6aaf765d21

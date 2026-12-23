@@ -40,6 +40,44 @@ facets:
   modality:
   - text
   size: 3 success-rate metrics; 71 topics (51 in-domain, 20 out-of-domain)
+card:
+  task: Carry on a conversation about a specified topic with a simulated language learner and, when requested, suggest
+    what the learner could say next.
+  items_built: The authors designed 51 topics from English textbooks for Chinese elementary and middle schools and
+    20 additional, substantially different topics for testing generalization. For the dialogue dataset used in training,
+    GPT-3.5-turbo generated 7,650 dialogues across the 51 topics, which the authors filtered to approximately 3,000
+    for topical relevance, linguistic accuracy, simple language, factual correctness and logical consistency.
+  example: ''
+  scoring: The judge classifies each response and suggestion as correct or incorrect given the conversation history;
+    response and suggestion success rates are the proportions judged correct. Session success rate is the proportion
+    of conversations that reach a natural conclusion without any response or suggestion error.
+  judge: A fine-tuned Qwen-14B-Chat model assigns binary utterance judgments.
+  scale: Binary correctness per response or suggestion; response, suggestion and session success rates from 0 to
+    1.
+  validation: On constructed test pairs, judge accuracy was 98.9% for responses and 98.0% for suggestions. Manual
+    verification of approximately 2,000 pairs from evaluated conversations found response and suggestion accuracies
+    of 97.1% and 97.7% on in-domain topics, and 98.2% and 97.0% on out-of-domain topics.
+  score_meaning: A correct utterance is sensible, coherent and consistent with its context; factual errors or contextually
+    inappropriate utterances count as failures. Higher rates mean fewer detected errors, and a session success rate
+    of 0.882 means 88.2% of conversations ended without a detected response or suggestion error.
+  annotation_process: The evaluation used 30 sessions per topic, with a fine-tuned Qwen-14B-Chat talker requesting
+    a suggestion with probability 0.5 rather than producing a user reply. The judge checked each agent output, and
+    the session stopped at the first detected error or when an end-of-dialogue detector identified a natural conclusion.
+  results: 'The fine-tuned Qwen-14B dialogue agent achieved the highest session success rates: 0.882 on in-domain
+    topics and 0.875 on out-of-domain topics. Its response and suggestion success rates were 0.988 and 0.990 in-domain,
+    and 0.990 and 0.982 out-of-domain.'
+  limitations: The metrics do not comprehensively assess conversation quality, including interestingness, and the
+    authors have limited control over whether generated language matches the learner's proficiency.
+  sources:
+  - https://arxiv.org/abs/2403.20005
+  extracted: '2026-12-23'
+signals:
+  citations: 14
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_20bbad0f4b

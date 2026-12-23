@@ -45,6 +45,47 @@ facets:
   - image
   - text
   size: 438 responses (288 arithmetic, 150 drawings)
+card:
+  task: Judge whether each handwritten student mathematics response is correct or incorrect from its image, with
+    an additional condition providing human descriptions of drawings and an arithmetic task requiring transcription
+    of the final answer.
+  items_built: The arithmetic set contains 288 responses collected during a Rising Academies efficacy evaluation
+    in Ghana, presented in scanned worksheets with about five questions each; the original human grades were double-checked.
+    The illustration set contains 150 examples curated from DrawEDU, including number lines, geometric shapes and
+    coordinate planes.
+  example: '"Ama has 18 carrots and buys 6 more carrots. How many carrots does she have?" Rough Work: "18 + 6 =
+    24". Final Answer: "24".'
+  scoring: Model correctness judgments are compared with human reference labels across each set using accuracy,
+    precision, recall, F1 and Linear Weighted Kappa. Arithmetic vision accuracy separately measures whether the
+    model correctly identifies the student's written final answer.
+  judge: Human reference grades determine correctness, with two expert mathematics teachers and a third adjudicator
+    establishing the illustration labels.
+  scale: Binary correct or incorrect labels; aggregate accuracy, precision, recall, F1 and Linear Weighted Kappa,
+    plus arithmetic transcription accuracy.
+  validation: Arithmetic human agreement approached 100%, with all disagreements resolved through discussion. The
+    illustration teachers initially agreed on approximately 76% of items, with Linear Weighted Kappa of 0.45.
+  score_meaning: For illustrations, correct means substantial correctness or clear evidence of the right answer;
+    ambiguous, unclear or demonstrably wrong responses count as incorrect. Higher accuracy means more matches with
+    human labels, while higher kappa means greater agreement beyond chance.
+  annotation_process: Arithmetic graders discussed edge cases involving simplified answers and scratched-out work
+    until they reached consensus. Two expert mathematics teachers independently rated every illustration, and a
+    third rater reviewed disagreements, reaching consensus in nearly all cases. The same annotators wrote objective
+    visual descriptions for the enhanced condition without judging correctness.
+  results: Gemini 2.5 Pro led arithmetic grading with 95% accuracy and kappa of 0.90, alongside 89% vision accuracy.
+    On illustrations with human descriptions, Claude 3.7 and GPT-4.1 tied at kappa of 0.47, with 75% and 73% accuracy
+    respectively.
+  limitations: The authors state that binary grading and minimal prompting may underestimate performance achievable
+    through prompt engineering, while the selected grade levels and mathematical domains limit generalizability.
+  sources:
+  - https://arxiv.org/abs/2510.05538
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f021b1ab60

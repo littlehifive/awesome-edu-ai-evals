@@ -39,6 +39,47 @@ facets:
   modality:
   - text
   size: 306 question-answer pairs in the paper (376 rows in the released CSV)
+card:
+  task: Respond to a teacher question and a beginner English learner's answer by implicitly correcting any errors
+    while preserving the learner's meaning, then asking a follow-up question.
+  items_built: Gemini 2.5 Pro generated 339 question-answer pairs from 63 writings about a picture of a girl riding
+    a bicycle, preserving the pupils' original errors. The authors deduplicated, manually curated and lightly edited
+    the pairs to produce 306 evaluation items, of which 215 pupil answers were annotated as containing errors.
+  example: 'Teacher: "How old is she?" Student: "she''s 14 years old"'
+  scoring: Human annotators classified each generated response as Recast, Explicit correction or No correction,
+    and category percentages were reported separately for pupil answers with and without errors. Any correction
+    combines Recast and Explicit correction; follow-up-question percentages were also reported for the concept-token
+    and in-context-definition conditions.
+  judge: Human annotators assigned the response labels.
+  scale: Three correction-style categories per response and a follow-up-question presence label; aggregate percentages.
+  validation: Two annotators independently labeled the first 70 pupil answers for error presence, obtaining Cohen's
+    κ = 0.94 with two disagreements. Agreement on correction-style labels for the first 70 concept-token responses
+    was Cohen's κ = 0.83.
+  score_meaning: Recast means an implicit grammatical correction that preserves the learner's meaning, Explicit
+    correction identifies correction overtly, and No correction means no corrective feedback. Higher recast rates
+    are desirable for answers containing errors, higher no-correction rates are desirable for correct answers, and
+    higher follow-up-question rates indicate better compliance with the dialogue-continuation instruction.
+  annotation_process: After the initial error-presence agreement check, one annotator labeled the remaining pupil
+    answers. All generated responses across the five prompting conditions were evaluated manually; after independently
+    labeling the first 70 concept-token responses, the two annotators inspected every disagreement and refined the
+    guidelines.
+  results: With 4-bit Llama 3.1 8B Instruct, providing definitions in context achieved the highest recast rate on
+    erroneous answers, 93.95%, but also corrected 90.11% of already-correct answers. The asserted concept-token
+    condition recast 62.33% of erroneous answers and asked follow-up questions in 98.04% of responses, compared
+    with 63.07% for the in-context-definition condition.
+  limitations: Constrained computing resources limited experimentation and evaluation of larger models, so the authors
+    call for validation across more model families and sizes.
+  sources:
+  - https://arxiv.org/abs/2601.04465
+  - https://github.com/nsuruguay05/concept_tokens
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_72372fe2d5

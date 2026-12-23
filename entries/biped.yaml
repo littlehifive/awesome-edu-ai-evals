@@ -42,6 +42,47 @@ facets:
   modality:
   - text
   size: 112 sessions; 220 test scenarios (10 for each of 22 teaching acts)
+card:
+  task: Choose the next tutor act and generate the corresponding English-tutoring reply for a Korean learner, given
+    the dialogue history and learning content.
+  items_built: Experienced ESL tutors taught lessons using English articles and vocabulary and reading-comprehension
+    activities developed by ESL subject experts. The authors split fully annotated sessions into 102 training and
+    10 test sessions, then selected human tutor utterances with their context and learning content to create 10
+    test scenarios for each of 22 teaching acts.
+  example: 'Tutor: What does "introspective" mean here? Student: Looking inward? Tutor: Very good.'
+  scoring: Tutor-act accuracy is the proportion of predictions matching the human tutor's act; invariability is
+    the mean absolute difference between each act's selection count and the target count of 10. Generated replies
+    are compared with human tutor replies using sacreBLEU and multilingual BERTScore, while embedding similarity
+    measures their coherence with preceding dialogue.
+  judge: Automatic scoring uses human reference acts and replies, bert-base-multilingual-cased for BERTScore, and
+    OpenAI text-embedding-3-large for embedding similarity.
+  scale: Act-match accuracy; mean absolute count deviation for invariability; sBLEU, BERTScore and embedding similarity
+    for generated replies.
+  validation: Three independent annotators labeled 495 utterances from four sessions, including 313 tutor and 182
+    student utterances; Fleiss's kappa was 0.70 overall, 0.64 for tutor acts and 0.72 for student acts.
+  score_meaning: Higher accuracy means more agreement with the human tutor's chosen act, while lower invariability
+    means act-selection counts are closer to the balanced target distribution. Higher sBLEU and BERTScore indicate
+    closer matches to human replies, and higher embedding similarity indicates greater coherence with the dialogue
+    context.
+  annotation_process: The dialogues were anonymized and grammatical errors corrected before trained human annotators
+    assigned act labels. Utterances containing multiple acts were split so that each segment received one act label;
+    model outputs were then scored automatically against these reference labels and replies.
+  results: The instruction-tuned SOLAR-KO model led act accuracy at 0.259, invariability at 5.273, sBLEU at 15.874
+    and BERTScore at 0.716. One-shot GPT-3.5 had the highest model embedding similarity at 0.704, compared with
+    0.707 for human reference replies.
+  limitations: The evaluation measures single next-turn predictions rather than interactive tutoring with students,
+    and the authors identify risks of misinformation and over-reliance on systems that cannot fully reproduce human
+    adaptive strategies or emotional intelligence.
+  sources:
+  - https://arxiv.org/abs/2406.03486
+  extracted: '2026-12-23'
+signals:
+  citations: 31
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_63c33e8a06

@@ -28,6 +28,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 11 criteria
+card:
+  task: Write feedback on a graduate-level software design project in response to a peer-review rubric prompt.
+  items_built: The framework was developed from student project reports, rubric prompts, scored peer-review comments
+    and tags collected anonymously across multiple semesters of an Object-Oriented Design course using Expertiza.
+    The development data were filtered for tag credibility and patterned responses, reduced to 50 yes and 50 no
+    examples per criterion, and split into 60% training, 20% validation and 20% test data.
+  example: ''
+  scoring: Feedback receives a yes or no tag for each of 11 quality criteria. To evaluate the taggers, predicted
+    tags are compared with reference tags, with agreement counted out of 10 examples per criterion.
+  judge: Fine-tuned GPT-4o, DeepSeek and Llama3 assign tags, alongside two course instructors in the comparison
+    study.
+  scale: Yes/no per criterion; tagger agreement with reference labels out of 10 per criterion.
+  validation: The comparison used 110 feedback examples, with five positive and five negative examples for each
+    of the 11 criteria. For the first criterion, GPT-4o matched the reference tag on 9 of 10 examples, while both
+    instructors matched on all 10.
+  score_meaning: A yes tag indicates that the feedback exhibits the named quality, while no indicates its absence.
+    Higher agreement counts mean the tagger more closely reproduces the reference labels, rather than indicating
+    better feedback.
+  annotation_process: Students whose projects had been reviewed assigned tags to the comments they received, and
+    these tags supplied the development labels. In the 110-example comparison, two instructors manually tagged each
+    feedback example in parallel with the fine-tuned models; discrepancies between model tags and instructor judgments
+    were recorded and analyzed.
+  results: ''
+  limitations: The authors identify inherited annotation bias, limited interpretability, the data and computing
+    costs of fine-tuning, weak transfer across domains, and remaining gaps from human judgment on context-sensitive
+    or expert assessments.
+  sources:
+  - https://arxiv.org/abs/2508.08277
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1650766b62]
   extracted: "2026-12-23"

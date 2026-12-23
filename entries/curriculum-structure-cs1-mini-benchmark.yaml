@@ -37,6 +37,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 60 CS1 items; 40-item parallel assessment (human baseline N = 2,235)
+card:
+  task: Answer multiple-choice questions about where concepts appear in a curriculum and which concepts are prerequisites
+    for others.
+  items_built: The authors constructed 60 template-based Locate and prerequisite questions over an eight-unit introductory
+    Python syllabus. A parallel set contains 40 Chinese questions asking which textbook chapter first introduces
+    a physics, chemistry or biology concept, drawn from K12 textbook material.
+  example: ''
+  scoring: Model answers are compared with the answer keys by exact match, and accuracy is the proportion answered
+    correctly.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per item; overall accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means that the model correctly identifies curriculum locations and prerequisite
+    relationships on more items.
+  annotation_process: Outputs are scored automatically against the answer keys. Three teachers verified the Chinese
+    assessment's answer keys, and 2,235 students supplied responses for its human baseline.
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.5281/zenodo.23050831
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_dc849e8fd9]
   extracted: '2026-12-23'

@@ -1,7 +1,7 @@
 """Labels derived from entry facts: income group, WHO region, grounding, research vs practice,
 where an evaluation is published (source_type) and which search track found it (found_via).
 
-Used by build_readme.py and, later, the site build.
+Used by the site, README, counts and skills builds.
 """
 
 from __future__ import annotations

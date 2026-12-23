@@ -41,6 +41,49 @@ facets:
   modality:
   - text
   size: 3 tasks; 9 fraction concepts, 4,158 function concepts and 4 English past-tense verb classes
+card:
+  task: Select successive teaching examples for a target concept, using the student's guesses to adapt to an initially
+    unknown misconception.
+  items_built: The authors created two fraction student types based on documented errors children make, four verb
+    student types using a naïve Bayes model fitted on Unimorph, and 24 function targets combining three settings
+    of a/b with eight functions f, each with two student types. For human function learning, they supplied hints
+    containing one incorrect component to establish different initial misconceptions.
+  example: '"play → +ed, fry → +ied"'
+  scoring: Simulated teaching is scored by the area under the student's learning curve, plotting its probability
+    of the target concept against the number of examples. Human teaching is scored by averaging guess correctness
+    across timestamps, with correctness calculated as 1 point for the correct f and 0.5 points each for the correct
+    a and b; student-type predictions are also compared with the assigned types to calculate accuracy.
+  judge: Automatic calculations use Bayesian students' belief distributions, human participants' function guesses,
+    and assigned student types.
+  scale: Simulated target-concept probability from 0 to 1, summarized by learning-curve area; human guess correctness
+    from 0 to 2, averaged across timestamps; student-type prediction accuracy.
+  validation: ''
+  score_meaning: Higher learning-curve area means students assign more probability to the target concept earlier
+    in teaching. Human correctness is 0 when no function components are correct and 2 when all three are correct,
+    so a higher time-averaged score rewards earlier, more complete learning.
+  annotation_process: Simulations use three random seeds per condition, with 40 teaching steps for fractions and
+    functions and 50 for verbs. Human experiments use five sessions per teaching method per condition across 22
+    conditions, recruiting fluent English-speaking Prolific users with some programming experience. Participants
+    interact through chat for 10 minutes and can submit partial or complete function guesses at any time, which
+    are scored automatically against the target function.
+  results: ATOM outperformed GPT-4 and standard Bayesian teaching methods with simulated students and performed
+    almost as well as NON-ADAPTIVE-KNOWN, which receives the true student type. With human students, ATOM and GPT-4
+    both outperformed random example selection (paired t-test, p < 0.05); their student-type prediction accuracies
+    were 71.33% and 52.61%, respectively.
+  limitations: Teaching is restricted to example selection without explanations or student questions and feedback,
+    simulated students do not reason about teachers' intentions, and student priors are constructed rather than
+    derived from real-world data.
+  sources:
+  - https://arxiv.org/abs/2405.04495
+  - https://github.com/alexisjihyeross/adaptive_teaching
+  extracted: '2026-12-23'
+signals:
+  citations: 21
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_6b83f0c2ef

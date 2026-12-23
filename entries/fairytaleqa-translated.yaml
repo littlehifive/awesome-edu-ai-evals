@@ -81,6 +81,40 @@ facets:
   modality:
   - text
   size: 10,580 QA pairs on 278 stories per language version
+card:
+  task: Answer a question about a supplied story passage, or generate a question from a supplied passage and answer.
+  items_built: Education experts created the original question-answer pairs from 278 children's stories, labeling
+    seven narrative elements and whether answers were explicit or implicit; the translations retain the original
+    split of 8,548 training, 1,025 validation and 1,007 test pairs. The authors translated each passage, question
+    and answer together and manually checked 10 European Portuguese texts with 150 associated pairs.
+  example: '"Uma vez aconteceu uma grande sorte a uma jovem que vivia sozinha no bosque..." "Quem é que a mulher
+    viu a deslizar para a floresta?" "Um jovem bonito."'
+  scoring: ROUGE-L F1 compares generated answers or questions with the corresponding reference answers or questions.
+    Results are reported over the test set, with question-answering results also separated into explicit and implicit
+    questions.
+  judge: An automatic ROUGE-L F1 calculation assigns the scores.
+  scale: ROUGE-L F1 from 0 to 1, reported overall and by answer explicitness for question answering.
+  validation: ''
+  score_meaning: Higher scores indicate greater textual similarity to the reference question or answer, rather than
+    a human judgment of educational quality.
+  annotation_process: Generated outputs are compared automatically with the translated reference questions or answers.
+  results: Among translated-language baselines, PTT5 achieved the highest question-generation score in European
+    Portuguese at 0.496 and the highest overall question-answering score in Brazilian Portuguese at 0.448.
+  limitations: The authors identified translation errors involving names, gender, question meaning and outdated
+    spelling, and noted that differences between monolingual models influence the benchmark results.
+  sources:
+  - https://arxiv.org/abs/2406.04233
+  - https://huggingface.co/datasets/benjleite/FairytaleQA-translated-spanish
+  - https://huggingface.co/datasets/benjleite/FairytaleQA-translated-ptPT
+  - https://github.com/bernardoleite/fairytaleqa-translated
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: 369
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

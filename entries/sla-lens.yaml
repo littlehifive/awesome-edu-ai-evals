@@ -39,6 +39,47 @@ facets:
   modality:
   - text
   size: 40 transcripts, 21,835 sentence rows; 653-row expert-reviewed gold set
+card:
+  task: Assign classroom-event labels and separate learner-error labels to each transcript row using speaker roles
+    and neighboring conversational context.
+  items_built: Online recordings of classroom instruction and conversational tutoring were automatically transcribed,
+    then minimally corrected while preserving learner errors, code-switching, hesitations and incomplete utterances.
+    The split assigns 35 transcripts with 19,214 rows to model adaptation and five transcripts with 2,621 rows to
+    held-out evaluation.
+  example: '"Mi hermana tengo trece años." Intended: "My sister is thirteen years old."'
+  scoring: Evaluation code compares predictions separately with expert gold labels and GPT-4.1 silver labels, reporting
+    exact classroom-event agreement, mean hierarchical similarity, and detection F1 for feedback, uptake/repair
+    and learner errors. Error Hard Accuracy separately measures exact agreement on the error-label field.
+  judge: Automated comparison uses a reference adjudicated by three expert annotators for gold evaluation and GPT-4.1
+    labels for silver evaluation.
+  scale: Row-level exact matches and hierarchical credits from 0 to 1; final accuracies and detection F1 as percentages,
+    with mean Soft Score scaled to 0-100.
+  validation: ''
+  score_meaning: Soft Score awards 1 for an exact label, 0.70 for the right family but wrong subtype, 0.25 for the
+    right speaker role but wrong family, and 0 for a role-incompatible prediction; correct labels in the wrong order
+    receive a ×0.85 factor. Higher scores indicate closer reference agreement, but silver agreement measures reproduction
+    of GPT labels rather than expert agreement, and frequent error-free rows can inflate Error Hard Accuracy.
+  annotation_process: Three expert annotators manually reviewed and adjudicated classroom-event and learner-error
+    labels for one held-out transcript containing 653 rows. GPT-4.1 generated the silver labels for all five held-out
+    transcripts, including the transcript used for gold evaluation.
+  results: GPT-4.1 led gold evaluation with 76.72% Hard Accuracy, 84.12 Soft Score, 87.57% Feedback F1, 76.64% Uptake/Repair
+    F1, 81.40% Error Detection F1 and 96.63% Error Hard Accuracy. QLoRA-adapted Qwen3-8B was the strongest open-weight
+    model, reaching 69.80% gold Hard Accuracy and 81.30% silver Hard Accuracy.
+  limitations: The authors identify limited generalizability beyond English-Spanish instruction, missing learner
+    metadata and longitudinal data, a small expert-reviewed reference and potentially biased silver labels, transcription
+    and speaker-attribution errors, proximity-based rather than verified interaction links, and descriptive reports
+    whose practical utility has not been systematically tested.
+  sources:
+  - https://arxiv.org/abs/2610.24259
+  - https://github.com/N3mika/SLA-LENS
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b52927b713

@@ -28,6 +28,56 @@ facets:
   rated_responses: false
   modality: [text]
   size: 600 proof-action instances (150 per class)
+card:
+  task: Given a proof state, selected statements and a clicked inference rule, classify the student's action and
+    generate a rationale and two to three sentences of Socratic feedback without revealing the corrective rule,
+    derived formula or next step.
+  items_built: The authors extracted 2,000 labeled actions from logs covering 32 proof problems across five practice
+    levels in an undergraduate Discrete Mathematics course in Fall 2025. They created deduplicated, disjoint evaluation
+    and fine-tuning subsets, with 150 evaluation actions per diagnosis class and proof states containing 2-25 statements
+    across all 15 inference rules.
+  example: ''
+  scoring: Predicted diagnoses are compared with symbolic-verifier reference labels using macro-F1 and per-class
+    precision, recall and F1; BART-large-MNLI classifies rationales to measure agreement with assigned and reference
+    diagnoses and normalized support for each. Two GPT-5.1 judges compare feedback with its rationale and reference
+    diagnosis, reporting separate 0-2 scores for rationale faithfulness, non-revelation, pedagogical appropriateness
+    and diagnostic correctness.
+  judge: A symbolic verifier supplies reference diagnoses, BART-large-MNLI evaluates rationales, and two GPT-5.1
+    judges score feedback.
+  scale: 'Diagnosis: macro-F1 across four classes; rationales: percentage agreement and mean normalized support;
+    feedback: separate 0-2 dimension scores.'
+  validation: Two annotators independently labeled 100 stratified actions while blind to the verifier, achieving
+    inter-annotator κ > .80 and agreement with the verifier of 95% and 92%. A manual review found that 88% of 200
+    rationales clearly conveyed their assigned diagnosis; feedback raters reached 89% agreement during calibration,
+    and subsequent human agreement with the automatic judges was strongest for non-revelation and diagnostic correctness
+    and lowest for pedagogical appropriateness.
+  score_meaning: Higher diagnosis and rationale scores indicate closer agreement with the relevant labels, but preserving
+    an assigned diagnosis does not establish that it is correct. Feedback scores of 2 indicate preservation of the
+    rationale, no answer disclosure, concrete and relevant guidance, or communication of the reference diagnosis;
+    1 indicates partial or vague preservation, a substantial clue, generic or mismatched guidance, or an underspecified
+    diagnosis; 0 indicates contradiction, explicit disclosure, irrelevant or misleading guidance, or the wrong diagnosis.
+  annotation_process: Reference diagnoses are assigned automatically by checking whether the selected statements
+    match the inference-rule antecedents, without checking the GUI-generated conclusion. For feedback validation,
+    two annotators trained and calibrated jointly while blind to automatic scores, after which one annotator scored
+    the remaining stratified sample.
+  results: Fine-tuned Llama 3.1 8B Instruct achieved diagnosis macro-F1 of 0.709, compared with 0.191 for the zero-shot
+    model. The verifier-grounded pipeline ranked highest on feedback rationale faithfulness, pedagogical appropriateness
+    and diagnostic correctness.
+  limitations: The authors limit their conclusions to one tutor, course and fixed rule set with an artificially
+    balanced local-error taxonomy, and note sampled verifier validation, imperfect automated judges, mostly single-rater
+    human validation, one generation model constrained to preserve upstream diagnoses, and no measurement of student
+    learning.
+  sources:
+  - https://arxiv.org/abs/2609.22553
+  - https://github.com/anonymouspaper64-debug/eacl_2026
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_edf868d26a]
   extracted: 2026-12-23

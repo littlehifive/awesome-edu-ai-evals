@@ -41,6 +41,42 @@ facets:
   modality:
   - text
   size: 78 tutoring contexts (5 public demonstration examples)
+card:
+  task: Write the next teacher turn in an English tutoring dialogue using the dialogue history, latest learner turn,
+    learner achievement level and task level.
+  items_built: The authors merged consecutive same-speaker messages from TSCC v2, which contains 260 authentic text-chat
+    lessons involving 2 teachers and 13 learners at CEFR levels B1-C2, and selected 78 manually verified contexts
+    balanced across tutor strategies. The public release contains five full-context demonstrations from distinct
+    conversations, excludes them from future hidden scoring and keeps the remaining evaluation set hidden.
+  example: 'Student: "The accident made a big confusion on the traffic."'
+  scoring: The judge assigns five rubric scores to each generated response, normalizes each score as (score − 1)/4
+    and takes their mean for TACT_Overall. Accept rate, leak-or-overhelp rate and off-task-or-incoherent rate are
+    reported separately.
+  judge: A DeepSeek-based pedagogical judge scores every model's responses.
+  scale: Five scores from 1 to 5, each normalized to 0-1; TACT_Overall is their mean.
+  validation: ''
+  score_meaning: Higher scores indicate a more appropriate teaching action, support that preserves learner agency,
+    accurate English feedback, natural and supportive rapport, and focused responses with manageable cognitive load.
+    The reference teacher response anchors the intended teaching function rather than requiring matching wording.
+  annotation_process: After generation, the judge receives the hidden reference response, gold taxonomy labels,
+    codebook definitions and evaluation rubric. All models use the same contexts, mixed-prompt protocol and judge
+    evidence; reference responses and gold labels are hidden from the models during generation.
+  results: TACTutor ranked above all evaluated proprietary baselines and scored 20.3 percentage points above its
+    Qwen3.5-4B backbone on TACTBench.
+  limitations: 'The authors identify three limitations: next-turn quality does not measure long-term learning, compact
+    taxonomy labels cannot fully separate blended teaching behaviors, and evaluation aligned with the training construct
+    does not establish universally better teaching.'
+  sources:
+  - https://arxiv.org/abs/2608.03952
+  - https://huggingface.co/datasets/Taxonomy-Aligned-Conversational-Tutor/TACTBench-Samples
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 48
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a187053e5c

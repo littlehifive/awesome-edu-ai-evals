@@ -41,6 +41,40 @@ facets:
   modality:
   - text
   size: 5,383 essays (2,922 corrected, 2,498 error-annotated)
+card:
+  task: Correct errors in a sentence from a Spanish learner's essay.
+  items_built: Students wrote short essays in response to broad prompts, usually with a requested length of 250
+    to 500 words, with a lower minimum for beginners. Graduate-level Spanish instructors produced corrected versions,
+    which were aligned with the original sentences to create parallel correction items.
+  example: Las chicas encanta lo mucisca y su cabello .
+  scoring: ERRANT aligns the model's edits with instructor reference corrections and computes precision, recall
+    and F0.5 on the test set.
+  judge: The ERRANT automatic scorer compares edits against instructor corrections.
+  scale: Edit precision, recall and F0.5 on a 0 to 1 scale.
+  validation: The researchers reviewed ERRANT's Spanish edit alignments for accuracy. For targeted error annotations,
+    average inter-annotator agreement was Krippendorff's alpha 0.761 and F0.5 0.757.
+  score_meaning: 'Higher scores indicate closer agreement with instructor corrections: precision measures how many
+    proposed edits match the references, while recall measures how many reference edits are recovered. F0.5 combines
+    the two while giving precision more weight.'
+  annotation_process: The 2020 correction team comprised two doctoral student associate instructors who had native
+    or near-native Spanish and experience teaching the courses represented in the corpus. They corrected essays
+    holistically, as they would a student's writing; the repository includes two independent corrections for a portion
+    of the essays to provide multiple evaluation references.
+  results: The best model in the 2020 evaluation was a bidirectional LSTM encoder-decoder pretrained on artificially
+    noised text and fine-tuned on learner sentence pairs, with precision 0.254, recall 0.153 and F0.5 0.224.
+  limitations: The authors note that instructor reference corrections include stylistic changes as well as grammatical
+    corrections.
+  sources:
+  - https://aclanthology.org/2020.lrec-1.894/
+  - https://github.com/ucdaviscl/cowsl2h
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 19
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c6ef2344f3

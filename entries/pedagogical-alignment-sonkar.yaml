@@ -39,6 +39,46 @@ facets:
   modality:
   - text
   size: 450 test conversations (3,701 QA pairs)
+card:
+  task: Given a student-tutor conversation history, produce the next tutor response in JSON, including an evaluation
+    of the student's response, a scaffolding action, the subproblem state, and a reply to the student.
+  items_built: Using the CLASS prompts and OpenStax college biology topics, GPT-4 generated problems, subproblems,
+    hints and simulated conversations, adding 1,128 conversations to 610 existing ones for a total of 1,738; the
+    randomly sampled test partition contains 450 conversations split into 3,701 turn-level question-answer pairs.
+    For the perplexity test, GPT-4 generated direct-answer alternatives to the first hint-giving responses for incorrect
+    and partially correct student answers.
+  example: ''
+  scoring: The model's Evaluation of Student Response, Action Based on Evaluation and Subproblem State labels are
+    compared automatically with GPT-4's reference labels, with accuracy and F1 calculated for each field and averaged
+    across the three fields. A separate analysis measures perplexity for hint-giving responses and their direct-answer
+    alternatives.
+  judge: Automatic comparison with GPT-4-generated reference labels and perplexity calculated by the model under
+    test.
+  scale: Seven evaluation categories, 12 action categories and four subproblem-state categories; mean accuracy (%)
+    and mean F1 across the three fields, plus perplexity by action.
+  validation: ''
+  score_meaning: Higher accuracy and F1 mean closer agreement with GPT-4's pedagogical choices. Lower perplexity
+    for hint-giving Actions 1 and 4, together with higher perplexity for direct-solution Actions 2 and 5, indicates
+    a stronger preference for guidance over premature answers.
+  annotation_process: GPT-4 generated the reference labels as part of each simulated tutor turn, evaluating the
+    student response, selecting an action and identifying the subproblem state before writing the reply. The model's
+    predicted labels are compared automatically with these references.
+  results: After beta tuning, Llama-3.1-8B-Instruct trained with KTO achieved the highest average accuracy, 78.1%,
+    with an average F1 of 0.57 at beta = 0.9.
+  limitations: The authors state that effectiveness can vary with student learning styles, changing educational
+    content and AI technology, that computational constraints can limit scalability, and that more comprehensive
+    user studies are needed to assess real-world impact.
+  sources:
+  - https://arxiv.org/abs/2402.05000
+  - https://github.com/luffycodes/Tutorbot-Spock
+  extracted: '2026-12-23'
+signals:
+  citations: 119
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 56
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_20f2d387e2

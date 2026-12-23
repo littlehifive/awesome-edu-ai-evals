@@ -26,6 +26,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 21,000 questions (10,000 test)
+card:
+  task: Answer each secondary-school question by selecting one option, selecting all correct options, or filling
+    in the blanks.
+  items_built: The course team distributed the question bank using questions from public question banks and past
+    exams. Checks confirmed unique IDs, no overlapping IDs or duplicate content across splits, no empty questions
+    or answers, and agreement between single-choice answer keys and option text.
+  example: ''
+  scoring: 'Outputs are compared with answer keys: single-choice answers must match the keyed option, multiple-choice
+    answers must match the complete set, and fill-in answers must match after normalization under the specified
+    equivalence, numerical tolerance and unit rules. The main score gives each question type one-third weight; overall
+    accuracy divides correct answers by valid responses, with coverage and anomaly rates reported separately.'
+  judge: Rule-based comparison with the answer key assigns scores.
+  scale: Each valid answer receives 0 or 1; the main metric is the macro-average across three question types, reported
+    from 0 to 1.
+  validation: ''
+  score_meaning: A score of 1 means the entire answer is correct, while 0 means it is incorrect, including omitted
+    or extra multiple-choice options or any incorrect blank. Higher main scores mean better accuracy across equally
+    weighted question types; a type with no valid responses makes both its score and the macro-average null.
+  annotation_process: Predictions are compared automatically with the answer key, ignoring option order for multiple-choice
+    questions and normalizing surrounding whitespace and full-width versus half-width characters for fill-in answers.
+    Multiple blanks are checked in order, and missing, failed or unparseable responses receive separate anomaly
+    statuses.
+  results: ''
+  limitations: About half the grade labels are missing, subject and question-type distributions are uneven, released
+    test records include the answer keys, and the retained scoring scripts support only the earlier 4,149-question
+    version.
+  sources:
+  - https://github.com/Xuyuhong-Dev/educational-llm-benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c4abf7e35e]
   extracted: 2026-12-23

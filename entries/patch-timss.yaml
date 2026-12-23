@@ -46,6 +46,44 @@ facets:
   - text
   - image
   size: about 257 items in 4 datasets
+card:
+  task: Answer each multiple-choice or open-ended mathematics or science question, using any accompanying figures.
+  items_built: The authors converted released TIMSS 2011 and TIMSS Advanced 2008 items into model-readable form
+    using OCR, LaTeX for mathematical content and JPEG files for figures. The grade 8 mathematics set contains 48
+    multiple-choice questions, 30 open-ended questions scored correct or incorrect, and 10 open-ended questions
+    allowing partial credit.
+  example: ''
+  scoring: Responses are scored with the official TIMSS rubrics, then maximum-likelihood proficiency estimates are
+    calculated using 3PL models for multiple-choice items, 2PL models for binary open-ended items and generalized
+    partial credit models for partial-credit items. In the grade 8 mathematics experiment, estimates from 11 system-prompt
+    variants are combined by inverse-variance weighting, with a 95% confidence interval.
+  judge: The authors manually assign item scores using the official TIMSS scoring rubrics.
+  scale: Binary item scores of 0 or 1, or partial-credit scores of 0, 1 or 2; final IRT proficiency estimate θ with
+    a 95% confidence interval.
+  validation: ''
+  score_meaning: Binary scores mark incorrect and correct answers; partial-credit scores mark incorrect, partially
+    correct and correct answers. Higher θ means a greater probability of answering correctly, accounting for item
+    characteristics, and allows comparison with student proficiency distributions.
+  annotation_process: The authors manually examined the sampled model responses and graded them according to the
+    TIMSS rubrics.
+  results: GPT-4V ranked above Gemini-Pro-Vision and the average grade 8 student proficiency in every participating
+    country or region. Its IRT-based 95% confidence interval overlapped with South Korea's, the highest-ranked student
+    population, so the difference was not statistically significant.
+  limitations: The authors state that validated tests can be costly to develop, that tests validated only on humans
+    raise validity, reliability and fairness questions when applied to models, and that their experiment covers
+    only two proprietary models and one test.
+  sources:
+  - https://arxiv.org/abs/2404.01799
+  - https://github.com/fqixiang/patch_llm_benchmarking_with_psychometrics
+  - https://zenodo.org/records/12531906
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_300252c59c

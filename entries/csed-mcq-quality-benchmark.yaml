@@ -37,6 +37,33 @@ facets:
   modality:
   - text
   size: 192 multiple-choice questions, 5 quality criteria
+card:
+  task: Rate each introductory Python multiple-choice question on whether it provides enough information, has a
+    correct keyed answer, has distinct options, has good distractors, and contains correct code.
+  items_built: The authors curated 192 multiple-choice questions and annotated them using a quality rubric; the
+    released gold scores were human-generated and verified.
+  example: ''
+  scoring: Model ratings are compared automatically with human gold labels, with accuracy and F1 reported separately
+    for each quality criterion.
+  judge: Human-generated and verified quality scores provide the reference labels.
+  scale: Accuracy and F1 per quality criterion.
+  validation: ''
+  score_meaning: Higher accuracy and F1 indicate closer agreement with the human quality labels.
+  annotation_process: The evaluation scripts automatically compare model ratings with the human gold labels. By
+    default, the pipeline evaluates only question-criterion pairs that have a gold label.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/sailplatform/mcq-llm-autoeval
+  - https://doi.org/10.1145/3649165.3690123
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_760ea1c2a0

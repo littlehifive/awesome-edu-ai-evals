@@ -39,6 +39,50 @@ facets:
   modality:
   - text
   size: 750 questions on 156 texts; aggregates of 71,789 pupil responses
+card:
+  task: Answer each Norwegian reading-comprehension question as a simulated primary-school pupil, aiming to reproduce
+    real pupils' performance rather than maximize correctness.
+  items_built: The item bank contains single-select multiple-choice, true-or-false and multi-select questions, with
+    free-text questions excluded from evaluation. Reading-skill categories were assigned semi-automatically by an
+    ensemble of LLM classifiers followed by expert review, and pupils supplied 71,789 responses after choosing texts
+    from randomly presented pairs.
+  example: ''
+  scoring: Answers are checked against the gold answers, then simulated and human populations are compared using
+    response-weighted mean accuracy, absolute accuracy gap, JSD between 20-bin pupil-score histograms, ECE across
+    difficulty bins, and Pearson and Spearman correlations between per-question success rates. Reported simulator
+    results are averages over three runs.
+  judge: Automatic answer-key matching determines correctness, and real pupils' aggregate responses provide the
+    simulation reference.
+  scale: Binary correctness per response; population-level accuracy, absolute performance gap, JSD, ECE, Pearson
+    correlation and Spearman correlation.
+  validation: A classroom-level split separated the evaluation population from a held-out human reference population
+    to measure natural variation between pupils; the held-out population had a JSD of 0.006 against the evaluation
+    population.
+  score_meaning: A response receives 1 for a correct answer and 0 otherwise, with multi-select answers requiring
+    exactly the correct set of options. Lower absolute gap, JSD and ECE indicate closer population matching, while
+    higher correlations indicate closer agreement on which questions pupils find difficult; higher accuracy alone
+    does not mean better simulation.
+  annotation_process: Pupil answers were scored automatically against the answer key. The original experiments mirrored
+    the question exposure of each of the 1,198 evaluation pupils, used zero-shot generation at temperature 0.7,
+    and compared population distributions rather than pairing individual pupils with simulated counterparts.
+  results: Gemini-3.5-Flash-Lite with CBUS Single-Pass Reading achieved the smallest reported absolute performance
+    gap, 0.031, followed by Llama-3.3-70B at 0.037. Real pupils' mean accuracy was 0.687 in the evaluation split
+    and 0.661 in the held-out reference split.
+  limitations: The authors limit their findings to automatically graded recognition and retrieval tasks among Norwegian
+    pupils in grades 4-6, note that the simulator omits factors such as anxiety, motivation and fatigue, and state
+    that new runs using the public aggregates cannot reproduce pupil-level JSD because individual question exposure
+    is not released.
+  sources:
+  - https://arxiv.org/abs/2608.30033
+  - https://github.com/iai-group/emnlp2026-simreading
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bc814f5198

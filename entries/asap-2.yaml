@@ -30,6 +30,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 24,728 essays on 7 prompts (17,307 train, 7,421 test)
+card:
+  task: Assign a holistic writing-quality score from 1 to 6 to a student's source-based argumentative essay.
+  items_built: The corpus combines essays from PERSUADE 2.0 with previously unreleased student essays, collected
+    through U.S. state writing tests.
+  example: ''
+  scoring: Model-predicted holistic scores are compared with expert human scores using quadratic weighted kappa
+    (QWK).
+  judge: Expert human raters provide the reference scores.
+  scale: Holistic scores from 1 to 6; agreement with human scores measured by QWK.
+  validation: ''
+  score_meaning: Higher QWK indicates closer agreement between the model's scores and the human reference scores.
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/tasksource/AES2-essay-scoring
+  - https://huggingface.co/datasets/jatinmehra/Automated-Essay-Scoring-2.0
+  - https://www.kaggle.com/competitions/learning-agency-lab-automated-essay-scoring-2
+  - https://doi.org/10.1016/j.asw.2025.100954
+  extracted: '2026-12-23'
+signals:
+  citations: 40
+  citations_source: OpenAlex
+  hf_downloads: 967
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_69e2209ec9, r_4e0b8cd982, r_f849c3ef86, r_10bcf82420, r_6f58aba88d, r_e3a38b2028, r_c0c0cdaf1a, r_32f3f6b7a4]
   extracted: 2026-12-22

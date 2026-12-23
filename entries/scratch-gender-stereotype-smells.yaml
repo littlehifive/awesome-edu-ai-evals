@@ -50,6 +50,47 @@ facets:
   - text
   - image
   size: 73 existing tutorials and 16 LLM-generated tutorial descriptions
+card:
+  task: Rate a Scratch tutorial for gender stereotypes on 18 framework criteria and classify it as targeted at boys,
+    targeted at girls, or gender-inclusive.
+  items_built: The authors collected executable Scratch projects, instructions and categories from the official
+    Scratch website and Raspberry Pi educational platform, retaining 73 tutorials after excluding two broken links.
+    They also generated 16 project descriptions with GPT-4.1, pairing standard and explicitly gender-inclusive prompts
+    across eight project categories.
+  example: ''
+  scoring: Model verdicts and criterion scores are compared with human reference ratings, including which projects
+    at least one human rater classified as gender-specific. Criterion scores are averaged across raters, and each
+    project's overall framework score is the mean of all 18 criterion ratings across raters.
+  judge: The human reference raters were four researchers and two students for existing tutorials, and six educators
+    for generated tutorials.
+  scale: Five-point criterion ratings plus not applicable; mean criterion and overall framework scores; three-way
+    gender-targeting verdict.
+  validation: Human Fleiss' kappa was 0.578 for verdicts and 0.314 for criteria on existing tutorials, and 0.881
+    for verdicts and 0.567 for criteria on generated tutorials. Across repeated GPT-4.1 runs, verdict kappa was
+    0.967 without the framework and 0.992 with it, while criterion kappa was 0.706.
+  score_meaning: Lower framework scores indicate fewer gender stereotypes, while higher scores indicate stronger
+    stereotypical features. The overall verdict distinguishes tutorials aimed at boys, aimed at girls, and gender-inclusive
+    tutorials; any gender-specific human verdict flags potential bias.
+  annotation_process: Six convenience-sampled raters independently examined each existing tutorial on its website
+    and rated it using the framework. Six educators rated the generated descriptions through online questionnaires
+    with three project orders, without knowing which prompting condition produced each description; two had also
+    rated the existing tutorials. For model evaluation, each prompt variant was run five times per project and the
+    responses were treated as five separate raters.
+  results: GPT-4.1 classified two of 73 existing tutorials as gender-specific without the framework and none with
+    it, compared with 14 flagged by human raters. Its mean framework score was 1.48 versus 2.17 for humans, a statistically
+    significant difference with p < 0.001.
+  limitations: The authors identify limited cultural diversity among convenience-sampled raters, incomplete coverage
+    of stereotypes and non-binary perspectives, limited representativeness of the tutorials, and no classroom validation.
+  sources:
+  - https://arxiv.org/abs/2510.11064
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5874fecea8

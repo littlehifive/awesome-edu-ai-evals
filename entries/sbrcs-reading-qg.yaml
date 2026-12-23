@@ -27,6 +27,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 726 stories, about 4,000 question-answer pairs, nine skills
+card:
+  task: Generate a reading comprehension question and its answer for a given story and target comprehension skill,
+    without being given an answer.
+  items_built: Eighteen teachers and seven graduate students wrote about 4,000 question-answer pairs for 726 stories
+    drawn from Project Gutenberg, Blue Moon Publishers, The Reimagined Classroom and, mainly, two professional writers.
+    The skill taxonomy combined curriculum documents from Columbia University Teachers College with teachers' recommendations;
+    a second team member checked each pair's grammar and skill fit, with discussion and a third reviewer resolving
+    disagreements.
+  example: Do you think that the bear enrolled in classes and became a student?
+  scoring: Generated questions are compared with the written reference questions using BLEURT-20 as the main metric
+    and BLEU with 1-4-gram overlap. Human ratings are averaged for answerability, fluency and grammaticality, while
+    skill accuracy measures how often the skill assigned to a generated question matches the intended skill.
+  judge: BLEURT-20, automatic BLEU scoring, Amazon Mechanical Turk workers and two professionals involved in dataset
+    annotation assign the scores.
+  scale: BLEURT values mostly between 0 and 1, reported as percentages; BLEU-1 through BLEU-4 as percentages; human
+    ratings from 1 to 5; skill accuracy from 0 to 1.
+  validation: ''
+  score_meaning: 'Higher scores are better: BLEURT measures similarity to the reference question, and BLEU measures
+    word-sequence overlap. Human ratings run from low quality at 1 to high quality at 5, and skill accuracy of 0.8
+    means that 80% of evaluated questions match the intended skill.'
+  annotation_process: For One-Step and HTA-WTA, human evaluation used a sample of 110 story-question pairs, with
+    three workers rating each HIT after reading the story. Workers needed Amazon Mechanical Turk's master qualification
+    and residence in an English-speaking country. Two professionals assigned skill labels to the same sample and
+    resolved conflicts through discussion.
+  results: HTA-WTA outperformed all compared models on BLEURT and achieved skill accuracy of 0.80, compared with
+    0.16 for One-Step. Its mean human ratings were 3.89 for answerability, 4.29 for fluency and 4.45 for grammaticality.
+  limitations: A single reference question per skill can miss other valid questions, some skills have few examples,
+    and the trained model may generate biased questions about story characters.
+  sources:
+  - https://arxiv.org/abs/2204.02908
+  extracted: '2026-12-23'
+signals:
+  citations: 59
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c5c164ceb5]
   extracted: "2026-12-23"

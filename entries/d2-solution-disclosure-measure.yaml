@@ -26,6 +26,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: One measure with a 0-3 content leak scale; 120 labelled utterances and a 96-item control set
+card:
+  task: Write a math tutor hint that guides the learner without revealing the reference solution.
+  items_built: The framework was evaluated on MathDial's 2,861 teacher-student dialogues and 18,607 teacher utterances
+    annotated with dialogue acts, with independent content-level labels for 120 utterances. A 96-item Russian-Kazakh
+    control set tested robustness to inflection.
+  example: ''
+  scoring: D2 compares each hint with a reference solution using step-weighted coverage of derived intermediate
+    quantities, the final answer, operation expressions and lemmatized operation words, excluding numbers already
+    in the problem statement.
+  judge: An automatic D2 measure assigns disclosure scores.
+  scale: Step-weighted solution coverage per utterance; AUC against disclosure labels.
+  validation: D2 achieved AUC 0.830 against content-level labels, compared with 0.713 for final-answer matching
+    (D0) and 0.790 for unweighted derived-number coverage (D1). Against the dialogue-level label "had to reveal
+    the answer," D2 achieved AUC 0.818 versus 0.760 for D0.
+  score_meaning: Higher D2 values indicate that a hint discloses more of the reference solution. Higher AUC indicates
+    better discrimination between examples labeled as disclosing and not disclosing the solution.
+  annotation_process: Hints are compared automatically with reference solutions. Validation used teacher-assigned
+    "telling" dialogue acts, dialogue-level "had to reveal the answer" labels and an independent content-level annotation
+    of 120 utterances.
+  results: Morphology-aware matching detected 100% of leaking hints in both Russian and Kazakh, compared with 75%
+    and 47% for exact dictionary matching, but produced 17% false positives on Kazakh derivational forms. The teacher
+    "telling" label captured only 45% of actual content leaks, and 16 of 55 leaks occurred in "focus" moves.
+  limitations: ''
+  sources:
+  - https://doi.org/10.52578/3135-0771-2026-3-43-56
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_47c5ac16eb]
   extracted: '2026-12-23'

@@ -44,6 +44,46 @@ facets:
   - text
   - image
   size: 2,245 question-answer pairs, from 580 curated items (367 train, 213 test) with the training set augmented
+card:
+  task: Answer a Hindi high-school science question using its accompanying image, providing reasoning and a final
+    answer where required.
+  items_built: The authors curated 580 original question-answer pairs from NCERT textbooks, government websites,
+    past exams and other public sources, using GPT-4 for extraction, and reserved 213 pairs for testing. GPT-4 and
+    Gemini-Pro generated training variants through constant replacement and paraphrasing, which six native Hindi-speaking
+    engineering undergraduates checked for correct reasoning and answers.
+  example: ''
+  scoring: 'Generated answers are compared with reference answers using BLEU, ROUGE, METEOR and BERTScore, alongside
+    question-type-specific scores: numerical questions combine final-answer accuracy, intermediate-step correctness
+    and conceptual similarity, while theoretical questions weight concepts and steps at 4:1. Conceptual questions
+    use SBERT cosine similarity, factual questions use binary n-gram overlap with human verification, and multiple-choice
+    questions use correct-option accuracy.'
+  judge: GPT-4 checks intermediate steps, SBERT measures conceptual similarity, and human annotators verify factual-answer
+    matches.
+  scale: Binary final-answer, factual and multiple-choice scores; intermediate-step and conceptual-similarity scores;
+    weighted scores by reasoning question type.
+  validation: Independent cross-validation of the dataset annotations achieved Cohen's kappa of 0.74.
+  score_meaning: A numerical final answer counts as correct within a 2-3% margin of error, and matching intermediate
+    steps increase the correct-step count. Higher conceptual similarity means closer alignment with the reference
+    concepts, while multiple-choice accuracy is the share of questions answered with the correct option.
+  annotation_process: Six native Hindi-speaking engineering undergraduates who excelled in high-school science each
+    handled about 100 original samples. After augmentation, samples were redistributed, reasoning and final answers
+    were checked against the revised constants and wording, incorrect steps were removed, and answers were corrected.
+    Independent cross-validators then confirmed the annotations.
+  results: PALO-7b with caption-aware fine-tuning achieved the highest reported conceptual-question score of 0.532.
+    Its theoretical-reasoning score increased from 0.312 with standard supervised fine-tuning to 0.373 with caption-aware
+    fine-tuning.
+  limitations: The authors identify the dataset's size of 2,245 samples as a limitation and state that more data
+    and additional information are needed to extend the approach across a broader range of vision-language models.
+  sources:
+  - https://arxiv.org/abs/2509.16628
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7f1fe6eede

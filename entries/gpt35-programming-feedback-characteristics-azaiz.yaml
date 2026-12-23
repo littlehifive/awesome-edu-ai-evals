@@ -40,6 +40,44 @@ facets:
   modality:
   - text
   size: about 11 binary characteristics; 49 submissions, 147 feedback responses (not released)
+card:
+  task: Identify errors in a student's Java submission and provide feedback with correction hints and code style
+    suggestions.
+  items_built: 'The evaluation used 49 student submissions from two assignments in a first-semester course at LMU
+    Munich: 33 for SimpleWhileLoop and 16 for Queue. Each submission was processed three times, producing 147 feedback
+    responses, and researchers checked the submissions for syntactic and functional correctness.'
+  example: ''
+  scoring: Researchers marked feedback characteristics and reported their counts and percentages by assignment,
+    submission correctness category and run. They also inferred a correct or incorrect judgment from each response,
+    compared it with the researchers' assessment of the submission, and calculated accuracy, precision, recall,
+    specificity and F1 across the runs.
+  judge: Two researchers with extensive experience correcting programming assignments and providing feedback assigned
+    the evaluations.
+  scale: Presence or absence of feedback characteristics, reported as percentages; binary submission judgments evaluated
+    with accuracy, precision, recall, specificity and F1.
+  validation: ''
+  score_meaning: Only correct suggestions introduce no incorrect changes, partially correct feedback mixes correct
+    and harmful suggestions, and only false feedback identifies nonexistent errors or produces broken code. Completely
+    correct correction means applying the feedback produces a fully correct submission, while assignment compliance
+    means the suggestions follow the instructions without necessarily fixing every error.
+  annotation_process: The researchers reviewed the submissions and generated feedback manually. They interpreted
+    feedback containing only suggestions without identified errors or functional changes as judging the submission
+    correct; identified errors, critical modifications or an unexplained sample solution were interpreted as judging
+    it incorrect.
+  results: GPT-3.5 achieved 73% classification accuracy and an overall F1 score of 67%. In the characteristic tables,
+    completely correct corrections accounted for 37% of SimpleWhileLoop responses and 19% of Queue responses.
+  limitations: The authors note that only two assignments were studied and that results can change with model versions,
+    prompts, repeated generations, programming languages and task descriptions.
+  sources:
+  - https://arxiv.org/abs/2311.10737
+  extracted: '2026-12-23'
+signals:
+  citations: 70
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

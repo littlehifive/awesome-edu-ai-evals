@@ -40,6 +40,40 @@ facets:
   modality:
   - text
   size: 3 criteria; applied to 1,000 student questions
+card:
+  task: Answer a student's course-forum question about concepts, assignments or course logistics.
+  items_built: The authors randomly selected 1,000 student-consented EdSTEM questions spanning all 17 weeks of UC
+    Berkeley's Spring 2024 DATA 100 course and collected corresponding TA-written responses. The rubric builds on
+    Miroyan et al. (2025), with criteria refined by two expert teaching assistants.
+  example: ''
+  scoring: An LLM judge assigns separate factuality, relevance and style scores using a few-shot rubric prompt.
+    Results are averaged across five random-seed runs and reported with 95% confidence intervals.
+  judge: DeepSeek-V3 scores generated answers in the final response-generation evaluation.
+  scale: 'Factuality and relevance: 1-5; style: 1-3; mean scores reported separately by dimension.'
+  validation: Judge predictions were compared with expert TA scores on 180 samples using exact match and mean absolute
+    error. DeepSeek-V3 achieved over 70% exact match in every dimension, close to 90% for factuality, and the lowest
+    mean absolute error across dimensions among the tested judges.
+  score_meaning: Higher scores indicate more accurate information, closer alignment with course materials and the
+    student's question, and better pedagogical style. Style covers clarity, concise assignment help versus detailed
+    conceptual explanations, and avoidance of direct solutions.
+  annotation_process: Two expert TAs manually labeled a 180-question subset selected to balance topics and question
+    types. Their scores provided the reference for comparing candidate LLM judges.
+  results: 'GPT-4.1 received the highest response-generation scores across 1,000 questions: 4.648 ± 0.036 for factuality,
+    4.955 ± 0.014 for relevance and 2.999 ± 0.002 for style, with 95% confidence intervals.'
+  limitations: The authors identify limited coverage from one computing course and a 180-sample human validation
+    set, offline evaluation rather than measured learning outcomes, and replication constraints from proprietary
+    model APIs.
+  sources:
+  - https://arxiv.org/abs/2511.21742
+  - https://chancharikmitra.github.io/EduMod-LLM-website/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3c07cc771e

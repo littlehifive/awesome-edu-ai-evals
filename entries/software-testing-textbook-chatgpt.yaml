@@ -24,6 +24,46 @@ facets:
   rated_responses: true
   modality: [text]
   size: 31 questions, three ChatGPT responses each
+card:
+  task: Answer each software testing exercise with code, a conceptual explanation, or both, as requested.
+  items_built: The authors collected 40 exercises with publicly available student solutions from Chapters 1 to 5
+    of Ammann and Offutt's Introduction to Software Testing, second edition, then manually excluded nine requiring
+    non-text actions such as setting up a continuous integration server. The remaining 31 items comprise 27 sub-questions
+    from six multipart exercises and four independent questions.
+  example: '"Suppose that coverage criterion C1 subsumes coverage criterion C2. Further, suppose that test set T1
+    satisfies C1 on program P, and test set T2 satisfies C2, also on P. Does T1 necessarily satisfy C2? Explain."'
+  scoring: Human evaluators compare each response with the textbook solution and separately label its answer and
+    explanation as correct, partially correct or incorrect. Results are reported as percentages in each category
+    and as combined percentages of correct or partially correct responses across repeated runs.
+  judge: Two authors assign labels, with a third author helping resolve disagreements.
+  scale: Separate three-category labels for answer and explanation correctness; percentage of responses in each
+    category.
+  validation: ''
+  score_meaning: The labels indicate whether the answer or explanation agrees fully, partly or not at all with the
+    solution; an explanation can contain both correct and incorrect reasoning. A higher correct-or-partially-correct
+    percentage means more responses contain at least some correct content, not that all counted responses are fully
+    correct.
+  annotation_process: Two authors independently inspected and labeled the responses, then discussed disagreements
+    with a third author until all three agreed. The evaluators had taken a graduate software testing course using
+    the textbook or taught software testing as a teaching assistant or instructor. Each question was asked three
+    times in separate contexts and three times with related sub-questions sharing a context; the four independent
+    questions reused the same responses across both settings.
+  results: ChatGPT achieved 55.6% correct or partially correct answers and 53.0% correct or partially correct explanations
+    with shared context. In the context comparison, fully correct answers accounted for 49.4% of shared-context
+    responses versus 34.6% of separate-context responses.
+  limitations: The authors identify limited coverage of software testing topics, changes and inconsistencies in
+    ChatGPT over time, and limited prompt engineering without the textbook chapters as threats to validity.
+  sources:
+  - https://arxiv.org/abs/2302.03287
+  - https://github.com/sajedjalil/ChatGPT-Software-Testing-Study
+  extracted: '2026-12-23'
+signals:
+  citations: 442
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 14
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_711b8026a2]
   extracted: 2026-12-23

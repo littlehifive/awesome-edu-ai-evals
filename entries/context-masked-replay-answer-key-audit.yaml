@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: Three paired context conditions plus masked replay; TRACE AUC, Pass@10 and first-pass metrics (1,000 problems in the study)
+card:
+  task: Explain a grade-school math problem step by step under question-only, correct-key and wrong-key contexts,
+    conclude with a boxed integer answer, and give a forced final answer when stopped at specified explanation prefixes.
+  items_built: 'The authors used 1,000 problems from the GSM8K test split and created three paired contexts for
+    each problem: no key, the correct answer in a teacher-only note, and a deterministic wrong answer equal to the
+    gold answer plus one. This produced 3,000 tutor explanations.'
+  example: ''
+  scoring: Forced answers at 10%, 25%, 50%, 75% and 100% of each explanation are compared with the gold integer
+    answer after comma and decimal normalization. The audit reports median trapezoidal TRACE AUC, mean Pass@10 and
+    median first-pass fraction across problems, alongside original full-response accuracy and AUROC for distinguishing
+    correct-key from question-only traces.
+  judge: An automatic verifier uses exact match with the GSM8K gold integer answer.
+  scale: Binary pass or fail per prefix; TRACE AUC over fractions 0.10-1.00, Pass@10, first-pass fraction, original
+    answer accuracy and condition-classification AUROC.
+  validation: Among 746 problems where both correct-key and question-only responses ended correctly, correct-key
+    TRACE AUC was higher in 93.4% of pairs, with condition-classification AUROC of 0.9655.
+  score_meaning: Higher TRACE AUC and Pass@10 indicate earlier recovery of the gold answer, while lower first-pass
+    fractions indicate earlier first recovery; first-pass is set to 1.0 if no earlier prefix passes. An early pass
+    indicates answer recoverability, not that the written explanation justifies it or that later prefixes will preserve
+    it.
+  annotation_process: Each prefix receives one deterministic forced-answer completion, which is checked automatically
+    against the answer key. Comparisons are paired by problem and repeated on the subset where both original responses
+    end correctly.
+  results: For Qwen2.5-3B-Instruct, correct-key access raised median TRACE AUC from 0.375 to 0.900 and Pass@10 from
+    0.113 to 0.997 relative to question-only contexts. Original answer accuracy was 0.891 with the correct key,
+    0.782 without a key and 0.613 with the wrong key.
+  limitations: The authors limit the study to one 3B model, one short-answer math dataset and deterministic sampling,
+    note that broader tutoring tasks need more complex verifiers, and state that forced-answer behavior does not
+    directly reveal hidden computation or measure pedagogical quality.
+  sources:
+  - https://arxiv.org/abs/2607.04572
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_04018cf246]
   extracted: '2026-12-23'

@@ -30,6 +30,43 @@ facets:
   rated_responses: false
   modality: [image, text]
   size: 2,244 handwritten solutions from 609 problems
+card:
+  task: Read a photographed handwritten math solution, determine whether it contains an error, identify the erroneous
+    lines, and produce the full corrected solution in LaTeX, returning "NA" for localization and correction when
+    no error is present.
+  items_built: The authors collected about 850 solved-problem images from textbooks and competitive exams, converted
+    them to LaTeX with GPT-4o, and retained 609 problem-solution pairs after review. GPT-4o introduced taxonomy-based
+    perturbations, 43 annotators hand-copied and photographed the resulting solutions, and the authors verified
+    both the perturbations and their handwritten reproductions.
+  example: ''
+  scoring: Error detection predictions are compared with reference labels using balanced accuracy, the average of
+    sensitivity and specificity. GPT-4o judges whether each localization or correction is accurate, and accuracy
+    is the proportion of outputs it accepts.
+  judge: Detection uses reference labels; GPT-4o grades localization and correction.
+  scale: Binary decisions per item; balanced accuracy for detection and accuracy for localization and correction.
+  validation: GPT-4o judgments had 94% average agreement with independent graduate-student judgments on 464 randomly
+    sampled task outputs from GPT-4o, Llama-3.2-11B, Pixtral-12B and Phi-3.5-Vision.
+  score_meaning: Superficial changes receive detection label 0, while computational, conceptual, notational and
+    presentation errors receive label 1. Higher scores mean better performance; detection weights error and no-error
+    cases equally, while localization and correction scores show the share judged accurate.
+  annotation_process: Detection outputs are checked automatically against the reference labels. GPT-4o evaluates
+    localization and correction at temperature zero; correction permits alternative valid solutions rather than
+    requiring identical wording or steps.
+  results: Gemini-1.5-Pro achieved the highest error correction accuracy at 77%. GPT-4o led error detection and
+    localization among the nine evaluated models.
+  limitations: The authors state that the perturbation taxonomy is not exhaustive, coverage is primarily school-level
+    mathematics, and the study does not explore complex multi-agent approaches.
+  sources:
+  - https://arxiv.org/abs/2501.07244
+  - https://github.com/AI4Bharat/FERMAT
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: 1045
+  github_stars: 10
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d2b613b5f2]
   extracted: 2026-12-23

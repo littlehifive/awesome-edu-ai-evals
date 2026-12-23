@@ -24,6 +24,46 @@ facets:
   rated_responses: true
   modality: [text, image]
   size: 150 rated diagrams from 25 source texts
+card:
+  task: Assign scores for logical organization, connectivity and layout aesthetic to an educational flowchart using
+    its source text.
+  items_built: GPT-4o and o3 each generated diagrams with zero-shot generation and two Rhetorical Structure Theory-based
+    methods, producing 150 diagrams from 25 educational texts drawn from computing courses, tutorials and textbooks.
+    The texts were grouped as basic (9), medium (10) and advanced (6), and experts assessed the diagrams for quality
+    and hallucinations.
+  example: ''
+  scoring: Model-assigned scores are compared with expert scores separately for each criterion using Krippendorff's
+    α with 95% confidence intervals and Kendall's W with p-values. Evaluation with examples uses 132 diagrams after
+    excluding diagrams associated with example-selection texts, while instruction-only evaluation uses all 150.
+  judge: The reference scores come from four experts in computing education and computational linguistics.
+  scale: Three ordinal scores from 1 to 5 per diagram; agreement with expert scores measured by Krippendorff's α
+    and Kendall's W.
+  validation: Human inter-rater Krippendorff's α was 0.83 for logical organization, 0.68 for connectivity and 0.60
+    for layout aesthetic; corresponding Kendall's W values were 0.91, 0.79 and 0.82, all with p < 0.01.
+  score_meaning: Higher diagram scores indicate better quality, with scores above 3 counted as high quality; logical
+    organization covers flow, language clarity and flowchart conventions, connectivity covers cohesive connections,
+    and layout aesthetic covers visual defects. Higher agreement coefficients indicate closer correspondence between
+    automated and expert ratings.
+  annotation_process: Two experts rated each diagram using the rubric, and all four experts discussed every hallucination
+    case to avoid false positives and negatives. Logical organization combined three component ratings with half-to-odd
+    rounding, while connectivity was rated holistically. Each automated evaluation was run twice, and its rounded
+    mean was used as the score.
+  results: The strongest automated grader was o3 with instructions and in-context examples, achieving Kendall's
+    W of 0.75 for logical organization, 0.76 for connectivity and 0.69 for layout aesthetic, all with p < 0.01.
+  limitations: The authors identify limited source contexts, insufficient repeated generation to account for model
+    stochasticity, examples that omit some coherence relations, and automated judgments vulnerable to misleading
+    associations.
+  sources:
+  - https://arxiv.org/abs/2601.20476
+  - https://github.com/evalog-a/diagram-evaluation
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_be3bd25eaf]
   extracted: '2026-12-23'

@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 339 bags, 1,675 code samples, 67 misconceptions
+card:
+  task: Describe the potential programming misconception shared across a bag of problem descriptions and Python
+    solutions, or indicate that no misconception is present.
+  items_built: The authors adapted misconceptions from the Python Programming Misconception Bank and SIDELib, added
+    handwritten cases, and used 25 problem-solution pairs from a 501-problem collection drawn from existing datasets
+    and author-written problems. Claude Sonnet-4.5 with extended thinking injected misconceptions into correct solutions;
+    an LLM check found that 90.3% of generated samples exhibited the intended misconception.
+  example: 'def factorial(n): if n < 0: return 0 fact = 1 for i in range(n): fact = fact * i return fact'
+  scoring: An LLM judge compares each predicted misconception with the ground-truth description and validates predictions
+    that identify a different misconception. Counts of true positives, true negatives, false positives and false
+    negatives across bags produce precision, recall, F1-score and accuracy.
+  judge: An LLM judge assigns matches and validates novel misconceptions.
+  scale: Bag-level classification outcomes; aggregate precision, recall, F1-score and accuracy as percentages.
+  validation: For the misconception-injection quality check, LLM judgments agreed with human assessments on 96.6%
+    of 88 manually evaluated code samples.
+  score_meaning: A matching or validated novel misconception counts as a true positive, while correctly reporting
+    no misconception counts as a true negative; invalid predictions are false positives and missed ground-truth
+    misconceptions are false negatives. A validated novel discovery that misses a different ground-truth misconception
+    counts as both a true positive and a false negative, and higher reported percentages indicate better performance.
+  annotation_process: ''
+  results: Claude Sonnet-4.5 with reasoning achieved the best multiple-instance result, with 82.0% accuracy and
+    80.3% F1-score. The best single-instance model was o3-mini with medium effort, at 78.5% accuracy.
+  limitations: The benchmark assumes one primary misconception per bag, covers only Python and a limited misconception
+    inventory, and leaves evaluation on real student submissions to future work.
+  sources:
+  - https://arxiv.org/abs/2510.08827
+  - https://github.com/taisazero/mcminer
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8619f52a6a]
   extracted: '2026-12-23'

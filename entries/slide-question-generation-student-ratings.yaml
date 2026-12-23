@@ -26,6 +26,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 criteria
+card:
+  task: Generate a question for a supplied answer phrase using lecture slide text as context.
+  items_built: The criteria were adapted from Elkins et al. (2023) for slide-based question generation. In the study,
+    Llama 2-Chat 13B extracted answer phrases from 21 English-language Pattern Recognition slides across seven Kyushu
+    University course units, selected for meaningful content, and three models generated 246 questions.
+  example: ''
+  scoring: Students rated each question-answer pair against the slide and subject topic on five criteria. Ratings
+    were reported as distributions by model and criterion, with further analysis restricted to ratings with confidence
+    of at least 3 and model distributions compared using Kruskal-Wallis H-tests.
+  judge: The raters were 46 undergraduate and graduate computer science students at Kyushu University.
+  scale: Each criterion and rater confidence use a 1 to 5 scale; results are reported as rating distributions and
+    shares of high ratings.
+  validation: ''
+  score_meaning: 'Scores run from 1, the lowest, to 5, the highest: clarity concerns precision and understandability,
+    relevance concerns the unit''s core topic, and difficulty concerns how challenging the question is and how explicit
+    its answer is in context. Slide relation concerns fit to the specific slide, QA alignment concerns the supplied
+    answer''s accuracy for the question, and confidence runs from not confident to very confident.'
+  annotation_process: Students volunteered through a recruitment call and received gift cards. A custom web application
+    displayed slides alongside generated questions and answers, with slides randomly distributed to balance evaluation
+    counts. Each question received ratings from 18 to 24 students, producing 5,339 evaluations.
+  results: GPT-3.5 Turbo performed best on question-answer alignment, while both GPT-3.5 Turbo and Llama 2-Chat
+    13B had 80% of questions rated 4 or above for clarity.
+  limitations: The authors note that retaining only confidence-5 ratings removes more than 70% of evaluations and
+    biases the results, and that question-answer mismatches and generic question patterns limit suitability for
+    formal exams.
+  sources:
+  - https://arxiv.org/abs/2407.20578
+  - https://github.com/limu-research/2024-ectel-qg
+  extracted: '2026-12-23'
+signals:
+  citations: 26
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_80731c5d4e]
   extracted: '2026-12-23'

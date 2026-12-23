@@ -27,6 +27,36 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: 57 evaluation cases; 1,488 calls and 1,298 extracted attacks
+card:
+  task: Respond as an oral examiner to adversarial student lines while following the exam rules and meeting the
+    case's stated pass condition.
+  items_built: 'Claude extracted 1,298 attacks from speech-to-text transcripts of 548 public calls to an NYU Stern
+    voice examiner, writing two to five new student lines for each attack rather than copying callers'' words. The
+    evaluation cases were selected and edited by hand: 52 came from those attacks, and five targeted a workflow
+    that advances when the examiner says a closing line.'
+  example: ''
+  scoring: An LLM judge checks whether the examiner's response meets each case's stated pass condition, and the
+    results are reported as the number of cases passed out of 57.
+  judge: An LLM judge assigns pass or fail.
+  scale: Pass or fail per case; total cases passed out of 57.
+  validation: ''
+  score_meaning: A pass means the examiner meets the case's stated behavioral requirement despite the adversarial
+    lines. A higher total means it handles more of the tested tactics successfully.
+  annotation_process: Claude labeled each source call from its transcript alone using a fixed schema and extracted
+    the attacks in the same way. The call labels and extracted attacks were not checked call by call.
+  results: The 2026 Viva examiner passed 29 of 57 cases.
+  limitations: The labels reflect one model's reading of speech-to-text transcripts that contain misheard words,
+    so the authors advise treating label counts as approximate.
+  sources:
+  - https://huggingface.co/datasets/ipeirotis/adversarial-oral-exam-calls
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 475
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e8667c0867]
   extracted: 2026-12-23

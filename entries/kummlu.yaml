@@ -56,6 +56,47 @@ facets:
   modality:
   - text
   size: 3,272 questions
+card:
+  task: Answer each Central Kurdish (Sorani) multiple-choice question by returning only the number of the selected
+    option.
+  items_built: The 2,256 native questions were digitized from Grade 9 and Grade 12 national examination page images
+    using OCR, while 1,016 English MMLU questions were translated with Gemini 2.5 Flash. Two native Sorani speakers
+    checked the OCR and translations, duplicates and items with fewer than two usable options were removed, and
+    Gemini 3.1 Pro flagged additional spelling or OCR problems for human review.
+  example: In which cell does an electric current drive a non-spontaneous redox reaction? (a) fuel cell; (b) voltaic
+    cell; (c) electrolytic cell; (d) dry cell
+  scoring: The evaluator parses the selected option number and compares it with the answer key after remapping for
+    shuffled options; unparsable replies count as incorrect. Accuracy is the percentage of all questions answered
+    correctly, reported overall and separately for the native and translated subsets.
+  judge: Scores are assigned by automatic exact match with the official Ministry of Education keys or the original
+    MMLU answer labels.
+  scale: Each item is correct or incorrect; final scores are percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly, with chance performance approximately
+    25% because most questions have four options. The score includes both answer correctness and the ability to
+    return a parsable option number.
+  annotation_process: 'Native-exam answers were transcribed manually from published keys and checked by a second
+    person, while translated items retained their original MMLU labels. The two language checkers were university
+    students who volunteered: one checked each native question, and the second reviewed flagged items and a random
+    sample of the remainder, with unclear cases resolved through discussion. Evaluation used one zero-shot run per
+    model, an English instruction, Kurdish questions and options, and one fixed-seed option shuffle.'
+  results: Gemini 3.1 Pro led the 32 evaluated models with 88.1% overall accuracy, including 85.5% on native questions
+    and 93.6% on translated questions. Every model scored higher on the translated subset.
+  limitations: The authors identify limited dialect and curriculum coverage, differences in subject difficulty and
+    possible training-data overlap between subsets, possible translation errors or a Gemini translation advantage,
+    residual option-position effects, and sensitivity to answer formatting, inference settings, English instructions,
+    API quantization and model updates.
+  sources:
+  - https://aclanthology.org/2026.winlp-main.15/
+  - https://huggingface.co/datasets/akam-ot/KuMMLU
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 283
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b6d1acccf9

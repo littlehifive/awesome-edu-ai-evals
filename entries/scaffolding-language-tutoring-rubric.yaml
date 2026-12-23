@@ -24,6 +24,39 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 7 dimensions; experiment with 10 images and 2,250 utterances
+card:
+  task: Label which of seven scaffolding strategies appear in each tutor utterance from an image-description language-learning
+    dialogue, using the surrounding context.
+  items_built: The researchers developed and refined the rubric from prior pedagogical work for analyzing tutor
+    utterances. They applied it to 2,250 utterances collected through human-machine simulations using 10 image-description
+    samples inspired by primary school level 1 and level 2 materials, five tutoring instruction conditions, and
+    two student ability groups.
+  example: '"Does he look happy, surprised, or something else? Look at the TV in the picture for a clue."'
+  scoring: Automated evaluators' predicted scaffolding labels are compared with human annotations using accuracy
+    and F1. For tutor comparisons, each utterance receives 1 for each applicable dimension, and dimension scores
+    are normalized by the maximum value for that dimension across systems.
+  judge: The reference labels come from two linguistic annotators.
+  scale: Per-dimension presence labels; accuracy and F1 against human labels for automated evaluators, and normalized
+    dimension scores for tutors.
+  validation: The human annotators achieved Cohen's kappa of 0.75.
+  score_meaning: A dimension score of 1 marks the presence of that scaffolding strategy in an utterance. Higher
+    accuracy and F1 mean closer agreement with human labels, while higher normalized tutor scores indicate more
+    use of a strategy relative to the compared systems.
+  annotation_process: Two linguistic annotators independently coded system utterances. They completed two rounds
+    of preliminary coding to refine the rubric descriptions and reduce discrepancies.
+  results: 'GPT-3.5-turbo-1106 achieved the highest automated-labeling results with three examples in its prompt:
+    0.805 accuracy and 0.795 F1.'
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2404.03429
+  extracted: '2026-12-23'
+signals:
+  citations: 85
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_09d56d3088]
   extracted: '2026-12-23'

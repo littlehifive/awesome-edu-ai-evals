@@ -41,6 +41,48 @@ facets:
   modality:
   - text
   size: 371 proofs (225 correct in three writing styles, the rest incorrect)
+card:
+  task: Translate each natural-language proof step into Lean, identify the first incorrect step, and generate an
+    error explanation, a guiding hint or question, and an explicit next step.
+  items_built: The authors selected 75 of the Natural Number Game's 80 proofs and created 75 staff solutions, 150
+    equation-based or justification-based variants, and 146 incorrect variants made by randomly skipping a step
+    among the last three lines. Two authors annotated the staff solutions; each correct variant was annotated by
+    one of five annotators and proofread by another, while the first step causing a Lean compiler error was marked
+    in each incorrect variant.
+  example: ''
+  scoring: Generated tactics are compared with reference tactics by string matching, then by matching resulting
+    proof states up to variable naming; reported accuracies cover 900 tactics, 150 correct proofs and 146 incorrect
+    proofs. Authors rate three feedback types on four dimensions, and scores are averaged across 21 incorrect proofs.
+  judge: Automatic reference matching and Lean compilation score formalizations; three paper authors rate feedback.
+  scale: Tactic-level and proof-level percentage accuracy; feedback ratings from 1 to 5 for Accuracy, Relevance,
+    Readability and Answer Leakage, averaged across proofs.
+  validation: ''
+  score_meaning: A correct proof passes only if every tactic is faithfully formalized; an incorrect proof passes
+    only if all preceding correct steps match and the marked erroneous step produces a compiler error. Feedback
+    ratings of 5 mean accurate, relevant, coherent feedback with no answer disclosure, while 1 means complete disagreement;
+    higher is better, except that explicit next-step feedback is expected to disclose the answer.
+  annotation_process: Feedback raters jointly discussed several proofs to calibrate their scores, after which one
+    author rated each proof without knowing which system produced the feedback. The 21 proofs were randomly selected,
+    with one to three per topic world, from 44 incorrectly written proofs that LeanTutor successfully formalized;
+    incomplete proofs without compiler errors were excluded.
+  results: Using gpt-4o-mini-2024-07-18, step-by-step formalization with a staff solution achieved the highest tactic
+    accuracy, 56.8%, and incorrect-proof accuracy, 30.1%; whole-proof generation with a staff solution achieved
+    the highest correct-proof accuracy, 26.7%. LeanTutor's hints averaged 4.0 for accuracy and 4.1 for relevance,
+    compared with 2.9 and 2.8 for the baseline.
+  limitations: The authors identify limited scalability of one-step-to-one-tactic alignment, the burden of supplying
+    formalized staff solutions, author-written language and skipped steps as limited proxies for student work, reference-dependent
+    and imperfect whole-proof scoring, and compiler errors caused by formalization mistakes rather than student
+    mistakes.
+  sources:
+  - https://arxiv.org/abs/2506.08321
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_21cc097b25

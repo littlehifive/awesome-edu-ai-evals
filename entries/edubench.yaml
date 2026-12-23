@@ -29,6 +29,46 @@ facets:
   rated_responses: true
   modality: [text]
   size: over 4,000 contexts; 198-example human-annotated test set
+card:
+  task: Respond to an educational prompt by answering or correcting student work, providing guidance or emotional
+    support, grading work, or creating questions and teaching content according to the specified role and requirements.
+  items_built: The authors designed scenario-specific prompt templates and used GPT-4o to generate items across
+    subject areas, educational stages from K-12 to postgraduate study, three difficulty levels, and task-specific
+    question types. They sampled 198 test prompts across educational sub-contexts, with 11 per scenario in each
+    language.
+  example: ''
+  scoring: Evaluators assign separate scores with justifications using the subset of the 12 rubric dimensions allocated
+    to each scenario, rather than comparing responses in pairs. Scores are averaged to report metric-level and scenario-level
+    results and an overall average across scenarios.
+  judge: DeepSeek V3 provides the main reported model scores, alongside separate scores from one professional human
+    annotator.
+  scale: Numerical scores on applicable rubric dimensions; averages by metric, scenario and across scenarios.
+  validation: On the human-rated test set, Kendall's W with human scores was 0.63 for DeepSeek V3, DeepSeek R1 and
+    QwQ Plus, and 0.56 for GPT-4o. Model judges generally scored responses about one point higher than the human
+    annotator.
+  score_meaning: Higher scores indicate better alignment with the scenario's requirements, greater factual and reasoning
+    accuracy, and stronger support for learning on the dimensions assigned to that scenario.
+  annotation_process: Each question-response pair was scored independently by each of four evaluator models and
+    one human annotator. The professional annotation company trained the annotator, who studied the rubric before
+    scoring; model judges received language-specific metric descriptions and returned the individual metric scores
+    in one response.
+  results: DeepSeek R1 ranked first with a scenario-average score of 9.14 from DeepSeek V3 and 8.71 from the human
+    annotator.
+  limitations: The authors identify reliance on one human annotator, a limited model set, entirely synthetic queries,
+    imperfect human-model scoring alignment, basic prompting, manually designed metrics and scenarios, and no testing
+    with practitioners in real educational settings.
+  sources:
+  - https://arxiv.org/abs/2505.16160
+  - https://huggingface.co/datasets/DirectionAI/EduBench
+  - https://github.com/ybai-nlp/edubench
+  extracted: '2026-12-23'
+signals:
+  citations: 45
+  citations_source: OpenAlex
+  hf_downloads: 495
+  github_stars: 30
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_69573eb07b]
   extracted: 2026-12-23

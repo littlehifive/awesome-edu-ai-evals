@@ -29,6 +29,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 10,143 test dialogues across 10 languages per the paper (the public test files hold about 4,600 to 5,000)
+card:
+  task: Write the next tutor response in an English-language dialogue helping a learner understand or use a word
+    in one of 10 African languages.
+  items_built: Gemini-2.5-Pro generated multi-turn dialogues from AFRILANGDICT bilingual dictionary entries using
+    templates for language-learning activities, with train and test data split at the dictionary level; Table 1
+    reports 10,143 test instances. Native speakers checked 100 randomly selected samples per language for data quality
+    using four tutoring criteria.
+  example: Do you know what ሐሣት means?
+  scoring: Generated tutor responses are compared with reference responses using ChrF++, BERTScore and ROUGE-L.
+    GPT-5.2 also scores responses on four tutoring criteria, with reported judge percentages averaged across the
+    criteria and languages.
+  judge: GPT-5.2 assigns tutoring-quality scores, alongside automatic reference-based metrics.
+  scale: ChrF++, BERTScore and ROUGE-L; GPT-5.2 judge percentages averaged across four criteria.
+  validation: ''
+  score_meaning: The four judge criteria assess adherence to the learner's request, completeness of explanations
+    and learning support, linguistic and cultural correctness, and clear, natural tutoring. Higher judge scores
+    indicate better assessed tutoring quality, while higher reference-based scores indicate closer agreement with
+    the reference responses.
+  annotation_process: Reference-based metrics automatically compare generated responses with reference responses.
+    GPT-5.2 evaluates responses on Tutoring Instruction Alignment, Pedagogical Completeness, Linguistic and Cultural
+    Accuracy, and Coherence and Naturalness.
+  results: Llama-3-8B with SFT + DPO achieved the highest reported average GPT-5.2 judge score, 69.9%. Gemma-3-12B
+    with SFT + DPO achieved the highest average ChrF++ score, 35.9.
+  limitations: The authors limit the evaluation to in-house, dictionary-generated material for English-speaking
+    beginners in 10 languages and acknowledge risks of grammatical errors, hallucinations and cultural inaccuracies
+    in the synthetic dialogues.
+  sources:
+  - https://arxiv.org/abs/2604.20996
+  - https://huggingface.co/datasets/afrilang-edu/multiturn
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: 381
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_99acc4eceb]
   extracted: 2026-12-23

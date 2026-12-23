@@ -46,6 +46,47 @@ facets:
   modality:
   - text
   size: 2,134 dialogues (about 20 turns each)
+card:
+  task: Conduct a tutoring dialogue about a middle-school science question while demonstrating an assigned knowledge-building
+    dimension.
+  items_built: The starter prompts came from 60 multiple-choice questions in the California Earth Science Standards
+    Test, rewritten as first-person student questions. Teachers completed a qualification quiz before writing dialogues,
+    which were checked for completion, keystroke evidence of human authorship, duplicates, errors and harmful content.
+  example: '"What''s the best evidence that Earth''s continents were once positioned differently than they are today?"'
+  scoring: 'Released dialogues receive effectiveness and completeness ratings: ratings differing by at most one
+    point are averaged, while larger differences receive an adjudicated score. In the separate model evaluation,
+    teachers rated generated dialogues for effectiveness on the assigned dimension.'
+  judge: GPT-4o and Claude Haiku rated the released dialogues, with Claude Sonnet 4.5 adjudicating; 31 independent
+    certified teachers rated the model evaluation.
+  scale: 'Released dialogues: effectiveness 1-5 and completeness 1-3; teacher evaluation: effectiveness 1-5.'
+  validation: The two LLM annotators achieved quadratic weighted kappa of 0.68 and Spearman correlation of 0.72.
+    For three dimensions, a Longformer trained on the dialogue ratings produced scores correlated with expert-coded
+    classroom instructional quality at r = .118-.258, all p < .05.
+  score_meaning: Effectiveness measures how well a dialogue demonstrates its assigned dimension, and completeness
+    measures how complete the conversation is; higher scores indicate more of each. The high-quality training subset
+    required effectiveness of at least 3, completeness of at least 2 and no flagged quality issues.
+  annotation_process: Both LLM annotators independently scored each dialogue after reviewing the same study material
+    and qualification quiz used for data collection; adjudication considered both annotators' rationales and was
+    needed for 10.2% of effectiveness ratings and 2.9% of completeness ratings. For the separate teacher evaluation,
+    raters recruited through Prolific reviewed 4-5 randomly sampled dialogues per condition, with the seed question,
+    dimension definition and three anonymized model dialogues shown in randomized order.
+  results: Gemini 2.0 Flash significantly outperformed fine-tuned Mistral-7B and Claude Sonnet 4.5 in the teacher
+    evaluation.
+  limitations: The authors identify simulated students, English-only coverage of one subject and grade band, uneven
+    dimension coverage, LLM-generated silver-standard ratings, validation of only three dimensions, a small model
+    evaluation and no established link to student learning outcomes as limitations.
+  sources:
+  - https://arxiv.org/abs/2601.08950
+  - https://huggingface.co/datasets/masharma/convolearn
+  - https://purl.stanford.edu/yw829pw2889
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: 152
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8097be391a

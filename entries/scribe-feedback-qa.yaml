@@ -28,6 +28,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 384 test questions (192 from three MOOCs, 192 from a held-out MOOC)
+card:
+  task: Answer a student's question about a course feedback report, using external tools to ground personalized
+    advice in the student's learning behavior and performance.
+  items_built: Twenty-eight postgraduate STEM students supplied questions that guided GPT-4o generation of synthetic
+    questions, with generated responses filtered by GPT-4.1 against five criteria. The evaluation comprised 192
+    questions, including 75 student-written questions and synthetic questions balancing three MOOCs and four feedback
+    categories, plus 192 held-out questions from Launching New Ventures.
+  example: '"How can I improve my performance?"'
+  scoring: GPT-4.1 evaluates the final response and tool use against the question, feedback report and tool outputs,
+    assigning Yes or No for relevance, actionability, tool relevance, spelling and grammar, and correctness. Results
+    are reported separately for each criterion as the percentage of Yes ratings across test questions.
+  judge: GPT-4.1 assigns the benchmark ratings.
+  scale: Binary Yes/No per criterion; percentage of Yes ratings per criterion.
+  validation: Two researchers achieved overall Cohen's kappa of 0.85 on 60 instances sampled from three models across
+    three MOOCs. Across five GPT-4.1 runs, agreement between the judge and human annotators was Cohen's kappa 0.818
+    ± 0.014.
+  score_meaning: A Yes indicates that the response addresses the question, provides concrete advice, uses appropriate
+    tools, has acceptable spelling and grammar, or agrees factually with the feedback and tool outputs, depending
+    on the criterion. Higher percentages mean more responses satisfy that criterion, rather than a higher combined
+    quality score.
+  annotation_process: For judge calibration, two researchers independently labeled 20 responses from each of Llama-3.1
+    8B base, SCRIBE and Llama-3.3 70B, together with their tool calls and outputs. The automated judge receives
+    the feedback report, student question, tool descriptions, full reasoning trace and criterion definitions, and
+    produces step-by-step reasoning before its binary ratings.
+  results: ToolACE-8B-SCRIBE and Llama-3.1 8B-SCRIBE surpassed Llama-3.3 70B on actionability and matched it on
+    relevance and correctness in the three-course test, while the 70B model was stronger on tool relevance. All
+    evaluated models scored 100% on spelling and grammar.
+  limitations: The authors identify limited gains in correctness and continuing difficulty with tool relevance,
+    which depends heavily on the model's initial reasoning.
+  sources:
+  - https://arxiv.org/abs/2510.26322
+  - https://huggingface.co/datasets/faresfawzi/SCRIBE
+  - https://github.com/epfl-ml4ed/SCRIBE
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 35
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ee305574f6]
   extracted: '2026-12-23'

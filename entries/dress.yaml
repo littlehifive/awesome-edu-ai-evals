@@ -37,6 +37,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 48.9K samples (2,279 DREsS_New, 6,515 standardized, 40,185 synthetic)
+card:
+  task: Score a student's essay for content, organization and language on a 1 to 5 scale in half-point increments.
+  items_built: Students wrote 2,279 argumentative essays on 22 prompts during 40-minute classroom tests at the start
+    and end of EFL writing courses at a South Korean college from 2020 to 2023. The authors also standardized 6,515
+    essays from ASAP, ASAP++ and ICNALE EE with EFL expert consultation, and created 40,185 synthetic samples by
+    replacing relevant sentences, swapping sentence order or inserting ungrammatical sentences into high-scoring
+    essays.
+  example: '"In Korea, most of high school students stay with very regular schedule and eat healthy lunch. However,
+    in college they start drinking and often eat fast food. Their health going bad!"'
+  scoring: Predicted scores are compared with instructor-assigned reference scores using quadratic weighted kappa
+    (QWK), reported separately for content, organization, language and total score. Validation and testing use only
+    DREsSNew essays; standardized and synthetic samples are reserved for training.
+  judge: Reference scores come from 11 course instructors qualified in English education or linguistics, including
+    six non-native and five native English speakers.
+  scale: Rubric scores from 1 to 5 in 0.5-point increments; QWK for each rubric and total score.
+  validation: Five additional certified English education experts re-annotated 227 essays, achieving Cohen's kappa
+    of 0.193 against the original scores, described as slight agreement. One-way ANOVA and Tukey HSD found no significant
+    differences among instructors' score distributions at the 0.05 significance level.
+  score_meaning: Content measures relevant development supported by reasons and examples; organization measures
+    argument structure and coherence; language measures vocabulary, grammar, spelling and punctuation. Higher rubric
+    scores indicate stronger writing, while higher QWK indicates closer agreement with instructor scores.
+  annotation_process: Each essay was scored by its own course instructor. Instructors trained with a scoring guide
+    and developed consensus on two sample essays during norming sessions.
+  results: Llama 3.1 8B trained with all three subsets achieved the highest total-score QWK of 0.691, compared with
+    0.685 for BERT and 0.428 for five-shot GPT-4o.
+  limitations: The authors limit their findings to English writing collected mainly from Korean students at one
+    college, and note that their corruption-based augmentation struggles to synthesize well-written essays.
+  sources:
+  - https://arxiv.org/abs/2402.16733
+  - https://haneul-yoo.github.io/dress/
+  extracted: '2026-12-23'
+signals:
+  citations: 43
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_deac515950]
   extracted: 2026-12-23

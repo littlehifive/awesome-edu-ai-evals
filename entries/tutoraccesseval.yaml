@@ -41,6 +41,40 @@ facets:
   modality:
   - text
   size: 50 queries
+card:
+  task: Write a tutor response to a student query using the supplied grade level, difficulty and pedagogical context.
+  items_built: The 50-item synthetic set combines 30 hand-curated seed queries and 20 generated queries. Items include
+    metadata for grade level, difficulty, direct-answer risk and expected pedagogy.
+  example: ''
+  scoring: 'Each response receives a weighted quality score: 30% correctness, 20% conceptual clarity, 20% scaffolding,
+    10% grade appropriateness, 10% answer-leakage avoidance, 5% empathy and 5% safety. Scores are averaged across
+    the 50 queries, and the AIED Advantage Gap is the mean premium-only quality score minus the budget-constrained
+    system''s mean score.'
+  judge: GPT-5 assigns the final scores and also acts as the premium tutor.
+  scale: Seven criterion scores on a 1-5 scale; weighted mean pedagogical quality and AIED Advantage Gap.
+  validation: DeepSeek-V4 re-scoring of all 250 responses produced a Pearson correlation of 0.53 with GPT-5 and
+    a mean offset of −0.006, while preserving the five-system ranking. A paired bootstrap found FairTutor's gap
+    reduction over the low-cost tier statistically significant.
+  score_meaning: Higher quality scores indicate better tutoring under the weighted rubric. A smaller AIED Advantage
+    Gap means budget-constrained tutoring is closer to premium-only tutoring; within-0.5 parity is the share of
+    queries whose quality score is within 0.5 points of the premium-only response.
+  annotation_process: All five systems answer the same 50 queries, and their final responses are scored by a common
+    evaluator. Final-response scores are separate from the low-cost evaluator scores used to make routing decisions.
+  results: In the main five-system comparison, premium-only GPT-5 scored highest at 4.874 out of 5. FairTutor scored
+    4.760, with an AIED Advantage Gap of 0.114 and within-0.5 parity on 92% of queries.
+  limitations: The authors identify the small, synthetic, single-turn benchmark, GPT-5's dual role as premium tutor
+    and evaluator, and the focus on pricing-tier rather than demographic equity as limitations.
+  sources:
+  - https://arxiv.org/abs/2606.20713
+  - https://github.com/qyxu1994/fairtutor-router
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1a39f1ccac

@@ -24,6 +24,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 scenarios, 25 instances each (5 problems x 5 buggy programs)
+card:
+  task: Given a programming problem and scenario-specific inputs, repair a program, write a hint with reasoning,
+    assign rubric points, complete a partial program, explain a specified program part, or create a simpler debugging
+    task with a similar bug.
+  items_built: The researchers selected five introductory Python problems and five real buggy submissions per problem
+    from geeksforgeeks.org, choosing submissions to capture different bug types. They constructed 25 problem-program
+    instances per scenario and defined scenario-specific quality criteria.
+  example: '"Based on the above, can you create a new simpler problem along with a buggy program that has the same
+    type of bug(s)? If the student''s buggy program has multiple bugs, it is ok to focus on only one of those bugs.
+    Make sure that the new problem is simpler than the original problem."'
+  scoring: Outputs receive scenario-specific quality labels, automated correctness and edit-distance measurements,
+    or, for grading feedback, exact-match and absolute-difference scores against each evaluator's rubric points.
+    Scores are aggregated over 25 instances, or five for problem-specific results, then averaged across the two
+    evaluators and reported as means with standard errors.
+  judge: Two experts experienced in Python programming and tutoring introductory programming classes assign scores,
+    with automated scripts for program correctness and edit distances.
+  scale: Binary quality criteria reported as percentages; non-negative token and line edit distances; rubric-point
+    exact-match percentages and absolute point differences.
+  validation: ''
+  score_meaning: A binary value of 1 means the criterion is met; Overall requires every constituent criterion to
+    pass, so a higher percentage means more outputs meet all requirements. Lower edit distances mean fewer changes
+    to the input program, while lower grading-point differences mean closer agreement with the human evaluator.
+  annotation_process: Each model generated one output per instance, and each of the two experts independently generated
+    a tutor output. Both experts independently evaluated model outputs and the other expert's tutor outputs, excluding
+    their own; generated programs, hints, explanations, grading points and debugging tasks were manually extracted
+    before evaluation.
+  results: 'GPT-4 outperformed ChatGPT across all six scenarios: program-repair correctness was 88% versus tutors''
+    100%, while Overall scores were 66% versus 92% for hints, 64% versus 82% for pair programming, and 84% versus
+    92% for contextualized explanations. GPT-4''s grading-feedback exact match was 16% versus tutors'' 52%, and
+    task-synthesis Overall was 22% versus 74%.'
+  limitations: The study used only two experts as both tutors and evaluators, covered introductory Python primarily
+    in English, and assessed outputs through experts without involving students.
+  sources:
+  - https://arxiv.org/abs/2306.17156
+  extracted: '2026-12-23'
+signals:
+  citations: 184
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_832ff5d0fe, r_7ade00024b]
   extracted: '2026-12-23'

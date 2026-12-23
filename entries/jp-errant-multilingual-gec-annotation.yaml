@@ -45,6 +45,37 @@ facets:
   modality:
   - text
   size: Error typology and annotation code covering 5 languages in the paper
+card:
+  task: Correct grammatical errors in each input sentence.
+  items_built: The framework applies to paired original and corrected texts rather than a new set of test items.
+    The authors reimplemented ERRANT with Stanza for part-of-speech tagging and dependency parsing, then tested
+    universal annotation rules and language-specific adaptations on existing grammatical error correction resources.
+  example: '"He go to school yesterday ."'
+  scoring: The toolkit compares edits extracted from model corrections with gold-standard correction edits and computes
+    precision, recall and F0.5. Results can be calculated overall or broken down by error type and edit operation.
+  judge: The rule-based jp_errant scorer compares model edits with gold-standard edits.
+  scale: Edit-level precision and recall, combined into F0.5.
+  validation: On English T5 output, the reimplementation and the original ERRANT both produced an F0.5 score of
+    0.550.
+  score_meaning: Higher F0.5 means better agreement with reference corrections, with greater emphasis on precision
+    than recall to favor accurate corrections over excessive editing.
+  annotation_process: Original and corrected sentences are aligned automatically, and the extracted edits receive
+    rule-based error labels and are stored in M2 format for comparison with reference annotations.
+  results: ''
+  limitations: The authors leave detailed analysis of annotation improvements and downstream evaluation effects
+    to future work, and note that preprocessing tools are not optimized for noisy learner writing, which can cause
+    variability with complex morphology or ambiguous word boundaries.
+  sources:
+  - https://aclanthology.org/2025.bea-1.15/
+  - https://github.com/open-writing-evaluation/jp_errant_bea
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fce2245ad0

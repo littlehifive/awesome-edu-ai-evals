@@ -42,6 +42,42 @@ facets:
   - text
   - image
   size: 632 items from 21 exams, 77 with figures
+card:
+  task: Answer each Vietnamese high-school graduation exam item by choosing one of four options, judging four true/false
+    statements, or supplying a short answer, using any accompanying figures.
+  items_built: The authors extracted official ministry exams and answer keys using a pipeline for figure extraction,
+    exam-variant key reading and the three question formats. The corpus covers 22 official variants and includes
+    80 figure crops for 77 items, with each four-statement Part II question counted as one item.
+  example: Question 3. The figure shows the inheritance of two traits, nail-patella syndrome and the ABO blood group,
+    in one family. ... The two genes lie on chromosome 9 with a recombination frequency of 10%.
+  scoring: 'Answers are compared with the ministry key: correct Part I answers earn 0.25 points, Part II questions
+    receive the official ladder award, and correct Part III answers earn the subject-specific value. Points are
+    summed into exam marks and reported as the fraction of available points earned and cohort percentiles; Part
+    II shortfall is averaged across questions.'
+  judge: Automatic comparison with the ministry's official answer keys assigns the scores.
+  scale: Part II awards 0, 0.10, 0.25, 0.50 or 1.00 points; exam marks are out of 10, with cohort percentiles, accuracy
+    and mean partial-credit shortfall also reported.
+  validation: The cohort records reproduced the ministry's published statistics in 310 of 312 comparisons.
+  score_meaning: The five Part II awards correspond to zero through four correctly judged statements; higher marks
+    indicate more official credit, and percentiles give the share of same-exam candidates scoring below the model,
+    excluding ties. Shortfall is proportional statement credit minus the official award, so a larger value means
+    more credit lost through the grouping of errors.
+  annotation_process: Each of the 632 outputs is scored automatically against the official key; responses that reach
+    the generation cap or cannot be read receive no credit.
+  results: Claude Opus 5 led with 9.67 out of 10 across the eighteen complete exams, followed by GPT-5.5 at 9.64;
+    both earned full marks on eight exams. Human cohort mean marks were below 7.7 on every exam.
+  limitations: The authors state that the ministry's 0.25-point grid prevents distinguishing models within a quarter
+    point and that exposure to the public 2025 exams during training remains a possible source of contamination.
+  sources:
+  - https://arxiv.org/abs/2608.18336
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_58dcd58e79

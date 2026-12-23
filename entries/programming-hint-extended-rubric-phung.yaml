@@ -29,6 +29,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 binary attributes (4 new)
+card:
+  task: Generate a programming hint that helps a student with their current Python problem while accounting for
+    their concern, previous hints and progress.
+  items_built: The rubric was developed by analyzing student and expert ratings of GPT-4 hints requested in a four-week
+    introductory data science course in an online master's program at the University of Michigan. The course produced
+    158 hints for 34 students, of which 139 received student ratings; the extended rubric was initially applied
+    to 16 cases where experts and students disagreed.
+  example: ''
+  scoring: Experts assess each hint against the quality attributes and classify it as high-quality only if all attributes
+    are satisfied, or low-quality otherwise.
+  judge: Two experts with extensive Python teaching experience rated the hints; one had taught earlier runs of the
+    course.
+  scale: Binary quality attributes; an overall high-quality or low-quality label for each hint.
+  validation: The extended rubric classified all 16 selected mismatch hints as low-quality, matching the students'
+    Unhelpful ratings.
+  score_meaning: A high-quality hint must be correct, useful, understandable and leave reasoning to the student,
+    while addressing the student's main concern and adding value beyond previous hints. It must also prioritize
+    the most critical bug when addressing bugs and give guidance suited to the student's progress; failing any attribute
+    makes it low-quality.
+  annotation_process: After the course, the two experts discussed and rated each hint together using the original
+    rubric. Experts subsequently applied the extended rubric to selected mismatches involving unaddressed concerns,
+    ignored hint history, unsuitable bug focus or guidance that did not fit the student's progress.
+  results: The proposed hint-generation adjustments produced hints meeting the extended rubric for all 16 selected
+    mismatch cases.
+  limitations: The authors identify the small sample from a single course, the need to test the extended rubric
+    on already-aligned cases, and the need for classroom validation of the proposed adjustments and their effects
+    on learning.
+  sources:
+  - https://arxiv.org/abs/2509.03269
+  - https://github.com/machine-teaching-group/las2025-bridging-gaps-ai-hints
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_90af9a1ef7]
   extracted: 2026-12-23

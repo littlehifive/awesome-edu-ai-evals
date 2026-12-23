@@ -38,6 +38,45 @@ facets:
   modality:
   - text
   size: 5 criteria
+card:
+  task: Generate an analytical multiple-choice question for a given topic and learning objective, with sentence-level
+    assertions as answer choices.
+  items_built: 'The criteria were applied to final-exam questions for a fall 2024 college-level HCI course: AnaQuest
+    and ChatGPT each generated 16 questions, and an instructor with more than 10 years of experience teaching the
+    course wrote eight. The instructor reviewed the AI-generated questions and selected three assertions per question
+    for the exam, which used 10 questions from each AI source and all eight human-written questions across two versions.'
+  example: '"Which of the following are correct about the overall structure of contextual design?"'
+  scoring: Instructors rated each exam question separately on five criteria, and ratings were averaged across the
+    three instructors by question source for each criterion. A separate analysis fitted two-parameter item response
+    theory models to student answers and compared AI-generated and human-written difficulty and discrimination distributions
+    using KL divergence.
+  judge: Three expert instructors who regularly teach the HCI course assigned the survey ratings.
+  scale: Five-point Likert ratings for each criterion, reported as source-level averages; KL divergence for comparisons
+    of item response theory parameter distributions.
+  validation: ''
+  score_meaning: The criteria assess whether a question is clear enough to answer, its supplied answers are correct,
+    its complexity is appropriate, it matches the learning objective, and an instructor would adopt it. Lower KL
+    divergence indicates greater similarity to human-written questions or foils; valid foils are expected to have
+    negative discrimination and difficulty parameters.
+  annotation_process: The three instructors rated each exam question without being told whether it came from AnaQuest,
+    ChatGPT or a human. The separate psychometric analysis used answers from 57 students, with 29 taking one exam
+    version and 28 taking the other, and excluded nine questions whose estimated difficulty fell outside mean student
+    ability plus or minus three standard deviations.
+  results: Instructors rated questions from all three sources similarly overall. AnaQuest was closer to human-written
+    items than ChatGPT in the psychometric analysis, with question-level KL divergence of 820.96 versus 1820.01
+    and foil-level KL divergence of 13.66 versus 36.60.
+  limitations: The small number of questions constrained statistical analysis, and larger response datasets and
+    more instructors are needed to improve generalizability.
+  sources:
+  - https://arxiv.org/abs/2505.05815
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_623251aff9

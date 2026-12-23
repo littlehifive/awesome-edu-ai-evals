@@ -47,6 +47,43 @@ facets:
   - text
   size: 888 annotated texts (paper's count)
   rated_responses: false
+card:
+  task: Correct grammatical errors in an English text and explain the reason for each correction, leaving an already
+    correct text unchanged.
+  items_built: Two native English speakers wrote explanations for edits in 362 randomly selected corrected texts
+    from NUCLE and CoNLL-2013, used for training and development. For the CoNLL-2014 test sets, edits were retained
+    only when they appeared in at least 7 of 10 reference corrections, yielding 444 corrected texts and 888 texts
+    with explanations from two annotators.
+  example: '"What is the difference between genetic disorder and other disorders ?"'
+  scoring: BERTScore compares generated explanations with human-written references on the two CoNLL-2014 test sets
+    and reports precision, recall and F1 separately for each set. Human evaluation scores generated explanations
+    for validity and coverage.
+  judge: BERTScore provides automatic scores, and four human annotators rate validity and coverage.
+  scale: BERTScore precision, recall and F1; human validity and coverage ratings from 0 to 2.
+  validation: ''
+  score_meaning: Higher BERTScore means closer agreement with reference explanations. Validity is 0 when explanations
+    for more than half the corrections are incorrect and unhelpful, 1 when more than half are correct and useful
+    but not perfect, and 2 when all are perfect; coverage is 0 when more than half the corrections are omitted,
+    1 when more than half but not all are covered, and 2 when all are covered.
+  annotation_process: Reference writers received incorrect texts, corrected texts and edits, plus example explanations
+    for 10 texts outside the dataset; they wrote free-form explanations and were paid $4 per explanation. They split
+    the NUCLE and CoNLL-2013 texts between them and both annotated the CoNLL-2014 texts to produce two references.
+    Four human annotators evaluated 200 generated explanations sampled from CoNLL-2013.
+  results: ChatGPT (gpt-3.5-turbo-16k) with prompt insertion achieved the highest BERTScore F1, 84.3 on XGECa and
+    84.2 on XGECb. GPT-3.5 (text-davinci-003) with prompt insertion had the highest reported human validity score,
+    86.5, and both models with prompt insertion scored 100.0 for coverage.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2309.11439
+  - https://github.com/kanekomasahiro/gec-explanation
+  extracted: '2026-12-23'
+signals:
+  citations: 36
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1bee173950

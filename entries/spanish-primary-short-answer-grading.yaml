@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 51 questions, 1,224 answers
+card:
+  task: Grade a Spanish short answer to an open-ended primary-school question as excellent, acceptable or incorrect.
+  items_built: The authors selected 51 human-written Spanish questions across six topic categories and used GPT-4
+    to generate eight answers at each of three quality levels per question, yielding 1,224 answers. Human quality
+    control adjusted 227 answers (18.5%), mainly to fix repetitive or generic incorrect answers, language errors
+    and label inconsistencies.
+  example: ¿Cuál es tu mascota favorita?
+  scoring: Predicted grades are compared with the human-validated reference labels, and accuracy is the percentage
+    of matching grades across the evaluated answers. A separate binary evaluation merges excellent and acceptable
+    into correct; consistency experiments repeat grading 10 times on 153 question-answer pairs and examine how often
+    each answer is graded correctly.
+  judge: Automated comparison with human-validated reference labels determines accuracy.
+  scale: 'Three labels: excellent, acceptable and incorrect; percentage accuracy, also reported after merging the
+    first two labels into correct.'
+  validation: ''
+  score_meaning: Excellent answers are comprehensive, well justified and detailed; acceptable answers are correct
+    but minimally elaborated; incorrect answers are inaccurate, irrelevant or depart from the instructions. Higher
+    accuracy means closer agreement with the reference labels, with 100% indicating that every evaluated answer
+    received the reference grade.
+  annotation_process: GPT-4 generated answers for predefined quality tiers, and human reviewers checked and corrected
+    the resulting answers and labels. Corrections included cases generated as incorrect that reviewers considered
+    acceptable.
+  results: With few-shot prompting, Llama3.3-70B achieved 98.8% binary accuracy and GPT-4o achieved 98.5%. The best
+    model-prompt combinations exceeded 95% accuracy on the three-level task.
+  limitations: Small changes to the grading words in prompts reduced accuracy, while fairness across students' responses
+    and biases related to answer content, wording and register require further evaluation.
+  sources:
+  - https://arxiv.org/abs/2503.18072
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4ef6e54791, r_3384b2ade8]
   extracted: 2026-12-23

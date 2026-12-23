@@ -28,6 +28,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 19,609 problems (17,647 train, 1,962 test)
+card:
+  task: Solve an open-ended numerical or descriptive physics problem and explain the reasoning step by step.
+  items_built: The authors collected 19,609 problems from 20 high school and university textbooks, with human-written
+    solutions from physics forums and educational websites, covering 19 topic categories. Gemini 2.5 Pro cleaned
+    the text, formatted equations and organized solutions into steps; a small sample was manually checked before
+    a random 90:10 training-test split.
+  example: At what rate does the Sun emit photons? For simplicity, assume that the Sun's entire emission at the
+    rate of 3.9 × 10^26 W is at the single wavelength of 550 nm.
+  scoring: Gemini 2.5 Pro compares each generated solution with the reference solution on six criteria. The Physics
+    Proficiency Score weights Mathematical Accuracy at 0.30, Logical Consistency at 0.25, Formulas and Principles
+    at 0.20, Completeness and Assumptions Made at 0.10 each, and Clarity and Coherence at 0.05, with mean PPS reported
+    for each model configuration.
+  judge: Gemini 2.5 Pro assigns the evaluation scores.
+  scale: Six criterion scores from 1 to 5; weighted Physics Proficiency Score, reported as an average across problems.
+  validation: The authors manually checked a subset of evaluations for adherence to the rubric and apparent bias.
+  score_meaning: A criterion score of 5 represents the highest quality, and higher PPS indicates stronger overall
+    solution quality, with the greatest weight on correct mathematics and sound reasoning. A correct numerical answer
+    reached through an invalid principle receives a low Formulas and Principles score.
+  annotation_process: The grader receives the detailed rubric, reference solution and generated solution, with instructions
+    to ignore stylistic differences and compare content and methodology. The rubric was adapted from the Minnesota
+    Assessment of Problem Solving framework, and two experienced high school physics teachers and one university-level
+    entrance examination grader informed the criterion weights.
+  results: Phi-4-reasoning-plus led in 7 of the 12 difficulty-by-method categories. For o4-mini, multi-agent review
+    increased the reported PPS from 85.88 at baseline to 86.84.
+  limitations: The authors identify incomplete manual checking, possible errors or biases from LLM-based solution
+    polishing and grading, high computational costs for multi-agent review, and limited transfer of the methods
+    to other STEM subjects without adaptation.
+  sources:
+  - https://arxiv.org/abs/2508.00079
+  - https://huggingface.co/datasets/IUTVanguard/PhysicsEval
+  - https://github.com/areebuzair/PhysicsEval
+  extracted: '2026-12-23'
+signals:
+  citations: 14
+  citations_source: OpenAlex
+  hf_downloads: 1158
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b16bc57cc8]
   extracted: 2026-12-23

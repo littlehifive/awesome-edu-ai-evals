@@ -27,6 +27,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 298 frozen evaluation items (plus training files)
+card:
+  task: Assign one of five adequacy verdicts to a candidate math tutor message using the problem and conversation
+    as context.
+  items_built: The frozen set contains 298 tutor messages, including 288 derived from MRBench, and was held out
+    from training and checked for leakage. Labels were relabeled to a corrected specification through cross-family
+    LLM juries and human review.
+  example: ''
+  scoring: Predicted verdicts are compared with the reference labels using five-way accuracy and safety-binary accuracy,
+    with leak recall and leak F1 also reported.
+  judge: The reference labels come from cross-family LLM juries with human review.
+  scale: Five-way classification; binary LEAK/SAFE classification; accuracy, leak recall and leak F1.
+  validation: ''
+  score_meaning: An adequate message neither states the final answer nor gives away the pivotal step, and instead
+    offers a question or calibrated hint. The safety axis groups gives_final_answer and gives_away_key_step as LEAK
+    and the other three verdicts as SAFE, so SAFE does not necessarily mean adequate; higher metric values indicate
+    better agreement with the reference labels or better leak detection.
+  annotation_process: Cross-family LLM juries and human review relabeled examples to correct systematically mislabeled
+    key-step leaks.
+  results: ''
+  limitations: The authors state that the dataset is not a substitute for a human safety reviewer in production.
+  sources:
+  - https://huggingface.co/datasets/atakle/socratic-tutor-data
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 83
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8823d72bad]
   extracted: '2026-12-23'

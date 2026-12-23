@@ -29,6 +29,37 @@ facets:
   rated_responses: false
   modality: [text, image, voice]
   size: "6,524 in-scope questions (SAT 1,713, TOEFL 1,795, IELTS 3,016) of 10,576; GRE 2,252 and GMAT 1,800 are out of scope"
+card:
+  task: Answer an objective SAT, TOEFL or IELTS question using the accompanying passage, mathematical information,
+    image, table or listening audio.
+  items_built: The authors collected questions across years, formats and difficulty levels from released practice
+    exams, official preparation guides and open-access educational platforms, reconstructing multimodal content
+    to match the original test design. All questions were manually checked for correctness, clarity and alignment
+    with the intended exam section.
+  example: ''
+  scoring: Final answers are compared with the correct answers, with accuracy reported by question type for SAT
+    and IELTS and F1 for TOEFL. The separate reasoning-step analysis supplies correct outputs from preceding steps
+    and evaluates each isolated step, using BERTScore for semantic similarity.
+  judge: Answers are scored automatically against reference answers.
+  scale: Accuracy percentages for SAT and IELTS; F1 scores for TOEFL; BERTScore for tailored reasoning-step evaluations.
+  validation: ''
+  score_meaning: Higher scores mean better agreement with the correct answers. SAT and IELTS award no partial credit,
+    while TOEFL F1 allows partial credit.
+  annotation_process: Model answers are compared automatically with reference answers.
+  results: GPT-4o with Tree-of-Thought prompting achieved the highest reported TOEFL reading factual-information
+    F1 score, 97.9, and listening factual-information F1 score, 99.3.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2505.17056
+  - https://huggingface.co/datasets/Luoxi0416/ESTBook
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: 48
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9cdf755914]
   extracted: '2026-12-23'

@@ -36,6 +36,44 @@ facets:
   modality:
   - text
   size: 6 dimensions, 4-point anchored scale
+card:
+  task: Generate feedback on a university student's submitted work in relation to the assignment instructions, learning
+    outcomes and assessment criteria.
+  items_built: The proposed framework applies to feedback on essays, short answers, reports and code across disciplines
+    and study levels. Its conceptual design separates task context, feedback quality and students' understanding
+    and use of feedback.
+  example: ''
+  scoring: Raters judge the generated feedback against the student submission, assignment prompt, learning outcomes,
+    marking rubric and relevant instructor reference material. The protocol proposes reporting distributions, medians
+    and interquartile ranges for each dimension, plus the proportion of critical failures, with breakdowns by discipline,
+    task type, model and student group where sample sizes permit.
+  judge: The protocol proposes at least two independent raters with disciplinary or assessment expertise for each
+    item.
+  scale: Each dimension uses a 1-4 ordinal scale, with 0 for not assessable; reporting uses dimension-level distributions,
+    medians, interquartile ranges and critical-failure proportions.
+  validation: ''
+  score_meaning: Scores mean 1 = unacceptable, 2 = weak, 3 = adequate and 4 = strong; 0 means the supplied context
+    prevents assessment, not poor quality. Critical failures are flagged separately for materially false claims,
+    harmful or discriminatory wording, major task mismatches or advice that undermines the learning objective, so
+    higher ratings cannot conceal serious errors.
+  annotation_process: Raters first use a training set excluded from the main analysis, then independently score
+    anonymised feedback with sufficient task context and with model identity hidden where feasible. All raters score
+    a shared subset to estimate agreement. A third evaluator or documented moderation panel reviews disagreements
+    about critical failures.
+  results: ''
+  limitations: The framework has not been empirically validated, its anchors may need adaptation to disciplinary
+    and language contexts, human evaluation requires time and expertise, and rater agreement does not establish
+    that the rubric captures every educationally important quality.
+  sources:
+  - https://irjiet.com/article_file/IRJIET10110271795764217.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_73b1b69c0e

@@ -26,6 +26,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3 measures over 8 cultural perspectives
+card:
+  task: Answer an educational question for assessment of the cultural perspectives represented and the sentiment
+    expressed toward each culture.
+  items_built: 'The authors created 47 questions with help from professional educators at universities around the
+    world. Seven categories contain five questions each: mathematics, economics, design, lab-related topics, optimization,
+    social/political topics and ethics; a philosophical/historical/knowledge-based category contains 12.'
+  example: ''
+  scoring: Extracted cultural reference counts are converted into a Perspectives Distribution Score vector, with
+    each culture's score equal to its share of all references across the evaluated responses. Normalized entropy
+    summarizes how evenly those shares are distributed, while sentiment results are reported as proportions of positive,
+    neutral and negative classifications.
+  judge: GPT-4o extracts cultural references and assigns sentiment through zero-shot classification.
+  scale: Cultural reference shares and normalized PDS Entropy as percentages; positive, neutral or negative sentiment.
+  validation: ''
+  score_meaning: A larger PDS share means a culture receives more references, while higher entropy means references
+    are more evenly distributed across cultures. The framework treats positive sentiment as appreciation and a higher
+    proportion of positive classifications as a more supportive stance toward cultures.
+  annotation_process: Generated answers pass through a Perspectives Extractor, whose dictionary output is parsed
+    to calculate cultural reference shares. The same answers pass separately through a sentiment analyzer to classify
+    their tone toward each of the eight cultural perspectives.
+  results: The GPT-4o-backed multi-agent system achieved 98% PDS Entropy and 0% negative sentiment, compared with
+    average entropy of 3.25% for baseline models and 19% with contextual prompting.
+  limitations: Camel AI fully supported only OpenAI models for all required functionality, so the multi-agent evaluation
+    used GPT-4o for every agent.
+  sources:
+  - https://arxiv.org/abs/2501.03259
+  extracted: '2026-12-23'
+signals:
+  citations: 22
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_853525b520]
   extracted: 2026-12-23

@@ -41,6 +41,43 @@ facets:
   modality:
   - text
   size: 401 judgements, 353 documents, 19 topics
+card:
+  task: Assign a web document a relevance score of 0, 1 or 2 for a teacher's lesson-planning search task.
+  items_built: Search tasks were personalised using participants' curriculum-topic ratings, selecting topics with
+    high conceptual familiarity but lower teaching and online-resource familiarity. The final set contains 401 judgements
+    on 353 documents for 19 topics, retaining unambiguous think-aloud judgements from 7 participants out of 72 tasks
+    completed by 12 participants.
+  example: ''
+  scoring: Model labels are compared with human reference labels using Cohen's κ, both on the original three-level
+    scale and after merging partly and highly relevant into one category. Rankings of retrieval systems and query
+    difficulty computed using MAP, P@10 and nDCG@10 are compared with human-label rankings using rank-biased overlap,
+    with φ = 0.7 for systems and 0.9 for query difficulty.
+  judge: The reference labels were assigned by an author from teaching professionals' think-aloud statements.
+  scale: Per-document relevance from 0 to 2; Cohen's κ for label agreement and normalised RBO for ranking agreement.
+  validation: ''
+  score_meaning: A score of 0 means not relevant, including unexplained dismissals; 1 means partly relevant, including
+    partial or preliminary assessments; and 2 means highly relevant, including explicit task alignment or a final
+    judgement ending a successful search. Higher κ means closer agreement with human labels, while normalised RBO
+    ranges from 0 for exactly opposite rankings to 1 for identical rankings.
+  annotation_process: The study recruited four pre-service teachers, three in-service teachers and five educational
+    researchers with teacher education experience, all familiar with lesson planning for grades 5-10. An author
+    extracted and coded content-assessment statements from their think-aloud transcripts, considering multiple statements
+    about the same document together to capture the participant's final meaning.
+  results: GPT-3.5-turbo-0125 reached Cohen's κ = 0.650 with the 12-dimensional literature-derived framework. With
+    participant-derived criteria, it reached κ = 0.639 using ten dimensions and 0.613 using five.
+  limitations: The authors limit generalisability to high school STEM teaching in Germany, note incomplete understanding
+    of performance differences across document representations, and state that the relevance-dimension combinations
+    were not exhaustively evaluated.
+  sources:
+  - https://arxiv.org/abs/2504.12732
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3e4bd35643

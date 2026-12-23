@@ -29,6 +29,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 199 math and 98 physics problems on the Hugging Face cards
+card:
+  task: Solve each mathematics or physics problem written in Russian and provide a final answer.
+  items_built: The authors collected 199 mathematics problems and 98 physics problems from Russian school textbooks,
+    state exam archives, and school and university olympiad archives. They selected sources with official solutions
+    or community-verified answers.
+  example: ''
+  scoring: An automatic checker compares the generated answer with the reference, trying fractions first, then natural
+    numbers, then equivalence of parsed LaTeX or Python expressions. Item scores are averaged separately for mathematics
+    and physics, and the final score is the mean of those two subject scores.
+  judge: An automatic answer-equivalence checker assigns the scores.
+  scale: Binary item scores of 0 or 1; subject averages and an overall average from 0 to 1.
+  validation: ''
+  score_meaning: An item receives 1 when its answer matches the reference and 0 otherwise. Higher overall scores
+    mean greater answer accuracy, with mathematics and physics weighted equally regardless of their item counts.
+  annotation_process: Model outputs are compared automatically with reference answers.
+  results: Gemini 2.5 Pro achieved the highest overall score, 0.728, with 0.874 in mathematics and 0.582 in physics.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2509.23529
+  - https://github.com/VikhrModels/DOoM
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 865
+  github_stars: 22
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6761197750]
   extracted: 2026-12-23

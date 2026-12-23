@@ -44,6 +44,42 @@ facets:
   modality:
   - text
   size: 166 binary rubric items across 8 essay prompts
+card:
+  task: Generate feedback on a student essay using its writing prompt, source text and scoring guidelines.
+  items_built: Claude-Opus-4.7 extracted 92 essay-teacher-feedback pairs from official ASAP materials; manual screening
+    retained 50, which underwent LLM rewriting, manual calibration and expert validation, while feedback swaps between
+    adjacent-scoring essays produced 88 negative examples. A Main Agent drafted rubrics, five LLM refinement agents
+    proposed revisions until evaluations converged, and humans made final revisions.
+  example: ''
+  scoring: The judge checks whether the feedback satisfies each applicable rubric item in relation to the essay,
+    and the RFE score is the fraction of equally weighted items satisfied. Results are reported by writing prompt
+    and averaged across the eight prompts.
+  judge: GPT-5.5 (gpt-5.5-0424-global) assigns the final evaluation scores.
+  scale: Binary 0 or 1 per rubric item; RFE scores range from 0 to 1.
+  validation: Two algorithm engineers achieved an intraclass correlation of 0.774 when scoring 20 responses. RFE
+    matched a senior evaluator's preferences on 40 of 43 feedback pairs (93.0%) and ranked gold feedback above swapped
+    feedback in all 88 pairs.
+  score_meaning: An item receives 1 when the feedback satisfies its criterion and 0 otherwise, so higher RFE scores
+    mean more criteria are met. A score of 0.8 means that 80% of the equally weighted criteria are satisfied, rather
+    than that the predicted essay score is 80% accurate.
+  annotation_process: The LLM judge evaluates each rubric item independently at temperature 0. For the preference
+    check, a senior evaluator familiar with ASAP and proficient in English selected the better response for each
+    essay from two LLM-generated responses whose lengths differed by no more than 10%.
+  results: RLAES-AGFO achieved the highest average RFE score, 0.8399, compared with GPT-5.5 at 0.8334. Teacher-derived
+    pseudo-gold feedback scored 0.694, and the rewritten, calibrated and expert-validated gold feedback scored 0.969.
+  limitations: The authors identify dependence on LLM judges with differing preferences and restriction to prompt-specific
+    English essays from ASAP as limitations.
+  sources:
+  - https://arxiv.org/abs/2607.19219
+  - https://github.com/hellomuyi/RLAES
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b549d8cde6

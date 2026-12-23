@@ -25,6 +25,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 55 proposal drafts and 110 student reviews in the reported evaluation, each scored by two instructors
+card:
+  task: Assign a score to each assessment criterion for a student's research-proposal draft or peer review.
+  items_built: Students wrote proposals on Holographic AI Assistant, Interactive LLM-based Teaching Agents or Generative
+    AI in Healthcare, reviewed two randomly assigned peers' drafts double-blind, and revised their own drafts after
+    peer and instructor feedback. The released corpus contains 55 exposés, 306 reviews and 2,253 inline comments;
+    the benchmark evaluates 55 drafts and 110 student reviews.
+  example: ''
+  scoring: Model-predicted criterion scores are compared automatically with instructor scores using quadratic weighted
+    percent agreement (QWA). Agreement is calculated separately against the two instructor groups and averaged across
+    both groups and all evaluated criteria, covering 31 proposal criteria and 22 review criteria.
+  judge: Course instructors provide the reference scores, and QWA measures agreement with them.
+  scale: Proposal criteria use {0,1}, {0,1,2} or {0,-1,-2}; review criteria use {0,1}, {0,1,2} or {-1,1}; final
+    performance is mean QWA.
+  validation: Across the full assessment schemes, instructor agreement for proposals was QWA 0.787, Krippendorff's
+    alpha 0.198 and Pearson r 0.270; for reviews, the reported averages were QWA 0.89, alpha 0.13 and r 0.18.
+  score_meaning: Higher QWA means closer agreement with instructor scores, with larger score differences penalized
+    more heavily. Assessment includes bonus points for strong submissions and deductions for major mistakes or unhelpful
+    feedback.
+  annotation_process: Each draft and student review was graded by one instructor during the semester and independently
+    graded by a second instructor after the course for agreement analysis. Semester graders attended weekly sessions,
+    discussed edge cases and were instructed to resolve uncertainty in the student's favor.
+  results: GPT OSS 120B and GPT OSS 20B tied for the highest proposal-scoring QWA at 0.77, compared with human agreement
+    of 0.76 on the evaluated criteria. Llama 3.3 70B led review scoring at 0.90, compared with human agreement of
+    0.88; all these model results used combined-criterion prompting.
+  limitations: Consent requirements leave incomplete proposal-review links, the corpus is modest in size, the comparison
+    excludes closed-source models, and systematic scoring tendencies and missed substantive issues make the models
+    unsuitable for fully automated grading.
+  sources:
+  - https://arxiv.org/abs/2601.06536
+  - https://tudatalib.ulb.tu-darmstadt.de/handle/tudatalib/4978
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_17f403431d]
   extracted: 2026-12-23

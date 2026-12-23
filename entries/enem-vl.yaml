@@ -43,6 +43,35 @@ facets:
   - text
   - image
   size: 7,703 questions (2,614 visual, 320 foreign-language)
+card:
+  task: Select the correct multiple-choice answer to a Brazilian ENEM question using its text and any associated
+    visual elements.
+  items_built: Exam PDFs were processed into individual questions, with visual assets extracted, answer keys integrated,
+    and language, knowledge area and answer-status metadata added. The collection includes 320 foreign-language
+    items.
+  example: ''
+  scoring: Selected answers are normalized to answer options and compared with the answer-key metadata to calculate
+    accuracy.
+  judge: Answers are checked against the exam answer keys.
+  scale: Accuracy of normalized multiple-choice answers.
+  validation: ''
+  score_meaning: Higher accuracy means that a larger share of answers match the answer key.
+  annotation_process: Model answers are normalized and checked automatically against the answer keys.
+  results: Across four baseline models and 30,812 responses generated with deterministic decoding, 99.85% of responses
+    were valid normalized options.
+  limitations: ''
+  sources:
+  - https://github.com/graphs4ai/enem-vl-code
+  - https://www.kaggle.com/datasets/andersonlbsoares/enem-v-questions
+  - https://doi.org/10.1007/978-3-032-39882-6_21
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c9c4e9fc04

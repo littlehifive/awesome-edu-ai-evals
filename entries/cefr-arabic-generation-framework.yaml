@@ -45,6 +45,49 @@ facets:
   modality:
   - text
   size: 442 topic-level prompts (161 three-level, 272 five-level, 9 ZAEBUC-derived); 594 generated essays released
+card:
+  task: Write an Arabic essay on the given topic, following any specified CEFR reading level, vocabulary requirements
+    and sentence-structure constraints.
+  items_built: The release reuses 161 ARWI essay prompts, comprising 50 beginner, 56 intermediate and 55 advanced
+    prompts, expands them into 272 topic-level pairs at five CEFR bands, and adds nine ZAEBUC-derived prompts. GPT-4o
+    generated candidate vocabulary lists, which were filtered against the SAMER readability lexicon, with a Sentence-BERT
+    topic-relevance fallback when fewer than three valid words remained.
+  example: 'Write a complete composition essay at readability level {level}. The essay must be about the following
+    topic: {topic_text}. Naturally incorporate the following keywords into the text to create a coherent and engaging
+    narrative: {words}.'
+  scoring: BAREC predicts each sentence's Taha-19 level, and these predictions are averaged within each essay to
+    assess alignment with the target level. Linguistic features are z-score normalized and averaged across essays
+    for each prompting condition and CEFR level, then compared by cosine similarity with reference profiles built
+    from 3,220 ARWI synthetic essays and 214 manually corrected ZAEBUC student essays, excluding six unassessable
+    ZAEBUC essays.
+  judge: The BAREC transformer readability predictor and automatic feature comparisons using CamelParser assign
+    the scores.
+  scale: Sentence-level Taha-19 scores on 19 ordered levels, averaged per essay; cosine similarity for overall,
+    Surface, Dependency, POS, DepPOS and readability alignment.
+  validation: Across the CEFR-labeled reference essays, document-level Taha-19 predictions correlated with ordinal
+    CEFR levels at Spearman ρ = 0.84, p < 0.001.
+  score_meaning: Lower Taha-19 levels indicate simpler sentences, more limited vocabulary and less morphological
+    variation; higher levels indicate greater linguistic complexity, not better generation. Higher cosine similarity
+    indicates closer agreement with the target reference profile, while negative values indicate opposing patterns
+    of deviation after normalization.
+  annotation_process: Each prompt was generated once per prompting condition, and outputs were scored automatically
+    against the reference profiles after punctuation-based sentence splitting, readability prediction and linguistic-feature
+    extraction.
+  results: GPT-4o with CEFR and syntactic-profile guidance, condition P3, achieved the highest overall profile similarity
+    of 0.91 and Taha-19 alignment of 0.995.
+  limitations: The authors identify reliance on a single readability predictor and testing only GPT-4o as limitations
+    on validation and generalizability.
+  sources:
+  - https://arxiv.org/abs/2606.21981
+  - https://github.com/noorrabih/CEFR-Controlled-Arabic-Generation-Data
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ced93d6f9d

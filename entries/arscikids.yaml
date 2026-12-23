@@ -27,6 +27,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 999 experiment records and 2,167 multiple-choice questions, grades 1-6
+card:
+  task: Generate a structured Arabic primary-school science experiment or a lesson-grounded multiple-choice question
+    with four options, a correct answer and an explanation.
+  items_built: Collectors manually extracted 999 experiments from official Saudi, Syrian and Jordanian textbooks
+    and 2,167 assessment questions mainly from Saudi Mnhaji lesson summaries, supplemented by grades 1-2 textbook
+    chapters 1-2. Over approximately two months, they transferred material into predefined JSON schemas, manually
+    checked extraction correctness and de-duplicated the combined assessment sources.
+  example: ''
+  scoring: Generated text is compared with reference experiments or questions using ROUGE-1, ROUGE-2, ROUGE-L and
+    BLEU, while selected answer letters are compared with the correct answers for accuracy. Human evaluation measures
+    the fraction of outputs satisfying each of five task-specific criteria, with the MCQ score calculated as the
+    average of the five fractions.
+  judge: Automatic reference comparisons and human evaluators assign the scores.
+  scale: ROUGE and BLEU scores, answer-letter accuracy, and human criterion satisfaction percentages with an overall
+    score.
+  validation: ''
+  score_meaning: Higher lexical scores mean closer wording to the references, and higher answer accuracy means more
+    correct answer letters. Human experiment checks cover scientific accuracy, structure, coherence, practical value
+    and fluency; MCQ checks require an opening "السؤال", four labelled options, no duplicate options, Arabic-only
+    text and relevant, factually sound content with plausible distractors and the correct answer included.
+  annotation_process: Human evaluation used 50 randomly selected outputs from each fine-tuning experiment. Automatic
+    evaluation compared generated text with references and answer selections with the answer key.
+  results: Gemma-3-4b achieved the highest aggregate answer accuracy at 100% and the highest aggregate human experiment-generation
+    score under raw input at 80.8%. Its human MCQ scores under raw input were 99.2%, 99.6% and 96.4% for grades
+    1-2, 3-4 and 5-6, respectively.
+  limitations: The authors identify uneven grade coverage in the assessment set and note that lexical overlap and
+    answer accuracy do not establish scientific correctness, suitable difficulty, plausible distractors or educational
+    usefulness.
+  sources:
+  - https://arxiv.org/abs/2611.01191
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0d79a163e3]
   extracted: '2026-12-23'

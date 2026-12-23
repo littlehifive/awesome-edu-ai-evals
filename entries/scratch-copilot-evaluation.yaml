@@ -41,6 +41,42 @@ facets:
   modality:
   - text
   size: 120 scenarios on 22 Scratch projects
+card:
+  task: Explain a supplied Scratch program, help debug it, or suggest project ideas in language suitable for a middle
+    school child.
+  items_built: The authors selected 22 projects from popular Scratch community projects and examples in a study
+    of 250,000 public Scratch projects. They generated GPT-4 responses with and without practice tasks, producing
+    120 support scenarios across three tasks identified in an earlier family user study.
+  example: '"You are an expert in creative coding for kids in middle school. Explain the following Scratch project
+    {scratch_code} in an accessible and fun way. Provide first a global overview of the project. Rate your global
+    response and show a score for how kid-ready your response was."'
+  scoring: The authors assessed responses for precision, pedagogical value, and age-appropriate language, checking
+    explanation coverage and correctness, identification of introduced bugs and adequacy of support, and relevance
+    of project ideas. Results are reported as percentages of correct suggestions for each task, separately with
+    and without practice tasks.
+  judge: The two authors, affiliated with the University of Washington Information School and Kitco, assigned the
+    ratings.
+  scale: Correctness judgments per response; percentage of correct suggestions by task and practice condition.
+  validation: ''
+  score_meaning: Higher percentages mean more suggestions were judged correct for the assigned task; 100% means
+    all evaluated suggestions in that condition were judged correct.
+  annotation_process: Both authors evaluated the scenarios independently. They discussed disagreements until they
+    reached consensus.
+  results: GPT-4 received 100% correct-suggestion ratings for explanation and ideation, both with and without practice
+    tasks. Debugging scored 80% without practice tasks and 90% with practice tasks.
+  limitations: The authors state that the selected Scratch projects do not cover the full range of programs children
+    create, from simple animations to complex games.
+  sources:
+  - https://arxiv.org/abs/2305.10417
+  - https://github.com/stefania11/ScratchCopilot-Evaluation
+  extracted: '2026-12-23'
+signals:
+  citations: 18
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e3b762be09

@@ -24,6 +24,50 @@ facets:
   rated_responses: false
   modality: [voice]
   size: over 4,000 rated recordings by over 300 students per language; more than 9,000 ratings per language
+card:
+  task: Transcribe each learner recording and predict its holistic speaking proficiency and analytic speaking scores.
+  items_built: The DigiTala project collected 4,405 rated Finnish recordings from 315 students and 4,266 rated Finland
+    Swedish recordings from 301 students in upper secondary schools and universities. Read-aloud and free-form tasks
+    were designed separately for different learner levels, and each recording received one manual transcript and
+    at least two human assessments.
+  example: ''
+  scoring: Predicted speaking scores are compared with the simple average of the human ratings using uninterpolated
+    average recall (UAR), mean absolute error (MAE), weighted quadratic kappa and Spearman's correlation; transcripts
+    are compared with manual transcripts using word error rate (WER) and character error rate (CER). Results are
+    aggregated across four test folds with non-overlapping speakers, balanced for tasks and proficiency, with each
+    fold tested after training on the other three.
+  judge: Human reference scores come from language teachers and language assessment experts, and transcription references
+    are manual transcripts.
+  scale: CEFR-like holistic levels A1-C2 and analytic scales of 0-3 or 0-4; UAR, MAE, weighted quadratic kappa and
+    Spearman's correlation for assessment, and WER and CER for transcription.
+  validation: For holistic proficiency, human-to-human MAE was 0.782 for Finnish and 0.613 for Swedish, weighted
+    quadratic kappa was 0.732 and 0.496, and Spearman's correlation was 0.751 and 0.490. Human agreement compares
+    pairs of raters, whereas model agreement compares predictions with averaged ratings, so these results are not
+    fully comparable.
+  score_meaning: The holistic scale represents overall speaking proficiency, while analytic scores assess pronunciation,
+    fluency, range, accuracy and task achievement. Higher UAR, kappa and correlation indicate better agreement with
+    human judgments; lower MAE, WER and CER indicate fewer scoring or transcription errors.
+  annotation_process: The Finnish school and university subsets had 26 and 24 raters, respectively, and the Swedish
+    subsets had 18 and 14. All assessors completed rater training, and each assessor's assigned recordings overlapped
+    with those of at least two other assessors to support checks of rating consistency. Reference scores used simple
+    averages of the human ratings rather than adjudicated labels.
+  results: The fine-tuned wav2vec2.0 baselines achieved holistic UAR of 39.95% for Finnish and 47.33% for Swedish,
+    with MAE of 0.612 and 0.461, respectively; the Swedish results cover only the upper secondary school subset.
+    ASR WER was 21.89% for Finnish and 17.71% for Swedish.
+  limitations: The authors identify severely imbalanced proficiency levels, uncertain human judgments of short recordings,
+    limited robustness to noisy speech or new tasks, and consent restrictions that prevent distributing the Swedish
+    upper secondary school subset.
+  sources:
+  - https://www.isca-archive.org/slate_2023/kurimo23_slate.pdf
+  - https://www.kielipankki.fi/?p=26641
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8485cb9d42]
   extracted: 2026-12-23

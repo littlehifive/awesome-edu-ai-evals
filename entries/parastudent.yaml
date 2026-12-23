@@ -40,6 +40,43 @@ facets:
   modality:
   - text
   size: 'paper test split: 1,546 submission streams, 6,316 submissions (private)'
+card:
+  task: Generate a novice Python student's next code submission from the programming problem and up to 10 prior
+    submissions, with tutor feedback also provided in the feedback-conditioned setting.
+  items_built: The evaluation uses real student revision histories from UC Berkeley's introductory programming course,
+    formatted into one example per submission transition, with tutor feedback on failing submissions. Training uses
+    Spring 2025 data and testing uses Spring 2024 data, with separate test splits for familiar and new problems;
+    the public repository contains invented examples rather than the private student records.
+  example: ''
+  scoring: Generated submissions are compared with real student submissions using autograder results, style features
+    and code embeddings, reporting distribution differences with Wasserstein distance and paired differences with
+    mean absolute error. An LLM judge evaluates engagement with tutor feedback, with ROC-AUC measuring how well
+    simulated engagement separates high- from low-engagement interaction streams.
+  judge: Automated code-fidelity tools and a GPT-4.1 engagement judge assign the scores.
+  scale: Code-fidelity distances and errors; feedback relevance and successful uptake scores; stream-level ROC-AUC.
+  validation: Two human annotators checked the LLM judge on 50 feedback-edit pairs.
+  score_meaning: Lower fidelity distances and errors indicate closer agreement with real student code, rather than
+    greater programming correctness. Higher engagement ROC-AUC indicates better separation of high- and low-engagement
+    streams.
+  annotation_process: Code-fidelity evaluation automatically extracts code features, runs doctests and compares
+    generated submissions with real student submissions. The engagement judge evaluates feedback engagement, with
+    human labels used to check its judgments.
+  results: The best ParaStudent variant reaches ROC-AUC of 0.80 for both feedback relevance and successful uptake,
+    while prompted baselines remain near chance on successful uptake.
+  limitations: The authors identify limited generalization beyond a single introductory programming course, restricted
+    model comparisons, no privacy guarantees from standard fine-tuning, and next-submission evaluation conditioned
+    on real prior attempts rather than fully generated submission streams.
+  sources:
+  - https://arxiv.org/abs/2507.12674
+  - https://github.com/rosensh/parastudent
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_baae7f3562

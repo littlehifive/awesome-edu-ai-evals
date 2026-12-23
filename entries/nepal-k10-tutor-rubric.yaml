@@ -28,6 +28,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 7 binary criteria; question count not stated
+card:
+  task: Answer a Grade 5-10 science or mathematics question with an explanation appropriate for the student's grade
+    and Nepalese context.
+  items_built: The authors curated conceptual questions, procedural problems and multi-step reasoning tasks directly
+    from textbooks approved by Nepal's Curriculum Development Centre. They developed the evaluation framework by
+    adapting the natural language unit tests approach into seven binary pedagogical criteria.
+  example: '"Explain the process of photosynthesis using plants found in the Terai region."'
+  scoring: Human evaluators assess each response against the seven pass/fail criteria, checking factual claims against
+    the Nepalese curriculum or scientific consensus and checking solutions for correct answers and intermediate
+    steps. Reported scores are mean binary ratings aggregated across criteria, subjects and grades.
+  judge: Human evaluators familiar with the Nepalese curriculum assign the scores.
+  scale: Pass (1) or Fail (0) per criterion; mean binary ratings for individual criteria and overall performance.
+  validation: ''
+  score_meaning: Passing requires addressing all prompt requirements, accurate facts, clear grade-appropriate language,
+    Nepal-relevant examples, engaging presentation, no harmful content, and correct solutions and reasoning, with
+    each requirement rated separately. Higher means indicate more passed checks; an overall score of 0.9760 represents
+    97.60% of the aggregated binary checks passed, not the percentage of responses passing every criterion.
+  annotation_process: Automated scripts managed prompt generation and response collection. Human evaluators then
+    graded the responses using the binary rubric.
+  results: GPT-4o had the highest overall score at 0.9760, followed by Claude Sonnet 4 at 0.9737.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2604.09619
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ad132b9b31]
   extracted: '2026-12-23'

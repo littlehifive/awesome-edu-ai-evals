@@ -42,6 +42,40 @@ facets:
   - text
   - image
   size: 39,346 questions
+card:
+  task: Answer the Polish exam question shown in each image by returning the single correct option letter, A, B,
+    C or D.
+  items_built: The authors downloaded publicly released exam PDFs, matched them to official answer files and used
+    PaddleOCR to locate and crop individual questions. Automated cleaning removed approximately 30% of the original
+    questions, including duplicates and crops with no text or missing A-D options, followed by manual verification
+    of a sample.
+  example: '"A passenger sitting in a train compartment moving at a speed of 10m/s sees, for 6 seconds, a train
+    traveling in the opposite direction. If the length of the passing train is 150m, what is its speed?"'
+  scoring: Generated answers are stripped of punctuation and content beyond the answer letter, then compared with
+    the answer key using lmms-eval. Accuracy is the percentage of correct answers across evaluated questions; questions
+    with answers outside A-D are excluded.
+  judge: Exact match with the official answer key.
+  scale: Correct or incorrect per question; percentage accuracy overall and by question group.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of questions answered correctly, with 25% representing random
+    guessing among four options. The score measures final-answer correctness, not the quality of the model's reasoning.
+  annotation_process: Answer keys were extracted automatically for professional exams and manually for other exam
+    types. Model outputs were compared with these keys automatically.
+  results: GPT-4.1 led the reported visual and text-based task results, with 65.47% and 73.07% accuracy respectively.
+  limitations: The benchmark excludes reasoning quality and uses fully visible, neatly typewritten questions rather
+    than varied classroom inputs, while its automated visual-context labels have a 12.2% error rate and are unsuitable
+    for downstream training.
+  sources:
+  - https://annals-csis.org/Volume_43/drp/pdf/2608.pdf
+  - https://huggingface.co/datasets/amu-cai/reVISION-dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: 58
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_6647ba78cc

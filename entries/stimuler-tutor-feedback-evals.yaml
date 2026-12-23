@@ -38,6 +38,33 @@ facets:
   modality:
   - text
   size: 100 utterances, 5 held-out utterances, 10 conversations
+card:
+  task: Give English-language tutoring feedback that corrects genuine errors without introducing false corrections
+    and completes feedback before changing topic.
+  items_built: The repository contains synthetic conversation fixtures stored separately from their reference labels,
+    alongside a secondary sentence-level overcorrection benchmark.
+  example: ''
+  scoring: A deterministic baseline evaluates conversation-level feedback completeness; the secondary sentence-level
+    overcorrection task supports a conservative baseline and an optional LLM judge.
+  judge: A deterministic, fixture-oriented evaluator scores conversations, with an optional LLM judge for sentence-level
+    overcorrection.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: The reported benchmark results are synthetic fixture checks rather than Stimuler measurements, and
+    the conversation evaluator is not a production grammar detector.
+  sources:
+  - https://github.com/harishdtu/stimuler-model-behavior-evals
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_46a14f1d02

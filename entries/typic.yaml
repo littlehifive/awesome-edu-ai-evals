@@ -31,6 +31,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: "1,000 counterarguments (197 with 1,082 diagnostic comments)"
+card:
+  task: Given an original argument and a counterargument, select diagnostic comment templates that identify weaknesses
+    in the counterargument and fill their slots with extracted or generated phrases.
+  items_built: The authors prepared 10 original debate speeches and collected 100 counterarguments per speech, with
+    250 written by Parliamentary Debate Personnel Development Association debaters and 750 by Amazon Mechanical
+    Turk workers with Master Qualification. Diagnostic comments were written in Japanese and professionally translated
+    into English; 25% were used to design the templates and 75% to evaluate them.
+  example: '"That is to say even if abolishing homework, students become passive in character. This is because students
+    are instructed by teachers in club activity or cram school in many situation."'
+  scoring: Predicted template selections are compared with reference labels using multi-label classification measures
+    such as accuracy, precision, recall and F1. Predicted slot fillers are compared with reference fillers using
+    text similarity measures such as n-gram overlap.
+  judge: Automatic comparison with reference template labels and slot fillers.
+  scale: Multi-label template selection metrics and slot-filler text similarity.
+  validation: Template selection agreement on 74 overlapping annotations was Cohen's kappa 0.517, and 89% (65/73)
+    of slot fillers matched in meaning when annotators agreed on the template. Crowdsourced informativeness ratings
+    had ordinal Krippendorff's alpha 0.265.
+  score_meaning: Higher template-selection scores indicate closer agreement with the reference diagnoses, and higher
+    slot-filler similarity indicates closer wording to the reference phrases.
+  annotation_process: Two assessors evaluated each counterargument without adjusting their diagnoses to reach agreement.
+    Two non-author annotators converted comments into templates and filled slots after one calibration round, with
+    overlapping annotation on 74 comments. For the separate informativeness study, five crowdworkers rated each
+    comment on a 1 to 3 scale, with majority voting and ties assigned the worse score.
+  results: The template set covered 92.2% (757/821) of unseen diagnostic comments. In the informativeness study,
+    78.6% (857/1,090) of template-based comments preserved the original diagnosis and specificity.
+  limitations: The authors did not test generalization to other topics or assessors, identified templates needing
+    subdivision or consolidation, and noted that collecting diagnoses without assessor agreement makes the corpus
+    unsuitable for training consistent predictions.
+  sources:
+  - https://arxiv.org/abs/2201.06674
+  - https://github.com/cl-tohoku/TYPIC
+  - https://tohoku.repo.nii.ac.jp/records/2006342
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9a93ff70cc]
   extracted: 2026-12-23

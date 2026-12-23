@@ -29,6 +29,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8,216 sentences (5,966 train, 750 dev, 1,500 test)
+card:
+  task: Correct an ungrammatical Chinese sentence while preserving its meaning, and explain each edit with an error
+    type, a severity rating and a natural-language description.
+  items_built: The authors selected 10,000 sentence pairs from FCGEC, YACLc, MuCGEC, NaCGEC, NLPCC and HSK, keeping
+    only changed references and choosing the reference with the most edits when several existed. GPT-4 generated
+    explanations from extracted edits, and human screening retained 5,966 training samples, 750 development samples
+    and 1,500 test samples.
+  example: ''
+  scoring: CLEME and ChERRANT compare predicted corrections with reference edits using precision, recall and F0.5;
+    explanation scoring uses type accuracy and macro-F1, severity mean absolute error, and BLEU, METEOR and ROUGE
+    against reference descriptions. Only predicted edits overlapping reference edits receive explanation scores,
+    with Hit and Miss rates tracking coverage; reported results are averaged over three runs with different random
+    seeds.
+  judge: Automatic scoring uses CLEME, ChERRANT, ROUGE, NLTK and scikit-learn.
+  scale: Edit precision, recall and F0.5; Hit and Miss rates; type accuracy and macro-F1; MAE for severity ratings
+    from 1 to 5; BLEU, METEOR and ROUGE-1/2/L.
+  validation: ROUGE-1 had Pearson and Spearman correlations of 0.9464 and 0.8286 with human judgments; METEOR had
+    correlations of 0.9280 and 0.7714. Correlations between the two human annotators were 0.9874 and 0.9429.
+  score_meaning: Severity ratings indicate the significance of an error, and higher automatic scores indicate better
+    reference agreement except for MAE and Miss rate, where lower is better. Hit is the share of predicted edits
+    overlapping a reference edit, while Miss is the share of reference edits without a predicted match.
+  annotation_process: Twelve native Chinese-speaking postgraduate students specializing in Chinese linguistics screened
+    the generated explanations after intensive training; two authors checked that their screening accuracy exceeded
+    90% on testing samples, and at least two annotators checked each sample. For metric validation, two human annotators
+    scored descriptions from all six post-explaining models on a 0 to 100 scale, considering each sample's descriptions
+    together and consulting a GPT-4 reference explanation.
+  results: The Qwen1.5-7B-chat correction-then-explanation pipeline outperformed the multi-task systems, reaching
+    CLEME F0.5 of 30.29 and ChERRANT F0.5 of 33.37. Among multi-task systems, post-explaining Qwen1.5-7B-chat had
+    the highest correction scores, at 26.54 and 29.98 respectively.
+  limitations: Explanation evaluation excludes predicted edits that do not overlap reference edits.
+  sources:
+  - https://arxiv.org/abs/2407.00924
+  - https://github.com/THUKElab/EXCGEC
+  extracted: '2026-12-23'
+signals:
+  citations: 27
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9cafb7d996]
   extracted: 2026-12-23

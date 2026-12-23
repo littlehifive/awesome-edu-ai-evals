@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,006 essays with keystroke logs and three human CEFR grades each
+card:
+  task: Assign an English essay a proficiency score on the 0 to 12 CEFR-mapped scale used by the human assessors.
+  items_built: Prolific participants wrote essays on computers in response to a randomly assigned prompt from 10
+    Write&Improve 'Just for Fun' prompts, with minimum lengths of 250 words in the first cohort and 150 in later
+    cohorts. Of 1,045 submissions, 35 were rejected during human annotation and four after further review, leaving
+    1,006 essays.
+  example: Write a short story with the title "Unforgettable"
+  scoring: The study compares the Write&Improve automarker with individual human scores and their mean using root-mean-square
+    deviation (RMSD), Spearman's rank correlation and quadratically weighted Gwet's agreement coefficient. It also
+    releases a combined essay grade calculated by averaging the three human scores and the automarker score and
+    rounding to the nearest integer.
+  judge: The reference scores come from three trained, non-operational English assessors.
+  scale: Essay scores from 0 to 12 mapped to CEFR levels; agreement measured by RMSD, Spearman's rank correlation
+    and quadratically weighted Gwet's AC.
+  validation: Gwet's AC across the three human assessors and the Write&Improve automarker was 0.854; all pairwise
+    Spearman correlations exceeded 0.5.
+  score_meaning: Zero means failure to register on the scale; scores 1 and 2 map to A1.i and A1.ii, with two successive
+    scores per CEFR level through C2.ii at 12. Higher correlation and Gwet's AC and lower RMSD indicate closer agreement;
+    RMSD above 2 represents a whole CEFR level's difference in judgments across the dataset.
+  annotation_process: Each essay received a score from all three human assessors and the Write&Improve automarker.
+    The automarker's floating-point scores were rounded to whole numbers, with its maximum score of 13 mapped to
+    C2.ii. Human annotation also flagged essays for exclusion, most commonly for being off-topic, offensive or potentially
+    distressing.
+  results: ''
+  limitations: The authors caution that essay-only grades do not constitute full CEFR assessments, and that applying
+    proficiency criteria to creative prompts not designed for particular language levels is unusual and challenging.
+  sources:
+  - https://aclanthology.org/2024.lrec-main.938/
+  - https://huggingface.co/datasets/ALTACambridge/KUPA-KEYS
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: 618
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_564c59d6e9]
   extracted: 2026-12-23

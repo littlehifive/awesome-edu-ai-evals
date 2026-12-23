@@ -28,6 +28,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 65 protocols (25 for development, 40 for testing) from 37 students; 16 error types
+card:
+  task: Identify whether each of 16 defined experimentation errors is present in a student's written experiment
+    protocol.
+  items_built: Thirty-seven students independently planned, conducted and documented yeast and pine cone experiments,
+    with 60 minutes per task and university student assistants supervising without helping conduct the experiments.
+    Of the 65 German-language protocols, 25 were reserved for system development and 40 for testing; the error scheme
+    adapted Baur's rating scheme for videotaped experimentation to written protocols.
+  example: '"I suspect that the cones contract due to the cold and the moisture."'
+  scoring: Model error labels are compared with human labels on the 40 test protocols, reporting accuracy, Cohen's
+    kappa and Gwet's AC1 separately for each error. Human agreement on a 15-protocol subset is measured with pairwise
+    accuracy, Fleiss' kappa and Gwet's AC1.
+  judge: Human ratings provide the reference; the agreement subset was rated by two science education experts in
+    biology and physics and one computer science expert.
+  scale: Presence or absence of each error; per-error accuracy and agreement coefficients.
+  validation: On the 15-protocol human agreement subset, pairwise accuracies ranged from 0.71 to 1.00, Fleiss' kappa
+    from −0.02 to 1.00 where calculable, and Gwet's AC1 from 0.73 to 1.00.
+  score_meaning: Accuracy is the proportion of model labels matching human labels, so higher values mean closer
+    agreement. The paper interprets kappa and AC1 values of 0.00-0.20 as slight agreement, 0.21-0.40 as fair, 0.41-0.60
+    as moderate, 0.61-0.80 as substantial and 0.81-1.00 as almost perfect.
+  annotation_process: Human raters used a shared scheme defining the 16 errors with descriptions and examples. Three
+    experts each rated the 15-protocol agreement subset, selected to include variation in experiment topic, student
+    gender, grade and academic performance.
+  results: The GPT-3.5/GPT-4-based system's accuracy ranged from 0.38 for treating observations or hypotheses as
+    results to 1.00 for five error categories. Human raters outperformed it on missing control trials, missing necessary
+    components, trials with no variation and treating observations or hypotheses as results.
+  limitations: The authors identify predefined research questions, English prompts applied to German protocols,
+    a small test set with rare errors, laboratory rather than classroom conditions, and the system's inability to
+    interpret experimental setup sketches as limitations.
+  sources:
+  - https://arxiv.org/abs/2308.06088
+  extracted: '2026-12-23'
+signals:
+  citations: 157
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_57341cf22a]
   extracted: '2026-12-23'

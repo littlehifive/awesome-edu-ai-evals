@@ -44,6 +44,48 @@ facets:
   modality:
   - text
   size: 2,811 questions
+card:
+  task: Answer a Chinese Gaokao exam question, giving both the reasoning process and the final answer in the requested
+    format.
+  items_built: The authors collected national Gaokao papers from 2010 to 2022 and converted the questions from PDF
+    to JSON using automated scripts and manual annotation, with mathematical formulas converted to LaTeX. Each item
+    includes a question, standard answer, point value and answer analysis.
+  example: 若 $z=-1+\sqrt{3} \mathrm{i}$, 则 $\frac{z}{z \bar{z}-1}=()$ A. $-1+\sqrt{3} \mathrm{i}$ B. $-1-\sqrt{3}
+    i$ C. $-\frac{1}{3}+\frac{\sqrt{3}}{3} \mathrm{i}$ D. $-\frac{1}{3}-\frac{\sqrt{3}}{3} i$
+  scoring: Objective answers earn points only when the extracted outcome matches the standard answer; subjective
+    answers receive points for both reasoning and the final answer. Subject-level objective and subjective scoring
+    rates are multiplied by their corresponding Gaokao point allocations and summed separately for the sciences
+    and humanities.
+  judge: Rule-based answer matching scores objective items; teachers or GPT-4-turbo (GPT-4-1106-preview) score subjective
+    items.
+  scale: Item-specific point scales; scoring rates as percentages and converted sciences and humanities totals out
+    of 750 each.
+  validation: Across five tested models, question-level agreement between GPT-4-turbo and teacher scores ranged
+    from 0.825 to 0.864 for Spearman correlation and from 0.685 to 0.740 for Kendall tau. Converted totals differed
+    by less than 2% of the full score for sciences and around 5% for humanities.
+  score_meaning: Higher scores mean more of the available exam points were earned, with subjective credit tied to
+    specific scoring points in the marking criteria. A scoring rate of 50% means half the available points were
+    earned, rather than necessarily half the questions answered correctly.
+  annotation_process: Two teachers graded each subjective response, and their scores were averaged. Teachers also
+    supplied detailed marking criteria that broke answers into scoring points. The automated judge received the
+    question, standard answer, point value, analysis, marking criteria and model response, and produced a grading
+    explanation and final score at temperature 0.
+  results: GPT-4-0314 ranked first with teacher-graded converted totals of 447/750 in sciences and 485/750 in humanities.
+    It earned 72.2% of objective points and 51.9% of subjective points.
+  limitations: The authors identify possible training-data overlap with Gaokao questions, limited analysis of hallucinations
+    and reasoning errors, and the cost of human grading that prevented evaluation of every model.
+  sources:
+  - https://arxiv.org/abs/2305.12474
+  - https://huggingface.co/datasets/RUCAIBox/gaokao-bench
+  - https://github.com/OpenLMLab/GAOKAO-Bench
+  extracted: '2026-12-23'
+signals:
+  citations: 269
+  citations_source: OpenAlex
+  hf_downloads: 6673
+  github_stars: 820
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_aea3d4588f

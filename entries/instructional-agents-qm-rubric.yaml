@@ -40,6 +40,44 @@ facets:
   modality:
   - text
   size: 6 output types, 19 metrics; 5-point scale
+card:
+  task: Generate learning objectives, a syllabus, assessments, slides and lecture scripts for a university course
+    as a coordinated instructional package.
+  items_built: The rubric was adapted from the Quality Matters Higher Education Rubric, Seventh Edition, with guidance
+    from experts in instructional design and higher education to assess individual course components. It was applied
+    to undergraduate and graduate courses in Data Mining, Foundations of Machine Learning, Data Processing at Scale,
+    Introduction to Artificial Intelligence, and Topics in Reinforcement Learning.
+  example: ''
+  scoring: Reviewers rate each instructional output on tailored criteria according to the revision effort required.
+    Reported human scores average the ratings of five evaluators for each course, while automated-review results
+    report means and standard deviations across five courses.
+  judge: Five expert instructors per course, including faculty and senior PhD students with teaching experience,
+    assign human scores; gpt-4o, gpt-4o-mini and o1-preview also act as automated reviewers.
+  scale: Per-item ratings from 1 to 5; mean ratings by instructional output and course.
+  validation: Automated reviewer scores typically clustered between 2.9 and 3.1, while human ratings covered a broader
+    range; the authors used human assessments as the primary reference in subsequent experiments.
+  score_meaning: Ratings reflect the revision effort needed, with higher scores indicating better instructional
+    quality.
+  annotation_process: Each recruited human evaluator rated the course package using the adapted criteria and also
+    provided open-ended qualitative feedback. Automated reviewers received rubric-based prompts aligned with the
+    same metrics.
+  results: Full Co-Pilot mode achieved the highest reported course-average ratings, ranging from 3.55 to 3.98 across
+    the five courses. The three generation backends showed no significant quality difference in a Friedman test
+    (Q = 0.473, p = 0.789).
+  limitations: The authors identify limited reliability in LLM-based evaluation, which was less sensitive than human
+    review to differences in instructional quality.
+  sources:
+  - https://arxiv.org/abs/2508.19611
+  - https://github.com/DaRL-GenAI/instructional_agents
+  - https://darl-genai.github.io/instructional_agents_homepage/
+  extracted: '2026-12-23'
+signals:
+  citations: 34
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 497
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7650ef1f62

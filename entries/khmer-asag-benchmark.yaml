@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: '1,184 answers to 41 questions (curated subset: 909 answers to 36 questions)'
+card:
+  task: Assign a raw mark to a student's Khmer short answer to an examination question.
+  items_built: Phork Norak manually transcribed handwritten semester 1 examination answers collected in 2026; the
+    highest-scoring student answer for each question was retained as a reference rather than an official answer
+    key. The curated corpus contains 909 answers to 36 questions after removing five class-10C biology questions
+    with inconsistent grading.
+  example: ''
+  scoring: Predicted marks are compared automatically with teacher marks using Quadratic Weighted Kappa (QWK), accuracy
+    and macro-F1 on five derived grades, plus exact raw-mark agreement and within-one-point agreement. Grades are
+    calculated by rounding four times the score divided by the question's maximum mark and clipping the result to
+    0-4.
+  judge: The reference marks were assigned by one teacher.
+  scale: Raw marks from 0 to the question maximum of 5-20; derived grades from 0 to 4; QWK, accuracy, macro-F1,
+    exact agreement and within-one-point agreement.
+  validation: ''
+  score_meaning: Higher scores indicate closer agreement with the teacher, not independently verified answer correctness.
+    Exact agreement counts identical raw marks, while within-one-point agreement counts predictions at most one
+    mark above or below the teacher's mark.
+  annotation_process: One teacher scored the examination answers before transcription. Version 1.0.1 corrected one
+    mark from 19 to 9 for a question worth 15 marks; the published benchmark metrics were not rerun after this correction.
+  results: Qwen-KhmerGrader-4B achieved the highest reported QWK of 0.850 on the 137-answer curated test set, with
+    67% exact raw-mark agreement and 80% within-one-point agreement. The best zero-shot frontier result was 0.734
+    QWK for Claude Opus 4.8 with reasoning.
+  limitations: The authors identify single-teacher labels, student-derived references, limited school and subject
+    coverage, uneven score distributions, inconsistent marks for identical answers, possible student overlap across
+    answer-level partitions, and different test sets or parsed subsets across model comparisons.
+  sources:
+  - https://huggingface.co/datasets/phorknorak/khmer-asag-benchmark
+  - https://github.com/PhorkNorak/Explainable-AI-for-Automated-Grading-of-Khmer-Language-Short-Answer-Questions-in-Education
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 63
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_dce38a98db]
   extracted: 2026-12-23

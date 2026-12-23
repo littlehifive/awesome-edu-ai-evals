@@ -28,6 +28,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 19,150 questions
+card:
+  task: Select the correct answer from four options for a Vietnamese school-subject exam question.
+  items_built: The authors collected 19,150 questions from freely available online mock exams, past papers shared
+    by schools and educational institutions, and educational website question banks. They parsed and cleaned the
+    questions, removed duplicates, image-based questions and questions with combined-answer options, converted mathematical
+    notation to LaTeX, and conducted several rounds of human validation.
+  example: '"Cơ năng của con lắc lò xo dao động điều hòa không phụ thuộc vào?"'
+  scoring: In the five-shot evaluation, the highest-probability answer choice is compared with the correct answer;
+    when an API does not provide probabilities, the choice is extracted from generated text using regular expressions.
+    Accuracy is the proportion of questions answered correctly.
+  judge: Automated comparison with the answer key using lm-eval-harness.
+  scale: Correct or incorrect per question; overall accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means that the model answers a larger share of the academic questions correctly.
+  annotation_process: Predicted choices are checked automatically against reference answers. Each evaluation prompt
+    includes five examples from the development split.
+  results: ChatGPT (GPT-3.5-turbo) achieved the highest exam accuracy among the evaluated models.
+  limitations: The authors state that accuracy-based evaluation leaves out capabilities such as API interaction
+    and dimensions such as safety, bias and resilience.
+  sources:
+  - https://arxiv.org/abs/2404.11086
+  - https://huggingface.co/datasets/vlsp-2023-vllm/exams_vi
+  - https://huggingface.co/datasets/vlsp-2023-vllm/ViLLM-Eval
+  - https://vlsp.org.vn/vlsp2023
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: 611
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_14318fc95a]
   extracted: '2026-12-23'

@@ -25,6 +25,33 @@ facets:
   rated_responses: true
   modality: [text]
   size: 49 learner conversations with pairs of model answers; 1,604 synthetic prompts (8,020 items with two outputs each, 16,040 responses)
+card:
+  task: Answer an L2 French learner's query with pedagogically appropriate language-learning feedback.
+  items_built: The manually annotated dataset contains 49 examples collected through a platform where learners submitted
+    queries and received LLM-generated answers. The synthetic data pipeline uses FLLOC spoken-language data, Stack
+    Exchange data and WIF Göteborg data to build prompts and generate conversations.
+  example: ''
+  scoring: ''
+  judge: Learners and three French teachers rated the answers.
+  scale: Ratings from 1 to 5, pairwise answer preferences and six pedagogical labels.
+  validation: Agreement among the three French teachers was very low.
+  score_meaning: ''
+  annotation_process: Twenty-three learners, mostly adults aged 20-45, provided the first annotation layer. Three
+    French teachers provided the second layer.
+  results: ''
+  limitations: The authors state that the small manually annotated dataset and lack of consensus among human experts
+    prevent a definitive assessment of the models.
+  sources:
+  - https://github.com/mi-1000/LitteratIA_Evaluation
+  - https://hal.science/hal-05843852v2
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b2f0026634]
   extracted: 2026-12-23

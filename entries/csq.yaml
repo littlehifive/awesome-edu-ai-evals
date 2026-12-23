@@ -25,6 +25,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 12,000 questions (80/10/10 split)
+card:
+  task: Answer a Chinese primary-school science question and generate a solution process appropriate to the student's
+    grade level.
+  items_built: The 12,000 questions were drawn from primary-school exams and online encyclopedias, aligned with
+    China's 2022 compulsory-education science curriculum standard, with solutions written by graduate students.
+    They include 6,805 multiple-choice and 5,195 true/false questions, split into 80% training, 10% validation and
+    10% test sets.
+  example: '下列能表示一条完整食物链的是？ A: "鼠→狼→虎" B: "虾→鱼→鹭" C: "水稻→鼠→猫头鹰"'
+  scoring: Answers are evaluated by accuracy, and generated solution processes are evaluated with BLEU-4, ROUGE
+    and expert ratings of relevance, completeness and motivation.
+  judge: Automatic metrics and expert raters assign the scores.
+  scale: Answer accuracy (%), BLEU-4, ROUGE and expert ratings of relevance, completeness and motivation.
+  validation: ''
+  score_meaning: Higher answer accuracy means that the model answers a larger share of questions correctly.
+  annotation_process: ''
+  results: Among the complete results shown, fine-tuned Qwen2.5-7B achieved the highest accuracy in Life Science
+    (89.2%), Physical Science (84.3%) and Earth and Universe Science (85.5%), while fine-tuned GLM-9B led Technology
+    and Engineering (86.2%). Qwen2.5-7B also led both grade groups, with 86.7% for Grades 1-3 and 85.7% for Grades
+    4-6.
+  limitations: ''
+  sources:
+  - https://github.com/D-Lee419/CSQ
+  - https://doi.org/10.1038/s41597-026-06618-4
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fca78ef35b]
   extracted: 2026-12-23

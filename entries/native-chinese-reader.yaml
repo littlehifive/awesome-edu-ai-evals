@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 20,477 questions on 8,390 documents (test 2,615 questions)
+card:
+  task: Select the single correct answer from two to four options for a question about a supplied modern or classical
+    Chinese document.
+  items_built: The authors collected online open-access high-school education materials, cleaned them to obtain
+    8,315 documents with 20,284 questions, and randomly split them by document into training, validation and test
+    sets. High-school Chinese teachers wrote 193 additional questions for 73 additional documents to add previously
+    unpublished questions to the test set.
+  example: 选出与本选段中中年闰土形象分析不恰当的一项 A. 他称"我"母亲为"老太太"，表现了他有意讨好"我"母亲。 B. 他称自己少年时的好友为"老爷"，说明了他受封建等级观念影响很深。 C. 从他的对话中可以看出他的生活景况非常不好，他是当时下层人民形象的缩影。
+    D. 宏儿和水生就像当年的"我"和闰土一样，彼此之间没有隔阂。
+  scoring: Each selected option is compared with the answer key, and accuracy is the proportion of questions answered
+    correctly. Human performance is averaged first across three students per question and then across the sampled
+    questions.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; overall accuracy from 0 to 1.
+  validation: In the human evaluation, all three students selected the same answer on 60.83% of questions, and at
+    least two selected the same answer on 96.67%.
+  score_meaning: A correct selection earns credit and an incorrect selection earns none, including on questions
+    that ask readers to identify an incorrect statement. Higher accuracy means more questions answered correctly;
+    0.5985 means 59.85% correct.
+  annotation_process: Model answers are checked automatically against the answer key. For the human baseline, 30
+    native Chinese-speaking sophomore computer science students answered 120 questions from 50 randomly sampled
+    test documents, with each question completed by at least three students.
+  results: The best competition submission, an XLNet-based model using BM25 to retrieve relevant document passages,
+    achieved 0.5985 test accuracy. The human baseline achieved 0.7917 accuracy on the sampled test subset.
+  limitations: Some test questions are accessible online, so the competition prohibited external reading-comprehension
+    supervision to prevent overlap with held-out questions.
+  sources:
+  - https://arxiv.org/abs/2112.06494
+  - https://sites.google.com/view/native-chinese-reader/
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: 2026-12-23

@@ -30,6 +30,40 @@ facets:
   rated_responses: false
   modality: [voice]
   size: 81,330 labeled clips, 123 hours, 5,301 children
+card:
+  task: Predict whether a child read the supplied text correctly from an audio recording.
+  items_built: Pratham staff recorded children reading standardized ASER question sets through an Android app over
+    six months in Uttar Pradesh, Maharashtra and Rajasthan. Each of the four question sets for Hindi and Marathi
+    includes a native-language section and an English section, with recordings saved at 16 kHz using an omnidirectional
+    condenser microphone.
+  example: I like to read.
+  scoring: Predicted classifications are compared with assessors' reference labels, reporting accuracy, precision
+    and recall. The English-sentence baseline uses balanced classes and a train/test split.
+  judge: Pratham assessors provide the human reference labels.
+  scale: Binary correct/incorrect labels per recording; classification accuracy, precision and recall.
+  validation: Five ASER experts listened to random samples through a web portal and verified assessors' labels.
+  score_meaning: True means the text was read correctly, and False means it was not; higher accuracy means more
+    predictions match assessor labels. The authors prioritize precision because incorrectly classifying a child
+    as proficient risks leaving that child without needed support.
+  annotation_process: Pratham staff underwent rigorous training before collecting data. During each test, the assessor
+    marked each question's correctness, recorded mistake counts and assigned the child's proficiency level after
+    each section.
+  results: A random forest using commercial speech-to-text features achieved 86% accuracy on English sentences and
+    90% precision at 80% recall. Google and Microsoft Azure speech-to-text services produced statistically comparable
+    results.
+  limitations: The baseline covers only English sentences, and its 86% accuracy falls below the authors' target
+    of greater than 95% for field use.
+  sources:
+  - https://arxiv.org/abs/1912.04381
+  - https://github.com/PrathamOrg/ASER-Dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 15
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e3f48eec4c]
   extracted: '2026-12-23'

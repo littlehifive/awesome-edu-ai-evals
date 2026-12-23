@@ -24,6 +24,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 108 generated items
+card:
+  task: Solve an AI-generated educational item without seeing its intended answer and evaluate its pedagogical quality.
+  items_built: An LLM generated 108 educational and training items across multiple domains, difficulty levels and
+    item formats, each with an intended answer, confidence score and explanatory rationale.
+  example: ''
+  scoring: A rule-based mechanism combines agreement between the generator's and evaluator's answers, their confidence
+    scores, semantic similarity between their rationales, evaluator-assigned quality scores and ambiguity risk to
+    classify each item as accepted, revised or rejected.
+  judge: A second independent LLM evaluates pedagogical quality, and a rule-based mechanism assigns the screening
+    decision.
+  scale: Per-item decisions of accept, revise or reject; mean educational quality score, answer match rate and percentages
+    accepted or rejected.
+  validation: ''
+  score_meaning: The answer match rate is the percentage of items for which the evaluator's answer agrees with the
+    generator's intended answer; it measures agreement rather than correctness against a human-verified answer.
+  annotation_process: The evaluator solves each item without access to the generator's answer and assigns a pedagogical
+    quality score. Automated screening precedes final human review.
+  results: The mean educational quality score was 0.922, and the answer match rate was 55.56%. The system accepted
+    53.70% of items and rejected 44.44% because of answer mismatch.
+  limitations: Confidence and apparent quality alone were insufficient for reliable validation, hard and short-answer
+    items had lower verification stability, and final human oversight remained necessary.
+  sources:
+  - https://doi.org/10.1109/iisa71656.2026.11705534
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0aadf4fb64]
   extracted: '2026-12-23'

@@ -32,6 +32,54 @@ facets:
   rated_responses: true
   modality: [text]
   size: 21,776 problems (9,923 labeled; 4,356 dev, 4,355 test) and 385 standards; 300 teacher-annotated generated problems
+card:
+  task: Decide whether a math problem fully aligns with a given educational standard, or select all aligned standards
+    from a hierarchy of candidates.
+  items_built: The researchers scraped curriculum segments marked with publisher standards labels and mapped those
+    labels to 385 standard descriptions from Achieve the Core; evaluation used the development split, which contains
+    4,356 problems. For the generation study, six teachers supplied example requests that informed 10 templates,
+    producing 100 prompts answered by three models to yield 300 problems.
+  example: Find the value of each expression mentally. 90-45, 270-45, 270-135, 360-135 ... How did this observation,that
+    the first numbers are all multiples of 90,help you find the value of the differences?
+  scoring: Verification predictions are compared with publisher alignment labels using F1 and accuracy, treating
+    unlisted standards as negatives. Tagging uses average per-branch accuracy for assisted traversal and problem-level
+    weak and exact accuracy for self-guided traversal; generated problems are scored by the percentage receiving
+    teachers' alignment labels.
+  judge: Publisher labels provide the reference for verification and tagging; 16 teachers from EdReports judge generated
+    problems, alongside a GPT-4 verifier.
+  scale: Binary yes/no verification; tagging accuracy, weak accuracy and exact accuracy from 0 to 1; four teacher
+    labels for generated problems.
+  validation: Six teachers checked 136 problem-standard pairs assumed to be negative despite their conceptual similarity
+    to positive labels; only three were judged positive. On generated problems, GPT-4 rated 76%, 84% and 96% of
+    Llama-2, Mixtral and GPT-4 outputs fully aligned, compared with teachers' 19%, 35% and 52%.
+  score_meaning: Weak accuracy counts a problem as correct when predicted and reference standards overlap, while
+    exact accuracy requires identical sets; per-branch accuracy counts both correctly selected and correctly rejected
+    options, with higher values indicating better agreement. Teachers label generated outputs as not a math problem,
+    no alignment, partial alignment or full-intent alignment, where full-intent alignment means enabling students
+    to learn the full concepts or skills described by the standard.
+  annotation_process: Verification and tagging outputs are compared automatically with publisher labels. Teachers
+    judging generated problems were assigned grade levels according to their teaching and curriculum-review experience,
+    made one individual pass over each assigned pair, and supplied written explanations. Each judgment took 5-15
+    minutes, with teachers paid $50 an hour.
+  results: Three-shot GPT-4 was the best verifier and achieved the best assisted-tagging mean accuracy of 0.850,
+    but its self-guided tagging reached only 0.048 exact accuracy and 0.502 weak accuracy. GPT-4 also produced the
+    highest teacher-rated full alignment rate for generated problems, at 52%.
+  limitations: The authors identify text-only evaluation despite visual and interactive content, single-standard
+    prompts and one-pass individual reviews that simplify real curriculum review, a predominantly White and female
+    reviewer sample, and reliance on U.S. Common Core standards.
+  sources:
+  - https://arxiv.org/abs/2408.04226
+  - https://huggingface.co/datasets/allenai/mathfish
+  - https://huggingface.co/datasets/allenai/mathfish_tasks
+  - https://github.com/allenai/mathfish
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: 1620
+  github_stars: 10
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f01a99e3f9]
   extracted: '2026-12-23'

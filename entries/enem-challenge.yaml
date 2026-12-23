@@ -2,6 +2,7 @@ id: enem-challenge
 name: ENEM Challenge
 kind: benchmark
 year: 2017
+featured: true
 summary: 1,754 multiple-choice questions from Brazil's 2009 to 2017 ENEM exams in Portuguese, tagged by the skills needed (including image comprehension and math reasoning), scored by answer accuracy.
 readme_section: multilingual_regional
 links:
@@ -42,6 +43,42 @@ facets:
   modality:
   - text
   size: 1,754 questions
+card:
+  task: Select the correct answer from five alternatives for each Portuguese-language ENEM question.
+  items_built: Silveira and Mauá manually converted 510 Humanities and Languages questions from the 2010 to 2015
+    exams into XML containing the header, statement, alternatives and correct-answer flag, excluding foreign-language
+    questions. They retained text, discarded non-textual content and used the original questions to assign non-exclusive
+    tags for images and the knowledge or comprehension needed.
+  example: '"In 2011, the Spanish Indignados'' encampment expressed the discontent of the European youth with the
+    politicians. Which proposal synthesizes the set of political claims made by these young people?"'
+  scoring: Selected alternatives are compared with the correct-answer flags to calculate the percentage correct
+    for each exam and each knowledge tag. The release experiments report mean accuracy across exams, taking the
+    higher result from regular and augmented queries for each exam; complete indecision in IR-H receives 0.2 points.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; percentage accuracy, with mean accuracy across exams.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly, and random guessing among five alternatives
+    has an expected accuracy of 20%.
+  annotation_process: Answers are checked automatically against the correct alternative stored in each question's
+    XML.
+  results: NDH-E, which uses information retrieval over the question header and another retrieval strategy to break
+    ties, achieved the highest mean accuracy of 27.0% on questions without images across the 2010 to 2015 Humanities
+    and Languages exams.
+  limitations: Published student scores cannot be compared directly with these results because the official exam
+    uses different question weights that remain secret.
+  sources:
+  - https://www.ime.usp.br/~ddm/project/enem/ENEM-GuidingTest.pdf
+  - https://huggingface.co/datasets/eduagarcia/enem_challenge
+  - https://www.ime.usp.br/~ddm/project/enem/
+  - https://www.ime.usp.br/~ddm/project/enem/ENEMdataset.zip
+  extracted: '2026-12-23'
+signals:
+  citations: 28
+  citations_source: OpenAlex
+  hf_downloads: 1733
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

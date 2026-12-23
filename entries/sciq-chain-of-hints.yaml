@@ -42,6 +42,46 @@ facets:
   modality:
   - text
   size: 1,000 question-answer pairs for automatic evaluation; 30 questions and 1,149 rated hints in the human study
+card:
+  task: Generate a chain of hints for a science question and its correct answer, without revealing the answer, either
+    independently of learner attempts or adapted to previous incorrect attempts.
+  items_built: 'The authors removed distractor choices from SciQ multiple-choice questions to create free-form short-answer
+    items, using 1,000 validation questions for automatic evaluation. They hand-picked 30 test questions with unambiguous
+    open-ended answers for human evaluation: eight each in biology and physics and seven each in chemistry and geology.'
+  example: '"The energy required to remove an electron from a gaseous atom is called?"'
+  scoring: Automatic evaluation measures information gain by comparing a language model's question-answering performance
+    with and without hints, alongside redundancy, consistency, readability and answer leakage; information gain,
+    redundancy, consistency and leakage are combined into an aggregate score for model selection. Human evaluation
+    collects satisfaction ratings and judgments of new knowledge and answer disclosure for individual hints.
+  judge: Automatic metrics include language-model-based assessment and exact matching; human judges were 41 recent
+    high school graduates and university students living in the United States.
+  scale: InfoGain_mean averages gain across hints; InfoGain_comb measures maximum gain from the full chain; satisfaction
+    uses a five-point Likert scale.
+  validation: Across 1,149 hints from 468 questions, Pearson correlations with participant-rated informativeness
+    were −0.121 for InfoGain_mean and −0.142 for InfoGain_comb. Correlations with satisfaction were −0.245 for redundancy
+    and −0.053 for consistency.
+  score_meaning: Information gain represents how much hints improve a language model's ability to answer the question.
+    Human judgments capture satisfaction, whether a hint teaches something new and whether it gives away the answer.
+  annotation_process: 'Participants completed three ten-question sections: no hints first, followed by static and
+    dynamic hint conditions in randomized order. They could request up to four hints per question and make five
+    answer attempts; after seeing the correct answer, they rated the hints they had received. After each hint-enabled
+    section, they also rated overall hint quality and described positive and negative features in open-ended responses.'
+  results: Mistral-Small-24b achieved the highest aggregate score in both static and dynamic hint generation. Participant
+    satisfaction did not differ significantly between the two strategies (U = 168351, p = 0.365).
+  limitations: The authors identify a participant pool composed primarily of university students rather than the
+    intended high school population, fragile LLM-based answer assessment and weak alignment between automatic metrics
+    and learner judgments.
+  sources:
+  - https://arxiv.org/abs/2510.21087
+  - https://github.com/anubhav-jangra/scientific-hint-generation
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_10b2d0b3e7

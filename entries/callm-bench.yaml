@@ -46,6 +46,50 @@ facets:
   modality:
   - text
   size: 150 test questions (plus 40 development questions)
+card:
+  task: Write a single response to a student's Calculus I question using the accompanying lecture excerpt or exercise,
+    with an explanation suited to the student's intent.
+  items_built: Historical forum questions were filtered to remove low-content questions and answers consisting only
+    of links, yielding 2,738 question-answer pairs with course context; answers were written by the instructor or
+    drafted by teaching assistants and verified by the instructor. The course instructor, with more than 20 years
+    of teaching experience, manually selected 150 representative test questions and classified their difficulty;
+    GPT-4o translated the French data into English.
+  example: ''
+  scoring: Evaluators rate each response for correctness, completeness, relevance and alignment with the student's
+    intent, and compare it with the original instructor answer. Results are reported as percentages in each rating
+    category, with accuracy defined as the percentage of fully correct answers.
+  judge: Five Calculus I instructors assign human ratings; the automated grader is named GPT-o4-mini in the paper's
+    evaluation section and gpt-4o-mini in the repository.
+  scale: Three levels each for correctness, completeness, intent alignment and comparison with the instructor answer;
+    four relevance levels; percentages of responses in each category.
+  validation: 'Human agreement averaged 83.2%: 92% for correctness, 86% for completeness, 62% for relevance, 90%
+    for intent alignment and 86% for comparison with the instructor answer. Automated ratings agreed with instructors
+    in 55.3% of cases across correctness, relevance and completeness, using majority-vote human labels.'
+  score_meaning: Correctness ranges from incorrect through mostly correct with minor issues to fully correct without
+    conceptual mathematical errors; completeness ranges from incomplete to complete, and relevance from unfocused
+    or misleading to clear and focused. Alignment distinguishes matching the requested response type, addressing
+    the topic in a different format, and misunderstanding or ignoring the intent; comparison labels mean better
+    than, about the same as, or worse than the instructor answer.
+  annotation_process: The five instructors averaged 9.6 years of teaching experience, were fluent in French and
+    English, and participated voluntarily. All rated a shared subset of 50 questions, and 25 questions were double-annotated.
+    They saw the course context, student question, instructor answer and model answer with intermediate reasoning
+    steps, and identified the student's intent before judging response alignment.
+  results: The selected fine-tuned model produced fully correct answers on 75.3% of the 150 questions, with another
+    12% rated mostly correct. Its answers were rated equal to or better than the instructor answers in 36% of cases.
+  limitations: The authors identify limited generalizability from one course at one institution, evaluation criteria
+    grounded in one instructor's practices and a small expert panel, and limited exploration of automated evaluation
+    methods.
+  sources:
+  - https://arxiv.org/abs/2603.26679
+  - https://github.com/botafogo-EPFL/CaLlm_pub
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 59
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_d9a0a1c5bc

@@ -24,6 +24,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 210,488 problems (200,288 train, 5,000 validation, 5,000 test)
+card:
+  task: Generate an equation that yields the numeric answer to a Chinese elementary-school math word problem with
+    one unknown variable.
+  items_built: The authors filtered about 900,000 human-created problems, removing those without numeric answers
+    or numbers in the description, those containing images or tables, and those with multiple questions. They extracted
+    equations from teachers' rationales using rules, checked them against the answers, normalized text and equations,
+    and divided the resulting items into 200,488 training, 5,000 validation and 5,000 test problems.
+  example: '"Chickens and rabbits are in the same cage, and there are 274 feet in total. Suppose that there are
+    23 more chickens than rabbits, then how many chickens are in the cage?"'
+  scoring: A predicted equation is counted as correct if evaluating it produces the same numeric answer as the reference
+    answer. Accuracy is the percentage of test problems counted as correct.
+  judge: Automatic numeric comparison with the answer key.
+  scale: Correct or incorrect per problem; overall accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means more problems have the correct numeric answer, even if the predicted equations
+    differ from the reference equations.
+  annotation_process: Predicted equations are evaluated automatically and their numeric results are compared with
+    the reference answers.
+  results: The authors' feature-enriched and copy-augmented sequence-to-sequence model achieved the highest test
+    accuracy, 70.20%, compared with 56.56% for GTS-model and 52.28% for StackDecoder.
+  limitations: The dataset is restricted to problems with one unknown variable and excludes problems containing
+    images, tables or multiple questions.
+  sources:
+  - https://arxiv.org/abs/2009.11506
+  - https://github.com/Chenny0808/ape210k
+  extracted: '2026-12-23'
+signals:
+  citations: 124
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 207
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f3e96a8460]
   extracted: 2026-12-23

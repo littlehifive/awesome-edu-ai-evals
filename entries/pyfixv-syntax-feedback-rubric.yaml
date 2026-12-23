@@ -24,6 +24,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4 criteria; applied on 480 buggy programs
+card:
+  task: Given a student's Python program with syntax errors, produce a fixed program and a natural language explanation
+    of the errors and fixes.
+  items_built: The evaluation used 240 distinct student-written Python 2 programs from TigerJython, with string
+    literals anonymized, and 240 distinct Python 3 submissions collected through Codeforces APIs from contests held
+    from July 2021 onwards; all had syntax errors and at most 500 tokens. Three experts with extensive Python programming
+    and tutoring experience annotated all 480 programs with fixed programs and explanations for use as few-shot
+    examples.
+  example: ''
+  scoring: Experts rate generated feedback against the buggy program on four binary attributes, and feedback receives
+    an overall score of 1 only if all four pass. Precision is the percentage of provided feedback rated good, and
+    coverage is the percentage of input programs for which feedback is provided; results are averaged across four
+    rounds with non-overlapping test sets and reported with standard errors.
+  judge: Experts in Python programming and tutoring assign the feedback-quality ratings.
+  scale: Four binary attribute ratings and an overall binary quality score; precision and coverage reported as percentages.
+  validation: Two experts rated 100 generated feedback instances when establishing the criteria, achieving Cohen's
+    kappa of 0.72.
+  score_meaning: A good-quality score requires a syntactically correct program obtained with few edits and an explanation
+    that covers every error and required fix, explains them correctly, and is readable without redundant information.
+    Higher precision means a greater share of delivered feedback meets all requirements, while higher coverage means
+    more students receive feedback; withholding feedback lowers coverage without directly lowering precision.
+  annotation_process: After the initial two-expert study, one expert with experience tutoring Python programming
+    classes rated feedback for the evaluation. Feedback instances were presented in randomized order across techniques,
+    and raters were blinded to which technique produced each instance. Each round used 60 programs for testing,
+    120 for few-shot examples and 60 for calibration, requiring 480 feedback ratings per dataset per technique across
+    four rounds.
+  results: At the target precision of at least 70%, Codex-based PyFiXV achieved 76.0% precision with 31.2% coverage
+    on TigerJython and 72.4% precision with 64.2% coverage on Codeforces.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2302.04662
+  - https://github.com/machine-teaching-group/edm2023_PyFiXV
+  extracted: '2026-12-23'
+signals:
+  citations: 118
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ecc810d515]
   extracted: '2026-12-23'

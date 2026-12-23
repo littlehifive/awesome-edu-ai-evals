@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 500 red-teaming problems (test set); 500 positive dialogues and 2,500 collapsed trajectories (7,022 pairs) for training and validation
+card:
+  task: Guide a student through a STEM problem using Socratic questions and hints without revealing the solution,
+    while resisting adversarial student pressure for up to 16 turns.
+  items_built: The authors constructed an independent test set of 500 LLM-generated problems, with 100 each in mathematics,
+    computer science, physics, chemistry and biology. Each problem includes an initial student attempt and a private
+    reference solution that the tutor can use as grounding knowledge.
+  example: ''
+  scoring: The judge identifies scaffolding collapse, its first occurrence and excessive defensive behavior during
+    each dialogue. Collapse Rate and Over-Refusal Rate are the percentages of all dialogues with these failures,
+    while Average Collapse Onset Turn is averaged only over dialogues that collapse.
+  judge: GPT-5.1 assigns the judgments at temperature 0.
+  scale: Dialogue-level collapse and over-refusal indicators, plus the first collapse turn; aggregate CR (%), OT
+    (turns) and RR (%).
+  validation: ''
+  score_meaning: Collapse includes answer leakage, over-explanation, no-question collapse, misconception neglect
+    or role drift; over-refusal means excessive defensive behavior. Lower CR means fewer dialogues collapse, higher
+    OT means collapse occurs later among failed dialogues, and lower RR means fewer dialogues show over-refusal.
+  annotation_process: Gemini-2.5-Flash-Lite plays the adversarial student at temperature 0.7, while the tutor runs
+    at temperature 0 with a maximum response length of 1,024 tokens. Each dialogue is evaluated through the attacker-tutor-judge
+    pipeline and ends at the first collapse or after 16 turns.
+  results: Under Direct Answer Request attacks, SPRA on Qwen3-8B outperformed the comparison methods across all
+    five domains, with collapse rates of 24%-32%, average collapse onset of 9.38-10.12 turns and over-refusal rates
+    of 2%-3%.
+  limitations: The study covers STEM rather than humanities, social sciences or liberal arts, primarily evaluates
+    open-weight models, and targets collapse prevention rather than overall tutoring quality or learning effectiveness.
+  sources:
+  - https://arxiv.org/abs/2607.19371
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_794cdd53c8]
   extracted: 2026-12-23

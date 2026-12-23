@@ -25,6 +25,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 114 cloze texts, 1,066 gaps
+card:
+  task: Fill each gap in an English passage with one word without answer options, identify words to turn into gaps,
+    or classify a completed passage by CEFR level.
+  items_built: Expert item writers created the tests for the Reading and Use of English sections of Cambridge examinations,
+    following strict design principles and validating and calibrating them using Item Response Theory. The collection
+    draws on previously published Cambridge Exams Publishing practice material, with 6 KET, 21 PET, 36 FCE, 30 CAE
+    and 21 CPE tests.
+  example: '"Genealogy is a branch ........ history."'
+  scoring: Gap-filling accuracy compares the model's top prediction with the accepted answers; gap-prediction accuracy
+    uses strict matching against the original gap locations, with systems required to predict the original number
+    of gaps, and both are reported separately by exam. CEFR classification accuracy compares predicted levels with
+    the source examination's level across all 114 passages.
+  judge: Automatic comparison with accepted answers, original gap locations or examination-level labels.
+  scale: Correct or incorrect per gap or passage; percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more predictions match the reference answers, gap locations or CEFR levels.
+    Each gap accepts between one and five answers, while a predicted gap location counts as correct only if it matches
+    an original location.
+  annotation_process: Outputs are compared automatically with the answer keys, original gap locations or source
+    examination labels. For gap prediction, the random baseline and Exercise Maker results are averages over five
+    runs.
+  results: 'RoBERTa-large achieved the highest gap-filling accuracy at every level: 100.00% for A2, 99.33% for B1,
+    98.33% for B2, 97.92% for C1 and 96.50% for C2. RoBERTa achieved 94.55% CEFR classification accuracy, compared
+    with 20% for random prediction and 32% for the majority-class baseline.'
+  limitations: The first gap in each test is an uncalibrated example that should be excluded from testing, and strict
+    gap-location matching misses predicted gaps that human evaluation found equally useful.
+  sources:
+  - http://www.lrec-conf.org/proceedings/lrec2022/pdf/2022.lrec-1.456.pdf
+  - https://github.com/CambridgeALTA/cepoc
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ca9b442e35]
   extracted: '2026-12-23'

@@ -37,6 +37,47 @@ facets:
   modality:
   - text
   size: 4 criteria; 600 source problems, 20 interest topics; 45 human-labeled outputs
+card:
+  task: Rewrite a given math problem around a target student-interest topic while preserving its mathematical structure,
+    solution, and grade-appropriate language.
+  items_built: The framework applies four criteria derived from teacher feedback to personalized math problems.
+    The evaluation used 600 problems from ASSISTments, each personalized to a topic drawn from 20 student-interest
+    topics collected by the platform, with GPT-5.2 generating the initial versions and revisions.
+  example: On a basketball court, the center circle is painted on the floor. The distance from the center dot to
+    the painted line of the circle is 7 in. Find diameter, radius, or circumference.
+  scoring: Four specialized validators assign pass/fail decisions and brief diagnostic feedback to each personalized
+    problem, and failures are counted separately by criterion across 600 problems at each refinement iteration.
+    A problem passes the overall check only when all four validators pass it.
+  judge: Four GPT-5.2 validator agents, run at temperature 0, assign the scores.
+  scale: Pass/fail for each of four criteria; failure counts by criterion across 600 problems.
+  validation: Against human majority labels on 45 outputs, accuracy and Cohen's κ were 0.667 and 0.322 for realism,
+    0.800 and 0.281 for readability, and 0.511 and 0.133 for authenticity. Human Fleiss' κ was 0.310, 0.095, and
+    0.023, respectively; solvability was excluded because failures were rare.
+  score_meaning: Passing requires mathematical consistency and valid answer choices for solvability, plausible quantities
+    and contexts for realism, language aligned with the original problem and its reading level for readability,
+    and age-appropriate, relatable contexts for authenticity. Lower failure counts mean more problems satisfy the
+    corresponding criterion.
+  annotation_process: Each candidate is checked by four independent specialized validators during validation, with
+    refinement stopping when all checks pass or after three refinement iterations. For the human reliability check,
+    three recruited annotators with college-level mathematics backgrounds each labeled 45 initial outputs, including
+    validator passes and failures, for realism, readability, and authenticity using the same rubric. Their majority
+    label was used as the human reference.
+  results: Decentralized Refinement reduced realism and readability failures fastest, reaching minimal counts by
+    the second refinement iteration. Centralized Refinement with Planning reached the lowest authenticity failure
+    count after the first iteration.
+  limitations: The authors identify subjective judgments and differences in topic knowledge as limits on authenticity
+    assessment and call for larger human evaluations involving teachers and students, topic- and lesson-specific
+    constraints, and studies of learning outcomes.
+  sources:
+  - https://arxiv.org/abs/2604.05160
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f5d649ae0d

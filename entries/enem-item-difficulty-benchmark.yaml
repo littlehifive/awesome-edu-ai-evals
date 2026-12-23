@@ -39,6 +39,39 @@ facets:
   modality:
   - text
   size: 1,031 questions (393 with visual content)
+card:
+  task: Estimate the difficulty of each ENEM multiple-choice question as an integer from 1 to 10, including when
+    given a country cue about the student population.
+  items_built: The researchers assembled released questions from four subject areas, removed the five foreign-language
+    items per year, and translated the remaining Portuguese items into English with DeepL. GPT-4o or Gemini transcribed
+    visual content into text for text-only models, with residual transcription errors retained.
+  example: ''
+  scoring: Predictions are compared with INEP's official three-parameter IRT difficulty parameter, linearly mapped
+    and clipped to the 1-10 scale. The primary metric is Spearman rank correlation across all items under the Point-based
+    prompt; RMSE, MAE, exact match and within-1 accuracy are secondary summaries.
+  judge: Automatic comparison with official INEP IRT-derived difficulty targets.
+  scale: Integer predictions from 1 to 10; aggregate Spearman correlation, RMSE, MAE, exact-match rate and within-1
+    accuracy.
+  validation: ''
+  score_meaning: Higher difficulty ratings indicate harder questions. Lower RMSE and MAE mean closer absolute estimates,
+    higher Spearman correlation means better ordering by difficulty, and exact-match and within-1 accuracy measure
+    the shares of predictions equal to or within one point of the target.
+  annotation_process: Reference labels come from official IRT parameters estimated from large-scale student performance.
+    The pipeline extracts the first valid integer from 1 to 10 using prompt-specific patterns, preserves the raw
+    response, and excludes responses still lacking a valid integer after manual spot checks.
+  results: ''
+  limitations: Compute and budget constraints limited open-weight runs, Claude prompt coverage and the country-cue
+    probe, while image-to-text conversion retained errors that affected performance.
+  sources:
+  - https://arxiv.org/abs/2602.06631
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_59618fedb8

@@ -29,6 +29,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3,453 questions (Tajik-FactQA 436, History 1,400, Literature 698, TajLib 919)
+card:
+  task: Select the correct answer from four options for each Tajik-language question on factual knowledge, history,
+    literature or linguistic competence.
+  items_built: Tajik-FactQA contains 436 questions taken from the Centralized University Entrance Examinations administered
+    to high-school graduates seeking university admission in Tajikistan, and TajLib also uses university entrance-exam
+    materials. The History set contains 1,400 questions derived from officially approved textbooks for grades 5-11,
+    and the Literature questions were also derived from approved textbooks.
+  example: ''
+  scoring: The selected answers are compared with the correct answers, and accuracy is calculated as the percentage
+    of questions answered correctly.
+  judge: Automatic comparison with the answer key.
+  scale: Correct or incorrect per question; accuracy reported as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly. Random guessing has an expected accuracy
+    of 25% on the four-option questions.
+  annotation_process: Model answers are scored automatically against the answer key.
+  results: ''
+  limitations: The authors state that these structured benchmarks do not guarantee reliability in open-ended settings.
+  sources:
+  - https://arxiv.org/abs/2605.27379
+  - https://huggingface.co/datasets/zehnlab/Tajik-FactQA-benchmark
+  - https://huggingface.co/datasets/zehnlab/tajik-history-grades-benchmark
+  - https://sorollm.tj
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: 425
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4aa51cb0a1]
   extracted: "2026-12-23"

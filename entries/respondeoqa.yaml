@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 7,800 question-answer pairs (about 1,150 textbook pairs in the repository files checked)
+card:
+  task: Answer a Latin or English question by selecting an option, giving a one-word answer, analyzing or rearranging
+    a line of poetry, or producing a translation that follows any stated constraints.
+  items_built: The authors extracted questions and answer keys using OCR, regular expressions and language models,
+    with manual review of all model-assisted cleanup and annotation. They split multipart questions into standalone
+    items, removed invalid or unsuitable questions, converted 317 Certamen questions to multiple choice, and added
+    Latin-instruction versions of 61 textbook scansion questions.
+  example: 'Which of the following Latin nouns does not belong because of gender: cor, agricola, senātus, pēs, leō'
+  scoring: Predicted option letters and normalized one-word answers are compared with the answer keys to calculate
+    accuracy; poetry-foot identification receives partial credit averaged within each item, while meter manipulation
+    is scored by whether the moved word occupies the correct position. Long-form translations are compared with
+    reference translations using BLEU and reported separately from overall accuracy.
+  judge: Automated comparison with answer keys and reference translations assigns the scores.
+  scale: Binary correctness for multiple choice, one-word answers and meter manipulation; mean per-item accuracy
+    for foot identification; BLEU for long-form translation.
+  validation: ''
+  score_meaning: Higher accuracy means more answers match the key, with partial credit for correctly identified
+    metrical feet and no credit for a moved word in the wrong position. Higher BLEU means greater overlap with the
+    reference translations.
+  annotation_process: Answers are scored automatically after one-word responses are lowercased and normalized for
+    punctuation, whitespace, J/V variants, macrons, accents and ligatures.
+  results: LLaMa3 achieved the highest overall accuracy excluding long-form translation at 71.92%, compared with
+    68.61% for o3-mini and 68.11% for QwQ. On multiple-choice questions alone, o3-mini led with 91.80%.
+  limitations: Questions may have appeared in model pretraining data, and sparse coverage of some combinations of
+    question type, content and language prevents robust evaluation in those categories.
+  sources:
+  - https://arxiv.org/abs/2604.20738
+  - https://github.com/slanglab/RespondeoQA
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_576fba87b6]
   extracted: '2026-12-23'

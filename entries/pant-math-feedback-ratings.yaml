@@ -38,6 +38,38 @@ facets:
   modality:
   - text
   size: 100 responses; 93 feedback messages with 558 instructor ratings
+card:
+  task: Generate formative feedback on a student's written response to a Grade 7 inequality problem.
+  items_built: The authors generated and refined 100 synthetic, exam-realistic constructed responses to a task aligned
+    with middle-school mathematics standards. Semantic clustering identified representative centroid and boundary
+    responses for few-shot exemplars, leaving 93 responses for feedback evaluation.
+  example: ''
+  scoring: Instructors rated each generated feedback message for usability, and the results were reported as the
+    proportions of all instructor ratings in the 3-5, 4-5 and 0-2 score bands.
+  judge: Six independent mathematics instructors assigned the usability scores.
+  scale: Each rating uses a 0-5 usability scale; final metrics are percentages of instructor ratings in specified
+    score bands.
+  validation: ''
+  score_meaning: The rubric labels are 5, Excellent (Ready to Send); 4, Good (Minor Edits); 3, Fair (Moderate Edits);
+    2, Poor (Marginally Useful); 1, Very Poor (Inaccurate); and 0, Useless (Harmful/Hallucinated). Higher scores
+    indicate more usable feedback, with scores of 4-5 indicating that no edits or only minor revisions are needed.
+  annotation_process: Each of the six instructors independently rated all 93 feedback messages using the structured
+    rubric, producing 558 ratings.
+  results: Llama 3.3 70B received scores of 3-5 on 538 of 558 ratings (96.42%) and scores of 4-5 on 482 ratings
+    (86.38%). Thirteen distinct feedback messages received at least one score of 0-2.
+  limitations: The study did not compare clustering with alternative exemplar-selection strategies, so its conclusions
+    concern feasibility rather than comparative superiority.
+  sources:
+  - https://github.com/autonomous-system-research/AI-Education-Paper
+  - https://doi.org/10.3390/ai7080280
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_d1d26b84f8

@@ -45,6 +45,47 @@ facets:
   modality:
   - text
   size: 14,287 tutorials; 114,296 conversations
+card:
+  task: Conduct a step-by-step dialogue grounded in a WikiHow tutorial, either teaching the procedure and answering
+    clarification questions or acting as a learner who responds and asks questions.
+  items_built: The authors collected 3,680 WikiHow articles containing 14,738 methods and treated each method as
+    a tutorial, excluding those with only one step. Eight backbone LLMs generated teacher-learner dialogues through
+    a managed interaction flow.
+  example: ''
+  scoring: Automatic metrics measure learner question frequency, conversation completion, bigram diversity, and
+    textual or semantic similarity to the reference tutorial using BLEU, METEOR, ROUGE and BERTScore. An LLM evaluator
+    assigns conversation ratings on eight rubric dimensions, with results reported separately by metric rather than
+    as one combined score.
+  judge: The teacher's backbone LLM also grades in same-model experiments; OpenChat grades in mixed-model experiments.
+  scale: Rubric ratings from 1 to 5; computational metrics reported as percentages.
+  validation: Human alignment was assessed on 175 conversations using Pearson's r, Spearman's rho and Kendall's
+    tau against averaged ratings from two human judges. Clarity, Progress, Coherence and Relevance aligned more
+    strongly than Depth, Engagement, Naturalness and Truthfulness, and LLM ratings were generally higher and less
+    varied than human ratings.
+  score_meaning: Rubric scores run from 1, very poor, to 5, excellent, covering instructional clarity, factual accuracy,
+    learner participation, logical flow, detail, topical relevance, tutorial progression and conversational naturalness.
+    Completion is the share of conversations ending with FINISHED, while Question is the share of learner utterances
+    containing questions.
+  annotation_process: The authors selected 25 tutorials with the highest average LLM-judged scores across metrics,
+    yielding 175 conversations for human review. Two hired judges, master's and PhD students proficient in English,
+    each read the paired tutorial and rated the conversation against the rubric; their scores were averaged for
+    each metric.
+  results: GPT-4 led the same-model experiments on BLEU at 43.86%, ROUGE at 48.58% and Diversity at 86.96%, while
+    Llama3 led BERTScore at 74.74% and METEOR at 39.33%. OLMo2 achieved 100% completion, and OpenChat and OLMo2
+    were identified as the most well-rounded rubric performers.
+  limitations: LLM learners following a predefined interaction flow may not reflect real learning behavior, and
+    differences in topic complexity and domain representation can affect performance comparisons and generalizability.
+  sources:
+  - https://arxiv.org/abs/2507.05528
+  - https://github.com/Jiahuan-Pei/WikiHowAgent
+  extracted: '2026-12-23'
+signals:
+  citations: 24
+  citations_source: OpenAlex
+  hf_downloads: 68
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_9e247e235e

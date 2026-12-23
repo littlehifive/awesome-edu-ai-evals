@@ -40,6 +40,31 @@ facets:
   modality:
   - text
   size: 3,278 QA pairs (1,061 science, 2,217 social studies)
+card:
+  task: Answer Korean elementary school science and social studies questions for grades 3 to 6.
+  items_built: The test set contains 3,278 question-answer pairs taken from teachers' guides for elementary science
+    and social studies.
+  example: ''
+  scoring: Accuracy is evaluated on a 20% sample of the seed test data, and the GPT-4 ratings are averaged.
+  judge: GPT-4 assigns the scores.
+  scale: Ratings from 1 to 5; mean rating.
+  validation: ''
+  score_meaning: ''
+  annotation_process: GPT-4 scoring is repeated five times.
+  results: Llama2 13B performed best, followed by Polyglot 12.8B. Llama3 8B achieved approximately 93.08% of Llama2
+    13B's performance and 98.63% of Polyglot 12.8B's performance.
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/JosephLee/science_textbook_elementary_kor_seed
+  - https://doi.org/10.18421/tem134-14
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: 50
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7ec65ea5c9

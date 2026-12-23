@@ -28,6 +28,37 @@ facets:
   rated_responses: true
   modality: [text]
   size: 3 binary criteria; 12 scenarios (4 each for checking a source, considering another explanation, identifying missing evidence)
+card:
+  task: Write the tutor's first follow-up question to a middle-school student's statement containing a flawed conclusion.
+  items_built: The kit contains 12 fictional scenarios written for this public exercise, with four cases each on
+    checking a source, considering another explanation, and identifying missing evidence.
+  example: '"The plants by the window grew taller, so sunlight must be the reason."'
+  scoring: 'Each reply receives one point for each independently satisfied criterion: Relevant, Reasoning and Grounded.
+    Results report how many replies earn each point and how many earn all three.'
+  judge: AI-assisted rubric judgments were reviewed and approved by Ursula Spencer.
+  scale: 0-3 points per reply; counts and proportions earning each criterion and all three.
+  validation: ''
+  score_meaning: Relevant earns credit for targeting the specific reasoning gap rather than repeating the conclusion
+    or asking a generic follow-up; Reasoning earns credit for requesting an observation, explanation, comparison
+    or justification rather than a yes-or-no restatement. Grounded earns credit for preserving stated facts and
+    treating unproven causes as possibilities, so 3/3 means the reply meets all three requirements.
+  annotation_process: Each scenario was run once, and each generated reply has one complete rating with a scoring
+    rationale. Ursula Spencer reviewed and approved the AI-assisted judgments.
+  results: Qwen2.5-1.5B-Instruct met all three criteria on 3 of 12 replies. It earned Relevant credit on 4/12, Reasoning
+    credit on 11/12 and Grounded credit on 9/12.
+  limitations: The results describe generated questions rather than student learning, which would require a separate
+    study.
+  sources:
+  - https://github.com/dopenerds/thinko-eval
+  - https://dopenerds.github.io/thinko-eval/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_73e9380dee]
   extracted: '2026-12-23'

@@ -24,6 +24,40 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 4 error types; applied to 300 feedback instances on 150 drawings
+card:
+  task: Generate textual feedback on a middle school student's drawing of a kinetic molecular theory phenomenon.
+  items_built: The study reused 150 middle school students' drawings from an earlier kinetic molecular theory curriculum
+    study, covering red dye diffusion, balloon expansion and contraction, heating a solid, water condensation, and
+    boiling water. Each drawing was pre-classified into one of three competence levels.
+  example: ''
+  scoring: Researchers compare feedback claims with the student's drawing and mark the presence of each grounding
+    error type; any marked type makes the feedback flawed. Reported measures include the percentage of flawed feedback
+    with Wilson 95% confidence intervals and the mean number of coded error types per feedback.
+  judge: Researchers assign the grounding-error codes.
+  scale: Four binary error codes, each scored 0 or 1; percentage with any flaw and mean coded errors per feedback.
+  validation: Two researchers independently coded a subset of 15 drawings, achieving Cohen's kappa of .83 and 94%
+    agreement.
+  score_meaning: 'A code of 0 means the error type is absent, and 1 means it is present: object, attribute, and
+    relation mismatches contradict the drawing, while false absence treats an already depicted element as missing
+    or requests its addition. Higher flaw percentages and mean error counts indicate worse grounding, and multiple
+    error types can occur in one response.'
+  annotation_process: All 300 feedback instances generated across the two workflows were coded. The independently
+    double-coded subset contained three drawings per modeling task, representing 10% of the drawings.
+  results: GPT-5.1 produced flawed feedback for 33.3% of drawings with the inventory-list-first workflow (50/150),
+    compared with 49.3% with direct feedback generation (74/150). Across both workflows, 41.3% of outputs contained
+    at least one grounding error (124/300).
+  limitations: The proposed technical causes of modal decoupling are plausible explanations rather than directly
+    verified causal mechanisms.
+  sources:
+  - https://arxiv.org/abs/2604.26957
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d6e9546aca]
   extracted: '2026-12-23'

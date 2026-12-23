@@ -40,6 +40,42 @@ facets:
   - text
   - image
   size: 200 problems (function 34, plane geometry 34, analytic geometry 33, solid geometry 33, probability 33, calculus 33; 68 easy, 66 medium, 66 hard)
+card:
+  task: Generate executable Manim code that renders a step-by-step video explaining the solution to a given mathematics
+    problem.
+  items_built: The 200 problems were developed from seed questions using agents that set variation targets, generate
+    candidates, and check grammar, duplication, difficulty, and knowledge-point constraints. A dedicated model and
+    human reviewers evaluated candidates, and solution processes were verified against expert-annotated ground truth.
+  example: The linear function y = ax + b is perpendicular to the line y = 3x − 1, and their intersection point
+    is (1, 2). Please solve for the values of a and b.
+  scoring: Step Execution Rate combines human-rated pipeline stages with retry penalties and dependency constraints,
+    while Internal Hallucination Resistance measures dependency correctness; these contribute to Logical Pass Rate.
+    The final score is a weighted aggregation of Logical Pass Rate, Feedback Effectiveness for code and visual corrections,
+    and Aesthetic Score from binary visual indicators.
+  judge: Human annotators and vision-language models assess outputs, alongside code-execution checks.
+  scale: Normalized component scores and binary correctness and visual indicators; a weighted Overall score.
+  validation: ''
+  score_meaning: Higher scores indicate more successful execution, correct reasoning dependencies, effective error
+    correction, and better visual presentation. Retries reduce execution credit, and a completely incorrect dependency
+    removes its positive contribution to hallucination resistance.
+  annotation_process: Evaluation records intermediate solutions, code drafts, debugging attempts, and visual critiques
+    before human annotators and vision-language models assess the resulting videos for clarity, visual appeal, and
+    explanatory effectiveness. Visual feedback uses extracted video keyframes to check overlapping content, font
+    consistency, and layout.
+  results: ''
+  limitations: The benchmark is limited to mathematics problem-solving videos rather than videos across a variety
+    of disciplines.
+  sources:
+  - https://aclanthology.org/2025.findings-emnlp.889/
+  - https://github.com/UchihaIchigo/VisualEDU
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ff796128ec

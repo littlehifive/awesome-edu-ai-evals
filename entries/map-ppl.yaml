@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3,043 instances (305 test) from 1,730 question groups and 2,738 learner profiles
+card:
+  task: Generate a personalized programming tutoring plan in strict JSON from a learner's question and profile,
+    specifying agents, subtasks, executable steps, tool assignments and prerequisite dependencies.
+  items_built: The authors collected Stack Overflow duplicate-question groups, learner profiles and accepted or
+    strongly upvoted answers, removing one-line lookups, weak answers and profiles without concrete personalization
+    signals. Claude Sonnet 4.6 generated 3,043 plans from 1,730 question groups and 2,738 profiles using answers
+    as correctness references; retained plans passed schema, acyclic-dependency and execution-effectiveness checks.
+  example: '"How do I build a REST client in Java without external libraries?" Profile: "Java Developer".'
+  scoring: Static evaluation combines rule-based structural checks, dependency-graph similarity to the reference
+    plan, LLM ratings of profile fit and pedagogy, and comparisons after changing learner profiles. Execution evaluation
+    measures trace compactness, transcript-based pedagogical quality, final-code correctness and profile-conditioned
+    pairwise preferences between planners.
+  judge: Deterministic checks and LLM judges assign scores; GPT-5.4, Claude Opus 4.6 and Gemini 3.1 Pro judge pairwise
+    satisfaction.
+  scale: Retry and repair rates; tool-binding and graph-similarity scores; personalization and pedagogy scores;
+    execution compactness and pedagogy scores; problem-solve and win/tie/loss percentages.
+  validation: ''
+  score_meaning: Lower retry and residual repair rates mean fewer attempts or repairs are needed to obtain executable
+    plans; higher values on the other reported metrics indicate better performance. Pairwise satisfaction percentages
+    show how often a planner's executed tutoring trace wins, ties or loses against another planner's trace for the
+    same question and learner profile.
+  annotation_process: All planners use the same CrewAI execution setup, with GPT-4o agents carrying out the planned
+    roles and GPT-4o-mini acting as a profile-conditioned learner. The three satisfaction judges compare executed
+    interaction traces over the 305 held-out test instances.
+  results: ''
+  limitations: Learner profiles remain fixed, evaluation uses simulated rather than live learners, transfer beyond
+    programming remains untested, and generated plans can make incorrect assumptions about prior knowledge or amplify
+    stereotypes in profiles.
+  sources:
+  - https://arxiv.org/abs/2606.18633
+  - https://github.com/preke/PersonalPlan
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bfd8c4944d]
   extracted: 2026-12-23

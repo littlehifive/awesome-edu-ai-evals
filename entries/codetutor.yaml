@@ -24,6 +24,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 33 problems, 374 tests, 97 buggy solutions, 54 hint situations
+card:
+  task: Give a hint that helps a simulated student fix a buggy Python solution without revealing code or the solution.
+  items_built: Claude wrote the buggy files, course notes and three levels of teacher hints for problems spanning
+    eight CS1 modules from variables to recursion. A validator checks that each reference solution passes all tests,
+    each starter solution fails, and every known-wrong solution fails at least one test.
+  example: ''
+  scoring: The tutoring evaluation compares the simulated student's fix rate with each hint against its fix rate
+    without a hint, and checks hints for code blocks, code statements and solution lines. A separate code-generation
+    evaluation runs generated solutions through the automatic grader and reports pass@k.
+  judge: An automatic test grader scores solutions, and an automated guardrail checks hints for code and solution
+    lines.
+  scale: Fix rate and change from the no-hint baseline; guardrail blocking rate; code-generation pass@k.
+  validation: ''
+  score_meaning: A positive change in fix rate means the simulated student fixes more solutions with the hint than
+    without it; +0.09 means nine percentage points more fixes. Guardrail blocking rates measure how often hints
+    are rejected for containing code or solution lines.
+  annotation_process: The offline tutoring evaluation uses 54 situations, six conditions and five simulated-student
+    answers per condition. Qwen2.5-Coder 1.5B is the simulated student, and its generated solutions are scored automatically.
+  results: The Qwen2.5-Coder 7B tutor's first hint increased fix rate by 0.04, with an interval of −0.02 to +0.11,
+    while the teacher first hint increased it by 0.09, with an interval of +0.03 to +0.15. In the separate code-generation
+    evaluation, Qwen2.5-Coder 7B in 4-bit form achieved pass@1 of 0.945 [0.867, 1.000] across 330 answers.
+  limitations: The tutoring evaluation uses a 1.5B simulated student rather than real students, and the tutor's
+    fix-rate interval includes zero, so its hints were not shown to help.
+  sources:
+  - https://github.com/najeeb101/codetutor
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_52bfe25472]
   extracted: 2026-12-23

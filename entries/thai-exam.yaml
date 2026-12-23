@@ -44,6 +44,34 @@ facets:
   modality:
   - text
   size: 490 in-scope questions in v1.0 (ONET 167, TGAT 70, TPAT-1 121, A-Level 132), plus 100 IC licensing questions (590 in all)
+card:
+  task: Select the correct answer to each multiple-choice question from a Thai school-leaving or university-entrance
+    exam.
+  items_built: The Typhoon team curated 167 O-NET questions, 70 TGAT questions, 121 TPAT-1 questions and 132 A-Level
+    questions in version 1.0, following improvements and error fixes to the initial release. The original O-NET
+    questions were extracted from the official 2021 example exam.
+  example: ''
+  scoring: Selected answers are compared with the answer keys, and accuracy is reported separately for each exam.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; accuracy from 0 to 1 for each exam.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of questions answered correctly; 0.70 means 70% correct.
+  annotation_process: Answers are checked automatically against the answer keys.
+  results: On the initial release, GPT-4-0613 led the school-exam subsets with accuracies of 0.531 on O-NET, 0.767
+    on TGAT, 0.491 on TPAT-1 and 0.564 on A-Level. Reported average human accuracies were 0.318 on O-NET, 0.472
+    on TGAT and 0.406 on TPAT-1.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2312.13951
+  - https://huggingface.co/datasets/typhoon-ai/thai_exam
+  extracted: '2026-12-23'
+signals:
+  citations: 114
+  citations_source: OpenAlex
+  hf_downloads: 1531
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2dad34a0e4

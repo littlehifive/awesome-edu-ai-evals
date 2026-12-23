@@ -24,6 +24,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 11 questions, 318 student responses, each double-annotated
+card:
+  task: Mark correct, incorrect and irrelevant words in a student's biology answer against a gold answer, and identify
+    information in the gold answer that the student omitted.
+  items_built: Students wrote free responses before seeing the multiple-choice options, and only responses from
+    students who subsequently selected an incorrect option were retained. Gold answers were constructed from the
+    correct options, explanations and solutions, then reviewed and approved by biology experts.
+  example: Fiber is not really a nutrient, because it passes through our body undigested. Why can't fiber be digested
+    and why is it important to our diet?
+  scoring: 'Predicted word labels are compared with expert annotations to calculate precision, recall, F1 and accuracy
+    under three settings: separate correct, incorrect and irrelevant labels; incorrect versus correct or irrelevant;
+    and incorrect or irrelevant versus correct. The framework describes an overall weighted average of category
+    F1 scores and emphasizes F1 over accuracy because class frequencies differ across settings.'
+  judge: Automatic comparison with reference annotations produced by six subject matter experts with graduate-level
+    biology education.
+  scale: Word-level categorical labels; precision, recall, F1 and accuracy on a 0 to 1 scale.
+  validation: ''
+  score_meaning: Higher F1 means closer agreement with expert word markings, balancing precision and recall. Separate
+    response grades mean incorrect (0), partially correct (0.5) and correct (1).
+  annotation_process: Two experts annotated each question's responses, and both versions were retained. Before annotation,
+    experts received detailed instructions and practiced on three questions with six student responses; supervisors
+    reviewed their markings against expert-created gold answers and provided feedback on discrepancies. Experts
+    were instructed to mark phrases rather than whole sentences, mark omissions in the gold answer, and assign a
+    response grade.
+  results: 'RoBERTa-large achieved the highest F1 in all three settings: 0.423 for separate labels, 0.563 for identifying
+    incorrect content, and 0.762 for identifying incorrect or irrelevant content.'
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2404.14301
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bccf325232]
   extracted: 2026-12-23

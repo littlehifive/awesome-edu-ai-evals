@@ -83,6 +83,41 @@ facets:
   modality:
   - text
   size: 505,807 CEFR-labeled texts (test split 4,465)
+card:
+  task: Predict one of six CEFR levels, A1 through C2, for a given text in any of the 13 supported languages.
+  items_built: The authors standardized existing human-written corpora into JSON, retaining texts whose CEFR labels
+    were produced or validated by domain experts, such as language teachers or proficiency researchers. They removed
+    11,316 duplicate or invalid-label instances before creating splits of 435,919 training, 54,107 development and
+    4,465 test items, with a test cap of 200 items per language and granularity level.
+  example: ''
+  scoring: Predicted CEFR labels are compared automatically with the human reference labels using weighted F1 on
+    the test split. The metric combines class-level F1 scores weighted by class frequency to account for unequal
+    CEFR-level distributions.
+  judge: Automatic comparison with the expert-produced or expert-validated CEFR reference labels assigns the scores.
+  scale: Six labels, A1, A2, B1, B2, C1 and C2; final performance is weighted F1.
+  validation: ''
+  score_meaning: The CEFR labels denote increasing language competency from A1 to C2. Higher weighted F1 means closer
+    agreement with the reference labels, with more frequent classes contributing more to the reported score.
+  annotation_process: The benchmark retains the human labels from its component corpora, and model predictions are
+    compared with these labels automatically.
+  results: Fine-tuned XLM-R was the top performer, with weighted F1 of approximately 62.8%. Gemma 3 achieved the
+    best prompting result at 43.2%.
+  limitations: The authors identify uneven data distributions across languages, dependence on publicly released
+    corpora for expansion, coverage limited to reading and writing texts, and missing annotator and agreement information
+    for nearly half the component corpora.
+  sources:
+  - https://arxiv.org/abs/2506.01419
+  - https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en
+  - https://huggingface.co/datasets/UniversalCEFR/elg_cefr_en
+  - https://universalcefr.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 43
+  citations_source: OpenAlex
+  hf_downloads: 4177
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a3bf20cadb

@@ -28,6 +28,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,986 pairs (2,686 train, 300 test)
+card:
+  task: Rewrite a passage from a Chinese literary classic for children, preserving the core story while making the
+    language accessible, the characters clear and the narration concise.
+  items_built: The authors manually divided chapters from widely recognized original and children's editions of
+    Journey to the West, Romance of the Three Kingdoms, Water Margin and Dream of the Red Chamber into fragments,
+    generally spanning several paragraphs, and matched corresponding fragments. They split the pairs into 2,686
+    training samples and 300 test samples.
+  example: 次日，曹操佩着宝剑，来至相府，问："丞相何在？"从人云："在小阁中。"操径入。见董卓坐在床上，吕布侍立于侧。卓曰："孟德来何迟？"操曰："马羸行迟耳。"...
+  scoring: BLEU-1 and BLEU-2 measure word overlap with the published children's adaptation, while BERTScore measures
+    semantic similarity through precision, recall and F1; RedCN separately scores the generated text's readability.
+    Human evaluation reports scores for fluency, content preservation, character clarity and narrative efficiency.
+  judge: Automatic metrics and five volunteers with good educational backgrounds in Chinese assign the scores.
+  scale: Human ratings from 0 to 2 on four criteria; BLEU-1, BLEU-2, BERTScore precision, recall and F1, and RedCN.
+  validation: The authors checked human evaluation using standard deviations; InstructChild's values were 0.19 for
+    fluency, 0.17 for content preservation, 0.21 for character clarity and 0.14 for narrative efficiency.
+  score_meaning: Higher human ratings indicate more grammatical and fluent text, better preservation of the core
+    storyline and narrative coherence, clearer character descriptions, and more concise narration with fewer redundant
+    plots. Higher automatic scores indicate closer lexical or semantic similarity to the reference adaptation, or
+    better alignment with the children's reading level measured by RedCN.
+  annotation_process: The authors randomly selected 200 test samples for human evaluation of GPT-4o, StoryTrans,
+    GLM4-9B and InstructChild. The volunteers assessed the generated adaptations on all four criteria.
+  results: InstructChild achieved the highest BLEU-1 (22.93), BLEU-2 (13.09), BERTScore F1 (70.21) and RedCN (73.12).
+    It also led human ratings for character clarity (1.83) and narrative efficiency (1.78), while GPT-4o led fluency
+    (1.95) and content preservation (1.85).
+  limitations: The authors note that lookahead decoding adds substantial computational cost, input-length limits
+    restrict the task to paragraph fragments rather than full chapters, and simplifying character relationships
+    can obscure key details.
+  sources:
+  - https://arxiv.org/abs/2502.01090
+  - https://github.com/Gary-code/Classic4Children
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8317e6c689]
   extracted: '2026-12-23'

@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 50 story plots, 6 target levels
+card:
+  task: Write an English short story of around three to five paragraphs that follows a given plot summary and matches
+    a specified CEFR level from A1 to C2.
+  items_built: The authors randomly selected 50 plot summaries from TinyStories, an AI-generated collection of English
+    short stories with plot summaries. Each evaluation prompt pairs a plot with a uniformly random target CEFR level.
+  example: ''
+  scoring: An automatic CEFR scorer measures how far each story is from its target level, and GPT-4 rates its fluency
+    and consistency with the plot; these scores are averaged across stories. Generation cost is estimated in floating-point
+    operations from token counts and model parameter counts.
+  judge: A regression-based CEFR scorer trained on human-labeled English texts assigns proficiency scores, and GPT-4
+    assigns quality ratings.
+  scale: CEFR levels encoded as 1 to 6; average ControlError; fluency and consistency each rated 1 to 10; estimated
+    generation FLOPs.
+  validation: The CEFR scorer achieved R² = 0.8 on a held-out test set. In the human study, the expected squared
+    difference between two random evaluators was about 0.2 for consistency and 0.87 for language quality; human
+    difficulty comparisons increasingly agreed with the CEFR scorer as the predicted gap between stories grew.
+  score_meaning: Lower ControlError means closer agreement with the target proficiency, with 1 corresponding to
+    A1 and 6 to C2. Higher quality ratings mean more fluent English and closer adherence to the plot, while lower
+    cost means less estimated computation.
+  annotation_process: Stories are scored automatically for CEFR proficiency and submitted with their plot summaries
+    to GPT-4 for quality grading. For a separate blind human check, 13 volunteers recruited from peers and colleagues
+    rated GPT4(b) and CALM stories for consistency and language quality on 1-to-5 scales, then compared pairs of
+    CALM stories for English difficulty.
+  results: CALM combined with top-k sampling outperformed all tested GPT-4 prompting strategies on the cost versus
+    ControlError trade-off. Human evaluators rated both CALM and GPT4(b) generations at approximately 4.7 out of
+    5 for quality.
+  limitations: The authors identify ambiguous CEFR boundaries, difficulty separating fluency from complexity, reproducibility
+    risks from closed models, a focus on English, and biases in AI-generated story data.
+  sources:
+  - https://arxiv.org/abs/2406.03030
+  - https://github.com/malik-ali/tarzan2tolkien
+  extracted: '2026-12-23'
+signals:
+  citations: 45
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_542b7fc26a]
   extracted: '2026-12-23'

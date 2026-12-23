@@ -30,6 +30,47 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 117 long-form videos and 339 sub-clips (456 units)
+card:
+  task: Write executable Manim code that renders a tutorial video teaching a given learning topic.
+  items_built: The authors filtered non-instructional material from the 3Blue1Brown YouTube corpus, retaining 117
+    videos across 13 subjects, and used author-provided timestamps to create 339 sub-clips, yielding 456 units.
+    An LLM extracted learning topics averaging 6.3 words from titles, descriptions and metadata, with each concept
+    linked to a Manim reference video.
+  example: '"Hanoi Problem"'
+  scoring: A vision-language model rates each video on five quality dimensions, whose mean gives the aesthetics
+    score. TeachQuiz compares quiz answers with ground-truth answers and subtracts accuracy after prompted unlearning
+    from accuracy after watching the video; efficiency is reported as average code generation time and token use
+    per topic.
+  judge: Gemini-2.5 Pro assigns aesthetic ratings, and a vision-language student model answers the TeachQuiz questions.
+  scale: Five 100-point quality ratings and their mean; TeachQuiz accuracy gain; minutes and thousands of tokens
+    per topic.
+  validation: A human study found the same overall trends as the automated scores, but participants penalized layout
+    errors more strongly. Human-study aesthetics and quiz scores correlated at r = 0.971, p = 0.0059.
+  score_meaning: Higher quality ratings indicate clearer layout, greater engagement, more coherent sequencing, more
+    consistent styling, and more correct and detailed content. Higher TeachQuiz scores indicate greater knowledge
+    recovery attributable to watching the video, while lower time and token use indicate greater efficiency.
+  annotation_process: The human study used five groups, each with six middle school students and two undergraduate
+    volunteers. Each participant watched one video type across 20 learning topics and answered five quiz questions
+    per topic; participants also provided quality ratings, completion willingness and preferences. Responses were
+    anonymized, and participants unanimously agreed to the 20-video cap to limit fatigue.
+  results: Code2Video with Claude Opus 4.1 achieved the highest generated-video scores, with 87.9 for mean aesthetics
+    and 86.0 for TeachQuiz, compared with 99.7 and 97.1 for human-made 3Blue1Brown videos. In the human study, its
+    quiz score was 80.3, compared with 78.8 for the human-made videos.
+  limitations: The authors identify remaining weaknesses in attractiveness and visual consistency, note that video-model
+    judges miss brief layout errors, and report that longer videos reduce human engagement.
+  sources:
+  - https://arxiv.org/abs/2510.01174
+  - https://huggingface.co/datasets/YanzheChen/MMMC
+  - https://github.com/showlab/Code2Video
+  - https://showlab.github.io/Code2Video/
+  extracted: '2026-12-23'
+signals:
+  citations: 64
+  citations_source: OpenAlex
+  hf_downloads: 3262
+  github_stars: 2617
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ef3c0a2fb9]
   extracted: 2026-12-23

@@ -25,6 +25,46 @@ facets:
   rated_responses: true
   modality: [text]
   size: 200 labelled feedback responses (16 dimensions); 1,000 synthetic submissions for tutor benchmarking
+card:
+  task: Assign feedback-quality labels to a tutor's response using the assignment description, student submission
+    and a 16-dimension rubric.
+  items_built: Using 1,000 real submissions and assignment materials from 155 assignments in 59 university computer
+    science courses, o4-mini generated synthetic counterparts by imitating their themes, writing styles, detail
+    and correctness. The researchers randomly selected 200 synthetic submissions covering 85 assignments in 43 courses,
+    and eight commercial LLMs each generated feedback for 25 submissions.
+  example: '"Your introduction is okay, but make it stronger to add depth."'
+  scoring: The evaluator's predicted labels are compared with human reference labels using accuracy and F1, reported
+    overall and separately for content, effectiveness and hallucinations. The dataset was split into training and
+    test sets with feedback from each tutor model evenly distributed between them.
+  judge: Reference labels come from three researchers with experience studying LLM-generated educational feedback
+    and feedback effectiveness.
+  scale: Content labels use a three-point scale; effectiveness and hallucination labels are binary; evaluator performance
+    is reported as accuracy and F1.
+  validation: The three coders achieved Fleiss' kappa of 0.77 on 16 feedback instances in an inter-rater reliability
+    test.
+  score_meaning: For alignment with goals, 0 means no reference to assignment goals, 1 means partial and vague references,
+    and 2 means clear references in most comments; binary labels indicate whether an effectiveness component or
+    hallucination type is present. Higher accuracy and F1 mean closer agreement with human labels, rather than better
+    quality of the feedback being evaluated.
+  annotation_process: The coders first discussed and agreed on a detailed rubric, then all labelled two feedback
+    instances from each of the eight tutor models for calibration. The remaining feedback from each tutor model
+    was evenly allocated among the coders, who used hallucination labels and explanations from o3 and o3-pro as
+    references throughout annotation. Coders supplied explanations for difficult decisions, producing 45 instances
+    with explanations.
+  results: GPT-4.1 fine-tuned on plain-labelled instances achieved the best overall performance, with 79.8% accuracy
+    and 79.4% F1. Human coders averaged 78.3% accuracy and 82.6% F1 in the inter-rater test.
+  limitations: The authors identify live educational deployment and student studies as necessary next steps to measure
+    effects on learning outcomes, engagement and trust.
+  sources:
+  - https://arxiv.org/abs/2508.05952
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6635c8e3a8]
   extracted: '2026-12-23'

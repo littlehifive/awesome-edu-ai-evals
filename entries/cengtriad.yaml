@@ -24,6 +24,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: four configurations of 80, 500, 2,000 and 9,998 questions
+card:
+  task: Answer a four-option cybersecurity question as a learner, or provide a constrained Socratic hint that helps
+    a learner revise an incorrect answer without revealing the solution.
+  items_built: Four configurations were constructed independently, retaining 80, 500, 2,000 and 9,998 items covering
+    25, 40, 54 and 61 eligible courses, respectively. Construction followed source and curriculum planning, cybersecurity
+    concept alignment, autonomous-system scenario assignment, assessment generation, and validation and repair.
+  example: ''
+  scoring: Learner answers are compared with the solution keys to calculate accuracy before and after self-reflection
+    or tutoring. Corrections associated with answer-revealing hints are excluded from clean post-intervention metrics,
+    and tutor performance is measured by leakage-free post-intervention accuracy and its percentage-point gain over
+    baseline.
+  judge: Solution keys determine correctness; deterministic lexical checks, exploratory JEV semantic review and
+    human review screen hints for answer leakage.
+  scale: Correct or incorrect per answer; accuracy, leakage-free post-intervention accuracy and absolute percentage-point
+    gain.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly, while a positive absolute gain means an
+    improvement over the no-tutor baseline. Leakage-free gains count corrections only when the hint passes the answer-revelation
+    screening.
+  annotation_process: Each learner's initial answer is frozen and reused across the no-tutor, self-reflection and
+    external-tutoring conditions, with the answer key withheld from the learner. Hint screening routes uncertain
+    cases to human review. Tutors are selected on a selection subset and confirmed on held-out errors.
+  results: On CENGTriad-2000, the selected tutor Claude-fable-5.1 yielded 98.60% clean post-intervention accuracy,
+    a gain of 4.35 percentage points. On CENGTriad-80, selected external tutors improved every learner's leakage-free
+    accuracy, with gains of 2.50 to 17.50 percentage points.
+  limitations: Independent reproduction requires the exact corpus, prompts, model configurations and review procedures.
+  sources:
+  - https://github.com/maferrag/CENGTriad
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2ae3fa8233]
   extracted: 2026-12-23

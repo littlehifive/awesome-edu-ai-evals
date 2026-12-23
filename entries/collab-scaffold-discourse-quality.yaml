@@ -26,6 +26,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 quality dimensions; 10 tasks with 5 scoring criteria each (one printed)
+card:
+  task: Generate a teacher or student utterance in a simulated collaborative discussion of a classical Chinese poem.
+  items_built: The researchers developed the framework by adapting published LLM evaluation measures to simulated
+    collaborative learning. They applied it to ten poetry appreciation tasks, each containing a poem, a collaborative
+    task and five LLM-generated scoring criteria reviewed and revised by course instructors.
+  example: ''
+  scoring: Each utterance receives independent binary codes on the quality dimensions, with diversity excluded for
+    teacher utterances. Counts for each dimension are accumulated across the utterances for each experimental condition
+    and compared between conditions.
+  judge: GPT-4o assigns the automated codes, with coding and review by two researchers.
+  scale: Independent 0/1 codes per dimension; dimension-level counts and percentages.
+  validation: Two researchers achieved a kappa of 0.75 on the quality-coding sample; agreement between their consensus
+    codes and the LLM codes was 0.80.
+  score_meaning: Fluency concerns grammatical accuracy and natural expression; repetitiveness concerns similarity
+    to earlier utterances; contradiction concerns conflicting viewpoints; relevance concerns alignment with the
+    task; diversity concerns novel viewpoints and breadth of knowledge. More fluency, relevance and diversity indicate
+    better discourse quality, while more repetitiveness and contradiction indicate poorer quality.
+  annotation_process: Two researchers manually coded a randomly selected 20% sample containing 100 student utterances
+    and 25 teacher utterances, then reached consensus. GPT-4o recoded that sample for adjustment and verification
+    before coding the remaining data, followed by manual review. Its coding prompt included category definitions,
+    judgment standards, boundary conditions, examples and edge cases, and required an explanation for each decision.
+  results: GPT-4o student agents using "Deep Think before Speak" produced less repetitive and more diverse discourse
+    than those using "Direct Speak," with adjusted p-values of .012 and .016, respectively.
+  limitations: Further work is needed to establish how findings from the simulations can guide teaching and learning
+    with human participants.
+  sources:
+  - https://arxiv.org/abs/2604.11161
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_292c210df4]
   extracted: 2026-12-23

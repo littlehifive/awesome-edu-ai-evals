@@ -36,6 +36,43 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 871 questions (436 with images)
+card:
+  task: Answer each art-history question using its text and any accompanying artwork image, selecting options, judging
+    statements, placing words, filling blanks or identifying incorrect words as required.
+  items_built: Professional educators wrote the 668 Italian questions across 57 MyZanichelli exercises on Renaissance
+    painting, and 203 English questions were parsed from released College Board AP Art History examinations from
+    2013-2024. Google Gemini 3 Flash and Anthropic Claude Sonnet 4.5 independently extracted the Italian question-and-answer
+    records, with discrepancies manually reviewed over two extraction rounds.
+  example: ''
+  scoring: Answers are compared automatically with the answer key using exact match for single-choice items, set
+    F1 for multi-select and error-identification items, and the proportion of correct statements, placements or
+    blanks for the other formats. The primary aggregate is the macro-average across all seven formats, giving each
+    format equal weight; single-choice exact-match accuracy is also reported separately.
+  judge: An automated evaluator compares model answers with the source answer keys.
+  scale: Per-item scores from 0 to 1; seven-format macro-average and single-choice exact-match accuracy reported
+    as percentages.
+  validation: Classical Test Theory analysis found a mean item discrimination of 0.514, with 82.3% of items classified
+    as good discriminators; discrimination was computed for 831 items with nonzero variance.
+  score_meaning: A score of 1 means a fully correct answer, while partial scores reflect correct components or set
+    overlap and 0 means no credit under the format's metric. Higher macro-average scores indicate better performance
+    with equal weight given to each format, rather than the percentage of all questions answered correctly.
+  annotation_process: Outputs are scored automatically against the answer key, using normalized exact string matching
+    for closed completion and fuzzy string comparison with case and accent normalization for open completion.
+  results: Gemini 3.1 Pro Preview led the answer-only evaluation with an 82.8% macro-average across the seven formats.
+    Gemini 3.5 Flash had the highest single-choice accuracy at 96.5%.
+  limitations: The authors note that language and format cannot be separated for non-multiple-choice questions because
+    all are in Italian, and that low-to-medium-resolution images can limit fine-grained visual discrimination.
+  sources:
+  - https://arxiv.org/abs/2607.02007
+  - https://github.com/llm-art/EduArt
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d31fd5e166]
   extracted: 2026-12-23

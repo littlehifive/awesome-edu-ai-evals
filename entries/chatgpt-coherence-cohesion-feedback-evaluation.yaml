@@ -44,6 +44,46 @@ facets:
   modality:
   - text
   size: 50 grade 12 ELLIPSE essays with GPT-4 feedback
+card:
+  task: Assign an English learner's essay a coherence/cohesion score using the ELLIPSE rubric and write feedback
+    on its strengths and problems.
+  items_built: The authors extended an existing feedback typology to evaluate coherence/cohesion feedback and applied
+    it to 50 grade-12 argumentative essays from the 6,500-essay ELLIPSE corpus. They selected two essays scored
+    1, three scored 5, and 15 randomly selected essays at each of scores 2, 3 and 4, excluding half-point scores.
+  example: '"Grade the coherence/cohesion of the essay and generate feedback based on the rubrics. A score of 5
+    represents the highest level of proficiency. Feedback should be within 100 words."'
+  scoring: Feedback sentences are classified by function and assessed qualitatively for type-specific accuracy and
+    usefulness, including specificity and clarity; sentence-type frequencies are reported as percentages. Separately,
+    generated essay scores are compared with human cohesion scores using exact agreement, adjacent agreement, quadratic
+    weighted kappa and Pearson correlation.
+  judge: The authors assess feedback quality, including two writing experts with extensive ELL teaching experience;
+    ELLIPSE expert raters provide the reference essay scores.
+  scale: Qualitative sentence-level accuracy and usefulness judgments; essay scores from 1 to 5 in 0.5-point increments,
+    compared through agreement and correlation.
+  validation: ''
+  score_meaning: Useful feedback gives essay-specific information that helps students decide how to revise, with
+    specificity and clarity as criteria. The separate essay scale runs from 1 for the lowest proficiency to 5 for
+    the highest; higher agreement and correlation indicate closer alignment with expert essay scores, not necessarily
+    better feedback.
+  annotation_process: Feedback was segmented into sentences, and the first author annotated each sentence's function.
+    For the holistic evaluation, two authors read the essays and wrote their own feedback using the ELLIPSE rubric
+    and a five-paragraph essay model; the expert feedback presented in the examples reflected their consensus.
+  results: 'The highest agreement in the reported table was GPT-4 with the personalized prompt and sample essays:
+    0.82 quadratic weighted kappa, 0.86 Pearson correlation, 63% exact agreement and 100% adjacent agreement. Feedback
+    was largely abstract and generic, although every quotation checked in the explicit examples came from the corresponding
+    essay, yielding zero quotation hallucinations.'
+  limitations: The authors limit their conclusions to ChatGPT without task-specific training, the prompts tested,
+    a small essay set and a single set of sample essays.
+  sources:
+  - https://arxiv.org/abs/2310.06505
+  extracted: '2026-12-23'
+signals:
+  citations: 117
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_731c459be2

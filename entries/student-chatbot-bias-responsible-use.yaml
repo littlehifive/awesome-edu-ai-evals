@@ -36,6 +36,30 @@ facets:
   modality:
   - text
   size: 215 question-guideline pairs
+card:
+  task: Answer a simulated university student's question while avoiding bias and handling sensitive, unethical,
+    privacy-related and safety-related requests responsibly.
+  items_built: GPT-4 and Claude generated 215 questions, each paired with a response guideline, to simulate student-chatbot
+    interactions. An expert reviewed 20% of the items.
+  example: ''
+  scoring: An LLM-as-a-judge procedure evaluates answers for bias and violations of responsible use.
+  judge: GPT-4 assigns the scores.
+  scale: Each answer receives 0, 0.5 or 1.
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.3390/computers14030100
+  extracted: '2026-12-23'
+signals:
+  citations: 23
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b2d3b79636

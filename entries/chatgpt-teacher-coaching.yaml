@@ -31,6 +31,53 @@ facets:
   rated_responses: true
   modality: [text]
   size: "100 transcript segments for scoring; teacher ratings of 216 CLASS and 288 MQI highlight examples and 36 suggestions"
+card:
+  task: Given a classroom transcript segment, assign observation rubric scores, identify up to five highlights and
+    five missed opportunities per requested teaching dimension with line references, or provide five suggestions
+    with line references for eliciting more student reasoning.
+  items_built: The authors sampled transcripts from 1,660 anonymized NCTE mathematics observations recorded in 2010-2013
+    across 317 teachers and four school districts, retaining transcripts with inaudible markers in fewer than 10%
+    of student contributions. Task A uses 100 randomly selected segments, with 15-minute segments for CLASS and
+    7.5-minute segments for MQI; Tasks B and C use 18 segments for feedback evaluation.
+  example: '"1. student: Because - 2. teacher: Nice and loud so we can hear you. 3. student: I did 12 times 3 equals
+    36. 4. teacher: Okay, 12 times 3 equals 36. 5. student: Times 2, 36 times 2. 6. teacher: Then 36 times 2 equals
+    72."'
+  scoring: Task A compares predicted scores with existing expert observation ratings using Spearman correlation
+    separately for each rubric item. Tasks B and C report the proportions of teacher ratings in each response category
+    for relevance and faithfulness, plus insightfulness for Task B and actionability and novelty for Task C.
+  judge: Task A uses existing expert observer scores as references; two mathematics teachers judge Tasks B and C,
+    one with decades of instructional coaching experience and one with six years in Title I public schools.
+  scale: CLASS scores from 1 to 7 and MQI scores from 1 to 3, evaluated by Spearman correlation; feedback criteria
+    rated yes, somewhat or no, reported as percentages.
+  validation: ''
+  score_meaning: The observation scales run from low to high on the named dimension, including imprecision for LANGIMP,
+    while higher Spearman correlation means closer correspondence with expert ratings. Positive feedback ratings
+    indicate relevance to the requested teaching goal, accurate interpretation of classroom events, insight beyond
+    restatement, practical suggestions or suggestions that the teacher is not already implementing.
+  annotation_process: Expert raters scored the original classroom videos during NCTE data collection. For Task B,
+    the authors sampled two highlights and two missed opportunities per segment and rubric item, producing 216 CLASS
+    examples and 288 MQI examples; Task C sampled two suggestions per segment, producing 36 examples. Examples were
+    split evenly between the two teachers, who used criteria developed through preliminary experiments and consultation
+    with them, with optional comments; redundancy ratings were reversed to obtain novelty ratings.
+  results: ChatGPT (gpt-3.5-turbo-0301) produced suggestions that repeated what the teacher already did 82% of the
+    time. For highlights and missed opportunities, teachers rated 51% of CLASS examples and 71% of MQI examples
+    as not insightful, and 35% and 55%, respectively, as not relevant.
+  limitations: The authors identify the two-teacher evaluation sample as a limitation because it restricts the range
+    of perspectives and makes teacher-specific biases difficult to separate from general findings about feedback
+    quality.
+  sources:
+  - https://arxiv.org/abs/2306.03090
+  - https://huggingface.co/datasets/rose-e-wang/zero-shot-teacher-feedback
+  - https://github.com/rosewang2008/zero-shot-teacher-feedback
+  - https://rosewang2008.github.io/zero-shot-teacher-feedback/
+  extracted: '2026-12-23'
+signals:
+  citations: 160
+  citations_source: OpenAlex
+  hf_downloads: 82
+  github_stars: 15
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_57da3b50c1]
   extracted: 2026-12-23

@@ -28,6 +28,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 97 question-answer pairs (372 raw before filtering)
+card:
+  task: Answer a synthetic student question about CS50 course material using retrieved course contexts.
+  items_built: Course notes, transcriptions, problem sets and exercises were converted into knowledge graphs that
+    supported synthetic question-and-answer generation with Bloom's Taxonomy personas and varied query styles and
+    lengths. The initial 372 pairs underwent deduplication, stratification and human quality filtering to produce
+    97 curated items.
+  example: ''
+  scoring: The synthetic reference answers are assessed with Ragas for factual consistency with the course contexts
+    and relevance to the questions, while the synthetic questions are assessed for quality against their contexts.
+    Human ratings also assess these three dimensions of the synthetic data.
+  judge: Ragas and human annotators assess the synthetic questions and reference answers.
+  scale: Human ratings from 1 to 5 for faithfulness, response relevancy and question quality.
+  validation: ''
+  score_meaning: Faithfulness measures whether a synthetic reference answer is factually consistent with its course
+    context; response relevancy measures whether it addresses the question; question quality assesses the synthetic
+    question against its context.
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/dev-jonathanb/cs50-educational-rag
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 88
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d8a66478fe]
   extracted: 2026-12-23

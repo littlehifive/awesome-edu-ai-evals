@@ -50,6 +50,46 @@ facets:
   modality:
   - text
   size: 1,000 task-response pairs
+card:
+  task: Respond to a second-language education scenario by producing the requested teaching plan, activity, learning
+    material, feedback, assessment or learner interaction suited to its specified context.
+  items_built: The team created 1,000 single-turn task-response pairs through hybrid human-AI drafting with Claude
+    models, followed by expert review, revision and approval, using a taxonomy derived from five established language
+    education frameworks. Tasks and criteria were validated by 221 practitioners from 45 countries across six stakeholder
+    groups.
+  example: ''
+  scoring: The judge evaluates each response against individual rubric criteria using the task, metadata and expert
+    reference answer. Each task score is the sum of weights for passed criteria divided by the sum of positive weights,
+    with negative weights acting as penalties; reported model scores are means expressed as percentages.
+  judge: Claude Sonnet 4.6 assigns criterion-level verdicts using a reference-guided classifier prompt.
+  scale: Binary Pass/Fail per criterion, with weights from −10 to +10; normalized weighted task scores and mean
+    percentage scores.
+  validation: Against human majority verdicts at a 67% consensus threshold, the judge achieved Cohen's kappa of
+    0.746, 92.3% accuracy, F1 of 0.932 and recall of 0.948 across 326 matched criteria. Human criterion-level agreement
+    was Krippendorff's alpha of 0.362 (95% CI 0.343-0.380), with 89.8% raw agreement.
+  score_meaning: A Pass means the response meets the criterion; passing an undesirable-behavior criterion incurs
+    its negative weight. Higher scores indicate greater satisfaction of weighted pedagogical requirements after
+    penalties, rather than a measured improvement in student learning.
+  annotation_process: The automated judge receives one criterion at a time and runs at temperature zero. For judge
+    selection, 145 practitioners contributed 1,023 criterion-level ratings across 443 items in a stratified sample
+    of 48 tasks. The practitioner protocol included calibration training, time-gated stages and quality screening,
+    with majority votes used as the human reference.
+  results: Claude Opus 4.7 performed best overall among the evaluated large models at 85.5%. Large-model scores
+    on harder tasks fell to 69.9%-73.4%.
+  limitations: The authors note that the benchmark covers UK/US English using frameworks of European origin whose
+    assumptions may not transfer to other languages or pedagogical traditions, that rankings can encourage benchmark-specific
+    optimization, and that a fuller audit of judge self-preference remains future work.
+  sources:
+  - https://arxiv.org/abs/2607.08842
+  - https://benchmarks.elt.edu.oup.com/
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 500
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_20e321ff5a

@@ -39,6 +39,42 @@ facets:
   modality:
   - text
   size: 140 speech transcripts
+card:
+  task: Identify the smallest spans expressing a learner's position, claims, evidence, rebuttals and conclusions
+    in a role-play transcript, and assign discourse and clarity labels.
+  items_built: The authors added content annotations to all 140 role-play speech transcripts in ICNALE GRA, covering
+    all learner utterances rather than only the initial 90 seconds used for its existing ratings. Learners played
+    college students persuading a supervisor to let them continue a part-time job.
+  example: '[S] I want to past-time job because I, uh, college money. [T] Oh, you need some money for your study,
+    you mean? But ...'
+  scoring: Predicted spans are compared with human annotations using exact and partial overlap, with precision,
+    recall and F1 reported separately for each supporting-element type. Position-span agreement, position tags and
+    clarity labels are evaluated using accuracy.
+  judge: Scores are calculated against human-annotated reference spans and labels.
+  scale: Precision, recall, F1 and accuracy from 0 to 1, reported separately under exact and partial matching.
+  validation: ''
+  score_meaning: 'Higher scores mean closer agreement with human annotations: precision measures how many predicted
+    spans match references, recall measures how many reference spans are found, and F1 combines the two. Exact matching
+    requires identical span boundaries, while partial matching credits overlap.'
+  annotation_process: Annotation was outsourced to annotators given guidelines covering the study's purpose, procedures
+    and examples from learner data outside the annotation set. The guidelines underwent multiple rounds of revision
+    and trial annotation. Only learner utterances were annotated, excluding interviewer utterances.
+  results: GPT-5 outperformed Gemini 2.5 Flash on partial-match span detection, reaching position-span accuracy
+    of 0.557 and F1 scores of 0.504 for claims, 0.528 for evidence, 0.150 for rebuttals and 0.289 for conclusions.
+    Its partial-match position-tag accuracy was 0.962.
+  limitations: The authors identify the small dataset, lack of alignment with audio, limited zero-shot model evaluation
+    without advanced prompting or optimization, and privacy and security concerns with API-based models as limitations.
+  sources:
+  - http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.146.pdf
+  - https://language.sakura.ne.jp/icnale/download.html
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_206f6861e1

@@ -39,6 +39,46 @@ facets:
   modality:
   - text
   size: 55 dialogues, 6,406 turns from 27 students
+card:
+  task: Predict a student's next dialogue act from a predefined taxonomy, given the student's survey responses and
+    the preceding dialogue.
+  items_built: Students worked in groups of 3-4 on mathematics tasks designed by four middle-school teachers with
+    an average of 20 years of teaching experience. Otter AI transcribed the recordings, four student researchers
+    checked them against the audio and manually identified speakers, and the authors randomly sampled 100 dialogue
+    turns for prediction.
+  example: ''
+  scoring: Each predicted act is compared with the dataset's assigned act label, and the percentage of exact matches
+    across the 100 sampled cases is reported.
+  judge: Exact match with the reference dialogue-act labels assigned by GPT-5.4.
+  scale: Match or mismatch per item; exact match rate as a percentage.
+  validation: Two math education researchers with multiple years of school teaching experience checked 50 randomly
+    sampled turns and 50 turns marked low-confidence by GPT-5.4. They agreed with all 50 random assignments and
+    identified 11 misclassifications in the low-confidence set, all involving existing taxonomy labels rather than
+    missing acts.
+  score_meaning: Higher values mean that more predictions reproduce the act assigned to the real student's next
+    turn; 20% means 20 of the 100 predictions matched. A mismatch need not mean the predicted act was impossible,
+    since more than one act can be plausible in context.
+  annotation_process: GPT-5.4 developed candidate acts from dialogue batches, consolidated them into a taxonomy,
+    and labeled each student turn with an act and a confidence score. It revisited low-confidence cases to refine
+    the taxonomy, then relabeled the full corpus. For expert review, the researchers received taxonomy definitions,
+    examples and surrounding dialogue context, and assessed whether each sampled label fit or needed a different
+    or new act.
+  results: Google Gemini 3 Flash Preview achieved the highest exact match rate at 20.0%; the five tested models
+    ranged from 16.0% to 20.0%.
+  limitations: The authors identify the small, single-camp middle-school sample, the exclusion of gesture, gaze
+    and shared writing, and the need for deeper analysis of why simulated student actions diverge from the dataset
+    labels.
+  sources:
+  - https://arxiv.org/abs/2606.21557
+  - https://github.com/Ziyu-Yao-NLP-Lab/PeerMathDial
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8ff45c11c6

@@ -29,6 +29,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 16,568 questions including translations; 2,000 in the released test set
+card:
+  task: Solve a physics problem, showing the solution in LaTeX and placing the final answer or answers in boxed
+    notation without units inside the box.
+  items_built: GPT-4o extracted question-answer pairs from OCR-processed textbooks and exercise books, corrected
+    recognition errors, and checked extracted pairs against their source locations; human experts then removed extraction
+    errors, mismatches and wrong answers. Problems requiring images or surrounding context were excluded, and translation
+    pairs were kept in the same split to prevent leakage between training and testing.
+  example: ''
+  scoring: Answers are compared with reference answers using rules for mathematical equivalence and unit conversion;
+    answers rejected by the rules receive a second check by a physics-specific verifier. Rule Acc is the percentage
+    accepted by rules alone, and Hybrid Acc is the percentage accepted by either check.
+  judge: An adapted math-verifier rule checker and physics-xVerify, fine-tuned from xVerify-8B-I, assign correctness
+    judgments.
+  scale: Correct or Incorrect per problem; percentage accuracy overall and by subject, difficulty and language.
+  validation: On a separate 2,000-sample human-annotated verifier test set, the rule checker plus physics-xVerify
+    achieved 95.92% accuracy, compared with 83.34% for the rule checker plus the original xVerify and 38.62% for
+    the rule checker alone.
+  score_meaning: A response counts as incorrect only when both the rules and the model verifier reject it, allowing
+    equivalent units, expressions and approximations to count as correct. Higher accuracy means a larger share of
+    physics problems answered correctly.
+  annotation_process: Benchmark responses are checked automatically against the reference answers. To develop and
+    test the verifier, GPT-4o generated equivalent forms of physics answers, humans verified them, and the resulting
+    data were split into training and test sets.
+  results: OpenAI o3 (high) led with 58.90% Hybrid Acc, followed by DeepSeek-R1 at 55.30%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2506.00022
+  - https://huggingface.co/datasets/desimfj/PHYSICS
+  - https://github.com/Zhengsh123/PHYSICS
+  extracted: '2026-12-23'
+signals:
+  citations: 24
+  citations_source: OpenAlex
+  hf_downloads: 444
+  github_stars: 18
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e58bbc23ff]
   extracted: 2026-12-23

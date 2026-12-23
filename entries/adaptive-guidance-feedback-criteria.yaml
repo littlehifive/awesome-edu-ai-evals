@@ -38,6 +38,45 @@ facets:
   modality:
   - text
   size: 4 criteria with 5-level anchors
+card:
+  task: Generate feedback for a math problem that addresses a student's specified impasse and prerequisite knowledge
+    state.
+  items_built: The study selected three textbook questions and their solutions, one each from Algebraic Expressions,
+    Solving Equations, and Solving Systems Algebraically, representing easy, moderate, and hard difficulty. Experts
+    reviewed the standard solutions and estimated likely impasses and relevant prerequisite gaps for three student
+    profiles rather than using real students' difficulties.
+  example: ''
+  scoring: Experts rate feedback for correctness, precision in addressing the student's need, hallucination frequency,
+    and variability between student profiles, with mean ratings reported by criterion. ROUGE recall, precision,
+    and F1 measure overlap between each feedback response and the standard solution, and between responses for different
+    student profiles.
+  judge: Three experts assign rubric scores, and ROUGE computes text overlap automatically.
+  scale: Four separate 1-5 expert ratings, reported as means; pairwise ROUGE recall, precision, and F1.
+  validation: Cohen's kappa among the three experts was 0.47 for the easy question, 0.42 for the moderate question,
+    and 0.30 for the hard question, interpreted as moderate, moderate, and fair agreement respectively.
+  score_meaning: The five levels run from Very Incorrect to Very Correct for correctness, Very Imprecise to Very
+    Precise for precision, Constantly to Never for hallucinations, and Very Low to Very High for variability, with
+    neutral or middle categories at 3. Higher expert scores indicate greater correctness, precision, freedom from
+    hallucinations, or difference between profiles; lower ROUGE overlap is interpreted as greater personalization,
+    especially for harder questions, while similar guidance is acceptable for easy questions.
+  annotation_process: All three experts evaluated the generated feedback for the three student profiles across the
+    three difficulty levels. Variability judgments compared feedback for S1 versus S2, S1 versus S3, and S2 versus
+    S3.
+  results: ChatGPT-4 received mean correctness and hallucination scores of 5.00 for all student profiles on the
+    easy and moderate questions. On the hard question, experts rated correctness at 4 or 5 and hallucination frequency
+    as Rarely or Never.
+  limitations: The authors note that the study covers only mathematics, ROUGE overlap can miss meaning and context,
+    and generated feedback can be ambiguous or inapplicable and requires human validation.
+  sources:
+  - https://arxiv.org/abs/2412.03856
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_307a286062

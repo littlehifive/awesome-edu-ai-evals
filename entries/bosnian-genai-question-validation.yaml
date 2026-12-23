@@ -36,6 +36,34 @@ facets:
   modality:
   - text
   size: 7 validation layers; case study on more than 6,000 historical events
+card:
+  task: Evaluate an AI-generated Bosnian history assessment question and classify it as accepted, marked for correction,
+    or rejected.
+  items_built: The framework extends an earlier automated question-generation model aligned with learning outcomes
+    and is intended to validate its date-based questions, correct answers, distractors and difficulty levels. The
+    case study uses more than 6,000 historical event records in Bosnian, each containing a date and a short textual
+    description.
+  example: ''
+  scoring: Each generated item is checked for source-event alignment, expected-answer correctness, distractor relevance
+    and quality, difficulty consistency, duplication, language quality and learning-outcome alignment, then assigned
+    one of three classifications before database storage.
+  judge: ''
+  scale: 'Three item-level categories: accepted, marked for correction, or rejected.'
+  validation: ''
+  score_meaning: The categories distinguish items accepted for storage from those requiring correction or rejection.
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.21125/iceri.2026.1234
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_29fc7a9de4

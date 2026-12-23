@@ -42,6 +42,37 @@ facets:
   modality:
   - text
   size: 97,687 questions on 27,933 passages (4,934 test questions)
+card:
+  task: Read an English passage and choose the correct answer from four options for each question.
+  items_built: English instructors in China wrote the exam questions and answer options, which the researchers collected
+    from three free public websites, initially obtaining 137,918 passages and 519,878 questions. Cleaning removed
+    duplicates, questions without four options, items requiring images or tables, and questions mentioning underlines
+    or paragraphs; answers extracted from images were retained only when Tesseract and ABBYY FineReader agreed.
+  example: '"The park is open from 8 am to 5 pm." "The park is open for __ hours a day." "A.eight B.nine C.ten D.eleven"'
+  scoring: The selected option is compared with the answer key, and accuracy is the percentage of questions answered
+    correctly, reported for RACE-M, RACE-H and the combined test set.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; percentage accuracy overall.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 100% means every selected option matches
+    the key.
+  annotation_process: Model answers are checked automatically against the reference answer for each question.
+  results: The Gated-Attention Reader achieved the highest overall model accuracy at release, 44.1%. Amazon Mechanical
+    Turk workers scored 73.3%, while the authors estimated a 94.5% human ceiling from the proportion of questions
+    manually judged unambiguous and correctly answerable.
+  limitations: Because the exams target Chinese learners of English as a foreign language, their vocabulary and
+    language structures are simpler than those of news and Wikipedia articles in other question-answering datasets.
+  sources:
+  - https://arxiv.org/abs/1704.04683
+  - https://huggingface.co/datasets/ehovy/race
+  extracted: '2026-12-23'
+signals:
+  citations: 2055
+  citations_source: OpenAlex
+  hf_downloads: 43983
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

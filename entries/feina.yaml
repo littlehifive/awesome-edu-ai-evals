@@ -29,6 +29,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5,314 complex-simple sentence pairs
+card:
+  task: Simplify a Spanish financial education text segment for visually impaired readers who use screen readers
+    while preserving its meaning.
+  items_built: Six advanced philology students followed a simplification manual to produce 5,314 original and simplified
+    segment pairs from four financial education books. Segments were separated at periods, semicolons, closing question
+    marks and closing exclamation marks.
+  example: ''
+  scoring: Automatic evaluation measures readability, changes from the original and semantic similarity using BETO
+    embeddings, and compares outputs with human references using SARI and BLEU, reporting means and standard deviations
+    for the latter two. Human ratings are averaged by judge and dimension; a separate discrimination test reports
+    mean accuracy and F1 over 10 folds for BETO and TF-IDF Random Forest classifiers trained to distinguish original
+    from simplified segments.
+  judge: Automatic metrics and classifiers provide quantitative scores, and two judges with extensive expertise
+    in text simplification for blind or visually impaired audiences provide human ratings.
+  scale: Four human-rating dimensions on a 1 to 5 Likert scale; automatic readability, transformation, semantic
+    similarity, SARI and BLEU scores; 10-fold mean classification accuracy and F1.
+  validation: ''
+  score_meaning: 'Human ratings cover simplicity, meaning preservation, understandability and suitability for blind
+    or visually impaired readers: 1 means totally agree that the output meets the criterion, 2 agree, 3 neutral,
+    4 disagree and 5 totally disagree, so lower averages are better. Higher SARI and BLEU scores are better, while
+    higher classifier accuracy and F1 mean that simplified segments are easier to distinguish from originals.'
+  annotation_process: 'Both judges rated four proposals for each source segment in the human-evaluation subset:
+    the manual simplification and outputs from GPT-3, Tuner and mT5. Proposal order was randomized to reduce order
+    effects.'
+  results: GPT-3 was the strongest automatic simplifier, with SARI scores about six points below manual simplifications
+    and about six points above mT5 across reference sets. Manual and GPT-3 outputs received similar human assessments,
+    with the first judge's averages below or close to 2 and the second judge's averages below 3.
+  limitations: The authors identify the dataset's limited size as a challenge for training large language models
+    and question whether current simplification metrics adequately capture meaning preservation and lexical simplification.
+  sources:
+  - https://arxiv.org/abs/2312.09897
+  - https://huggingface.co/datasets/saul1917/FEINA
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: 74
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e2c3bc1663, r_47417271de]
   extracted: 2026-12-23

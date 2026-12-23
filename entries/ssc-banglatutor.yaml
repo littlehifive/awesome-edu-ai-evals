@@ -30,6 +30,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 11,286 questions (Biology 4,859, Chemistry 3,034, Physics 3,393)
+card:
+  task: Answer a Bengali SSC science question using its progressively revealing hints.
+  items_built: The authors manually compiled questions aligned with chapter learning goals using government textbooks,
+    guidebooks and past SSC question banks, without copying questions directly. They checked questions for clarity,
+    revised or removed hints that did not guide learners toward the answer, and checked grammar and spelling.
+  example: ''
+  scoring: Model answers are evaluated for correctness against the supplied correct answers and reported as percentage
+    accuracy; training loss, validation loss and entropy are also reported.
+  judge: ''
+  scale: Accuracy as a percentage, plus training loss, validation loss and entropy.
+  validation: ''
+  score_meaning: Higher accuracy means more correct answers, lower loss means better learning, and lower entropy
+    means greater model confidence.
+  annotation_process: Hints were ordered from a broad conceptual reminder to an answer-enabling clue. Convergence
+    scores were assigned to represent the expected probability of answering correctly after the first k hints, and
+    hint sequences were checked for relevance, clarity and progressive guidance.
+  results: BanglaBERT achieved the highest reported accuracy, 97.87% after 500 training steps, compared with TigerLLM
+    at 80.68% after 15,500 steps and mBART-50 at 68.56% after 5,500 steps.
+  limitations: The authors identify limited topic coverage caused by difficulty finding varied, trustworthy questions,
+    difficulty writing helpful hints, and coverage restricted to Biology, Chemistry and Physics.
+  sources:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12969118/
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c71709da20]
   extracted: "2026-12-23"

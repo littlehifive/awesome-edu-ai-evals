@@ -30,6 +30,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 13,270 essays on 2 prompts
+card:
+  task: Score a student's English essay for content, language and structure, and assign an overall score using the
+    Gaokao English writing rubric.
+  items_built: The researchers collected handwritten essays from two final exams in collaboration with 29 high schools,
+    reporting 13,372 essays in the paper and 13,270 in the dataset card. The essays were digitized using OCR and
+    manual verification, and student and school names were removed.
+  example: '"Suppose you are Li Hua,"'
+  scoring: Predicted scores are compared with teacher-assigned reference scores using Cohen's Quadratic Weighted
+    Kappa (QWK), reported separately for overall score, content, language and structure. The reported results average
+    three experimental runs with the LLM temperature set to 0.
+  judge: QWK measures agreement with reference scores assigned by experienced English teachers.
+  scale: 'Overall score: 0-20; content and language: 0-8 each; structure: 0-4; all in 0.5-point increments, with
+    QWK as the evaluation metric.'
+  validation: Across three repeated runs at temperature 0, more than 80% of the LLM ratings remained unchanged.
+  score_meaning: Content scores assess content quality, language scores assess language proficiency, and structure
+    scores assess organization and coherence; the overall score is their sum. Higher QWK indicates closer agreement
+    between model predictions and teacher scores.
+  annotation_process: Experienced teachers scored the essays using the official Chinese National College Entrance
+    Examination English writing standards.
+  results: The BERT Classifier achieved the highest overall-score QWK, 0.7674, compared with 0.7634 for the authors'
+    Fast and Slow Thinking system. In a separate 50-essay co-grading experiment, five experienced high-school English
+    teachers averaged 0.7117 QWK independently and 0.7734 with AI assistance.
+  limitations: The authors identify limited coverage of topics and learner populations, possible transcription errors,
+    subjective teacher assessments, and the pilot nature of the human-AI collaboration experiment as limitations.
+  sources:
+  - https://arxiv.org/abs/2401.06431
+  - https://huggingface.co/datasets/Xiaochr/Chinese-Student-English-Essay
+  - https://huggingface.co/datasets/zhongshiting/Chinese-Student-English-Essay
+  extracted: '2026-12-23'
+signals:
+  citations: 242
+  citations_source: OpenAlex
+  hf_downloads: 329
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3e16d87dc2, r_2c844b3d73, r_4b79f3eee4]
   extracted: 2026-12-23

@@ -41,6 +41,44 @@ facets:
   - text
   size: 99 NLP topics; 6 rubric criteria
   rated_responses: false
+card:
+  task: Write a survey about a given NLP concept with five sections, Introduction, History, Key Ideas, Uses/Applications
+    and Variations, each containing 50 to 150 words.
+  items_built: The evaluation uses 99 topics and manually written reference surveys from Surfer100, which contains
+    100 Wikipedia-style articles on NLP concepts. The Word2Vec article was reserved as the example for one-shot
+    prompting, leaving 99 topics for generation under each setting.
+  example: 'Generate a survey about <Topic>. There should be five sub-sections: Introduction, History, Key Ideas,
+    Variations and Applications. Each sub-section should contain 50-150 words.'
+  scoring: Generated surveys are compared with reference articles using ROUGE, BERTScore, MoverScore, UniEval and
+    BARTScore. For GPT-4's one-shot-plus-description setting, human experts and model graders also assign six separate
+    quality ratings, reported as means and standard deviations.
+  judge: Two NLP experts, GPT-4 and G-Eval assign the rubric ratings.
+  scale: Six separate 1-to-5 ratings, summarized by mean and standard deviation; five automatic reference-based
+    metrics.
+  validation: Human inter-rater Krippendorff's alpha ranged from 0.35 to 0.59 across the six criteria, with identical-score
+    agreement from 66.66% to 96.96%. Human-GPT-4 Kendall's tau ranged from 0.07 for redundancy (p = 0.46) to 0.24
+    for factuality (p = 0.01).
+  score_meaning: Higher rubric ratings indicate better quality on the named criterion; the six criteria are readability,
+    relevancy, redundancy, hallucination, completeness and factuality.
+  annotation_process: Human experts underwent a pre-selection stage, and humans and model graders followed the same
+    scoring guidelines. In a separate blind comparison, two experts labeled generated surveys against reference
+    surveys as Liked, Disliked or Equal; disagreements were resolved by randomly selecting one rating.
+  results: GPT-4 with one-shot examples and section descriptions led most automatic comparisons without external
+    retrieval, scoring 31.47 ROUGE-1 and 86.31 BERTScore F1. Human ratings for that setting averaged 4.95 for readability,
+    4.88 for relevancy, 4.77 for redundancy, 4.84 for hallucination, 4.29 for completeness and 4.80 for factuality.
+  limitations: The authors identify missing depth and detail, occasional factual inaccuracies requiring extra verification,
+    and systematic bias in GPT-4 evaluations that can distort perceptions of quality.
+  sources:
+  - https://arxiv.org/abs/2308.10410
+  - https://github.com/astridesa/EDULLM
+  extracted: '2026-12-23'
+signals:
+  citations: 21
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8903b8283a

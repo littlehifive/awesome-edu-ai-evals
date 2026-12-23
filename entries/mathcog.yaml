@@ -27,6 +27,45 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 639 student responses, 3,036 teacher verdicts, 57 checklist questions
+card:
+  task: Assign Evident Yes, Evident No, Vague Yes or Vague No to each cognitive-skill checklist question using a
+    math problem, its reference solution and a student's written response.
+  items_built: Problems and handwritten responses were selected from AI-Hub's grades 7-9 mathematics data, retaining
+    110 problems across 12 problem types after filtering for response counts, consistent mathematical knowledge
+    and teacher agreement. The authors drafted checklists based on TIMSS knowing and applying skills, then refined
+    them over two rounds in which two of five mathematics education experts independently reviewed each checklist.
+  example: '"Were the addition and subtraction calculations of coefficients performed accurately?"'
+  scoring: Predicted four-category verdicts are compared with the consolidated teacher verdicts, with macro F1 and
+    accuracy computed across checklist judgments. Overconfidence measures incorrect judgments labeled evident, while
+    underconfidence measures vague judgments whose yes/no decision is correct but whose reference label is evident.
+  judge: The reference judgments come from 15 middle school mathematics teachers.
+  scale: Four verdict categories per checklist item; overall macro F1 and accuracy.
+  validation: Independent ratings on 18 overlapping responses per teacher group were used to measure agreement;
+    three problem types were excluded because agreement fell below 70%.
+  score_meaning: Yes means the skill action is fully demonstrated, while No includes partial demonstration; Evident
+    means the written work clearly supports the judgment, while Vague means the evidence is insufficient. Higher
+    macro F1 and accuracy indicate closer agreement with teachers, with macro F1 giving equal weight to each verdict
+    category.
+  annotation_process: Teachers had an average of 6.1 years of teaching experience and worked in groups of three,
+    each assigned approximately 160 responses. Each group first assessed 36 responses collaboratively, resolving
+    disagreements by majority vote, after which each teacher independently assessed 18 responses.
+  results: DeepSeek-R1 achieved the highest F1 and accuracy among all tested models, although every model's F1 was
+    below 0.5. Among the five models in the main comparison table, Gemini-1.5-Pro had the highest F1 at 0.441, with
+    accuracy of 0.707.
+  limitations: The authors identify restrictions on releasing the original problems and responses outside Korea,
+    limited mathematical topic diversity, underrepresentation of reasoning tasks, and evaluation restricted to zero-shot
+    prompting.
+  sources:
+  - https://arxiv.org/abs/2504.00843
+  - https://github.com/kixlab/MathCog
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e1bb6865ff]
   extracted: '2026-12-23'

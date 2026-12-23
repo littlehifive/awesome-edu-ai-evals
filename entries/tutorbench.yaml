@@ -48,6 +48,48 @@ facets:
   - text
   - image
   size: 1,490 samples, 15,220 rubric criteria (1,473 rows on Hugging Face)
+card:
+  task: Write the final tutor response to a supplied conversation by clarifying a student's confusion, assessing
+    their work with corrective feedback, or giving a hint without revealing the answer.
+  items_built: Subject experts with at least a bachelor's degree and tutoring or professional experience wrote the
+    initial questions and ideal responses, then developed evaluation criteria; student and tutor follow-ups were
+    drafted with LLM assistance and edited by experts. The final 1,490 items were retained only when at least three
+    of five screening models scored below 50%.
+  example: '"Ok, so I understand that the answer is right, but I''m a little confused about why copper is reduced,
+    and why we don''t multiply the silver reaction by 2, so we can balance the 2 electrons in the copper reaction."'
+  scoring: Each response is rated against 3 to 39 item-specific criteria, with weights of 5 for critical criteria,
+    1 for other criteria, and -5 for specified undesirable behaviors. The weighted average rubric rating (ARR_w)
+    divides the weighted sum of binary ratings by the sum of positive weights, and the final score averages ARR_w
+    across items.
+  judge: Claude Sonnet 4 assigns the rubric ratings.
+  scale: Fail (0) or pass (1) per criterion; mean weighted average rubric rating reported as a percentage.
+  validation: Across 250 examples covering 2,475 criteria, mean inter-human agreement among 69 experts was 0.75,
+    compared with 0.78 agreement between the judge and humans. The judge achieved F1 of 0.81 against majority votes
+    overall and 0.82 on 1,900 critical criteria.
+  score_meaning: A pass indicates that the response meets the particular criterion, while a fail indicates that
+    it does not; negatively weighted criteria penalize behaviors such as revealing an answer when only a hint is
+    requested. Higher scores indicate greater weighted rubric satisfaction, not the percentage of questions answered
+    correctly.
+  annotation_process: For judge validation, human experts supplied three separate ratings per criterion on 250 examples,
+    and majority votes formed the reference labels. Claude Sonnet 4 was selected after comparing multiple candidate
+    judges for alignment with human ratings.
+  results: Gemini 2.5 Pro ranked first with 55.65%, followed by GPT-5 with 55.33%; no evaluated model exceeded 56%
+    overall.
+  limitations: The benchmark covers only three tutoring scenarios in STEM, evaluates final responses rather than
+    dynamic exchanges, tests image input but not visual generation, and excludes the effects of interface design.
+  sources:
+  - https://arxiv.org/abs/2510.02663
+  - https://huggingface.co/datasets/ScaleAI/TutorBench
+  - https://huggingface.co/datasets/ScaleAI/TutorBench_sample
+  - https://scale.com/blog/tutorbench
+  extracted: '2026-12-23'
+signals:
+  citations: 43
+  citations_source: OpenAlex
+  hf_downloads: 775
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5355d49ba0

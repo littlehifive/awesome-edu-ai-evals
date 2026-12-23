@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text, voice]
   size: 4,285 train, 500 dev and 2,793 eval utterances, with preferred/rejected feedback pairs
+card:
+  task: Given a learner's transcribed English utterance and proficiency level, produce a grammatically corrected
+    sentence and constructive feedback that identifies errors, explains the rules and suggests improvements.
+  items_built: The authors selected utterances with fluency-oriented transcripts and human grammar corrections from
+    Speak & Improve, retaining 4,285 training, 500 development and 2,793 evaluation items. They generated feedback
+    with GPT-4o and 4,285 synthetically degraded training responses for preference pairs; an English-language education
+    expert accepted 91% of 100 sampled feedback items and 87% of 100 sampled negative responses.
+  example: '"I''d like become a lawyer."'
+  scoring: Generated corrections are compared automatically with reference corrections using WER and ERRANT precision,
+    recall and F0.5. GPT-4o rates feedback on Correctness, Level appropriateness, Suggestion quality and Positiveness,
+    with their mean reported as the average feedback score.
+  judge: Automatic reference-based metrics score corrections, and GPT-4o scores feedback.
+  scale: Feedback ratings from 1 to 5 on four dimensions and their mean; WER and ERRANT precision, recall and F0.5.
+  validation: On 80 outputs rated by the language-education expert, Pearson correlations with GPT-4o were 0.512
+    for Correctness, 0.416 for Level appropriateness, 0.576 for Suggestion quality and 0.567 for Positiveness.
+  score_meaning: Higher feedback scores mean more accurate error identification and explanation, better alignment
+    with learner proficiency, more actionable advice and a more constructive, encouraging and respectful tone. Lower
+    WER and higher ERRANT scores indicate closer agreement with reference corrections, rather than better feedback.
+  annotation_process: Correction outputs are scored automatically against reference corrections. For the human check
+    of feedback scoring, the same trained annotator who checked dataset samples rated 80 sampled outputs; this annotator
+    held a bachelor's degree in English and a master's degree in Language Education and had extensive TESOL experience.
+  results: Gemini-2.5-Flash achieved the highest mean feedback score, 4.96 out of 5. Llama-3.1-8B-Instruct with
+    supervised fine-tuning achieved the best correction results, with 11.24% WER and 67.4 ERRANT F0.5.
+  limitations: Reference-based correction metrics can penalize linguistically valid paraphrases and restructuring,
+    and GPT-4o's agreement with the human expert was lowest for level appropriateness.
+  sources:
+  - https://arxiv.org/abs/2604.14177
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d7e5429c07]
   extracted: '2026-12-23'

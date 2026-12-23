@@ -44,6 +44,44 @@ facets:
   modality:
   - text
   size: 120 reading tasks; analysis subset of 448 questions from 78 contexts
+card:
+  task: Predict the proportion of exam candidates who would select each of four answer options, given a reading
+    passage and a comprehension question.
+  items_built: Cambridge University Press & Assessment released 772 questions taken from English reading comprehension
+    exams for non-native speakers; 448 questions across 78 passages have candidate response distributions. Questions
+    were pretested with native English speakers and students selected by proficiency, with statistical analysis
+    and expert judgement used to identify questions needing revision and further pretesting.
+  example: In the first paragraph, what point does the writer make about being a cartoonist?
+  scoring: Predicted option distributions are compared automatically with observed candidate distributions using
+    KL divergence, total variation and Hellinger distance, reported by proficiency level. Mode accuracy and mean
+    probability assigned to the correct answer are also reported, while precision-recall curves evaluate detection
+    of underperforming distractors.
+  judge: Automatic comparisons use real candidates' response distributions and the correct-answer labels as references.
+  scale: Distribution distances; mode accuracy and mean correct-answer probability; precision-recall for distractor
+    detection.
+  validation: ''
+  score_meaning: Lower distribution distances mean closer agreement with candidates' choices, with zero indicating
+    an exact match. Mode accuracy measures how often the highest-probability option is correct, mean correct-answer
+    probability represents the predicted fraction answering correctly, and a poor distractor is an incorrect option
+    selected by fewer than 10% of candidates.
+  annotation_process: Each question with a response distribution was answered by at least 100 candidates. Predicted
+    distributions are compared automatically with the observed option-selection proportions.
+  results: The RACE++-trained Electra-Large baseline with reshaped probabilities achieved KL divergence of 0.18,
+    Hellinger distance of 0.39 and total variation of 0.22 on B1 questions, compared with 5.04, 0.87 and 0.37 using
+    its raw probabilities. Distractor detection performed better than random.
+  limitations: The authors note that fitting the two probability-shaping parameters separately for each proficiency
+    level on the evaluation data makes the results an upper bound on performance.
+  sources:
+  - https://arxiv.org/abs/2306.13047
+  - https://researchdatasets.cambridge.org/datasets/cambridge-multiple-choice-questions-reading-dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

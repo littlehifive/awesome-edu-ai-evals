@@ -43,6 +43,41 @@ facets:
   modality:
   - text
   size: 159K words of source text from 15 novels, each with two simplified versions; test split 23,509 words
+card:
+  task: Rewrite an Arabic fiction passage for grades 6-8 or grades 4-5 using simpler vocabulary while preserving
+    its meaning and grammatical correctness.
+  items_built: The authors selected chapter-based extracts from public-domain novels, divided them into 4,289 paragraphs,
+    and aligned the original and simplified versions into 20,603 punctuation-based fragments. Three native-Arabic
+    professional computational linguists hired through an annotation firm wrote the simplifications and checked
+    their target readability using a lexicon-based tool.
+  example: ''
+  scoring: ''
+  judge: ''
+  scale: Readability labels from L1 to L5 at word and document levels.
+  validation: Double annotation covered 17 paragraphs totaling about 20,000 words, with about 1,300 words from each
+    book. Word-level mismatches were 6.8% for original-to-L4 simplification and 13.2% for L4-to-L3 simplification;
+    most reflected different lexical choices, and annotation mistakes accounted for about 10% of mismatches.
+  score_meaning: L1 corresponds to grade 1, L2 to grades 2-3, L3 to grades 4-5, L4 to grades 6-8, and L5 to grade
+    9 and above, so higher labels indicate harder text. A document receives the highest readability level assigned
+    to any of its words.
+  annotation_process: Annotators used 146 Google Docs with an add-on that displayed automatically assigned word-level
+    readability labels, correcting errors and missing labels manually. They simplified L5 texts first to L4 and
+    then from L4 to L3, rerunning the tool after each stage to verify the target level while keeping paragraph and
+    sentence counts unchanged. The authors examined differences in double-annotated files word by word.
+  results: ''
+  limitations: The authors state that the annotation budget limited the number of novels included and that the resource
+    could be misused for plagiaristic rewriting.
+  sources:
+  - https://arxiv.org/abs/2404.18615
+  - https://camel.abudhabi.nyu.edu/samer-simplification-corpus/
+  extracted: '2026-12-23'
+signals:
+  citations: 48
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1b3cb6e042

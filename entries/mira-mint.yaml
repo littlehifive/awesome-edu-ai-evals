@@ -46,6 +46,56 @@ facets:
   modality:
   - text
   size: 280 items (240 public, 40 held out)
+card:
+  task: For each German STEM item, write a learning task or age-appropriate explanation, diagnose and give feedback
+    on a student's misconception, find and correct errors in a passage, or judge whether tasks match a specified
+    learning objective and taxonomy level.
+  items_built: 'The 280 original items follow German national education standards: 40 each cover task generation,
+    explanations and misconception feedback, 100 cover passage correction, and 60 cover task-objective fit; 240
+    are public and 40 are held out. Claude helped draft them, GPT-6.1 Sol checked and revised facts, references
+    and criteria in a separate environment, and the author inspected the review reports before approving each item.'
+  example: … Den interstellaren Raum … hat aber bisher noch keine Raumsonde erreicht.
+  scoring: For A1-A3, the panel checks item-specific criteria against the task and reference solution, and the share
+    met is averaged over items; secondary rubric ratings use the panel median. A4 strict is the share of passages
+    with every gold error found and correctly corrected and no false alarms, while A5 strict is the share of items
+    with every decision matching the answer key; task types are reported separately with 95% bootstrap intervals.
+  judge: GPT-6.1 Sol, Claude Sonnet 5.5 and DeepSeek V4.1 Flash grade A1-A4; A5 is checked automatically against
+    the answer key.
+  scale: Binary item-specific criteria; secondary rubric levels from 1 to 4; A3 feedback dimensions labeled yes,
+    partly or no; strict success percentages for A4 and A5.
+  validation: Against the author's first ratings, exact panel agreement was 79% for alignment, 70% for target-grade
+    fit and 55% for learning support, with Gwet's AC2 of 0.90, 0.84 and 0.71; the author's repeat agreement after
+    22 days was 26%, 33% and 35%. Revising the guidance rubric raised agreement on 33 outputs from 27% to 91% (AC2
+    from 0.07 to 0.95), and an error-injection test detected all 37 inserted errors with no false alarms on 16 unchanged
+    controls.
+  score_meaning: Higher criteria shares mean that more item-specific requirements were met, while higher strict
+    scores mean that more items were solved completely. An A4 strict score of 100% requires every error in every
+    passage to be found and correctly corrected without any false alarms; an A5 strict score of 100% requires every
+    individual fit decision to be correct.
+  annotation_process: The three judges score each A1-A4 output independently, with majority votes for binary criteria
+    and error decisions, medians for rubric levels and false-alarm counts, and the most frequent category for A3
+    feedback dimensions. A5 decisions are compared automatically with the answer key. For human calibration, the
+    author rated 100 pilot outputs on didactic criteria and rerated 40 without seeing the first ratings; between
+    rounds, the author received explanations of the level descriptions.
+  results: GPT-6.1 Sol led on correctness and item-specific criteria almost throughout the evaluation. Commercial
+    models achieved 96-100% A4 strict success, compared with 60-94% for local models, and six models achieved 100%
+    on A5.
+  limitations: The authors identify an unstable single-rater human reference, possible advantages from using candidate
+    model families to construct items and references, correctness ratings that favor shorter answers, ceiling effects,
+    synthetic student answers, date-sensitive facts, German-specific coverage, and evaluation without external sources
+    or human revision.
+  sources:
+  - https://arxiv.org/abs/2612.29149
+  - https://huggingface.co/datasets/pietrusky/mira-mint
+  - https://github.com/stefanpietrusky/mira-mint
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 74
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fc2c86baa0

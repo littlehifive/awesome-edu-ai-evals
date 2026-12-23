@@ -40,6 +40,44 @@ facets:
   modality:
   - text
   size: 6 measures
+card:
+  task: Conduct a multi-turn, project-based tutoring conversation with a simulated student, eliciting their background
+    and learning goals and checking coding proficiency when the project requires coding.
+  items_built: The framework generates dialogues using a Gemini 2.0 Flash student simulator fine-tuned on authentic
+    Polygence tutoring transcripts, with 10 randomly selected student profiles reinforced by details extracted from
+    their original conversations. Polygence personnel checked that simulated responses resembled the original students,
+    and conversational statistics were compared with human-AI dialogues.
+  example: ''
+  scoring: Completed dialogues are analyzed using word and question-mark counts and single-shot evaluations by a
+    reasoning LLM judge; background discovery is compared with facts extracted from the corresponding human conversation.
+    Each evaluation point aggregates results across 100 simulated conversations, with human reference values calculated
+    from 80,000 hours of Polygence tutoring.
+  judge: Automated counts and a reasoning LLM judge score the dialogues; Gemini 2.5 Flash detects conversation endings.
+  scale: Student word share and background discovery as percentages; mean words per tutor turn, questions per interrogative
+    turn and turns before wrap-up; coding-skill checks as yes/no, aggregated as a percentage.
+  validation: ''
+  score_meaning: Higher student talk time, longer conversations and more frequent background and coding-skill checks
+    indicate improvement, while shorter tutor turns and about 1-2 questions per interrogative turn approach human
+    patterns. Background discovery reaches 100% when all facts recorded in the original human conversation are uncovered,
+    although a different conversation with a skilled teacher can uncover a different set of facts.
+  annotation_process: Tutor and student models exchange turns until Gemini 2.5 Flash detects an ending or a predetermined
+    turn limit is reached. The completed dialogue receives one single-shot reasoning-LLM evaluation, and the process
+    is typically repeated 10 times for each of the 10 student profiles.
+  results: Among the evaluated models, Claude had the highest student talk time, LearnLM sustained conversations
+    longest, and GPT-5 performed best at checking coding skills. Human tutors averaged close to 30% student talk
+    time, 72 words per tutor turn, 1.5 questions per interrogative turn and roughly 150-160 turns per session.
+  limitations: The evaluations rely on automated processes and limited human feedback from non-learners rather than
+    quantified feedback from actual students.
+  sources:
+  - https://arxiv.org/abs/2510.05087
+  extracted: '2026-12-23'
+signals:
+  citations: 21
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b5a3b24d13

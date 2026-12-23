@@ -24,6 +24,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 444 student responses to one problem-solving task
+card:
+  task: Classify each sentence from a student's physics response for whether it applies energy conservation and
+    whether it applies the force concept to the problem.
+  items_built: The WinnerS project collected 444 responses from German Physics Olympiad participants and non-participants
+    matched on age and school type, averaging approximately 266 characters each. Responses were automatically split
+    into sentences, and human concept markings were transferred from response level to sentence level without spelling
+    correction or removal of formulas.
+  example: '"The centrifugal force can be calculated using the speed which results from the kinetic energy equation."'
+  scoring: Predicted labels are compared with human reference labels separately for the energy and force concepts.
+    Accuracy, precision, recall and F1 are calculated across sentences for each concept.
+  judge: The reference labels come from two independent raters with physics expertise, a graduate student and the
+    first author.
+  scale: Binary concept-present or concept-absent labels for each concept; accuracy, precision, recall and F1 from
+    0 to 1.
+  validation: The two human raters achieved gamma agreement of 0.67 on the full data set.
+  score_meaning: 'A positive label requires direct application to the task: identifying the relevant energy forms
+    and their relationship, or the relevant forces at the loop''s highest point; a generic mention is insufficient,
+    and a force-balance explanation using centrifugal force is accepted. Higher metrics indicate better agreement
+    with human labels, with precision measuring correctness of positive predictions, recall measuring coverage of
+    positive reference labels, and F1 balancing both.'
+  annotation_process: Both raters first coded a subset independently, then discussed and reconciled disagreements
+    before each coded the entire data set. They marked concept-bearing spans with freely chosen boundaries that
+    could fall within a sentence or extend across several sentences.
+  results: Conventional machine-learning classifiers in combination outperformed ChatGPT, which also performed worse
+    than the word-checking baseline. ChatGPT's F1 was 0.33 for energy and 0.20 for force; adding labeled examples
+    reduced energy F1 to 0.27 and left force F1 unchanged.
+  limitations: The authors identify limited generalizability from a mostly higher-grade academic-track population,
+    loss of cross-sentence meaning through sentence-level classification, and restricted exploration of alternative
+    algorithms and prompts.
+  sources:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC11445140/
+  - https://osf.io/d68ch/
+  extracted: '2026-12-23'
+signals:
+  citations: 19
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a4f0634e50]
   extracted: 2026-12-23

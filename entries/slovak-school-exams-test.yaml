@@ -27,6 +27,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,004 questions (680 dev, 1,324 test; 342 open-ended)
+card:
+  task: Answer a Slovak language and literature question by selecting an option or writing a free-form answer, using
+    the accompanying reference passage when provided.
+  items_built: Questions from publicly released examination and preparatory materials covering 2009-2023 were collected
+    with official answer keys and parsed into structured records, preserving accompanying passages for 852 questions.
+    The 680 development items and 1,324 test items were split by examination category, subject and year to keep
+    their distributions similar.
+  example: '"Aký literárny druh je báseň?" Options: "lyrika", "epika", "dráma", "neuvedené".'
+  scoring: Multiple-choice accuracy can be computed by exact string matching the selected option against the official
+    answer. For the 342 open-ended questions, the suggested approaches are normalized exact match or an LLM judge.
+  judge: Exact match with the official answer key for multiple-choice questions.
+  scale: Multiple-choice answers are correct or incorrect; the final metric is accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of selected answers match the official answers.
+  annotation_process: Multiple-choice outputs are compared automatically with the answer key; the preprocessed version
+    removes option labels from 215 questions so that option text and answer text are directly comparable.
+  results: ''
+  limitations: Some year and reference fields are empty because the information was unavailable in the source materials.
+  sources:
+  - https://huggingface.co/datasets/slovak-nlp/slovak-school-exams-test
+  - https://huggingface.co/datasets/slovak-nlp/slovak-school-exams-test-preprocessed
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 394
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4950294b50, r_1dee653037]
   extracted: '2026-12-23'

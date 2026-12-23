@@ -26,6 +26,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3 weighted components and two 3-level scales; applied to 187 students' submissions
+card:
+  task: Score a student's programming submission using functional correctness, explanation quality and level of
+    AI use.
+  items_built: The framework was applied to programming submissions from 187 undergraduate students at three universities
+    in Kazakhstan. The same submissions were assessed first for functional correctness alone and then with the three-component
+    framework.
+  example: ''
+  scoring: Model-assigned scores are compared with instructor scores using Pearson correlation, Spearman correlation,
+    mean absolute error and mean difference.
+  judge: Instructor scores are the reference for evaluating GPT, Claude and Gemini.
+  scale: Pearson correlation, Spearman correlation, mean absolute error and mean difference against instructor scores.
+  validation: ''
+  score_meaning: Higher correlations indicate closer agreement with instructors in score patterns and ranking, while
+    lower mean absolute error indicates closer numerical scores. Mean difference captures systematic over-scoring
+    or under-scoring.
+  annotation_process: ''
+  results: 'Claude achieved the strongest reported agreement after the framework was introduced: Pearson r rose
+    from 0.478 to 0.647, Spearman ρ from 0.449 to 0.690, and mean absolute error fell from 18.32 to 7.34. Gemini
+    reduced prediction error without improving rank-order agreement; GPT showed no significant improvement and reversed
+    the direction of its systematic bias.'
+  limitations: Even the best agreement remained moderate, with approximately 42% shared variance with instructor
+    scores, and the richer rubric did not benefit all three models equally.
+  sources:
+  - https://doi.org/10.3389/feduc.2026.1996990
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0fef2b6873]
   extracted: '2026-12-23'

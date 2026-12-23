@@ -46,6 +46,47 @@ facets:
   - text
   - image
   size: 113 clips from 82 lessons
+card:
+  task: Classify the dominant instructional practice and its sophistication in each classroom clip using its transcript
+    and optional video frames, and cite supporting transcript spans or timestamps.
+  items_built: The researchers surveyed 120 YouTube channels and selected 82 NGSS-aligned lessons totaling about
+    16.35 hours, filtering for authentic teacher-student interaction, clear audio and minimal non-classroom content.
+    They segmented these lessons by instructional activity into 113 clips lasting 6-600 seconds and generated timestamped
+    transcripts with Whisper large-v3, lightly correcting speaker attribution and scientific terminology.
+  example: '"What do you think will happen when we drop both objects?"'
+  scoring: Predicted practice labels are compared automatically with accepted expert labels, with accuracy calculated
+    as the percentage matching any valid label; macro-averaged F1, precision and recall are also reported, and persistently
+    unparseable outputs are excluded from accuracy and logged separately. Human evidence ratings are averaged for
+    each of three dimensions and across dimensions to produce the overall Evidence Quality Score (EQS).
+  judge: Automatic matching against expert labels scores classification, and two human raters score evidence quality.
+  scale: Four practice categories; sophistication Levels 1-4 or binary Low/High; classification accuracy and macro-F1
+    as percentages; evidence dimensions rated 1-3 and averaged.
+  validation: Evidence-rating agreement was κ = 0.91 for grounding, 0.92 for specificity and 0.73 for alignment.
+  score_meaning: Sophistication progresses from surface features at Level 1 to model-based inquiry at Level 4, with
+    Levels 1-2 grouped as Low and Levels 3-4 as High; higher classification accuracy means more predictions match
+    accepted expert labels. EQS assesses whether cited evidence supports the predicted category, provides enough
+    justification and identifies concrete quotes or timestamps, with higher scores indicating better evidence.
+  annotation_process: A doctoral student and a faculty member, both professionally trained in the CIP framework,
+    coded every clip and resolved differences through joint review and discussion to produce consensus practice
+    and sophistication labels. For evidence scoring, two raters independently assessed 60 outputs balanced across
+    practice categories and correctness, with 15 correct and 15 incorrect outputs from each of the two top-performing
+    models, then resolved disagreements through discussion.
+  results: InternVL3-78B achieved the highest classification accuracy, 53.6%, using vision plus text with zero-shot
+    prompting; its macro-F1 was 47.8%.
+  limitations: Publicly available YouTube demonstration videos may not capture the unscripted variability of everyday
+    classroom instruction.
+  sources:
+  - https://arxiv.org/abs/2602.18466
+  - https://github.com/VILab-Drexel/SciIBI
+  - https://vilab-group.com/project/sciibi
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_43624c3cb5

@@ -41,6 +41,41 @@ facets:
   - text
   - image
   size: 70 reports from 35 teams, four rubric criteria per report type
+card:
+  task: Assign rubric scores and brief feedback to a student team's executive summary or security advisory from
+    a simulated phishing incident.
+  items_built: Teams of three wrote reports during the 2024 and 2025 offerings of the undergraduate course Cybersecurity
+    in an Organization, using the INJECT Exercise Platform. Of 38 teams, 35 consented to research use; duplicate
+    submissions were removed, retaining each team's final report of each type.
+  example: ''
+  scoring: Model scores are compared with the instructors' reference scores to calculate evaluation accuracy as
+    percentage match, with per-criterion accuracy also reported. Each report was evaluated 10 times per model and
+    system, and accuracy and processing time were averaged across teams and runs.
+  judge: The reference scores come from exercise instructors, with review by the main instructor, who was the course
+    guarantor.
+  scale: 'Executive summary: four 0/1 criteria, totaling 0-4; security advisory: three 0/1 criteria and one 0-2
+    criterion, totaling 0-5; evaluation accuracy as percentage match and mean processing time in seconds.'
+  validation: ''
+  score_meaning: Binary criteria award one point for required evidence and zero otherwise, including partially correct
+    responses; the advisory's sections criterion awards two points when all required sections have meaningful content,
+    one when one section is missing or weak, and zero otherwise. Higher evaluation accuracy means closer agreement
+    with instructor scores, rather than higher-quality student reports.
+  annotation_process: Five instructors in 2024 and six in 2025 graded different subsets of submissions, consulting
+    the lead course instructor before and during grading. The main instructor then checked and, where needed, updated
+    the grades; instructors also reviewed all reports for prompt injection and found none.
+  results: ''
+  limitations: Human reference scores may contain errors, the rubrics are specific to one course, and model scoring
+    was inconsistent on criteria requiring document-structure understanding or contextual interpretation.
+  sources:
+  - https://arxiv.org/abs/2611.01785
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4f0d0f7fb4

@@ -42,6 +42,41 @@ facets:
   modality:
   - text
   size: 3 criteria groups (4 quality metrics, 5 characteristic scales, 2 learning-outcome measures)
+card:
+  task: Provide feedback on an EFL student's essay to help the student revise its content, organization and language.
+  items_built: The framework adapts Lee et al. (2023) to evaluate essay feedback and students' learning during revision.
+    In its application, 33 EFL learners independently wrote essays during writing courses and received gpt-3.5-turbo
+    feedback through the RECIPE platform.
+  example: ''
+  scoring: Experts rate feedback quality and characteristics, while learners report essay improvement and understanding
+    before and after receiving feedback. Results are reported as average ratings by dimension and essay rubric,
+    alongside the percentages preferring each prompting method.
+  judge: Twenty-one English education experts holding Korean Grade II Secondary School Teacher's Certificates rate
+    feedback, and the participating learners assess their learning outcomes.
+  scale: Feedback ratings on a 7-point Likert scale; mean ratings and feedback preference percentages.
+  validation: Agreement among annotators on feedback preference was fair, with Fleiss' kappa of 0.22.
+  score_meaning: Higher quality ratings indicate more detailed, accurate, relevant or helpful feedback, while higher
+    characteristic ratings indicate more positive, polite, specific, direct or extensive feedback rather than uniformly
+    better feedback. Learning outcomes capture students' perceived essay improvement and understanding, not independently
+    measured learning gains.
+  annotation_process: Experts evaluated rubric-based feedback generated with standard and score-based prompting
+    and indicated their preference between them. After using feedback to revise their essays, students completed
+    a questionnaire reflecting on their learning progress.
+  results: For gpt-3.5-turbo, score-based prompting significantly outperformed standard prompting on accuracy, relevance
+    and helpfulness across all three essay rubrics. Teacher preference favored score-based feedback at 74.38%, compared
+    with 12.50% for standard feedback and 13.12% reporting no difference.
+  limitations: The authors identify ChatGPT's black-box feedback generation as a transparency limitation because
+    it does not provide explicit justifications or rationales for its feedback.
+  sources:
+  - https://arxiv.org/abs/2310.05191
+  extracted: '2026-12-23'
+signals:
+  citations: 103
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bd6258005f

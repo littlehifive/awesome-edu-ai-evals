@@ -39,6 +39,32 @@ facets:
   modality:
   - text
   size: 651 student answers to 7 questions
+card:
+  task: Score a student's short answer to a database transaction exam question on a 0 to 5 scale.
+  items_built: The dataset contains answers written in English by 93 fourth-year information systems students to
+    seven questions in an actual Database Transaction course exam at Beni-Suef University in Egypt.
+  example: ''
+  scoring: Predicted grades are compared with the average of the two instructors' scores using Pearson correlation
+    and root mean squared error (RMSE).
+  judge: Two course instructors provide the reference scores.
+  scale: Grades from 0 to 5; Pearson correlation and RMSE against human scores.
+  validation: ''
+  score_meaning: Higher Pearson correlation means closer alignment with the pattern of human grades, while lower
+    RMSE means smaller numerical differences from those grades.
+  annotation_process: Two instructors scored each student answer, and their scores were averaged.
+  results: Fine-tuned GPT-2 achieved the highest Pearson correlation with human scores at 0.8813.
+  limitations: ''
+  sources:
+  - https://www.mdpi.com/article/10.3390/data11030057/s1
+  - https://doi.org/10.3390/data11030057
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5c4fd9253e

@@ -26,6 +26,46 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 40 student reports, 120 UML diagrams
+card:
+  task: Grade images of a student's UML use case, class and sequence diagrams using the supplied case study, suggested
+    answers and 11 criteria, and explain the point deductions.
+  items_built: Students completed an Order Process System modeling assignment in the Requirements Analysis and Modeling
+    course in 2023 and 2024. The authors reviewed 60 reports, excluded 20 with hand-drawn diagrams that GPT struggled
+    to interpret in a pilot study, and extracted the remaining diagrams as PNG images.
+  example: ''
+  scoring: Model scores and reasons for deductions are compared with the human reference scores and reasons under
+    the same rubric; diagram scores are summed for each report, and human-minus-model score differences are examined
+    across 40 reports. A manual analysis also classifies criterion-level comparisons into five discrepancy types.
+  judge: 'Reference scores come from two authors: the course''s 2024 teaching assistant and a university educator
+    with at least three years of experience teaching the course.'
+  scale: 'Use case diagrams: 0-4 points; class diagrams: 0-4; sequence diagrams: 0-3; report total: 0-11, with human-minus-model
+    score differences and five discrepancy types.'
+  validation: ''
+  score_meaning: A score difference of zero means agreement with the human score, a positive difference means the
+    model graded lower, and a negative difference means it graded higher; differences closer to zero indicate closer
+    agreement. Perfect Match means matching scores and deduction reasons; Misunderstanding means misapplying the
+    rubric; Overstrictness means rejecting acceptable alternatives; Wrong Identification means misreading diagram
+    elements; Reasonable Identification means correctly detecting an issue humans overlooked.
+  annotation_process: The first two authors independently graded four randomly selected reports, then all four authors
+    met to resolve unclear criteria and inconsistent interpretations. The second and fourth authors scored all 40
+    reports, and the first author checked a random sample of four reports for consistency. The first author labeled
+    discrepancy types after a pilot analysis with the third author.
+  results: GPT-4o's average report score was 1.18 points below the human reference on the 11-point scale. It assigned
+    higher report totals than humans in only two of the 40 cases.
+  limitations: The authors identify variable GPT outputs, simplified or subjective criteria that omit some complex
+    UML constructs, possible bias from students' permitted use of LLMs, and a scoring method that may not fully
+    capture diagram accuracy and completeness.
+  sources:
+  - https://arxiv.org/abs/2412.17200
+  - https://github.com/RorschachXR/GPT4UMLEval
+  extracted: '2026-12-23'
+signals:
+  citations: 22
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_203fd65ef0]
   extracted: '2026-12-23'

@@ -41,6 +41,39 @@ facets:
   modality:
   - text
   size: 3,019 student-expert explanation pairs
+card:
+  task: Predict the human correctness, completeness and similarity ratings for a student's explanation of a Java
+    code line, using the code context and an expert explanation.
+  items_built: Students in a Spring 2022 introductory Java lab study explained four programs selected from the PCEX
+    Worked Examples interface, with two explanation attempts supported by feedback and a third fill-in-the-blank
+    attempt. The corpus contains 3,019 student-expert explanation pairs, drawing on 40 annotated student explanation
+    submissions and explanations from two experts.
+  example: 'Program: PointTester; Line number: 12; Line code: private int y; Student1: initialize a private value
+    inside the point class with no value yet'
+  scoring: ''
+  judge: Expert annotations provide the reference scores.
+  scale: Binary correctness and completeness ratings of 0 or 1; similarity ratings from 1 to 5.
+  validation: Across eight annotation rounds, correctness agreement ranged from 75.3% to 95.5%, with kappa from
+    −0.026 to 0.365; kappa for the dimension labeled sufficiency ranged from −0.0123 to 0.648.
+  score_meaning: Correctness checks whether the explanation covers only topics relevant to the code line, while
+    completeness checks whether it covers all relevant topics. Similarity runs from 1 for very different explanations
+    to 5 for very similar explanations, with 2 indicating major conceptual differences, 3 indicating conceptual
+    differences and 4 indicating few conceptual differences.
+  annotation_process: Experts annotated student explanations for correctness, completeness and similarity to an
+    expert explanation. Inter-annotator agreement was recorded over eight rounds.
+  results: ''
+  limitations: ''
+  sources:
+  - https://journals.flvc.org/FLAIRS/article/view/138727
+  - https://zenodo.org/records/10912669
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

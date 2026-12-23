@@ -39,6 +39,36 @@ facets:
   modality:
   - text
   size: 50,413 essays (38% primary, 39% middle school, 23% high school); 10,000 with correction labels
+card:
+  task: Predict the human rubric scores for a Korean student's essay.
+  items_built: Students wrote 50,413 essays on 50 topics developed with expert advice, with recruitment considering
+    grade, academic level and gender. The collection includes argumentative and expository or creative writing;
+    records with losses or errors were excluded, and Interminds handled data quality inspection and verification.
+  example: ''
+  scoring: Predicted essay scores are compared with human reference scores using quadratic weighted kappa (QWK)
+    and Pearson correlation coefficient (PCC). The supplied evaluation code uses a test set containing 10% of the
+    data.
+  judge: The reference scores come from three expert raters.
+  scale: Essay total scores from 0 to 30 and expression, organization and content scores from 0 to 3; final metrics
+    are QWK and PCC.
+  validation: ''
+  score_meaning: QWK measures agreement with the human scores, while PCC measures how closely predicted and human
+    scores vary together. Higher values indicate closer agreement or association, respectively.
+  annotation_process: Each essay was evaluated using a rubric with up to 11 criteria. The labels retain each rater's
+    total and category scores, the mean essay total, and paragraph-level scores.
+  results: KoBERT achieved the highest reported scores in the performance table, with QWK of 81.16% and PCC of 82.28%,
+    compared with 77.76% and 80.96% for LSTM with Word2Vec.
+  limitations: ''
+  sources:
+  - https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=545
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

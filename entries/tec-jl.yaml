@@ -28,6 +28,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,469 evaluation sentences (806 development, 663 test) from 2,042 annotated-source sentences
+card:
+  task: Correct grammatical errors in a sentence written by a learner of Japanese, using minimal edits.
+  items_built: The authors randomly sampled 139 articles containing 2,042 sentences from 192,673 Japanese learner
+    articles in the NAIST Lang-8 corpus. The experimental splits contained 806 development sentences and 663 evaluation
+    sentences.
+  example: デザートを食べながら、チャンペンを飲みました。
+  scoring: System corrections are automatically compared with the human reference corrections using GLEU with 4-grams.
+    The authors also analyzed precision, recall and F0.5 on the core data using counts of correct and incorrect
+    corrections.
+  judge: GLEU automatically scores outputs against human reference corrections.
+  scale: 4-gram GLEU; supplementary precision, recall and F0.5.
+  validation: Sentence-level grammatical error detection on the 207-sentence core data had a Fleiss' kappa of 0.72
+    across the three annotators.
+  score_meaning: Higher GLEU scores indicate closer agreement with the reference corrections.
+  annotation_process: Three native Japanese university students first corrected 16 articles independently, then
+    discussed their corrections to establish annotation rules. The remaining articles were assigned so that each
+    sentence received two corrections, with all annotators discussing disagreements to reach a final decision. Corrections
+    used the whole article as context and retained alternatives when multiple interpretations were possible.
+  results: ''
+  limitations: Annotators sometimes differed in whether they considered a phrase to require correction.
+  sources:
+  - https://aclanthology.org/2020.lrec-1.26/
+  - https://github.com/koyama-aomi/TEC-JL
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a5e162ef07]
   extracted: 2026-12-23

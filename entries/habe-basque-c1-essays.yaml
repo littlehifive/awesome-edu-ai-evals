@@ -30,6 +30,49 @@ facets:
   rated_responses: true
   modality: [text]
   size: "3,200 essays (2,600 train, 300 validation, 300 test)"
+card:
+  task: Assign criterion-specific scores to a Basque C1 exam essay and, in the feedback-generation task, write feedback
+    and extract and categorize learner errors.
+  items_built: HABE supplied 3,200 handwritten certification-exam essays, which were digitized using OCR and manually
+    checked for readability. The essays average 334.29 words and were split into 2,600 training, 300 validation
+    and 300 test items.
+  example: ''
+  scoring: Predicted essay scores are compared with professional evaluators' scores using QWK, weighted F1 and Pearson
+    correlation. Feedback consistency is measured by mapping generated feedback to scores with a fine-tuned RoBERTa-EusCrawl
+    Large model and calculating QWK against reference scores; expert judgments of extracted errors yield Fidelity
+    Rate, Extraction Accuracy and micro-F1 Categorization Accuracy.
+  judge: Automatic metrics use HABE professional evaluators' reference scores, RoBERTa-EusCrawl Large scores feedback,
+    and nine native Basque speakers with linguistics and philology backgrounds assess extracted errors.
+  scale: Criterion scores from A to E; QWK, weighted F1 and Pearson correlation for scoring, QWK for feedback consistency,
+    percentages for fidelity and extraction accuracy, and micro-F1 for categorization.
+  validation: The feedback-to-score model achieved QWK 0.776 and weighted F1 89.0. Human agreement was 95.74% on
+    whether an excerpt existed in the essay, 71.28% on whether it contained an error, 68.33% on error categorization
+    and 68.09% on whether the model correctly detected the error.
+  score_meaning: A is the highest essay-performance label, and the reference overall essay score is a weighted sum
+    of criterion scores. Higher evaluation values indicate closer agreement with reference scores, greater feedback-score
+    consistency, more faithful extraction of essay text, more extracted sentences containing learner errors, or
+    more accurate error categorization.
+  annotation_process: HABE professional evaluators assigned the original scores across five criteria. Professional
+    C1 evaluators from Hitzez Euskaltea and Urrats Euskaltea then used the essays and scores to write feedback and
+    extract categorized errors under shared guidelines that allowed variation. For manual evaluation of four models,
+    experts, including current or former HABE evaluators, checked whether each extracted sentence existed in the
+    essay, contained an error, was categorized appropriately and had its error correctly detected.
+  results: Fine-tuned Latxa 70B achieved the best Correctness scoring result, QWK 57.23, compared with 43.82 for
+    RoBERTa-EusCrawl. GPT-5 led the manual error-extraction evaluation, including a Fidelity Rate of 100%, while
+    fine-tuned Latxa covered a broader range of error categories.
+  limitations: Feedback experiments focused on Correctness, Task Alignment feedback was excluded because essay prompts
+    were unavailable, OCR artifacts at a 3.01% character error rate affected error evaluation, and manual evaluation
+    measured neither the pedagogical significance nor the recall of extracted errors.
+  sources:
+  - https://arxiv.org/abs/2512.08713
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 51
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ff8847dff6]
   extracted: 2026-12-23

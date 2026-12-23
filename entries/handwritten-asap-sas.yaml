@@ -26,6 +26,32 @@ facets:
   rated_responses: false
   modality: [image, text]
   size: 350 transcriptions (185 for prompt 3, 165 for prompt 4; version 1.0)
+card:
+  task: Score the content of a handwritten short answer to a given prompt.
+  items_built: 'The dataset contains handwritten copies of ASAP-SAS test-set answers: 185 for prompt 3 and 165 for
+    prompt 4. The copies were scanned, aligned and cropped into 1960 × 1575 pixel images.'
+  example: ''
+  scoring: ''
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: Scoring handwritten answers performed significantly worse than scoring typed answers because of handwriting
+    recognition errors. Postprocessing with a unigram language model brought performance very close to that on typed
+    input.
+  limitations: The full description file for prompt 4 is missing.
+  sources:
+  - https://github.com/catalpa-cl/handwritten-shortanswer-scoring
+  - https://doi.org/10.1109/icfhr2020.2020.00054
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9440e50027]
   extracted: 2026-12-23

@@ -25,6 +25,31 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 rubric cells (4 components by 2 dimensions, 0-1.5 each); 200 tasks not released
+card:
+  task: Write a formal program specification with Input, Output, Preconditions and Postconditions for a given introductory
+    programming task.
+  items_built: The evaluation used 200 held-out tasks covering summation and counting patterns.
+  example: ''
+  scoring: Experts scored generated specifications with a rubric that distinguishes semantic correctness from formal
+    representation, with results reported as percentages of the maximum rubric score.
+  judge: Experts assign the rubric scores.
+  scale: Percentage of the maximum rubric score, with formal representation also reported separately.
+  validation: ''
+  score_meaning: Higher percentages indicate closer alignment with the course-defined specification requirements.
+  annotation_process: ''
+  results: The LoRA-tuned Gemma 2 2B achieved 83.4% of the maximum rubric score, compared with 43.8% for the base
+    model. Formal-representation scores were 84.9% and 17.3%, respectively.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2612.20965
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c8cd6e8927]
   extracted: 2026-12-23

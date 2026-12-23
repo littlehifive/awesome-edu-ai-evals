@@ -41,6 +41,34 @@ facets:
   modality:
   - text
   size: 25,555 QA pairs (22,519 train, 2,578 validation, 458 test)
+card:
+  task: Answer an English science question aligned with Bangladesh's Class 9-10 curriculum, choosing an option or
+    writing an explanation, calculation or derivation as required.
+  items_built: Qwen3.8-27B, GPT-OSS-120B, GPT-OSS-20B, ALLaM-2-7B, GPT-OSS-Safeguard-20B, legacy Groq and Gemini
+    generated questions with source evidence anchors from 2,156 textbook chunks across 39 chapters, covering 11
+    question types including 2,464 multiple-choice questions. All pairs underwent grounding verification, 7,555
+    were manually reviewed and edited against the original textbook chunks, and checks confirmed no exact duplicates,
+    within-subject near-duplicate question pairs at TF-IDF cosine similarity of 0.90 or above, or missing MCQ options.
+  example: ''
+  scoring: ''
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://data.mendeley.com/datasets/ktdbjc3rrd
+  - https://doi.org/10.17632/ktdbjc3rrd
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e014541f51

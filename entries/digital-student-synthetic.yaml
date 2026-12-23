@@ -51,6 +51,38 @@ facets:
   modality:
   - text
   size: 2,562 single-turn and 477 multi-turn held-out records from 61 synthetic learners (open); private real-learner test set of unstated size
+card:
+  task: Predict which answer option a learner selects for a question, either on the first attempt or after tutor
+    guidance, using the supplied learner profile and prior interaction information.
+  items_built: 'The leaderboard uses a private test set of real Israeli 7th-graders'' maths and science answers.
+    Its open companion was generated entirely by a rule-based program with eight learner behaviours: 64 learners
+    were exported, 61 had held-out records, and the maths test files contain 2,562 first-answer records and 477
+    after-guidance records in Hebrew and Arabic.'
+  example: ''
+  scoring: The published scorer runs StudentSim's evaluation and compares the model's selected option with the learner's
+    recorded option. It reports F as the share of matching first answers and R as the share of matching answers
+    after tutor guidance.
+  judge: The automated scorer matches predictions against recorded learner answers.
+  scale: Binary match per answer; F and R are shares of matching answers.
+  validation: ''
+  score_meaning: A match counts whether the learner's answer is correct or incorrect, so higher scores mean closer
+    reproduction of learner behaviour rather than better subject knowledge. A score of 1 means every predicted answer
+    matches the learner's recorded answer for that measure.
+  annotation_process: Predictions are compared automatically with the recorded answers; the synthetic reference
+    answers were sampled from each programmed behaviour's answer distribution.
+  results: ''
+  limitations: The synthetic data cannot be regenerated from the release because the generator and exporter are
+    not published.
+  sources:
+  - https://huggingface.co/datasets/yuvilab/digital-student-synthetic
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 72
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8eb0f53c42

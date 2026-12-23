@@ -38,6 +38,38 @@ facets:
   - text
   size: 86 labeled submissions across 10 error types
   rated_responses: false
+card:
+  task: Given a programming problem and an incorrect C++ submission, decide whether each of ten logical error types
+    is present in the code.
+  items_built: The researchers collected 86 incorrect submissions to Aizu Online Judge's Introduction to Programming
+    1 course through its public API and manually labeled them using ten error categories adapted from prior research.
+    They retained only submissions whose labels two annotators agreed on.
+  example: ''
+  scoring: The model's Yes/No predictions are compared with the human labels for each error type. Results report
+    correct classifications by type and across all 86 submissions, alongside per-type and average false positive
+    rates for predicting error types that are absent.
+  judge: The reference labels come from two human annotators.
+  scale: Binary presence labels for ten error types; classification accuracy and false positive rate.
+  validation: ''
+  score_meaning: A label of 1 means the error type is present, and 0 means it is absent. Higher accuracy means more
+    correct error diagnoses, while lower false positive rates mean fewer absent error types are incorrectly flagged.
+  annotation_process: Two annotators labeled the collected submissions manually. Only cases with agreed labels were
+    retained for evaluation.
+  results: GPT-4 with error descriptions achieved the best reported accuracy, 86% (74/86), with an average false
+    positive rate of 0.13. GPT-3.5-Turbo achieved 56% (48/86) with descriptions and 35% (30/86) without them.
+  limitations: The error categories give insufficient attention to language-specific features, making errors involving
+    features such as class-based programming or pointers difficult to detect.
+  sources:
+  - https://arxiv.org/abs/2404.19336
+  - https://github.com/SChaeck/llm-logical-error-detection
+  extracted: '2026-12-23'
+signals:
+  citations: 19
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7671217f8c

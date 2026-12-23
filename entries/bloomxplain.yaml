@@ -24,6 +24,30 @@ facets:
   rated_responses: false
   modality: [text]
   size: 360 question-answer pairs (30 per domain at each of four levels)
+card:
+  task: Write a tutor-style explanation for a STEM question at its assigned Bloom's Taxonomy level.
+  items_built: Claude 3.7 Sonnet generated 360 English question-answer pairs covering mathematics, science and technology
+    from elementary to undergraduate level. Two annotators reviewed the pairs, which are labeled by Bloom's Taxonomy
+    level.
+  example: ''
+  scoring: DeepEval GEval evaluates explanations for correctness, Bloom alignment and pedagogical soundness.
+  judge: DeepEval GEval assigns the automated scores.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: One high school physics teacher rated 216 explanations on 0-10 scales.
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.5281/zenodo.18336596
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_aaa19d0993]
   extracted: '2026-12-23'

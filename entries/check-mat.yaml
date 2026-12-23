@@ -44,6 +44,45 @@ facets:
   - text
   - image
   size: 122 solutions across 7 task types (tasks 13-19)
+card:
+  task: Read a student's scanned handwritten mathematics solution and assign a score according to the task's EGE
+    grading criteria.
+  items_built: The author compiled 122 real student solutions from the official EGE expert guide, retaining the
+    problem statements, expert grades and grading justifications across seven task types. Images were standardized
+    in dimensions and resolution, and three evaluation versions provide the problem and student solution alone,
+    with the correct final answer, or with a transcribed step-by-step reference solution.
+  example: ''
+  scoring: 'Automatically extracted model scores are compared with the official expert grades: Accuracy is the percentage
+    of exact matches, and Average Score Distance is the mean absolute point difference. Quality Score averages normalized
+    closeness, calculated for each item as 100% × (1 − absolute point difference / task-specific maximum score).'
+  judge: Automated comparison with reference grades assigned by EGE expert teachers.
+  scale: Integer grades from 0-2, 0-3 or 0-4 by task; exact-match Accuracy (%), Quality Score (%) and Average Score
+    Distance in points.
+  validation: ''
+  score_meaning: Rubric points reflect correct solution steps, valid reasoning and an accurate final answer. Higher
+    Accuracy and Quality Score and lower Average Score Distance indicate closer agreement with experts; a Quality
+    Score of 100% means exact agreement, while an Average Score Distance of 0.60 means grades differ by 0.60 points
+    on average.
+  annotation_process: The reference grades were taken from the official EGE expert guide, where experts assessed
+    solutions against a gold-standard solution and a task-specific grading rubric. The guide also supplied detailed
+    justifications for the grades.
+  results: 'OpenAI o4-mini achieved the best results with the correct final answer supplied: 56.56% Accuracy, 78.17%
+    Quality Score and 0.60 Average Score Distance.'
+  limitations: The authors identify the small dataset, primarily zero-shot evaluation, handwriting-recognition errors,
+    difficulties applying rubrics and integrating reference information, limited explainability, and exclusion of
+    larger frontier models because of computational and budget constraints.
+  sources:
+  - https://arxiv.org/abs/2507.22958
+  - https://huggingface.co/datasets/Karifannaa/EGE_Math_Solutions_Assessment_Benchmark
+  - https://github.com/Karifannaa/Auto-check-EGE-math
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 246
+  github_stars: 17
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_162544767c

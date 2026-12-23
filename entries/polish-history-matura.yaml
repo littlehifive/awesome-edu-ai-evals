@@ -28,6 +28,42 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 112 questions from 3 exam papers (36, 39 and 37), each paper ending in an essay with three topic options
+card:
+  task: Answer Polish history examination questions using the supplied sources and historical knowledge, or write
+    an essay of at least 600 words on a specified topic.
+  items_built: 'The questions came from Central Examination Board papers: 36 questions across 25 tasks in 2023,
+    39 across 25 tasks in 2024, and 37 across 24 tasks in 2025. Each paper ended with a choice of three essay topics,
+    and researchers manually labeled questions by geographical scope, historical period and source type.'
+  example: '"Determine which of the documents cited in fragments A-C was created first. Justify your answer by referring
+    to the sources and your own knowledge"'
+  scoring: Responses receive points under the official CKE marking guidelines, with scores normalized and averaged
+    across years and three runs to produce overall, short-answer and essay rankings. Human comparisons use normalized
+    scores, Wasserstein distance and equating; ranking uncertainty uses 95% bootstrap confidence intervals from
+    5,000 replications.
+  judge: Scoring follows official CKE guidelines and is cross-checked by one CKE-trained, experienced Matura examiner.
+  scale: Most questions are worth 1 or 2 points and each essay 15; mean normalized scores are reported as percentages.
+  validation: ''
+  score_meaning: Higher percentages mean that responses earned a larger share of the available examination points.
+    A complete model run has 90 available points because it includes all three essay topics, compared with 60 for
+    a human examinee who chooses one.
+  annotation_process: Each short-answer question and each essay topic received three model responses, which were
+    scored under the official marking guidelines and cross-checked by the examiner. The examiner worked voluntarily.
+  results: Claude Sonnet 4.6 led with a mean normalized score of 96.6%, compared with the human examinee average
+    of 44.1% across the three years. Every evaluated model placed at or above the human cohort's 94th centile.
+  limitations: The authors identify limited coverage from three papers, aggregate-only human data, different essay-selection
+    conditions for humans and models, closed-source models, possible training contamination, baseline-only prompting
+    and the exclusion of Polish monolingual models; they also find that essay grading barely distinguishes correct
+    from incorrect argumentative stances.
+  sources:
+  - https://arxiv.org/abs/2608.12343
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c781b415f1]
   extracted: 2026-12-23

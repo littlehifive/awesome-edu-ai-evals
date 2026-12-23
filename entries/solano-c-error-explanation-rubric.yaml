@@ -27,6 +27,51 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 binary criteria
+card:
+  task: Explain a novice programmer's C compile-time or run-time error using the supplied source code and error
+    context.
+  items_built: The rubric draws on earlier programming-feedback research, including criteria from Ross et al., and
+    was applied to 8,000 student error cases from DCC Help logs collected across three teaching periods at one Australian
+    university. These comprised approximately 5,600 compile-time and 2,400 run-time cases, with 50 of each randomly
+    sampled for expert evaluation.
+  example: ''
+  scoring: Each explanation receives eight binary judgments, with an automated criterion passing only when all three
+    LLM judges agree; reported scores are the proportion of responses passing each criterion and all eight criteria,
+    with the latter split by error type. Experts also rank the eight candidate responses for each case, and these
+    rankings are summarized as mean rank and first- and last-place rates.
+  judge: Four experienced CS1 teaching staff and an ensemble of GPT-4.1, Gemini-2.5-Flash and Qwen3-32B assign scores.
+  scale: Eight 0-or-1 criterion scores; criterion and all-criteria pass rates from 0 to 1; expert ranks from 1 to
+    8.
+  validation: Expert-LLM Gwet's AC1 was 0.75 for correctness, 0.57 for selectivity, 0.05 for completeness, 0.46
+    for clarity, 0.71 for novice appropriateness, 0.74 for no solution, 0.71 for no overhelp and 0.08 for Socratic
+    guidance. Expert agreement was 0.84 for correctness and −0.12 for Socratic guidance; clarity agreement was 0.20
+    in the table and 0.29 in the prose.
+  score_meaning: 'A 1 means the explanation meets the criterion: technical accuracy, relevant information only,
+    all information needed to understand the error, readable and economical wording, novice accessibility, no full
+    solution, room for independent problem solving, or relevant guiding questions or statements. Higher pass rates
+    are better, so an all-criteria rate of 0.34 means 34% of responses satisfy every criterion; lower expert ranks
+    are better.'
+  annotation_process: Each expert rated 20 unique cases plus 20 cases shared by all four experts, scoring 320 responses
+    each; model identities were hidden and response order randomized. For shared cases, one randomly selected expert
+    annotation per case entered the aggregate scores to preserve equal weighting. Each LLM judge first generated
+    its own explanation and then evaluated the candidate response in a second turn, with explanation-structure constraints
+    removed before judging and temperature set to 0.
+  results: GPT-4.1 had the best expert mean rank, 3.09, and passed all criteria on 34% of compile-time and 30% of
+    run-time responses under expert scoring. Base Qwen3-32B led the LLM-judged all-criteria rates at 34% and 26%,
+    respectively.
+  limitations: The authors identify judge self-bias involving GPT-4.1 and Qwen3-32B, weak agreement on some criteria,
+    limited generalizability from one institution, and possible ranking bias because the original DCC Help responses
+    used a different structure.
+  sources:
+  - https://arxiv.org/abs/2507.05305
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6909f1caca]
   extracted: 2026-12-23

@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,046 essays on 12 questions
+card:
+  task: Assign a score to an Arabic undergraduate exam essay using the question-specific marking criteria.
+  items_built: Students volunteered their typed responses from compulsory midterm assessments, producing 2,046 essays
+    across 12 questions in four courses at Umm Al-Qura University. Course faculty wrote the questions, which the
+    authors checked against criteria covering clarity, relevance, fairness and alignment with learning outcomes,
+    and revised when needed.
+  example: '"Explain in detail the difference between the terms ''data'' and ''information'', supplementing their
+    answers with examples of each type".'
+  scoring: Predicted marks are compared with the first marker's scores using Quadratic Weighted Kappa (QWK) and
+    F1 across held-out essays. Each experiment uses a random 70/15/15 training, validation and test split, with
+    results reported for the full dataset and separate subsets.
+  judge: The reference scores come from each course's provider, who was the first human marker.
+  scale: Marks normalized to 0-5; agreement reported as QWK and F1.
+  validation: For Q1-Q6, agreement between the two human markers ranged from 0.174 to 0.690 QWK, with reported correlations
+    from 0.574 to 0.834.
+  score_meaning: Marks represent credit earned against question-specific criteria; for Q1, defining data earns 1
+    point, identifying information earns 1, distinguishing them earns 2, and relevant examples earn 1. Higher QWK
+    and F1 indicate closer agreement with the first marker, with QWK accounting for chance agreement and penalizing
+    larger mark differences more heavily.
+  annotation_process: 'Each essay received two scores: one from the course provider and one from another member
+    of the same faculty familiar with the content. Course directors supplied detailed guidelines for scoring individual
+    criteria and determining the final mark; nine faculty members collectively prepared and scored the exams.'
+  results: AraBERT achieved 0.884 QWK and 0.78 F1 on the full dataset, and 0.971 QWK and 0.95 F1 on Environmental
+    Chemistry, its strongest course-level result. Human-marker QWK on Q1-Q6 ranged from 0.174 to 0.690.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2407.11212
+  - https://osf.io/dp2nh/?view_only=4ac6373c60214ea6952855f81507fec7
+  extracted: '2026-12-23'
+signals:
+  citations: 24
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6546463bff]
   extracted: 2026-12-23

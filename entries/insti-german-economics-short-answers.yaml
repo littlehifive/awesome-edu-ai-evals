@@ -38,6 +38,30 @@ facets:
   modality:
   - text
   size: 500 student answers to 10 questions (50 each), three examiner scores per answer
+card:
+  task: Assign 0 to 5 points to a student's German short answer to an undergraduate institutional economics question.
+  items_built: The dataset contains 500 student answers to 10 questions, released with a point-assessment sample
+    solution for each question and scores from three human examiners.
+  example: ''
+  scoring: Model-assigned points are compared with human examiners' points using quadratic weighted kappa (QWK).
+  judge: Three human examiners provide the reference scores.
+  scale: Per-answer scores from 0 to 5 points; agreement with human scores measured by QWK.
+  validation: ''
+  score_meaning: Higher QWK means closer agreement between the model's grades and the human examiners' grades.
+  annotation_process: Three human examiners graded each answer.
+  results: The highest reported LLM-human agreement on Insti was a QWK of 0.687.
+  limitations: ''
+  sources:
+  - https://github.com/abdullahalzubaer/ictai2025
+  - https://doi.org/10.1109/ictai66417.2025.00049
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5433a1894b

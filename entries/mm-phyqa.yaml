@@ -28,6 +28,39 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: About 4,500 questions (about 300 originals plus ChatGPT-augmented variants), 85/15 train-test split; a chain-of-thought variant pairs each question with two related exemplars
+card:
+  task: Select the correct option for a high-school physics question using its text and diagram, and explain the
+    reasoning step by step.
+  items_built: The authors manually created around 300 questions from public Indian competitive-exam preparation
+    resources and expanded them to 4,500 with ChatGPT rephrasing and numerical variation, using question-specific
+    Python functions to recompute answers and manual corrections to fix augmentation errors. They used an 85/15
+    train-test split with roughly matching proportions of the four answer options.
+  example: 'A ball of mass (m) 0.5 kg is attached to the end of a string having length (L) 0.5m. The ball is rotated
+    on a horizontal circular path about vertical axis. The maximum tension that string can bear is 324 N. The maximum
+    possible value of angular velocity of ball (in rad/s) is: Options: a) 9 b) 18 c) 27 d) 36'
+  scoring: Selected options are compared with the correct answers to calculate test-set accuracy. Generated explanations
+    are compared with the reference explanations using ROUGE-1, ROUGE-2 and ROUGE-L.
+  judge: Automatic comparison with the answer key and reference explanations assigns the scores.
+  scale: Answer accuracy and ROUGE-1, ROUGE-2 and ROUGE-L, reported as proportions.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 71.65% means the model selected the correct
+    option on 71.65% of test questions. Higher ROUGE scores indicate greater textual overlap with the reference
+    explanations.
+  annotation_process: Outputs are compared automatically with the stored correct options and step-by-step reference
+    explanations.
+  results: LLaVA-1.5 13b fine-tuned with MI-CoT prompting and a LoRA rank of 128 achieved the highest reported accuracy,
+    71.65%, with ROUGE-1 of 0.677, ROUGE-2 of 0.582 and ROUGE-L of 0.650.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2404.08704
+  extracted: '2026-12-23'
+signals:
+  citations: 34
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6e5b3a71fe]
   extracted: '2026-12-23'

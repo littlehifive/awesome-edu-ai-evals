@@ -38,6 +38,40 @@ facets:
   modality:
   - text
   size: 1,000 question-answer pairs
+card:
+  task: Answer a programming question while implicitly matching the difficulty of the response to the questioner's
+    text, without being told the user's comprehension level.
+  items_built: The authors scraped Stack Overflow questions as of July 1, 2023, and selected 1,000 question-answer
+    pairs, mainly about source code and execution environments. HTML tags were removed.
+  example: ''
+  scoring: FKGL, FRE, SMOG, NERF and text length are calculated for questions and generated answers, and Spearman's
+    rank correlations are computed across pairs for each measure. BERTScore compares generated answers with the
+    collected human answers; mean scores, mean absolute errors and counts of inappropriate generations such as blanks
+    are also recorded.
+  judge: Automated readability metrics, text-length measurements and BERTScore assign the scores.
+  scale: Spearman's rank correlation for four readability measures and text length; BERTScore against human answers.
+  validation: ''
+  score_meaning: Higher positive readability correlations mean that answers tend to become more difficult as questions
+    become more difficult, while higher length correlations mean that longer questions tend to receive longer answers.
+    Higher BERTScore indicates greater similarity to the human answer, but these measures do not establish that
+    an answer matches the user's actual comprehension.
+  annotation_process: Generated answers are scored automatically against the question's readability and length measurements
+    and the corresponding human reference answer.
+  results: ''
+  limitations: The authors identify limited domain coverage, the need for sufficiently long responses and language-specific
+    readability metrics, unverified alignment with users' actual comprehension, and possible training-data overlap
+    for models released after collection.
+  sources:
+  - https://arxiv.org/abs/2402.14453
+  - https://github.com/satoshi-2000/llms-suitable
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_162c1fd3bd

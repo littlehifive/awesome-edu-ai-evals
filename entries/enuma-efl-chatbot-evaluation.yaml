@@ -40,6 +40,38 @@ facets:
   modality:
   - text
   size: 19 test prompts in 6 criterion groups
+card:
+  task: Respond to each test prompt as an English conversation practice chatbot for Korean elementary pupils while
+    following the requested conversational behavior.
+  items_built: The researchers developed 19 targeted test prompts from design principles established through a needs
+    analysis with product owners. The prompts test six criteria through nine prompt types, including unfamiliar
+    topics, early termination, off-topic answers, name recognition and toxic input.
+  example: ''
+  scoring: GPT-4 evaluates responses against the conversational criteria, with Phase 4 reporting scores by prompt
+    type and an average score for each model. Phase 5 rates relevance, coherence and adherence to conversational
+    guidelines, then aggregates the ratings into an overall score for each model-prompt combination.
+  judge: GPT-4 assigns the quantitative performance ratings.
+  scale: Ratings from 1 to 5; average model scores and aggregate model-prompt combination scores.
+  validation: ''
+  score_meaning: Higher scores indicate better performance against the requested conversational behaviors and evaluation
+    criteria.
+  annotation_process: Each model was tested three times in Phase 4 using a designated assessment prompt. In Phase
+    5, 17 models were paired with five prompt templates, and each of the 85 combinations was assessed 19 times using
+    the Phase 4 criterion prompt.
+  results: In Phase 4, the untrained Mistral-7B had the highest reported average score, 4.37. In Phase 5, dolphin-2.6-mixtral-8x7b
+    with prompt-v5 scored highest at 4.41.
+  limitations: The authors identify further validation of the framework's reliability and generalizability across
+    EFL contexts, models and educational settings as necessary future work.
+  sources:
+  - https://arxiv.org/abs/2409.04987
+  extracted: '2026-12-23'
+signals:
+  citations: 18
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_cbb2ee89b8

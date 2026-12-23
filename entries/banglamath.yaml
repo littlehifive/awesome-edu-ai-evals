@@ -40,6 +40,41 @@ facets:
   modality:
   - text
   size: 1,703 problems (508 grade 6, 679 grade 7, 516 grade 8), plus 60-item distractor and translation sets
+card:
+  task: Solve each Bangla math problem and provide its numerical answer, multiple-choice selection or descriptive
+    answer.
+  items_built: The authors compiled 508 grade 6, 679 grade 7 and 516 grade 8 problems from school exercise books,
+    quizzes and exam materials, converting PDF and Word files to text automatically or through manual transcription.
+    They excluded questions requiring visual interpretation, removed duplicates, cleaned the text and conducted
+    multiple rounds of human validation.
+  example: '"The doctor asked a patient to take 1 tablet every half hour from 6 AM to 12 PM. How many tablets does
+    the patient need in total?"'
+  scoring: Extracted numerical answers are compared with the annotated answers using exact numerical matching, while
+    descriptive answers are judged for similarity in meaning. Accuracy is the percentage of responses marked correct,
+    reported by grade and by arithmetic and reasoning complexity.
+  judge: Numerical answer matching and manual judgment by the authors determine correctness.
+  scale: Correct or incorrect per response; percentage accuracy.
+  validation: ''
+  score_meaning: A response is correct when its numerical answer exactly matches the reference or its descriptive
+    answer has the same meaning. Higher accuracy means more problems were answered correctly; 80% means four out
+    of five answers were correct.
+  annotation_process: The authors manually verified model outputs against the reference answers to handle formatting
+    inconsistencies and ambiguities.
+  results: Gemini 2.5 Flash and DeepSeek V3 were the top-performing models, each achieving at least 80% accuracy
+    across all three grades. All evaluated models fell below 50% accuracy on problems requiring four or more reasoning
+    steps.
+  limitations: Budget constraints and restricted API access limited the range of models evaluated.
+  sources:
+  - https://arxiv.org/abs/2510.12836
+  - https://github.com/TabiaTanzin/BanglaMATH-A-Bangla-benchmark-dataset-for-testing-LLM-mathematical-reasoning-at-grades-6-7-and-8
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_44b5e612d6

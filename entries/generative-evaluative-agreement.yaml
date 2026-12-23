@@ -24,6 +24,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 150 synthetic profiles, 24 skills, 6 assignments (7,788 skill observations)
+card:
+  task: Generate a Python programming response for an assigned skill profile, then score that response against the
+    same skill rubric to test whether the scores recover the intended proficiency.
+  items_built: The authors sampled profiles from 10 archetypes with Gaussian noise (σ = 0.04), using official course
+    learning outcomes to define the skill dimensions. Each profile attempted all six assignment slots regardless
+    of adaptive routing, producing 862 result records and 7,788 paired skill observations across 23 skills; dictionary
+    collection management was not tested.
+  example: ''
+  scoring: Observed skill scores are compared with the intended profile scores using pooled and per-skill Pearson
+    correlation and mean signed bias, calculated as observed minus intended score. Scores are also converted into
+    eight proficiency bands to calculate exact classification accuracy and accuracy within one adjacent level.
+  judge: Claude Sonnet 4.6 and, in a repeated simulation, Claude Haiku 4.5 assign rubric-based skill scores.
+  scale: Per-skill scores from 0 to 1; eight ordinal proficiency bands; Pearson r, mean signed bias, exact accuracy
+    and accuracy within ±1 level.
+  validation: The pooled Pearson correlation had a 95% bootstrap confidence interval of [0.684, 0.712], based on
+    1,000 resamples. After Benjamini-Hochberg correction across 23 skills, 19 skill correlations remained significant
+    at α = 0.05.
+  score_meaning: Higher correlation means better recovery of differences in intended skill, while signed bias closest
+    to zero means less systematic overestimation or underestimation. The proposed thresholds are r > 0.7 for fine-grained
+    proficiency reporting and r > 0.4 for binary routing; skills below 0.4 require human validation before routing
+    use.
+  annotation_process: 'Each student-slot pair used two sequential API calls: one generated code from the full skill
+    profile and assignment, and the other scored that code using the identical rubric. The scorer returned a 24-element
+    skill vector, marking non-applicable skills as −1 and excluding them from scoring; the scalar assignment score
+    was the rounded mean of applicable skill scores multiplied by 100.'
+  results: Sonnet 4.6 achieved pooled r = 0.698, mean signed bias +0.059, exact proficiency accuracy of 34.8% and
+    accuracy within one adjacent level of 64.4%. Haiku 4.5 achieved pooled r = 0.447.
+  limitations: The authors identify synthetic rather than real-student profiles, testing limited to two Claude models
+    on Python OOP, no direct ablation of rubric granularity or scorer identity, and the possibility that matching
+    generator and evaluator distortions conceal bias.
+  sources:
+  - https://arxiv.org/abs/2605.19529
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_72f0922b68]
   extracted: '2026-12-23'

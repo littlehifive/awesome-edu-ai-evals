@@ -39,6 +39,42 @@ facets:
   modality:
   - text
   size: 6,573 questions (3,379 Python, 1,630 JavaScript, 1,564 English learning), not released
+card:
+  task: Generate an answer to a learner's programming or English-language question that matches the learner's accepted
+    answer in content, detail, style and correctness.
+  items_built: The authors collected StackExchange questions with an accepted answer and at least one alternative
+    response from users who had asked at least four questions. The dataset contains 3,379 Python questions from
+    553 users and 1,630 JavaScript questions from 276 users, all from 2022, plus 1,564 English-learning questions
+    from 341 users posted from 2018 onward.
+  example: ''
+  scoring: BERTScore measures similarity between generated and accepted answers, while GPT-4o compares two generated
+    answers against the original question and accepted answer, with selection frequencies reported across questions
+    for each scenario pair. Human experts also choose which of two answers more closely matches the accepted answer.
+  judge: BERTScore, GPT-4o and at least two human experts per domain evaluate the answers.
+  scale: BERTScore reported as a percentage; pairwise answer choices aggregated as selection percentages.
+  validation: On 100 labeled questions per domain, experts preferred own-3-shot over similar-3-shot in 67% of Python,
+    68% of JavaScript and 70% of English cases, agreeing with the direction of GPT-4o's preferences.
+  score_meaning: Pairwise choices favor answers that meet the question's requirements, match the accepted answer's
+    detail and style, use matching programming methods where applicable, and are correct. Higher selection percentages
+    indicate more frequent preference over a particular alternative, while higher BERTScore indicates greater similarity
+    to the accepted answer.
+  annotation_process: GPT-4o evaluated all ten pairs of the five generation scenarios for each question, with answer
+    order randomized to reduce order bias. Experts used a blind-voting application to compare own-3-shot with similar-3-shot,
+    could skip when unsure, and provided open-ended reasons for their choices.
+  results: 'GPT-4o using three accepted answers from the same learner achieved the highest BERTScores: 68.50% for
+    Python, 70.20% for JavaScript and 52.58% for English.'
+  limitations: The authors identify training-data biases, long-term effects on learning outcomes and validation
+    across additional datasets and domains as areas requiring further investigation.
+  sources:
+  - https://arxiv.org/abs/2506.10829
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e9928c13ee

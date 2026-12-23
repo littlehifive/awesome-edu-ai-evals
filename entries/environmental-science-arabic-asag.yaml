@@ -38,6 +38,31 @@ facets:
   modality:
   - text
   size: 610 answers to 61 questions
+card:
+  task: Assign a grade from 0 to 5 to an Arabic student short answer to an environmental science question.
+  items_built: The dataset contains 610 student answers to 61 questions from Egypt's Environmental Science curriculum.
+  example: ''
+  scoring: Predicted grades are compared with human grades using Quadratic Weighted Kappa, Pearson correlation and
+    Root Mean Squared Error.
+  judge: The reference grades come from two human annotators.
+  scale: Human grades from 0 to 5; QWK, Pearson correlation and RMSE for automatic grading.
+  validation: ''
+  score_meaning: Higher QWK and Pearson correlation indicate closer agreement with human grades, while lower RMSE
+    indicates smaller grading errors.
+  annotation_process: Two annotators graded each student answer.
+  results: In the later LLM study, DeepSeek-V3 performed best, with QWK of 0.8273, Pearson correlation of 86.09%
+    and RMSE of 0.76. It also received the highest human evaluation score for generated feedback, at 79.61%.
+  limitations: ''
+  sources:
+  - https://doi.org/10.18178/ijiet.2025.15.12.2467
+  extracted: '2026-12-23'
+signals:
+  citations: 48
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1b6303b9e4

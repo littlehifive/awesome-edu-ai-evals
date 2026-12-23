@@ -43,6 +43,41 @@ facets:
   - text
   - image
   size: 7,528 problems (2,518 new; 6,027 for training)
+card:
+  task: Choose the correct answer to a Chinese geometry problem using its text and diagram.
+  items_built: The authors collected grades 6 to 12 problems from online education websites, with knowledge points
+    and solution explanations, and had graduate students annotate them. The new problems were added only to GeoQA's
+    training set, leaving its 746 validation problems and 755 test problems unchanged; Chinese-to-English-to-Chinese
+    back-translation produced an additional training version with 12,054 items.
+  example: ''
+  scoring: Predicted answers are compared with the reference answers, and answer accuracy is the percentage of test
+    problems answered correctly. The main evaluation uses the 755-problem GeoQA test set, with a separate generalization
+    evaluation on 755 randomly selected newly annotated problems.
+  judge: Automatic comparison with the reference answers assigns correctness.
+  scale: Correct or incorrect per problem; percentage answer accuracy overall.
+  validation: ''
+  score_meaning: Higher accuracy means that more problems receive the correct answer. The reported solver labels
+    a problem "No Result" when none of its generated calculations yields an answer among the problem's options,
+    rather than guessing.
+  annotation_process: Graduate student annotators were trained to keep their annotations consistent with GeoQA.
+    Each problem's annotation includes its knowledge points, answer, solution explanation and solution program,
+    with up to eight solving steps allowed.
+  results: DPE-NGS achieved the highest reported accuracy, 66.09% on GeoQA-test when trained on Backtrans-train.
+    When trained on the original GeoQA training set, it achieved 51.52% on the newly collected test set, compared
+    with 49.14% for NGS.
+  limitations: The authors identify difficulty extracting useful features from complex diagrams as a remaining limitation
+    of their solver.
+  sources:
+  - https://aclanthology.org/2022.coling-1.130/
+  - https://github.com/SCNU203/GeoQA-Plus
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 20
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

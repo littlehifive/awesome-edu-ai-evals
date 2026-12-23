@@ -24,6 +24,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 275,166 sentences across splits (33,425 test), version 1.1
+card:
+  task: Label each token in a sentence as a correctly placed verb, an incorrectly placed verb or a non-verb.
+  items_built: Noah-Manuel Michael and Andrea Horbach created the items from Universal Dependencies 2.15 treebanks,
+    retaining their training, development and test splits and removing sentences without verbs. Their algorithm
+    moves roughly half the verbs within verb-headed phrases, keeps noun phrases intact and restricts sentence-initial
+    verb placement to avoid creating valid polar questions.
+  example: ik weet dat gekocht hij heeft een hond
+  scoring: Predicted token labels are compared with the automatically generated reference labels, and F0.5 is calculated
+    separately for correctly and incorrectly placed verbs. The two class scores are averaged for each language,
+    excluding the non-verb category.
+  judge: Automatic comparison with the algorithm-generated token labels assigns the scores.
+  scale: Token labels C, F and O; macro-averaged F0.5 over C and F, from 0 to 1.
+  validation: Manual inspection of 100 German sentences found that 2.9% of verbs were incorrectly labeled; the reported
+    Dutch labeling error rate was 2.1%.
+  score_meaning: C means a correctly placed verb, F means an incorrectly placed verb, and O means a non-verb token.
+    Higher F0.5 means better agreement with the reference verb labels, with precision weighted more heavily than
+    recall to limit incorrect error flags.
+  annotation_process: The algorithm labels moved verbs F, verbs left in their original positions C and all non-verbs
+    O. Model predictions are compared with these labels automatically.
+  results: At release, mBERT trained on all languages achieved the best or tied-best scores across all nine language
+    varieties, ranging from 0.84 for Icelandic to 0.94 for German.
+  limitations: The authors identify dependence on imperfect UD annotations, corruptions that can remain grammatical,
+    incomplete protection of syntactic structures and a lack of evaluation on actual learner errors; the repository
+    reports that version 1.1 fixed the phrase-order restoration bug found in version 1.0.
+  sources:
+  - https://aclanthology.org/2025.bea-1.59/
+  - https://github.com/noahmanu/gerlangmod
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1aafc5455e]
   extracted: 2026-12-23

@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 960 sentence pairs (348 validation, 612 test), 48 rules
+card:
+  task: Correct errors in a Russian sentence using minimal edits, returning only the corrected sentence and leaving
+    correct wording and punctuation unchanged.
+  items_built: Russian-native-speaking students with linguistic backgrounds selected sentences for rules drawn from
+    grammar reference books, teacher manuals and educational websites, then manually inserted errors. Sentences
+    were tested with an LLM to identify difficult rules and expand their examples, and one author checked the examples
+    and annotations.
+  example: Врачи буквально обомлели оттого, что увидели.
+  scoring: M2scorer compares edits in tokenized model outputs with the reference edits and calculates precision,
+    recall and F0.5 across the test set. F0.5 is the main reported metric.
+  judge: M2scorer automatically compares model edits with the reference edits.
+  scale: Edit-level precision, recall and F0.5, reported as percentages.
+  validation: ''
+  score_meaning: Precision measures how many proposed edits match the reference, while recall measures how many
+    reference edits the model makes; F0.5 weights precision more heavily than recall. Higher scores indicate better
+    minimal correction, with unnecessary changes treated as overcorrections.
+  annotation_process: The correct sentences were established before manual corruption, providing the reference corrections.
+    A principal annotator, one of the authors, reviewed the examples and annotations and found no disagreement with
+    the annotators. Model outputs are scored automatically against these references.
+  results: The best reported model was YandexGPT-5 Pro with five in-context examples, achieving an F0.5 score of
+    83%.
+  limitations: The authors state that results depend on prompting, the corpus is small, and their approach did not
+    successfully extend to sentences with multiple rule labels.
+  sources:
+  - https://aclanthology.org/2025.bea-1.38/
+  - https://github.com/ReginaNasyrova/LORuGEC
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 13
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a2bd10b184]
   extracted: '2026-12-23'

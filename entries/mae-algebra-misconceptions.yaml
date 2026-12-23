@@ -30,6 +30,46 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 220 examples, 55 misconceptions
+card:
+  task: Identify the misconception ID that explains an incorrect student answer to an algebra question.
+  items_built: The authors searched Google Scholar and followed references and citations across 145 research sources
+    to collect four diagnostic examples designed by math learning researchers for each of 55 misconceptions, yielding
+    220 examples. They included correct answers, standardized some question and answer formats, and removed researchers'
+    explanations from student answers.
+  example: 'Q: What can you say about r if r = s + t and r + s + t = 30 A: r < 30 Correct A: r = 15'
+  scoring: Predicted misconception IDs are compared with the research-derived labels, and predictions across repeated
+    random splits are combined to calculate precision and recall at the example and misconception levels. Adjusted
+    accuracy also counts alternative classifications accepted during expert review as correct.
+  judge: Exact match with the dataset's misconception labels, supplemented by two experienced algebra educators
+    reviewing mismatches.
+  scale: Correct or incorrect classification per prediction; precision and recall from 0 to 1, and accuracy as a
+    percentage.
+  validation: The two expert educators agreed on 90.91% of their assessments of model labeling errors.
+  score_meaning: Precision measures how many predicted misconceptions are correct, while recall measures how many
+    relevant instances of a misconception are found. Higher accuracy means a larger share of predictions match the
+    original labels or, for adjusted accuracy, expert-accepted alternatives.
+  annotation_process: The original misconception labels came from the research sources. Two experienced algebra
+    educators who had not participated in the teacher interviews reviewed model mismatches, distinguishing valid
+    alternative diagnoses, cases requiring pictures, and genuine model errors. They jointly re-rated disagreements
+    until only one pair of misconceptions remained disputed.
+  results: GPT-4-turbo achieved precision of 0.753 and recall of 0.748 per misconception in topic-constrained testing.
+    Its accuracy in that setting was 73.82% against the original labels and 83.91% after expert-accepted alternatives
+    were counted as correct.
+  limitations: The authors identify incomplete demographic information in the source research, ambiguous diagnoses
+    because several misconceptions can produce the same answer, and examples requiring images rather than text descriptions
+    as limitations.
+  sources:
+  - https://arxiv.org/abs/2412.03765
+  - https://huggingface.co/datasets/nanote/algebra_misconceptions
+  - https://github.com/nancyotero-projects/math-misconceptions
+  extracted: '2026-12-23'
+signals:
+  citations: 30
+  citations_source: OpenAlex
+  hf_downloads: 1110
+  github_stars: 11
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_581f8cb6fe]
   extracted: '2026-12-23'

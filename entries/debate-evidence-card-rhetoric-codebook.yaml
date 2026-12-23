@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3 principles, 8 indicators; 30 cards in the study
+card:
+  task: Given a debate resolution, a side and a source text, select key points and passages for oral delivery and
+    write a concise argumentative tag for an evidence card.
+  items_built: Researchers randomly selected 30 college Policy Debate evidence cards from OpenDebateEvidence, which
+    contains 3.5 million documents, with 16 affirmative and 14 negative cards on one resolution. They developed
+    the codebook from Aristotelian rhetorical principles through repeated coding, revision and discussion, adapting
+    several indicators from Moon et al.
+  example: ''
+  scoring: Researchers applied qualitative ratings for ethos, pathos and logos and measured the occurrence of eight
+    associated indicators in student and GPT evidence cards. Group comparisons used Mann-Whitney U tests, and indicator
+    results were reported as probabilities of occurrence.
+  judge: Researchers coded the cards, and a debate expert with over 10 years of experience helped interpret the
+    results.
+  scale: Qualitative ratings for three rhetorical dimensions; occurrence probabilities for eight indicators.
+  validation: ''
+  score_meaning: Ethos measures credibility, pathos measures emotional appeal, and logos measures logical reasoning.
+    Higher logos scores indicate stronger logical reasoning, while an indicator's occurrence probability describes
+    how frequently that rhetorical feature appears.
+  annotation_process: Researchers applied preliminary codes to the data, assessed inter-rater agreement and resolved
+    discrepancies through collaborative discussions. They repeated application, revision and discussion until the
+    coding framework stabilized.
+  results: College students outperformed GPT-4o on logos, with z = 4.61 and p < 0.001 across 30 cards, while ethos
+    and pathos showed no significant differences. GPT-4o cards contained more factual knowledge, whereas student
+    cards more frequently used cause-and-effect reasoning.
+  limitations: The authors identify the need to improve inter-rater reliability and expand the dataset beyond 30
+    cases.
+  sources:
+  - https://arxiv.org/abs/2512.12817
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f9e96928af]
   extracted: '2026-12-23'

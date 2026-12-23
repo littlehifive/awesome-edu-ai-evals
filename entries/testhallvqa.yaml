@@ -48,6 +48,42 @@ facets:
   - text
   - image
   size: 10,242 questions, 382 exams, 7,155 page images
+card:
+  task: Answer the specified exam question using only its question identifier and the supplied page images, across
+    settings with increasing amounts of irrelevant visual context.
+  items_built: The authors collected 995 exam PDFs from a public website and retained 382 exams with answer booklets
+    after excluding papers with little visual content or elementary-level difficulty. GPT-5 extracted answer text,
+    and manual checking corrected omissions, separated solutions from final answers, standardized LaTeX, assigned
+    question types and marked relevant page spans of at most four pages.
+  example: '"Please answer question 3(b)ii."'
+  scoring: An LLM judge compares each response with the reference answer using protocols tailored to six question
+    types, and correctness scores are averaged within each context regime. F1-R2 is the harmonic mean of S_RN, accuracy
+    in the largest context regime, and S_RT, a retrieval-robustness score derived from performance decline across
+    regimes and weighted by differences in average page counts.
+  judge: Qwen3-30B-A3B-Instruct-2507 assigns the correctness scores.
+  scale: Per-output correctness from 0 to 1; average accuracy by regime; combined F1-R2 metric.
+  validation: On 1,000 randomly sampled instances from different mini-test regimes, Qwen3-30B's average scores differed
+    from the two human annotators' averages by +0.007, +0.003, −0.008 and −0.004 for Gemini-2.5-Pro, InternVL3.5-38B,
+    GLM-4.1V-9B and InternVL3.5-8B, respectively.
+  score_meaning: Higher S_RN means more accurate answers in the largest context setting, while higher S_RT means
+    less performance loss as irrelevant pages are added. Higher F1-R2 indicates a better balance between answering
+    correctly and resisting irrelevant visual context.
+  annotation_process: The judge uses standard, question-type-specific prompt templates and greedy decoding. Two
+    human annotators supplied the comparison judgments used to validate LLM scoring.
+  results: ''
+  limitations: Only results obtained at the same image resolution are directly comparable, because resolution changes
+    introduce differences in visual fidelity.
+  sources:
+  - https://arxiv.org/abs/2609.13158
+  - https://github.com/yqyu2317/TestHallVQA-benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0634009f44

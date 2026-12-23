@@ -37,6 +37,33 @@ facets:
   modality:
   - text
   size: 4,491 questions
+card:
+  task: Answer STEM questions in Chinese and English.
+  items_built: The benchmark contains 4,491 questions organized by discipline, knowledge type and cognitive labels
+    based on the Revised Bloom Taxonomy. Independent human assessments checked annotation consistency and Chinese-English
+    translation equivalence in reviewed samples.
+  example: ''
+  scoring: Model answers are evaluated using exact-answer accuracy.
+  judge: ''
+  scale: Exact-answer accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more model answers match the required answers exactly.
+  annotation_process: ''
+  results: Across 18 full-parameter GRPO runs involving three Qwen variants, two training arms and three seeds,
+    overall exact-answer accuracy increased by 13.95-59.30 percentage points. These gains coexisted with substantial
+    losses on multiple-answer questions, while changes on three external benchmarks were small and mixed.
+  limitations: The findings are limited to the tested Qwen family and protocols, and a controlled prompt experiment
+    found strong sensitivity to answer-format instructions.
+  sources:
+  - https://doi.org/10.3390/app162412656
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b098998cb8

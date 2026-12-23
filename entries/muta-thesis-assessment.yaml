@@ -26,6 +26,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 60 theses
+card:
+  task: Score an undergraduate thesis on six dimensions, Structure, Logic, Originality, Writing, Proficiency and
+    Rigor, and provide a holistic score aligned with expert ratings.
+  items_built: The authors collected 60 computer science undergraduate theses from SUSTech in China from the 2023
+    and 2024 academic years, retaining the original PDFs. Experienced evaluators supplied numerical ratings using
+    the SLOWPR framework, whose dimensions were developed from Vygotsky's theory and Bloom's Taxonomy.
+  example: ''
+  scoring: Predicted holistic scores are compared with expert-reference holistic scores using mean absolute error,
+    mean squared error and Pearson correlation across evaluated theses. Theses used as few-shot exemplars are excluded
+    from the final metric computation.
+  judge: The reference scores come from experienced human evaluators, with holistic scores computed automatically
+    from their dimension ratings.
+  scale: Continuous 0-10 ratings; holistic agreement measured by MAE, MSE and PCC.
+  validation: ''
+  score_meaning: The dimensions assess organization, reasoning, originality, academic writing, disciplinary knowledge
+    and skills, and reliable sourcing, citation and academic ethics. Lower MAE and MSE mean smaller prediction errors,
+    while higher PCC means stronger linear alignment with expert ratings.
+  annotation_process: Experienced evaluators manually assigned numerical scores for each of the six SLOWPR dimensions.
+    A weighted aggregation of those ratings produced each reference holistic score; the annotations contain numerical
+    grades without textual rationales.
+  results: ''
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2507.19556
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_908a978410]
   extracted: 2026-12-23

@@ -45,6 +45,48 @@ facets:
   modality:
   - voice
   size: 162 students assessed; 60 audio files used in the experiment
+card:
+  task: Transcribe each recording of a student reading aloud, preserving reading errors, so that words correct per
+    minute can be calculated.
+  items_built: Literacy assessments covered 162 Rising Academies students aged 13 to 18, who read two passages of
+    approximately 100 words each from the 2016 PrePIRLS assessment. The transcription experiment used 60 recordings
+    selected for audio quality and story completeness, with expert human transcripts and manually marked reading
+    errors.
+  example: ''
+  scoring: JiWER compares model transcripts with expert human transcripts to calculate word error rate, reported
+    as an average across recordings. Automated words-correct-per-minute scores are calculated by comparing transcripts
+    with the original passages and accounting for recording duration, then compared with human scores using correlation
+    and mean absolute difference.
+  judge: JiWER scores transcription accuracy against expert human transcripts; Department of Education MSc students
+    provide the reference fluency scores.
+  scale: Word error rate as a percentage; words correct per minute; correlation and mean absolute difference between
+    automated and human fluency scores.
+  validation: Automated and human words-correct-per-minute scores had a correlation of 0.964 and a mean absolute
+    difference of 5 words per minute.
+  score_meaning: Word error rate counts insertions, deletions and substitutions relative to the human transcript
+    length, with 0 indicating an identical transcript and lower values indicating better transcription. Higher words-correct-per-minute
+    values indicate stronger reading fluency, while higher correlation and lower absolute differences indicate closer
+    agreement with human scores.
+  annotation_process: An expert human rater transcribed each of the 60 selected recordings. For reference fluency
+    scores, MSc students listened while following the original passage, counted insertions, deletions and substitutions,
+    and double-checked their counts before calculating words correct per minute. Before automatic transcription
+    scoring, punctuation was removed and all transcripts were converted to lowercase.
+  results: Whisper V2 large outperformed wav2vec 2.0 with an average word error rate of 13.5%. Its automated fluency
+    scores averaged 110 words correct per minute, compared with the human reference average of 113.
+  limitations: The authors identify small samples from two datasets, evaluation of only two speech models and English
+    reading, bias against underrepresented accents, and Whisper V2's tendency to correct rather than preserve reading
+    errors.
+  sources:
+  - https://arxiv.org/abs/2310.17606
+  - https://ora.ox.ac.uk/objects/uuid:ca18a35f-b656-4097-af58-7056c765e79b
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_96cabd1cea

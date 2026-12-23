@@ -25,6 +25,50 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 44 items (21 science, 14 mathematics, 9 Japanese)
+card:
+  task: Answer each Japanese exam question using its text and accompanying images, returning a choice label for
+    multiple-choice items or an answer for open-ended items.
+  items_built: The authors manually transcribed official exam PDFs into Markdown in the original reading order,
+    extracted figures into linked files, represented mathematical expressions in LaTeX, and automatically converted
+    the material to JSON. They also extracted official response-type tables, scoring conditions, and available correct
+    and incorrect example answers from the assessment reports.
+  example: 下の表はある国の人口を示しています。ア行とイ行の国々について、人口の増加率を計算してください。
+  scoring: Multiple-choice outputs are compared with the official answer key using exact match, while open-ended
+    outputs are compared with reference answers using character-level F1, with results reported separately by subject
+    and question format. Supplementary open-ended correctness scores are reported as two-rater average accuracy
+    and GPT-4o judge accuracy.
+  judge: Automatic reference-answer comparisons provide the main scores; two authors, including one with professional
+    K-12 teaching experience, and GPT-4o provide supplementary correctness judgments.
+  scale: Binary 0/1 multiple-choice correctness and EM accuracy; character-level F1 for open-ended answers; supplementary
+    correctness percentages.
+  validation: Human-rater agreement ranged from 50% to 100%, with Cohen's kappa from 0.00 to 1.00 where defined.
+    Correlations between human and GPT-4o judge accuracy across all models were 0.899 for science, 0.600 for mathematics,
+    and approximately zero for Japanese.
+  score_meaning: Exact-match accuracy is the share of multiple-choice answers that match the key, while higher character-level
+    F1 indicates greater character overlap with reference answers. Supplementary correctness judgments assess whether
+    an answer meets the official scoring conditions and belongs to an officially correct response type.
+  annotation_process: The two authors independently rated open-ended outputs using the stored answer, scoring conditions,
+    response distributions, and correct and incorrect examples. The rater with K-12 teaching experience supervised
+    grading, and GPT-4o separately judged the same open-ended items.
+  results: For Japanese, Gemini 2.5 achieved the highest reported multiple-choice accuracy of 0.800, while Claude
+    Sonnet 4 led open-ended character-level F1 at 0.342. On human-rated open-ended correctness, Gemini 2.5 Flash
+    reached 90% in science, and both Gemini 2.5 Flash and Claude Sonnet 4.5 reached 90% in mathematics, compared
+    with student rates of 57.7% and 53.1%, respectively.
+  limitations: The authors identify limited generalizability from one Japanese assessment year, preprocessing noise
+    and lost visual detail, aggregated rather than individual response data, open-ended metrics that miss semantic
+    correctness and valid alternatives, preliminary validation by author-raters, and institutional and curricular
+    biases.
+  sources:
+  - https://arxiv.org/abs/2605.11663
+  - https://github.com/KyosukeTakami/gakucho-benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_902ea0e756]
   extracted: 2026-12-23

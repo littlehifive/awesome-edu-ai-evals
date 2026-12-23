@@ -29,6 +29,50 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,334 solutions (513 observation, 821 test) to 62 textbook problems
+card:
+  task: Transcribe a student's handwritten circuit-analysis solution, including its diagrams, and assess its mistakes
+    and point deductions using the problem context and rubric.
+  items_built: Students completed homework covering 62 questions from Svoboda and Dorf's Introduction to Electric
+    Circuits in Georgia Tech's Spring 2025 ECE 2040 course, and their submissions were anonymized. The observation
+    set contains 513 solutions from 11 students with expert-checked transcripts and grades, while the test set contains
+    821 solutions from 18 other students with reference grades.
+  example: ''
+  scoring: Recognition outputs are compared with expert-corrected transcripts to calculate the share containing
+    errors and the average error count; Error Impact Rate measures the share of recognition errors that cause grading
+    discrepancies. Grading reports are compared with expert reference grades, reporting the percentage of solutions
+    that agree on whether mistakes exist, their types, and their exact point deductions.
+  judge: Gemini-2.5-Pro detects transcription discrepancies, GPT-5.1 grades the recognized solutions, and doctoral
+    experts provide the reference grades.
+  scale: 'Recognition: Sample Error Rate (SER), Average Error Count (AEC), and Error Impact Rate (EIR); grading:
+    Binary, Type, and Point Agreement percentages.'
+  validation: Against expert annotations on 186 recognized solutions containing more than 5,000 items from three
+    models, the recognition-error judge achieved 96.24% sample-level accuracy, 0.9193 precision, 0.9080 recall,
+    and 0.9136 F1.
+  score_meaning: 'Lower SER, AEC, and EIR mean fewer affected solutions, fewer recognition errors per solution,
+    and less propagation into grading errors, respectively. Higher grading agreement is better: binary agreement
+    matches the presence of mistakes, type agreement matches the flagged categories, and point agreement also requires
+    identical deductions.'
+  annotation_process: Experts proofread Gemini-2.5-Pro's initial transcripts against the handwritten images, correcting
+    text and equations and checking natural-language descriptions of diagrams. A few doctoral experts familiar with
+    the course produced and verified problem-specific reference grades, deducting points separately for equation,
+    method, unit, calculation, and incomplete-solution errors.
+  results: On the observation set, Gemini-3-Preview recognition with GPT-5.1 grading performed best among the tested
+    model pipelines, with 37.62% SER, 0.61 AEC, and binary/type/point agreement of 87.91%/78.17%/74.27%. The course
+    graduate teaching assistant achieved 83.63%/82.46%/81.29% agreement on those three grading measures.
+  limitations: The authors evaluated error propagation only into auto-grading, acknowledge possible subjective bias
+    in expert grades and rubrics, and omit copyrighted problem statements from the release.
+  sources:
+  - https://arxiv.org/abs/2602.00095
+  - https://github.com/gt-learning-innovation/CIRCUIT_EDU_HW_ACL
+  - https://gt-learning-innovation.github.io/CIRCUIT_EDU_HW_ACL/
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_193d5db64e]
   extracted: 2026-12-23

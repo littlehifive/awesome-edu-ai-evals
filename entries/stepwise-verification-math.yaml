@@ -47,6 +47,52 @@ facets:
   modality:
   - text
   size: 1,002 stepwise student solutions
+card:
+  task: Decide whether a student's multi-step math solution is correct, identify its first erroneous step if it
+    is incorrect, and generate a tutor response that helps the student correct the mistake without giving away the
+    full answer.
+  items_built: The problems come from GSM8k through MathDial, where GPT-3.5-TURBO generated 50 reasoning paths per
+    problem and the most common incorrect solution was selected. Correct examples were added by prompting the student
+    model to rephrase reference solutions.
+  example: '"Carl has been selling watermelons on the side of the road for $3 each. This evening he went home with
+    $105 in profit and 18 watermelons. How many watermelons did he start out with this morning?"'
+  scoring: Verification predictions are compared with teacher labels using overall and class-specific F1 scores
+    and micro F1 for the first-error step; fine-tuned results use ten-fold cross-validation. Generated tutor responses
+    are compared with MathDial teacher responses using sBLEU and BERTScore and with the correct solution using knowledge
+    F1, while model and human judges report percentages rated targeted, correct and actionable.
+  judge: Teacher labels are the verification reference; response evaluation uses automatic metrics, Llama-3-70B
+    and four expert teacher annotators.
+  scale: Correct or incorrect solution labels and first-error step indices, reported as F1; response similarity
+    metrics and percentages rated targeted, correct and actionable.
+  validation: First-error annotations had Cohen's kappa of 0.75 on a double-annotated 10% sample. Human evaluation
+    agreement across nine conversations was 0.21 for targetedness, 0.25 for correctness, 0.13 for actionability
+    and 0.30 for error-description correctness.
+  score_meaning: Higher F1 means closer agreement with teacher verification labels. Targeted responses identify
+    the root cause, correct responses are factually consistent with the reference solution, and actionable responses
+    offer steps for self-correction without revealing the full answer; higher percentages mean more responses meet
+    each criterion.
+  annotation_process: Teachers recruited through Prolific read each problem and marked the first erroneous step,
+    with access to a reference solution; an additional annotator labeled 10% of samples. The teachers were native
+    English speakers with an average of 12 years of teaching experience. For response evaluation, manually screened
+    teachers rated outputs from six models and one MathDial human response across 40 randomly selected conversations,
+    blind to their source, with at least two raters per response in nine conversations.
+  results: Llama-3-70B error descriptions correctly identified 82.4% of errors in human evaluation, compared with
+    70.6% for GPT-3.5. GPT-3.5 with error descriptions received human ratings of 57.5% targeted, 62.5% correct and
+    45.0% actionable, compared with 35.0%, 45.0% and 42.5% for MathDial human responses.
+  limitations: The evaluation covers scaffolding during problem-solving rather than other teaching scenarios, uses
+    simulated reasoning that can differ from real students' reasoning, and relies on teacher judgments rather than
+    student assessments or learning studies.
+  sources:
+  - https://arxiv.org/abs/2407.09136
+  - https://github.com/eth-lre/verify-then-generate
+  extracted: '2026-12-23'
+signals:
+  citations: 97
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 13
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a9a859194f

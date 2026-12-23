@@ -25,6 +25,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 300 items (88 text recall, 122 code existence, 40 open generation, 50 reverse lookup), 3 paraphrases each
+card:
+  task: Answer a Portuguese BNCC curriculum query by reproducing a skill's official text, accepting or rejecting
+    a code, listing skills, or finding the code for a supplied skill text.
+  items_built: bncc-dev generated 300 public items deterministically from the BNCC dataset and maintains a private
+    held-out set to guard against contamination. False codes were checked as nonexistent both within and outside
+    the BNCC.
+  example: ''
+  scoring: 'Responses are compared with the official dataset by exact match, with an LLM judge handling non-trivial
+    cases. The overall score averages five dimensions: recognizing real codes, rejecting false codes, text fidelity,
+    reverse lookup and correct citation in open-ended generation.'
+  judge: Exact matching and an LLM judge assign the scores.
+  scale: Overall score from 0 to 100; text-fidelity and false-code acceptance rates are also reported.
+  validation: The LLM judge was checked against a sample judged by the Equipe Pedagógica Profy.
+  score_meaning: Higher overall scores mean more correct answers across the five dimensions. Text fidelity is the
+    share of transcription responses that reproduce the official skill text, while false-code acceptance is the
+    share of nonexistent codes affirmed as real; invention, denial that a real code exists and refusal to answer
+    are reported separately.
+  annotation_process: The November 2026 evaluation collected 900 responses per model using the same 300 items.
+  results: Gemini 4 Neon and GPT-6.2 Astra led the November 2026 evaluation with reported scores of 96.9 each, 92%
+    text fidelity and 0% false-code acceptance. The evaluation covered 23 models and 20,700 responses.
+  limitations: In the separate grounding intervention, the grounding source and answer key use the same dataset
+    maintained by bncc-dev, so consulting and copying it yields correct answers by construction.
+  sources:
+  - https://github.com/bncc-dev/bncc-benchmark
+  - https://bncc.dev
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 12
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d986a93aa3]
   extracted: '2026-12-23'

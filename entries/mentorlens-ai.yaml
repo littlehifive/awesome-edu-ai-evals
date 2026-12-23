@@ -24,6 +24,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 50 debugging exercises (20 development, 30 held out)
+card:
+  task: Write a hint that helps a learner diagnose a bug in a Python exercise without giving away the solution.
+  items_built: The corpus contains ten exercises each on arrays, strings, binary search, recursion and hash maps.
+    A browser test suite checks each broken example and all tests for its reference fix.
+  example: ''
+  scoring: A reviewer rates each hint for accuracy and guidance, flags solution reveals and chooses a preferred
+    hint or a tie. Personal reports show scores and reveal counts by hint style, plus preference counts overall
+    and by topic.
+  judge: The person using the evaluation lab assigns the ratings.
+  scale: Accuracy and guidance each range from 0 to 2; solution-reveal flags and preference wins or ties are counted.
+  validation: ''
+  score_meaning: Accuracy and guidance assess whether a hint is correct and helps the learner diagnose the bug.
+    A solution-reveal flag marks a hint that gives away the answer, while a preference vote identifies the reviewer's
+    favored hint or a tie.
+  annotation_process: Hint pairs are randomized for blind review, and the reviewer rates each hint separately. The
+    reviewer flags answer reveals and records a preference or tie before the teaching strategies are revealed.
+  results: ''
+  limitations: The fixture checks do not measure whether students learn faster.
+  sources:
+  - https://github.com/aryanharit14-ux/mentorlens-ai
+  - https://mentorlens-ai.vercel.app/evaluation
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_853f6e4c43]
   extracted: '2026-12-23'

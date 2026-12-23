@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 19 criteria; validated on 271 multiple-choice questions
+card:
+  task: Label each multiple-choice question for the presence or absence of each of the 19 Item-Writing Flaws.
+  items_built: The evaluation set contains 271 questions with two to five answer choices, drawn from Coursera and
+    edX courses in Computer Science, Humanities and Healthcare, and student-written questions from Chemistry and
+    Statistics courses. The authors corrected some existing labels and developed SAQUET on 25 separate questions,
+    five per domain, excluded from evaluation.
+  example: ''
+  scoring: Predicted flaw labels are compared with expert reference labels using accuracy across all question-criterion
+    pairs, exact match across all 19 labels per question, Hamming Loss, per-criterion F1 and micro-averaged F1.
+    Acceptable versus unacceptable classifications are also compared with the expert classifications.
+  judge: Labels assigned by two human experts to each source dataset provide the reference.
+  scale: 19 binary labels per question; classification accuracy, exact match ratio, Hamming Loss, F1 and acceptability
+    agreement.
+  validation: Agreement with expert labels was 94.13% across 5,149 binary classifications, with all 19 labels matching
+    on 103 of 271 questions (38%) and Hamming Loss of 5.9%. Acceptability classifications agreed on 204 of 271 questions
+    (75.3%).
+  score_meaning: Each binary label records whether a particular flaw is present; questions with zero or one flaw
+    are considered acceptable, while those with two or more are unacceptable. Higher accuracy, exact match and F1
+    indicate closer agreement with experts, while lower Hamming Loss indicates fewer incorrect labels.
+  annotation_process: Both source datasets were evaluated by two human experts using the IWF rubric. For Longest
+    Option Correct, Chemistry and Statistics annotations required the second-longest option to be less than 80%
+    as long as the correct option, whereas the other three domains flagged a correct option longer by even one character.
+  results: SAQUET assigned an average of 1.75 flaws per question, compared with 1.31 for human experts. Against
+    the earlier leading rule-based method on the closest comparable dataset, the authors reported improvements of
+    3.26 percentage points in classification accuracy and 13 points in exact match, with Hamming Loss reduced by
+    3.1 points.
+  limitations: The authors identify opaque LLM behavior, unexpected model changes, output bias and limited dataset
+    size and diversity as limitations.
+  sources:
+  - https://arxiv.org/abs/2405.20529
+  - https://github.com/StevenJamesMoore/SAQUET
+  extracted: '2026-12-23'
+signals:
+  citations: 47
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c47e08aca1, r_e4b71933c2]
   extracted: '2026-12-23'

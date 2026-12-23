@@ -47,6 +47,53 @@ facets:
   modality:
   - text
   size: 60 source problems, 1,260 translations, 6,489 labeled entity transformations
+card:
+  task: Translate an English math word problem into the requested language and adapt it to the cultural context
+    of students in the specified country.
+  items_built: The researchers sampled 60 GSM8K problems from Karim et al. (2025)'s culturally annotated collection
+    to cover all 52 cultural entity categories, then reannotated the source entities using 66 fine-grained types
+    grouped into 26 categories. Three models generated 1,260 translations, yielding 6,489 entity transformations
+    whose alignments were manually checked and corrected.
+  example: '"You are an elementary school math teacher in [country], teaching students in [language]. Translate
+    the following math word problem from English into [language] and adapt the problem so that it fits the cultural
+    context of students in [country]."'
+  scoring: Human-coded entity transformations support pairwise and three-model agreement rates on action labels
+    and normalized back-translated substitutions across 2,163 entity-language instances. Corpus-level measures compare
+    source and output Shannon entropy, calculate localization probability minus preservation probability, and use
+    Jensen-Shannon divergence to compare languages' action distributions.
+  judge: Two research-team annotators assigned transformation labels, with language and regional specialists consulted
+    on ambiguous cases.
+  scale: Five entity-level action labels; agreement percentages, entropy differences in bits, adaptation balance
+    from −1 to +1, and Jensen-Shannon divergence.
+  validation: On 966 entity rows sampled by language and model, annotators achieved 91.0% raw agreement and Cohen's
+    kappa of 0.859, with a bootstrap 95% confidence interval of 0.831 to 0.886. Language-level kappa ranged from
+    0.735 for Sicilian to 0.909 for Bengali, and model-level kappa ranged from 0.824 for Gemini to 0.881 for Claude.
+  score_meaning: Labels describe whether an entity is preserved, localized, generalized, changed in type, or omitted,
+    rather than judging cultural appropriateness; higher agreement means more consistent model choices, negative
+    entropy differences indicate reduced diversity, and lower divergence indicates more similar language-level patterns.
+    Adaptation balance is −1 for always preserved and +1 for always localized, with values near zero indicating
+    neither action dominates.
+  annotation_process: The primary annotator coded every entity transformation, and an independent second annotator
+    used the same codebook on a 15% stratified sample. The primary annotator was native in Urdu and Sindhi with
+    partial Hindi and Punjabi proficiency; the second was native in Hindi with partial Punjabi and Urdu proficiency,
+    and neither knew Bengali, Italian, or Sicilian. Ambiguous cases were discussed with lab members familiar with
+    the language or region.
+  results: Claude Opus 4, GPT-4.1, and Gemini 2.5 Pro agreed on transformation type in 62.5% of instances and on
+    specific substitutions in 33.5%; all 21 language-model combinations showed entropy collapse. Claude and GPT
+    had the highest pairwise agreement, at 77.0% for actions and 49.7% for substitutions.
+  limitations: The authors limit the findings to descriptive entity-level changes rather than narrative coherence,
+    cultural appropriateness, or educational impact, acknowledge uneven annotator language expertise, and caution
+    against using results from 60 problems, one prompting setup, and mid-2025 model snapshots as procurement benchmarks.
+  sources:
+  - https://arxiv.org/abs/2606.11009
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fa479685c5

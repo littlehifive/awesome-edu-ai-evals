@@ -45,6 +45,51 @@ facets:
   modality:
   - text
   size: 3 criteria; 58 example questions (19 pronominal bridging, 23 gap-filling, 16 text-connecting) on 6 passages
+card:
+  task: Generate a four-option reading-comprehension question and answer key for a supplied passage and requested
+    inference type, with supporting text and reasoning when requested.
+  items_built: The authors developed the taxonomy through a literature review and checked it by classifying 192
+    expert-written questions on 24 operational assessment passages. They manually wrote 58 example questions on
+    six passages adapted from Simple English Wikipedia, then evaluated 357 GPT-4o questions generated from 10 additional
+    adapted passages.
+  example: '"Ships have carried passengers since prehistoric times. That is the first kind of public transportation."
+    Question: "What was the first kind of public transportation in history?" Answer: "ships"'
+  scoring: Experts assign separate binary scores for general item quality, inference-type accuracy and, for outputs
+    containing text hints and reasoning, reasoning quality. Majority votes determine each item's accepted scores,
+    and results are the proportion of items accepted on each criterion.
+  judge: The three authors, reading-assessment experts affiliated with Stanford University and ETS Research Institute,
+    assign the scores.
+  scale: 0 or 1 per criterion; proportion of items accepted for each criterion.
+  validation: Final pairwise agreement was 90-97% for general item quality, 85-94% for inference-type accuracy and
+    90-95% for reasoning quality, with Fleiss' kappa of 0.57, 0.77 and 0.83, respectively. The separate taxonomy
+    check yielded 86% agreement and kappa of 0.83 between two coders.
+  score_meaning: A score of 1 requires a fully correct answer, clearly incorrect and unconfusing distractors, and
+    safe, developmentally appropriate content for general quality; a match to the requested inference type for inference
+    accuracy; or relevant, adequate reasoning and all necessary supporting sentences for reasoning quality. A 0
+    means at least one requirement fails, and higher acceptance rates mean more items meet that criterion, without
+    requiring them to meet the other criteria.
+  annotation_process: The raters completed practice rounds and discussions using items from earlier generation iterations
+    before finalizing the rubric. All three independently rated the 357 generated items, with reasoning quality
+    assessed on the 180 outputs containing text hints and reasoning. In a second round, each rater independently
+    reconsidered items where their initial rating differed from both other raters and could revise their score.
+  results: GPT-4o achieved its highest general-quality acceptance rate with six-passage chain-of-thought prompting,
+    at 96.7%, and its highest inference-type accuracy with six-passage standard prompting, at 46.1%. Across conditions,
+    93.8% of items passed general quality, 42.6% matched the requested inference type and 37.2% of outputs with
+    reasoning passed reasoning quality.
+  limitations: The authors identify the small, expository-only evaluation set, unclear benefits of chain-of-thought
+    prompting, a broad general-quality measure that combines distinct item properties, and the absence of pilot
+    testing with actual students as limitations.
+  sources:
+  - https://arxiv.org/abs/2506.08260
+  - https://github.com/maafiah/InferenceQuestionsAQG
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0823a464ba

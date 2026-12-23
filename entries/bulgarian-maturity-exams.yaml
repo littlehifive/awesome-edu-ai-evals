@@ -28,6 +28,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,599 questions (329 train, 2,270 test)
+card:
+  task: Choose the correct answer from four options for a Bulgarian high school maturity exam question.
+  items_built: Official exam PDFs published by the Bulgarian Ministry of Education and Science were converted to
+    DOCX and then Markdown, and DeepSeek V2 extracted and structured the questions before manual verification and
+    quality control. The dataset is split into 329 training questions and 2,270 test questions.
+  example: ''
+  scoring: Model answers are compared with the official answer key, and accuracy is calculated as the share of questions
+    answered correctly.
+  judge: Exact match with the answer key.
+  scale: Accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means the model answers a larger share of the exam questions correctly.
+  annotation_process: Answers are scored automatically against the answer key.
+  results: ''
+  limitations: Publicly available questions create a risk of training-data leakage, the Bulgarian curriculum may
+    introduce cultural biases and limit generalization to other contexts, and the multiple-choice format does not
+    assess open-ended language generation.
+  sources:
+  - https://huggingface.co/datasets/ulsit46420/bg-culture-exams
+  - https://github.com/ulsit46420/bg-culture-exams
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 24
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_85c05626d3]
   extracted: '2026-12-23'

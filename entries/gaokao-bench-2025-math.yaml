@@ -41,6 +41,40 @@ facets:
   - text
   - image
   size: 74 questions, 353 points, 4 needing figures
+card:
+  task: Answer a Chinese Gaokao mathematics question, supplying the selected options or answers to all blanks and
+    using a diagram when provided.
+  items_built: The items come from the 2025 National I, National II, Beijing, Shanghai and Tianjin mathematics papers
+    and contain 78 answer slots. A further 26 subjective questions worth 397 points are cataloged but excluded from
+    scoring.
+  example: ''
+  scoring: The harness compares submitted answers with the answer keys and awards the question's exam points only
+    when the entire answer is correct, with no partial credit for multiple-choice or multi-blank questions. Earned
+    points are summed and divided by a fixed denominator of 353, with missing answers, malformed outputs, timeouts
+    and API errors receiving zero.
+  judge: A deterministic harness grades against the answer keys without an LLM judge.
+  scale: Zero or full exam points per question; score.weighted_points = earned points / 353.
+  validation: ''
+  score_meaning: Higher scores mean a larger share of the available exam points was earned, and 1 means all 353
+    points were earned. Text mode skips four diagram-dependent questions and counts them as zero, limiting its attainable
+    score to 334/353; vision mode can earn all 353 points.
+  annotation_process: Submitted outputs are checked automatically against the answer keys. Item preparation included
+    audits of question text, answers, figures and point values, with 74 audit records and 74 owner acceptance records
+    under an owner-attested single-review protocol.
+  results: ''
+  limitations: The public 2025 questions may occur in training or retrieval data, so results cannot be described
+    as held-out or contamination-free, and the four-question vision subset is too small to estimate overall multimodal
+    ability or support a standalone vision leaderboard.
+  sources:
+  - https://huggingface.co/datasets/Knove/Gaokao-Bench
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 673
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2adbc86590

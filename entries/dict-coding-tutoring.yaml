@@ -42,6 +42,45 @@ facets:
   modality:
   - text
   size: 100 coding tasks, 3 simulated student levels
+card:
+  task: Guide a simulated student through a multi-turn dialogue to implement a working solution to a coding task,
+    using task-specific knowledge without knowing the student's prior knowledge.
+  items_built: The authors selected 100 tasks from EvoCodeBench, with dependency annotations and repository contexts,
+    and divided them equally into five folds for cross-validation. The source repositories were created between
+    October 2023 and February 2024, after the student simulator's September 2023 training-data cutoff.
+  example: '"Hello! How familiar are you with OpenGL texture updates and the use of PyTorch tensors in Python?"'
+  scoring: Student-generated programs are executed against unit tests for Pass@k, while dependencies extracted with
+    the Pyan parser are compared with reference dependencies for Recall@k. Tutoring outcomes average each metric
+    over k = 1, 3, 5 and 10, and tutoring outcome rates measure relative improvement from pre-test to post-test.
+  judge: Automated Python unit tests and Pyan dependency extraction provide the main scores; human evaluators also
+    compare dialogue pairs.
+  scale: Pass@k and Recall@k averaged over k = 1, 3, 5 and 10; relative pre-to-post improvement as a percentage;
+    human pairwise wins, losses and ties.
+  validation: Human pairwise judgments had an average Fleiss's kappa of 0.45, indicating moderate agreement. Pre-tests
+    showed distinct coding performance across the three simulated knowledge levels.
+  score_meaning: A program counts as correct only if it passes every test case, so higher Pass scores indicate greater
+    success in guiding task completion, while higher Recall scores indicate better coverage of required dependencies.
+    A negative tutoring outcome rate means performance declined after tutoring.
+  annotation_process: Mixtral-8x7B-Instruct generates student responses and post-test code; dialogues stop when
+    an LLM dialogue manager confirms completion or after eight turns, and post-tests retain only the last 60 words
+    of each longer tutor utterance. Code is scored automatically against unit tests and reference dependencies.
+    For the supplementary human evaluation, evaluators compare two dialogues involving the same student on proactivity,
+    adaptability and coherence.
+  results: TRAVER with Llama-3.1-70B-Instruct achieved the highest overall Recall and Pass scores, with a Pass score
+    of 39.3%, compared with 34.9% for the same model using Vanilla Instruct.
+  limitations: LLM-simulated students have limited fidelity to human learning, and tutor performance with actual
+    students remains untested.
+  sources:
+  - https://arxiv.org/abs/2502.13311
+  - https://github.com/iwangjian/Coding-Tutor
+  extracted: '2026-12-23'
+signals:
+  citations: 34
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 92
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_de0e7ff53d

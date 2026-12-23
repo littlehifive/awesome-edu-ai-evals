@@ -56,6 +56,44 @@ facets:
   modality:
   - text
   size: 304 problems
+card:
+  task: Write a C++ or Python program that solves a Romanian programming problem using its specified input and output
+    format.
+  items_built: The researchers collected the competition statements from Kilonova and built a parser to separate
+    metadata, year, grade, statement, input, output, constraints and examples. They also manually parsed and aggregated
+    historical contestant results from olimpiada.info for 2002 to 2020 and sepi.ro from 2021 onward.
+  example: ''
+  scoring: Kilonova runs submitted programs against its full tests and awards partial credit for correctness and
+    efficiency. Statistics use the best run per problem across attempts and report total scores, score percentages
+    and national-qualification comparisons with historical contestants.
+  judge: The Kilonova automated programming judge assigns the scores.
+  scale: Problem scores up to 100 points with partial credit; Total Score, Score Percentage and No. Qualified.
+  validation: ''
+  score_meaning: Full credit means the program passes the complete evaluation, while partial credit recognizes solutions
+    that pass only some tests. Higher scores indicate better performance on the competition problems; qualification
+    counts indicate how often the model's contest results would have qualified it for the national stage.
+  annotation_process: Programs were first run against the provided examples in Docker using gcc:11 for C++ or python:3.11,
+    with outputs compared automatically against expected results. Closed-source models received five attempts with
+    up to five feedback rounds each, while open-weight models received three attempts with up to three feedback
+    rounds each. Feedback identified compilation errors, runtime errors or wrong answers, and programs passing the
+    example checks were submitted to Kilonova for full evaluation.
+  results: GPT-4-1106 generating C++ achieved competitive results, with reported score percentages of 74% for grade
+    5 and 26% for grades 11 to 12. Against 63 historical qualification data points, it qualified in all eight grade
+    5 cases, compared with one of nine grade 9 cases.
+  limitations: Open-weight model evaluations sometimes stopped when context limits were reached, and models above
+    10 billion parameters required Q8, Q6 or Q4 quantization to run within the available testing environment.
+  sources:
+  - https://arxiv.org/abs/2409.09054
+  - https://huggingface.co/datasets/OpenLLM-Ro/Ro-OJI
+  - https://kilonova.ro/
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: 30
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ca675c6dbb

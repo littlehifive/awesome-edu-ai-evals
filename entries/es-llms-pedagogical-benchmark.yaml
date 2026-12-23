@@ -43,6 +43,45 @@ facets:
   modality:
   - text
   size: 24 scenarios; 6 human experts rated paired dialogues on 7 dimensions
+card:
+  task: Conduct a mathematics tutoring dialogue for a scripted student scenario, responding to the student's answers,
+    requests for help and signs of struggle.
+  items_built: The author used k-means clustering of ASSISTments 2017 data from 1,709 students across skill difficulty,
+    interaction sequence and learner profile to identify eight interaction patterns, then crossed them with three
+    difficulty tiers. The expert-curated scenarios are anchored to ASSISTments problem IDs and Common Core mathematics
+    skills.
+  example: ''
+  scoring: Evaluators rate paired tutoring dialogues on seven pedagogical dimensions and select a winner or a tie;
+    results are reported as mean scores by dimension and shares of comparative judgments. Separate synthetic-student
+    simulations report BKT mastery gain, constraint adherence, mastery gain per hint, latency and token use.
+  judge: 'Six human reviewers, including teachers, teaching assistants and a researcher, and six LLM judges: Gemini
+    3 Pro, Qwen3-Max, Kimi K2, DeepSeek-V3, Grok-2 and ChatGPT-5.2.'
+  scale: Seven 1-5 Likert ratings per dialogue; dimensional means and win/tie shares.
+  validation: ''
+  score_meaning: Higher ratings indicate better pedagogical quality, and the win share is the percentage of comparative
+    judgments favoring a tutor. Constraint adherence measures compliance with instructional rules, while hint efficiency
+    measures mastery gain per hint.
+  annotation_process: Human reviewers evaluated the dialogue pairs in a double-blind process. Each human reviewer
+    and each LLM judge assessed all 24 pairs, yielding 144 comparative judgments per panel. LLM judges were prompted
+    to act as expert educators and provide quantitative ratings and qualitative reasoning using the same rubric
+    as the human reviewers.
+  results: 'ES-LLMs was preferred in 91.7% of human judgments and 79.2% of LLM judgments, compared with 6.9% and
+    13.2% for the monolithic gpt-4o-mini baseline. It scored higher on all seven dimensions in both panels, with
+    the largest human-rated advantage in Scaffolding & Guidance: 4.67 versus 2.68.'
+  limitations: The authors identify reliance on synthetic rather than real learning outcomes, restriction to foundational
+    single-problem mathematics, comparison with a standard prompt-only baseline, and added architectural complexity
+    and maintenance demands.
+  sources:
+  - https://arxiv.org/abs/2603.23990
+  - https://github.com/nizamkadirteach/aied2026-es-llms
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3a241229e5

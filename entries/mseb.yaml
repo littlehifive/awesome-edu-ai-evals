@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 158 instances
+card:
+  task: Correct a student's erroneous mathematics solution while preserving the correct steps and the student's
+    original solution strategy.
+  items_built: The authors manually selected high-school question-bank problems in algebra, geometry, matrices and
+    trigonometry, each with at least two distinct correct solution methods. High-school students wrote complete
+    solutions, from which the authors organized and annotated 158 error records with standard solutions and the
+    correct steps in each student's attempt.
+  example: ''
+  scoring: The grader compares each corrected solution with the reference answer for Reasoning Accuracy (ACC) and
+    checks which annotated correct student steps it preserves for Correct Step Retention Rate (CSRR). ACC is averaged
+    across items, CSRR is the mean of the per-item retained-step fractions, and their harmonic mean (HM) combines
+    the two.
+  judge: Qwen2.5-72B-Instruct assigns the evaluation judgments using structured prompts.
+  scale: Binary correctness and per-step retention judgments; aggregate ACC, CSRR and HM reported as percentages.
+  validation: ''
+  score_meaning: Higher ACC means more corrections reach the correct answer, while higher CSRR means more of the
+    student's valid reasoning survives the correction. HM rewards performance on both dimensions and is reduced
+    when either is low.
+  annotation_process: The grader receives the ground-truth answer to judge correctness. For retention, it receives
+    the student's annotated correct steps and the corrected solution steps and checks whether each original correct
+    step is preserved.
+  results: SMRC achieved the leading MSEB result, with 40.1% ACC, 73.7% CSRR and 51.8% HM.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2511.14684
+  - https://github.com/Mind-Lab-ECNU/SMRC
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_89ae873e06]
   extracted: '2026-12-23'

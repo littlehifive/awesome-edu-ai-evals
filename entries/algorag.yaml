@@ -28,6 +28,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 179 questions (89 asymptotic analysis, 21 graph algorithms, 21 NP-completeness, 17 recurrences, 17 dynamic programming, 8 divide and conquer, 6 sorting)
+card:
+  task: Answer an exam-style theoretical computer science question with an explanation, algorithm analysis or proof.
+  items_built: The original test set contains 179 expert-curated questions drawn from past exams, practice tests
+    and algorithmic problem sets, with reference answers written by domain instructors. Each question includes topic,
+    difficulty and expected proof-technique metadata, and its source field cites a textbook chapter.
+  example: ''
+  scoring: Generated answers are compared with instructor reference answers using ROUGE-1, ROUGE-2 and ROUGE-L F1,
+    BLEU-4 and cosine similarity between sentence embeddings. The original evaluation also averages six binary presentation
+    criteria per response and reports aggregate scores across questions, alongside response time and the percentage
+    answered within 240 seconds.
+  judge: Automatic reference-comparison metrics and a repository text-structure heuristic assign the original scores.
+  scale: Six binary criteria averaged to a pedagogical score from 0 to 1; reference-similarity metrics, response
+    time in seconds and success rate as a percentage.
+  validation: ''
+  score_meaning: Each pedagogical criterion awards 1 for enumerated reasoning, consistent LaTeX notation, a concrete
+    example or case analysis, coverage of all sub-questions, substantive explanation, or explicitly justified proof
+    transitions, and 0 otherwise. Higher similarity scores indicate closer alignment with reference answers, while
+    success means producing an answer before the timeout rather than demonstrating correctness.
+  annotation_process: Reference-comparison metrics are computed automatically against instructor-written answers,
+    and the original presentation scoring uses a text-structure heuristic.
+  results: At release, AlgoRAG using DeepSeek V3 reported a pedagogical quality score of 0.7620, ROUGE-1 F1 of 0.0963
+    and a 100% success rate, with a mean response time of 38.0 seconds.
+  limitations: The authors state that the original evaluation had no baselines, did not measure correctness and
+    described metrics that differed from the code; educational effectiveness was inferred from the rubric rather
+    than measured through a controlled learning study.
+  sources:
+  - https://arxiv.org/abs/2609.14572
+  - https://github.com/Sushan-Adhikari/AlgoRAG
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_224abcb979]
   extracted: 2026-12-23

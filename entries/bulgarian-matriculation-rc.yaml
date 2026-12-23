@@ -43,6 +43,37 @@ facets:
   modality:
   - text
   size: 2,633 questions (2,221 exam, 412 online quiz)
+card:
+  task: Choose the correct answer from the supplied options for a Bulgarian multiple-choice question without a supplied
+    evidence passage.
+  items_built: The authors collected matriculation questions created by Bulgaria's Ministry of Education between
+    2008 and 2019 and online history questions that were not created by educators. They manually removed questions
+    containing pictures or other non-textual content, ordering tasks and calculations.
+  example: '(Biology) The thick coat of mammals in winter is an example of: A. physiological adaptation B. behavioral
+    adaptation C. genetic adaptation D. morphological adaptation'
+  scoring: The evaluation script compares the predicted answer for each question with its correct answer and reports
+    the percentage answered correctly across all questions.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; overall percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 100% means every answer is correct.
+  annotation_process: Predictions are submitted as a mapping from question IDs to selected answers and compared
+    automatically with the dataset's answer key.
+  results: Multilingual BERT fine-tuned on RACE for three epochs, with paragraph-based Wikipedia retrieval, achieved
+    the highest accuracy of 42.23%, compared with 24.89% for uniform random selection.
+  limitations: The authors note that the online history quizzes favor word matching over reasoning and that retrieving
+    relevant evidence is difficult because questions can be general or contain distracting rare words.
+  sources:
+  - https://arxiv.org/abs/1908.01519
+  - https://github.com/mhardalov/bg-reason-BERT
+  extracted: '2026-12-23'
+signals:
+  citations: 26
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7e5e2f89af

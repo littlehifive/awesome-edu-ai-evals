@@ -41,6 +41,46 @@ facets:
   modality:
   - text
   size: 186 dialogues, 1,735 user turns
+card:
+  task: Correct grammatical and word-choice errors in an English learner's chatbot utterance while preserving its
+    intended meaning.
+  items_built: Intermediate-or-better L2 English speakers recruited through Amazon Mechanical Turk chatted with
+    BlenderBot about movies or COVID-19, producing 186 dialogues with 1,735 learner turns. Annotators checked the
+    conversations for personal information, which they anonymized, and offensive content, which they removed.
+  example: '"The movie tell about a poor girl that meet a prince and in love for him"'
+  scoring: A modified ERRANT toolkit compares the model's edits with human reference corrections, recognizing grammatically
+    equivalent edits as identical; the reported evaluation uses only Level 3 edits. Precision, recall and F0.5 are
+    calculated from matching, extra and missed edits and averaged across five cross-validation runs.
+  judge: The modified ERRANT toolkit scores edits against reference corrections written by two graduate-student
+    native English speakers.
+  scale: Edit-level precision, recall and F0.5 on a 0 to 1 scale; mean scores across five cross-validation runs.
+  validation: Annotators accepted 95.9% and 96.2% of each other's corrected sentences without further changes. Treating
+    each annotator in turn as the reference gave inter-annotator F0.5 scores of 0.374 and 0.467.
+  score_meaning: Higher F0.5 means better agreement with reference edits, with precision weighted more heavily than
+    recall to penalize unnecessary corrections. Error priorities distinguish trivial punctuation and casing errors
+    at Level 1, moderate issues such as abbreviations and apostrophes at Level 2, and significant grammatical or
+    lexical errors likely to cause misunderstanding at Level 3.
+  annotation_process: Both annotators first corrected the same 26 dialogues, reviewed disagreements with the lead
+    researchers, received specific instructions and repeated the annotations before proceeding to the remaining
+    160 dialogues. They aimed for minimal edits that preserved meaning, allowing informal shorthand and incomplete
+    short responses; a subset of dialogues received two reference corrections and the rest received one. Error-priority
+    tags were assigned automatically in post-processing.
+  results: GECToR based on XLNet, fine-tuned on Level 3 edits, achieved mean F0.5 of 0.352, precision of 0.683 and
+    recall of 0.124, compared with F0.5 of 0.158 for the original model.
+  limitations: The authors note the dataset's limited size and uneven error distribution, and caution that accepting
+    equivalent edits can make their reported scores slightly higher than scores from the original ERRANT toolkit.
+  sources:
+  - https://arxiv.org/abs/2112.08466
+  - https://huggingface.co/datasets/xunyuan/eracond
+  - https://github.com/yuanxun-yx/eracond
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: 195
+  github_stars: 15
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b2a6d2ed03

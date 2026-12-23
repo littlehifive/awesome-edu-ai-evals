@@ -31,6 +31,48 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 2,030 images; 11,661 teacher and 44,362 synthetic QA pairs
+card:
+  task: Answer a question about a student's handwritten math response using an image that shows the original problem
+    alongside the student's work.
+  items_built: Researchers sampled student work for 188 Grade 2 through high-school problems from Eureka Math, Open
+    Up Resources and Illustrative Math; research assistants removed identifying information, and teachers flagged
+    blurry images and remaining privacy issues. Three experienced math teachers wrote image descriptions, five additional
+    teachers joined a second round to revise descriptions and write questions and answers, and GPT-4o and Claude
+    3.5 Sonnet generated synthetic pairs from description facets using prompts refined with an expert teacher.
+  example: '"Which whole number corresponds to 18/6 on the number line?"'
+  scoring: The paper compares model answers with reference answers using ROUGE-L, BERTScore and Mixtral 8x22B similarity
+    judgments, reporting average scores separately for teacher-written and synthetic questions. The website leaderboard
+    instead reports accuracy from the majority judgment of Claude 3.5 Sonnet, Gemini 2.5 Pro and GPT-4o.
+  judge: Mixtral 8x22B grades answer similarity in the paper, and five authors provide human correctness judgments
+    on a sample.
+  scale: ROUGE-L and BERTScore; similarity ratings from 1 to 4 converted to binary accuracy.
+  validation: Across models and question sources, Spearman correlations with human performance estimates were 0.801
+    for LLM judgments, 0.472 for ROUGE-L and 0.348 for BERTScore. Across 500 responses, binarized LLM judgments
+    achieved 0.896 accuracy and 0.907 F1 against human judgments.
+  score_meaning: Similarity ratings range from 1, "Quite different answers," to 4, "Basically the same"; ratings
+    1-2 count as incorrect and 3-4 as correct. Higher accuracy means a larger share of answers count as correct
+    under this rule, rather than a larger share of student solutions being mathematically correct.
+  annotation_process: For human evaluation, five authors reviewed a random sample of 500 model responses stratified
+    across four models, with half drawn from teacher-written questions and a quarter from each synthetic question
+    source. They judged whether each model answer was correct and whether it matched the reference answer.
+  results: At release, Claude 3.5 Sonnet led on teacher-written questions with 0.657 LLM-judged accuracy and 0.587
+    human-judged correctness on 63 sampled responses. GPT-4o led on synthetic questions with 0.723 LLM-judged accuracy.
+  limitations: The authors identify errors and typos in annotations, questions that test general math knowledge
+    rather than the image, unequal educational importance across question types, and limited coverage of learning
+    practices beyond U.S.-centric Common Core mathematics.
+  sources:
+  - https://arxiv.org/abs/2501.14877
+  - https://huggingface.co/datasets/Heffernan-WPI-Lab/DrawEduMath
+  - https://huggingface.co/datasets/allenai/DrawEduMath
+  - https://drawedumath.org
+  extracted: '2026-12-23'
+signals:
+  citations: 30
+  citations_source: OpenAlex
+  hf_downloads: 992
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e32cdfe124, r_f7c762dae8, r_8bf72e5551]
   extracted: 2026-12-23

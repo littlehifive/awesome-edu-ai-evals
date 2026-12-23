@@ -2,6 +2,7 @@ id: speechocean762
 name: speechocean762
 kind: benchmark
 year: 2021
+featured: true
 summary: 5,000 English sentences read aloud by 250 Mandarin-speaking learners, half of them children, scored independently by five experts at sentence, word and phoneme level for pronunciation assessment.
 readme_section: voice
 links:
@@ -30,6 +31,44 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: 5,000 utterances (2,500 train, 2,500 test) from 250 speakers
+card:
+  task: Predict expert pronunciation scores for a learner's recorded English sentence at the phoneme, word and sentence
+    levels.
+  items_built: The reading scripts came from daily-life text covering about 2,600 common English words; each learner
+    recorded 20 sentences on a mobile phone in a quiet room, producing about six hours of audio. Speakers were randomly
+    divided into training and test sets of 125 speakers each, with 2,500 recordings in each set.
+  example: '"MARK IS GOING TO SEE ELEPHANT"'
+  scoring: Predicted phoneme scores are compared with the manual expert scores using mean squared error (MSE) and
+    Pearson correlation coefficient (PCC).
+  judge: The reference scores come from five human experts.
+  scale: 'Phoneme accuracy: 0-2; word accuracy and sentence accuracy, fluency and prosody: 0-10; word stress: 5
+    or 10; completeness: percentage of target words pronounced; final baseline metrics: MSE and PCC.'
+  validation: ''
+  score_meaning: Phoneme scores mean incorrect or missing (0), heavily accented (1), or correct (2); word stress
+    is incorrect (5) or correct or monosyllabic (10), while higher word and sentence scores indicate better pronunciation,
+    fluency or prosody. Lower MSE means smaller prediction errors, and higher PCC means stronger correspondence
+    with expert scores.
+  annotation_process: The experts jointly formulated the rubric, then independently scored each utterance in SpeechOcean
+    uTrans after reading its transcript and listening at least three times. For words with multiple accepted pronunciations,
+    they voted on a shared canonical phoneme sequence before scoring. The application flagged inconsistent scores,
+    such as high word accuracy alongside low phoneme accuracy, for rechecking.
+  results: The Kaldi support vector regressor using goodness-of-pronunciation features achieved MSE 0.16 and PCC
+    0.45, compared with MSE 0.69 and PCC 0.25 for polynomial regression using goodness-of-pronunciation values.
+  limitations: The authors note that phoneme scores are highly imbalanced toward high scores and that the baseline
+    uses a classical method with weak results and covers only phoneme-level scoring.
+  sources:
+  - https://arxiv.org/abs/2104.01378
+  - https://huggingface.co/datasets/mispeech/speechocean762
+  - https://github.com/jimbozhang/speechocean762
+  - https://www.openslr.org/101/
+  extracted: '2026-12-23'
+signals:
+  citations: 196
+  citations_source: OpenAlex
+  hf_downloads: 7324
+  github_stars: 208
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7a3c73f7cd]
   extracted: '2026-12-23'

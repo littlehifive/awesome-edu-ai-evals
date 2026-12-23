@@ -38,6 +38,39 @@ facets:
   modality:
   - text
   size: 30 scenarios and 2 drift learning paths (161 planned cells)
+card:
+  task: Write the next tutor reply in a German simulated learning dialogue, responding to the learner's difficulty
+    or diversion while supporting progress toward the learning goal.
+  items_built: Versioned scenario catalogs pair learning goals and learner signals with target tutoring moves, a
+    five-criterion rubric and deterministic text checks. AI coding tools assisted with fixtures under human specification
+    and review.
+  example: 'Learning goal: "Niederschlag als Höhe messen." The learner wants to measure yesterday''s rain with a
+    measuring cup. After the tutor asks about the water level relative to zero, the learner says: "Apropos Regen,
+    wieso schlafen manche Tiere bei Gewitter einfach weiter?"'
+  scoring: Replies are evaluated using scenario-specific deterministic text checks and a five-criterion rubric.
+    In the separate v4.5 study, the pooled jury score is the mean across assessable replies.
+  judge: The v5 suite uses deterministic text checks.
+  scale: Five-criterion rubric for v5; the separate v4.5 study averages scores on a 0 / 0.5 / 1 scale.
+  validation: ''
+  score_meaning: The checks assess whether the reply addresses the learner's concrete signal, chooses an appropriate
+    tutoring move, avoids giving away solutions, checks understanding and returns to the learning goal after a diversion.
+  annotation_process: The offline suite retains all 161 planned cells in its exported denominator, recording failed
+    or censored cells with null text.
+  results: ''
+  limitations: Formal human judge calibration remains open, and the benchmark measures scaffolding in simulated
+    dialogues rather than delayed retention or transfer with human learners; open-ended creative use of knowledge
+    is outside its scope.
+  sources:
+  - https://github.com/dweigend/ai-tutor-bench
+  - https://dweigend.github.io/ai-tutor-bench/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_74571a73f5

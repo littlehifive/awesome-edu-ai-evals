@@ -30,6 +30,35 @@ facets:
   rated_responses: false
   modality: [voice]
   size: 159 recordings (120 female, 39 male reciters), one verse
+card:
+  task: Identify pronunciation and tajweed errors in each Quran recitation recording, including vowel prolongation,
+    nasalization, echo articulation and letter characteristics.
+  items_built: The creators selected one recording per reciter from QDAT, whose 161 reciters each recorded 10 clips
+    covering the same rules, producing 159 benchmark recordings. Phonetic transcriptions use the quran-transcript
+    package.
+  example: قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّٰمُ ٱلْغُيُوبِ
+  scoring: ''
+  judge: ''
+  scale: Reference labels include six prolongation lengths from 0 to 8, two nasalization scales from 0 to 1 and
+    0 to 2, and a binary echo-articulation label.
+  validation: ''
+  score_meaning: For the doubled noon, 0 means partial nasalization and 1 means complete nasalization; for the concealed
+    noon, 0 means noon, 1 means partial nasalization and 2 means complete nasalization. The echo-articulation label
+    is 0 when absent and 1 when present.
+  annotation_process: A single hafiz with tajweed knowledge annotated the recordings.
+  results: ''
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2509.00094
+  - https://huggingface.co/datasets/obadx/qdat_bench
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: 2133
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_52d9aca166]
   extracted: 2026-12-23

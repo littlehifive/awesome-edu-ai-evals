@@ -40,6 +40,47 @@ facets:
   - image
   - text
   size: 4 exercises with rubrics and reference graphs; 6,000 images graded in the reverse direction
+card:
+  task: Grade a submitted kinematics graph image against the exercise instructions and rubric, returning a satisfaction
+    flag, awarded points and an explanation for each criterion, plus a total score.
+  items_built: Four exercise scenarios came from earlier work with the authors' deterministic function plot response
+    system. Stable Diffusion v1.5 produced 300, 300, 296 and 300 distorted reference graphs for Exercises 1-4, while
+    curve extraction and blending from other exercises' graphs produced 300 five-step trajectories per exercise,
+    totaling 6,000 reverse-generated images.
+  example: Exercise 1 asks for a position-time graph in which position increases throughout the plotted interval.
+    The slope need not be constant.
+  scoring: Criterion-level points are summed and divided by the exercise's maximum possible points to obtain a score
+    ratio. Selected awards and explanations are then inspected against the submitted image, exercise requirements
+    and supplied information to assess whether the credit is physically supported.
+  judge: GPT-5.1 through Ethel on Azure OpenAI graded forward-generated images; a standalone multimodal LLM grader
+    graded reverse-generated images.
+  scale: Full or zero points per criterion in the forward direction; fractional criterion points permitted in the
+    reverse direction; normalized total score ratio.
+  validation: ''
+  score_meaning: A higher score ratio means the grader awarded a larger share of the available rubric points, with
+    1.00 indicating full credit. Reaching the chosen acceptance cutoff does not establish that every physical requirement
+    was met, and visual-distance group labels do not independently establish grading errors or robustness.
+  annotation_process: The grading prompts requested JSON containing criterion-level judgments and explanations,
+    without supplying the reference graph. Two reverse-direction trajectory examples and the Appendix D samples
+    were selected randomly with a fixed seed, while acceleration examples were selected to span the awarded-credit
+    range; the review considered images, rubrics, supplied information and saved explanations together.
+  results: Across 300 forward-generated Exercise 4 submissions, the mean awarded score was 8.16/10, with at least
+    16 receiving less than 6/10. A severely distorted velocity-time graph received 10/10 despite disconnected and
+    branching traces and an unclear zero-velocity reference that the explanation did not resolve.
+  limitations: The study covers four synthetic exercises whose representativeness of student work was not validated,
+    uses selected examples without an independent human reference or overall accuracy estimate, leaves numerical
+    coordinate conventions undefined, and does not establish repeated-run stability or general grading reliability.
+  sources:
+  - https://arxiv.org/abs/2611.22726
+  - https://github.com/zammelRocks/kinematics-graph-grading-StressTesting
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_98088075fb

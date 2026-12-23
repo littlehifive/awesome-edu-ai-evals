@@ -43,6 +43,43 @@ facets:
   modality:
   - text
   size: Three language pairs; human re-annotated subset of 192 EN-ZH and 184 EN-KO sentences (size of the full Lang-8 CSW sets not captured)
+card:
+  task: Correct the English errors in a learner sentence that mixes English with Chinese, Korean or Japanese.
+  items_built: The authors selected natural code-switched sentences and their forum corrections from Lang-8, retaining
+    201 English-Chinese, 764 English-Korean and 4,808 English-Japanese sentences. They excluded sentences with no
+    corrections, sentences whose original text exactly matched the start of the correction, and pairs differing
+    in length by more than five tokens.
+  example: ''
+  scoring: ERRANT aligns each input sentence with the model's correction, extracts edits and compares them with
+    the reference edits to calculate precision, recall and F0.5. The span-selection comparison reports F0.5 averaged
+    across three training seeds, while the three-stage training and cross-language comparisons use one seed.
+  judge: ERRANT automatically compares model edits with reference edits.
+  scale: Edit precision, recall and F0.5.
+  validation: ''
+  score_meaning: Higher F0.5 means a better match to the reference corrections, with precision weighted more heavily
+    than recall.
+  annotation_process: 'Two bilingual colleagues volunteered to re-annotate random samples of 200 sentences per language
+    pair: a native Chinese speaker with English as a second language handled English-Chinese, and a native English
+    speaker with Korean as a second language handled English-Korean. They were instructed to make minimal edits,
+    correct only English tokens and flag sentences they could not correct or that were fragments. Excluding eight
+    English-Chinese and 16 English-Korean sentences left 192 and 184 re-annotated sentences, respectively.'
+  results: GECToR with XLM-RoBERTa and noun-token augmentation in all three training stages achieved F0.5 scores
+    of 38.48 on the original English-Chinese set and 36.39 on English-Korean; the English-Korean-trained model scored
+    highest on English-Japanese at 31.28. On the re-annotated subsets, the corresponding language-trained models
+    scored 47.25 for English-Chinese and 25.18 for English-Korean.
+  limitations: The original Lang-8 corrections are noisy or incomplete, and the authors could not recruit a bilingual
+    English-Japanese annotator to re-annotate that portion.
+  sources:
+  - https://arxiv.org/abs/2404.12489
+  - https://github.com/kelvinchanwh/csw-gector
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2d70f17780

@@ -29,6 +29,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: "27,403 rows on the dataset card; the paper's experiments use 8,670 (8,000 train, 670 test)"
+card:
+  task: Write a Turkish crossword clue for a given text, answer keyword and category without including the keyword
+    or its derivatives in the clue.
+  items_built: The authors filtered 180,000 Turkish Wikipedia pages to 9,855 pages across 29 themes using popularity,
+    relevance, content length and keyword specificity, excluding keywords outside 3 to 20 characters or containing
+    special characters or numbers. GPT-4-Turbo generated over 35,000 clues from the selected introductory passages;
+    experiments used 8,670 unique clue-paired texts, split into 8,000 training texts and 670 test texts.
+  example: ''
+  scoring: Generated clues are compared automatically with GPT-4-Turbo reference clues using ROUGE-1, ROUGE-2 and
+    ROUGE-L F1 scores. A separate human evaluation assesses linguistic and cultural relevance.
+  judge: ROUGE provides automatic scores, and native Turkish speakers provide human ratings.
+  scale: ROUGE-1, ROUGE-2 and ROUGE-L F1 scores.
+  validation: ''
+  score_meaning: Higher ROUGE scores indicate greater overlap with the GPT-4-Turbo reference clues.
+  annotation_process: Automatic evaluation compares generated clues with reference clues. For human evaluation of
+    base and fine-tuned models, native Turkish speakers assessed three clues per text across 200 texts, totaling
+    600 examples.
+  results: 'Fine-tuned GPT-3.5-Turbo achieved the highest reported scores: 39.96 ROUGE-1, 18.08 ROUGE-2 and 23.48
+    ROUGE-L.'
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2405.07035
+  - https://huggingface.co/datasets/Kamyar-zeinalipour/T4TAC
+  - https://github.com/KamyarZeinalipour/CW_Clue_Gen_tr
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: 41
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_997a4d8dff]
   extracted: 2026-12-23

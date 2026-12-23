@@ -27,6 +27,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 12,500 sentences (7,000 exam, 1,500 thesis, 4,000 social media)
+card:
+  task: Rewrite each Chinese sentence to correct grammatical errors without changing its meaning.
+  items_built: The educational subsets contain exam sentences collected with answers and analyses from gzywtk.com
+    and thesis sentences selected using correction models from about 40,000 sentences in 120 computer-science undergraduate
+    dissertations. Each sentence received independent corrections from two annotators and an expert review.
+  example: 目前现有的汉语依存书库规模较小。
+  scoring: The evaluator extracts character-level edits from model corrections and reference corrections, merges
+    them into spans using rules, and compares the spans to calculate precision, recall and F0.5 for each domain.
+  judge: ChERRANT automatically compares model edits with human reference corrections.
+  scale: Character-level precision, recall and F0.5, reported as percentage scores by domain.
+  validation: ''
+  score_meaning: Precision measures how many proposed edits are correct, while recall measures how many reference
+    edits are recovered. Higher F0.5 is better, with precision weighted more heavily than recall to favor accurate
+    corrections over unnecessary changes.
+  annotation_process: The project hired 13 native Chinese undergraduates familiar with Chinese grammar as annotators
+    and two graduate students who helped compile the guidelines as reviewers. Annotators received detailed instructions
+    and independently rewrote assigned sentences; a reviewer checked both submissions double-blind, rejected incorrect
+    corrections and added valid alternatives. Annotators who submitted incorrect corrections had to retype a reviewer-approved
+    reference.
+  results: ''
+  limitations: The authors identify model-based sentence selection as a source of dataset bias and describe the
+    dataset as relatively small.
+  sources:
+  - https://aclanthology.org/2023.findings-acl.630/
+  - https://github.com/SUDA-LA/CGECData
+  extracted: '2026-12-23'
+signals:
+  citations: 29
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_071a2714e4]
   extracted: 2026-12-23

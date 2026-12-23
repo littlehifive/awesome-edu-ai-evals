@@ -30,6 +30,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 10,197 questions for 6,444 dialogues (train, dev and test splits)
+card:
+  task: Choose the correct answer from three options for a question about a multi-turn dialogue.
+  items_built: Educational experts, including English teachers, wrote the original exam and practice-exam problems
+    for the National College Entrance Examination, College English Test and Public English Test. The researchers
+    collected them online, randomly removed incorrect options where necessary to leave three choices, removed duplicate
+    problems and split the questions by dialogue into 6,116 training, 2,040 development and 2,041 test questions.
+  example: '"Why did the woman say that she wouldn''t give him anything to eat?" A. Because his mother wants to
+    correct his bad habit. B. Because he had lunch at school. C. Because his mother wants to leave him hungry.'
+  scoring: The selected option is compared with the correct answer in the answer key, and accuracy is the percentage
+    of questions answered correctly.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; overall accuracy as a percentage.
+  validation: Two annotators manually checked sampled questions for an unambiguous question and a unique correct
+    option; 98.6% met these conditions, reported as the human ceiling.
+  score_meaning: Higher accuracy means more correct answers; 100% means every selected option matches the answer
+    key.
+  annotation_process: Model answers are checked automatically against the answer key. For the human comparison,
+    two annotators answered a randomly sampled 25% of development and test questions, and their accuracies were
+    averaged.
+  results: At release, the GBDT++ and FTLM++ ensemble achieved the best model accuracy of 59.5%. Human accuracy
+    averaged 95.5%.
+  limitations: The exam dialogues are more formal than casual conversations, are not guaranteed to have been written
+    or proofread by native speakers, and sometimes use less precise vocabulary.
+  sources:
+  - https://arxiv.org/abs/1902.00164
+  - https://github.com/nlpdata/dream
+  - https://dataset.org/dream/
+  extracted: '2026-12-23'
+signals:
+  citations: 358
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 78
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f30371587e]
   extracted: 2026-12-23

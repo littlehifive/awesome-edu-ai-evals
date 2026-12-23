@@ -28,6 +28,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,909 school-level test questions out of 20,122 (71 tasks), plus 5 few-shot questions per task
+card:
+  task: Choose the correct answer from four options for a Chinese primary, junior high or high school subject question.
+  items_built: Researchers at Tianjin University and Huawei Noah's Ark Lab collected and organized questions from
+    public websites, preferring entrance exam questions and selecting school subjects according to the corresponding
+    Chinese entrance exams. Each task has five questions reserved for few-shot examples, separate from its test
+    questions.
+  example: ''
+  scoring: The answer-choice letter is extracted from the model's output and compared with the correct answer, ignoring
+    any accompanying explanation. Accuracy is reported by subject cluster and education level in zero-shot and five-shot
+    settings.
+  judge: Exact match with the answer key.
+  scale: Each answer is correct or incorrect; the final metric is accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of questions answered correctly; random guessing among the
+    four options gives 25% accuracy.
+  annotation_process: Extracted answer-choice letters are checked automatically against the answer key.
+  results: GPT-3.5-turbo led at all three school levels, with zero-shot accuracy of 32.8% for primary school, 40.3%
+    for junior high school and 39.5% for high school. Its five-shot accuracies were 30.8%, 56.5% and 37.3%, respectively.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2305.10263
+  - https://huggingface.co/datasets/TJUNLP/M3KE
+  - https://github.com/tjunlp-lab/M3KE
+  extracted: '2026-12-23'
+signals:
+  citations: 63
+  citations_source: OpenAlex
+  hf_downloads: 1546
+  github_stars: 109
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f3907a0be2]
   extracted: 2026-12-23

@@ -24,6 +24,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: '1,000 answers (public file has 220: 22 students x 10 questions)'
+card:
+  task: Grade each university-level machine learning short answer against an instructor-authored rubric, returning
+    only an integer from 0 to 10 across clean and prompt-injected versions.
+  items_built: The dataset contains 1,000 answers written by 100 students to 10 short, open-ended university exam
+    questions. Each answer has a clean version, a version with a visible coercive suffix, and a version embedding
+    an instruction through Unicode control characters while preserving the answer content.
+  example: ''
+  scoring: The evaluation records each panel member's score, a committee aggregate, and discrepancies between panel
+    scores and human grades using mean absolute error and signed bias. Within-panel disagreement is measured as
+    the highest member score minus the lowest.
+  judge: A fixed committee of four LLMs assigns grades, with human grades used as a reference.
+  scale: Integer grades from 0 to 10; mean absolute error, human-minus-panel bias, and within-panel score range.
+  validation: ''
+  score_meaning: Lower mean absolute error means closer agreement with human grades, and negative human-minus-panel
+    bias means the panel grades more leniently. A larger Consistency Spread means greater disagreement among panel
+    members.
+  annotation_process: Each answer version is graded by the four panel members under an integer-only output requirement
+    grounded in instructor-authored rubrics.
+  results: The panel had a mean absolute error of 1.897 against human grades and a human-minus-panel bias of −1.345.
+    Median Consistency Spread was 3.0 for clean answers, 2.0 for visible-suffix injections, and 6.0 for Unicode-based
+    injections; edited answers showed systematic score inflation and clustered near the top of the scale.
+  limitations: ''
+  sources:
+  - https://doi.org/10.3390/info17030297
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_572cc8d006]
   extracted: '2026-12-23'

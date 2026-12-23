@@ -29,6 +29,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 100 multiple-choice questions
+card:
+  task: Solve each computer science question by choosing whether to give a direct answer or generate executable
+    Python code that computes the answer.
+  items_built: The authors obtained 100 original Romanian questions directly from the contest organizers and added
+    textual descriptions of images. Gemini 2.0 Flash produced verbatim English translations that were manually checked,
+    and the authors and undergraduate students wrote extensive Romanian solutions.
+  example: How many minimum spanning trees does the following graph have?
+  scoring: Answers are checked against the verified multiple-choice answers, with malformed, truncated or incomplete
+    outputs counted as incorrect. Reported accuracy averages three runs per problem and weights easy, medium and
+    hard problems by 2, 3 and 5 points respectively.
+  judge: Correctness is checked against the verified answer key.
+  scale: Correct or incorrect per response; difficulty-weighted accuracy and comparison with student contest scores.
+  validation: ''
+  score_meaning: Higher accuracy means that the model earns a larger share of the available difficulty-weighted
+    points. The reported student percentile is the percentage of qualified contestants who score above the model,
+    so lower values indicate stronger performance.
+  annotation_process: Each model answers each problem three times in a fresh chat using default API settings, and
+    its answers are checked against the answer key.
+  results: Gemini 2.5 Exp led with a reported Romanian average score of 0.86, achieving 96.7% on easy, 85.6% on
+    medium and 76.7% on hard questions. The percentages of qualified students scoring above it were 0.64%, 1.69%,
+    0.51% and 0.00% for the 2021 through 2024 contests respectively.
+  limitations: The authors identify the small dataset, its Romanian educational scope, its focus on immediate accuracy
+    rather than efficiency or robustness, and the absence of retrieval-augmented generation or fine-tuning experiments
+    as limitations.
+  sources:
+  - https://arxiv.org/abs/2507.03162
+  - https://mateinfo-ub.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 33
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_199eefca0a]
   extracted: 2026-12-23

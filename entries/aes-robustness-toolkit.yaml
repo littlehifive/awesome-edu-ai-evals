@@ -25,6 +25,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 15 perturbation tests over the 8 ASAP-AES prompts, with pre-generated adversarial cases for ASAP-AES and ASAP-SAS
+card:
+  task: Score an original student response and its adversarially altered counterpart for a given prompt using that
+    prompt's scoring scale.
+  items_built: The authors applied rule-based additions, deletions and modifications to 2,600 original responses
+    across all eight ASAP-AES prompts, whose high-school student responses had been double-scored. They also generated
+    incoherent responses with BABEL using three prompt-related keywords.
+  example: '"Anita is going to the park for a walk." becomes "anita go 2 an park 4 the walk" in the grammar-modification
+    test.'
+  scoring: The toolkit compares each model's score for an altered response with its score for the original response
+    and summarizes the direction and size of score changes. Results are expressed as percentages of test responses
+    and percentages of the prompt's score range so that prompts with different scales can be compared.
+  judge: The toolkit computes robustness statistics from the scores assigned by the automatic scoring system under
+    test.
+  scale: Prompt-specific score ranges from 0-3 to 0-60; percentage-based score-change statistics.
+  validation: In comparisons of model scores with human ratings of altered responses, 94% of t-tests rejected the
+    null hypothesis at p < 0.05.
+  score_meaning: A score increase after a quality-reducing alteration indicates an incorrect reward, while little
+    or no decrease indicates that the scorer fails to respond to degraded writing. For BABEL-generated incoherent
+    responses, the expected score is zero.
+  annotation_process: 'The human survey involved 200 raters divided into two groups: one scored altered responses
+    after seeing the original response and its score, while the other scored both responses. When raters assigned
+    different scores, they supplied reasons using rubric keywords derived from the dataset.'
+  results: LSTM-MoT lowered scores for 89% of responses in the modification tests, with a reported μ_neg of 23%
+    of the score range. Human raters lowered scores by about 30% on average in the survey.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2007.06796
+  - https://github.com/midas-research/calling-out-bluff
+  - https://sites.google.com/view/callingoutbluff/
+  extracted: '2026-12-23'
+signals:
+  citations: 34
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 13
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b8a6654fc4]
   extracted: '2026-12-23'

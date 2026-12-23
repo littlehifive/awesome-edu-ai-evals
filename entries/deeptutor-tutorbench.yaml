@@ -40,6 +40,44 @@ facets:
   modality:
   - text
   size: 270 tasks from 90 student profiles over 30 knowledge bases
+card:
+  task: Tutor a simulated learner through a multi-turn conversation addressing specific knowledge gaps, then generate
+    customized practice questions.
+  items_built: The authors constructed 90 learner profiles from 30 knowledge bases, assigning each profile educational
+    background, learning goals, topic-level mastery states, and three source-page-linked knowledge gaps. They retained
+    three generated tasks per profile through rejection sampling for gap coherence, task alignment, and conversational
+    naturalness, then had human reviewers check factual correctness, profile plausibility, gap-task consistency,
+    and pedagogical naturalness.
+  example: ''
+  scoring: The judge scores tutoring transcripts and generated practice against personalized rubrics, using the
+    correct understandings reserved from the tutor as evaluation references. Reported scores include means for the
+    five tutoring dimensions and five practice dimensions, plus Overall Quality across all ten metrics on the full
+    270-task benchmark.
+  judge: Claude Sonnet 4.6 assigns the automated scores.
+  scale: Ten dimensions scored from 1 to 5; tutoring and practice group means and an overall mean.
+  validation: In blind comparisons of DeepTutor and Naive Tutor on 45 sessions, human and LLM win rates across the
+    ten metrics correlated at Pearson r = 0.82 (p = 0.0038) and Spearman ρ = 0.83 (p = 0.0027). Humans preferred
+    DeepTutor in 54.7% of comparisons, versus 59.1% for the LLM judge.
+  score_meaning: Higher scores indicate better tutoring and follow-up practice under the personalized rubrics.
+  annotation_process: Each transcript is scored three times by the fixed judge at temperature zero, and the scores
+    are averaged. For the human check, two annotators per session-metric pair compared anonymized outputs using
+    packets containing the learner profile, task, source material, transcript, and practice questions; disagreements
+    were counted as ties.
+  results: DeepTutor with Gemini-3-Flash achieved the highest Overall Quality score, 3.91 out of 5, compared with
+    3.53 for Naive Tutor, a 10.76% relative improvement.
+  limitations: The authors state that LLM student simulation and rubric-based assessment leave a gap between controlled
+    evaluation and real learner behavior, requiring large-scale validation with human students.
+  sources:
+  - https://arxiv.org/abs/2604.26962
+  - https://github.com/HKUDS/DeepTutor
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 68890
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4e0e967107

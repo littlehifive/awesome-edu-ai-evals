@@ -27,6 +27,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 39,452 questions (the README says 41k)
+card:
+  task: Answer a Chinese K-12 question in single-choice, multiple-choice, fill-in-the-blank, true-or-false or sorting
+    format, with step-by-step reasoning for the mathematics reasoning subset.
+  items_built: Questions came exclusively from a private test bank that TAL built over decades, with professional
+    teachers classifying them using a K-12 knowledge graph covering textbooks and teaching materials. Additional
+    choice-question variants shuffle the options or add 10 distractors, and a 7,334-problem mathematics subset includes
+    reasoning processes.
+  example: ''
+  scoring: Model answers are compared with answer keys to calculate accuracy. The mathematics reasoning subset also
+    receives automatic step-level evaluation using Faithfulness-Step, Source-Consistency, Reasoning Alignment, Hallucination
+    and Redundancy metrics.
+  judge: Answer-key comparison and automatic reasoning-step metrics assign the scores.
+  scale: Answer accuracy; five reasoning-step metrics for the mathematics subset.
+  validation: ''
+  score_meaning: Higher answer accuracy means that more model answers match the answer keys.
+  annotation_process: Outputs are compared automatically with answer keys, and mathematics reasoning steps are evaluated
+    automatically.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/tal-tech/chinese-k12-evaluation
+  - http://dx.doi.org/10.1609/aaai.v38i17.29914
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 47
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e6951374e1]
   extracted: '2026-12-23'

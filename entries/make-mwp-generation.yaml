@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5,447 word problems (validation 544, test 546)
+card:
+  task: Generate a Chinese math word problem that matches a given pair of linear equations in two unknowns and a
+    topic commonsense knowledge graph.
+  items_built: The TAL Education Group researchers crawled 5,447 word problems from a third-party website, reserving
+    544 for validation and 546 for testing. Matching words for the unknown variables were extracted from the reference
+    problems and used to query a private database to construct the commonsense knowledge graphs.
+  example: 'Equations: x=2y; 4x+6y=56; Topic: Vehicle Entities: x: Small car; y: Large car;'
+  scoring: BLEU-4, METEOR and ROUGE-L compare generated problems with reference problems, while Self-BLEU averages
+    BLEU scores across four generated problem pairs for the same input. Human evaluation reports the mean scores
+    from three evaluators for equation relevance, topic relevance and language coherence.
+  judge: Automatic text-comparison metrics and three human evaluators assign the scores.
+  scale: BLEU-4, METEOR, ROUGE-L and Self-BLEU, plus mean human ratings on three dimensions.
+  validation: ''
+  score_meaning: Higher reference-overlap scores indicate closer wording to the reference problems, while lower
+    Self-BLEU indicates greater diversity among generated problems. The human dimensions assess whether a problem
+    matches the equations and topic and has coherent language.
+  annotation_process: Three evaluators rated the generated problems, and their scores were averaged. In a separate
+    paired test, evaluators distinguished an existing problem from a generated problem with the same equations and
+    topic.
+  results: MaKE outperformed all baseline methods on the automatic and human evaluation metrics. In the paired discrimination
+    test, its average Fool Ratio was 39.38%, compared with 50% for indistinguishable human and generated problems.
+  limitations: The authors identify missing information and commonsense errors in generated problems, linking these
+    failures to limited training examples in particular contexts and the need for high-quality commonsense knowledge.
+  sources:
+  - https://aclanthology.org/2021.emnlp-main.348/
+  - https://github.com/tal-ai/MaKE_EMNLP2021
+  extracted: '2026-12-23'
+signals:
+  citations: 50
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 18
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a007b219b8]
   extracted: '2026-12-23'

@@ -41,6 +41,51 @@ facets:
   modality:
   - text
   size: 1,608 students (570 computer vision, 1,038 introduction to AI), dual-graded
+card:
+  task: Assign rubric-based marks and any bonus credit to a student's code notebook for each practical exam question.
+  items_built: 'Students wrote the notebooks during KAUST Academy exams: 570 students took four computer-vision
+    questions, producing 1,881 notebooks, and 1,038 students took three introductory-AI questions. The released
+    items include instructor reference solutions and marking rubrics, with two corrections issued during introductory-AI
+    grading incorporated into its rubric.'
+  example: ''
+  scoring: Per-question model marks are summed and compared with the average of the two human graders' totals using
+    mean absolute error, with 95% bootstrap confidence intervals from 2,000 resamples; computer-vision bonuses are
+    excluded. Reports also include mean signed error, per-question and total Spearman correlation, behaviour classes,
+    and a paired comparison of AI-to-human disagreement with human-to-human disagreement.
+  judge: Automatic comparison with the average of two teaching assistants' marks provides the reference score.
+  scale: 'Computer vision: 35 base points, weighted 12/11/12 across Q1-Q3; introductory AI: approximately 65 points
+    including bonuses; final metric: MAE in exam marks.'
+  validation: Computer-vision graders had inter-grader MAE 2.61/35 (95% CI 2.37-2.85) and Pearson r = 0.868; introductory-AI
+    graders had MAE 5.13 (95% CI 4.80-5.48) and correlation 0.871. The paired human-comparison test checks parity
+    without relying solely on comparison with an averaged reference.
+  score_meaning: Lower MAE means closer agreement with the human reference, while positive bias means over-marking
+    and negative bias means under-marking. In the paired comparison, a 95% confidence interval containing zero indicates
+    human parity, an interval entirely below zero indicates less disagreement than another human grader, and an
+    interval entirely above zero indicates more disagreement.
+  annotation_process: Each submission was independently graded by two teaching assistants using the exam rubric.
+    Computer vision used 20 assistants in 10 fixed pairs, each handling about 57 students; introductory AI used
+    49 graders with non-fixed pairings. Two introductory-AI marks that credited missing submissions were set to
+    zero and totals recomputed, while nine records with one ungraded slot stored as zero were retained.
+  results: The strongest full-cohort computer-vision configuration was gemini-3-flash-preview with a neutral persona
+    and temperature 0, reaching MAE 1.64 (95% CI 1.51-1.79). Pooled fine-tuning brought all five tested 4B-30B open
+    models to human parity or better on both exams, with MAE ranges of 1.75-2.01 for computer vision and 3.29-3.53
+    for introductory AI.
+  limitations: Both exams come from one institution, human marks are opinions rather than a correctness gold standard,
+    code is graded without execution or stored outputs, and few-shot demonstrations overlap the evaluation cohorts
+    and carry model-generated labels.
+  sources:
+  - https://arxiv.org/abs/2609.29333
+  - https://huggingface.co/datasets/KAUSTAcademy/AutoGrader_Computer_Vision
+  - https://huggingface.co/datasets/KAUSTAcademy/AutoGrader_Introduction_to_AI
+  - https://github.com/KAUST-Academy/where-llm-graders-succeed-and-break
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 5912
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1e81b8b3a4

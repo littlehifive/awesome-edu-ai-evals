@@ -27,6 +27,37 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 249 questions with images; 1,604 text-only questions (1,206 train, 11 dev, 387 test)
+card:
+  task: Choose the correct option for a Dutch school-leaving exam question, using the accompanying image for multimodal
+    items.
+  items_built: Exam PDFs from alleexamens.nl were parsed with an extraction pipeline, and the dataset creators manually
+    removed unanswerable questions, including those referring to sources. Since 1 April 2025, text-only questions
+    appearing in the INCLUDE base or lite development or test sets have been placed together in a separate test
+    split.
+  example: 'In de afbeelding zijn onder andere enkele orgaanstelsels schematisch weergegeven. Drie orgaanstelsels
+    zijn: het geraamte, het voortplantingsstelsel en het zenuwstelsel. Van welke twee orgaanstelsels is een deel
+    in de afbeelding te zien?'
+  scoring: Selected options are compared with the answer key and reported as accuracy.
+  judge: The reference is the exam answer key.
+  scale: Accuracy.
+  validation: ''
+  score_meaning: 'Higher accuracy means more questions answered correctly. In the text-only set, answer values are
+    option numbers rather than zero-based indices: 1 means A, 2 means B, 3 means C and 4 means D.'
+  annotation_process: ''
+  results: ''
+  limitations: The creators warn that errors may remain after manual filtering and that the multimodal subset requires
+    hand validation because the PDFs were parsed automatically.
+  sources:
+  - https://huggingface.co/datasets/jjzha/dutch-central-exam-mcq-multimodal-subset
+  - https://huggingface.co/datasets/jjzha/dutch-central-exam-mcq
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 452
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_cc2afbbd82]
   extracted: 2026-12-23

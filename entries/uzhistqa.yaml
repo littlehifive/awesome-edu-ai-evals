@@ -39,6 +39,33 @@ facets:
   modality:
   - text
   size: 56 question-answer pairs (44 answerable, 12 unanswerable)
+card:
+  task: Answer an Uzbek history question using textbook evidence, or abstain when the textbook does not support
+    an answer.
+  items_built: The 56 question-answer pairs were built by hand from an official Grade 10 Uzbek history textbook
+    containing 30,628 words, with answers linked to gold passages and 12 questions deliberately made unanswerable.
+  example: ''
+  scoring: Hallucination and answer correctness were annotated manually, while retrieval and abstention were scored
+    automatically.
+  judge: Human annotators judged hallucination and correctness; automatic scoring assessed retrieval and abstention.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: Grounding reduced unsupported assertions from 91% of responses to 9% (p < 0.001) and fabricated answers
+    on unanswerable questions from eleven of twelve cases to one. Enforced abstention eliminated fabrication entirely,
+    at a coverage cost of 14%.
+  limitations: ''
+  sources:
+  - https://doi.org/10.21203/rs.3.rs-11114152/v1
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2f62741fd7

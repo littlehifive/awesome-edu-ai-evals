@@ -29,6 +29,51 @@ facets:
   rated_responses: true
   modality: [text, image]
   size: "33,660 questions (multiple choice, fill-in-blank, free response); K12-PEBench 3,033 annotated solutions"
+card:
+  task: Answer an image-based Chinese school exam question, either with the final answer alone or with step-by-step
+    reasoning; for K12-PEBench, label each step of a supplied model solution as correct or as one of eight error
+    types.
+  items_built: Questions were collected with permission from non-public offline school exams over six months, extracted
+    from PDFs using Mathpix, and filtered for image quality, structural completeness, difficulty and dependence
+    on images. Ten senior undergraduates checked every retained question, image and reference solution after Qwen2.5-VL-72B
+    restructured the solutions into steps; K12-PEBench contains 3,033 model solutions selected separately from the
+    process-evaluator training set for human annotation.
+  example: ''
+  scoring: Direct inference scores count the fraction of answer components judged correct against the reference
+    answer, while step-by-step scores count the fraction of extracted reasoning and answer steps judged correct;
+    overall scores average across questions. K12-PEBench compares predicted step labels with human labels and reports
+    classification accuracy for each of the nine categories and overall.
+  judge: Qwen2.5-VL-72B-Instruct grades final answers, K12-PEM, fine-tuned from Qwen2.5-VL-7B-Instruct, grades reasoning
+    steps, and human annotations are the reference for K12-PEBench.
+  scale: Per-question answer-component or correct-step fractions from 0 to 1, reported as average percentages; nine-class
+    step-label accuracy for K12-PEBench.
+  validation: Five experts rated Qwen2.5-VL-7B outputs on 1,000 sampled items, with kappa of 0.88 for direct inference
+    and 0.75 for step-by-step evaluation against automated judgments. Three professional data inspectors checked
+    1,000 K12Vista items, finding quality rates of 99% for questions, 96% for answers and 94% for reference solutions;
+    their check of 100 K12-PEBench samples found 99% quality for questions and model solutions and 90% for step
+    labels.
+  score_meaning: Higher scores mean more answer components or reasoning steps are correct, and a score of 0.5 means
+    half are correct, with every component or step weighted equally within its question. For K12-PEBench, higher
+    accuracy means closer agreement with human labels distinguishing correct steps from errors in image understanding,
+    question interpretation, knowledge, knowledge application, logic, hallucination, calculation or answer completeness.
+  annotation_process: For K12-PEBench, ten undergraduates who passed proficiency exams and completed annotation
+    tutorials performed a second round of manual annotation, judging correctness, identifying error types and analyzing
+    root causes for each solution step. For the main benchmark, automated graders compare outputs with reference
+    answers and solutions.
+  results: Gemini2-thinking led both evaluation modes, scoring 55.47% on direct inference and 57.36% on step-by-step
+    evaluation.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2506.01676
+  - https://github.com/lichongod/K12Vista
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: 512
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_29cc245801]
   extracted: 2026-12-23

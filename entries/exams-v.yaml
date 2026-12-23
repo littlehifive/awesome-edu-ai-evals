@@ -32,6 +32,40 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 20,932 questions (16,724 train, 4,208 test)
+card:
+  task: Select the single correct answer from three to five options in an image containing a complete exam question
+    and any accompanying visual material.
+  items_built: The authors manually cropped questions from official state exam PDFs used for EXAMS and added Chinese
+    Gaokao and Indian JEE Advanced questions, producing 16,724 training and 4,208 test items. Language experts checked
+    50 randomly selected images in each of seven languages for visual clarity, textual clarity, a single valid question
+    and other defects; three of the 350 images failed these checks.
+  example: ''
+  scoring: The selected option is extracted from the model's JSON answer and compared with the correct answer stored
+    in the question metadata. Accuracy is reported by language, along with an overall average.
+  judge: Exact match with the answer key.
+  scale: Each answer is correct or incorrect; final scores are percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly. Randomly selecting an available option
+    produced an overall score of 23.62%, providing a chance baseline.
+  annotation_process: Model answers are checked automatically against the stored correct option.
+  results: GPT-4 augmented with Google Tesseract OCR and GPT-4V image captions achieved the highest overall score,
+    47.11%. GPT-4V was the best standalone vision-language model at 42.78%.
+  limitations: The authors identify the restriction to multiple-choice questions, broad visual-feature categories,
+    difficulty collecting more low-resource-language data, and regional differences in exam difficulty that limit
+    comparisons across languages.
+  sources:
+  - https://arxiv.org/abs/2403.10378
+  - https://huggingface.co/datasets/Rocktim/EXAMS-V
+  - https://huggingface.co/datasets/MBZUAI/EXAMS-V
+  - https://github.com/RocktimJyotiDas/EXAMS-V
+  extracted: '2026-12-23'
+signals:
+  citations: 116
+  citations_source: OpenAlex
+  hf_downloads: 1469
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2da61da4f2]
   extracted: 2026-12-23

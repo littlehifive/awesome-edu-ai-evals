@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 41,340 sentences (36,340 train, 2,000 validation, 3,000 test)
+card:
+  task: For each Chinese sentence, detect whether it contains a grammatical error, classify the error into one of
+    seven types, or output a grammatically correct sentence, depending on the task.
+  items_built: The authors collected 54,026 raw sentences from KS5U examination exercises and news titles or topic
+    sentences from sites including ZAKER and IT Home, then removed duplicates and incomplete sentences. Two specialized
+    annotators checked each sentence for spelling and punctuation before grammatical annotation; the dataset was
+    split into 36,340 training, 2,000 validation and 3,000 test sentences.
+  example: '"I corrected and realized my fault."'
+  scoring: Detection and error-type predictions are compared automatically with reference labels using accuracy,
+    precision, recall and macro F1. Corrections are evaluated by the percentage of outputs that exactly match a
+    reference correction and by character-level edit precision, recall and F0.5 against the reference edits.
+  judge: Automatic comparison with human-annotated labels and reference corrections assigns the scores.
+  scale: Classification accuracy, precision, recall and macro F1; correction exact-match percentage and character-level
+    edit precision, recall and F0.5.
+  validation: ''
+  score_meaning: Higher scores mean better agreement with the reference labels or corrections; an exact-match score
+    of 34.10 means that 34.10% of corrected sentences match a reference exactly. Edit F0.5 weights precision more
+    heavily than recall.
+  annotation_process: Twenty undergraduates and four expert examiners produced and verified the reference labels,
+    with two to four annotators assigned to each sentence. Annotators read guidelines, labeled 20 practice instances
+    and needed 90% accuracy to qualify; experts resolved disagreements, and final correction labels were standardized
+    to use fewer editing operations. For the human baseline, 25 native Chinese speakers recruited through NetEase
+    crowdsourcing completed 10 familiarization items, then annotated 1,500 test sentences five times each.
+  results: STG-Joint led the reported correction baselines with 34.10% exact match and 45.48 F0.5. The human baseline
+    reached 65.25% exact match and 76.76 F0.5.
+  limitations: The repository acknowledges that earlier training, validation and test splits contained sentences
+    from the same sources and provides a filtered training file.
+  sources:
+  - https://aclanthology.org/2022.findings-emnlp.137/
+  - https://github.com/xlxwalex/FCGEC
+  - https://www.codabench.org/competitions/15596/
+  extracted: '2026-12-23'
+signals:
+  citations: 60
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 127
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5328c70ea9]
   extracted: 2026-12-23

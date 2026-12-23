@@ -24,6 +24,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,868 training, 170 development and 215 test comments
+card:
+  task: Write an English feedback comment of fewer than 100 tokens explaining the underlying rule for a marked preposition-use
+    error in a tokenized English learner sentence, or output <NO_COMMENT>.
+  items_built: Experts with English teaching experience annotated preposition errors in sentences from ICNALE learner
+    essays in Japanese and English; after reviewing annotation quality, the organizers selected the Japanese comments
+    and translated them into English. The resulting items were split into 4,868 training, 170 development and 215
+    test examples.
+  example: '"I agree it . \t 3:10"'
+  scoring: 'Human evaluators compare each generated comment with its reference: precision is the number judged appropriate
+    divided by the number of non-abstaining outputs, recall divides that count by all target spans, and F1 is their
+    harmonic mean. Automatic evaluation replaces each binary human judgment with the normalized BLEU score against
+    the reference and computes the same measures.'
+  judge: Human evaluators assign appropriateness judgments, and BLEU provides automatic scores.
+  scale: Binary appropriateness judgments or normalized BLEU per output; aggregate precision, recall and F1.
+  validation: BLEU-based and manual F1 scores had a correlation coefficient of 0.85, but they produced different
+    system rankings, including a reversal between BLEU-based F1 scores of 0.474 and 0.463.
+  score_meaning: An appropriate comment contains information similar to the reference and no information irrelevant
+    to the marked span; additional relevant information is allowed. Higher precision means a larger share of generated
+    comments is appropriate, while higher recall means more target spans receive appropriate comments; <NO_COMMENT>
+    is excluded from the precision denominator but not the recall denominator.
+  annotation_process: Manual evaluation covered the final submissions from all seven participating systems and the
+    organizers' baseline. Evaluation took approximately one month, followed by additional time to double-check the
+    judgments.
+  results: The best system, ihmana, used T5-base with BERT-based retrieval and masking and achieved manual precision
+    of 0.6244, recall of 0.6186 and F1 of 0.6215. It also led automatic evaluation with BLEU-based F1 of 0.484.
+  limitations: The authors state that BLEU cannot reliably establish close system rankings, while manual evaluation
+    is costly and time-consuming.
+  sources:
+  - https://aclanthology.org/2023.inlg-genchal.7/
+  - https://nagata-github.github.io/fcg_genchal/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1777270bff, r_af5769d5f4]
   extracted: 2026-12-23

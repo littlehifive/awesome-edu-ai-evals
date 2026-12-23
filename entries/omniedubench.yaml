@@ -24,6 +24,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 24,602 questions (18,121 knowledge, 6,481 cultivation)
+card:
+  task: Answer each Chinese exam question or educational scenario question by selecting the required option or options
+    or writing an answer in the requested format.
+  items_built: The authors collected 927,000 candidate question-answer pairs from public education websites, private
+    school materials and LLM generation informed by resources organized with five education experts. After cleaning,
+    they retained questions answered incorrectly by both QWQ32B and Qwen3-235B; 50 master's students checked the
+    remaining items, and five senior annotation experts reviewed a random 15% sample of the final set.
+  example: ''
+  scoring: Choice and true/false answers are compared with the answer key using deterministic normalized matching,
+    while open-ended answers receive LLM-assisted assessment of semantic correctness. Results are reported as percentage
+    accuracy overall and by task category.
+  judge: Automated answer-key matching and Gemini-2.5 Pro assign the scores.
+  scale: Answer correctness per item; percentage accuracy overall and by category.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of answers are judged correct; semantically equivalent wording
+    can count as correct for open-ended answers.
+  annotation_process: Choice and true/false outputs are normalized and compared automatically with the answer key.
+    Open-ended outputs are assessed by an LLM grader.
+  results: In the zero-shot results table, Gemini-2.5 Pro led the knowledge dimension with 62.76% accuracy, while
+    QwQ-32B led cultivation with 70.27%. The authors describe the best cultivation result as nearly 30% below human-level
+    performance.
+  limitations: The authors state that the choice of LLM grader substantially affects evaluation results.
+  sources:
+  - https://arxiv.org/abs/2510.26422
+  - https://github.com/ECNU-RAIL/OmniEduBench-Toolkit
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_143b2a9c70, r_1a9684d38b]
   extracted: 2026-12-23

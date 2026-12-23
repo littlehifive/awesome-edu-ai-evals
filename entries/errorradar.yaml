@@ -44,6 +44,40 @@ facets:
   - text
   - image
   size: 2,500 problems
+card:
+  task: Identify the first incorrect step in a supplied solution to a math problem with text and an image, and classify
+    the error into one of five categories.
+  items_built: The authors selected problems with a single image-based question stem from about 180,000 candidates
+    in a global educational organization's question bank, using the most frequent incorrect student answer after
+    excluding input-error cases. Professional annotators used the problems, incorrect answers and pedagogical team's
+    correct-solution analyses to construct the erroneous solution steps for the final 2,500 items.
+  example: ''
+  scoring: Template-matching rules extract the predicted step and error category from each response and compare
+    them with the reference labels, calculating accuracy separately for the two tasks. Reported scores are averaged
+    over three assessment rounds.
+  judge: Automatic exact matching against the annotated step and error-category labels assigns the scores.
+  scale: Each prediction scores 0 or 1; STEP and CATE are reported separately as percentage accuracy.
+  validation: ''
+  score_meaning: A prediction earns 1 only when it matches the reference step or category exactly, so higher accuracy
+    means more correct identifications. The categories distinguish misreading an image, calculation mistakes, faulty
+    reasoning, incorrect mathematical knowledge and misunderstanding the question.
+  annotation_process: Professional annotators received the original multimodal question-and-answer data, the student's
+    incorrect answer and the pedagogical team's analysis of the correct solution, then delineated the erroneous
+    steps leading to that answer. Model predictions are compared automatically with the reference labels.
+  results: GPT-4o performed best, with 55.1% STEP accuracy and 53.1% CATE accuracy. Expert educators with graduate-level
+    degrees or higher achieved 69.8% and 60.7%, respectively.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2410.04509
+  - https://huggingface.co/datasets/ErrorRadar/ErrorRadar
+  extracted: '2026-12-23'
+signals:
+  citations: 58
+  citations_source: OpenAlex
+  hf_downloads: 152
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5eea1a6f75

@@ -37,6 +37,45 @@ facets:
   modality:
   - text
   size: 6 feedback categories; applied to 2,389 feedback instances from 70 students
+card:
+  task: Write individualized feedback on a student's statistics exam answer using the task description, instructor's
+    correct answer and scoring guidelines.
+  items_built: The framework applies to human- or LLM-generated feedback and combines Hattie and Timperley's feedback
+    levels with Ryan et al.'s three task-level categories. Its initial application used 2,389 feedback instances
+    from 70 students answering 38 German-language statistics exercises taken from the previous year's university
+    exam, with 276 instances from four tasks selected for detailed content coding.
+  example: ''
+  scoring: Coders screen feedback for errors and assign each text passage to one feedback category. Results report
+    the percentage of feedback instances containing an error, the percentage containing each category, and each
+    category's share of coded text.
+  judge: Two of the paper's authors assign the error and feedback-category codes.
+  scale: Error present or absent per response; six passage-level feedback categories, reported as occurrence percentages
+    and text coverage.
+  validation: After coding, both authors checked each other's category assignments and identified no disagreements.
+  score_meaning: Right/wrong identifies correctness, response-oriented explains it, conceptually-focused explains
+    underlying concepts, process suggests learning strategies, self-regulatory supports managing learning, and self
+    evaluates the student personally. A lower error percentage means fewer responses contain potentially confusing,
+    distracting or misleading content; category percentages describe feedback composition rather than an overall
+    quality ranking.
+  annotation_process: For category coding, the two authors independently coded part of one task and discussed it
+    to test the scheme and establish coding consistency. They then divided responses by even and odd student IDs
+    and cross-checked each other's coding, assigning every passage exactly one category. The error analysis counted
+    each response with at least one error once, regardless of how many errors it contained.
+  results: GPT-4-0613 produced errors in 167 of 2,389 feedback instances, or 6.99%. Among the 276 instances coded
+    for feedback structure, 97% contained response-oriented feedback, 44% contained conceptual explanations and
+    21% contained self-regulatory advice.
+  limitations: The authors note that feedback categories are interrelated rather than fully distinct, creating borderline
+    cases between process and self-regulatory feedback.
+  sources:
+  - https://arxiv.org/abs/2511.04213
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_6ce1ec694e

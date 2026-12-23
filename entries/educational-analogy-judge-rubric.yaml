@@ -39,6 +39,44 @@ facets:
   modality:
   - text
   size: 45 rated analogy pairs (165 annotated datapoints)
+card:
+  task: Generate a source analogy for a scientific target concept that helps a learner understand the target.
+  items_built: The framework draws on Structure Mapping Theory and evaluates scientific analogies using SCAR, which
+    contains 400 human-created instances across 13 domains with 1,614 annotated mappings, and ParallelPARC, which
+    contains 310 gold analogies produced through LLM generation, automatic labelling and human validation. Its human
+    validation set contains 45 analogy pairs covering 15 target concepts across five domains, with three candidate
+    sources per target.
+  example: '"the target system atom is explained using the source solar system."'
+  scoring: An external LLM judge assigns three rubric scores to each generated analogy rather than comparing it
+    with a single reference analogy. Results report mean scores by dimension and overall scores for each generation
+    model and source-selection strategy.
+  judge: Claude Sonnet 4.6 assigns the automated rubric scores independently of the 12 generation models.
+  scale: Three scores from 1 to 3 per analogy; mean dimension scores and overall scores.
+  validation: Mean judge-human Spearman correlations were 0.368 for coherence, 0.342 for mapping soundness and 0.511
+    for explanatory power. Human Krippendorff's alpha was 0.382, 0.342 and 0.381 respectively, and 0.479 for overall
+    rankings; most annotators' ranking correlations with Claude were between 0.46 and 0.70.
+  score_meaning: Higher scores indicate a more intuitively meaningful pairing, more structurally valid source-target
+    correspondences and greater help in understanding the target. Overall learning usefulness rankings order the
+    three candidate analogies by how intuitive and helpful they are for learning.
+  annotation_process: The judge uses few-shot prompting with 10 calibrated examples spanning the full score range,
+    and evaluation is single-pass. Seven graduate students in AI and Business received dimension definitions, detailed
+    instructions and illustrative examples before scoring analogies and ranking candidate sources, producing 165
+    annotated datapoints.
+  results: DeepSeek-R1 had the highest reported overall analogy-quality score at 2.12, followed by Grok-4 at 2.10.
+  limitations: The authors identify English-only evaluation, single-pass scores without measured run-to-run variance,
+    unmodelled learner preferences and a small human rater pool with six of seven annotators from one institution
+    as limitations.
+  sources:
+  - https://arxiv.org/abs/2605.24211
+  - https://github.com/Myriam2002/Toward-Usable-Scientific-Analogies
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_aa28c92661

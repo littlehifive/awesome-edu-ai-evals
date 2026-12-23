@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,185 responses to 237 exercises (847 correct, 338 incorrect)
+card:
+  task: Label a learner's response to a gap-filling or rephrasing exercise as correct or incorrect, given the exercise
+    instruction, item and example solution.
+  items_built: Three experienced L2 teachers each selected three grammar topics and supplied exercises and example
+    solutions from materials they use in teaching, including textbooks, online resources and university course materials.
+    Five learners per language completed all exercises for their language, receiving €25 each.
+  example: '"Rewrite the following sentence as a conditional. Make sure the original meaning is preserved." "She
+    underwent plastic surgery because she didn''t know about the consequences."'
+  scoring: The model's binary predictions are compared with the teacher-assigned reference labels. Accuracy measures
+    the share of predictions that match those labels, and recall measures the share of teacher-labeled incorrect
+    responses that the model identifies as incorrect.
+  judge: The reference labels come from three experienced L2 teachers, one per language.
+  scale: Binary correct or incorrect labels; accuracy and recall of the incorrect class.
+  validation: ''
+  score_meaning: Any mistake makes a response incorrect, regardless of severity. Higher accuracy means fewer misclassifications
+    overall, while higher recall means fewer learner errors are missed; recall of 0.95 means the model detects 95%
+    of responses labeled incorrect by teachers.
+  annotation_process: Each response was labeled by the teacher responsible for its language. For rephrasing responses,
+    teachers also marked the sentence parts containing errors and suggested a possible correction.
+  results: Gemma-3-27b-it with few-shot RAG achieved the best overall results, with 90% accuracy and 95% recall,
+    compared with 83% accuracy and 90% recall for the same model without retrieval.
+  limitations: The authors note the small dataset, class imbalance of 847 correct versus 338 incorrect responses,
+    Eurocentric language coverage, grammar-topic differences that prevent direct cross-language comparisons, evaluation
+    limited to binary judgments rather than correction or feedback quality, and testing of only one model family.
+  sources:
+  - http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.538.pdf
+  - https://github.com/JasperD-UGent/ShAnEL-2
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f0c5b0cf66]
   extracted: 2026-12-23

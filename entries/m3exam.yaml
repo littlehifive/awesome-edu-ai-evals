@@ -2,6 +2,7 @@ id: m3exam
 name: M3Exam
 kind: benchmark
 year: 2023
+featured: true
 summary: 12,317 multiple-choice questions in nine languages from official primary, middle and high school graduation exams in nine countries (2,816 need images to solve), scored by answer accuracy.
 readme_section: multilingual_regional
 links:
@@ -84,6 +85,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 12,317 questions (9,501 text-only, 2,816 with images) from 435 exam papers
+card:
+  task: Select the correct answer option for an exam question using its text, any accompanying context and any required
+    images.
+  items_built: Native speakers collected 435 official exam papers and their answer keys, prioritizing widely taken
+    exams and collecting up to five papers per subject from different years. Annotators for each language corrected
+    OCR errors, separated questions and options, entered answers, preserved context, converted equations to LaTeX
+    and marked image locations, followed by multiple rounds of quality checks.
+  example: Which Civil War event occurred first? (1) battle of Gettysburg (2) firing on Fort Sumter (3) assassination
+    of President Lincoln (4) Emancipation Proclamation
+  scoring: The first alphabetic letter of the model's output is compared with the answer key, and the proportion
+    of correct predictions gives the accuracy.
+  judge: Scores are assigned automatically by exact match with the answer key.
+  scale: Correct or incorrect per question; percentage accuracy overall and by language, educational level, subject
+    or image setting.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 100% means every evaluated question was
+    answered correctly. Passing thresholds depend on the individual exam, so there is no single benchmark-wide pass
+    mark.
+  annotation_process: Model outputs are checked automatically against the exam answers entered by the language-specific
+    annotators.
+  results: GPT-4 led the multilingual evaluation with 72.92% accuracy and outperformed every other tested model
+    in each language.
+  limitations: M3Exam includes only multiple-choice questions and cannot evaluate answers requiring creative writing.
+  sources:
+  - https://arxiv.org/abs/2306.05179
+  - https://github.com/DAMO-NLP-SG/M3Exam
+  - https://cutt.ly/m3exam-data
+  extracted: '2026-12-23'
+signals:
+  citations: 295
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 106
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_19b096d0c9]
   extracted: 2026-12-22

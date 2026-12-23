@@ -28,6 +28,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 16 prompts, 12 metrics; 8,688 outputs (39,096 stories)
+card:
+  task: Generate one or eight four-sentence stories that reinforce a specified grapheme-phoneme pair or phonic set
+    while meeting the prompt's vocabulary, readability and narrative requirements.
+  items_built: The authors constructed three sets of prompts targeting individual grapheme-phoneme pairs, phonic
+    sets and age constraints, using a phonics curriculum aligned with established literacy research. Generated outputs
+    were standardized by removing extraneous labels and re-prompting malformed outputs.
+  example: Generate a short phonics-based story containing the grapheme '{grapheme}'.
+  scoring: Automated measures calculate target-phoneme density, deviations from target phonics levels and word-acquisition
+    ages, and four readability indices; Claude-Haiku-4.5 scores four coherence criteria and four cohesion criteria,
+    with each group normalized to 0-1. Results are reported as separate metric averages across stories, prompts
+    and models rather than one combined score.
+  judge: Automated linguistic measures and readability formulas assign ten metrics, and Claude-Haiku-4.5 assigns
+    the two narrative-quality metrics.
+  scale: Ten numerical linguistic metrics; eight narrative criteria scored 0-2 and combined into separate 0-1 coherence
+    and cohesion scores.
+  validation: ''
+  score_meaning: Narrative criteria receive 0 for not present, 1 for partially present and 2 for clearly present,
+    so higher normalized scores indicate clearer organization and connections. Higher phoneme density and Flesch
+    Reading Ease are preferred, while lower phonics-level deviations, age-of-acquisition deviations and other readability
+    indices are preferred.
+  annotation_process: The narrative grader received multiple numbered stories, each with a title and four sentences,
+    and returned criterion scores in JSON. Its instructions excluded creativity, vocabulary richness and literary
+    sophistication from evaluation and told it not to penalize simplicity.
+  results: No single model consistently satisfied all instructional requirements. Claude achieved stronger phonological
+    alignment, while DeepSeek achieved higher median coherence and cohesion across all three prompt sets.
+  limitations: The authors identify limitations from default sampling, four-sentence stories, formula-based readability
+    measures, reliance on one narrative judge, and the absence of expert-authored comparisons, educator assessment
+    and classroom evaluation.
+  sources:
+  - https://aclanthology.org/2026.bea-1.61/
+  - https://huggingface.co/datasets/monicamanlises/zero-shot-phonics
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 18
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d5678f347b]
   extracted: 2026-12-23

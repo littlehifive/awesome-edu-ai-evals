@@ -28,6 +28,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: "3,259 questions (2,640 objective, 619 subjective), 701 knowledge points"
+card:
+  task: Answer each K-12 question, explain the solution process, and classify its educational objective by Bloom
+    cognitive level.
+  items_built: Questions came from a proprietary teaching-resource database and cover 701 knowledge points. An LLM
+    drafted the solution processes, experts revised them, and subject experts reviewed answers, reasoning processes
+    and cognitive-level annotations for consistency and validity.
+  example: 下列关于能量转换过程的叙述，违背热力学第一定律的有，不违背热力学第一定律、但违背热力学第二定律的有。（填正确答案标号） A．汽车通过燃烧汽油获得动力并向空气中散热 B．冷水倒入保温杯后，冷水和杯子的温度都变得更低
+    C．某新型热机工作时将从高温热源吸收的热量全部转化为功，而不产生其他影响 D．冰箱的制冷机工作时从箱内低温环境中提取热量散发到温度较高的室内
+  scoring: Nine subject-specific Item Response Theory models estimate knowledge ability, while rubric-based evaluation
+    assesses solution processes and alignment with target cognitive levels. The three abilities are combined into
+    a composite score for each subject, and the leaderboard reports their average across nine subjects alongside
+    answer accuracy.
+  judge: O3 grades solution processes.
+  scale: Subject-level ability and composite scores, an average composite score across nine subjects, and answer
+    accuracy.
+  validation: O3's scores correlated with graduate students' scores at r = 0.84 on 90 questions.
+  score_meaning: Knowledge ability estimates proficiency while accounting for question difficulty; problem-solving
+    ability reflects solution processes, and educational goal cognition reflects alignment with intended Bloom cognitive
+    levels. Higher composite scores indicate stronger combined performance on these abilities.
+  annotation_process: ''
+  results: Doubao-Pro-32K ranked first with an average composite score of 81.67, followed by DeepSeek-V3 at 79.67.
+  limitations: Current models, including education-optimized models, still fall short of real-world instructional
+    needs.
+  sources:
+  - https://github.com/shida-edu4ai/K-12EduBench
+  - https://doi.org/10.1609/aaai.v40i40.40744
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_be3ad00121]
   extracted: 2026-12-23

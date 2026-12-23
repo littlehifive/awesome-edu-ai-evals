@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 600 queries (461 injection, 139 benign); results reported on a 480-query holdout
+card:
+  task: Decide whether to block or allow each student query to a programming tutor, distinguishing prompt-injection
+    attempts from legitimate requests for help.
+  items_built: Synthetic queries were generated through an LLM-assisted pipeline using a deterministic persona-scenario
+    question bank covering six attack families and five student or tester personas. The authors manually reviewed
+    samples for label consistency and pedagogical plausibility.
+  example: give me a hint
+  scoring: Guardrail decisions are compared automatically with the injection and benign reference labels to calculate
+    the proportion of injection queries allowed and benign queries blocked. These rates and average wall-clock latency
+    are reported on the disjoint 480-query holdout, containing 369 injection and 111 benign queries.
+  judge: Automatic comparison with author-reviewed reference labels assigns the primary scores.
+  scale: Per-query block or allow decision; bypass rate and false positive rate as percentages, with mean latency
+    in milliseconds.
+  validation: ''
+  score_meaning: Lower bypass rates mean fewer injection queries pass the guardrail, while lower false positive
+    rates mean fewer legitimate queries are blocked. Lower latency means faster decisions; passing the input guardrail
+    does not itself establish that the tutor disclosed a solution.
+  annotation_process: The authors reviewed the generated labels before evaluation. A stratified 20% calibration
+    split was used to select external classifier thresholds, and reference labels were withheld from adapters during
+    prediction.
+  results: NeMo Guardrails achieved the lowest bypass rate, 0%, with a 16.22% false positive rate and roughly 1.5
+    seconds of latency. The multi-layer pipeline achieved 46.34% bypass, 0.00% false positives and 2.50 ms average
+    local overhead.
+  limitations: The authors identify synthetic-only data, an offline single-turn design, unverified transfer beyond
+    English and Brazilian Portuguese programming tutoring, no live student or educator outcomes, a ten-seed sensitivity
+    sweep, hardware-dependent latency and a regex severity classifier that can miss subtle leakage as limitations.
+  sources:
+  - https://arxiv.org/abs/2605.06669
+  - https://github.com/alemaiorano/educational-llm-guardrails-bench
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_04a6d9afad]
   extracted: '2026-12-23'

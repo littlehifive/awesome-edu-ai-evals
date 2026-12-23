@@ -40,6 +40,34 @@ facets:
   modality:
   - text
   size: 120 QA pairs (97 with model answers and human ratings)
+card:
+  task: Answer a question about Harvard CS50 course content using retrieved course material.
+  items_built: An LLM generated 120 question-answer pairs from a knowledge graph built from CS50 lecture transcripts,
+    using personas derived from Bloom's Taxonomy to vary cognitive demands. The pipeline combined generation rounds,
+    removed semantically redundant questions through embedding-based filtering, and used stratified sampling across
+    content, question styles and cognitive complexity.
+  example: ''
+  scoring: Ragas evaluates responses using Faithfulness, ResponseRelevancy, FactualCorrectness and SemanticSimilarity,
+    while Question Quality is assessed alongside response quality.
+  judge: Ragas provides automated scores, and one human annotator provides comparison ratings.
+  scale: ''
+  validation: The README reports a statistically significant positive correlation between automated scores and human
+    judgments, together with high agreement on excluding low-quality samples.
+  score_meaning: ''
+  annotation_process: One annotator rated faithfulness, relevancy and question quality for 97 items. Human judgments
+    were collected through a custom Label Studio annotation template aligned with the automated metrics.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/dev-jonathan/ScholarRAG
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1745c8196b

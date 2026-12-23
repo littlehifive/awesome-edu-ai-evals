@@ -28,6 +28,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: "8 features; about 2,600 LLM-generated dialogues compared with 4,250 ICNALE dialogues"
+card:
+  task: Generate English interview dialogue as a second-language speaker with a specified first-language background.
+  items_built: 'The framework was developed from research on first-language interference and applied to ICNALE interview
+    transcripts, with seven first languages selected: Korean, Mandarin, Japanese, Cantonese, Thai, Malay and Urdu.
+    Table 2 lists 4,250 human dialogues from 425 participants, totaling about 1.6 million tokens, alongside 2,600
+    model-generated dialogues totaling 1.344 million tokens.'
+  example: ''
+  scoring: Linguistic spans are extracted from human and generated dialogues, and their frequency distributions
+    are compared using an information-theoretic distance with logarithmic loss. Distances are reported separately
+    for each linguistic feature and first language, as d_bi with first-language information supplied and d_mono
+    without valid first-language information.
+  judge: GPT-4o annotates linguistic spans, and automated distribution calculations produce the scores.
+  scale: Distribution distances d_bi and d_mono for each feature and first language; lower is better.
+  validation: Three bilingual NLP PhD students checked a random 15% of annotated dialogues and found GPT-4o's span
+    annotations to be 84.1% accurate.
+  score_meaning: Smaller distances indicate that generated dialogues more closely match real learners' patterns
+    of feature use and avoidance, rather than indicating more correct English. A d_bi below d_mono means that supplying
+    first-language information improved the match.
+  annotation_process: GPT-4o annotated each dialogue with feature spans stored in JSON, using four few-shot examples
+    per feature. Volunteer reviewers made binary judgments of span correctness on the validation sample. Errors
+    found during review led to revised examples and instructions, followed by a second human validation; the updated
+    prompts were then used for all experiments.
+  results: ''
+  limitations: The authors identify reliance on ICNALE alone, limited generalizability beyond Asian languages, predefined
+    prompts that constrain spontaneous dialogue, and omission of sociocultural influences as limitations.
+  sources:
+  - https://arxiv.org/abs/2502.14507
+  - https://github.com/RenaGao/LLMPirorknowledge
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 7
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_95b7c8a813]
   extracted: 2026-12-23

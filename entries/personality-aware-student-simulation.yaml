@@ -26,6 +26,49 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 personality traits, a high/low language-ability check and 7 scaffolding strategies
+card:
+  task: Simulate a primary-school student describing a picture in a tutoring dialogue while maintaining an assigned
+    language ability and personality profile.
+  items_built: The authors randomly sampled 100 open-source cartoon images and used their descriptions to generate
+    500 tutoring dialogues containing 10,000 utterances with Zephyr-7B-beta, Vicuna-13B-v1.5, GPT-3.5 and GPT-4,
+    using the same model for teacher and student roles. They developed the student profiles by adapting the Big
+    Five using insights from CHILDES spoken-language samples and defining language ability through the Narrative
+    Assessment Protocol.
+  example: '"You are a primary school student. You are taking a language learning class, and describing the given
+    pictures."'
+  scoring: GPT-4 labels each dialogue's personality traits and language ability, and these labels are compared with
+    the assigned profile to calculate precision, recall and F1, with personality results also averaged across the
+    five traits. It separately labels teacher utterances with one or more scaffolding types for correlation analyses
+    with student profiles.
+  judge: GPT-4 performs all validation labeling.
+  scale: High or Low for each personality trait and language ability; precision, recall and F1, including an average
+    across the five personality traits.
+  validation: BF-TC labels were compared with categorical labels derived from the 44-item Big Five Inventory, yielding
+    average F1 scores from 0.725 to 0.802 across the four models. The inventory's five dimensions had Cronbach's
+    alpha values of 0.906, 0.921, 0.936, 0.922 and 0.924 for Openness, Conscientiousness, Extraversion, Agreeableness
+    and Neuroticism, respectively.
+  score_meaning: High personality labels indicate creativity, organization, talkativeness, kindness or anxiety in
+    their respective dimensions; high language ability indicates good comprehension and sentence formation, while
+    low ability indicates difficulty describing images and forming sentences. Higher F1 means closer agreement between
+    the profile assigned to the simulated student and the profile inferred from its dialogue.
+  annotation_process: GPT-4 receives the dialogue content and assigns High or Low labels for each personality dimension
+    and language ability. For the separate inventory check, it rates 44 statements from 1, strongly disagree, to
+    5, strongly agree, which are aggregated and converted to personality categories; it also assigns one or multiple
+    scaffolding labels to each teacher utterance.
+  results: GPT-4.0-1106 achieved the highest average personality F1 of 0.727 and the highest language-ability F1
+    of 0.741.
+  limitations: All samples are in English, so applying the framework to other languages requires additional preprocessing
+    or multilingual models, and LLM hallucinations and biases can cause communication problems.
+  sources:
+  - https://arxiv.org/abs/2404.06762
+  extracted: '2026-12-23'
+signals:
+  citations: 104
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e9153f140a]
   extracted: 2026-12-23

@@ -28,6 +28,42 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,134 dialogues, three summaries each
+card:
+  task: Summarize a tutoring dialogue using its associated image and intent-action labels from a specified student,
+    tutor or neutral-observer perspective.
+  items_built: Three English linguistics graduates from the authors' affiliation wrote three perspective-specific
+    summaries for each of 1,134 CIMA dialogues, using images and intent-action labels, including silver labels from
+    extended-CIMA. They trained on examples prepared by two experienced researchers, and peer assessments gave the
+    final summaries average fluency and adequacy scores of 4.98 and 4.87 out of 5.
+  example: ''
+  scoring: Generated summaries are compared with human-written reference summaries using ROUGE-L, average BLEU and
+    BERTScore F1, reported separately for each perspective. Human evaluation rates fluency, informativeness and
+    relevance, with the final scores calculated as averages of the human ratings.
+  judge: Automatic reference-based metrics and three independent human raters from the authors' affiliation assign
+    the scores.
+  scale: ROUGE-L, average BLEU and BERTScore F1; mean human ratings on a 1 to 5 scale for three dimensions.
+  validation: Human evaluation achieved 72.3% majority agreement across annotators on response acceptability. For
+    reference-summary quality assessment, unanimous agreement was 94.7% for fluency and 92.3% for adequacy.
+  score_meaning: Higher automatic scores indicate closer agreement with the reference summaries. Human ratings use
+    1 for worst, 3 for moderate and 5 for best.
+  annotation_process: Three independent raters evaluated 100 samples on fluency, informativeness and relevance.
+    The reference-summary writers completed four training phases with researcher feedback, then wrote summaries
+    in Doccano and evaluated peers' work on scheduled review days.
+  results: IP-Summ performed best across all metrics and perspectives, with overall-summary ROUGE-L of 0.46, BLEU
+    of 0.30 and BERTScore F1 of 0.91. Its overall-summary human ratings were 4.3 for fluency, 4.5 for informativeness
+    and 4.3 for relevance.
+  limitations: The authors identify the small set of 1,134 conversations and its restriction to language learning
+    as limitations requiring larger datasets and validation in other educational settings.
+  sources:
+  - https://aclanthology.org/2023.findings-emnlp.208/
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_25c2bb63b3]
   extracted: '2026-12-23'

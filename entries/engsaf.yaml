@@ -44,6 +44,49 @@ facets:
   modality:
   - text
   size: ~5,800 responses to 119 questions from 25 courses (70% train, 16% unseen answers, 14% unseen questions)
+card:
+  task: Given a question, a reference answer and a student's short answer, classify the answer as correct, partially
+    correct or incorrect and write content-focused feedback explaining the grade.
+  items_built: The dataset contains 5,814 student responses to 119 exam questions across 25 undergraduate and graduate
+    engineering courses, collected through an institute's e-learning platform with instructor-provided reference
+    answers. Gemini-1.5-flash generated feedback using each question, student answer, reference answer and assigned
+    correctness label.
+  example: What is the difference between basin order and channel order?
+  scoring: Predicted labels are compared with instructor-derived labels using accuracy and macro-averaged F1, reported
+    separately for 980 unseen answers and 765 responses to unseen questions. Generated feedback is compared automatically
+    with the synthetic reference feedback using SACREBLEU, ROUGE-2, METEOR and BERTScore.
+  judge: Automatic label comparison and text-similarity metrics score predictions against instructor-derived labels
+    and Gemini-generated reference feedback.
+  scale: Three correctness classes; accuracy, macro-F1 and four feedback similarity metrics reported as percentages;
+    human feedback ratings from 1 to 5.
+  validation: Three annotators checked 300 randomly sampled records, balanced across the three labels, reporting
+    98% label accuracy and average pairwise Cohen's kappa of 0.65. Mean ratings of the synthetic feedback were 4.73
+    for fluency and grammar, 4.55 for feedback correctness and 4.61 for emotional impact, out of 5.
+  score_meaning: Label 2 means full marks, label 1 means some but not full marks, and label 0 means zero marks;
+    higher automatic scores indicate better agreement with the reference labels or feedback. Higher human ratings
+    indicate more fluent and grammatical feedback, more accurate and relevant explanations, or less emotionally
+    discouraging wording.
+  annotation_process: Course instructors and teaching assistants marked student answers, and those marks were converted
+    into the three reference labels. For quality checking, three proficient English-speaking Master's students received
+    detailed guidelines and examples, then checked labels and rated synthetic feedback on fluency and grammar, correctness,
+    and emotional impact.
+  results: 'Fine-tuned Mistral-7B with questions included achieved the best label accuracy: 75.4% on unseen answers
+    and 58.7% on unseen questions, with macro-F1 scores of 75.7% and 57.9%. In a separate deployment using 50 answers
+    to two exam questions, three PhD teaching assistants evaluated its outputs, yielding 92.5% label accuracy, 4.5/5
+    feedback correctness and 4.9/5 emotional impact.'
+  limitations: The authors identify difficulty generalizing to unseen questions and argue that lexical feedback
+    metrics need to be supplemented by evaluation that assesses context.
+  sources:
+  - https://arxiv.org/abs/2407.12818
+  - https://github.com/dishankaggarwal/EngSAF
+  extracted: '2026-12-23'
+signals:
+  citations: 49
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_95149ac0f3

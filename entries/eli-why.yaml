@@ -49,6 +49,54 @@ facets:
   modality:
   - text
   size: 13,392 questions; 1,200 human background-match labels on GPT-4 explanations
+card:
+  task: Answer each "Why" question with explanations tailored to adults whose highest educational attainment is
+    elementary school, high school or graduate school.
+  items_built: GPT-4 generated about 30,000 questions using discipline-specific examples drawn from 50 seed questions
+    from Sulik et al. (2023). The authors manually removed duplicates and, with crowdworkers, filtered out niche,
+    domain-specific questions, leaving 6,217 STEM and 7,175 non-STEM questions.
+  example: '"Why does ice float in water?"'
+  scoring: Perceived Background Match is the percentage of explanations whose majority-voted educational level matches
+    the intended level; learner evaluations report the percentages judged informative at any level and informative
+    at the learner's own level, without majority voting across learners. Automated evaluation reports means and
+    standard deviations of surface-form, readability and reasoning-style measures across explanations.
+  judge: U.S. human participants judge audience fit and informativeness, while automated metrics measure text features
+    and readability.
+  scale: 'Three audience labels: elementary school, high school and graduate school; yes/no learner judgments summarized
+    as percentages; automated metric means and standard deviations.'
+  validation: ''
+  score_meaning: Higher Perceived Background Match means more explanations fit their intended audience; an informative
+    explanation introduces an unfamiliar concept and connects it to the learner's existing knowledge, and a matched
+    informative explanation also targets that learner's educational level. Lower Flesch-Kincaid Reading Ease indicates
+    greater reading difficulty, while higher TE Score indicates a larger proportion of words outside a list of the
+    2,000 most common English words.
+  annotation_process: In the audience-fit study, each explanation for 400 questions received three independent judgments,
+    each participant assessed five question-explanation pairs, and the perceived level was determined by majority
+    vote after detailed instructions and pilot testing. In the learner study, five participants per question and
+    educational-background group assessed 40 questions, moving to a higher-level explanation if it offered nothing
+    new or a lower-level explanation if new concepts did not connect to prior knowledge. Participants completed
+    qualification rounds, and both studies were repeated with web explanations independently selected by two authors
+    and discussed to choose the final explanations.
+  results: GPT-4 explanations matched their intended educational level about 50% of the time, compared with 79.16%
+    for web explanations curated by lay humans. For graduate-level Physics participants, only 19% of questions had
+    informative GPT-4 explanations that matched their educational background.
+  limitations: The authors identify exclusive use of zero-shot prompting, isolated rather than interactive evaluations,
+    generated questions that may differ from real learner questions, three broad educational categories, and human
+    evaluation restricted to a subset of the benchmark.
+  sources:
+  - https://arxiv.org/abs/2506.14200
+  - https://huggingface.co/datasets/INK-USC/eli-why
+  - https://huggingface.co/datasets/INK-USC/eli-why-only-questions
+  - https://github.com/INK-USC/ELI-Why
+  - https://inklab.usc.edu/eli-why
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: 285
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3772813cd2

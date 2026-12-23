@@ -24,6 +24,32 @@ facets:
   rated_responses: false
   modality: [text]
   size: 114 questions; about 2,900 Python responses in the repository (PyResponses.csv)
+card:
+  task: Assign a score from 0 to 5 to a student's short answer to a Python programming question using a reference
+    answer.
+  items_built: Questions and student answers were collected from 195 students across ten exams in Python programming
+    subjects, including responses containing symbols and keywords rather than grammatical prose.
+  example: ''
+  scoring: Predicted grades are compared with human grades, with accuracy reported for binary and multiclass classification.
+  judge: Two human graders provide the reference scores.
+  scale: Human grades from 0 to 5; classification accuracy.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Each student response was scored by two graders.
+  results: The best fine-tuned sentence-transformer model achieved 86.16% accuracy on binary classification and
+    56.11% on multiclass classification.
+  limitations: ''
+  sources:
+  - https://github.com/sridevibonthu/SPRAG
+  - https://doi.org/10.1007/s41060-024-00576-z
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 31
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7508162a9f]
   extracted: '2026-12-23'

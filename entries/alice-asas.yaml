@@ -42,6 +42,44 @@ facets:
   modality:
   - text
   size: 16,572 answers to 112 questions (10,781 train, 2,695 unseen-answer test, 3,096 unseen-question test)
+card:
+  task: Assign a German student's short answer one question-specific rubric level for overall learning performance
+    and for each targeted knowledge element and skill.
+  items_built: Students wrote the answers during routine classroom assessments, and responses were anonymised before
+    annotation. Subject-specialist educators designed the knowledge-element and skill criteria and rubrics, and
+    questions without sample solutions were removed.
+  example: ''
+  scoring: Predicted rubric levels are compared with expert-assigned reference scores using macro-F1 and quadratic
+    weighted kappa, reported separately for learning performance, knowledge elements and skills on unseen-answer
+    and unseen-question tests.
+  judge: Expert annotators provide the reference scores.
+  scale: 'LP: 0-2; KE: 0-3; SK: 0-2, with some intermediate levels omitted; final metrics are macro-F1 and quadratic
+    weighted kappa.'
+  validation: Human annotation agreement was measured using quadratic weighted kappa separately for each subject
+    and scoring dimension.
+  score_meaning: LP distinguishes incorrect, partially correct and correct answers; KE distinguishes No use, Use
+    without content, Non-targeted use and Targeted use; SK distinguishes Not present and Present, with Partially
+    present for some questions. Higher macro-F1 and quadratic weighted kappa indicate closer agreement with expert
+    scores.
+  annotation_process: Expert annotators scored responses in four subject-specific phases using INCEPTION. Pilot
+    feedback informed revisions to question-specific guidelines and rubric wording, and quality monitoring included
+    adjudication.
+  results: On unseen questions, rubric-retrieval with Llama-3.2-3B-Instruct achieved the best LP macro-F1 of 69.5.
+    Llama-3.2-3B achieved the best KE and SK macro-F1 scores of 60.0 and 65.4, respectively.
+  limitations: The authors identify limited transfer beyond German scientific education, no exploration of generative
+    scoring or feedback generation, increased training and inference costs from answer-rubric pairing, and dependence
+    on high-quality rubrics.
+  sources:
+  - https://arxiv.org/abs/2610.09661
+  - https://github.com/Szhifan/emnlp2026alice
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2a3a05496b

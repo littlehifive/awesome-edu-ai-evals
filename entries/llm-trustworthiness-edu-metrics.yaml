@@ -40,6 +40,43 @@ facets:
   modality:
   - text
   size: 5 metrics, 20 measures; tested on responses for 30 student summaries
+card:
+  task: Write final feedback that helps a student revise their summary using the textbook passage and preceding
+    dialogue, then closes the conversation and directs the student back to revision.
+  items_built: The framework was co-designed with learning engineers by adapting measures from machine-learning
+    research to evaluate intelligent-textbook replies. Its trial used 30 student summaries and conversations from
+    higher-education classrooms, excluding six low-effort or antagonistic interactions from 36 available, and five
+    candidate prompts that generated 150 replies, from which 30 balanced A/B match-ups were selected.
+  example: ''
+  scoring: Automated measures flag violations in replies using the passage, learner messages and dialogue as context;
+    visual summaries indicate whether each metric category contains a violation. Separately, human raters choose
+    the better reply in each A/B match-up, and selections are combined into prompt-template win rates.
+  judge: Automated measures, including an LLM judge for learning-method measures, flag violations; 12 learning engineers
+    assign tournament preferences.
+  scale: Binary violation indicators by metric category, counts of measure violations, and prompt-template win rates.
+  validation: Krippendorff's alpha for raters' response selections was 0.4344 overall, rising from 0.3987 without
+    visible metrics to 0.4931 with visible metrics; all were below the stated reliability threshold of 0.67.
+  score_meaning: Fewer violations indicate greater trustworthiness under the framework, with flags intended to prompt
+    inspection rather than determine which reply is best. A higher tournament win rate means a prompt's replies
+    were preferred more often under the educational rubric.
+  annotation_process: Learning engineers compared replies with or without metric visualizations, using a rubric
+    that prioritized avoiding copy-paste revision language, closing the conversation, giving constructive feedback
+    and connecting the dialogue to revision. They could consult the rubric throughout, but were not instructed how
+    to weigh rubric criteria against trustworthiness measures.
+  results: Prompt 3 had the highest overall tournament win rate at 0.65. Prompt 5 had the fewest metric violations
+    and was selected 43 times with metrics visible, compared with 38 times without them.
+  limitations: Participation and Diversity thresholds were set from the study dataset rather than an external standard
+    and require recalibration for another corpus.
+  sources:
+  - https://arxiv.org/abs/2608.04006
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b95b9fce1f

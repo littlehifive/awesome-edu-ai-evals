@@ -43,6 +43,34 @@ facets:
   modality:
   - text
   size: 4,917 essays (4,018 train, 400 dev, 499 test)
+card:
+  task: Generate feedback on a learner's essay using its trait scores, or revise the essay using reference feedback.
+  items_built: LEAF++ adds trait-level scores to the original LEAF dataset by Behzad et al. (2024), which contains
+    learner essays and free-form feedback collected from EssayForum.
+  example: ''
+  scoring: Score2Feedback compares generated feedback with reference feedback, while Feedback2Score checks whether
+    revising an essay using reference feedback improves its trait scores. FeedbackviaReference iteratively refines
+    feedback until it reaches a minimum reference-similarity threshold, while FeedbackviaScore refines feedback
+    until the resulting essay revision scores higher than the original.
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: Greater similarity indicates closer correspondence to the reference feedback; a positive trait-score
+    change indicates that the revised essay scores higher than the original on the assessed traits.
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/misgna/leaf-plusplus
+  - https://doi.org/10.1109/access.2025.3646052
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bdcae85fac

@@ -24,6 +24,50 @@ facets:
   rated_responses: false
   modality: [text]
   size: 382 test dialogues (1,529 train)
+card:
+  task: Generate the next student turn from the preceding tutor-student dialogue and the math question the student
+    is solving.
+  items_built: The items come from Question-Anchored Tutoring Dialogues 2k, containing real online chats in which
+    trained tutors guide middle school students through multiple-choice math problems. After processing, the authors
+    used 1,147 training dialogues, 382 validation dialogues and 382 test dialogues, with GPT-4.1 annotations for
+    real student turns.
+  example: ''
+  scoring: Automated metrics compare generated turns with real student turns for dialogue-act agreement, correctness
+    agreement, matching errors, knowledge acquisition and linguistic similarity using cosine similarity and ROUGE-L.
+    A trained tutor model also scores the likelihood of the actual next tutor response given the generated student
+    turn.
+  judge: Scores use a fine-tuned dialogue-act classifier, GPT-5 mini with low reasoning effort for correctness and
+    errors, a trained knowledge-tracing model, linguistic metrics and a fine-tuned tutor model.
+  scale: Seven automated metrics in the 0 to 1 range; binary matches for dialogue acts, correctness and errors;
+    human linguistic similarity on a five-point Likert scale.
+  validation: Human-metric agreement was Cohen's kappa 0.7337 for dialogue acts, 0.6891 for correctness and 0.6127
+    for errors, and Pearson's r 0.7397 for linguistic similarity. Human agreement with GPT-4.1 reference annotations
+    was kappa 0.7993 for acts and 0.7219 for correctness. Inter-rater agreement was kappa 0.4978 for acts, 0.7187
+    for correctness and 0.6154 for errors, and Pearson's r 0.6910 for linguistic similarity.
+  score_meaning: Higher scores indicate closer resemblance to the real student, rather than better mathematical
+    performance. A binary score of 1 means the dialogue act, correctness status or error matches the reference;
+    correctness is excluded when the tutor asks no question, and error matching is evaluated only when the reference
+    answer is incorrect.
+  annotation_process: Three evaluators experienced in math teaching or tutoring were recruited through Upwork and
+    annotated 190 turns across 38 dialogues, with 20 turns shared by two evaluators. Each examined five consecutive
+    student turns, first the real responses and then randomly ordered simulated responses with model identities
+    hidden, and submitted ratings after the fifth turn. They labeled dialogue acts and correctness, assessed matching
+    errors for incorrect simulated turns, and rated linguistic similarity.
+  results: ''
+  limitations: The authors identify reliance on one math dataset, reference-based evaluation and proprietary LLMs,
+    no expert validation of knowledge-acquisition or tutor-response metrics, and no measurement of students' emotional
+    states.
+  sources:
+  - https://arxiv.org/abs/2601.04025
+  - https://github.com/umass-ml4ed/sim-student-eval
+  extracted: '2026-12-23'
+signals:
+  citations: 48
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 11
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f0adb1ce1d]
   extracted: '2026-12-23'

@@ -29,6 +29,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 7 dimensions on a 1-5 scale; applied to sub-questions for 100 GSM8K test problems
+card:
+  task: Generate a sequence of sub-questions that guides a student through solving a given math word problem.
+  items_built: The framework was developed from prior work on mathematical questioning and experiments that changed
+    sub-question order, granularity and content. It was applied to model-generated sub-questions for 100 randomly
+    selected GSM8K test problems, each requiring 2 to 8 reasoning steps using basic arithmetic.
+  example: '"Janet''s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for
+    her friends every day with four. She sells the remainder at the farmers'' market daily for $2 per fresh duck
+    egg."'
+  scoring: Annotators rated each generated question sequence on seven quality dimensions using the math word problem
+    as context. Results were reported as a mean and standard deviation for each dimension.
+  judge: Four human annotators assigned the ratings.
+  scale: Seven separate 1-to-5 Likert ratings per question sequence; mean and standard deviation for each dimension.
+  validation: ''
+  score_meaning: The endpoints are 1 (poor) and 5 (very good), with higher scores indicating less repetition, answerability
+    from the given information, logical relevance, correct ordering, appropriate detail without retrieval or basic
+    common-sense questions, coverage of all solution steps, and grammatical fluency.
+  annotation_process: Questions were divided among the annotators, with 40% overlap to allow calculation of inter-annotator
+    agreement. They rated outputs from the best-performing model and a baseline without planning or reward-based
+    strategies.
+  results: The T5-large model with planning and rewards scored higher than the baseline on all dimensions except
+    fluency, where both scored almost 5.
+  limitations: The authors state that their chosen properties do not cover all aspects of good questioning and that
+    their narrow treatment of Socratic questioning excludes clarification, evidence and implication questions within
+    a dialogue.
+  sources:
+  - https://arxiv.org/abs/2211.12835
+  - https://github.com/eth-nlped/scaffolding-generation
+  extracted: '2026-12-23'
+signals:
+  citations: 109
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 25
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fb920784a6]
   extracted: '2026-12-23'

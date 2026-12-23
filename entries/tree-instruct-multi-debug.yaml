@@ -45,6 +45,43 @@ facets:
   - text
   size: 150 buggy programs (50 problems at 1, 2 and 3 bugs)
   rated_responses: false
+card:
+  task: Ask Socratic questions over multiple turns to guide a simulated student from buggy code to correct bug fixes,
+    given the problem statement, buggy code, bug descriptions and reference fixes.
+  items_built: Expert annotators injected one, two and three syntactical or conceptual bugs typical of students
+    into each of 50 programming problems, producing 150 samples with bug descriptions and fixes. The problems have
+    LeetCode difficulty labels of 16 easy, 29 medium and 5 hard.
+  example: '"Given an array of integers, return indices of the two numbers such that they add up to a specific target.
+    You may assume that each input would have exactly one solution, and you may not use the same element twice."'
+  scoring: Questions receive manual binary ratings for Relevance, Indirectness and Logical Flow, averaged first
+    across turns and then across problems and multiplied by 100. Overall Success Rate measures the share of reference
+    fixes matched by the simulated student's final fixes through equivalent meaning or logical structure, while
+    Average Number of Turns measures dialogue length.
+  judge: Two teaching assistants rate question quality, and a Verifier agent checks bug-fix equivalence.
+  scale: Binary question ratings aggregated to 0-100 scores; percentage of reference fixes reached; average dialogue
+    turns.
+  validation: ''
+  score_meaning: A question earns 1 when it addresses the code's errors, avoids revealing fixes or supports a coherent
+    problem-solving conversation on the respective dimension, and 0 otherwise. Higher quality and success scores
+    mean more questions meet those criteria and more reference fixes are reached; fewer turns indicate shorter interactions.
+  annotation_process: Human raters assess each instructor question on the three quality dimensions. The simulated
+    student is Mistral-7B-Instruct-0.2, and the Verifier checks whether its proposed fixes have counterparts among
+    the reference fixes.
+  results: ''
+  limitations: The authors note that question quality is judged locally rather than across the whole conversation,
+    leaving global evaluation for future work.
+  sources:
+  - https://arxiv.org/abs/2406.11709
+  - https://github.com/agarwalishika/TreeInstruct
+  - https://drive.google.com/file/d/1ZFc7XfPoOShD3KZef3Z1DVHJU1fj_1LN/view
+  extracted: '2026-12-23'
+signals:
+  citations: 51
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 20
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_efbbc59ee5

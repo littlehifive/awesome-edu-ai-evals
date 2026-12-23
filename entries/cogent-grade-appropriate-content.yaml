@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2 judged criteria groups (curriculum alignment; 4 comprehensibility aspects) plus readability metrics
+card:
+  task: Write a science reading passage for a specified grade from 1 to 5, topic and curriculum target.
+  items_built: The authors decomposed NGSS into 29 science concepts and 79 core ideas, generated three wonder topics
+    per curriculum item, and produced 711 passages using Gemma-2-9B-IT, GPT-4o and Claude-3.5-Sonnet. They also
+    selected 50 human-written passages from verified educational resources and textbooks and annotated them with
+    curriculum standards and readability metrics.
+  example: '"Why do birds migrate?"'
+  scoring: Passages receive curriculum-alignment and comprehensibility ratings, with grouped-generation results
+    averaged over three passages per topic; textstat computes the readability formulas. Curriculum-item classification
+    is compared with the intended concept, core idea and learning outcome, and reported as accuracy over 237 samples
+    per model.
+  judge: Claude-3.5-Sonnet assigns automated ratings, and six elementary science teachers with more than 10 years
+    of teaching experience provide expert ratings.
+  scale: Five-point curriculum-alignment and comprehensibility ratings; mean ratings, curriculum-item classification
+    accuracy, and formula-based reading-ease and grade-level scores.
+  validation: ''
+  score_meaning: Curriculum alignment ranges from 1 for no alignment to 5 for full alignment, while higher comprehensibility
+    ratings indicate better readability, factual correctness, coherence and engagement. Flesch Reading Ease ranges
+    from 0 to 100, with higher scores meaning easier reading; grade-level measures indicate reading difficulty,
+    and classification accuracy measures how distinctly passages express the intended grade-specific curriculum
+    content.
+  annotation_process: 'The expert evaluation covered 15 passages: one human-written, one BASE-generated and one
+    COGENT-generated passage for each of five grades, with generated passages produced by GPT-4o. Teachers completed
+    a curriculum-alignment survey and a comprehensibility survey covering readability, correctness, coherence and
+    engagement, using the same items as the LLM evaluation.'
+  results: GPT-4o achieved the highest curriculum-item classification accuracy, 0.785 with COGENT guidance, compared
+    with 0.654 for BASE. In the parallel comparison with human-written passages, COGENT averaged 4.15 for alignment
+    and 4.58 for comprehensibility, versus 3.49 and 4.16 for human references.
+  limitations: The study covered only grades 1-5 and did not include elementary students in its evaluation.
+  sources:
+  - https://arxiv.org/abs/2506.09367
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8504862f5f]
   extracted: '2026-12-23'

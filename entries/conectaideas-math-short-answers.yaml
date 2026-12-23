@@ -37,6 +37,35 @@ facets:
   modality:
   - text
   size: 63,612 answers to 1,248 questions (2017 and 2022; only 2017 answers are teacher-scored)
+card:
+  task: Assign a score from 1 to 7 to a fourth-grade student's Spanish short answer to a mathematics question.
+  items_built: Students wrote the answers during online exams on ConectaIdeas in 2017 and 2022, with 1,315 answers
+    collected in 2017 and 62,297 in 2022. Answers average 50 characters, and questions average 30 answers in 2017
+    and 52 in 2022.
+  example: '"está mal la respuesta es 980 se multiplica 245 x4 y el resultado es 980"'
+  scoring: Pearson correlation is calculated between the model's predicted scores and one teacher's reference scores
+    across the 1,315 manually annotated answers.
+  judge: One teacher's scores provide the reference for evaluating model predictions.
+  scale: Per-answer scores from 1 to 7; overall Pearson correlation with teacher scores.
+  validation: The two teachers' scores had a Pearson correlation of 0.7568.
+  score_meaning: Higher answer scores indicate better answers, and higher correlation indicates that model scores
+    track the reference teacher's grading more closely.
+  annotation_process: Two teachers scored the answers from the 2017 academic year. One teacher's scores were used
+    as ground truth, and the other teacher's scores were used as a human comparison.
+  results: Mixtral-8x7B-Instruct-v0.1 achieved the best machine performance, with a Pearson correlation of about
+    0.57.
+  limitations: ''
+  sources:
+  - https://aclanthology.org/2025.bea-1.4/
+  - https://github.com/furrutiav/unasages-bea2025
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_910083ef99

@@ -42,6 +42,42 @@ facets:
   modality:
   - text
   size: 4 code snapshots, 100 ranked hints
+card:
+  task: Write a next-step hint for a stuck novice programmer from a snapshot of their Java code, without receiving
+    the assignment description or giving the full solution.
+  items_built: The researchers randomly sampled Blackbox programming sessions from 21 November 2023 and manually
+    selected four code states where students subsequently made no productive progress. Four LLMs using five prompts
+    and five experienced educators independently produced 25 hints per snapshot, giving 100 hints.
+  example: ''
+  scoring: Educators choose the better hint in pairs, and the No More Marking platform combines these choices into
+    a ranking for each snapshot. Each hint receives a RankScore, and mean RankScores are reported by model, prompt
+    and model-prompt combination across snapshots.
+  judge: The judges were 44 Java educators recruited from around the world.
+  scale: RankScore from 1 to 25 per hint; mean RankScore across hints for each model, prompt or generator.
+  validation: The researchers checked comparative-judgement reliability and judge-level Infit. Greater inconsistency
+    with peers was not associated with faster judgements (p = 0.693).
+  score_meaning: A RankScore of 25 means the best hint for that snapshot, 1 means the worst, and 13 is the midpoint
+    by construction. Higher means better relative placement among the compared hints, rather than an absolute quality
+    threshold.
+  annotation_process: Each educator saw only one snapshot, accompanied by notes explaining the researchers' interpretation
+    of the code problem, and repeatedly chose between pairs selected by a Progressive Adaptive Comparative Judgement
+    algorithm. Judges did not know how the hints were generated; each snapshot's hints were compared by at least
+    eight educators. Judges whose opinions differed from their peers were retained.
+  results: GPT-4 had the highest mean RankScore, followed by the human educators, while Mixtral-8x7B ranked lowest.
+    Prompt 3, which first inferred the student's task and then requested a hint, performed best overall.
+  limitations: The authors note that educator preferences may differ from students' preferences, that each model-prompt
+    combination has only four observations, and that the evaluated LLMs will become outdated.
+  sources:
+  - https://arxiv.org/abs/2411.18151
+  - https://osf.io/p436s/?view_only=048063e28b474fa7a8d5fa776985f39b
+  extracted: '2026-12-23'
+signals:
+  citations: 21
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b8b6fe9fdf

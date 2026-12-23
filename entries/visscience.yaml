@@ -44,6 +44,37 @@ facets:
   - image
   - text
   size: 3,000 questions (1,000 each math, physics, chemistry; 2,053 multiple-choice, 947 free-form)
+card:
+  task: Answer a multiple-choice or free-form K-12 mathematics, physics or chemistry question using its text and
+    accompanying image.
+  items_built: The authors clustered 150,000 K-12 questions per discipline and selected 1,000 from each, producing
+    2,053 multiple-choice and 947 free-form questions. Manual reviewers and LLMs checked text and image quality,
+    replaced incomplete items with questions on the same topics, and assigned subject categories and difficulty
+    levels through LLM classification followed by manual verification.
+  example: ''
+  scoring: GPT-4o compares each model response with the standard answer to assess consistency, and the resulting
+    judgments are aggregated as accuracy by discipline, subject and difficulty level.
+  judge: GPT-4o assigns the correctness judgments.
+  scale: Per-answer correctness; percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means that more responses are judged consistent with the standard answers; 100%
+    means all evaluated responses are judged correct.
+  annotation_process: Responses are generated either without examples or with two chain-of-thought examples, then
+    automatically compared with the standard answers by the prompted judge.
+  results: On the Chinese version, Claude3.5-Sonnet led mathematics with 53.4% accuracy, GPT-4o led physics with
+    38.2%, and Gemini-1.5-Pro led chemistry with 47.0%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2409.13730
+  - https://github.com/THUDM/VisScience
+  extracted: '2026-12-23'
+signals:
+  citations: 18
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_6bcabbfe58

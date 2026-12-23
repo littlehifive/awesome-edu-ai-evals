@@ -45,6 +45,44 @@ facets:
   modality:
   - text
   size: 30 test writing topics (with level-based training data)
+card:
+  task: Write a Chinese composition on a given HSK exam topic while simulating a second-language learner at HSK
+    level 3, 4, 5 or 6.
+  items_built: The authors selected 30 real HSK exam writing topics from Beijing Language and Culture University's
+    HSK Dynamic Composition Corpus v2.0, covering narrative and argumentative writing about areas such as daily
+    life and study. They checked that the topics did not overlap with the training data.
+  example: ''
+  scoring: Generated compositions receive separate measures for grammar-item coverage by level, total writing errors,
+    lexical diversity in 50-token windows, mean dependency distance and holistic writing quality. The reported holistic
+    result is the average composition score across the test topics.
+  judge: HSKAgent, built on Qwen3-8B, assigns grammar, error and holistic judgments and calls functions to calculate
+    complexity measures.
+  scale: Grammar proportions by level, error counts, MATTR-50, mean dependency distance and average holistic score.
+  validation: HSKAgent achieved F1 of 0.97 for grammar-item classification, 90% accuracy for error detection and
+    F1 of 0.81 for holistic scoring. Agreement with human raters was quadratic weighted kappa 0.7969, Spearman correlation
+    0.8010 and Pearson correlation 0.8023.
+  score_meaning: Fewer errors indicate more accurate writing, higher MATTR-50 indicates greater lexical diversity,
+    and higher mean dependency distance indicates longer syntactic dependencies. Grammar proportions describe use
+    across proficiency levels, while higher holistic scores indicate better overall writing based on length, quality
+    and relevance.
+  annotation_process: HSKAgent was trained and tested using original learner compositions reconstructed from more
+    than 10,000 corpus compositions with error annotations and scores. Its grammar classifier used positive instruction-completion
+    pairs and negative pairs with completions sampled from other grammar categories.
+  results: DeepSeek-Chat achieved the highest average holistic score, 92.3333, compared with 88.3333 for native
+    speakers and 85.0000 for learners whose original corpus score was 95. Among curriculum-tuned models, Chinese-Alpaca
+    at HSK5 scored highest at 87.6667.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2511.15574
+  - https://github.com/CharlesYang030/HSKB
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: 34
+  github_stars: 7
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7aec9916cb

@@ -38,6 +38,44 @@ facets:
   modality:
   - text
   size: 6 criteria; applied to feedback on 109 errors in 40 protocols
+card:
+  task: Write feedback on an identified error in a student's science experimentation protocol.
+  items_built: The authors derived the rubric from theoretical work on effective feedback in science education and
+    applied it to 40 protocols containing 109 errors, selected from 65 protocols written by 37 German students in
+    grades 6 to 8 in Bewersdorff et al. (2023). The students investigated carbon dioxide production by yeast or
+    the closing of pine cone scales.
+  example: '"That at low temperatures and without light shining in, the pine cone closes." The identified error
+    is: "Hypothesis consists of a combination of variables."'
+  scoring: Raters score each feedback text on six criteria, whose ratings are averaged into an overall score. Mean
+    overall and criterion-level scores are compared across model, teacher and science education expert feedback;
+    feedback length is analyzed separately by counting words.
+  judge: Four human raters had PhDs in natural science or science education, several years of teaching pre-service
+    science teachers, and publications on experimentation as scientific inquiry.
+  scale: Six criterion ratings from 1 to 5; overall mean across criteria and mean scores by feedback source.
+  validation: ''
+  score_meaning: The scale runs from Strongly Disagree to Strongly Agree, with higher scores indicating better feedback
+    quality. The criteria cover explaining the experimental goal, explaining the error in context, suggesting next
+    steps, maintaining a constructive tone, writing clearly and using appropriate technical terminology.
+  annotation_process: For each error, two human benchmark feedback texts were collected from a pool of 11 science
+    teachers, including six in-service and five final-semester pre-service teachers, and five university researchers
+    in science education. The teacher, expert and model feedback texts were blinded and shuffled before presentation
+    to the four raters, who received batches of the original protocols and assessed the feedback against the six
+    criteria.
+  results: GPT-3.5-turbo-0125 scored 3.784 overall, compared with 3.805 for teachers and 3.831 for science education
+    experts, with no significant overall difference. Its Feed Back score was 3.05, significantly below teachers
+    at 3.52 and experts at 3.62 (p < 0.05).
+  limitations: The authors identify the small sample and the absence of contextual information beyond the student
+    protocols as limitations.
+  sources:
+  - https://arxiv.org/abs/2502.12842
+  extracted: '2026-12-23'
+signals:
+  citations: 52
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b3a4f5b328
