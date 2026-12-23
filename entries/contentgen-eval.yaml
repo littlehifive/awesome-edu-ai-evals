@@ -25,6 +25,41 @@ facets:
   rated_responses: true
   modality: [text]
   size: 91 test cases; 297 rated question-answer pairs
+card:
+  task: Generate a programming practice question and its solution code from a selected lecture notebook cell and
+    an instructor's prompt.
+  items_built: The authors selected 91 code or markdown cells from two undergraduate data science courses at UC
+    San Diego, prioritizing concepts students struggle with and topics needed for homework and exams, and wrote
+    brief prompts reflecting each cell's educational goals. Three prompting strategies produced 273 question-answer
+    pairs, with follow-up requests bringing the evaluated collection to 297 pairs.
+  example: ''
+  scoring: Raters assess each generated question-answer pair separately for Correctness, Contextual Fit and Coherence
+    against a rubric. The reported score for each dimension is the percentage of pairs receiving a 1.
+  judge: Three authors who teach the courses assign the ratings.
+  scale: Binary ratings of 0 or 1 on three dimensions; percentage passing each dimension.
+  validation: On 55 calibration pairs, Correctness had 90.9% agreement and Fleiss' kappa of 0.772, while Contextual
+    Fit had 90.9% agreement and kappa of 0.867.
+  score_meaning: 'A 1 means all requirements for a dimension are met: an answerable question with an accurate solution
+    for Correctness, reuse of the lecture''s datasets or variables and topic alignment for Contextual Fit, and a
+    clear, relevant question different from existing material for Coherence; otherwise the rating is 0. Higher percentages
+    mean more generated pairs meet that dimension''s standard.'
+  annotation_process: All three raters independently scored a random sample of 55 pairs, then discussed discrepancies
+    and refined their shared interpretations. In the main evaluation, each rater independently scored all outputs
+    from one assigned prompting strategy.
+  results: The Structured prompting strategy performed best across all three dimensions. Contextual Fit increased
+    from 23% with Baseline prompting to 76% with Detailed prompting.
+  limitations: ''
+  sources:
+  - https://lau.ucsd.edu/pubs/2026_contentgen_SIGCSE.pdf
+  - https://github.com/dstl-lab/ContentGen-demo
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_683a88e0e1]
   extracted: 2026-12-23

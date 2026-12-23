@@ -26,6 +26,37 @@ facets:
   rated_responses: false
   modality: ["text"]
   size: "1,010 problems"
+card:
+  task: Solve each Vietnamese elementary mathematics problem and explain the reasoning in Vietnamese.
+  items_built: The authors compiled problems to reflect the Vietnamese elementary mathematics curriculum, with 250
+    word problems, 170 logic puzzles, 160 explanation and inference questions, 150 math poems, 130 mathematical
+    vocabulary questions and 150 multiple-choice questions.
+  example: '"Tại sao khi nhân một số tự nhiên với 10,..."'
+  scoring: The judge compares each response with the question and reference solution, assigns five dimension scores
+    and reports their mean. Results are reported by dimension and as an overall score for each model and prompting
+    configuration.
+  judge: Gemini 2.5 Flash Lite is the sole judge.
+  scale: Five dimension scores from 1 to 5 per response, with an overall mean on the same scale.
+  validation: ''
+  score_meaning: Higher scores indicate more correct, complete, clear, logically valid and culturally appropriate
+    solutions. A correct answer without supporting work cannot receive Accuracy above 4, and clear fabricated facts
+    or properties cap Argumentation at 2 even when the final answer is correct.
+  annotation_process: The judge receives the question, reference answer and model response under a Vietnamese rubric,
+    with thinking enabled and temperature set to 0.0. It returns five scores, their mean and a brief explanation
+    for each criterion.
+  results: Qwen3-1.7B fine-tuned on Vi-S1K achieved the highest overall score, 4.69/5, using Chain-of-Thought with
+    Self-Consistency over five samples; its Accuracy score was 4.68/5.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2604.17794
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: ["r_5bacae41ab"]
   extracted: '2026-12-23'

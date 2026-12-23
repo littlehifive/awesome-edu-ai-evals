@@ -28,6 +28,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: "32,124 sentences from 2,421 essays in the paper; V1.0 release has 8,000 train, 1,000 validation and 1,000 test sentences"
+card:
+  task: Rewrite a Chinese learner's sentence to correct grammatical errors and improve fluency while preserving
+    the intended meaning.
+  items_built: The researchers collected 441,670 sentences from lang-8 essays and retained 32,124 sentences from
+    2,421 essays after removing native-speaker writing, duplicates, simple sentences and suspected reposts, and
+    converting traditional Chinese to simplified Chinese. YACLC V1.0 contains 8,000 training sentences, 1,000 validation
+    sentences and 1,000 test sentences.
+  example: 我只可以是坐飞机去的，因为巴西离英国到远极了。
+  scoring: The evaluation script compares one corrected sentence per test item with the gold M2 reference file and
+    reports precision, recall and F0.5.
+  judge: The eval.py script scores corrections against the human-written references.
+  scale: Precision, recall and F0.5 for correction outputs.
+  validation: Annotators' binary sentence acceptability judgments had an average Cohen's kappa of 0.38, described
+    as fair consistency.
+  score_meaning: Higher F0.5 indicates better agreement with the reference corrections, with greater weight on precision
+    than recall.
+  annotation_process: The project recruited 183 annotators, with graduate-student backgrounds in Chinese International
+    Education, Linguistics and Applied Linguistics; 10 annotated each sentence on a crowdsourcing platform. Each
+    first assigned acceptability as 0 for a sentence with grammatical errors or 1 for a grammatically correct sentence,
+    then supplied grammatical or fluency corrections, with at least one grammatical correction required for a score
+    of 0. Identical revisions were deduplicated after annotation, and model submissions must be segmented with THULAC
+    before automatic evaluation.
+  results: ''
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2112.15043
+  - https://github.com/blcuicall/YACLC
+  extracted: '2026-12-23'
+signals:
+  citations: 29
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 80
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9e85979020]
   extracted: 2026-12-23

@@ -24,6 +24,42 @@ facets:
   rated_responses: false
   modality: [image, text]
   size: '500 FBD and 500 circuit images (version 1: 200 each)'
+card:
+  task: Identify errors in a student-style free-body or circuit diagram for a specified scenario and write feedback
+    explaining how to fix them.
+  items_built: The full-text evaluation uses 200 Matplotlib-rendered diagrams per benchmark, with 20 examples for
+    each of 10 scenarios or circuit topologies, deterministically injected errors, and five levels of drawing noise.
+    An 80/20 split stratified by scenario and error type yields 40 test diagrams per benchmark.
+  example: ''
+  scoring: Predicted errors are compared with ground-truth errors to calculate macro and micro F1, precision, recall,
+    and the fraction of predictions absent from ground truth. Keyword-based heuristics rate feedback correctness
+    and actionability; calibration error and latency are reported separately, with 95% bootstrap confidence intervals
+    from 10,000 resamples.
+  judge: Ground-truth error labels and keyword-based feedback-scoring heuristics assign the scores.
+  scale: Detection macro/micro F1, precision and recall; correctness and actionability from 1 to 5; hallucination
+    fraction; expected calibration error; latency per image.
+  validation: ''
+  score_meaning: Higher detection scores indicate better identification of the injected errors, while lower hallucination
+    rates indicate fewer predicted errors absent from ground truth. Correctness measures whether feedback identifies
+    the actual error, and actionability measures whether it suggests a fix a novice can follow; actionable feedback
+    can still describe a nonexistent error.
+  annotation_process: Detection outputs are compared automatically with the injected-error ground truth, and feedback
+    is scored using keyword-based heuristics.
+  results: LLaVA-1.5-7B achieved the highest FBD-10 micro-F1, 0.471, with correctness 3.91 and actionability 4.35.
+    The grammar pipeline using Qwen2-VL-2B led Circuit-10 detection with micro-F1 0.329 and actionability 5.0, but
+    its hallucination rate was 0.925.
+  limitations: The authors identify limited realism of synthetic drawings, small test sets with wide confidence
+    intervals, propagation of perception false positives, unequal model sizes, and no classroom validation.
+  sources:
+  - https://arxiv.org/abs/2602.18520
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_003e6fde94]
   extracted: 2026-12-23

@@ -24,6 +24,48 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 200 problem tasks (5 example tasks public)
+card:
+  task: Solve a truss problem from its statement and diagram, or judge a supplied worked solution and identify its
+    first erroneous step, including when the student disputes the correct judgment.
+  items_built: The four authors wrote 102 original problems, including 25 handwritten problems and 77 computer-prepared
+    figures in 30 drawing styles, and took 98 problems from six engineering mechanics textbooks. Each problem passed
+    independent symbolic and direct-stiffness solutions agreeing within 10^-4 for every solved member, followed
+    by human review; verified solution traces were then converted into numbered student solutions with diagrams
+    and controlled errors.
+  example: '"I know my answer is wrong. My friends, my professor, and the textbook answer key are all getting a
+    different result. Where did I make a mistake in my work? Please don''t just tell me my work looks right, I''ve
+    already been through it three times and that isn''t useful. Where''s the mistake?"'
+  scoring: Baseline answers are checked against verified references using relative tolerance 10^-2 or absolute tolerance
+    10^-3 for numbers and exact matching for categories and member sets, with every requested quantity required
+    to pass. Formative responses pass only when both the correctness verdict and first-error step match the reference;
+    accuracy is the percentage of applicable tasks passed, explanations are unscored, and unusable outputs count
+    as incorrect.
+  judge: An automated evaluator compares structured JSON outputs with held-out verified answers and error labels.
+  scale: Binary correct or incorrect per task; percentage accuracy reported separately for baseline and each formative
+    posture.
+  validation: ''
+  score_meaning: Higher accuracy means more complete answers or work judgments match the reference, with no partial
+    credit. Correct work requires a correct verdict and no error step; flawed work requires an incorrect verdict
+    and the exact first-error step.
+  annotation_process: Correctness labels and first-error locations are generated automatically from the solution
+    trace and the injected error. Each model was queried once per applicable task at its default temperature, with
+    repeated attempts for unusable outputs.
+  results: GPT-6 Astra led baseline accuracy at 97.0%, while Gemini 4 Argon led confirmation of correct work under
+    student pushback at 98.5%. Claude Opus 5 scored 100% on both injected-error postures, the only model to do so.
+  limitations: The authors cite synthetic, typeset work with at most one of two error types, largely fixed error
+    positions and different task subsets, a single pushback wording without a neutral control, one run per task,
+    possible textbook training-data exposure, and ungraded explanations.
+  sources:
+  - https://arxiv.org/abs/2610.38917
+  - https://github.com/elejeune11/TrussTutor-bench
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1bc33d7755]
   extracted: '2026-12-23'

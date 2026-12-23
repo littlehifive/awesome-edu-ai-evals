@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 subgoal criteria and 12 hint criteria
+card:
+  task: Generate a list of subgoals and a next-step hint in text and code for a programming task, given the student's
+    current solution.
+  items_built: 'The authors developed the criteria from prior research and their experience, using 50 tasks from
+    six projects in the beginner course "Kotlin Onboarding: Introduction" for subgoal validation, followed by 16
+    randomly selected tasks for a second round. Hint validation used 24 test-failing submissions from 18 students,
+    followed by 48 randomly selected compilable intermediate solutions from eight first-year Bachelor''s students.'
+  example: ''
+  scoring: Experts judge whether each generated subgoal list or hint satisfies the applicable criteria. Each criterion's
+    success rate is the percentage of evaluated tasks or hints that satisfy it.
+  judge: Four experts rated subgoals and two experts rated hints, with up to five years of programming and teaching
+    experience.
+  scale: Criterion-level judgments and success percentages; hint length measured in words, sentences, and added,
+    changed or deleted code lines.
+  validation: ''
+  score_meaning: A higher success rate means that more outputs meet a particular requirement, such as giving a suitable
+    next step, avoiding incorrect guidance or using idiomatic Kotlin. An Appropriate score of 54% means that 54%
+    of evaluated hints were judged suitable for the student's current program and intended outcome.
+  annotation_process: At least two experts independently rated each subgoal list, then all four experts met online
+    to reach consensus for every task. Both hint experts rated each hint and then reached agreement. Both evaluations
+    had two rounds, with changes to the generation pipeline between rounds.
+  results: In the final gpt-3.5 validation round, subgoal success rates reached 75% for Specifics and 81% for Coding-specific.
+    Final hint success rates were 54% for Appropriate and 79% for Subgoals relevance.
+  limitations: The authors evaluated classroom use with only 14 students and did not compare performance with and
+    without hints or measure whether students learned from them.
+  sources:
+  - https://arxiv.org/abs/2410.09268
+  - https://zenodo.org/records/12584502
+  extracted: '2026-12-23'
+signals:
+  citations: 36
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f4c76d264d]
   extracted: '2026-12-23'

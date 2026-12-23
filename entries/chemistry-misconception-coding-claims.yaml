@@ -25,6 +25,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 280 claims in 3 languages (25,200 model classifications)
+card:
+  task: Assign a code to each chemistry claim indicating a specific misconception, a correct idea or an ambiguous
+    claim.
+  items_built: The benchmark contains 280 literature-informed, single-idea claims about acids and bases and the
+    particulate nature of matter, analysed in English, Croatian and Slovenian, with expert-adjudicated gold codes.
+  example: ''
+  scoring: Majority-vote LLM classifications across five independent runs are compared with expert-adjudicated gold
+    codes, and agreement is reported as a percentage.
+  judge: Expert-adjudicated gold codes provide the reference for agreement scoring.
+  scale: Percentage agreement with gold codes; percentage of cells unanimous across five runs.
+  validation: ''
+  score_meaning: Higher agreement means more majority-vote classifications match the gold codes. Unanimity means
+    all five runs assign the same code, but does not establish correctness.
+  annotation_process: Three LLMs were tested under two prompt conditions, with five independent stateless runs,
+    producing 25,200 classifications. One condition supplied code labels alone; the other added codebook definitions,
+    operational rules and boundary criteria.
+  results: Agreement rose from 16.94% with code labels alone to 91.79% with codebook scaffolding, with 95.00% of
+    scaffolded cells unanimous. Pre-service teachers matched gold codes in 70.8% of individual classifications and
+    84.3% when codes were collapsed into misconception, correct or ambiguous groups.
+  limitations: 'Stable outputs were not always correct: 55.1% of scaffolded errors repeated across all five runs
+    and all three models, and remaining errors concentrated at ambiguity boundaries.'
+  sources:
+  - https://doi.org/10.26434/chemrxiv.15007485/v1
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_58771b5caf]
   extracted: 2026-12-23

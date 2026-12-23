@@ -44,6 +44,44 @@ facets:
   modality:
   - image
   size: 701 questions (658 with unanimous marker consensus, 43 with 2-of-3), 6 task types and 10 skill tags
+card:
+  task: Choose the correct answer from four options for a visual reasoning problem presented as a single image with
+    minimal text.
+  items_built: Questions were manually cropped from exam PDFs for Zambia's end-of-primary Non-Verbal Reasoning papers
+    from 2018, 2019, 2021 and 2022 and India's JNVST papers from 2014-2020, 2022 and 2024, without image normalisation
+    or sharpening. Human review retained 701 items, excluding 34 without answer consensus and 10 with image or presentation
+    faults.
+  example: '"A question figure is given on the left side and four answer figures marked (a), (b), (c) and (d) are
+    given on the right side. Select the answer figure which can be formed from the cut-out pieces given in the question
+    figure."'
+  scoring: Model answers are compared with the human-verified answer key, and accuracy is the percentage of items
+    answered correctly. Reported accuracy includes 95% bootstrap confidence intervals calculated over 1,000 resamples.
+  judge: Answers are scored against an answer key established by majority agreement among three human markers.
+  scale: Correct or incorrect per item; overall percentage accuracy with a 95% bootstrap confidence interval.
+  validation: All three markers agreed on 658 retained answers, while two of three agreed on the remaining 43.
+  score_meaning: Higher accuracy means more questions answered correctly, while 25% is the random-guessing baseline
+    for four options. The authors propose 94% as the minimum threshold for classroom usefulness, based on the proportion
+    of retained questions with unanimous adult agreement.
+  annotation_process: Two education experts and one non-expert independently checked, answered and categorised every
+    question, recording "refuse" when they judged that no answer was correct. Majority agreement determined the
+    reference answer, the single task label and any skill tags; items with no majority answer or at least two refusals
+    were excluded.
+  results: Gemini-3.0 Flash scored highest at 78%, followed by Gemini-3.0 Pro at 76%; accuracy across the 45 evaluated
+    models ranged from 23% to 78%.
+  limitations: The benchmark uses high-stakes aptitude questions at the upper end of difficulty for 11-year-olds
+    rather than routine early-primary tasks, tests only static single-turn responses, and cannot establish human-like
+    reasoning from a correct answer.
+  sources:
+  - https://arxiv.org/abs/2602.12196
+  - https://benchmarks.ai-for-education.org/leaderboards/visual-reasoning
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_85522eb787

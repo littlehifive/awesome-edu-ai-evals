@@ -24,6 +24,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,623 test objectives with gold questions (589 contextual, 1,034 standard) from 16k problems
+card:
+  task: Generate a high-school mathematics question that meets a given set of educational objectives.
+  items_built: The authors collected 16,000 exam problems, excluded those with images or incomplete solutions, and
+    annotated educational objectives using DeepSeek-V3 over three rounds, with multiple LLMs voting on correctness
+    and flagged annotations revised. A random 10% test split contains 589 objective-question pairs for contextual
+    questions and 1,034 for non-contextual questions; reported annotation accuracy is 95.2% across dimensions.
+  example: ''
+  scoring: DeepSeek-V3 checks whether each generated question has a valid solution, meets the supplied objectives,
+    and better meets those objectives than the original exam question; independent evaluations are combined by majority
+    vote and reported as Solvability, Pass Rate and Win Rate percentages. Additional evaluation uses BLEU, METEOR,
+    ROUGE-L and BERTScore for text quality, plus human ratings of clarity and preference against the original question.
+  judge: DeepSeek-V3 assigns the main scores, and three evaluators with at least a bachelor's degree provide human
+    ratings.
+  scale: Solvability, Pass Rate and Win Rate percentages; human clarity scores from 0 to 2 and human-rated Win Rate.
+  validation: Human ratings had Fleiss' kappa of 0.71 for clarity and 0.47 for quality comparison.
+  score_meaning: Higher Solvability means more questions have valid solutions, higher Pass Rate means more meet
+    the educational objectives, and higher Win Rate means more are preferred to the original exam questions. Human
+    clarity ratings assess whether questions are readable and understandable.
+  annotation_process: Each main metric uses multiple independent DeepSeek-V3 evaluations followed by majority voting.
+    For human evaluation, the authors randomly selected 100 contextual test samples, which the three evaluators
+    assessed for clarity and quality relative to the original questions.
+  results: EQPR with DeepSeek-V3 achieved a reported Win Rate of 46.23% on contextual questions, compared with 41.8%
+    for DEAR. It also led the human evaluation with a clarity score of 1.93 out of 2 and a human-rated Win Rate
+    of 36.67%.
+  limitations: The authors limit the study to mathematics and identify subjective difficulty assessment and LLM
+    judging biases, including disagreement with professional educators, as unresolved issues.
+  sources:
+  - https://arxiv.org/abs/2506.00963
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9abda4be66]
   extracted: '2026-12-23'

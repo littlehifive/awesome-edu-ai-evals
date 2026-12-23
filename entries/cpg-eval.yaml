@@ -43,6 +43,43 @@ facets:
   modality:
   - text
   size: 5,915 questions in the released CPG-EVAL-core file
+card:
+  task: For each Chinese sentence or set of sentences, decide whether it illustrates a specified grammar point using
+    T/F labels, or select the grammar point it best illustrates from the supplied options.
+  items_built: DeepSeek-v3 rewrote nine Chinese Grammar Learning Manual examples for each of 739 grammar points,
+    producing 6,651 sentences checked by three native Chinese speakers, including the author. Two native-speaking
+    teachers of Chinese as a second language screened and revised confusing negative examples for 314 grammar points;
+    the later CPG-EVAL-core release contains 5,915 rows.
+  example: 'Does the sentence "我不会弹钢琴"(I cannot play the piano) contain the grammar point [情态动词: 会](Modal verb:
+    huì,can, will)? If yes, output: T; if no, output: F.'
+  scoring: Answers are extracted from model outputs using regular expressions and compared with the answer key to
+    calculate accuracy by task. BATCH questions are scored across nine sub-questions and CON-INS questions across
+    ten, with each question receiving the fraction answered correctly.
+  judge: Automatic comparison with the answer key assigns the scores.
+  scale: Per-question scores from 0 to 1; accuracy reported as a percentage by task.
+  validation: ''
+  score_meaning: T means the sentence contains the specified grammar point, and F means it does not; selection questions
+    require the correct option. Higher accuracy means more correct grammar judgments, and a score of 0.6 on a ten-sentence
+    question means six judgments were correct.
+  annotation_process: Evaluation uses zero-shot prompts in Chinese, with instructions to return only T/F labels
+    or the selected option, and outputs are scored automatically against the answer key.
+  results: In the preprint, Doubao-1.5-pro led SIM-GRA at 94.0%, CAT-GRA at 92.8%, and CON-INS-F10 at 78.1%, while
+    Qwen2.5-Max led CON-INS-T5F5 at 92.0%. The journal version reports that human participants outperformed all
+    model-size groups.
+  limitations: The authors identify a need to extend and refine the benchmark across instructional languages, knowledge
+    structures, question formats, and educational scenarios.
+  sources:
+  - https://arxiv.org/abs/2504.13261
+  - https://github.com/wd-github-2017/CPG-EVAL
+  - https://www.mdpi.com/2227-9709/13/2/29
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1597eca6b1

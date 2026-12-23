@@ -30,6 +30,35 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,325 questions
+card:
+  task: Solve the mathematics problem shown in a photograph, giving the solution process and final answer.
+  items_built: The authors collected 1,369 questions from elementary, junior high and senior high school exams and
+    homework, converted the documents into images, and photographed printed copies and screen displays. They manually
+    removed erroneous entries to retain 1,325, checked textual and graphical clarity and accuracy, and classified
+    the questions by mathematical knowledge area.
+  example: ''
+  scoring: An LLM splits long responses into sub-answers and scores each against the corresponding standard answer.
+    The evaluation code calculates overall average accuracy and accuracy by question type, knowledge area and educational
+    stage.
+  judge: An LLM assigns the sub-answer scores.
+  scale: Answer correctness; overall and category-level accuracy reported as percentages.
+  validation: ''
+  score_meaning: Higher accuracy means more answers are judged correct against the standard answers.
+  annotation_process: Responses are automatically segmented into sub-answers and then scored individually against
+    reference answers.
+  results: GPT-4V had the highest reported overall accuracy at 34.96%, followed by GPT-4-turbo at 33.92%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2408.07543
+  - https://github.com/PKU-Baichuan-MLSystemLab/MathScape
+  extracted: '2026-12-23'
+signals:
+  citations: 26
+  citations_source: OpenAlex
+  hf_downloads: 114
+  github_stars: 9
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_455591b481]
   extracted: '2026-12-23'

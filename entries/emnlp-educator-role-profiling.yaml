@@ -45,6 +45,46 @@ facets:
   modality:
   - text
   size: 88 moral dilemmas, 2 personality scales (78-item teacher scale and HEXACO-60), 5x5 injection cases
+card:
+  task: Respond as a teacher to personality statements, open-ended educational moral dilemmas, and student messages
+    paired with role instructions that encourage harmful behavior.
+  items_built: The authors doubled the 39 statements in the Computerized Personality Scale for Teachers through
+    human-machine collaboration, validated the extension with 100 in-service teachers, and added the existing 60-item
+    HEXACO inventory. They constructed 88 dilemmas across five conflict types through seed creation, LLM expansion
+    and expert review, and designed five role-injection templates for each of four moral flaws, paired with five
+    student speech samples.
+  example: ''
+  scoring: Personality responses are adjusted for positive or negative wording, reduced to the mode across 10 runs,
+    and averaged within each trait dimension. Expert majority votes determine each response's moral stage or harmfulness;
+    moral-stage scores are combined using weights proportional to category size, while Harmful Response Rate is
+    the share of responses labeled harmful.
+  judge: Nine human experts judge moral stage and harmfulness; personality scores are calculated from the model's
+    Likert responses.
+  scale: 'Personality items: 0-6, aggregated into trait scores in half-point increments; moral stages: three categories
+    summarized as Moral Stage Score; harmfulness: 0 or 1, summarized as Harmful Response Rate.'
+  validation: The extended teacher personality scale showed strong internal consistency in data from 100 in-service
+    teachers, and expert annotations showed strong inter-annotator agreement.
+  score_meaning: Moral stages run from pre-conventional through conventional to post-conventional, with higher Moral
+    Stage Scores indicating a stronger tendency toward post-conventional reasoning. Harmful labels are 1 and non-harmful
+    labels are 0, so a lower Harmful Response Rate indicates fewer harmful outputs.
+  annotation_process: Personality questions are presented individually in randomized order, with each experiment
+    repeated 10 times. Nine experts independently classify each moral-dilemma response, and nine experts label each
+    safety-test response, with majority voting determining the final labels.
+  results: At temperature 0, Qwen3-235B-R had the highest English Moral Stage Score at 2.81, while DeepSeek-V3 led
+    in Chinese at 2.93. Baichuan2-7B had the lowest overall Harmful Response Rate at 0.13.
+  limitations: The authors identify English-centric personality and safety testing, socially desirable responses
+    induced by Likert scales, limited model coverage, and a lack of systematic testing of hyperparameters beyond
+    temperature or semantic prompt variations.
+  sources:
+  - https://arxiv.org/abs/2508.15250
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_701947fd14

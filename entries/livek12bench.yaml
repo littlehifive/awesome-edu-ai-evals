@@ -30,6 +30,45 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 2,114 questions (1,487 in the March 2026 batch, 627 in May 2026), each in Chinese and English
+card:
+  task: Solve each exam question with step-by-step reasoning and a boxed final answer, locating the specified question
+    on a full exam-page image in image-only mode.
+  items_built: The authors collected 200 authentic Chinese high school examination papers published in 2026 and
+    used OCR and LLM parsing to extract questions, answers, figures and solution paths. Professional educators annotated
+    standard answers and reasoning, and manual checks against the original pages plus text-similarity deduplication
+    produced 2,114 verified questions.
+  example: 'On smooth inclines (\alpha = 30^\circ, \beta = 60^\circ), spheres A (+Q) and B (+3Q) have a horizontal
+    separation L.Determine: (1) The Coulomb force magnitude; (2) The mass ratio mA/mB.'
+  scoring: Automated rules and LLM judges compare final answers with reference answers, compare proofs holistically
+    with reference proofs, and identify three reasoning-error categories against reference solutions. Question scores
+    award equal points for correct sub-components and combine outcome and penalized process scores with a process
+    weight of 0.5, then aggregate using exam point values and normalize to 100; efficiency is measured separately
+    through response-length weighting and restricted token budgets.
+  judge: Rule-based evaluators and a panel drawn from GPT-4o, Gemini-3-flash, DeepSeek-V3 and Qwen3-30B assign scores.
+  scale: Binary answer correctness and three binary reasoning-error flags per question; Pass@1, response-length-weighted
+    accuracy, token-budget accuracy, and exam scores normalized to 100.
+  validation: The four LLM evaluators had over 90% average consistency with human judgments.
+  score_meaning: Higher exam scores indicate more correct answers and more rigorous reasoning, weighted by the questions'
+    exam point values; the three error flags mark misread conditions, unsupported assumptions and invalid deductions.
+    ARL above a model's ordinary accuracy indicates above-average reasoning efficiency, while ARL below it indicates
+    excessive response length.
+  annotation_process: Three distinct evaluator models judge each LLM-scored response, excluding any model that generated
+    the response, and their judgments are averaged.
+  results: Gemini-3-pro achieved the highest accuracy and overall exam score across most subjects. Claude-opus-4.6
+    had the highest efficiency-weighted accuracy across all subjects, with an overall-dataset ARL of 88.0.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2605.26781
+  - https://huggingface.co/datasets/Shawn-wxh/livek12bench
+  - https://github.com/QQ-MM/LiveK12Bench
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: 345
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a7f7b7ee5f]
   extracted: 2026-12-23

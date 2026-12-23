@@ -26,6 +26,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4 audit conditions and 4 measures; applied to 500 response families (2,000 texts) over 10 questions (5 technical, 5 argumentative), not released
+card:
+  task: Assign scores to individual rubric points in each student response, including baseline answers, evidence-added
+    and evidence-removed variants, and paraphrases.
+  items_built: The evaluation used 500 response families across ten questions, split equally between technical and
+    argumentative tasks. Each family contained a baseline answer, a variant adding rubric-relevant evidence, a variant
+    removing or weakening that evidence, and a lexical or syntactic paraphrase intended to preserve rubric-relevant
+    meaning.
+  example: ''
+  scoring: The framework compares each variant's rubric-point scores with the baseline to measure whether targeted
+    credit changes in the expected direction, whether non-target scores change, and whether paraphrases retain their
+    scores. It also compares model score changes with mean expert score changes.
+  judge: Expert evaluations provide the reference for comparing score changes.
+  scale: Rubric-point-level scores; directional responsiveness, credit locality, total-score and complete-profile
+    stability, and concordance with mean expert score changes.
+  validation: ''
+  score_meaning: Directional success means that the targeted rubric-point score changes as expected after evidence
+    is added or removed; localized success also requires non-target scores to remain stable. The measures are complementary
+    diagnostics, with no predefined threshold for acceptable grading performance.
+  annotation_process: ''
+  results: Across eight local open-weight LLM graders, targeted scores changed in the expected direction in 75.7%
+    of evidence-added comparisons and 50.2% of evidence-removed comparisons, while localized directional success
+    was 31.5% and 21.3%, respectively. Paraphrases retained the total score in 75.4% of comparisons and the complete
+    score profile in 73.6%.
+  limitations: Expert scores varied substantially for paraphrases, particularly for argumentative responses, so
+    intended preservation of rubric-relevant meaning did not guarantee score invariance.
+  sources:
+  - https://doi.org/10.3390/computers15090571
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_018c230b96]
   extracted: '2026-12-23'

@@ -43,6 +43,44 @@ facets:
   modality:
   - text
   size: 366 programs (69 assignments); feedback from 14 LLMs, human labels for 6 generators
+card:
+  task: Classify each feedback item as valid or invalid using the student's buggy Python code, assignment description
+    and test cases.
+  items_built: The programs come from 69 assignments in the high-school Python benchmark of Sahai et al. (2023),
+    and each program can produce multiple feedback items tied to particular lines. The authors retained its human-labeled
+    GPT 4 feedback and added expert annotations for Gemini 1.5-Pro, Claude Opus 3, GPT 4o, Qwen Coder Plus and Deepseek
+    V2.5.
+  example: ''
+  scoring: Judge predictions are compared with human labels to calculate true positive and true negative rates.
+    Each judge's estimated generator precision is the fraction of feedback it labels valid, and precision-estimation
+    error is measured against the human-labeled fraction; regression evaluation reports the mean maximum absolute
+    error across all calibration-set combinations of a given size.
+  judge: Human experts provide the reference labels.
+  scale: Binary valid or invalid labels; TPR, TNR and maximum absolute error in estimated generator precision.
+  validation: ''
+  score_meaning: Valid feedback includes correct diagnoses or fixes, code-quality improvements and non-essential
+    explanations; invalid feedback contains incorrect suggestions or refers to code elements absent from the student's
+    program. Higher TPR and TNR mean better recognition of valid and invalid feedback respectively, while lower
+    absolute error means a closer estimate of the human-labeled proportion of valid feedback.
+  annotation_process: Human experts classified individual feedback items into three valid categories and two invalid
+    categories. Annotating the five additional generators required about 200 person-hours.
+  results: The regression method reached 1.2% maximum absolute error with five annotated generator datasets for
+    calibration, compared with 2.8% for the best minority-veto ensemble after data repair. Gemini 2.5-Pro had the
+    highest individual-judge TNR, 53.5%, but the lowest TPR, 83.8%.
+  limitations: The authors identify dependence on fully annotated calibration generators, untested generalization
+    beyond code feedback, assumptions of fixed generator and validator performance, a precision metric that omits
+    feedback quality and coverage, and the cost of evaluating every generator with every validator.
+  sources:
+  - https://arxiv.org/abs/2510.11822
+  - https://github.com/ai-cet/llm-judge-calibration
+  extracted: '2026-12-23'
+signals:
+  citations: 34
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5460c0bb33

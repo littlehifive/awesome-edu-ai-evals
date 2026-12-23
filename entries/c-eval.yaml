@@ -29,6 +29,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: "3,451 in-scope questions (1,409 middle school, 1,594 high school, 448 teacher qualification) out of 13,948"
+card:
+  task: Choose the single correct answer from four options for a Chinese middle-school, high-school or teacher qualification
+    exam question.
+  items_built: The authors parsed questions from online exam documents, mainly PDFs and Word files, automatically
+    where possible and manually otherwise. They standardized each question to four choices, removed duplicates,
+    cleaned the data and conducted several rounds of human validation, including checks that mathematical notation
+    compiled correctly.
+  example: 25 °C 时, 将 pH=2 的强酸溶液与 pH=13 的强碱溶液混合, 所得混合液的 pH=11, 则强酸溶液与强碱溶液的体积比是(忽略混合后溶液的体积变化)____ A. 11:1 B. 9:1
+    C. 1:11 D. 1:9
+  scoring: Regular expressions extract the selected answer choice from each model response for comparison with the
+    answer key. Accuracy is calculated within each subject, and reported averages give equal weight to each subject.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; mean subject accuracy reported as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means more correct answers, with random selection among the four options yielding
+    25% expected accuracy. The reported average describes performance across subjects rather than the percentage
+    correct across all questions pooled together.
+  annotation_process: Extracted model answers are checked automatically against reference answers.
+  results: Across the full 52-subject suite, GPT-4 led with 68.7% mean accuracy using five examples and answer-only
+    responses, compared with 66.4% without examples.
+  limitations: The authors state that accuracy alone does not cover safety, bias or robustness, and that the suite
+    does not evaluate abilities such as reasoning over and calling APIs.
+  sources:
+  - https://arxiv.org/abs/2305.08322
+  - https://huggingface.co/datasets/ceval/ceval-exam
+  - https://github.com/hkust-nlp/ceval
+  extracted: '2026-12-23'
+signals:
+  citations: 453
+  citations_source: OpenAlex
+  hf_downloads: 54819
+  github_stars: 1880
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: "2026-12-23"

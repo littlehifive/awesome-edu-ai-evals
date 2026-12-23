@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,100 dialogues (44 learner profiles x 5 sessions x 5 tutor conditions; 220 per condition); 30 exercises
+card:
+  task: Conduct a tutoring dialogue about fractions with a synthetic learner whose assigned knowledge, misconception,
+    metacognition and transfer labels are hidden.
+  items_built: Mistral generated exercises on fractions for the first year of Italian lower-secondary school. Each
+    tutor condition used the same task schedule and learner profiles, comprising 32 fully crossed core profiles,
+    eight channel-layer variants and four numerical-processing profiles, with five sessions per profile.
+  example: ''
+  scoring: An external language model classifies the four learner-state dimensions from each transcript, and its
+    classifications are compared with the assigned hidden labels to measure exact recovery. Recovery is analyzed
+    by dimension, assigned class, profile combination and matched profile pair.
+  judge: A fixed, independent language-model extractor, blinded to the assigned labels, assigns the classifications.
+  scale: Exact label recovery rates, with abstention for insufficient evidence.
+  validation: ''
+  score_meaning: Higher recovery means that more of the assigned learner-state labels can be reconstructed from
+    the dialogue; an abstention means the extractor finds insufficient evidence. Recovery measures the generator-tutor-extractor
+    pipeline as a whole, rather than tutor quality or learning gain.
+  annotation_process: The same extractor classifies Knowledge, Misconception, Metacognition and Transfer from each
+    transcript without seeing the assigned labels. It can abstain on a dimension when it finds insufficient evidence.
+  results: In the factorial core, Knowledge recovery was 50.0%-52.5% with HIGH assigned Metacognition, close to
+    the 50% constant-label baseline, and 57.5%-68.8% with LOW assigned Metacognition. Among classified sessions
+    assigned LOW Metacognition, 85.7%-87.8% were classified as HIGH.
+  limitations: The release does not establish pedagogical effectiveness, learning gain, general tutor superiority,
+    psychological or clinical validity of the synthetic learners, or validity for real students.
+  sources:
+  - https://github.com/SLEF-Project/SLEF-Reference-Evaluation-Dataset
+  - https://doi.org/10.35542/osf.io/esmx2_v2
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_060a1b800e, r_dc90e59039]
   extracted: '2026-12-23'

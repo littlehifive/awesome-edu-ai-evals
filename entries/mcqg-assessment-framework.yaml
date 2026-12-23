@@ -45,6 +45,48 @@ facets:
   modality:
   - text
   size: 4 criteria; applied to T5 and GPT-3 questions on RACE++ evaluation passages
+card:
+  task: Generate an English reading-comprehension question, one correct answer and three distractor options for
+    a given passage.
+  items_built: The framework was developed for automatically generated multiple-choice questions using RACE++, which
+    contains English comprehension questions from middle school, high school and college, with 100,568 training,
+    5,599 development and 5,642 evaluation questions. The generation experiment used 1,542 evaluation passages,
+    producing one question and answer set per passage.
+  example: '"What is the best title for this passage"'
+  scoring: The framework reports grammatical errors, ensemble predictive entropy for unanswerability, entropy over
+    two question types for diversity, and mean complexity calculated as 0.5 × p(medium) + p(hard). It also reports
+    the fraction of outputs with four unique options and the fraction for which all three reading-comprehension
+    models select the designated correct option.
+  judge: ERRANT checks grammar, and ELECTRA-based ensembles assess answerability, answer correctness and complexity.
+  scale: Separate grammatical-error, unanswerability and diversity measures; complexity from 0 to 1; fractions with
+    four unique options and unanimous correct-option selection.
+  validation: On RACE++ evaluation questions, the reading-comprehension ensemble achieved 85.01% answer accuracy,
+    and the complexity ensemble achieved 86.97% accuracy and 85.52% macro F1 against the dataset's complexity classes.
+  score_meaning: Lower grammatical error and unanswerability scores indicate fewer detected errors and less uncertainty;
+    higher diversity means a more even balance between stand-alone questions and passage-dependent questions. Complexity
+    weights easy, medium and hard as 0, 0.5 and 1 respectively, while higher four-option and answer-accuracy fractions
+    indicate more outputs meeting those checks.
+  annotation_process: Three reading-comprehension models assess each generated question, with unanimous selection
+    of the first option required for the answer-accuracy check. A separate ensemble of three complexity classifiers
+    uses the question, passage and all four options, learning easy, medium and hard labels from the middle-school,
+    high-school and college subsets respectively. Diversity is calculated automatically from two categories, using
+    the occurrence of the word "passage" to identify passage-dependent questions.
+  results: GPT-3 generated more answerable questions than T5, and both systems had no grammatical errors to four
+    significant figures according to ERRANT. Filtering T5 outputs for four unique options and unanimous correct-option
+    selection retained 354 of 1,542 questions.
+  limitations: The authors state that answerability and complexity scores are model- and corpus-specific, may confuse
+    reading-comprehension model failure with unanswerability, have no human validation, and use a definition of
+    complexity that may not match other interpretations.
+  sources:
+  - https://arxiv.org/abs/2209.11830
+  extracted: '2026-12-23'
+signals:
+  citations: 58
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7076d7fa68

@@ -41,6 +41,46 @@ facets:
   modality:
   - text
   size: 7 yes/no criteria; 150 help requests (not released)
+card:
+  task: Suggest how to fix a beginner programmer's code to meet the exercise requirements, given the exercise handout
+    and the student's code.
+  items_built: Researchers sampled 150 student help requests, ten from each of 15 exercises in an online introductory
+    Dart programming course, and annotated 275 issues in the submitted code. Inputs were manually checked for personal
+    information before being sent to the models.
+  example: '"My code does not work as expected, however. Please provide suggestions on how I could fix my code so
+    that it fulfills the requirements in the handout. Do not include a model solution, the corrected code, or automated
+    tests in the response."'
+  scoring: Researchers manually assigned seven yes/no labels to each response, comparing its claims about code issues
+    with the annotated issues and checking its content. Results were reported separately for each criterion as proportions
+    of responses.
+  judge: The researchers manually judged the responses against code issues annotated by the course teacher.
+  scale: Seven binary labels per response; percentage of responses meeting each criterion.
+  validation: ''
+  score_meaning: Higher percentages for identifying at least one or all actual issues indicate better issue detection.
+    Higher percentages for invented issues, redundant content, code, model solutions or automated tests indicate
+    more frequent occurrences of those features, rather than better performance.
+  annotation_process: The researcher responsible for the course, who had more than a decade of introductory programming
+    teaching experience, annotated the code issues to establish a consistent baseline. Researchers first assessed
+    120 responses covering 30 requests, two models and two languages, then assessed the remaining 120 English GPT-3.5
+    responses. Before rating, they automatically removed subsequent content from Codex responses that repeated the
+    prompt format.
+  results: GPT-3.5 outperformed Codex in most respects, identifying at least one actual issue in 90% of cases and
+    all actual issues in 57%. Fewer than ten of its 150 English responses were judged suitable to give to students
+    without editing.
+  limitations: The authors note that students who submitted help requests may differ from the wider course population,
+    that the study examined single responses rather than ongoing dialogue, and that generalizability beyond the
+    studied context remains undetermined.
+  sources:
+  - https://arxiv.org/abs/2306.05715
+  - https://github.com/koutchemecharles/iticse24
+  extracted: '2026-12-23'
+signals:
+  citations: 282
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_9739de4ae0

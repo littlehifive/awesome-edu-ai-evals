@@ -41,6 +41,45 @@ facets:
   - text
   size: 50 rated student queries (TA and ChemTAsk responses, 3 ratings each); 40 multiple-choice questions
   rated_responses: true
+card:
+  task: Answer a graduate biological chemistry student's query with a supporting reference, or select the correct
+    answer to a biological chemistry multiple-choice question.
+  items_built: The course produced 233 student Q&A interactions over nine weeks; 50 queries were selected through
+    a random stratified split across the weeks, and five experienced TAs each wrote answers to 10 queries with 30
+    minutes allowed per query. The authors also wrote 40 multiple-choice questions from their knowledge of the literature,
+    which the coauthors edited and evaluated.
+  example: ''
+  scoring: Reviewers rated each Q&A response on intent recognition, helpful references, relevant information, appropriate
+    detail and correctness, with mean scores compared between ChemTAsk and TAs. Multiple-choice answers were compared
+    with the answer key and reported as percentage accuracy.
+  judge: Fourteen reviewers who had passed a graduate biological chemistry class scored the Q&A responses; multiple-choice
+    scoring used the answer key.
+  scale: Five 5-point Likert ratings per response, reported as means; multiple-choice accuracy as a percentage.
+  validation: Krippendorff's alpha was calculated for each rating criterion across the dataset; reviewers agreed
+    more on TA responses than on ChemTAsk responses.
+  score_meaning: Higher Q&A ratings indicate stronger agreement that a response meets the five criteria. Multiple-choice
+    accuracy is the percentage of questions answered correctly.
+  annotation_process: Reviewers were recruited by email with an advertised payment of $2.50 per question. Query-response
+    pairs were randomly distributed with their human or model origin hidden, and three separate reviewers scored
+    each response. For multiple-choice outputs, whitespace was removed and the intended answer was extracted manually
+    if extra characters remained.
+  results: ChemTAsk using ChatGPT-4-turbo scored 4.5/5 for intent recognition and 4.7/5 for correctness, compared
+    with TAs' 4.2 and 4.5, respectively; both differences were significant at p < 0.05. On the multiple-choice test,
+    ChemTAsk achieved 67.5% accuracy, compared with 65.8% averaged over three runs for the best Perplexity AI model
+    tested.
+  limitations: The authors identify recognizable AI writing style as a source of evaluator bias and note that ChemTAsk
+    sometimes misunderstood queries and produced incorrect information.
+  sources:
+  - https://arxiv.org/abs/2502.00016
+  - https://github.com/ejp-lab/EJPLab_Computational_Projects
+  extracted: '2026-12-23'
+signals:
+  citations: 24
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 15
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_671e6472c5

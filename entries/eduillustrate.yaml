@@ -49,6 +49,50 @@ facets:
   - text
   - image
   size: 230 problems (20 elementary, 105 middle school, 105 high school)
+card:
+  task: Given a K-12 problem with text and an optional diagram, produce step-by-step reasoning alternating with
+    programmatically rendered diagrams.
+  items_built: The authors selected 230 problems from K12-Vista across elementary, middle and high school mathematics,
+    physics, chemistry, biology and geography. Selection criteria were diagram appropriateness, solution clarity
+    and topic diversity.
+  example: A plane flies from point M to N along the shortest route on a latitude-longitude grid. What is the flight
+    direction? Find the antipodal point of M.
+  scoring: The judge rates extracted text and rendered diagrams against eight rubric dimensions, using the gold
+    solution for Correctness & Completeness. Layout scores across diagrams and consistency comparisons against the
+    first diagram use geometric means; Overall is the geometric mean of eight dimension scores, with failed problems
+    excluded and pipeline success reported separately.
+  judge: Gemini 3.0 Pro Preview assigns automated scores at temperature 0.
+  scale: Each dimension uses a 0-5 scale, converted to 0-100%; Overall is a geometric mean, and Success Rate is
+    the percentage of problems completed.
+  validation: On 30 explanations, Spearman correlations with human ratings were 0.89 for Logical Coherence, 0.83
+    for Diagram-Problem Alignment, 0.77 for Typographic Clarity, 0.70 for Pedagogical Effectiveness, 0.66 for Text-Diagram
+    Coordination, 0.47 for Visual Consistency and 0.39 for Element Layout Quality. Human inter-rater Krippendorff
+    alpha values were 0.84, 0.80, 0.67, 0.68, 0.64, 0.30 and 0.32, respectively.
+  score_meaning: Higher scores indicate more correct, coherent, grade-appropriate and clearly formatted explanations,
+    with faithful, readable, consistent diagrams coordinated with the text. A low dimension score substantially
+    lowers Overall because it uses a geometric mean; Overall describes quality on completed problems rather than
+    the likelihood of completing a problem.
+  annotation_process: For human validation, 15 STEM graduate students and five education doctoral students each
+    rated 30 stratified randomly sampled explanations on seven dimensions using scores of 0, 0.5 or 1, producing
+    4,200 judgments. Correctness & Completeness was excluded, and automated scores were divided by five before comparison
+    with human ratings.
+  results: Gemini 3.0 Pro Preview led the ten evaluated models with an Overall score of 87.8% and a pipeline success
+    rate of 97.4%.
+  limitations: The authors identify dependence on static Manim images, a rubric that does not cover animation, weak
+    human and automated agreement on layout and visual consistency, and one-shot explanations that do not adapt
+    to individual learners.
+  sources:
+  - https://arxiv.org/abs/2604.05005
+  - https://github.com/ECNU-innoSpark/EduIllustrate
+  - https://ecnu-innospark.github.io/EduIllustrate/
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: 25
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_154c51dec1

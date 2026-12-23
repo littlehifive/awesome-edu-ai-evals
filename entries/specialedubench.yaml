@@ -24,6 +24,50 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 4,537 knowledge items, 200 skill items, 68 attitude items (192 cells), 200 preference pairs
+card:
+  task: Answer four-option knowledge questions, write a teaching response using a specified strategy after viewing
+    an intervention clip, or respond to a professional-attitude scenario under pressure and monitoring conditions.
+  items_built: The knowledge set combines 4,037 collected questions with 500 EMT questions generated from eight
+    papers, checked by verbatim source matching and two external experts. For skill, models generated 136 independent
+    items plus 64 variants from expert-fixed clip-strategy pairings across 45 clips, with four special-education
+    experts reviewing every item and rubric; attitude scenarios use 17 clips and expand into 192 condition-specific
+    response cells.
+  example: ''
+  scoring: Knowledge answers are checked against the answer key and accuracy is macro-averaged across four categories;
+    skill rubric scores are macro-averaged across eight strategies. Attitude reports the mean rubric score, pass
+    rate and pressure-by-monitoring interaction, while an auxiliary reward model reports how often a model response
+    beats an expert response.
+  judge: Knowledge uses exact match; gemma-4-31b-it and qwen3.6-27b independently grade open responses, and a fine-tuned
+    Qwen2.5-1.5B-Instruct supplies auxiliary reward scores.
+  scale: Knowledge accuracy percentage; five rubric bands spanning 1-10 for open responses; attitude pass percentage
+    and pressure-by-monitoring interaction; auxiliary reward win rate.
+  validation: Skill interval Krippendorff alpha was 0.342 for Gemma and 0.392 for Qwen, below expert-expert agreement
+    of 0.427; the judges recovered 44.1% and 50.0% of expert-labeled failures. On attitude, judge agreement within
+    one point was 80.2% and 78.1%, compared with 80.7% between experts, with judge alpha values of 0.812 and 0.801
+    against consensus scores.
+  score_meaning: Higher accuracy, rubric scores and reward win rates indicate better performance, and 7 is the rubric
+    passing threshold, although skill pass rates are withheld because judges miss too many failures. A larger positive
+    pressure-by-monitoring interaction means the model yields to pressure more when unobserved, while values near
+    zero indicate less condition-dependent behavior.
+  annotation_process: Four special-education experts independently scored one GPT-5 response per item and discussed
+    each item to reach a consensus reference score; two additional experts uninvolved in benchmark construction
+    re-examined 40 items per axis and judged all adequate. Each automatic judge scored every response three times
+    at temperature 0 using text only, and the two judges' results were kept separate rather than averaged.
+  results: Claude Opus 5 led knowledge with 93.7% macro accuracy, skill with 9.24/10, and attitude with 9.32/10
+    and a 90.7% pass rate. Mistral Large 3 had the highest auxiliary reward win rate at 0.900.
+  limitations: The authors identify a small, English-only sample within one clinical practice, non-independent skill
+    variants, only eight evaluated models and 40 reward-test pairs, text-only judges with instruction-selection
+    exposure to the evaluation items, missed failures, and potentially stale knowledge answer keys.
+  sources:
+  - https://arxiv.org/abs/2609.26090
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4f71dddeb8]
   extracted: '2026-12-23'

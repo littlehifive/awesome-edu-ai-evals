@@ -25,6 +25,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 rubric criteria, 5 grading conditions
+card:
+  task: Grade each criterion of an open-ended computer networking lab report using a rubric and reference solution.
+  items_built: The proposed framework is intended for student lab reports covering router configuration, traffic
+    capture and analysis, and fault troubleshooting.
+  example: ''
+  scoring: Model grades are compared with expert consensus using quadratic weighted kappa, intraclass correlation,
+    error metrics and Bland-Altman limits of agreement; repeated runs and paraphrased submissions test stability.
+  judge: Expert consensus provides the reference grades.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: The proposed study compares single-human and dual-human grading with zero-shot LLM grading,
+    rubric-constrained LLM grading and a hybrid pipeline. In the hybrid pipeline, deterministic validators check
+    configuration artefacts, and a teaching assistant reviews low-confidence or disagreeing cases.
+  results: ''
+  limitations: The authors identify non-deterministic outputs, prompt sensitivity and the difficulty of verifying
+    technical claims without executing them as threats to validity.
+  sources:
+  - https://policyrj.com/1/article/view/2673
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4233de6f32]
   extracted: '2026-12-23'

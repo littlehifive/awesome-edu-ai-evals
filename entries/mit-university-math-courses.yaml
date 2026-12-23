@@ -40,6 +40,39 @@ facets:
   modality:
   - text
   size: 175 course questions (25 per course, 7 courses)
+card:
+  task: Solve a university mathematics question and explain the solution.
+  items_built: The authors curated 25 questions per course from six MIT mathematics courses and Columbia University's
+    Computational Linear Algebra course, for 175 questions.
+  example: Suppose that you roll five 6-sided dice that are fair and mutually independent. What is the probability
+    that all five dice show different values?
+  scoring: Solutions are evaluated for answer correctness and reported as percentage accuracy. For question generation,
+    student ratings are summarized as mean difficulty with 95% confidence intervals and percentages for course appropriateness
+    and perceived human or machine authorship.
+  judge: Fifteen MIT students rated the questions in the generation survey.
+  scale: Answer correctness and percentage accuracy; question difficulty from 1 to 5, binary course appropriateness,
+    and binary perceived authorship.
+  validation: ''
+  score_meaning: Higher accuracy means more questions were solved correctly. Difficulty ratings run from 1, easiest,
+    to 5, hardest; the other survey labels indicate whether a question fits the course and whether students believe
+    a human or machine wrote it.
+  annotation_process: The survey used five randomly sampled human-written questions and five generated questions
+    from each of the six MIT courses, mixed and presented in random order. Each of the 15 participants rated all
+    60 questions, with a median completion time of 40 minutes.
+  results: Codex with few-shot program synthesis achieved 81% automatic accuracy on the university questions, compared
+    with GPT-3's 18.8% using zero-shot prompting and 30.8% using few-shot chain-of-thought prompting.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2112.15594
+  - https://github.com/idrori/mathQ
+  extracted: '2026-12-23'
+signals:
+  citations: 266
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 184
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3fad88177b

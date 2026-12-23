@@ -25,6 +25,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,201 evaluation items (from 24,795 instruction-response pairs)
+card:
+  task: Write an Indian Knowledge Systems-grounded tutoring response to a student question, scenario or task, demonstrating
+    the requested pedagogical technique in the specified language.
+  items_built: Pairs were generated using a 70B Nemotron teacher, technique-step-first construction and abstract
+    teaching-task templates, drawing on classical texts, curriculum templates, Vedic mathematics demonstrations,
+    bilingual pairs, dialogues and comparisons between traditions. Candidates passed deduplication, language and
+    source checks, a dedicated technique-fidelity scorer with human review for borderline cases, and multi-judge
+    evaluation.
+  example: ''
+  scoring: Judges score generated responses on 12 dimensions covering IKS fidelity, pedagogy, content and adaptation,
+    with the median across judges used for per-item quality. The reported model score is the median of the per-judge
+    overall scores across the evaluated sample.
+  judge: The fixed panel comprises Qwen2.5-7B, Llama-3.1-8B, Llama-3.3-70B, Dracarys-70B and GPT-4o-mini.
+  scale: Each dimension is scored from 0 to 10; model performance is reported as a median panel score.
+  validation: The separate Teacher Fidelity filtering model achieved Pearson r = 0.82 against human expert scores
+    on 100 held-out examples.
+  score_meaning: Higher scores indicate stronger technique execution, cultural grounding, teaching quality, factual
+    correctness, completeness, adaptation, language quality and safety. Absolute scores are comparative judgments
+    under the fixed panel, not human-calibrated quality ratings.
+  annotation_process: Each model's responses receive independent assessments from the same five external judges.
+    Nemotron-family judges are excluded because Nemotron also generated training data and is the external reference
+    model.
+  results: Nemotron-Nano, the external reference without IKS fine-tuning, scored highest at 6.54. The strongest
+    IKS-Instruct fine-tune, LoRA v35 trained on 13,882 v1.1 pairs, scored 6.39.
+  limitations: The authors identify residual mathematical errors, LLM judges' preferences for longer and more formal
+    responses, possible preference for Llama-family outputs, and small differences between model versions relative
+    to judge noise.
+  sources:
+  - https://arxiv.org/abs/2607.23322
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1d83b5d0c6]
   extracted: '2026-12-23'

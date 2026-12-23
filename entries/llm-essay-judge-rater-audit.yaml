@@ -48,6 +48,46 @@ facets:
   modality:
   - text
   size: 2,377 essays; 110,571 judge calls
+card:
+  task: Score each Portuguese or English student essay using its assigned writing rubric, giving competency scores
+    or a holistic score as required.
+  items_built: The ENEM sample contains 977 Essay-BR practice essays from the eight largest prompts, with up to
+    125 essays per prompt, stratified by human total after excluding essays under 50 words. The English sample contains
+    350 stratified essays from each of ASAP sets 1, 2, 7 and 8.
+  example: ''
+  scoring: Model scores are compared with human references using Pearson correlation, quadratic weighted kappa (QWK),
+    bias and RMSE; ENEM QWK is calculated separately for each competency and then averaged. The audit also estimates
+    systematic score offsets, residual correlations between competency scores, repeat-scoring dependability, version
+    changes and differences across corpora.
+  judge: The references are Essay-BR correction-platform evaluators' scores and scores from two independent trained
+    ASAP raters per essay.
+  scale: 'ENEM: five competency scores of 0, 40, 80, 120, 160 or 200, totaling 0-1000; ASAP: set-specific score
+    ranges; multiple agreement and rater-effect metrics rather than one overall score.'
+  validation: Two independent measurement-model implementations produced identical severity orderings (Kendall τ
+    = 1.0). Severity ordering under independently paraphrased rubrics had τ = .89 in Portuguese and .56 in English.
+  score_meaning: Higher correlation and QWK indicate closer agreement with human scores, while lower RMSE indicates
+    smaller score errors; negative raw score displacement means the model scores more severely than the human reference.
+    Dependability φ ≥ .80 marks the study's repeat-scoring consistency target, not human-level accuracy.
+  annotation_process: Essay-BR supplies one five-competency score vector per essay from platform evaluators using
+    the official ENEM rubric. ASAP supplies two independent trained raters' scores per essay, with trait scores
+    also used for sets 7 and 8.
+  results: On the held-out ENEM half-sample, llama3.3-70b led the unadjusted QWK ranking at .367, followed by llama4-mav
+    at .359. On ASAP, the best judges reached Pearson correlations of .51-.69 against one human rater, compared
+    with .62-.77 for the second trained human.
+  limitations: The authors identify uncertain Essay-BR reference reliability, weak contamination detection, version
+    comparisons from one serving platform, calibration-sensitive halo estimates and cross-corpus comparisons that
+    confound language, rubric, scale, population, genre and human-rating practices.
+  sources:
+  - https://arxiv.org/abs/2608.29517
+  - https://osf.io/zqhmf/?view_only=c18b761d72d247a2a92c62a7eba653ed
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_05c044c19b

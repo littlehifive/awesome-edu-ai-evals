@@ -25,6 +25,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 45 cases (10 explanation, 15 guided problem solving, 10 lesson plan, 10 question generation)
+card:
+  task: Generate a learner-specific concept explanation, guide a simulated student through a math problem over multiple
+    turns, write an interdisciplinary lesson plan, or create a contextualized math question with its answer and
+    solution, according to the item's requirements.
+  items_built: The authors designed 10 cases pairing learner personas with knowledge points, 15 guided-teaching
+    cases crossing three student cognitive levels with five math problems, 10 lesson-planning tasks with complex
+    constraints, and 10 question-generation tasks combining knowledge points with core competencies. The scenarios
+    and rubrics were developed through repeated discussions and refinement with frontline teachers, pre-service
+    educators, and senior educational research experts.
+  example: ''
+  scoring: The evaluator scores each generated output or complete teaching dialogue against the scenario's predefined
+    rubric. Scores are averaged across cases for each dimension, and an overall average combines all dimensions.
+  judge: The evaluator is gemini-2.5-pro-exp-03-25.
+  scale: Per-dimension scores from 1 to 5 on a Likert scale; dimensional means and an overall average (Avg).
+  validation: ''
+  score_meaning: Higher averages indicate better performance against the pedagogical criteria for the scenario.
+  annotation_process: After generation finishes, the evaluation engine sends the complete dialogue record and predefined
+    criteria to the judge, which returns a structured assessment.
+  results: Gemini-2.5-Pro-Preview-06-05 led knowledge point explanation with an average of 4.55 out of 5. Gemini-2.5-Pro
+    led contextualized problem generation with an average of 4.46.
+  limitations: The authors acknowledge significant gaps in the coverage of the scenario-specific evaluation criteria
+    and identify further refinement of the LLM-as-a-Judge method as necessary for robustness.
+  sources:
+  - https://arxiv.org/abs/2507.22947
+  - https://github.com/sii-research/elmes
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 24
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1b9059bce7]
   extracted: '2026-12-23'

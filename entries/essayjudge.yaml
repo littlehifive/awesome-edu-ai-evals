@@ -24,6 +24,40 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,054 essays, 125 topics
+card:
+  task: Score a student's essay on ten writing traits using the writing prompt and its associated images.
+  items_built: The authors selected essays from a K-12 education organization's repository of student work graded
+    by experienced educators, removing incomplete or low-quality responses and selecting topics for reliability
+    and diversity. Questions contain one image in 66.7% of cases and multiple images in 33.3%.
+  example: ''
+  scoring: Model scores are compared automatically with the human reference scores using Quadratic Weighted Kappa
+    (QWK), which penalizes larger score differences more heavily. A separate QWK is computed across essays for each
+    of the ten traits.
+  judge: An automatic QWK calculation compares predictions with expert-assigned reference scores.
+  scale: Trait scores from 0 to 5; QWK reported separately for ten traits.
+  validation: ''
+  score_meaning: Higher trait scores indicate stronger writing performance on that trait. QWK measures agreement
+    with human scores, ranging from -1 for complete disagreement to 1 for perfect agreement.
+  annotation_process: Two experienced English-education experts independently scored every essay on all ten traits.
+    When their scores differed by at most one point, the reference score was their average. For larger differences,
+    an independent team of three senior annotators reviewed the essay and discussed the trait scores with the team
+    to reach consensus.
+  results: GPT-4o performed best overall, with QWK scores of 0.89 for both lexical accuracy and lexical diversity,
+    compared with human baselines of 0.91 for both. Its argument-clarity QWK was 0.30, compared with the human baseline
+    of 0.72.
+  limitations: The essays are primarily written by non-native English speakers, limiting conclusions about native-speaker
+    writing, and the benchmark needs broader coverage of writing contexts and disciplines.
+  sources:
+  - https://arxiv.org/abs/2502.11916
+  - https://github.com/jsu360/EssayJudge
+  extracted: '2026-12-23'
+signals:
+  citations: 39
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9bc8bd3acb]
   extracted: '2026-12-23'

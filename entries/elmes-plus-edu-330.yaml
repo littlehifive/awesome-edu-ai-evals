@@ -25,6 +25,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 330 scenarios with over 1,000 second-level indicators, plus 4 expert-authored scenarios
+card:
+  task: Produce an instructional response or conduct a tutoring dialogue for a given subject, school stage and educational
+    task.
+  items_built: SCENGEN generated the scenarios and 1,298 fine-grained rubric indicators from pedagogical dimensions
+    derived from at least 70 interviews with education experts and established educational theories. It iteratively
+    refined test data and rubrics using score distributions, fixed question-answer pairs to detect rubric drift,
+    rollback to the best version and early stopping.
+  example: '"Design a Grade 4 problem on equilateral-triangle perimeter ...."'
+  scoring: The judge evaluates each response or complete dialogue against scenario-specific rubric criteria, and
+    criterion scores are combined as a weighted sum. Reported model results are average scores on a representative
+    66-scenario subset that preserves the full benchmark's subject and school-stage distributions.
+  judge: Gemini-2.5-Pro is the primary judge for the benchmark comparison.
+  scale: Criterion scores from 1 to 5; weighted scenario scores and overall average scores.
+  validation: On the four expert-authored scenarios, the 11-expert panel achieved Cronbach's alpha of 0.87 to 0.89.
+    Repeated LLM scoring generally had variance around 0.01, compared with approximately 0.11 to 0.45 for human
+    scoring; expert-scored examples reduced mean-score deviation by about 20% for Claude and GPT-4.1 in the guided-tutoring
+    experiment.
+  score_meaning: Higher scores indicate closer alignment with the scenario's pedagogical criteria, which use positive
+    and negative examples as scoring anchors. The starting dimension weights are 0.3 for personalization, 0.4 for
+    teaching method professionalism, 0.2 for creativity stimulation and 0.1 for values integration.
+  annotation_process: For the human comparison, 11 experts blindly scored outputs from four target models on four
+    expert-authored scenarios without knowing which model produced them. For scoring-stability checks, GPT-4.1,
+    Claude-4-Sonnet, Gemini-2.5-Pro and Kimi-k2-turbo-preview each evaluated the same samples 10 times.
+  results: GPT-5 led the 66-scenario benchmark comparison with an average score of 4.792 out of 5. On the separate
+    expert-authored scenarios, InnoSpark had the highest human-rated average at 3.98 out of 5.
+  limitations: The evaluation uses offline simulated learners rather than real learning outcomes and covers text
+    interactions only, excluding voice tutoring and handwritten homework analysis.
+  sources:
+  - https://arxiv.org/abs/2606.06546
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2f04913d52]
   extracted: '2026-12-23'

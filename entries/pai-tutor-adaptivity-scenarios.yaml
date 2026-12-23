@@ -27,6 +27,50 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,000 learner scenarios
+card:
+  task: Propose five learning activities for a learner scenario, describing each activity and selecting an option
+    for its content complexity, cognitive task, support structure, engagement mode and disciplinary approach.
+  items_built: The pipeline used grok-3-fast to turn factorial combinations of learner conditions into 80-120-word
+    narratives, producing 2,000 final cases from an initial 2,160 combinations. Cases were checked for faithfulness
+    to their assigned conditions, absence of answer-cueing hints and duplication, with regeneration during final
+    preparation.
+  example: ''
+  scoring: Each selected option is scored against the learner conditions by averaging two or three alignment-matrix
+    lookups; the activity score averages its five decision scores, and the response PAI averages the five activity
+    scores. Reported set-level PAI is the mean across cases, and the tutor's descriptions do not affect it.
+  judge: Rule-based PAI alignment matrices assign the automated scores.
+  scale: Decision and response PAI from −1.0 to +1.0; mean PAI across cases; supplementary educator ratings from
+    1 to 5.
+  validation: Across 38 cases, baseline PAI did not correlate with mean educator ratings (Spearman ρ = −0.15, p
+    = .39). Educator agreement was Krippendorff's ordinal α ≈ 0 before correction and 0.27 afterward; the correlation
+    between changes in PAI and ratings was ρ = −0.24 (p = .21).
+  score_meaning: Higher PAI means that the selected instructional options align more closely with the fixed learner
+    conditions according to the matrices. It does not measure progression or coherence across activities, and repeating
+    the highest-scoring activity maximizes the metric.
+  annotation_process: For the supplementary human evaluation, 31 volunteers with education degrees who were enrolled
+    in a graduate AI-and-Education program completed two rounds several weeks apart, with four to eleven independent
+    ratings per case and a mean of 6.5. After receiving a neutral description of the five decision categories, they
+    rated overall alignment and each category and identified the plan's strongest and weakest aspects in free text.
+    Case order was re-randomized between rounds, and raters were blind to the index, the intervention and which
+    outputs had changed.
+  results: On the 30 lowest-scoring Gemini 3.1 Pro Preview cases, corrective fine-tuning of Qwen3-32B raised mean
+    PAI from +0.05 to +0.42 while educator ratings fell from 4.46 to 3.03 out of 5. Unmodified control cases received
+    ratings of 4.39 and 4.51 across the two rounds.
+  limitations: The authors identify synthetic narratives with a weakly encoded learning-stage condition, human evaluation
+    restricted to training cases, graduate-student rather than in-service-teacher raters, no human ratings of the
+    base proxy, limited qualitative-coding validation and an inability to fully separate repetition from generic
+    descriptions as causes of the rating decline.
+  sources:
+  - https://arxiv.org/abs/2610.12125
+  - https://github.com/MrEricPraline/pedagogical_adaptivity_in_LLM_tutors
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3ada3036ae]
   extracted: 2026-12-23

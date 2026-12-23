@@ -29,6 +29,44 @@ facets:
   rated_responses: false
   modality: [image, text]
   size: 1,046 artworks, 9 dimensions each (80/10/10 split)
+card:
+  task: Predict nine rubric-based scores from 1 to 5 for a child's artwork image, optionally accompanied by comment
+    text.
+  items_built: Children submitted original artworks through an online platform, with parental consent and child
+    assent; submissions came from schools and summer-camp programs. Works with identifying marks, identifiable photographs
+    or missing consent were excluded, and the dataset was split into 80% training, 10% validation and 10% test.
+  example: ''
+  scoring: Predicted scores are compared with the final educator scores using Spearman's rank correlation, Pearson's
+    correlation, exact-match accuracy, mean squared error and quadratic weighted kappa. Results are reported for
+    each rubric dimension and averaged across the nine dimensions.
+  judge: Automatic comparison with reference scores produced by 12 art educators with more than five years of experience
+    and adjudicated by a senior expert.
+  scale: Ordinal scores from 1 to 5 per dimension; mean SC, PC, ACC, MSE and QWK across nine dimensions.
+  validation: Two in-service art teachers with more than two years of experience re-annotated the test set. Their
+    mean performance against the reference scores was SC 0.600, PC 0.575, accuracy 0.771, MSE 0.272 and QWK 0.564.
+  score_meaning: The dimensions assess depiction accuracy, creative reinterpretation, originality, palette diversity
+    and harmony, hue interactions, stroke arrangement, line texture, composition and rendering of abstract concepts.
+    Higher correlations, accuracy and kappa indicate closer agreement with educator scores; lower MSE indicates
+    smaller score errors.
+  annotation_process: The educators underwent an average of 24 hours of calibration, and at least two independently
+    scored each artwork. A senior expert resolved discrepancies, consulting the original raters when necessary to
+    assign a final score for each dimension.
+  results: The strongest configuration, Qwen2.5-VL-7B with Multi-LoRA and RAFT, achieved average SC 0.648, PC 0.653,
+    accuracy 0.748, MSE 0.191 and QWK 0.566. Its QWK was close to the two teachers' mean of 0.564.
+  limitations: The authors identify the small, regionally concentrated dataset and its cultural and socioeconomic
+    biases, the use of comments only as auxiliary training signals, and fine-tuning limited to a 7B-scale model
+    by computational constraints.
+  sources:
+  - https://arxiv.org/abs/2512.12503
+  - https://github.com/bigrayss/KidsArtBench
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f3e61b9be2, r_9481e5ab6d]
   extracted: 2026-12-23

@@ -42,6 +42,40 @@ facets:
   - text
   size: 14 binary criteria
   rated_responses: false
+card:
+  task: Evaluate a complete tutor-student conversation by deciding whether each of 14 pedagogical criteria is met.
+  items_built: The framework was developed for raw tutoring transcripts using observable criteria grounded in educational
+    theory, with weights derived from Pearson correlations with expert-labeled learning outcomes on 138 sessions.
+    It was applied to simulated student dialogues and 656 real conversations from 359 Dutch high-school students.
+  example: 'Student: something stays on top because its density is lower.'
+  scoring: The evaluator assigns a binary value to each criterion, and the values are summed using weights derived
+    from correlations with human-labeled learning outcomes. A sigmoid transformation centered at 0.5, with K = 3.0,
+    calibrates the conversation score to reduce differences between simulated and real interactions; reported system
+    results use mean conversation scores.
+  judge: GPT-5-mini assigns the criterion labels with medium reasoning effort and temperature 1.
+  scale: Fourteen binary labels per conversation; a weighted Pedagogical Score with sigmoid calibration, averaged
+    across conversations.
+  validation: Majority voting achieved 94.31% self-consistency. In real use, conversations followed by formal practice
+    had higher mean scores than those without practice, 0.599 versus 0.560 across 656 conversations (p = 0.037).
+  score_meaning: Each criterion receives 1 when satisfied and 0 otherwise, including explicit thresholds such as
+    answering at least two questions or reaching a correct answer within two turns. Higher aggregate scores indicate
+    stronger performance on the weighted pedagogical criteria, rather than a measured amount of knowledge gained.
+  annotation_process: Each transcript is evaluated in three independent grader runs. Majority voting determines
+    the final binary label for each criterion before the weighted score is calculated.
+  results: In simulation, the subject-aware prompt router achieved a mean Pedagogical Score of 0.694, compared with
+    0.647 for the production baseline and 0.640 for the literature baseline (p < 0.001).
+  limitations: Low participation in post-tutoring exercises limited measurement of immediate knowledge gain, while
+    sparse real-world data reduced the statistical power of downstream analyses.
+  sources:
+  - https://arxiv.org/abs/2606.20138
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bf167c2e52

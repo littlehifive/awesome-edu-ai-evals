@@ -43,6 +43,32 @@ facets:
   modality:
   - text
   size: 190 questions (38 subject keys, 5 each)
+card:
+  task: Answer a student's subject-specific question with and without a portable student-profile file.
+  items_built: ''
+  example: ''
+  scoring: An LLM judge assigns points for continuity, pedagogical precision, adaptation and language, which sum
+    to a score out of 10.
+  judge: The grader is llama-3.3-70b-versatile.
+  scale: Continuity 0-3, pedagogical precision 0-3, adaptation 0-2 and language 0-2; total out of 10.
+  validation: ''
+  score_meaning: Higher scores indicate better continuity, pedagogical precision, adaptation and language.
+  annotation_process: ''
+  results: For lot 89, covering modern languages, the reported Δ changed from -1.0 to +17.8 after the scorer was
+    replaced.
+  limitations: ''
+  sources:
+  - https://github.com/Davincc77/klickdskill
+  - https://zenodo.org/records/20313317
+  - https://doi.org/10.5281/zenodo.20313317
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ba49290497

@@ -40,6 +40,46 @@ facets:
   modality:
   - text
   size: 516 proof states (10,836 solution-feedback pairs in the study)
+card:
+  task: Classify a simulated student's next proof step as optimal, valid-alternative or incorrect, and write two
+    or three sentences of feedback that scaffold reasoning without revealing the answer.
+  items_built: The authors extracted 516 proof states covering 32 proof problems from tutoring-system logs. Seven
+    LLMs generated next steps, inference rules, parent statements and reasoning traces, which were checked against
+    a knowledge graph and paired with feedback under three conditions to produce 10,836 solution-feedback pairs.
+  example: '"Next Step: J Rule: Simp Parents: (H ∨ J)"'
+  scoring: Predicted classifications are compared with knowledge-graph labels to compute F1 by solution category,
+    over-rejection of valid-alternative steps and over-validation of incorrect steps. Human ratings of feedback
+    are reported as mean scores for Correctness, Error Identification, Revealing and Actionability.
+  judge: Automated comparison with knowledge-graph labels scores diagnosis; two co-authors with domain expertise
+    in the tutoring system rate feedback quality.
+  scale: Three-way classification F1 and conditional error rates; four feedback dimensions rated from 1 to 3 and
+    reported as means.
+  validation: ''
+  score_meaning: Higher F1 and lower over-rejection and over-validation indicate better diagnosis; a wrong inference
+    rule or unsupported parent statements makes a step incorrect even if its symbolic result is valid. Feedback
+    scores of 1, 2 and 3 indicate misleading, slightly imprecise and fully accurate content; missed, vague and precise
+    error identification; no, general and specific actionable guidance; and scaffolding, directional hints and explicit
+    solution disclosure, respectively, so higher Revealing scores mean more answer disclosure.
+  annotation_process: Both annotators independently rated 100 solution-feedback pairs per condition. Rubric definitions
+    were finalized before coding, and annotators had no access to each other's labels, research hypotheses or study
+    outcomes during annotation.
+  results: Gemini and DeepSeek achieved the highest valid-alternative F1 scores, at 70-76%, but scored 4-19% on
+    incorrect steps. LLaMA 3 achieved the highest incorrect-step F1, at 45-55%, but scored 0-17% on valid-alternative
+    steps.
+  limitations: The authors identify limits from the propositional-logic domain, simulated rather than authentic
+    student reasoning, zero-shot evaluation, single-step rather than multi-turn interactions, and human ratings
+    restricted to 100 pairs per condition.
+  sources:
+  - https://arxiv.org/abs/2605.16207
+  - https://github.com/tahreemm/BEA_2026
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f16d6d7c39

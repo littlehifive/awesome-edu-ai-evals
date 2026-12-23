@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 7,063 sentences (1,125 dev, 5,938 test)
+card:
+  task: Rewrite a Chinese learner's sentence to correct all errors without changing its intended meaning.
+  items_built: The authors selected 2,000 sentences from the NLPCC18 test set, 3,137 potentially erroneous sentences
+    from CGED-2018 and CGED-2020 HSK exam writing, and 2,000 Lang8 sentences of 30 to 60 characters, discarding
+    the original corrections and annotating from scratch. They removed 74 sentences whose meaning annotators could
+    not understand and split the remaining sentences into 1,125 development items and 5,938 test items.
+  example: 我不知道他何时返回回来。
+  scoring: ChERRANT converts model corrections and accepted references into character-based span edits and compares
+    the edit sets to calculate precision, recall and F0.5. For sentences with multiple references, it selects the
+    reference giving the highest F-score.
+  judge: The automatic ChERRANT scorer compares edits against human-written references.
+  scale: Character-based span-edit precision, recall and F0.5.
+  validation: ''
+  score_meaning: Higher scores indicate better agreement with accepted correction edits. Precision measures how
+    many proposed edits match the reference, recall measures how many reference edits are recovered, and F0.5 gives
+    greater weight to precision.
+  annotation_process: Twenty-one native-Chinese undergraduate students familiar with Chinese grammar received intensive
+    training and used 30 pages of guidelines; three randomly assigned annotators independently rewrote each sentence
+    and could submit multiple corrections. A randomly assigned senior reviewer corrected or rejected submissions
+    and could add references, with two authors initially reviewing and five outstanding annotators joining them
+    after one month. Annotators revised rejected submissions and could challenge review decisions through discussion.
+  results: The best release system was an ensemble of three Seq2Edit and three Seq2Seq models. Human submissions
+    scored 72.12 F0.5 on average against the final references, and the best annotator scored 82.34.
+  limitations: Annotators tended to submit only one correction despite being allowed to provide alternatives, and
+    about 1% of sentences contain context-dependent missing-component tags that the tested models could not handle.
+  sources:
+  - https://arxiv.org/abs/2204.10994
+  - https://github.com/HillZhang1999/MuCGEC
+  extracted: '2026-12-23'
+signals:
+  citations: 141
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 570
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_faea33e0d7]
   extracted: '2026-12-23'

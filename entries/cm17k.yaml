@@ -25,6 +25,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 17,035 problems (8:1:1 split; 1,704 test)
+card:
+  task: Generate an equation or system of equations for a Chinese math word problem and calculate its answer.
+  items_built: The authors collected problems from zxxk.com and jyeoo.com and labeled them with structured equations
+    and answers following Math23K. They split the data into training, validation and test sets in an 8:1:1 ratio,
+    with 1,704 problems in the test file.
+  example: Today there are chickens and rabbits in the same cage, with a total of 26 heads and 82 feet. How many
+    chickens and rabbits are there?
+  scoring: The calculated value of the predicted equation tree is compared with the reference answer, and the prediction
+    is counted as correct when the values are equal. Answer accuracy is the percentage of test problems answered
+    correctly.
+  judge: Automatic comparison with the reference answer assigns correctness.
+  scale: Correct or incorrect per problem; test-set answer accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means more problems have the correct numerical answer; a predicted equation can
+    differ from the reference equation and still count as correct.
+  annotation_process: Predicted equations are evaluated and their answers are compared automatically with the answer
+    key.
+  results: NS-Solver + BERT achieved the highest reported CM17K answer accuracy, 60.68%, compared with 55.0% for
+    BERT + Tree Decoder.
+  limitations: The authors note that accuracy decreases as equation trees grow larger and that semantic understanding
+    and symbolic reasoning still need improvement for more complex problems.
+  sources:
+  - https://aclanthology.org/2021.acl-long.456/
+  - https://github.com/QinJinghui/NS-Solver
+  extracted: '2026-12-23'
+signals:
+  citations: 74
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 19
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2a4cbf1637]
   extracted: 2026-12-23

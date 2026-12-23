@@ -25,6 +25,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 739 question-answer pairs (451 English, 288 science)
+card:
+  task: Answer a textbook exercise question using the accompanying chapter as context.
+  items_built: The authors extracted 451 English questions and 288 Science questions from 35 English and 48 Science
+    chapters, removing images, captions and tables from the chapter text. They matched public online answers by
+    chapter index and question number, manually checked the mappings for accuracy and appropriateness, and categorized
+    questions as Factoid, Inferential or Other.
+  example: What did Patrick think his cat was playing with? What was it really?
+  scoring: Generated answers are compared automatically with reference answers using F1, ROUGE-L, BERTScore-f1 and
+    cosine similarity between SentenceTransformer sentence embeddings. Faithfulness is calculated as the proportion
+    of generated-answer tokens that also occur in the supplied chapter context, with results reported separately
+    for English and Science.
+  judge: Automatic metrics assign the scores, including SentenceTransformer embeddings for semantic similarity.
+  scale: F1, ROUGE-L, BERTScore-f1, SemanticSim and Faithfulness, reported separately by subject.
+  validation: ''
+  score_meaning: Higher scores indicate greater overlap or similarity with the reference answer, or greater token
+    overlap with the chapter for Faithfulness. A Faithfulness score of 0.85 means that 85% of the generated answer's
+    tokens occur in the supplied context.
+  annotation_process: Generated outputs are compared automatically with the reference answers and, for Faithfulness,
+    with the chapter text.
+  results: Llama-4-Scout-17B with meta one-shot prompting led on F1, scoring 0.46 for English and 0.47 for Science.
+    Its corresponding BERTScore-f1, ROUGE-L, SemanticSim and Faithfulness scores were 0.86, 0.40, 0.86 and 0.85
+    for English, and 0.88, 0.41, 0.88 and 0.87 for Science.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2511.10002
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bf011534e4, r_449dc745c2]
   extracted: 2026-12-23

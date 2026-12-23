@@ -48,6 +48,49 @@ facets:
   - text
   - image
   size: 100 problem pairs (220 clean and 230 photographed scoring units)
+card:
+  task: Solve the visible printed homework problem and all its visible sub-questions from a digital image or a student
+    photograph.
+  items_built: The authors matched 1.072 million mobile homework queries against a bank of 1.0 million questions,
+    producing 482 candidate pairs and retaining 245 after manual review. Two STEM graduate annotators independently
+    transcribed photographs without seeing the digital versions and checked premise completeness, retaining 168
+    candidates before the final selection of 100 de-identified pairs.
+  example: ''
+  scoring: The grader checks objective answers for equivalence to image-specific references and subjective proofs
+    or derivations against expert rubrics, then reports the percentage of problem groups with every unit correct
+    and the percentage of individual units correct. Clean and photographed inputs are scored separately, with their
+    accuracy difference reported as the clean-wild gap and photographed-image accuracy divided by clean-image accuracy
+    reported as retention.
+  judge: GPT-5.4 assigns scores at temperature 0.
+  scale: Binary pass/fail per scoring unit and problem group; problem-level accuracy, unit-level accuracy and retention
+    in percentages, and clean-wild gap in percentage points.
+  validation: The judge agreed with human grading on 99.3% of 6,000 outputs across 15 models, two image conditions
+    and two inference regimes, compared with 75.8% when references were shared across image conditions. Blind annotators
+    achieved Cohen's κ = 0.98 on sub-question solvability and visual artifact labels.
+  score_meaning: A problem passes only when every scoring unit passes and the response contains no refusal; empty,
+    truncated and refusal outputs count as incorrect. Higher accuracy means more correct solutions, higher retention
+    means more clean-image performance is preserved on photographs, and a smaller gap can reflect either better
+    photograph performance or worse clean-image performance.
+  annotation_process: Experts independently annotated each image's visible printed content, producing references
+    or step-wise rubrics for 220 clean-image and 230 photograph scoring units. Each model was evaluated in one deterministic
+    run per image condition and inference regime, and a deterministic validator checked the grader's unit identifiers
+    and aggregate verdicts.
+  results: Qwen3.8-Max achieved the highest photograph accuracy, 69.0%, with extended reasoning of up to 96K tokens;
+    Qwen3.5-397B-A17B led standard inference at 63.0%. Humans judged all retained photographs solvable in blind
+    assessment, which checked recovery of the premises rather than human solution accuracy.
+  limitations: Separate image-specific references do not ensure equal reasoning difficulty or identical sub-question
+    coverage, so paired performance differences do not isolate visual degradation from edition and framing differences.
+  sources:
+  - https://arxiv.org/abs/2612.13392
+  - https://github.com/AllSpark-Research/HIW-100
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 1476
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_52b70b412f

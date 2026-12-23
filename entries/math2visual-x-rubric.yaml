@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 4 criteria with 5 levels each; evaluated on 100 prompts (400 images)
+card:
+  task: Generate a visual for a lower-primary mathematics prompt involving arithmetic, pattern recognition, object
+    counting or attribute comparison.
+  items_built: The evaluation used 100 prompts across four problem categories to produce 400 images from four systems.
+    The rubric adapted four criteria from Math2Visual, added discrete rating levels, and drew on lower-primary mathematics
+    question papers to identify common visual patterns and structures.
+  example: Generate an image of ten apples and take "Count the items." as the title.
+  scoring: Raters assess accuracy and completeness against the intended prompt meaning, and clarity and cognitive
+    load from the image itself. Scores are aggregated into per-model averages for each criterion and an overall
+    average.
+  judge: Primary school teachers and trainee teachers assign the scores.
+  scale: Four criterion scores from 1 (Very Poor) to 5 (Excellent); per-model criterion means and an overall mean.
+  validation: Ordinal Krippendorff's alpha was 0.7457 overall, and mean prompt-wise Kendall's W was 0.8878 across
+    100 prompts.
+  score_meaning: Higher scores mean more mathematically correct, complete, understandable and focused visuals, with
+    higher cognitive-load scores indicating less clutter rather than greater load. A score of 1 indicates absent
+    or wrong mathematics, nearly all essential content missing, an incomprehensible image or overwhelming clutter;
+    3 indicates a substantive error, missing key element, confusing layout or distracting details; 4 permits minor
+    flaws; and 5 requires exact mathematics, all essential content, immediate clarity or only necessary visual elements.
+  annotation_process: All raters evaluated the images corresponding to the same 100 prompts. They used the five-level
+    rubric to rate each image on all four criteria.
+  results: Math2Visual-X achieved the highest overall mean, 4.82 out of 5, with accuracy 4.82, completeness 4.79,
+    clarity 4.82 and cognitive load 4.87.
+  limitations: The authors identify the evaluation scale and reliance on repeated LLM calls as limitations affecting
+    generalizability, latency and deployment cost.
+  sources:
+  - https://arxiv.org/abs/2609.22647
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_905e6ccfef]
   extracted: '2026-12-23'

@@ -41,6 +41,43 @@ facets:
   modality:
   - text
   size: 1,265 essays (425 train, 840 test)
+card:
+  task: Assign an Arabic essay written for a prompt unseen in training either an overall writing-quality score or
+    separate scores for seven writing traits.
+  items_built: Native Arabic-speaking high school and first-year university students wrote 1,265 essays under test-like
+    conditions. Training uses 425 essays from prompts 1 and 2, while testing uses the remaining 840 essays from
+    prompts 9 and 10, covering explanatory and persuasive writing.
+  example: ''
+  scoring: System predictions are compared automatically with human reference scores using quadratic weighted kappa
+    (QWK), with MSE and RMSE also reported. Task A averages holistic QWK across test prompts; Task B averages each
+    trait's QWK across test prompts and ranks systems by the mean across all seven traits.
+  judge: The reference scores come from native Arabic language specialists experienced in teaching and assessing
+    Arabic writing.
+  scale: Integer scores of 0-2 for relevance, 0-5 for each other trait, and 0-32 overall; final ranking by average
+    QWK.
+  validation: Human inter-annotator QWK, averaged across traits within each prompt, was 0.692 for prompt 1, 0.640
+    for prompt 2, 0.525 for prompt 9, and 0.676 for prompt 10.
+  score_meaning: Higher rubric scores indicate better writing, and the holistic score is the sum of the seven trait
+    scores; zero applies to completely memorized or prompt-copied responses, unattempted tasks, or irrelevant content.
+    Higher QWK means closer agreement with human scores, while lower MSE and RMSE mean smaller prediction errors.
+  annotation_process: Two main annotators scored the essays, with a third resolving disagreements. All received
+    training on consistent use of a rubric adapted from Qatar University's Core Academic Skills Test.
+  results: Taibah's GPT-4o-based system led both tasks, achieving 0.751 QWK for holistic scoring and 0.652 average
+    QWK for trait scoring. The shared-task baseline achieved 0.639 and 0.472, respectively.
+  limitations: The authors identify limited dataset size and diversity, a test set larger than the training set
+    because of annotation constraints, and few participating teams as limitations on generalizability and the range
+    of approaches evaluated.
+  sources:
+  - https://aclanthology.org/2025.arabicnlp-sharedtasks.134/
+  - https://sites.google.com/view/taqeem-2025
+  extracted: '2026-12-23'
+signals:
+  citations: 14
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8b128b0b3f

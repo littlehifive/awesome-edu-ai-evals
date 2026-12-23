@@ -37,6 +37,40 @@ facets:
   modality:
   - text
   size: 4 rated dimensions plus a composite; 20-item pilot (baseline and curated outputs, with ratings)
+card:
+  task: Generate an explanation of a given AI or machine-learning concept for educational use.
+  items_built: The pilot used structured role prompts to generate 20 educational items covering fundamental, advanced,
+    applied, and socio-technical AI and machine-learning concepts. A domain expert revised flagged outputs, and
+    the raw and curated versions were compared under blinded conditions.
+  example: ''
+  scoring: Raters assign scores for technical accuracy, pedagogical appropriateness, linguistic suitability, and
+    cultural and contextual relevance, then take their mean as composite quality. The README describes a separate
+    scoring scheme with five weighted dimensions on a 1 to 10 scale.
+  judge: Two raters scored each blinded case-condition unit in the pilot dataset.
+  scale: Four dimensions scored from 1 to 5; composite quality is their mean.
+  validation: The two raters assigned identical scores to all 40 case-condition units on all four dimensions, yielding
+    ICC point estimates of 1.000 and zero residual mean square. This agreement is reported descriptively, without
+    confidence intervals or F-based significance tests.
+  score_meaning: Higher scores indicate better educational content on the rated dimensions.
+  annotation_process: The 20 items were evaluated in two conditions, DIINA-refined and baseline, producing 40 blinded
+    case-condition units. Each unit received ratings from two raters, producing 80 rating records with no missing
+    values.
+  results: Under the README's separate weighted 1 to 10 scoring scheme, DIINA human-curated content scored 8.82
+    ± 0.71 compared with 5.94 ± 1.31 for raw AI-generated content across 20 items.
+  limitations: The dataset documentation cautions that perfect agreement may reflect calibration, shared anchors,
+    or pilot data-generation procedures rather than independent rating variation, and requires independent replication
+    before generalizing the findings.
+  sources:
+  - https://github.com/pegi1727/DIINA-Human-in-the-Loop-Evaluation-of-Trustworthy-AI-Generated-Educational-Content
+  - https://github.com/Pegi1727/DIINA-Human-in-the-Loop-Evaluation-of-Trustworthy-AI-Generated-Educational-Content
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1065d578a5

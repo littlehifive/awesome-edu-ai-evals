@@ -29,6 +29,44 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 480 public answers to 20 questions (full study 32,534 answers to 328 questions)
+card:
+  task: Assign an integer mark to a student's typed English essay or handwritten Maths response using the supplied
+    question and mark scheme.
+  items_built: Students wrote answers to Medly's own GCSE mock examinations, whose questions mimic official GCSE
+    papers. The public subset contains 480 answers across 20 questions, split equally between typed English essays
+    and handwritten Maths responses and sampled to cover the full range of marks.
+  example: '"Find the highest common factor (HCF) of 84 and 126." The student''s handwritten work uses trial division
+    and factor trees and circles 42; both examiners awarded 2/2.'
+  scoring: Quadratic Weighted Kappa (QWK) is calculated between the model's marks and each examiner's marks for
+    each question, averaged across questions with weights equal to their maximum marks, then averaged across the
+    two examiners. Essay marking bias is the mean difference between the model mark and the two-examiner mean, divided
+    by the maximum mark.
+  judge: The reference marks come from two qualified examiners.
+  scale: Integer marks up to each question's maximum; maximum-mark-weighted QWK and signed essay marking bias.
+  validation: In the full study, examiner-examiner QWK was 0.65 for English and 0.84 for Maths. Agreement scores
+    and model-minus-human agreement differences received 95% confidence intervals from 2,000 bootstrap resamples
+    clustered by question.
+  score_meaning: Higher QWK means closer agreement, with 0 indicating chance agreement and 1 identical marks; 0.61-0.80
+    is classified as substantial agreement and 0.81-1.00 as almost perfect agreement. Positive essay bias means
+    lenient marking, negative bias means harsh marking, and zero means no average offset from the examiner mean.
+  annotation_process: Each student answer was independently marked by two examiners. English reference marks include
+    separate content and organisation (AO5) and technical accuracy (AO6) scores.
+  results: In the full study, GPT-5.5 led English with mean examiner agreement of 0.75 QWK, compared with 0.65 between
+    examiners. Gemini 3.5 Flash led Maths with 0.86 QWK, compared with 0.84 between examiners.
+  limitations: The authors note that the questions imitate rather than reproduce official GCSE papers, models were
+    tested only at minimum reasoning effort, and two examiners cannot establish agreement with the broader examiner
+    population.
+  sources:
+  - https://arxiv.org/abs/2606.24973
+  - https://github.com/medlyai/medly-marking-benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8b36569939]
   extracted: 2026-12-23

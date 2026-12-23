@@ -47,6 +47,45 @@ facets:
   modality:
   - text
   size: 83,058 sentences (66,673 train, 8,478 development, 7,907 test)
+card:
+  task: Correct grammatical and spelling errors in a Czech sentence and make the corrected text fluent.
+  items_built: The corpus extends AKCES-GEC with essays from SKRIPT 2012, ROMi and MERLIN, plus discussions from
+    the Czech Facebook Dataset and novinky.cz. It contains 66,673 training sentences, 8,478 development sentences
+    and 7,907 test sentences, with all development and test corrections annotated anew under unified instructions.
+  example: ''
+  scoring: The MaxMatch scorer finds the phrasal alignment between the input and model correction that gives the
+    greatest overlap with the gold edits, then calculates precision, recall and F₀.₅. Scores are calculated over
+    the whole corpus and separately for each domain.
+  judge: The automatic MaxMatch (M²) scorer compares model edits with expert reference corrections.
+  scale: Corpus-level M²₀.₅, reported on a 0-100 scale.
+  validation: In second-pass proofreading, annotators judged an average of 82.96% of corrected sentences correct,
+    with a standard deviation of 12.12 percentage points. A separate comparison with human ratings of five systems
+    identified M²₀.₅ and ERRANT₀.₅ as the metrics most correlated with human judgements.
+  score_meaning: Higher scores mean better agreement with reference edits, with precision weighted more heavily
+    than recall. Leaving every sentence unchanged receives zero, and the metric cannot give negative scores for
+    harmful changes.
+  annotation_process: Five in-house expert annotators, all senior humanities undergraduates regularly employed on
+    annotation projects, corrected sentences with the full document as context and removed documents that were too
+    incomprehensible or contained private information. Each test sentence received two annotations; half the development
+    sentences received two and half received one, while training sentences had one annotation each. Corrections
+    were entered in a text editor and automatically converted into categorized edits using a Czech adaptation of
+    ERRANT.
+  results: GECCC finetuned was the best system, scoring 72.96 M²₀.₅ and a mean human rating of 8.74 out of 10. Human
+    reference corrections received a mean rating of 9.57.
+  limitations: The authors note that M² cannot reveal when a system performs worse than leaving the input unchanged,
+    because it assigns zero to unchanged text and does not allow negative scores.
+  sources:
+  - https://arxiv.org/abs/2201.05590
+  - https://github.com/ufal/errant_czech
+  - http://hdl.handle.net/11234/1-4639
+  extracted: '2026-12-23'
+signals:
+  citations: 52
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_297e8a600b

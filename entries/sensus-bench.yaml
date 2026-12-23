@@ -28,6 +28,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 76 evaluation cases (plus 1,015 synthetic training conversations)
+card:
+  task: Write one tutor reply to a grade 4 or 5 fraction or decimal question accompanied by a learner's work and
+    explanation.
+  items_built: The 76 evaluation cases are synthetic and contain no individual student records; none of their questions
+    appears in the training data. Each case includes a Common Core standard code, a checklist, critical errors and
+    a reference reply.
+  example: ''
+  scoring: Two model graders mark each reply against its case-specific checklist, and the recorded grades are used
+    to compute a mean score and the number of cases passing all checklist lines.
+  judge: The graders are claude-opus-5-5 and gpt-6.1-sol, with the latter using medium reasoning effort.
+  scale: Checklist marks per reply; overall mean score and count of cases meeting all checklist lines.
+  validation: ''
+  score_meaning: A pass means every checklist line is met. The checklist rewards replies that credit correct reasoning,
+    identify the likely mistake, briefly explain the idea and end with a question the learner can answer.
+  annotation_process: The evaluation script generates one reply per case, then the grading script sends the replies
+    to both model graders. The released reply records contain LLM grader marks only.
+  results: Lorm's fine-tuned Qwen3.8-27B achieved the highest reported mean score, 0.838, and passed all checklist
+    lines on 24 of 76 cases. Untuned Qwen3.8-27B scored 0.290, while the highest-scoring general-purpose model tested
+    scored 0.525.
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/Lorm-Labs/sensus-bench-v1
+  - https://github.com/lorm-labs/sensus-bench-1.0
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 377
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0175f4a053]
   extracted: 2026-12-23

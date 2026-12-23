@@ -41,6 +41,52 @@ facets:
   - text
   - image
   size: 321 queries, 6,921 resources, 741 reference storyboards (plus 992 unvalidated silver queries)
+card:
+  task: Retrieve a compact set of textbook resources for a learner's question and arrange the resources into an
+    ordered teaching plan with pedagogical roles, supporting resource identifiers and segment durations that meet
+    a target time budget.
+  items_built: An LLM generated learner questions from textbook concepts and context across seven educational intents,
+    with three phrasings per information need, and proposed alternative explanation sets from resource summaries
+    and metadata; all generated questions were manually reviewed for grammar, educational relevance and intent.
+    The release also includes 992 silver queries without human validation and 741 reference storyboards containing
+    3,369 segments, with separate human-validation stages for explanation sets and storyboards.
+  example: Do plants get food from the soil?
+  scoring: Automatic scoring compares retrieved resource identifiers with each acceptable gold set and retains the
+    highest F1, reported across 321 queries; Core Concept Coverage measures coverage of concepts shared by at least
+    80% of gold sets over 220 eligible queries. Storyboards are compared with the best-matching reference for role
+    composition and order, while grounding and timing metrics check resource use and compliance with the target
+    duration.
+  judge: Automatic metrics compare outputs with validated resource sets, concept annotations and reference storyboards.
+  scale: F1, concept coverage, role-sequence similarity and grounding scores range from 0 to 1; budget adherence
+    is the percentage of plans meeting the time budget.
+  validation: Explanation-set validation had 94% raw agreement on query-category correctness. Across 219 sampled
+    storyboards, Krippendorff's alpha was 0.70 for groundedness, 0.71 for faithfulness/non-contradiction, 0.64 for
+    on-screen fidelity, 0.21 for narrative coherence and 0.29 for visual-generation readiness; groundedness and
+    readiness had 91% and 94% raw agreement, respectively.
+  score_meaning: Higher scores indicate closer recovery of an accepted resource set, greater concept coverage, closer
+    reference-role matching, better grounding or better timing compliance. GoldSet F1 of 1 means an exact match
+    to at least one accepted resource set, while high concept coverage with lower F1 means the selected resources
+    cover the required concepts but differ from the accepted resources.
+  annotation_process: An automatic filter first removed malformed explanation sets and references to nonexistent
+    resource identifiers. Four annotators reviewed a stratified sample, with two independently judging each set
+    on completeness, relevance, non-redundancy, query naturalness, intent correctness and grade suitability; roughly
+    one in five proposals was rejected. The same four annotators rated 219 sampled storyboards, with two ratings
+    per storyboard on six dimensions using a 0-2 ordinal scale.
+  results: The FixedContract storyboard baseline achieved role-set F1 of 0.713 and enforced grounding and timing
+    by construction. FreeForm achieved grounding faithfulness of 0.595 and met the time budget for 13.9% of plans.
+  limitations: Reference-matching scores carry uncertainty because annotators agreed less on narrative coherence
+    and visual-generation readiness than on grounding and resource fidelity.
+  sources:
+  - https://arxiv.org/abs/2611.00802
+  - https://github.com/data-iitd/eduexplain
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8094a06745

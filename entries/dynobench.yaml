@@ -26,6 +26,29 @@ facets:
   rated_responses: false
   modality: [text]
   size: 12,820 responses from two courses
+card:
+  task: Assign a grade to an open-ended student answer to a university course question.
+  items_built: DynoBench contains 12,820 human-graded student responses from two university courses.
+  example: ''
+  scoring: Model-assigned grades are compared with human grades using mean absolute error (MAE).
+  judge: Human grades provide the reference scores.
+  scale: Mean absolute error against human grades.
+  validation: ''
+  score_meaning: Lower MAE means model-assigned grades are closer to human grades on average.
+  annotation_process: ''
+  results: DynoGrader reduces MAE by 5.2% relative to the strongest LLM-evaluator baseline (p < 0.001), recovering
+    90% of the gain from fully expert-annotated approaches.
+  limitations: ''
+  sources:
+  - https://doi.org/10.48448/8p1h-qf35
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_13802dbc1f]
   extracted: 2026-12-23

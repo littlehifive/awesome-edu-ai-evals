@@ -31,6 +31,48 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 4,456 prompt-image pairs
+card:
+  task: Generate an image that explains the educational or scientific content in a prompt, using the requested visual
+    format and educational level.
+  items_built: OpenAI-o3 generated 56,000 prompts from knowledge keywords, and automated and human filtering reduced
+    the associated images to 20,000 candidates before selection of 4,456 benchmark pairs. Domain experts checked
+    the prompts, reference images and OpenAI-o3-extracted knowledge graphs; the supplementary description specifies
+    that benchmark graphs use real reference images.
+  example: Create a diagram explaining the difference between rational and irrational numbers, including examples
+    and visual representations.
+  scoring: Knowledge fidelity is one minus the normalized graph edit distance between the reference knowledge graph
+    and the graph grounded in the generated image; this is multiplied by a readability score based on image segment
+    counts. The leaderboard reports the average MMMG-Score across the six educational stages.
+  judge: OpenAI-o3 with high reasoning effort judges knowledge fidelity, and SAM2.1 segmentation supplies the readability
+    measurement.
+  scale: Per-image MMMG-Score from 0 to 1; reported averages are multiplied by 100.
+  validation: MMMG-Score had Pearson correlation r = 0.876 with more than 1,200 expert ratings, compared with 0.701
+    for WISE, -0.774 for FID and 0.215 for AES-2.5. On reference images, knowledge-graph recovery exceeded 0.92
+    structural fidelity and 0.91 unified entity-and-dependency accuracy across educational stages.
+  score_meaning: Higher scores mean that more of the target entities and dependencies are correctly shown while
+    the image remains readable; the product penalizes weakness in either component. The authors classify scores
+    of 0.5 or below as low-scoring failure cases.
+  annotation_process: For each generated image, OpenAI-o3 gives a yes/no judgment and a short justification for
+    every reference entity and dependency. For the human validation study, experts used an HTML interface to rate
+    anonymized, shuffled outputs from ten generation models on clarity, correctness, accuracy and faithfulness,
+    each from 0 to 10 under standardized guidelines.
+  results: At release, GPT-4o led with an average MMMG-Score of 50.20 out of 100, followed by FLUX-Reason (R1) at
+    34.45.
+  limitations: The authors identify unreliable grounding when OpenAI-o3 must verify dozens of entities and relationships,
+    and the difficulty of collecting high-quality knowledge images from fragmented textbook sources.
+  sources:
+  - https://arxiv.org/abs/2506.10963
+  - https://huggingface.co/datasets/MMMGBench/MMMG
+  - https://github.com/MMMGBench/MMMG
+  - https://mmmgbench.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 30
+  citations_source: OpenAlex
+  hf_downloads: 126
+  github_stars: 27
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d0a9b184a9]
   extracted: 2026-12-23

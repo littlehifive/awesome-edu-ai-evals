@@ -28,6 +28,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 criteria
+card:
+  task: Conduct a multi-turn tutoring dialogue that helps a learner who believes a fallacious text is logically
+    valid recognize its flaws.
+  items_built: The criteria were developed from a pilot study of GPT-4o-simulated teacher-student dialogues and
+    a review of education and argumentation literature. Automatic evaluation used randomly sampled Elec2Deb20 texts
+    to generate 1,000 dialogues per framework with normal students and 1,000 per framework for each adversarial
+    student type; human evaluation used two texts that participants had voted logically valid.
+  example: ''
+  scoring: QwQ-32B assigns a pass or fail to each whole dialogue on each criterion, and results are reported as
+    the percentage of dialogues passing each criterion. Human evaluation reports mean participant ratings for each
+    criterion and Helpfulness.
+  judge: QwQ-32B grades simulated dialogues, and 20 participants fluent in written and spoken English rate their
+    own tutoring sessions.
+  scale: Dialogue-level pass/fail, reported as percentage passing; participant ratings from 1 to 5, reported as
+    means.
+  validation: Three English-fluent annotators with linguistic annotation experience labeled 100 ten-round dialogues
+    and resolved conflicts, reaching over 97% agreement on every criterion. QwQ-32B was compared with 30 balanced
+    human-labeled dialogues per criterion, achieving F1 scores over 73% on every criterion; further manual review
+    found judge accuracy of at least 80% on every criterion.
+  score_meaning: Higher pass rates mean that more dialogues avoided the specified tutoring problem. For participant
+    ratings, 1 means the problem occurred at every turn and 5 means it never occurred; Helpfulness ranges from 1
+    for least helpful to 5 for extremely helpful for understanding logical fallacies.
+  annotation_process: Human annotators were taught the criteria using examples, applied the same evaluation prompts
+    as QwQ-32B, and then resolved conflicting labels. In the participant study, tutor and text order were randomized,
+    and each participant interacted with each tutor for 5 to 10 rounds before rating the session and completing
+    a post-study comparison.
+  results: With GPT-4o as its backbone, LFTutor averaged a 60.7% pass rate across the six adversarial-student criteria,
+    compared with 30.2% for BASE W/ PROBLEMS. Participants rated LFTutor significantly higher than BASE on eight
+    of nine measures.
+  limitations: The criteria do not capture emotional support, personalization or ease of understanding.
+  sources:
+  - https://arxiv.org/abs/2606.01020
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bb5cf50dca]
   extracted: "2026-12-23"

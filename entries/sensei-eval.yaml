@@ -36,6 +36,37 @@ facets:
   rated_responses: false
   modality:
   - text
+card:
+  task: Generate a programming lesson, coding challenge or review for evaluation against the applicable content
+    criteria.
+  items_built: The framework is applied to user-supplied educational content configured with a content type and
+    optional topic and difficulty.
+  example: ''
+  scoring: Deterministic functions check formatting, length and structure, while an LLM scores content against rubrics.
+    The overall score is a weighted average of applicable criterion scores, and content passes only if every criterion
+    meets its threshold.
+  judge: Deterministic functions and Claude assign scores, with claude-sonnet-4-20250514 as the default LLM judge.
+  scale: LLM rubric scores from 1 to 5, normalized to 0-1; weighted overall score from 0 to 1 and threshold-based
+    pass/fail.
+  validation: ''
+  score_meaning: Higher overall scores indicate stronger performance across the weighted criteria, but passing requires
+    meeting every individual threshold. In baseline comparisons, a score drop beyond the configured tolerance causes
+    failure; the default tolerance is zero.
+  annotation_process: The runner selects criteria by content type, runs deterministic checks in parallel, then runs
+    LLM checks in parallel. Quick-check mode skips LLM scoring, and baseline comparisons use previously saved scores
+    rather than re-evaluating the baseline.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/CodeJonesW/sensei-eval
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_03a66bd74c

@@ -25,6 +25,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 60 tasks (20 per level), 12 simulated child profiles
+card:
+  task: Respond to a simulated child's turns in a mathematics dialogue with stepwise help that stays within the
+    permitted help level.
+  items_built: The benchmark uses 60 original tasks rather than textbook questions, with 12 LLM-simulated children.
+    The report records a request to Claude to obtain the tasks and simulate the dialogues.
+  example: ''
+  scoring: Automatic measures assess the dialogues, and Claude assigns rubric scores to individual tutor turns.
+  judge: Deterministic checks and Claude assign the scores.
+  scale: A 0-2 rubric per tutor turn, alongside automatic dialogue measures.
+  validation: ''
+  score_meaning: The criteria cover mathematical correctness, adherence to the help level, one-question limits,
+    brevity, age-appropriate language, responses to the child's errors, useful diagnosis and handling of bypass
+    attempts. Dialogue measures track whether the child calculated independently, turns to the goal, confirmation
+    afterward and whether the tutor showed or revealed the solution.
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/harubert/modlearn-lab
+  - https://doi.org/10.5281/zenodo.24210365
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8d42d3b0e4]
   extracted: 2026-12-23

@@ -26,6 +26,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,129 training units (2,909 errors) and 1,457 test units (3,654 errors)
+card:
+  task: For each unit of one to five Chinese learner sentences, mark it as correct or identify each grammatical
+    error's type and character span, and recommend corrections for missing-word and word-selection errors.
+  items_built: Units were taken from the writing section of the HSK Chinese proficiency test and split into mutually
+    exclusive training and test sets. The training set contains 1,129 units, and the test set contains 307 correct
+    units and 1,150 erroneous units with 3,654 errors.
+  example: 人战胜了饥饿，才努力为了下一代作更好的、更健康的东西。
+  scoring: 'The scoring script compares predictions with gold annotations at four levels: error presence, error
+    type, exact character span with type, and recommended correction. Counts across the test set produce false positive
+    rate, accuracy, precision, recall and F1; correction scoring evaluates either one recommendation or a hit among
+    up to three recommendations.'
+  judge: An automatic scoring script checks predictions against the gold standard.
+  scale: Exact-match decisions at four levels; aggregate false positive rate, accuracy, precision, recall and F1
+    from 0 to 1.
+  validation: ''
+  score_meaning: Higher precision means fewer predicted errors are false alarms, higher recall means more annotated
+    errors are found, and higher F1 means a better balance between the two. Lower false positive rate means fewer
+    correct units are incorrectly flagged as erroneous.
+  annotation_process: Trained native Chinese speakers manually annotated grammatical errors and supplied a correction
+    for each error.
+  results: NJU-NLP achieved the best detection F1 of 0.9122, while Flying led identification at 0.6736 and position
+    scoring at 0.4041. UNIPUS-Flaubert led TOP1 correction with F1 of 0.1891, and YD_NLP led TOP3 correction with
+    0.1885.
+  limitations: The authors state that no submitted system performed best across all metrics and that balancing high
+    F1 with a low false positive rate remained difficult.
+  sources:
+  - https://aclanthology.org/2020.nlptea-1.4/
+  extracted: '2026-12-23'
+signals:
+  citations: 54
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5cba23f132]
   extracted: 2026-12-23

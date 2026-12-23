@@ -40,6 +40,43 @@ facets:
   modality:
   - text
   size: 1,346 tasks (329 Education across 6 sub-domains); XpertBench-Gold evaluation subset of 245 tasks
+card:
+  task: Produce the requested educational plan, teaching or tutoring response, research text, consultation, or assessment
+    report while meeting the scenario's content and output requirements.
+  items_built: Researchers and practitioners wrote 329 Education tasks from their professional work, supplying a
+    scenario, background materials, output requirements and a reference answer, with no more than three prompts
+    per contributor. An internal domain-expert panel selected tasks for difficulty, workplace relevance and objectively
+    verifiable success criteria.
+  example: ''
+  scoring: The judge assigns a binary score to each task-specific rubric checkpoint, using an expert-scored GPT-5
+    response as a calibration example. Each task's score is the sum of satisfied checkpoint weights divided by the
+    sum of all checkpoint weights, reported as a percentage.
+  judge: Gemini 2.5 Pro assigns the automated scores.
+  scale: Checkpoint scores of 0 or 1, with weights from 1 to 10; normalized weighted task scores expressed as percentages.
+  validation: ShotJudge achieved 52.0% Consistency minus Discordance Rate against human experts, calculated as the
+    probability of agreement minus the probability of disagreement.
+  score_meaning: A checkpoint receives 1 when its requirement is satisfied and 0 otherwise; checkpoints are classified
+    as Essential, Important or Optional. Higher scores mean more of the weighted requirements are met, so a task
+    score of 60% means the response satisfies 60% of the available checkpoint weight.
+  annotation_process: Experts passed a domain examination and a trial annotation reviewed by at least one senior
+    domain annotator. Claude Opus 4.1 or Gemini 2.5 Pro drafted rubrics, which experts refined and another domain
+    expert reviewed through revision cycles; senior experts also spot-checked approximately 30% of tasks. A primary
+    expert cohort blindly scored GPT-5 responses checkpoint by checkpoint with written rationales, and a secondary
+    senior-expert cohort cross-checked those annotations before they were used as one-shot grading examples.
+  results: GPT-5.4-high led the Education evaluation with 59.29% on the XpertBench-Gold subset.
+  limitations: The authors state that the extensive expert labor required for calibration restricted the primary
+    evaluation to a stratified subset of 245 tasks.
+  sources:
+  - https://arxiv.org/abs/2604.02368
+  - https://xpert.bytedance.com/leaderboard?id=ExpertLevelTask
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_121648d268

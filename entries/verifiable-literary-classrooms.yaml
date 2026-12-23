@@ -40,6 +40,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 18 English task specifications (6 works x 3 task types) under 4 prompt conditions with persona-simulated classroom phrasings, 6 Chinese probe tasks, 40 adversarial verifier-validation cases; 2,160 generations in the conference study
+card:
+  task: Produce a classroom-facing literary response to a quotation-retrieval, attribution or grounded mini-lesson
+    task, using real quotations with correct speakers and textual locations.
+  items_built: The build scripts generate 18 task specifications covering six frozen public-domain source texts
+    and three task types, with an additional Chinese probe on classical texts. The package includes task-validation
+    scripts and 40 adversarial cases for checking the verifier.
+  example: ''
+  scoring: A deterministic verifier checks quotations, attribution and textual grounding against frozen source texts.
+    The reported strict quotation/source correctness is the percentage of formal generations that pass these checks,
+    grouped by prompting condition.
+  judge: A deterministic corpus-anchored verifier assigns the scores.
+  scale: Pass or fail per generation; percentage passing strict quotation/source correctness.
+  validation: ''
+  score_meaning: A passing response meets the strict checks for quotation fidelity, attribution and textual grounding;
+    a higher percentage means more responses meet all these requirements. The score measures the verifiable evidence
+    layer, not the quality of literary interpretation.
+  annotation_process: Outputs are checked automatically against frozen source texts.
+  results: Across three LLMs and 2,160 formal generations, strict correctness was highest with lightweight grounding
+    at 43.1%, followed by the full grounded template at 41.5%, generic structure at 34.8% and improvised prompting
+    at 30.9%.
+  limitations: The benchmark does not score literary interpretation and isolates quotation fidelity, attribution
+    and textual grounding.
+  sources:
+  - https://github.com/fanwei110/verifiable-literary-classrooms
+  - https://doi.org/10.5281/zenodo.22137805
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_842fcfe742, r_3f5d2b34e7]
   extracted: '2026-12-23'

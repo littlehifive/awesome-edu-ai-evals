@@ -27,6 +27,40 @@ facets:
   rated_responses: true
   modality: [text]
   size: 100 questions
+card:
+  task: Write a step-by-step solution to a Nepal Grade 10 mathematics exercise question.
+  items_built: 'The project constructed the test set from the official Nepal Grade 10 Mathematics textbook using
+    stratified sampling across difficulty, question type and visual dependency. The released file contains 100 questions:
+    46 conceptual, 29 computational and 25 proof questions, with no reference answers or items marked as requiring
+    visuals.'
+  example: ''
+  scoring: The Experiment 1 code computes BLEU, ROUGE-L and BERTScore against the question text rather than a reference
+    solution, and assigns Step Correctness through a regex and response-length heuristic. A smaller human evaluation
+    uses teacher rubric scores, student ratings and GPT-4o rubric scores.
+  judge: Automatic metrics and a rule-based heuristic score the main experiments; teachers, students and GPT-4o
+    score the smaller evaluation.
+  scale: Teachers and GPT-4o use a 0-3 rubric; students rate clarity, curriculum alignment and exam usefulness from
+    1 to 5.
+  validation: ''
+  score_meaning: The text-comparison metrics measure similarity to the question, not agreement with a correct solution.
+    Step Correctness is a structural heuristic rather than a verified measure of mathematical accuracy.
+  annotation_process: 'The README describes 18 response pairs on 9 questions for human evaluation. The released
+    scores contain 234 rating records: 104 teacher ratings and 130 student ratings.'
+  results: The README overview names Claude Opus with Static RAG as best on Step Correctness at 0.958. Its Experiment
+    1 tables instead report 0.9600 for Claude Opus without RAG and 0.9500 with Static RAG, using 20 questions per
+    configuration.
+  limitations: ''
+  sources:
+  - https://github.com/kharel01/ai_mathematics_tutor-rag-
+  - https://github.com/Kharel01/AI_Mathematics_Tutor-RAG-
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_396e897627]
   extracted: 2026-12-23

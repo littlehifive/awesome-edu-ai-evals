@@ -47,6 +47,45 @@ facets:
   modality:
   - text
   size: 18,830 sentences (6,086 from REALEC)
+card:
+  task: Identify error spans in an English learner sentence and label each with one of five types of Russian first-language
+    interference.
+  items_built: The source subset contains 6,086 sentences from REALEC essays written for IELTS-like graph-description
+    and opinion tasks, with annotated error spans and corrections. The authors expanded it using PPO-trained DistilGPT2,
+    rule-based error injection, GECToR-style word replacement and Claude 2 prompting; they manually checked 50 PPO
+    outputs per error type and excluded PPO generations for two unreliable categories.
+  example: '"The distance can be overcame by the train."'
+  scoring: Predicted error spans and types are compared automatically with reference annotations on the 2,204-sentence
+    REALEC-L1 test set. Results are reported as F1 for each of the five error types and their arithmetic mean.
+  judge: Automatic comparison with the reference error-span and type annotations.
+  scale: Per-type F1 and mean F1 across five types, reported as percentages.
+  validation: Four Russian-speaking linguists with C1-C2 English reannotated 500 source sentences, with pairwise
+    Cohen's kappa ranging from 0.72 to 0.84. A linguistic expert also checked 40 Mistral annotations against both
+    the error span and interference type and accepted all 40.
+  score_meaning: Higher F1 means a better balance between detecting reference errors and avoiding incorrect detections.
+    The overall mean gives equal weight to each of the five interference types.
+  annotation_process: The source corpus supplied human-annotated error spans and corrections; for the reliability
+    check, four linguists studied the guidelines, calibrated on 100 sentences and then annotated independently.
+    Mistral annotated the 800 Claude 2-generated sentences, and six near-duplicates were removed. Rule-based injection
+    marked the inserted errors and their types automatically.
+  results: RoBERTa-base trained on the full RILEC dataset achieved the highest mean F1, 73.95%, compared with 55.66%
+    for the model trained only on REALEC-L1. Its highest category score was 96.55% for Transliteration.
+  limitations: The authors restrict their evaluation to Russian-speaking learners' IELTS-style English essays, do
+    not test cross-linguistic generalization, and note that rule-based generation limits the quality and diversity
+    of synthetic errors.
+  sources:
+  - https://arxiv.org/abs/2603.07366
+  - https://huggingface.co/datasets/Zlovoblachko/RILEC
+  - https://huggingface.co/datasets/Zlovoblachko/L1_true_errors
+  - https://github.com/harlamovads/RILEC
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 149
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3c2f59e87b

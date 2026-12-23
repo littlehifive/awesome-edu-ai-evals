@@ -41,6 +41,41 @@ facets:
   modality:
   - text
   size: 3 criteria on a 1-5 scale; expert-calibrated set of 320 essays (not released)
+card:
+  task: Generate revision feedback and multi-trait scores for a student essay.
+  items_built: An LLM parsed ASAP++ essays into genre-specific structural graphs, and Qwen-max generated graph-aided
+    reference feedback. For final evaluation, the authors sampled 320 essays, 40 from each of eight prompts, and
+    had three annotators with English teaching experience identify structural flaws and revise the reference feedback.
+  example: '"Should certain materials be removed from libraries?"'
+  scoring: An LLM judge rates each comment using the writing prompt, essay, correct structural graph and gold scores;
+    Overall Feedback Quality is the arithmetic mean of Structure-Aware Diagnosis and Structure-Grounded Actionability.
+    BERTScore measures similarity to the human-calibrated reference feedback, while Quadratic Weighted Kappa measures
+    agreement between predicted multi-trait scores and gold scores.
+  judge: An LLM judge assigns the feedback ratings.
+  scale: Feedback criteria use a 1-5 scale; Overall Feedback Quality averages diagnosis and actionability, with
+    BERTScore and Quadratic Weighted Kappa reported separately.
+  validation: The three annotators achieved Fleiss' kappa of 0.68 on structural flaw identification.
+  score_meaning: Higher ratings indicate more accurate identification of structural flaws, more specific and actionable
+    revision advice, and structural claims better supported by the essay and correct graph. Diagnosis and actionability
+    should be read alongside faithfulness because mismatched graphs can produce plausible but unsupported feedback.
+  annotation_process: All generated comments are judged with the same evaluation context, even when the generation
+    model did not receive that context. The expert annotators identified structural flaws and revised LLM-generated
+    feedback to create the evaluation references.
+  results: 'GRAFE achieved the highest feedback ratings: 3.771 for diagnosis, 3.679 for actionability, 3.725 for
+    Overall Feedback Quality and 3.714 for faithfulness. Two-stage Graph SFT achieved the highest average scoring
+    QWK, 0.694, compared with GRAFE''s 0.661.'
+  limitations: Applicability beyond the three English ASAP++ genres, including broader open-ended writing tasks
+    and multilingual contexts, remains unexplored.
+  sources:
+  - https://aclanthology.org/2026.emnlp-main.1055/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_61d219317d

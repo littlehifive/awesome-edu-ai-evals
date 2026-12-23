@@ -40,6 +40,40 @@ facets:
   modality:
   - text
   size: 3,936 items
+card:
+  task: Select all correct answer options for each Russian-language multiple-choice question on pedagogy and education.
+  items_built: Thirty-four invited experts, including university professors, school principals and teachers, 14
+    with PhDs, wrote original questions after training in item development, drawing primarily on the Russian Federation's
+    Professional Standards for teachers. Content supervisors, test-development specialists and project management
+    reviewed the items in three stages, required revisions to unsuitable items and checked all items for plagiarism.
+  example: '"The class is noisy during lessons with the teacher, some students are moving around the classroom chaotically.
+    The teacher stops the process and announces: ''I like the way Denis is behaving! And you are behaving incorrectly!''
+    What consequences can the teacher''s statement have?"'
+  scoring: Selected options are compared automatically with the answer key, with partially correct answers receiving
+    no credit. The reported accuracy is the percentage of questions answered correctly, also broken down by content
+    domain and Bloom's taxonomy level.
+  judge: An automatic scorer compares responses with the answer key.
+  scale: Each item receives 0 or 1; the final metric is percentage accuracy.
+  validation: ''
+  score_meaning: A score of 1 requires selecting all correct options without selecting incorrect ones; an incorrect
+    or partially correct response receives 0. Higher accuracy means that the model answers a larger share of the
+    questions correctly.
+  annotation_process: Responses are extracted automatically and checked against the answer key.
+  results: GPT-4 achieved a reported accuracy of 39.2%, with 1,541 correct answers out of a reported 3,963 items.
+    Its accuracy exceeded 50% only in Methodology of Teaching Computer Science, Developmental Education and Classroom
+    Management.
+  limitations: The authors state that multiple-choice questions may not fully capture higher-order cognitive processes,
+    and that further validation across educational domains and comparisons with human performance are needed.
+  sources:
+  - https://arxiv.org/abs/2411.00045
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bf7cd17c06

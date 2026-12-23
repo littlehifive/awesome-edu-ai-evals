@@ -39,6 +39,48 @@ facets:
   modality:
   - text
   size: 30 scenarios (240 evaluations of 4 tutors)
+card:
+  task: Answer a student's introductory Python question using the supplied learner profile, prior knowledge and
+    current learning objectives.
+  items_built: The authors created 30 scenarios, two per course week, from common misconceptions in actual CSCI
+    150 tutoring interactions, covering Bloom levels Remember (1), Understand (7), Apply (16) and Analyze (6). Two
+    undergraduates who had completed the course independently checked realism and course fit, and the authors created
+    paired defective prompts using eight categories of student communication problems.
+  example: ''
+  scoring: The pipeline uses keyword matching, regex patterns and an 85-concept prerequisite graph to compare responses
+    with learner knowledge, prerequisite order and target cognitive level, detect scaffolding and extraneous content,
+    and calculate retention timing from scenario metadata. Each response's PSI is the equally weighted average of
+    six sub-scores, and reported model scores are means across scenarios within each prompt condition.
+  judge: A rule-based automated PSI scoring pipeline assigns the benchmark scores.
+  scale: Six sub-scores from 0 to 1; their equally weighted composite PSI, averaged across scenarios.
+  validation: On 62 PSI-selected weak cases, an instructor judged 46 regenerations (74.2%) to show Meaningful Improvement
+    and 51 (82.3%) to have Weaknesses Resolved; automated PSI increased for 51 cases (82.3%). For scenario quality,
+    the two student raters were within one point on 83.3% of ratings for both realism and course fit, with mean
+    ratings of 3.67 and 4.10 out of 5, respectively.
+  score_meaning: Higher PSI indicates better measured fit to learner knowledge, prerequisite sequence, instructional
+    support, retention timing, cognitive load and target Bloom level. The score measures pedagogical fit through
+    these proxies rather than answer correctness.
+  annotation_process: Each generated response is scored automatically against scenario metadata and the concept
+    taxonomy. For manual validation, one instructor with experience teaching CSCI 150 examined each of the 62 original
+    and regenerated response pairs against 29 slide decks and 31 Colab notebooks, judging whether scaffolding improved
+    and the identified weaknesses were addressed.
+  results: ChatGPT (GPT-4.5) had the highest mean PSI on standard prompts at 0.638, followed by Qwen 3 at 0.595,
+    Gemma 4 at 0.565 and Gemini at 0.557. PSI-guided regeneration increased scores in 51 of 62 selected weak cases
+    (82.3%), raising their mean from 0.537 to 0.586.
+  limitations: The authors identify regex and keyword proxies, equal weighting, two weakly discriminating sub-scores,
+    coverage of one course and 30 scenarios, single-snapshot model testing, one regeneration round with unequal
+    sample sizes, descriptive comparisons without inferential statistics, and validation restricted to selected
+    weak cases judged by one instructor.
+  sources:
+  - https://arxiv.org/abs/2608.05411
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_34c784032d

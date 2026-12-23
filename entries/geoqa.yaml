@@ -43,6 +43,39 @@ facets:
   - text
   - image
   size: '4,998 problems (split 7.0 : 1.5 : 1.5 into train, validation and test)'
+card:
+  task: Choose the correct numerical answer from four options using a geometry problem's Chinese text and diagram.
+  items_built: The authors collected 4,998 exam problems for grades 6 to 12 from two online education websites,
+    retaining their solving explanations and knowledge points and adding executable solution programs. The dataset
+    has 3,499 training, 745 validation and 754 test problems.
+  example: As shown in the figure, in \odot O, AB is the chord, OC \perp AB, if the radius of \odot O is 5 (N0)
+    and CE=2 (N1), then the length of AB is () A. 2 B. 4 C. 6 D. 8
+  scoring: Predicted answers are compared with the answer key, and answer accuracy is the percentage of problems
+    answered correctly, reported overall and separately for angle, length and other problems.
+  judge: Automatic comparison with the answer key assigns correctness.
+  scale: Correct or incorrect per problem; percentage answer accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more problems have the correct final answer; 60% means six in ten problems
+    are answered correctly.
+  annotation_process: More than ten well-trained college students in relevant majors annotated solution programs
+    using the existing solving explanations after reading annotation guidelines and examples. An author double-checked
+    every program, and annotators with low accuracy were disqualified.
+  results: NGS-Auxiliary achieved 60.0% accuracy with the standard beam size of 10 and 63.9% with a beam size of
+    100. Ten students who scored in the top 1% of the national university entry exam achieved 92.3% with text and
+    diagrams, compared with 63.0% using text alone, under a two-minute limit per question.
+  limitations: Solution programs were limited to four operations, so a small number of complex and difficult problems
+    were filtered out.
+  sources:
+  - https://arxiv.org/abs/2105.14517
+  - https://github.com/chen-judge/GeoQA
+  extracted: '2026-12-23'
+signals:
+  citations: 426
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 77
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

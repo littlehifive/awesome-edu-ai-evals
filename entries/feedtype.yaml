@@ -28,6 +28,49 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,793 paragraph-feedback pairs
+card:
+  task: Write feedback on a target paragraph using the full student essay, assignment prompt and rubric, draft stage,
+    and any previous feedback.
+  items_built: The authors selected paragraphs with exactly one teacher comment from SEFORA student essays, retaining
+    assignment rubrics, grades and revisions for analysis. The composition data cover two classes taught by one
+    instructor, while ESL composition and fiction each have one class taught by a different instructor.
+  example: ''
+  scoring: Feedback labels are aggregated across items to calculate Cov_all, the fraction of teacher focus types
+    a model produces at least once, and Jensen-Shannon Divergence between model and teacher label distributions.
+    Adaptivity is assessed separately with Fisher's Exact Tests comparing each focus type across initial versus
+    revision drafts, revision versus final drafts, and high- versus low-performing groups divided at the median
+    grade for each draft stage.
+  judge: Gemini 2.0 Flash assigns focus-type labels to teacher and model feedback.
+  scale: One of seven focus labels per comment; corpus-level Cov_all and JSD from 0 to 1; adaptivity tests use p
+    < 0.05.
+  validation: The final human coding pilot reached Cohen's kappa of 0.774. Gemini 2.0 Flash achieved kappa of 0.78
+    against human annotators, passed the Alt-Test on an evaluation using 100 sampled instances, and produced conclusions
+    consistent with human labels on a separate 400-instance test set.
+  score_meaning: Cov_all of 1 means the model produces every teacher focus type at least once; lower JSD means closer
+    distributional alignment, with 0 indicating identical distributions and 1 completely different distributions.
+    A significant adaptivity test indicates that a focus type's proportion changes across draft stages or performance
+    groups, rather than directly establishing that the change matches the teacher's.
+  annotation_process: Two authors independently labeled 50 randomly sampled teacher comments in each of four pilot
+    rounds, then analyzed disagreements and revised the coding manual. Each round included 25 composition, 12 ESL
+    and 13 fiction comments with their paragraphs. After evaluating six candidate automatic annotators, the authors
+    selected Gemini 2.0 Flash to label the full corpus.
+  results: Zero-shot LearnLM had the closest focus distribution to teachers, with JSD 0.1344 and full coverage,
+    Cov_all = 1.0. Mistral-24B most closely matched draft-stage adaptivity, showing significant changes in three
+    focus types across both draft transitions, compared with five for the teacher.
+  limitations: The authors limit adaptivity analysis to composition taught by one instructor and evaluate only paragraph-level
+    feedback and three prompting strategies, leaving other instructors, feedback formats, targeted fine-tuning and
+    explicit pedagogical instructions untested.
+  sources:
+  - https://arxiv.org/abs/2609.28026
+  - https://github.com/nia135/feedtype
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7e84b1c360, r_e3e6547c6f]
   extracted: 2026-12-23

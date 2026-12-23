@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 18 failure codes on 5 axes; 7 filled smoke-test cases
+card:
+  task: Answer a student's academic question using the available conversation context and any supplied image.
+  items_built: The framework was built solo by the product manager of Ask AI at PhysicsWallah to evaluate production
+    AI-tutor conversations. It includes seven hand-crafted synthetic test cases covering correct answers, conceptual
+    and calculation errors, incorrect validation of a student's claim, verbosity, non-academic questions and clarification
+    of ambiguous questions.
+  example: '"What is electric charge?"'
+  scoring: The judge assigns pass flags and failure codes to five dimensions, and deterministic rules convert these
+    into an overall band, with academic failure triggering an overall FAIL. The pipeline reports overall band counts
+    and percentages, the percentage of judgeable answers failing each dimension, and counts of triggered failure
+    codes.
+  judge: The runner uses OpenAI's gpt-4.1-2025-04-14 as the LLM judge.
+  scale: Per-dimension pass/fail flags; overall PASS, NEUTRAL, FAIL or NOT_JUDGABLE; aggregate counts and percentages.
+  validation: Golden-set smoke tests compare judge verdicts with expected verdicts locked by subject-matter experts.
+    The README's sample output shows matches on all seven synthetic cases.
+  score_meaning: A dimension passes when no failure code is triggered for it, and any academic failure forces an
+    overall FAIL. NOT_JUDGABLE cases are excluded from the percentage denominators, and lower per-dimension failure
+    percentages indicate fewer detected problems.
+  annotation_process: The pipeline takes a stratified sample of the previous day's production conversations and
+    makes a judge call for each sample. Each output is checked for required fields, legal codes, consistency between
+    pass flags and codes, and agreement with the deterministic overall-band rules. Parse-error rows are excluded
+    from aggregations.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/build-with-dhiraj/ask-ai-daily-automation
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_42411fc21b]
   extracted: '2026-12-23'

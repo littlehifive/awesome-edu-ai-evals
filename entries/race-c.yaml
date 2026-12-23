@@ -41,6 +41,38 @@ facets:
   modality:
   - text
   size: 14,122 questions on 2,708 passages
+card:
+  task: Select the correct answer from four options for each question about a supplied English reading passage.
+  items_built: The researchers collected questions written by English instructors for examinations and practice
+    examinations, including the College English Test, Test for English Majors, English for Professional Titles and
+    Public English Test. They filtered 4,451 passages and 22,692 questions to remove mismatched question, option
+    and answer counts, questions without four options, material requiring images, tables or underlining, and duplicate
+    articles.
+  example: It can be inferred that the author considers those historians who describe early feminists in the United
+    States as "solitary" to be .
+  scoring: The selected option is compared with the answer key, and accuracy is reported as the percentage of questions
+    answered correctly.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; overall accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means that the model selects the keyed answer on a larger share of questions; 100%
+    means every question is answered correctly.
+  annotation_process: Model selections are compared automatically with the supplied answer keys.
+  results: BERT-Large trained successively on RACE-M, RACE-H and RACE-C achieved the best reported RACE-C test accuracy
+    of 48.1%, compared with 33.8% for the BERT baseline.
+  limitations: The dataset-level difficulty labels are coarse estimates because individual questions in a higher-level
+    subset are not always harder than those in a lower-level subset.
+  sources:
+  - http://proceedings.mlr.press/v101/liang19a/liang19a.pdf
+  - https://github.com/mrcdata/race-c
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_d0d3c94e03

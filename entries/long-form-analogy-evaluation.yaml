@@ -38,6 +38,43 @@ facets:
   modality:
   - text
   size: 7 criteria; at least 1,000 rated analogies planned
+card:
+  task: Rate a generated analogy explaining a target concept on seven quality criteria.
+  items_built: The organizers planned at least 1,000 analogies from existing generated-analogy datasets and new
+    model generations, varying the domain, target grade level, model and prompt, with half assigned to validation
+    and half to a blind test set. They developed the criteria through prior analogy research, pre-pilot ratings
+    and analysis of annotator disagreements.
+  example: 'Target concept: The water cycle, Analogy: "The water cycle is like a never-ending merry-go-round. Water
+    from puddles, lakes, and oceans gets into the sky. It forms clouds, and when the clouds get heavy, the water
+    falls back to Earth as rain or snow, starting the ride all over again."'
+  scoring: Submitted automatic ratings would be compared with human ratings separately for each criterion using
+    Kendall's tau-b, pairwise accuracy with tie calibration, Krippendorff's alpha and mean squared error.
+  judge: Human annotators with teaching experience would provide the reference ratings.
+  scale: Ordinal ratings for each criterion; source and target accuracy use 1-4, and accessibility uses 1-3; final
+    metrics measure agreement, ranking accuracy and error against human ratings.
+  validation: In the pre-pilot, GPT-4's agreement with human meaningfulness ratings on binary labels was Krippendorff's
+    alpha 0.56 ± 0.009 for automatically generated analogies and 0.35 ± 0.045 for human-written analogies. On a
+    separate 1-4 rating set, alpha and Kendall's tau were 0.46 ± 0.02 and 0.48 ± 0.02 for meaningfulness, and 0.33
+    ± 0.003 and 0.33 ± 0.001 for novelty.
+  score_meaning: Accuracy ratings of 1, 2, 3 and 4 mean that none, some, most or all stated facts are accurate.
+    Accessibility ratings of 1, 2 and 3 indicate understandable material for elementary-school beginners, middle-school
+    intermediate learners and high-school advanced learners respectively; higher agreement and ranking scores, and
+    lower mean squared error, indicate closer alignment with human ratings.
+  annotation_process: The organizers planned to recruit annotators through Upwork, select up to 20 qualified raters
+    per domain using a small test batch, and provide detailed task instructions. Three raters would score each analogy.
+  results: ''
+  limitations: The planned dataset size and domain coverage depended on budget, time and the feasibility of recruiting
+    suitable raters.
+  sources:
+  - https://aclanthology.org/2024.inlg-genchal.1/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

@@ -2,6 +2,7 @@ id: arabicmmlu
 name: ArabicMMLU
 kind: benchmark
 year: 2024
+featured: true
 summary: 14,575 multiple-choice questions in Modern Standard Arabic in 40 tasks, collected by native speakers from school exams (with some university and driving-test items) of eight Arab countries, scored by accuracy.
 readme_section: multilingual_regional
 links:
@@ -29,6 +30,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 14,575 questions in 40 tasks
+card:
+  task: Select the single correct answer from two to five options for each question in Modern Standard Arabic.
+  items_built: Ten native Arabic speakers manually collected questions and their published answer keys from publicly
+    available exam websites over two months, excluding questions that required images, videos or tables. After a
+    one-hour training workshop, they collected over 15,000 questions, which automatic removal of duplicates and
+    questions without keys reduced to 14,575.
+  example: عدد المئات والعشرات في الرقم 700 هو أ- 700 = 7 مئات = 70 عشرات ب- 700 = 700 مئات = 7 عشرات ج- 700 = 70
+    مئات = 7 عشرات د- 700 = 7 مئات = 7 عشرات
+  scoring: The selected option is compared with the published answer key, and accuracy is calculated across all
+    questions rather than averaging task-level scores. For open-source models, the selected option is the highest-probability
+    answer letter; for closed-source models, it is extracted from the first generated token using a regular expression,
+    with a random answer assigned if extraction fails.
+  judge: Scoring uses exact match with the answer key.
+  scale: Correct or incorrect per question; overall percentage accuracy.
+  validation: Two native Arabic speakers checked 100 randomly sampled questions and their answer keys using available
+    resources, finding an average correctness rate of 96%.
+  score_meaning: Higher accuracy means more questions answered correctly, so 72.5% means the model matched the key
+    on 72.5% of questions. The authors treat 96% as the maximum meaningfully achievable score because their quality
+    check identified possible answer-key errors.
+  annotation_process: Model answers are compared automatically with the answer key collected alongside each question.
+  results: GPT-4 (gpt-4-0613) achieved the best zero-shot accuracy at 72.5%. Jais-chat (30B) was the best open-source
+    model at 62.3%.
+  limitations: The authors identify unequal country coverage, a non-exhaustive search for exam sources, exclusion
+    of dialectal Arabic and multimodal questions, and possible contamination from publicly available questions.
+  sources:
+  - https://arxiv.org/abs/2402.12840
+  - https://huggingface.co/datasets/MBZUAI/ArabicMMLU
+  - https://github.com/mbzuai-nlp/ArabicMMLU
+  extracted: '2026-12-23'
+signals:
+  citations: 190
+  citations_source: OpenAlex
+  hf_downloads: 3847
+  github_stars: 31
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3f244417c5]
   extracted: 2026-12-23

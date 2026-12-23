@@ -28,6 +28,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 100 questions per language (51 multiple choice, 47 short-form, 2 true/false)
+card:
+  task: Answer multiple-choice, true/false and short-answer questions about Luganda language rules.
+  items_built: The questions cite Pilkington's Handbook of Luganda and carry Simple View of Reading component and
+    CEFR level labels. Foundational levels A1-B1 account for 75% of questions, while Morphology & Concord and Syntax
+    account for 30% and 25%, respectively; C1-C2 questions test cultural context and advanced grammar.
+  example: ''
+  scoring: Multiple-choice and true/false responses are scored against the answers using regular expressions, while
+    an LLM judge returns structured is_correct verdicts for short answers. Results include overall accuracy and
+    separate accuracies for each question format.
+  judge: Regular-expression answer matching and an LLM judge, Claude Sonnet by default, assign correctness scores.
+  scale: Binary correctness per item; overall and format-specific accuracy.
+  validation: ''
+  score_meaning: Accuracy is the share of responses judged correct, so higher values mean that the model answered
+    more questions correctly.
+  annotation_process: The pipeline first collects model responses and then scores them. An optional judge-fallback
+    setting sends responses that regular expressions fail to match to the LLM judge.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/AI-for-Education/luganda-linguistic-benchmarks
+  - https://huggingface.co/datasets/AI-for-Education/Luganda-Linguistic-Knowledge-Benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 57
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_48a7fab3cb]
   extracted: '2026-12-23'

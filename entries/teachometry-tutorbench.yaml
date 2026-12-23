@@ -45,6 +45,34 @@ facets:
   modality:
   - text
   size: 48 canonical cases and a 13-scenario suite
+card:
+  task: Write a tutor response to a learner's message using the supplied learning goal and context.
+  items_built: The benchmark contains 24 authored learning situations, each written in English and Simplified Chinese,
+    with a learner, goal, message and context. The 48 cases comprise 18 mathematics, 10 programming, 8 science,
+    6 history and social studies, and 6 language cases.
+  example: ''
+  scoring: Deterministic checks and an optional semantic Judge evaluate tutor responses against fine-grained rubrics,
+    with findings tied to individual cases and dimensions.
+  judge: Deterministic evaluators and an optional semantic Judge assign the scores.
+  scale: The canonical benchmark uses 128 rubrics across five dimensions and 27 capability tags.
+  validation: ''
+  score_meaning: The five dimensions assess whether the help is correct, understands the learner, guides progress,
+    responds to that learner's needs and gives an actionable next step.
+  annotation_process: The tutor receives only learner-visible input; ground truth, misconceptions, disclosure policies
+    and rubrics remain hidden on the evaluator side.
+  results: ''
+  limitations: Tutor Health covers five of its seven dimensions, and independent expert labels are not yet available.
+  sources:
+  - https://github.com/shuangyan123/tutorbench
+  - https://teachometry.com
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fc7473afa1

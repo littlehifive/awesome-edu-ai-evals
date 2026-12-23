@@ -26,6 +26,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 dimensions with 3 levels each; applied to 49 problem attempts by 11 student pairs
+card:
+  task: Rate the collaboration quality of a pair of undergraduate students solving algebra problems, using their
+    dialogue and platform logs.
+  items_built: The framework was developed from Mercer's exploratory talk, Weinberger and Fischer's argumentative
+    knowledge construction, and socially shared regulation of learning. It was applied to synchronized logs and
+    dialogue transcripts from undergraduate pairs working in Graspable Math.
+  example: ''
+  scoring: The model's collaboration ratings are compared with expert-coded reference ratings using macro F1 and
+    quadratic weighted kappa.
+  judge: Expert human coders provide the reference ratings.
+  scale: High, moderate, low or N/A on each of six dimensions; macro F1 and quadratic weighted kappa against expert
+    ratings.
+  validation: The two human coders achieved quadratic weighted kappa of 0.84 during calibration.
+  score_meaning: High, moderate and low describe collaboration quality within each dimension. Higher macro F1 and
+    quadratic weighted kappa indicate closer agreement with expert ratings.
+  annotation_process: Two coders calibrated their ratings on 20% of the transcripts and video. One coder then rated
+    the remaining material.
+  results: GPT-5 achieved macro F1 of 0.46 and quadratic weighted kappa of 0.31 against the expert ratings.
+  limitations: ''
+  sources:
+  - https://doi.org/10.22318/cscl2026.817551
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6c6b15b35b]
   extracted: '2026-12-23'

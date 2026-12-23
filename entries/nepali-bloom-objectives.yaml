@@ -28,6 +28,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 93 objectives (28 Grade 7, 65 Grade 10)
+card:
+  task: Assign one or up to three Bloom's Revised Taxonomy levels to each Nepali learning objective, depending on
+    the evaluation condition.
+  items_built: The authors manually extracted 93 daily learning objectives from the Curriculum Development Centre
+    of Nepal's Grade 7 and Grade 10 Nepali-subject teacher's guides and converted them to Unicode. Grade 10 contributed
+    65 objectives.
+  example: ''
+  scoring: Predicted taxonomy labels are compared separately with each teacher's reference labels, reporting per-category
+    precision and recall and macro F1 across the six categories. Single-label predictions are also evaluated by
+    exact match.
+  judge: The references are labels from two practising government secondary-school Nepali teachers, each with 26
+    years of teaching experience.
+  scale: Six taxonomy categories; macro F1, precision and recall on a 0-1 scale, with some results expressed as
+    percentages.
+  validation: Single-label teacher agreement had Cohen's κ = 0.13. With multiple labels allowed, teachers shared
+    at least one label on 84.6% of objectives and agreed on the complete label set on 18.7%.
+  score_meaning: The categories are Remember, Understand, Apply, Analyze, Evaluate and Create. Higher precision
+    means fewer assigned labels disagree with the teacher reference, higher recall means fewer reference labels
+    are missed, and higher macro F1 means a better balance of precision and recall across categories.
+  annotation_process: The two teachers, one male and one female, labeled every objective independently without discussion.
+    They first assigned exactly one level per objective, then, at their own suggestion, assigned up to three levels;
+    the evaluations retained their annotations as separate references.
+  results: A linear classifier over frozen multilingual encoder representations achieved the highest reported macro
+    F1 of 0.612. Zero-shot LLM configurations scored between 0.443 and 0.498.
+  limitations: The authors note that two teachers cannot represent all defensible taxonomy judgments and that training
+    and evaluating supervised classifiers on the same small dataset makes their scores unsuitable as stable estimates
+    of deployment accuracy.
+  sources:
+  - https://aclanthology.org/2026.nlp4pi-1.18/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_930a237d70]
   extracted: 2026-12-23

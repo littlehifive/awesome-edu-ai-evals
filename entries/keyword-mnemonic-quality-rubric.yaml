@@ -26,6 +26,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3 criteria; 60 target words
+card:
+  task: Generate familiar keywords that sound like a given English target word and cover all its syllables, then
+    write a mnemonic sentence containing the target word and every keyword.
+  items_built: The researchers randomly sampled 60 target words from the roughly 300 words in Picture These SAT
+    Words! and compared its human-authored cues with GPT-4-generated cues. A pilot study with English teachers informed
+    the cue-generation criteria.
+  example: 'Target word: "alleviate"; keywords: "a, leaf, he, ate"; verbal cue: "On his plate, there was a leaf
+    he ate to alleviate his hunger."'
+  scoring: Human ratings are averaged separately for teachers and learners on imageability, coherence and usefulness,
+    with generated cues compared against the book's cues. Automated evaluation uses the maximum ImageReward score
+    across nine generated images for each cue's imageability and Llama3-8B perplexity for coherence.
+  judge: Four English teachers and nine university students assign human ratings; ImageReward and Llama3-8B provide
+    automated proxy scores.
+  scale: Human ratings on a 1 to 5 Likert scale, reported as means and standard deviations; automated ImageReward
+    and perplexity scores.
+  validation: Average inter-rater Spearman correlations for generated cues were 0.24, 0.34 and 0.31 among teachers
+    and 0.15, 0.27 and 0.20 among learners for imageability, coherence and usefulness, respectively. Corresponding
+    correlations for human-authored cues were 0.50, 0.56 and 0.59 among teachers and 0.32, 0.35 and 0.32 among learners.
+  score_meaning: Higher human ratings indicate that cues evoke clearer mental images, are more logically consistent
+    or are more helpful for learning the target word. Higher ImageReward and lower perplexity indicate better imageability
+    and coherence under the automated proxies.
+  annotation_process: Teachers were recruited through Upwork and had experience teaching high-school English or
+    preparing learners for English exams; students were recruited on campus and included four freshmen and five
+    sophomores who had recently taken the SAT. Participants received a scoring rubric before rating cues online,
+    one at a time, with target-word order and cue source randomized and the source concealed.
+  results: GPT-4 cues received mean teacher ratings of 3.54 for imageability, 3.60 for coherence and 2.89 for usefulness,
+    compared with 2.77, 2.90 and 2.20 for human-authored cues. Learner means were 3.50, 3.33 and 3.11 for GPT-4
+    versus 2.52, 2.58 and 2.29 for human-authored cues, with all comparisons significant at p < 0.05.
+  limitations: The study covers only English, uses a small evaluator pool and measures perceived usefulness rather
+    than long-term vocabulary retention.
+  sources:
+  - https://arxiv.org/abs/2409.13952
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b6a9317a78]
   extracted: '2026-12-23'

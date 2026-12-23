@@ -26,6 +26,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 628 exercises in 3 languages
+card:
+  task: Write a step-by-step explanation of how to solve each math exercise in its given language, rather than supplying
+    only the final answer.
+  items_built: The researchers used ChatGPT-4o in a manual, iterative process to create 628 English exercises across
+    five topic areas, guided by official German curriculum topics and learning objectives, and manually reviewed
+    them for clarity, pedagogical relevance and conceptual alignment, revising or removing unsuitable items. GPT-4o-mini
+    translated the exercises into German and Arabic, and all translations were manually audited and edited for semantic
+    and linguistic consistency.
+  example: '"Which measure (mean, median, mode) best represents this data: 3, 3, 3, 4, 100?"'
+  scoring: Judges rank the same model's English, German and Arabic solutions against one another using nine criteria
+    covering mathematical quality and teaching suitability. A language wins an exercise when at least two judges
+    rank it first; otherwise the outcome is a tie, and results are reported as counts of best, middle and worst
+    rankings by language and model.
+  judge: Three LLM judges are drawn from GPT-4o-mini, Gemini 2.5 Flash, Qwen-Plus and Claude 3.5 Haiku, excluding
+    the model being evaluated.
+  scale: Ranks from 1 to 3 per solution; counts of best, middle and worst rankings, with ties.
+  validation: ''
+  score_meaning: Rank 1 means the best of the three language versions, rank 2 the middle and rank 3 the worst, rather
+    than an absolute judgment of correctness. More first-place outcomes indicate that judges more often prefer that
+    language's explanations for the same model.
+  annotation_process: GPT-4o-mini first extracts relevant mathematical terms from each exercise to support evaluation.
+    Each three-language solution set is presented in randomized order to three judges, each of which supplies rankings
+    and a short justification; Claude 3.5 Haiku replaces the model whose solutions are being judged.
+  results: 'English received the most first-place outcomes for all three tested models: 493 for GPT-4o-mini, 233
+    for Gemini 2.5 Flash and 254 for Qwen-Plus. These are within-model language comparisons, not a ranking of the
+    models against one another.'
+  limitations: The authors acknowledge that linguistic surface differences can influence judges' perceptions of
+    educational completeness even when solutions are correct, and that the full experiment was not repeated under
+    fixed conditions.
+  sources:
+  - https://ceur-ws.org/Vol-4114/6_paper.pdf
+  - https://github.com/iug-htw/solution_evaluator
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e0c314d83f]
   extracted: '2026-12-23'

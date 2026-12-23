@@ -44,6 +44,35 @@ facets:
   modality:
   - text
   size: 3,097 sentences (2,998 in data.jsonl plus a 99-sentence hand-annotated test set), 4,072 references, 4 error categories and 14 subcategories
+card:
+  task: Correct the errors in a Chinese learner sentence and explain why each correction is needed.
+  items_built: The 3,097 learner sentences were restored from HSK exam composition annotations, with complex errors
+    corrected by experienced Chinese teachers. GPT-5.1 generated additional reference corrections and explanations,
+    which Chinese language experts checked; candidate references were also filtered using a sentence-specific mean
+    perplexity threshold.
+  example: ''
+  scoring: Corrections are evaluated against the reference corrections using accuracy, precision, recall and F0.5
+    at sentence and corpus levels. Explanations are evaluated using BERTScore.
+  judge: Automatic correction metrics and BERTScore assign the evaluation scores.
+  scale: Sentence- and corpus-level accuracy, precision, recall and F0.5 for corrections; BERTScore for explanations.
+  validation: Three Chinese teachers judged the generated reference explanations, with moderate agreement.
+  score_meaning: ''
+  annotation_process: Each retained sentence was paired with a manually verified correction, an error span and an
+    error label. Generated explanations were checked to ensure they covered the edits and explained the relevant
+    grammatical or semantic rules.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/HZY-blcu/MECGEC
+  - https://doi.org/10.1038/s41597-026-08469-5
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1a54107def

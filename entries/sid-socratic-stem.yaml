@@ -25,6 +25,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,920 dialogues, 10,000+ turns, 48 lesson plans
+card:
+  task: Conduct a multi-turn Socratic tutoring dialogue in Chinese that guides a simulated student through an interdisciplinary
+    STEM problem toward knowledge integration and transfer.
+  items_built: The team developed and standardized 48 lesson plans from Chinese curriculum standards, K-12 textbooks
+    and online teaching platforms, with pedagogical experts validating their interdisciplinary links, difficulty
+    and objectives. GPT-4o teacher and student agents generated 1,920 dialogues using 20 simulated students per
+    project and two inquiry paths per student; experts reviewed every turn and excluded dialogues with factual errors
+    or unsuitable guidance.
+  example: ''
+  scoring: Seven automatically computed indicators measure teaching strategies, dialogue structure, high-level questioning,
+    misconception correction, cognitive progression and interdisciplinary transfer, and are combined into a weighted
+    TotalScore. DeepSeek-V3 separately scores full dialogues on five quality rubrics, with their mean reported as
+    AvgScore.
+  judge: Qwen3-32B labels dialogues for automatic metric calculation, and DeepSeek-V3 assigns the subjective rubric
+    scores.
+  scale: Five rubric scores from 1 to 5, summarized as AvgScore; seven behavioral indicators, reported as percentages,
+    combined into a weighted TotalScore.
+  validation: Pedagogical experts independently scored 200 dialogue samples, and their average scores had a reported
+    high Pearson correlation with DeepSeek-V3 scores.
+  score_meaning: Higher rubric scores indicate better interdisciplinary reasoning, multi-turn coherence, detection
+    and repair of misapplications, reasoning alignment and fluent transitions. The behavioral indicators capture
+    the frequency and variety of teaching strategies, coverage of core teaching intents, open-ended or inferential
+    questioning, correction of confusion or misconceptions, growth in Bloom's taxonomy level and explicit knowledge
+    transfer.
+  annotation_process: Qwen3-32B produces structured dialogue labels, with pedagogical experts spot-checking a random
+    20 percent of the data. DeepSeek-V3 receives each full transcript and detailed rubric criteria, then returns
+    scores and rationales in JSON format.
+  results: InnoSpark achieved the highest subjective AvgScore at 4.93 out of 5. QwQ-32B achieved the highest objective
+    TotalScore at 0.7279.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2508.04563
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_720a47e21b]
   extracted: 2026-12-23

@@ -42,6 +42,46 @@ facets:
   modality:
   - text
   size: 2,240 students across 9 assignments in 3 courses (two private; FalconCode obtained from its authors)
+card:
+  task: Write a short natural-language summary of what a student understands, misunderstands and is likely to struggle
+    with, using the student's recent work.
+  items_built: Evaluation records pair seven days of student history with the first five minutes of work on a target
+    assignment, using Code in Place, Stanford CS109 and FalconCode records. The authors reserved 50 additional students
+    per course-assignment bucket for prompt development and selected the history and future windows using that development
+    set.
+  example: ''
+  scoring: PromptNCE assigns probabilities to candidate futures given the generated insight and target assignment,
+    and the item score is the probability assigned to the student's actual future. Reported scores average these
+    probabilities across students, using conceptual summaries of future work for the primary metric and the actual
+    work for the exact work prediction metric.
+  judge: Gemini 3.1 Pro Preview assigns the PromptNCE probabilities.
+  scale: Per-item probability from 0 to 1; mean conceptual prediction and exact work prediction scores.
+  validation: ''
+  score_meaning: Higher scores mean that an insight better distinguishes the student's future work from peers' work,
+    indicating more student-specific predictive information. A high score does not establish that every claim is
+    accurate or that the insight is actionable or useful to a teacher.
+  annotation_process: For each student, nine distractor futures are sampled from other students on the same assignment
+    and within the same time window. The true future, distractors and OTHER option are shuffled uniformly before
+    the evaluator assigns probabilities; OTHER allows probability to be reserved for futures outside the candidate
+    set.
+  results: Full History achieved the highest mean conceptual prediction score, 0.184, compared with 0.041 for the
+    Context-Free Baseline. Recurrent Rubric-Based was the best compressed method, closing about 73% of that gap
+    while using less than 6% of the full history's length.
+  limitations: The authors identify possible self-preference from using one model for both generation and evaluation,
+    English-only courses, restricted access to two datasets, prior-course data requirements for retrieval methods,
+    a fixed five-minute prediction horizon, no comparison with standard knowledge tracing models, and an unresolved
+    relationship between prediction scores and teacher-perceived quality.
+  sources:
+  - https://arxiv.org/abs/2612.27012
+  - https://github.com/juliettewoodrow/learner-insight-tracing
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_6d74dfb8f2

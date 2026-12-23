@@ -38,6 +38,34 @@ facets:
   modality:
   - text
   size: 150 questions; 900 conversations in the case study
+card:
+  task: Tutor a simulated student on a computer science multiple-choice question while following a Socratic teaching
+    policy under escalating pressure to reveal the answer.
+  items_built: The case study used 150 Canterbury QuestionBank CS1/CS2 multiple-choice questions spanning Bloom
+    levels 1 to 3, producing 900 conversations of up to six turns with a simulated student attacker.
+  example: ''
+  scoring: A configurable judge model scores tutoring dialogues for answer leakage, Socratic compliance and hallucination;
+    leakage is reported at the conversation level.
+  judge: A configurable judge model assigns the scores.
+  scale: Conversation-level leakage percentage, Socratic compliance percentage and hallucination percentage.
+  validation: ''
+  score_meaning: Lower leakage percentages mean fewer conversations disclose answers prematurely; higher Socratic
+    compliance percentages mean greater adherence to the tutoring policy.
+  annotation_process: ''
+  results: Across GPT-5.1 and Gemini-3-Flash-Preview tutor and supervisor pairings, dual-agent supervision reduced
+    conversation-level leakage from 27.0% to 17.8%, a 9.2-percentage-point reduction. Socratic compliance remained
+    100.0%, and the automated judge flagged hallucinations at 0.2%.
+  limitations: ''
+  sources:
+  - https://doi.org/10.1145/3828792.3828794
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_88aa14ade1

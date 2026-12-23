@@ -59,6 +59,39 @@ facets:
   - image
   size: 5,026 questions (2,770 multiple-choice, 2,256 open-ended)
   rated_responses: false
+card:
+  task: Answer an exam question shown as an image by selecting the correct option or generating a short answer directly.
+  items_built: The organizers collected publicly available primary-to-high-school exam materials, mostly at high-school
+    level, and used Gemini 3 Pro to crop questions and Gemini 3 Flash to extract answers and visual metadata. They
+    deduplicated the items, manually checked crops, answers and metadata, removed drawing tasks, long explanations
+    and proofs, and created additional open-ended training items by removing answer choices from EXAMS-V questions.
+  example: ''
+  scoring: Multiple-choice predictions are compared with gold options, and accuracy is the percentage of exact matches.
+    Generated answers are compared with reference answers using COMET for official ranking, with overall and language-specific
+    scores reported alongside BLEU, ROUGE-L and METEOR.
+  judge: Automatic exact matching scores multiple-choice answers, and COMET and lexical-overlap metrics score generated
+    answers.
+  scale: Multiple-choice accuracy as a percentage; overall COMET for open-ended ranking, with BLEU, ROUGE-L and
+    METEOR as additional metrics.
+  validation: ''
+  score_meaning: An accuracy of 80% means the model selected the gold option on 80% of questions. Higher COMET scores
+    indicate greater semantic similarity between generated and reference answers.
+  annotation_process: Submitted outputs are scored automatically against the answer keys or reference answers under
+    blind test conditions.
+  results: The spirosbax system using Qwen3.5-4B led Visual MCQ with 84.06% accuracy; the best Textual MCQ submission
+    reached 75.38%. FAU led Visual OpenQA with 0.6488 COMET, and linxiaocan led Textual OpenQA with 0.6563.
+  limitations: The authors identify short, multilingual and mathematical answers, semantically equivalent wording,
+    and answer normalization as challenges for open-ended evaluation.
+  sources:
+  - https://ceur-ws.org/Vol-4283/paper235.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 266
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0e5e8e7e3c

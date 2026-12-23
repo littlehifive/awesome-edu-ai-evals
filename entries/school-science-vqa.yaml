@@ -43,6 +43,38 @@ facets:
   - text
   - image
   size: 4,227 test questions and 70 few-shot examples across 7 configurations
+card:
+  task: Choose the correct answer to each Russian school-subject question using its image and any accompanying text,
+    returning only A, B, C or D.
+  items_built: The questions were created from scratch using ScienceQA's methodology and adapted to the Russian
+    school curriculum and cultural context, with annotation by experts in the relevant subjects. All images were
+    created specifically for the dataset, including photographs, illustrations, diagrams, graphics and neural-network-generated
+    images.
+  example: На каком из перечисленных геологических образований вероятность сохранения изображенного на фото покрова
+    на вершинах в течение всего года самая низкая? A. Аконкагуа, Аргентина B. Монблан, Франция C. Килиманджаро,
+    Танзания D. Денали, США
+  scoring: Each predicted answer string is compared with the correct answer, receiving 1 for an exact match and
+    0 otherwise. The reported score is the mean across all processed questions.
+  judge: Exact match with the answer key.
+  scale: Binary 0 or 1 per question; mean exact match across questions.
+  validation: ''
+  score_meaning: A higher score means a larger share of answers exactly match the key; 0.82 means 82% match. Any
+    output that does not exactly match the correct answer string receives 0.
+  annotation_process: Subject experts annotated the dataset items. For the human baselines, each question received
+    answers from five people without preparation and three experts, with majority vote determining each group's
+    aggregated answer.
+  results: Human baseline exact match was 0.48 for people without preparation and 0.82 for experts.
+  limitations: The benchmark requires image processing and is not applicable to models that cannot process images.
+  sources:
+  - https://huggingface.co/datasets/MERA-evaluation/SchoolScienceVQA
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 99
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7d2e48b2f6

@@ -28,6 +28,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 534 questions in the released repository; the paper reports 10,960 annotated
+card:
+  task: Answer a Python learner's question in Chinese, or judge a supplied question-answer pair for explanation
+    correctness, question-answer relevance and helpfulness.
+  items_built: Experienced Python educators filtered and restructured 50,247 questions collected offline and online
+    into 10,960 questions, with answers written and checked by 16 Python instructors. The experiments used 534 questions
+    sampled proportionally across 10 knowledge modules, which is also the dataset size listed in the repository.
+  example: Python是什么？
+  scoring: Teachers rate generated answers on Answer Correctness, Expressive Ability, Usefulness and Consistency
+    with Learner; the comprehensive satisfaction index weights these dimensions at 60%, 5%, 20% and 15%, respectively,
+    with code correctness reported separately as an accuracy rate. For answer-judging tasks, model judgments are
+    compared with the annotated labels and reported as accuracy for explanation correctness, code correctness, relevance
+    and helpfulness.
+  judge: Teachers with Python teaching experience grade generated answers; annotated reference labels are used to
+    evaluate answer judgments.
+  scale: 'Answer generation: comprehensive satisfaction index out of 100 and code accuracy percentage; answer judging:
+    binary correctness and helpfulness labels, relevance scores of 0.5, 1 or 1.5, and accuracy percentages.'
+  validation: Two annotation experts independently assessed a random sample of 1,000 question-answer pairs, producing
+    an annotation-consistency kappa of 0.89.
+  score_meaning: The satisfaction bands are Excellent at 90-100, Good at 80-90, Average at 60-70 and Poor below
+    60, with higher scores indicating better answer quality. Code receives 1 for correct and 0 for incorrect; relevance
+    scores mean weakly relevant, relevant and strongly relevant, while helpfulness is inappropriate or appropriate.
+  annotation_process: The 16 instructors were trained on the annotation requirements and annotation system, and
+    each reference answer underwent a first expert review, corrections and a second expert review before approval.
+    Teachers were hired to score model-generated answers. For the answer-judging experiment, 30% of answers were
+    randomly selected for rewriting that introduced errors into code or explanations.
+  results: GPT-4 led answer generation with a comprehensive satisfaction index of 74.62/100 and code accuracy of
+    96.29%. In answer judging, ChatGLM4 had the highest explanation accuracy at 88.02%, while the human baseline
+    was 100% on all four reported measures.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2402.07913
+  - https://github.com/NTAIX/Chinese-Python-QA-Dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 10
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_efa2379e0e]
   extracted: 2026-12-23

@@ -26,6 +26,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 dimensions, 4-point anchors
+card:
+  task: Write a tutoring response to a learner's question that addresses the learner's stated reasoning.
+  items_built: The framework is intended for evaluating AI tutoring responses paired with learner questions and
+    optional learner reasoning. It includes synthetic demonstrations and accepts imported CSV or JSON datasets.
+  example: ''
+  scoring: Human evaluators rate each response on five dimensions, checking its engagement with learner reasoning,
+    correctness, clarity, usefulness for learning, and fit to the learner's specific misconception or gap. The overall
+    score is the arithmetic mean of the five ratings.
+  judge: Human evaluators assign the ratings.
+  scale: Each dimension is rated from 1 to 4; the overall score is the mean across five dimensions.
+  validation: ''
+  score_meaning: The shared anchors are 1 = major concern or absent, 2 = limited, 3 = adequate, and 4 = strong.
+    A higher overall mean indicates stronger human ratings across the five dimensions, but is a descriptive summary
+    rather than a validated measure of pedagogical effectiveness.
+  annotation_process: Evaluators inspect the learner's question, reasoning, and tutor response in a desktop application
+    and enter their ratings. They can export the evaluations to CSV or JSON.
+  results: ''
+  limitations: The rubric is not validated, inter-rater reliability is not established, and the early-MVP interface
+    and data format may change.
+  sources:
+  - https://github.com/FolatheDuckofDuckingburg/RADIANT-Studio
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3d49dad461]
   extracted: "2026-12-23"

@@ -2,6 +2,7 @@ id: tutoreval
 name: TutorEval
 kind: benchmark
 year: 2024
+featured: true
 summary: 834 questions written by 17 STEM researchers with teaching experience, posed as a student about 202 open textbook chapters (LibreTexts) in math, computer science, physics, environmental and life sciences; free-form answers, with the chapter in context or closed-book (370 questions), are graded by GPT-4 for correctness and presentation against expert key points.
 readme_section: learner_qa
 links:
@@ -29,6 +30,42 @@ facets:
   rated_responses: true
   modality: [text]
   size: 834 questions on 202 textbook chapters (370 closed-book)
+card:
+  task: Answer a student's free-form question about a STEM textbook chapter, with the chapter supplied in the open-book
+    setting or omitted in the closed-book setting.
+  items_built: Seventeen STEM researchers with teaching experience wrote 834 plausible student questions about 202
+    LibreTexts chapters they were qualified to teach, with at least three questions per chapter. They also sketched
+    the key points a good teacher should cover and labeled questions by difficulty, misleading wording, whether
+    they could be understood without the chapter, and whether the chapter contained the answer.
+  example: ''
+  scoring: The evaluator compares each generated answer with the expert-written key points and grades its correctness
+    and presentation. Correctness is the headline score, reported on a percentage scale.
+  judge: GPT-4-Turbo, January 2024 version, assigns the grades.
+  scale: Correctness and presentation grades out of 3 per answer; headline correctness reported as a percentage.
+  validation: Fourteen of 17 human annotators agreed on the overall model ranking, and GPT-4 matched that ranking
+    on 12 of the 17 question sets. Removing the key points, omitting presentation grading, or replacing GPT-4 with
+    GPT-3.5 reduced human-model correlation.
+  score_meaning: Correctness measures factual mistakes and incorrect references to the chapter, while presentation
+    measures clarity of explanation and general form. Higher scores indicate better answers on the respective dimension.
+  annotation_process: For the human validation, each of the 17 question writers graded answers from four anonymized
+    models on their own set of 50 questions. The human grades were released alongside the GPT-4 grades for use in
+    calibrating other judges.
+  results: GPT-4 ranked first with a TutorEval correctness score of 85.2 and a closed-book score of 86.1. Human
+    evaluators gave GPT-4 a correctness score of 91.9.
+  limitations: TutorEval is biased toward math and computer science, does not evaluate multi-turn conversations,
+    and produces scores that are not preserved when the evaluator or its version changes.
+  sources:
+  - https://arxiv.org/abs/2402.11111
+  - https://huggingface.co/datasets/princeton-nlp/TutorEval
+  - https://github.com/princeton-nlp/LM-Science-Tutor
+  extracted: '2026-12-23'
+signals:
+  citations: 71
+  citations_source: OpenAlex
+  hf_downloads: 119
+  github_stars: 50
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_24f9c2b721, r_5ac33d2b1b]
   extracted: 2026-12-22

@@ -29,6 +29,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 127,757 entries (74,303 words, 106,882 definitions; 48,458 easy, 53,945 medium, 25,354 hard), split 8:1:1
+card:
+  task: Generate a Chinese definition for a target word in a given example sentence at a specified vocabulary complexity
+    level.
+  items_built: Twenty linguistics students spent two months structuring dictionary entries using guidelines written
+    by a linguistics student from the dictionaries' instructions. Contexts of six characters or fewer were replaced
+    with up to five matching sentences ranked by perplexity, and definitions were word-segmented to calculate their
+    complexity labels.
+  example: 'Word: "收拾". Context: "东西都收拾好了，可以出门了。" Reference definition: "使变干净整齐；整理". Average HSK level: 2. Maximum
+    HSK level: 3.'
+  scoring: BLEU compares matching word sequences in generated definitions and dictionary references, while NIST
+    weights those matches by their information content. Generated definitions also receive a complexity score calculated
+    as the average HSK level of their segmented words, and results are reported separately for each metric on the
+    test set.
+  judge: Automatic BLEU, NIST and HSK-based calculations assign the scores.
+  scale: BLEU and NIST reference-overlap scores; average word-level HSK complexity using seven vocabulary levels.
+  validation: ''
+  score_meaning: Higher BLEU and NIST scores indicate greater overlap with reference definitions, with NIST giving
+    more weight to less frequent word sequences. Higher HSK scores mean more difficult vocabulary, with original
+    HSK levels 7-9 merged into the highest category and words outside the vocabulary lists assigned to that category;
+    higher complexity is not inherently better.
+  annotation_process: Generated definitions are compared automatically with dictionary reference definitions, and
+    their segmented words are matched to HSK vocabulary levels.
+  results: On the full test set without complexity control, BERT achieved the highest BLEU score of 32.03, while
+    BART achieved the highest NIST score of 42.79 and an average HSK level of 4.80. The unified mT5-base complexity-controlled
+    model scored 27.42 BLEU and 4.66 NIST.
+  limitations: The authors report poor generalization across complexity levels and only modest separation between
+    the difficulty distributions of definitions generated with different requested levels.
+  sources:
+  - https://arxiv.org/abs/2209.14614
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d63d0ee654]
   extracted: '2026-12-23'

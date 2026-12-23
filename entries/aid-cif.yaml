@@ -39,6 +39,41 @@ facets:
   modality:
   - text
   size: 2 requirements; 4 constraint types for integrity
+card:
+  task: Generate instructional content or feedback that follows the course specification and leaves the required
+    performance to the learner.
+  items_built: The framework applies to generated instruction in coordinated courses rather than a fixed item set.
+    The author developed it in a funded research proposal and illustrates its requirements with a College Algebra
+    outcome, a learner response and two agent replies.
+  example: '"Table B is exponential." No computation is shown.'
+  scoring: Raters check sampled outputs against the course specification for admissibility and against factual,
+    logical, normative and format constraints for validity, then estimate the share failing each requirement. These
+    rates are compared with preset tolerances, and the invalidation rate is also compared with single-agent delivery
+    of the same lessons at comparable cost.
+  judge: Two raters judge each sampled item; auditors may be human or model-based.
+  scale: Valid or invalid and admissible or inadmissible per item; estimated invalidation rate and inadmissible
+    content share.
+  validation: ''
+  score_meaning: Lower rates mean fewer outputs violate course constraints or depart from the outcome and the learner's
+    position in the course. A unit passes the release test when both rates meet tolerances that faculty set beforehand
+    based on what they would accept from a human assistant.
+  annotation_process: Every learner-agent exchange is recorded with the critiques that preceded delivery, and generated
+    items are sampled for two raters to judge against the specification and report their agreement. Auditors' agreement
+    with expert judgment is also to be measured. Sampling is repeated each term and after each underlying model
+    change.
+  results: ''
+  limitations: The framework requires experimental validation, rater agreement has not been measured, audits have
+    costs, and generalization beyond gateway mathematics to subjects with less determinate criteria is untested.
+  sources:
+  - https://arxiv.org/abs/2612.00952
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3f454ce768

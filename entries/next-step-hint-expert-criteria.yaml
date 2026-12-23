@@ -37,6 +37,41 @@ facets:
   modality:
   - text
   size: 9 criteria
+card:
+  task: Generate a next-step hint for a student's current Python program and the exercise they are trying to solve.
+  items_built: The authors developed nine expert assessment criteria from feedback literature, using Keuning et
+    al.'s classification for feedback type. They applied the framework to 48 hints requested by students working
+    on the CodingBat clumpCount exercise, whose description they adapted to make input and output requirements explicit.
+  example: ''
+  scoring: Experts classify each hint on the assessment criteria and report frequencies by category, alongside hint
+    length. Students also rate each requested hint for clarity, fit to their work and helpfulness, with results
+    reported as rating distributions.
+  judge: Two authors with extensive experience as a teaching assistant and a lecturer conduct the expert assessment,
+    and students rate the hints they receive.
+  scale: Categorical and binary expert judgments plus hint length; student ratings on a 5-point Likert scale; frequencies
+    reported by criterion.
+  validation: On 19 jointly rated hints, the experts agreed on 139 of 152 judgments. Cohen's kappa was 0.872 for
+    Feedback Type, 0.787 for Information, 0.387 for Level-of-detail, 0.883 for Personalised, 0.855 for Appropriate,
+    0.642 for Specific, 0.683 for Misleading Information and 0.467 for Tone.
+  score_meaning: Personalised hints refer to the student's code or approach, appropriate hints fit the current program
+    state, and misleading information consists of incorrect statements that can cause misconceptions. Friendly tone
+    means suggestive rather than directive phrasing; greater length is not treated as better.
+  annotation_process: The two experts first rated 19 randomly selected hints to check their interpretation of the
+    categories, discussed disagreements and reached consensus; one author rated the remaining 29 hints. Students
+    were asked to rate each hint immediately after requesting it through an interface pop-up, with an optional comment.
+  results: ''
+  limitations: The authors state that a few feedback characteristics cannot fully capture effectiveness, that their
+    prompt exploration was limited, and that model updates can change the results.
+  sources:
+  - https://arxiv.org/abs/2312.10055
+  extracted: '2026-12-23'
+signals:
+  citations: 137
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5f82fc04d9

@@ -25,6 +25,49 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,166 student sequences (1,000 human-annotated gold, 3,166 LLM-annotated silver), about 21k test questions
+card:
+  task: Answer questions about a student's learning history, classify the cause of the student's current error,
+    and write feedback that uses that history and an appropriate teaching strategy.
+  items_built: The authors selected 1,000 gold samples from 3,437 XES3G5M primary-school mathematics histories,
+    each containing 199 past problem-solving records and a current problem, for expert annotation. A GPT-5 generator
+    and Gemini-3-Flash verifier produced 2,437 additional mathematics samples and 729 samples from university-level
+    MoocRadar logs, checking factual consistency, diagnostic logic and teaching validity.
+  example: How many questions related to "parallelogram" did the student attempt on 2025-10-11?
+  scoring: Evidence answers are compared with reference answers using an LLM semantic-equivalence check, with accuracy
+    averaged across information extraction, multi-session reasoning and hallucination checks; diagnosis predictions
+    are compared with reference labels using macro-F1 and accuracy. Teaching responses receive four rubric scores
+    averaged into a Teaching Score, with ROUGE-L against reference feedback reported separately.
+  judge: An LLM checks evidence equivalence, reference labels determine diagnosis correctness, and Gemini-3-Flash
+    grades teaching responses.
+  scale: Semantic accuracy, diagnosis accuracy and macro-F1; teaching ratings on a 1-to-5 scale averaged across
+    four dimensions; supplementary ROUGE-L.
+  validation: The two primary experts achieved Cohen's kappa of 0.90 on diagnosis labels across the gold set. On
+    100 teaching responses, the LLM judge's agreement with human experts was Spearman's rho 0.87, with 92% of ratings
+    within one point; Teaching Score also correlated with success in a three-turn GPT-5 student simulation at rho
+    0.90.
+  score_meaning: 'Higher evidence and diagnosis scores mean closer agreement with reference answers and error categories:
+    Recall Failure, Conceptual Gap, Procedural Error and Transfer Deficit. Higher teaching scores mean stronger
+    use of learning history, closer alignment with the diagnosed teaching strategy, clearer and more coherent feedback,
+    and more appropriate difficulty.'
+  annotation_process: Three domain experts with advanced education degrees and teaching experience created the gold
+    annotations. Two independently annotated each sample's evidence questions and answers, diagnosis and teaching
+    content, and the third senior expert reviewed and resolved disagreements.
+  results: Gemini-2.5-Pro led the gold-set evaluation with 82.3% average evidence accuracy, 39.7% diagnosis macro-F1
+    and a 4.2 out of 5 Teaching Score.
+  limitations: The authors identify the mathematics-heavy scope, possible synthetic-data biases and teaching preferences,
+    evaluation of static histories rather than live interactions, and history lengths constrained by model context
+    windows.
+  sources:
+  - https://aclanthology.org/2026.acl-long.1371/
+  - https://github.com/liano3/LongTutor
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0e71017678]
   extracted: '2026-12-23'

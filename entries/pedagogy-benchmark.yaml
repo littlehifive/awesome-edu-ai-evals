@@ -2,6 +2,7 @@ id: pedagogy-benchmark
 name: The Pedagogy Benchmark (CDPK and SEND)
 kind: benchmark
 year: 2025
+featured: true
 summary: 1,143 English multiple-choice questions on teaching knowledge, translated from Chile's ECEP teacher evaluation exams (2017-2023) and split into a 920-question cross-domain pedagogy set (CDPK) and a 223-question special educational needs set (SEND), scored by answer accuracy on public leaderboards.
 readme_section: multilingual_regional
 links:
@@ -40,6 +41,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,143 multiple-choice questions (920 CDPK, 223 SEND)
+card:
+  task: Choose the correct answer from four options for each question about general pedagogy or teaching learners
+    with special educational needs and disabilities.
+  items_built: The authors extracted 9,978 questions from 192 Chilean teacher exams, translated and structured them
+    with GPT-4o-mini, and had a bilingual reviewer check a small random sample from each exam. One pedagogy expert
+    deduplicated, reviewed, edited and annotated the questions, producing 1,143 items after removing unsuitable
+    questions, including flawed items identified through trials with 36 models.
+  example: ''
+  scoring: The parsed answer letter is compared with the answer key, and accuracy is calculated over 899 CDPK questions
+    and 220 SEND questions after excluding fixed few-shot examples. Scores include 95% bootstrap confidence intervals
+    from 1,000 resamples; models with more than 5% unparseable responses are excluded from the leaderboard.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; percentage accuracy reported separately for CDPK and SEND.
+  validation: Eight models each completed the 899 CDPK questions 20 times; the largest standard deviation in accuracy
+    was 0.43 percentage points. Tests placing the correct answer in each of the four positions produced average
+    scores close to the main single-run scores.
+  score_meaning: Higher accuracy means that a model selected the keyed answer on a larger share of pedagogical knowledge
+    questions; 80% means four out of five answers matched the key.
+  annotation_process: Correct answers were manually extracted from separate exam answer-key PDFs, and model responses
+    are checked against them automatically. Each question is submitted in an independent API call with three fixed
+    examples from its subject area; the parser accepts extra wording when a clear answer letter can be extracted.
+  results: Across 97 models, reported accuracy ranged from 28% to 89%. The estimated CDPK human baseline was about
+    50%, calculated from aggregate subject- and year-level results for more than 25,000 Chilean teachers rather
+    than their answers to the benchmark's specific questions.
+  limitations: The benchmark measures knowledge rather than practical or interactive teaching ability, its fixed
+    prompting can affect model comparisons, and its relationship to general knowledge benchmarks remains untested.
+  sources:
+  - https://arxiv.org/abs/2506.18710
+  - https://github.com/AI-for-Education/pedagogy-benchmark
+  - https://www.fab-ai.org/benchmarks
+  extracted: '2026-12-23'
+signals:
+  citations: 29
+  citations_source: OpenAlex
+  hf_downloads: 239
+  github_stars: 13
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ab73a41c8d]
   extracted: 2026-12-22

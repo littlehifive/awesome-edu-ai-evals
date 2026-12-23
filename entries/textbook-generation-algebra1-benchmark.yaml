@@ -24,6 +24,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: '1 course description, 3 generation stages (reference book: 200 concepts, 13 chapters)'
+card:
+  task: Generate a learning graph, a chapter structure and chapter text for a fixed Algebra I course description.
+  items_built: The benchmark uses one fixed course description copied from the author's earlier LLM-generated Algebra
+    I textbook, with prompts run through the agent harness and skills that produced that reference book.
+  example: ''
+  scoring: A deterministic, model-free check assigns chapter-conformance scores based on adherence to content rules.
+  judge: An automated deterministic checker assigns the scores.
+  scale: Chapter-conformance scores from 0 to 100.
+  validation: ''
+  score_meaning: Higher scores indicate greater adherence to the content rules, with consistency favored over peak
+    quality; they do not establish whether the chapters are correct or teach well.
+  annotation_process: ''
+  results: Reported conformance scores ranged from 39.0 to 64.3 out of 100. Six of ten models produced a learning
+    graph and ran all three stages, but only nemotron-3.5-lightning:30b and qwen3.6:35b wrote every chapter they
+    had designed.
+  limitations: All results come from single runs, no person has judged the chapters' correctness, no cloud-generated
+    baseline exists, and the top two books swap places in 39% of reweighted scoring trials.
+  sources:
+  - https://github.com/dmccreary/dgx-eval
+  - https://dmccreary.github.io/dgx-eval/
+  - https://doi.org/10.5281/zenodo.23607609
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c9e9f276b2]
   extracted: '2026-12-23'

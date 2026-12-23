@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: six lessons, 790 lesson completions by 234 tutors
+card:
+  task: Assign a score of 0 or 1 to a tutor's written prediction of the best action in a tutoring scenario or explanation
+    of that action, using the lesson's scoring rubric.
+  items_built: Paid undergraduate tutors supporting middle-school students wrote responses during online training,
+    with 234 tutors completing 790 lessons in total. Tutoring supervisors and a university learning-science research
+    team jointly developed the lessons, whose posttests each included one prediction and one explanation response.
+  example: '"Nori, I noticed what your teacher said to you could have been upsetting and I am here if you would
+    like to talk about it."'
+  scoring: The model's binary scores are compared with the human reference codes. Accuracy, precision, recall, AUC
+    and F1 are reported separately for prediction and explanation responses within each lesson.
+  judge: The reference scores come from two experienced researchers.
+  scale: Binary scores of 0 or 1; accuracy as a percentage, with precision, recall, AUC and F1.
+  validation: Across the six lessons, human agreement ranged from 85.1% to 96.7% for prediction responses and from
+    84.0% to 96.5% for explanation responses; corresponding Cohen's kappa values ranged from 0.55 to 0.88 and from
+    0.68 to 0.93.
+  score_meaning: A score of 1 means the response aligns with the lesson's research-recommended tutoring approach;
+    0 means it does not. Higher evaluation metrics indicate closer agreement with the human codes, with accuracy
+    giving the percentage of responses assigned the correct code.
+  annotation_process: Both researchers scored prediction and explanation responses using lesson-specific annotation
+    rubrics. The released data retain each rater's codes and a human reference score determined between the two
+    raters.
+  results: The highest reported accuracy was GPT-4o's 91% on prediction responses in Building Cultural Competence,
+    with F1 of 0.88. GPT-4o's accuracy ranged from 71% to 91% across lesson and response types, compared with 57%
+    to 88% for GPT-4-turbo.
+  limitations: The authors identify difficulty grading nuanced topics requiring situational reasoning and call for
+    revisiting human grades and rubrics to understand disagreements between models and humans.
+  sources:
+  - https://arxiv.org/abs/2412.10267
+  - https://github.com/CMU-PLUS/LAK2025-Advocacy
+  extracted: '2026-12-23'
+signals:
+  citations: 18
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_16b5fbdfb4, r_05efb708c1, r_cc16db9ae2, r_3bc0e81c13]
   extracted: '2026-12-23'

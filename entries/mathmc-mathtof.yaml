@@ -40,6 +40,35 @@ facets:
   - text
   size: 2,000 questions (1,000 multiple choice, 1,000 true or false)
   rated_responses: false
+card:
+  task: Answer a Chinese elementary-school math question by selecting a multiple-choice option or deciding whether
+    a statement is true or false.
+  items_built: The authors collected 4,000 multiple-choice and 4,000 true-or-false seed questions, then filtered
+    and proofread them to retain 1,000 of each type with labeled answers and explanations. The questions cover arithmetic,
+    algebra, geometry, statistics, reasoning and other topics.
+  example: ''
+  scoring: The model's final answers are compared with the labeled answers, and accuracy is reported separately
+    for MathMC and MathToF as the percentage answered correctly.
+  judge: Answers are checked against the dataset's answer key.
+  scale: Correct or incorrect per question; percentage accuracy for each dataset.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 90% means 900 of the 1,000 questions in
+    a dataset were answered correctly.
+  annotation_process: ''
+  results: 'GPT-4 with the teaching-inspired integrated prompting framework achieved the highest reported accuracy:
+    92.2% on MathMC and 89.2% on MathToF.'
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2410.08068
+  - https://github.com/SallyTan13/Teaching-Inspired-Prompting
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_735be4d3ce

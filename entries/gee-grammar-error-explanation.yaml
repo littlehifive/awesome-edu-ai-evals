@@ -43,6 +43,43 @@ facets:
   modality:
   - text
   size: test sets of 50 German and 53 Chinese pairs for edit extraction; human-judged explanations for 692 German and 200 Chinese pairs
+card:
+  task: Given an erroneous sentence and its corrected version, write a one-sentence explanation for each corrected
+    grammatical error.
+  items_built: The authors sampled learner writing and existing corrections from Falko EssayL1v2.3 and Merlin for
+    German and CGED 2017 HSK writing for Chinese, producing explanation-generation sets of 1,122 and 970 sentence
+    pairs after cleaning. Separate edit-extraction sets contain 500 training and 50 test pairs for German, with
+    1,598 and 186 manually annotated gold edits, and 496 training and 53 test pairs for Chinese.
+  example: 严重性 的问题 → 严重 的问题
+  scoring: Teachers classify generated explanations, and the reported correctness rate is the percentage marked
+    fully correct; missing errors are counted separately. Edit coverage is evaluated with precision, recall and
+    F1 by manually comparing predicted edits with gold edits, accepting alternative edits when they are linguistically
+    meaningful and reach the same corrected sentence.
+  judge: Two German language teachers and one Chinese language teacher judge explanation quality.
+  scale: Categorical explanation judgments and percentage fully correct; edit-coverage precision, recall and F1.
+  validation: The two German teachers agreed on 89.6% of judgments for 96 sentence pairs rated by both.
+  score_meaning: Fully correct means that the edit description, reason and error type are all correct; other judgments
+    identify wrong descriptions, reasons or types, hallucinated errors, and missing errors. A higher correctness
+    percentage means more generated explanations are fully correct, but it does not measure coverage of all errors.
+  annotation_process: The German teachers evaluated 596 unique sentence pairs, including 96 rated by both, yielding
+    692 pair-level annotations covering 1,986 explanations. The Chinese teacher evaluated 200 sentence pairs containing
+    302 explanations using the same criteria. Both German teachers taught 15 to 20 hours per week, and the Chinese
+    teacher taught four classes per week.
+  results: The GPT-4 explanation pipeline achieved 93.9% fully correct explanations in German and 98.0% in Chinese.
+  limitations: The authors identify sentence-only inputs as a limitation for context-dependent errors and note that
+    the Chinese HSK data cover limited topics and proficiency levels, with 28% of evaluated Chinese pairs leaving
+    source errors uncorrected.
+  sources:
+  - https://arxiv.org/abs/2311.09517
+  - https://github.com/Yixiao-Song/GEE-with-LLMs
+  extracted: '2026-12-23'
+signals:
+  citations: 73
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_be498f71b2

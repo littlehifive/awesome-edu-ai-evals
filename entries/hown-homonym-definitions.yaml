@@ -60,6 +60,45 @@ facets:
   modality:
   - text
   size: 164 English homonyms (HoWN), plus 254 to 380 target words in each of five languages (ML-WiC)
+card:
+  task: Define a homonym without contextual clues in the requested Normal, Simple or explain-like-I'm-five style.
+  items_built: Lukas Ellinger adapted coarse-grained noun sense clusters from Proietti et al. (2024), retaining
+    nouns with at least two distinct senses and excluding words shorter than three characters. Filtering for nouns
+    occurring in SemCor with at least two different coarse-grained sense annotations produced 164 English homonyms.
+  example: '"What is the definition of ''word'' in simple language?"'
+  scoring: The judge extracts definitions and identifies context clarification requests and remarks about additional
+    meanings; extracted definitions are matched to WordNet glosses using sentence-transformer cosine similarity,
+    accepting the highest-scoring match only at 0.4 or above. Results report percentages of responses meeting each
+    classification and the average percentage of coarse-grained senses covered, separately by model and prompt style.
+  judge: GPT-4o mini assigns response classifications, and a sentence-transformer model matches extracted definitions
+    to WordNet senses.
+  scale: Per-response definition counts, binary classifications and percentage sense coverage; aggregate classification
+    percentages and mean sense coverage.
+  validation: Against one author's labels on 450 HoWN responses, the judge achieved 93.33% agreement on single-versus-multiple
+    definition classification and 86.44% agreement on Helpful Sense Awareness.
+  score_meaning: A response is complete if it covers all meanings or shows Helpful Sense Awareness by asking for
+    context or acknowledging unlisted meanings; Sense Awareness requires multiple definitions or Helpful Sense Awareness.
+    Higher completeness means more responses meet that rule, while higher coverage means more of the reference senses
+    are represented, without guaranteeing factual accuracy.
+  annotation_process: Automatic evaluation uses a few-shot judging prompt, followed by extraction and analysis of
+    the judge's outputs. For validation, one author labeled 150 responses for each of the three prompt styles.
+  results: 'Among the base models, Qwen3-30B A3B achieved the highest completeness in Table 1 for Normal, Simple
+    and ELI5 prompts: 83.66%, 44.44% and 15.69%, respectively. On a separate 98-word subset unseen during fine-tuning,
+    DPO-tuned Llama 3.1 8B achieved 90.82%, 75.51% and 19.39%.'
+  limitations: The authors identify sensitivity to judge and task prompt wording, possible judge biases and reduced
+    reliability on simplified language, unchecked factual accuracy, and reliance on WordNet alone.
+  sources:
+  - https://arxiv.org/abs/2507.11981
+  - https://huggingface.co/datasets/lukasellinger/homonyms-with-wordnet-wsd
+  - https://github.com/lukasellinger/homonym-eval
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: 15
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_dcee0f06fd

@@ -27,6 +27,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 indicators in 3 dimensions; item count not stated
+card:
+  task: Write tutor responses throughout a multi-turn digital signal processing dialogue with a simulated student,
+    adapting explanations and guidance to the student's knowledge, misconceptions and preferences.
+  items_built: The authors curated textbooks, mathematical derivations and MATLAB/Python code, then generated long-range
+    scripts covering conceptual discrimination, fault diagnosis and code debugging for simulated novices, learners
+    with misconceptions and advanced engineering students. They annotated each scenario with standard solutions,
+    factual truths, required knowledge points and an ideal teaching strategy.
+  example: ''
+  scoring: Each tutor turn is assessed against the scenario's reference solutions, required knowledge points and
+    ideal teaching strategy on six indicators. Scores are averaged across judges, and the reported overall score
+    is the average across the six indicators.
+  judge: GLM-4.5, DeepSeek-V3.1 and Qwen3-max assign the scores.
+  scale: Each turn receives six scores from 1 to 10; the final metric is an average on the same scale.
+  validation: ''
+  score_meaning: Higher scores indicate more accurate and relevant responses, better recall of student weaknesses
+    and preferences, and closer adaptation to the learner's level. They also reward guidance toward self-correction
+    rather than direct answers and changes in teaching strategy when the student gets stuck.
+  annotation_process: The three judge models independently score each dialogue turn.
+  results: CogEvo-Edu, using Qwen3-14B as its instructional backbone, achieved the highest overall score of 9.23,
+    compared with 5.32 for vanilla Qwen3-14B.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2512.00331
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f994bb8e9a]
   extracted: 2026-12-23

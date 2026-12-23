@@ -27,6 +27,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 'Test prompts from 8,200+ programs: 200 each for learning goals and course descriptions, plus profession and professional-standard classification prompts'
+card:
+  task: Generate learning goals or a course description from an educational-program prompt, or assign professional-standard
+    and competency labels to it.
+  items_built: The authors scraped publicly available digital educational programs and designed 1,475 classification
+    prompts for the Atlas of new professions and competencies in Kazakhstan, 202 for professional standards, and
+    200 each for learning goals and course descriptions.
+  example: ''
+  scoring: For generation, GPT-4 rates factual grounding against supporting context, while automated measures assess
+    sentence-to-sentence semantics, prompt overlap, perplexity, sentence lengths and repetition. For classification,
+    automated measures check predicted labels against the source label inventory and ground-truth labels, including
+    semantic matches, exact matches, formatting and duplication; the three dimensions are combined into a weighted
+    Unified Evaluation Score.
+  judge: GPT-4 grades generation groundedness, and automated text and label comparisons calculate the other scores.
+  scale: GPT-4 groundedness ratings from 1 to 10; component metrics combined into a weighted Unified Evaluation
+    Score, with model means reported across prompts.
+  validation: ''
+  score_meaning: Higher Unified Evaluation Scores indicate a better balance of factual grounding, coherence and
+    fluency. Generation groundedness of at least 0.7 is considered acceptable for industrial educational design,
+    coherence of at least 0.4 indicates connected text or appropriate labels, and classification fluency below 0.05
+    indicates clean, non-redundant, structurally valid labels.
+  annotation_process: Generation groundedness is scored automatically by GPT-4 using the supporting context and
+    generated output. Classification outputs are compared automatically with the source label inventory and reference
+    labels.
+  results: Qwen led text-generation groundedness with 0.868. DDeduPModelv7 led classification groundedness with
+    0.784.
+  limitations: The authors identify reliance on GPT-4 as a judge, selection bias from publicly available Kazakhstani
+    programs, domain-specific thresholds with limited transferability, and the need for human review and validation
+    of pedagogical usefulness.
+  sources:
+  - https://www.ijiet.org/vol16/IJIET-V16N9-2697.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 5
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_914bc6922e]
   extracted: '2026-12-23'

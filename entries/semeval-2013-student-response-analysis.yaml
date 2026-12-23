@@ -50,6 +50,45 @@ facets:
   modality:
   - text
   size: about 13,000 student answers to 253 questions
+card:
+  task: Classify a student's one- or two-sentence answer using the question and a correct reference answer, under
+    the five-, three-, or two-category labeling scheme.
+  items_built: Beetle responses came from student interactions with the Beetle II tutor, while SciEntsBank responses
+    came from science assessments collected by Nielsen and colleagues. Four organizers reviewed the questions and
+    removed those that depended on unavailable external material or allowed multiple unrelated correct answers.
+  example: '"Georgia found one brown mineral and one black mineral. How will she know which one is harder?"'
+  scoring: Predicted labels are compared automatically with human reference labels to calculate per-class precision,
+    recall and F1, overall accuracy, macro-average F1 and class-size-weighted F1. Results are reported separately
+    for five test sets and as their simple mean; SciEntsBank's five-way macro-average excludes the rare non-domain
+    class.
+  judge: Automatic comparison with human reference labels assigns the evaluation scores.
+  scale: Five, three or two categorical labels per answer; accuracy and macro-average and weighted-average F1.
+  validation: ''
+  score_meaning: The five labels distinguish a complete correct paraphrase, an incomplete but partly correct answer,
+    an explicit contradiction, an irrelevant answer and a non-domain utterance; the three-way scheme merges incomplete,
+    irrelevant and non-domain answers, while the two-way scheme merges all labels except correct. Higher scores
+    mean closer agreement with human labels, with macro-average F1 giving classes equal weight and weighted-average
+    F1 giving larger classes more weight.
+  annotation_process: Trained human annotators labeled Beetle responses using a scheme mapped to the task categories.
+    SciEntsBank's finer-grained annotations were converted using question-specific heuristics and then manually
+    revised against the category definitions.
+  results: ETS achieved a mean macro-average F1 of 0.720 in the two-way task, compared with 0.682 for the lexical-overlap
+    baseline. There was no single best performer across the five-way test sets.
+  limitations: The authors found that educational correctness labels do not match textual entailment judgments perfectly
+    because some correct answers depend on inferred or assumed information.
+  sources:
+  - https://aclanthology.org/S13-2045/
+  - https://huggingface.co/datasets/nkazi/SciEntsBank
+  - https://huggingface.co/datasets/nkazi/Beetle
+  - https://github.com/myrosia/semeval-2013-task7
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 1785
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

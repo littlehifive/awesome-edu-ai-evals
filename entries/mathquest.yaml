@@ -26,6 +26,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 223 problems (paper); 655 entries in data/MathQuest.json
+card:
+  task: Solve each high-school mathematics problem and give its answer.
+  items_built: The authors curated 223 problems from Indian NCERT grade 11 and 12 mathematics textbooks across 14
+    domains, including sets, trigonometry and the binomial theorem, with the most problems in Sequence and Series.
+    The released MathQuest.json file contains 655 entries.
+  example: ''
+  scoring: Generated answers are compared with the ground-truth answers using exact match, and the percentage of
+    matches is reported on a sample of 100 problems.
+  judge: Exact match with the answer key assigns the scores.
+  scale: Per-answer exact match; percentage accuracy.
+  validation: ''
+  score_meaning: An answer counts as correct when it exactly matches the ground-truth answer; higher accuracy means
+    more correct answers. A score of 24.0% means that 24% of evaluated answers matched.
+  annotation_process: Outputs are compared automatically with the ground-truth answers.
+  results: MAmmoTH-13B achieved the highest MathQuest accuracy after fine-tuning on augmented Math-401 data, at
+    24.0%, compared with 18.1% before fine-tuning.
+  limitations: The authors report difficulties retaining variable values across successive equations and solving
+    complex expressions with nested brackets.
+  sources:
+  - https://arxiv.org/abs/2404.13099
+  - https://github.com/midas-research/mathify
+  extracted: '2026-12-23'
+signals:
+  citations: 31
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e75102988e]
   extracted: '2026-12-23'

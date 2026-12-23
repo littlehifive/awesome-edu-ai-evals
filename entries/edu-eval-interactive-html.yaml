@@ -29,6 +29,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 226 task prompts (78 primary, 96 junior high, 52 high school)
+card:
+  task: Generate a single-file teaching page containing HTML, CSS and JavaScript that explains a specified knowledge
+    point through visual demonstrations, parameter controls and interactive feedback.
+  items_built: The 226 instructions were expanded from structured subject, school-stage, grade, curriculum-directory
+    and teaching-content metadata based on K-12 curriculum standards and teaching syllabi, covering 9 subject-stage
+    combinations and 103 leaf knowledge-point categories. Release checks found no empty main or nested fields and
+    no completely duplicate prompts.
+  example: ''
+  scoring: Generated pages undergo browser testing and automated judging across syntax, scientific and teaching
+    logic, visual rendering and interaction response, with the four layer scores combined into a weighted total.
+    The paper gives weights of 0.1/0.2/0.3/0.4, while the released implementation uses 0.20/0.25/0.25/0.30.
+  judge: Playwright browser tests and configured language-model or vision-language-model judges assess the pages.
+  scale: Four layer scores, L1-L4, and a weighted total.
+  validation: ''
+  score_meaning: L1 assesses syntax, L2 scientific and teaching logic, L3 visual rendering, and L4 interaction response.
+    L3 and L4 are judged scores, not execution-success or interaction-success rates.
+  annotation_process: The pipeline generates HTML, tests it in a browser, and passes page code and screenshots to
+    the configured judging services before saving JSON and CSV reports.
+  results: ''
+  limitations: The maintainers state that screenshot sampling, model-service versions and sampling parameters affect
+    repeat evaluations, that the released pipeline does not guarantee exact reproduction, and that the weight discrepancy
+    between the paper and historical implementation remains unresolved.
+  sources:
+  - https://github.com/347s/ie-code-eval-pipeline
+  - https://www.scidb.cn/s/nA3aIb
+  - https://doi.org/10.57760/sciencedb.43203
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3676534c3c, r_1949ca11b9]
   extracted: 2026-12-23

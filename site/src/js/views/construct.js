@@ -33,7 +33,7 @@ export async function mount({ app, arg }) {
       <p class="links"><a class="btn primary small" href="${catalogHref({ constructs: c.id }, { from: "construct", back })}">See the ${fmt(entries.length)} entries</a><a class="btn small" href="#/constructs?view=matrix">Open the matrix</a></p>
     </header>
 
-    <section class="sec"><h2>Where these entries' questions come from</h2>
+    <section class="sec"><h2>Where these entries' items come from</h2>
       <div class="bar" role="img" aria-label="${ORIGIN_ORDER.map((o) => `${LABELS.origin[o]} ${byOrigin.get(o) || 0}`).join(", ")}">${ORIGIN_ORDER.map((o) => `<a class="s-${o}" href="${catalogHref({ constructs: c.id, origin: o }, { from: "construct", back })}" style="width:${(100 * (byOrigin.get(o) || 0) / total).toFixed(2)}%" title="${LABELS.origin[o]}: ${byOrigin.get(o) || 0}" aria-label="${LABELS.origin[o]}: ${byOrigin.get(o) || 0} entries"></a>`).join("")}</div>
       <ul class="bar-legend">${ORIGIN_ORDER.filter((o) => byOrigin.get(o)).map((o) => `<li style="--sw:${SW[o]}"><a href="${catalogHref({ constructs: c.id, origin: o }, { from: "construct", back })}">${LABELS.origin[o]} <b>${byOrigin.get(o)}</b></a></li>`).join("")}</ul>
     </section>

@@ -26,6 +26,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 121 items (60 core, 61 extension)
+card:
+  task: Correct a German sentence or fill a cloze blank, leaving already-correct sentences unchanged.
+  items_built: 'Both suites are original to the project: the 60-item core suite covers verbs with prepositions,
+    separable verbs, reflexives and da-/wo-compounds. The 61-item extension covers 10 grammar areas not targeted
+    by training, including word order, adjective endings and negation, to check for catastrophic forgetting.'
+  example: ''
+  scoring: An automated evaluation harness reports pass rates, false-correction rates and missed-error rates.
+  judge: The repository's evaluation harness assigns the scores automatically.
+  scale: Percentage passing, percentage of false corrections and percentage of missed errors.
+  validation: ''
+  score_meaning: Higher pass rates mean better performance; lower false-correction and missed-error rates mean fewer
+    unnecessary changes to correct sentences and fewer errors left uncorrected.
+  annotation_process: ''
+  results: The fine-tuned Gemma 4 E4B achieved an 85% core-suite pass rate, compared with 72% for its base model.
+    Its missed-error rate fell from 17% to 9%, and its false-correction rate fell from 34% to 22%.
+  limitations: The public evaluation suites may leak into future models' training data, so the authors caution against
+    trusting scores from models trained after publication.
+  sources:
+  - https://huggingface.co/datasets/kessenma/gemma4-german-tutor-data
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 363
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0b1cce6457]
   extracted: 2026-12-23

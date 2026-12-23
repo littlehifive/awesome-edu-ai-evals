@@ -24,6 +24,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6,358 sentences (1,155 dev, 5,203 test)
+card:
+  task: Rate a learner Chinese sentence for grammaticality and register-specific naturalness on five-point scales,
+    or rewrite it to improve naturalness while preserving its meaning.
+  items_built: 'The 6,358 sentences were drawn from the Guangwai-Lancaster Chinese Learner Corpus, covering exam
+    writing, free writing and transcribed spoken activities across four registers: written formal, written informal,
+    spoken formal and spoken informal. Certified teachers of Teaching Chinese as a Foreign Language supplied ratings,
+    expert revisions and comments on register-related issues, with full-text context included for each sentence.'
+  example: ''
+  scoring: Model ratings are compared with teacher ratings using Quadratic Weighted Kappa (QWK). Rewrites are evaluated
+    using GLEU, BGE-based cosine similarity, Expert-Aligned Perplexity (EAP) and Normalized Compression Distance
+    (NCD).
+  judge: Certified teachers of Teaching Chinese as a Foreign Language provide the reference ratings and revisions.
+  scale: Five-point grammaticality and register-specific naturalness ratings; QWK for rating tasks and GLEU, BGE-based
+    cosine similarity, EAP and NCD for rewriting.
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.5281/zenodo.20297931
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9ce1cd25a8]
   extracted: '2026-12-23'

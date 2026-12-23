@@ -43,6 +43,32 @@ facets:
   - image
   - text
   size: 18,838 image-question-answer rows (Hugging Face train split); 250-pair human-refined benchmark (ViEduVQA_Benchmark.csv, 250 images)
+card:
+  task: Answer a Vietnamese question about an image from a Vietnamese primary-school textbook.
+  items_built: Gemini 1.5 Pro, Gemini 2.0 Flash and Vintern-1B generated question-answer pairs using few-shot and
+    chain-of-thought prompts. The separate human-refined benchmark contains 250 unique images, sampled at 50 images
+    per category.
+  example: What is the woman wearing in the picture?
+  scoring: ''
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/D-Truong/ViEduVQA
+  - https://github.com/ShouyiLeee/ViEduVQA-VietnameseVQA_DataGen
+  - https://doi.org/10.1109/kse68178.2025.11309604
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 11
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_67a522c307

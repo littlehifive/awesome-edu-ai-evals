@@ -39,6 +39,46 @@ facets:
   modality:
   - text
   size: 6 rubric dimensions; test grid of 20 source materials x 6 student profiles x 2 languages
+card:
+  task: Adapt a source teaching material to a student's documented needs while preserving lesson content and meeting
+    the required output structure and student-specific constraints.
+  items_built: The authors hand-wrote six de-identified composite student profiles from interviews with practicing
+    teachers at a college of special education, without using real student records. They paired each profile with
+    20 source materials in Chinese and English and developed the rubric from special-education, accessibility, readability
+    and faithfulness research.
+  example: ''
+  scoring: A deterministic checker executes each profile's constraints against the adapted material and computes
+    the share passed; schema validity is the fraction of outputs that parse into the required JSON structure. The
+    model panel rates quality across six dimensions, and reported judge averages include only outputs for which
+    all three panelists return valid ratings.
+  judge: A deterministic constraint checker and a panel of gemini-3.5-flash, gemini-3-flash-preview and gemini-2.5-flash
+    assign the scores.
+  scale: Quality ratings from 1 to 5; constraint pass rate and schema-validity rate from 0 to 1; drift as the share
+    of previously satisfied requirements lost after revision.
+  validation: Across 1,395 Chinese-side cells, judge scores correlated with rule pass rate at Pearson r approximately
+    0.54. Panelists rated within one point of one another on 96% of cells, with Krippendorff's alpha of 0.525.
+  score_meaning: Higher quality ratings indicate better adaptation, while a constraint pass rate of 1 means every
+    checked requirement is satisfied. An output that fails to parse counts as a structural failure, and higher drift
+    means revision loses more previously satisfied requirements.
+  annotation_process: Each experimental cell was generated once at temperature 0, and revision conditions allowed
+    up to three rounds. All three panelists had to return valid ratings for an output to enter quality averages;
+    this retained 96-97% of Chinese-side cells for the flash-lite and flash tiers, while the pro tier was reported
+    on rule metrics alone.
+  results: On the Chinese evaluation, gemini-2.5-flash with symbolic feedback achieved the highest reported judge
+    score, 4.67 out of 5. Gemini-2.5-pro achieved the highest rule pass rate, 0.985, with either the student profile
+    or explicit constraint text.
+  limitations: The authors limit their claims to one model family and identify incomplete judge coverage, a judge
+    model shared with generation, and the need for expert-teacher validation and learning-outcome evidence.
+  sources:
+  - https://arxiv.org/abs/2612.20010
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7863df1e1c

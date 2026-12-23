@@ -25,6 +25,47 @@ facets:
   rated_responses: true
   modality: [text]
   size: 17 scenarios (8 debugging, 6 iterative debugging, 1 optimization, 2 conceptual)
+card:
+  task: Write a tutor response to a middle school student's VEX VR programming question using the supplied Blockly
+    XML code snapshots and any history of attempted fixes.
+  items_built: The authors created 17 scenarios inspired by errors they observed students making, rather than using
+    real student records, all within VEX's Coral Reef Clean-up assignment. They include eight debugging, six iterative
+    debugging, one optimization and two conceptual questions, with evaluator notes giving the correct diagnosis
+    and iterative entries containing two or three code snapshots.
+  example: ''
+  scoring: The judge scores each response against seven universal criteria and one question-type-specific criterion
+    using scoring guides and hidden evaluator notes, followed by human review. Overall and per-criterion percentages
+    are points earned divided by the maximum possible, with 272 points available overall across 17 questions.
+  judge: Claude Sonnet 4 assigns initial scores, one human reviewer adjudicates them, and a character-count script
+    checks conciseness.
+  scale: Each criterion receives 0-2 points; each response totals 0-16 points; reported scores are percentages of
+    available points.
+  validation: 'The final judge instructions were checked against human-reviewed scores for four models: overall
+    scores were within 0-7 percentage points for three models, with a larger gap for deepseek-r1:8b.'
+  score_meaning: Zero means no credit, one means partial credit and two means full credit under the criterion's
+    general and question-specific guidance. Higher percentages indicate stronger compliance with the tutoring rubric,
+    not demonstrated gains in student learning.
+  annotation_process: The automated pass makes one scoring call per criterion per response and returns a score with
+    a rationale. One human reviewer examines every judgment question by question across all models and trials, reviews
+    confident and borderline changes proposed by the judge, and directs further corrections before calibration notes
+    carry forward to the next question. A final script applies character-count conciseness thresholds using 100
+    characters per sentence.
+  results: With the revised prompt and hybrid scoring, gemma-4:31b ranked first at 89%, followed by qwen3.5:9b at
+    79% and qwen3.6 at 78%.
+  limitations: The authors identify the small item set, prompt revision and testing on the same questions, single-turn
+    design, lack of student learning validation, judge inconsistency, possible reviewer anchoring, uneven calibration
+    across questions, and single generations without confidence intervals or variance estimates as limitations.
+  sources:
+  - https://arxiv.org/abs/2607.05571
+  - https://github.com/InviteInstitute/CSTutorBench
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bd448a1981, r_349fd7f56a]
   extracted: 2026-12-23

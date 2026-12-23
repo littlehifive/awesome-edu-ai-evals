@@ -27,6 +27,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4 criteria
+card:
+  task: Generate a next-step hint and conceptual explanation for a student's current state in a propositional logic
+    proof.
+  items_built: An automated pipeline extracted 1,050 unique problem-solving states from homework interaction logs
+    covering 18 logic tutor problems attempted by 30 randomly selected computer science students at a US public
+    university in Fall 2024. The rubric was adapted from Roest et al.'s framework and refined by two domain experts
+    until they reached consensus with a course instructor.
+  example: '"Final Conclusion: J ∨ K Derivation Steps: 1. F → (G ∧ ¬H), Given 2. I ∧ F, Given 3. H ∨ J, Given 4.
+    ¬F ∨ (G ∧ ¬H), Derived from (1) using Impl"'
+  scoring: Human experts and a rubric-based LLM grader assign separate scores for consistency, clarity, justification
+    and subgoaling, reported as average ratings for each dimension. A modified logic tutor checker separately checks
+    hint correctness, reported as the percentage of hints judged correct.
+  judge: Two experts with 2 to 4 years of experience as logic and intelligent tutoring systems teaching assistants
+    and researchers, an LLM grader, and the tutor's automated logic checker assign scores.
+  scale: Each explanation receives four ratings from 1 to 4; results are mean ratings by dimension and percentage
+    hint accuracy.
+  validation: Human-human Spearman correlations and quadratic weighted Cohen's kappa were respectively 0.90/0.85
+    for consistency, 0.93/0.92 for clarity, 0.92/0.92 for justification and 0.77/0.79 for subgoaling. Human-LLM
+    values were 0.59/0.30, 0.54/0.56, 0.55/0.59 and 0.08/0.16, respectively; the subgoaling results did not meet
+    the Bonferroni significance threshold.
+  score_meaning: 'A rating of 4 is best: higher ratings indicate better alignment with domain rules and the student''s
+    proof state, clearer writing without irrelevant detail, stronger reasoning for the suggested step, and better
+    explanation of its larger purpose without revealing the full solution. A hint fails the correctness check if
+    it is logically incorrect, repeats an existing step or depends on parent steps the student has not derived.'
+  annotation_process: The two experts independently rated a sample of explanations, described as 20% of the dataset
+    and 210 explanations in Table 4, but as 240 in the results prose. The LLM grader applied the same rubric to
+    the full set of explanations, and its scores were compared with expert ratings on the human-rated sample.
+  results: DeepSeek-V3 with few-shot chain-of-thought prompting achieved 75% hint accuracy. Its mean human ratings
+    were 3.90 for consistency, 3.09 for clarity, 2.24 for justification and 1.66 for subgoaling.
+  limitations: The authors limited evaluation to single-step accuracy in one domain, rated only 20% of explanations
+    with humans and noted that the four criteria omit other pedagogical elements important for understanding and
+    learning.
+  sources:
+  - https://arxiv.org/abs/2505.04736
+  extracted: '2026-12-23'
+signals:
+  citations: 19
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c056fe1968]
   extracted: 2026-12-23

@@ -26,6 +26,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 989 generation objectives (489 MathChoice, 500 MathBlank); 10,273 annotated questions
+card:
+  task: Generate a multiple-choice or fill-in-the-blank mathematics question and its unique correct answer for a
+    specified grade, knowledge concepts, difficulty level and core competency.
+  items_built: The authors sampled a 10,273-question bank covering grades 1 to 9, 634 knowledge concepts and 16
+    core competencies, with roughly balanced easy, medium and hard questions. Thirty mathematics-education graduate
+    students annotated grade, concepts, difficulty and competency, yielding 489 educational goals for MathChoice
+    and 500 for MathBlank.
+  example: ''
+  scoring: BLEU, METEOR, ROUGE-L and BERTScore measure variation among questions generated for the same goal, while
+    LLM judges assess knowledge, difficulty, competence and solvability alignment. Win Rate is the share of question
+    pairs in which the generated question is preferred to the gold-standard question for clarity, answer correctness
+    and pedagogical appropriateness.
+  judge: GPT-4o and DeepSeek-V3 assign automatic judgments, with a separate human evaluation by three mathematics-education
+    researchers.
+  scale: BLEU, METEOR, ROUGE-L and BERTScore for diversity; goal-consistency percentages and pairwise Win Rate.
+  validation: ''
+  score_meaning: Lower text-similarity scores indicate greater diversity among questions generated for the same
+    goal. Higher goal consistency indicates better alignment with the requested objectives, and a higher Win Rate
+    means generated questions are preferred to gold-standard questions more often.
+  annotation_process: For human evaluation, 50 generated questions were randomly sampled from each subset, anonymized
+    and presented in random order with the generation method hidden. All three researchers independently evaluated
+    each of the 100 questions for goal consistency and preference against the corresponding gold-standard question,
+    and their judgments were aggregated.
+  results: In the GPT-4o-mini ablation study, the full EduAgentQG framework achieved the highest Win Rate at 32.20%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2511.11635
+  - https://github.com/ECNU-RAIL/EduAgentQG-IPM2026
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 7
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_37dedc7843]
   extracted: '2026-12-23'

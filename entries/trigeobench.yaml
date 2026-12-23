@@ -27,6 +27,50 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 7,000 question-answer pairs, 12,235 figures
+card:
+  task: Solve a Chinese geometry problem using the supplied text, figure and/or reference TikZ code, or generate
+    TikZ code that reproduces a supplied geometry diagram.
+  items_built: Annotators extracted figure-containing problems and solutions from public Chinese secondary-school
+    exams from the preceding three years, filtered degraded and near-duplicate items, manually transcribed the text
+    into LaTeX and authored TikZ figures, then submitted every item to independent review and correction. The evaluation
+    samples 1,000 problems, comprising 500 Easy, 300 Medium and 200 Hard problems, with the remaining problems used
+    for training.
+  example: ''
+  scoring: For reasoning, an LLM grader compares responses with reference answers, awards one point per correct
+    required answer and reports accuracy with sub-questions counted independently. For image-to-TikZ generation,
+    compilation tests yield Gen Acc, rendered images and code are compared with references using image and code
+    similarity metrics, and human judgments yield the proportion of faithful figures.
+  judge: An LLM grader scores reasoning, automated tests score compilation and similarity, and human evaluators
+    judge diagram fidelity.
+  scale: 'Reasoning: 0 to the number of required answers, reported as percentage accuracy; generation: compilation
+    and human-acceptance percentages, SSIM, KID, CLIP, DINO, cBLEU, Token F1 (MTE) and TED.'
+  validation: A human audit of 300 reasoning responses, comprising 78 choice, 84 fill-in, 53 proof and 85 solution
+    items, found 91.7% exact agreement and 99.0% within-one-point agreement with the LLM grader, Pearson r = 0.629,
+    Spearman rho = 0.607 and normalized-score MAE = 0.062.
+  score_meaning: A reasoning point means one required answer is correct; Gen Acc means the code compiles, while
+    Human Acc means the rendered figure is visually and mathematically faithful. Higher scores are better except
+    for KID and TED, where lower scores are better; compilation success alone does not establish geometric correctness.
+  annotation_process: The reasoning grader uses a fixed prompt with item-level rules and JSON outputs, and human-audit
+    scores are normalized by each item's maximum possible score. Human evaluators inspect rendered figures for visual
+    and mathematical fidelity.
+  results: Gemini-3.1-Pro led image-to-TikZ generation with 96.1% compilation accuracy and 73.7% human-evaluated
+    accuracy. Seed-2.0-Pro led reasoning, scoring 84.02% with text and figures and 85.19% with text and reference
+    TikZ.
+  limitations: Scores combine Chinese comprehension with geometry, vision and structured-input use; public-source
+    contamination cannot be ruled out, reference TikZ can reveal exact construction parameters, equivalent programs
+    complicate automatic evaluation, residual annotation errors may remain, and fixed-run point estimates do not
+    establish the significance of small differences.
+  sources:
+  - https://arxiv.org/abs/2610.27626
+  - https://huggingface.co/datasets/Fighting-Bob/TriGeoBench
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 335
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_743ae93733]
   extracted: '2026-12-23'

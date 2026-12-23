@@ -32,7 +32,7 @@ export function someOf(items, max = 3) {
 export const join = (items) => (items || []).filter(Boolean).join(", ");
 
 export function setTitle(...parts) {
-  document.title = [...parts.filter(Boolean), "awesome health ai evals"].join(" | ");
+  document.title = [...parts.filter(Boolean), "awesome edu ai evals"].join(" | ");
 }
 
 // Build a catalog link from facet values: catalogHref({countries: "BRA"}, {from: "map"}).
@@ -46,7 +46,7 @@ export function catalogHref(filters = {}, extra = {}) {
 
 // Turn [text](path) into links. Relative paths point into the repository; absolute URLs stay.
 // Backticks become <code>. Everything else is escaped.
-const REPO = "https://github.com/littlehifive/awesome-health-ai-evals";
+const REPO = "https://github.com/littlehifive/awesome-edu-ai-evals";
 export function md(text) {
   let out = "";
   let i = 0;

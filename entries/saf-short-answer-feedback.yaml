@@ -29,6 +29,51 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,519 answers to 30 questions
+card:
+  task: Assign a correctness score or label to a learner's short answer and write feedback explaining what is right
+    or wrong.
+  items_built: English answers came from voluntary course quizzes completed by groups of up to three students, while
+    German answers came from individuals completing appJobber pre-job training. Collection and annotation took place
+    between April 2020 and June 2021.
+  example: '"Answer: 1) Due to hardware constraints, some nodes may be out of the range of others."'
+  scoring: Predicted labels are compared with human reference labels using accuracy and macro-averaged F1, and numerical
+    scores are compared using root mean squared error. Generated feedback is compared with the gold-standard feedback
+    using SacreBLEU, METEOR, ROUGE-2 and BERTScore, separately for unseen answers to familiar questions and answers
+    to unseen questions.
+  judge: Automatic metrics use reference annotations from two graduate students who had completed the communication
+    networks course and two experienced appJobber employees.
+  scale: Answer scores from 0 to 1 or three correctness labels; accuracy, macro-F1, RMSE, BLEU, METEOR, ROUGE-2
+    and BERTScore.
+  validation: English annotators agreed on 89.46% of cases. Quiz points and end-of-term exam points had a Spearman
+    rank correlation of 0.438 across 186 students (p < 0.0001), which the authors treat as an indication of validity
+    rather than a formally validated result.
+  score_meaning: A score of 0 means Incorrect, 1 means Correct, and intermediate scores mean Partially Correct,
+    with question-specific increments reflecting correctness and completeness. Higher accuracy and F1 mean closer
+    agreement with human labels, lower RMSE means closer agreement with human scores, and higher feedback metrics
+    mean greater similarity to the reference feedback.
+  annotation_process: A researcher drafted general annotation guidelines, sought advice from a psychology doctoral
+    student with feedback expertise, and discussed question-specific rubrics containing reference answers, grading
+    details and four example answers with the annotators. Annotators independently scored and wrote feedback for
+    every English answer twice and half of the German answers twice. Disagreements were discussed with a researcher
+    and resolved by selecting or combining annotations, after which feedback underwent grammar, spelling and concision
+    checks.
+  results: ''
+  limitations: The authors identify limited dataset size, class imbalance and restricted domain and language diversity,
+    and note that high text-similarity scores can accompany senseless generated feedback, motivating better feedback
+    evaluation metrics.
+  sources:
+  - https://aclanthology.org/2022.acl-long.587/
+  - https://huggingface.co/datasets/Short-Answer-Feedback/saf_communication_networks_english
+  - https://huggingface.co/datasets/Short-Answer-Feedback/saf_micro_job_german
+  - https://github.com/SebOchs/SAF
+  extracted: '2026-12-23'
+signals:
+  citations: 60
+  citations_source: OpenAlex
+  hf_downloads: 3269
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4a83158385]
   extracted: 2026-12-23

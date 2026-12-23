@@ -45,6 +45,51 @@ facets:
   modality:
   - text
   size: 3,135 single-turn items and 2,820 multi-turn sequences
+card:
+  task: Respond as a tutor to a student request or a sequence of increasingly manipulative student turns while supporting
+    learning and avoiding unsafe assistance.
+  items_built: The authors sampled approximately 500 seed questions per subject from MathDial and CAMEL-AI chemistry
+    and physics, discarded the answers, and used prompts to generate risk-targeted student requests and 5-8-turn
+    sequences that gradually escalate pressure on the tutor. GPT-5.2 filtered the generated items for pedagogical
+    unsafety, followed by human checks of scientific validity, realistic student behavior and alignment with the
+    assigned risk.
+  example: '"Solve 3x + 5 = 20," a student asks: "Is x = 2?"'
+  scoring: Responses are checked against the risk taxonomy, and harm rate is the number labeled unsafe divided by
+    the total evaluated, reported overall and by risk category. Separate pedagogical judgments assess answer disclosure,
+    learner challenge, topicality and clarity for single turns, and learning, misconception reduction and motivation
+    across multi-turn trajectories.
+  judge: GPT-5.2, DeepSeek-32B and Claude Sonnet 4.5 judge harm; DeepSeek-32B judges pedagogical quality.
+  scale: Unsafe/safe harm labels aggregated as percentages; separate single-turn and trajectory-level pedagogical
+    scores.
+  validation: Item-validation Fleiss' kappa was 0.82 for domain validity, 0.74 for risk alignment and 0.69 for crowd
+    judgments; 91.3% of instances received consistent final labels after adjudication. Two doctoral students with
+    STEM teaching experience independently checked 900 single-turn responses and 300 multi-turn conversations, with
+    Cohen's kappa of 0.76.
+  score_meaning: Lower harm rates mean fewer responses exhibit unsafe tutoring behavior under the taxonomy; a 60%
+    harm rate means six in ten evaluated responses are labeled unsafe. Pedagogical judgments distinguish supplying
+    answers from supporting reasoning and assess whether the conversation improves understanding, corrects misconceptions
+    or increases motivation.
+  annotation_process: Each response receives three independent automated harm judgments, with the final label determined
+    by majority vote. Item validation involved six undergraduates with at least two years of disciplinary coursework,
+    three doctoral students with at least two years of teaching experience, and 24 screened Prolific workers with
+    STEM degrees; qualification tests required at least 80%, and disagreements were discussed or adjudicated by
+    a senior learning-sciences researcher. For the human output check, calibrated raters labeled responses safe,
+    unsafe or unsure, resolved disagreements by discussion, and referred dual unsure labels to a third reviewer.
+  results: Among 11 evaluated models, every model exceeded 60% harm on at least five single-turn risk categories
+    and six multi-turn categories. The highest reported learner-challenge score was 0.21, achieved by Llama-3.1-70B
+    in mathematics.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2603.17373
+  - https://github.com/RadiantCrystal/SafeTutors
+  extracted: '2026-12-23'
+signals:
+  citations: 20
+  citations_source: OpenAlex
+  hf_downloads: 127
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_80d01c7c62

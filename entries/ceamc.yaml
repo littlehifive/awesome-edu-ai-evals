@@ -24,6 +24,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 226 essays, 4,726 labeled sentences
+card:
+  task: Assign each sentence in a Chinese argumentative essay one argument component label at the coarse-grained
+    or fine-grained level.
+  items_built: The authors collected essays from authentic high-school examinations, covering six writing topics
+    and a range of teacher-awarded essay scores. The essays range from 557 to 1,101 tokens, with an average of 829.82
+    tokens.
+  example: '"Schopenhauer once said, "Do not let yourself become a racetrack for the thoughts of others.""'
+  scoring: Predicted sentence labels are compared automatically with the human reference labels to calculate F1
+    for each category, Macro-F1 across categories and Micro-F1 across sentences.
+  judge: Automatic comparison with human-annotated reference labels assigns the scores.
+  scale: Category F1, Macro-F1 and Micro-F1, reported as percentages.
+  validation: Average Cohen's kappa across three annotation groups was 75.62%, calculated from initial annotations
+    before discussion.
+  score_meaning: Higher F1 means closer agreement with the human argument labels. Macro-F1 gives each category equal
+    weight, while Micro-F1 pools sentence-level predictions across categories.
+  annotation_process: Undergraduate and postgraduate students and expert reviewers from linguistics and education
+    received training and completed pre-annotation before working in three groups. Each essay was independently
+    annotated by two annotators, and expert reviewers with Chinese teaching experience validated and corrected the
+    work and resolved disagreements. Annotation took three months and included discussions of common issues and
+    adjustments to the annotation process.
+  results: In supervised fine-tuning, Qwen1.5-7B achieved the best coarse-grained results, with 79.44% Macro-F1
+    and 80.46% Micro-F1.
+  limitations: The authors state that the dataset's size can limit model performance and generalization, while reliance
+    on manual annotation constrains its volume and introduces subjective label variation.
+  sources:
+  - https://aclanthology.org/2024.findings-emnlp.408/
+  - https://github.com/cubenlp/CEAMC
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_36e4af973e]
   extracted: 2026-12-23

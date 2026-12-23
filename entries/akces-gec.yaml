@@ -41,6 +41,39 @@ facets:
   modality:
   - text
   size: 47,371 sentences (505,275 words)
+card:
+  task: Rewrite each Czech sentence to correct its grammatical errors.
+  items_built: Náplava and Straka generated the items from manually annotated essay transcripts in CzeSL-man, additional
+    unreleased CzeSL-man material, and essays by Romani pupils whose first language is the Romani ethnolect of Czech.
+    They converted the three-tier annotations into sentence correction pairs and individual edits using the manual
+    alignments.
+  example: to jsou [hezké → hezcí] chlapci
+  scoring: The MaxMatch scorer compares a model's edits with the human reference edits and reports precision, recall
+    and F0.5 for the test set.
+  judge: The automatic MaxMatch scorer assigns the scores.
+  scale: Edit-based precision, recall and F0.5, reported on a 0-100 scale.
+  validation: ''
+  score_meaning: Precision measures how many proposed edits match the references, while recall measures how many
+    reference edits the model recovers. Higher F0.5 means better edit matching, with precision weighted more heavily
+    than recall.
+  annotation_process: The underlying annotations distinguish transcribed input, word-form corrections and higher-level
+    corrections. Two annotators annotated the development and test sets; two references are retained when their
+    sentence segmentation agrees but their corrections differ.
+  results: 'The authors'' pretrained and fine-tuned Transformer Big model achieved the best overall test result:
+    80.17 F0.5, with 83.75 precision and 68.48 recall.'
+  limitations: Error-type annotations cover only part of the underlying corpus, and some errors have no type label.
+  sources:
+  - https://aclanthology.org/D19-5545/
+  - https://github.com/ufal/low-resource-gec-wnut2019
+  - http://hdl.handle.net/11234/1-3057
+  extracted: '2026-12-23'
+signals:
+  citations: 96
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 13
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_19685684cb

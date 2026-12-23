@@ -40,6 +40,33 @@ facets:
   - voice
   - text
   size: 138 recordings
+card:
+  task: Classify a mistake in a music recording from fixed options, describe it and provide corrective feedback,
+    or compare two performances of the same exercise against a given criterion.
+  items_built: The benchmark contains 138 piano and guitar recordings, each performed correctly or containing one
+    intentional mistake from seven categories, including pitch, rhythm and timing, and harmony.
+  example: ''
+  scoring: Free-text responses are assessed using SBERT cosine similarity and an LLM-as-a-Judge approach with GPT-4o.
+  judge: GPT-4o judges free-text responses.
+  scale: Multiple-choice classification accuracy as a percentage; SBERT cosine similarity for free-text responses.
+  validation: ''
+  score_meaning: Higher classification accuracy means a larger share of recordings have their mistake type correctly
+    classified.
+  annotation_process: ''
+  results: Gemini 2.0 Flash performs best, achieving 43.3% on multiple-choice classification, while three of the
+    four models score below chance on pairwise comparison. The LLM judge rates most mistake descriptions as incorrect,
+    and no model consistently provides feedback useful to a student.
+  limitations: ''
+  sources:
+  - https://doi.org/10.26219/heal.aueb.10123
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bcd3aad7e3

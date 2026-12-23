@@ -29,6 +29,41 @@ facets:
   rated_responses: true
   modality: [text]
   size: 4,002 queries with intent labels, 1,767 with reference answers; 124,512 dialogue-quality labels
+card:
+  task: Generate a teaching-assistant reply to a student's question or chat message, using the conversation history
+    and the student's current course.
+  items_built: The authors systematically sampled 4,002 real user queries with their conversation contexts; 10 teachers
+    or frequent MOOC users labeled intentions and wrote 1,767 reference answers for QA. For general dialogue, volunteers
+    generated 600 queries per model alongside 400 shared queries, producing 1,000 responses per model across 20
+    courses.
+  example: '"What''s the difference between stack and queue?"'
+  scoring: QA answers are compared automatically with human-written reference answers using ROUGE-1, ROUGE-2 and
+    ROUGE-L F1. Dialogue responses receive ratings on six dimensions, with the two annotators' scores averaged and
+    model-level means reported with 95% confidence intervals.
+  judge: ROUGE scores QA automatically; 20 participants, mainly university students, rate dialogue quality.
+  scale: ROUGE-1/2/L F1 for QA; 0, 1 or 2 on each of six dialogue dimensions, reported as mean scores.
+  validation: ''
+  score_meaning: Higher ROUGE means greater overlap with the reference answer. Higher dialogue ratings mean better
+    contextual consistency and relevance, informativeness, factual correctness, human likeness, ability to answer
+    the student's query, and provision of instructive information.
+  annotation_process: QA outputs are compared automatically with the reference answers. Dialogue participants both
+    generated conversations and rated their quality, with each conversation rated by two different annotators.
+  results: 'LittleMu (130B) achieved the highest QA scores: 22.4 ROUGE-1, 11.3 ROUGE-2 and 18.5 ROUGE-L F1. It led
+    five dialogue dimensions, including helpfulness at 1.55 and instructiveness at 1.45, while GLM-130B led humanness
+    at 1.55.'
+  limitations: The authors state that LittleMu still needs to sound more human, noting that its preference for information-rich
+    replies over brief conversational responses may lower its humanness score.
+  sources:
+  - https://arxiv.org/abs/2308.05935
+  - https://github.com/THU-KEG/VTA
+  extracted: '2026-12-23'
+signals:
+  citations: 28
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c423487eac]
   extracted: 2026-12-23

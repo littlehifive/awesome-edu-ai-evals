@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 learner profiles, 5 misconceptions, 600 sessions (plus 58 sensitivity runs)
+card:
+  task: Tutor a synthetic learner holding a Newtonian misconception and help the learner revise it.
+  items_built: The framework uses five learner profiles parameterized from Conceptual Change Theory and the Force
+    Concept Inventory literature. The profiles were crossed with four tutoring conditions and 30 deterministically
+    seeded replications to produce 600 sessions on GPT-4o-mini, with a further 58-session sensitivity run on Claude
+    Sonnet 4.
+  example: ''
+  scoring: The simulator applies a keyword-triggered revision rule to the tutoring dialogues and reports a mean
+    Misconception Revision Rate for each condition. Two independent LLM judges also assign misconception-revision
+    verdicts.
+  judge: A keyword-based simulator rule and two independent LLM judges from different model families assign revision
+    outcomes.
+  scale: Mean Misconception Revision Rate; LLM-judge misconception-revision verdicts.
+  validation: The two LLM judges had Cohen's κ of 0.12 and 0.07 with the simulator and did not reproduce its retrieval
+    gradient. Re-scoring fixed logs with leave-one-keyword-out, IDF-weighted and independently authored vocabularies
+    preserved the gradient, as did perturbing the simulator's numeric constants by ±50%.
+  score_meaning: A higher Misconception Revision Rate means more revision under the simulator's keyword rule, rather
+    than demonstrated learning by human students.
+  annotation_process: ''
+  results: Under the keyword rule, knowledge-graph-augmented RAG had the highest mean Misconception Revision Rate
+    at 0.40, followed by BM25 RAG at 0.33 and the vanilla LLM at 0.24. All LLM-based conditions exceeded the non-LLM
+    template baseline under both the simulator rule and the two LLM judges.
+  limitations: The authors treat the architectural findings as simulator-internal hypotheses for human-subject testing,
+    and the retrieval gradient was reproduced by neither the LLM judges nor the Claude Sonnet 4 sensitivity run.
+  sources:
+  - https://www.mdpi.com/2076-3417/16/19/9938
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e8caaef4db]
   extracted: '2026-12-23'

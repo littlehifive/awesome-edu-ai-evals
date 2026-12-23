@@ -29,6 +29,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 criteria; applied to 30 annotation blocks (10 target words at JLPT N1, N3 and N5) with 5 sentences from each of 3 systems, 450 sentences
+card:
+  task: Suggest five Japanese example sentences that use a target word in the sense shown by a context sentence
+    and suit a specified JLPT proficiency level.
+  items_built: The authors combined target words from Tolmachev and Kurohashi (2017) and Okumura et al. (2011),
+    selecting 10 of 63 for testing and drawing context sentences from yourei and gogo. Testing at N1, N3 and N5
+    produced 30 annotation blocks, each containing five sentences from each of three systems, for 450 sentences.
+  example: ''
+  scoring: Raters assign sentence-level difficulty, sense-similarity and rejection judgments, then judge syntactic
+    diversity and rank each system's five-sentence list. Results are reported as label proportions, rejection percentages
+    and counts of blocks in which each system ranks first.
+  judge: Three native Japanese speakers, two N1-N2 learners and GPT-4-0125-preview assign ratings.
+  scale: JLPT N5-N1; similar or not similar; rejection flag; low, medium or high syntactic diversity; best-to-worst
+    system ranking.
+  validation: Among the three humans who completed enough blocks for the agreement analysis, ICC(3,1) was 0.681
+    for difficulty, 0.258 for sense similarity, 0.238 for rejection, 0.214 for syntactic diversity and 0.218 for
+    ranking. Across three GPT-4 runs, the corresponding values were 0.941, 0.640, 0.861, 0.778 and 0.694.
+  score_meaning: N5 is the easiest difficulty level and N1 the hardest, so suitability means matching the requested
+    level rather than maximizing difficulty. Similarity means preserving the target word's contextual sense, rejection
+    flags unusable or confusing sentences, higher diversity indicates more varied grammatical structures, and first
+    place indicates greatest overall utility for learners at the target level.
+  annotation_process: The authors demonstrated the task and explained the guidelines to volunteers, who saw system
+    outputs in random order; two participants mostly rated N1 and N3 blocks because of time constraints. GPT-4 received
+    modified guidelines and rated each block three times, with a majority vote also calculated, although some votes
+    remained unclear.
+  results: The retrieval system received the most first-place votes overall from every evaluator, including 17 of
+    30 blocks under GPT-4's majority vote. Its average rejection rate was 8%, compared with 13% for LLM-jp and 16%
+    for GPT-3.5.
+  limitations: The authors state that the small volunteer sample and low agreement limit generalization, that guidelines
+    beyond difficulty may be too generic, and that none of the native-speaker raters were language educators.
+  sources:
+  - https://arxiv.org/abs/2506.03580
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ee056486d6]
   extracted: '2026-12-23'

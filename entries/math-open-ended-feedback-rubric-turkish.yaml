@@ -41,6 +41,35 @@ facets:
   modality:
   - text
   size: 120 student responses with AI feedback, each scored on 6 dimensions (4 levels) by 3 experts
+card:
+  task: Write feedback on a student's response to an open-ended mathematics question.
+  items_built: Four questions were selected from number, algebra, geometry, and data and probability. For each question,
+    10 incorrect, 10 partially correct and 10 fully correct student responses were selected, and AI feedback was
+    generated for all 120 responses using the same standard prompt.
+  example: ''
+  scoring: Three experts evaluated each feedback message using an analytic rubric covering mathematical accuracy,
+    diagnostic accuracy, response specificity, next-step guidance, clarity and student-level appropriateness.
+  judge: Three experts assigned the feedback ratings.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: Feedback was particularly strong in mathematical accuracy, clarity and student-level appropriateness,
+    while next-step guidance was comparatively weaker. Overall quality varied significantly by student response
+    score; question context had no significant main effect, but its interaction with student response score was
+    significant.
+  limitations: ''
+  sources:
+  - https://osf.io/2bzky
+  - https://www.nature.com/articles/s41598-026-81660-1
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_68f1002c72

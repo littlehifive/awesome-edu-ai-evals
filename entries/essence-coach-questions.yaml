@@ -24,6 +24,44 @@ facets:
   rated_responses: true
   modality: [text]
   size: 30 questions
+card:
+  task: Answer a question about Essence concepts, recommend software engineering practices for a scenario, or describe
+    a practice using Essence terminology, within a specified limit of 100 to 250 words.
+  items_built: The authors expanded questions inspired by an earlier student test into a balanced set of 30 questions.
+    Information questions came directly from Essence documentation, decision-making questions were deliberately
+    written without a clear answer in the retrieval collection, and some translation questions had answers in that
+    collection.
+  example: '"Describe the pair programming practice using the Essence language."'
+  scoring: BERTScore compares generated responses with reference answers using contextual token embeddings, while
+    experts rate relevance, factual accuracy and completeness; results are reported by question category and overall,
+    including an average across the three human-rated criteria. Retrieval is evaluated separately using Precision@4,
+    MRR and MAP against manually judged context relevance.
+  judge: BERTScore provides automated response scores, and three Essence framework experts provide human ratings.
+  scale: Human ratings from 1 to 3 per criterion, with category and overall averages; BERTScore precision, recall
+    and F1; retrieval Precision@4, MRR and MAP.
+  validation: ''
+  score_meaning: 'Human ratings run from 1 (low) to 3 (high): relevance concerns answering the question, factual
+    accuracy concerns correctness, and completeness concerns sufficient detail and inclusion of Essence references
+    even when not explicitly requested. Higher BERTScore indicates closer semantic correspondence to the reference
+    answer, while higher retrieval scores indicate more relevant results or better ranking.'
+  annotation_process: Three experts scored each response independently of model identity, with answers presented
+    in random order and without attribution. For retrieval evaluation, the retrieved contexts were manually reviewed
+    for each question, recording relevance and order among the four results.
+  results: DeepSeek-V3 with RAG achieved the highest overall human-rated average, 2.415 out of 3. Claude 3.7 with
+    RAG had the highest overall BERTScore F1.
+  limitations: The authors identify imperfect semantic-similarity metrics, subjective human ratings, a small fixed
+    question set without follow-up questions, and possible overfitting to the questions and retrieval documents
+    as limits on generalisation.
+  sources:
+  - https://arxiv.org/abs/2508.16445
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f3fdc3d23a]
   extracted: '2026-12-23'

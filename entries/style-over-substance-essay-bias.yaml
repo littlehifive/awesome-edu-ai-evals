@@ -46,6 +46,31 @@ facets:
   modality:
   - text
   size: '2,400 essays (1,200 original-counterfactual pairs: 2 corpora x 6 flip directions x 100)'
+card:
+  task: Score each original and style-flipped student essay against the relevant corpus rubric.
+  items_built: Local LLMs generated counterfactual essays from PERSUADE 2.0 and CAES essays, and attribute classifiers
+    filtered them to check that the intended style change occurred. Each direction-specific CSV contains 100 original-counterfactual
+    pairs.
+  example: ''
+  scoring: The analysis reports quadratic weighted kappa and Jensen-Shannon distance separately for each attribute
+    flip and scoring model.
+  judge: DeepSeek R1 (8B), Gemma 3 (12B), LLaMA 3 (8B), and Qwen 3 (8B) assign essay scores.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/AlejandroIbarraC/StyleOverSubstance
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0af2f8b0d1

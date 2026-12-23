@@ -28,6 +28,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 447 student questions (30 subjects, 3 levels, up to 5 each)
+card:
+  task: Generate three multiple-choice questions for a student's question, subject area and educational level, each
+    with one correct answer in position A and three incorrect options.
+  items_built: GPT-4o generated five representative student questions for each combination of 30 MMLU subject areas
+    and three educational levels, yielding 450 questions in the paper and 447 in the released file. An LLM rated
+    the questions' reasoning difficulty and knowledge depth from 1 to 5 to check that difficulty increased across
+    educational levels.
+  example: What happens to a plant when it doesn't get enough sunlight or water?
+  scoring: The judge scores each generated set on Educational Value, Diversity, Area Relevance, Difficulty Appropriateness
+    and Comprehensiveness; reported scores are normalized to 100 and averaged across dimensions. It also chooses
+    the better of two sets on each dimension, with the reported win rate averaged over both presentation orders.
+  judge: GPT-4o assigns all quality scores and pairwise preferences.
+  scale: Scores from 1 to 5 on five dimensions, normalized to 100 for reporting; pairwise win rate as a percentage.
+  validation: ''
+  score_meaning: Higher scores indicate greater learning value, broader topic variety, closer alignment with the
+    student's question and subject, better matching to the student's educational level, and fuller coverage of key
+    concepts. Win rate is the percentage of pairwise judgments favoring a method over its comparator.
+  annotation_process: GPT-4o receives rubric prompts to rate each quiz set. Each pairwise comparison is run in both
+    candidate orders to reduce ordering bias.
+  results: ConQuer with GPT-4o-mini scored 75.70 out of 100, with a reported average improvement of 4.8% across
+    the five dimensions over direct generation. It won 77.52% of pairwise comparisons against that baseline.
+  limitations: The authors note that evaluation covers only sets of three multiple-choice questions, uses no human
+    ratings or feedback assessment, and faces generation latency and possible omission or misinterpretation of key
+    concepts.
+  sources:
+  - https://arxiv.org/abs/2503.14662
+  - https://github.com/sofyc/ConQuer
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_120bb10ba9]
   extracted: 2026-12-23

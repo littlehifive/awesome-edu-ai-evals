@@ -2,178 +2,230 @@
 # popover when a reader hovers or taps a label with a dotted underline. build_site.py ships this
 # as meta.labels. Domain terms (LLM-as-judge, rubric, LMIC and so on) live in glossary.yaml.
 # `short` is the popover text; `long` adds a sentence when the popover has room; `term` is the
-# glossary id to link to when one fits.
+# glossary id to link to when one fits. Coded values come from schema/entry.schema.json.
 
 labels:
   # Filters: what it tests
   - id: main-focus
     name: Main focus
-    short: The one category each entry is filed under.
+    short: The one category each entry is filed under, by the role the model plays.
     long: >-
-      Knowledge and exam questions, open-ended answers and conversation, safety, mental health,
-      languages and regions, voice, or evaluation frameworks. Each entry has exactly one, so use
-      the other filters for detail.
-  - id: health-area
-    name: Health area
-    short: The health topics an entry's questions cover, up to four per entry.
+      Tutoring, grading and feedback, teaching materials, answering learners' questions, exam and
+      curriculum knowledge, safety and bias, languages and regions, voice, or evaluation
+      frameworks. Each entry has exactly one, so a tutoring set in Hindi is filed under tutoring;
+      use the other filters for language and place.
+  - id: subjects
+    name: Subject
+    short: The school subjects an entry's items cover, up to four per entry.
+    long: >-
+      "Several subjects" is for exam suites that span many named subjects; "Any subject" is for
+      frameworks and rubrics not tied to one; "Other subjects" covers arts, physical education and
+      vocational subjects. "Not stated" means the sources don't say.
+  - id: levels
+    name: Education level
+    short: The stages of education the items are written for, from early childhood to higher education, using UNESCO's ISCED levels.
+    long: >-
+      Early childhood (ISCED 0), primary (1), lower secondary (2), upper secondary (3), higher
+      education (5 to 8), and adult and vocational (4, adult literacy and technical training).
+      An entry for "K-12" is listed under primary and both secondary levels.
+    term: isced
+  - id: curricula
+    name: Curriculum or exam
+    short: Whose curriculum, standard or exam the items or reference answers follow, as the source names it, such as Kenya CBC or Gaokao.
+    long: Left blank when the source names none; it is never guessed from the country.
+    term: curriculum
   - id: users
     name: Who it's for
-    short: Who the chatbot being tested is meant to serve.
-    long: Patients and the public, community health workers, nurses and midwives, pharmacists, clinicians, or medical students.
-    term: community-health-worker
+    short: Who the AI tool being tested is meant to serve.
+    long: >-
+      Learners, teachers and tutors (including teacher trainees), parents and caregivers, or
+      school leaders. A grading tool serves teachers; a tutor serves learners.
   - id: construct
     name: What it judges
-    short: A quality of a model's answer or behaviour that evaluations score, such as factual accuracy or empathy.
+    short: A quality of a model's output that evaluations score, such as identifying the learner's mistake or not revealing the answer.
     long: >-
-      Each benchmark uses its own terms, so they were matched, with LLM help, to 76 shared
-      constructs in 13 domains. A term can match more than one construct, and the matching is
+      Each benchmark uses its own terms, so they are matched, with LLM help, to shared constructs
+      grouped in domains. A term can match more than one construct, and the matching is
       exploratory.
   - id: domain
     name: Domain
-    short: One of 13 groups of related constructs, such as Safety and harm avoidance.
+    short: A group of related constructs, such as feedback quality or safety.
   - id: term
     name: Scoring term
-    short: A quality an entry scores answers on, in the source's own words, such as "Completeness" or "Emergency referrals".
+    short: A quality an entry scores outputs on, in the source's own words, such as "Mistake identification" or "Actionability".
     long: >-
       Agents copied each term with its definition from the paper, dataset card or README, word for
       word where the source gives one.
   - id: term-level
     name: Kind of term
-    short: What the source calls a term, such as an axis, dimension, criterion, metric, category or principle.
-    long: Sources nest their terms. HealthBench, for example, has themes, and each theme has criteria.
+    short: What the source calls a term, such as a dimension, criterion, metric, category or principle.
+    long: Sources nest their terms. A pedagogy framework may have principles, and each principle has criteria.
 
-  # Filters: where the questions come from
+  # Filters: where the items come from
   - id: origin
     name: Origin
-    short: Where an entry's questions were written, and whether they were made for that place.
+    short: Where an entry's items (questions, essays, dialogues) were written, and whether they were made for that place.
     long: >-
       Each entry gets exactly one. The values are LMIC, adapted for an LMIC, translated but not
       adapted, high-income, no specific country, and not stated.
     term: lmic
   - id: origin-lmic
     name: LMIC
-    short: At least some questions were written in or for a low- or middle-income country.
+    short: At least some items were written in or for a low- or middle-income country.
     term: lmic
   - id: origin-adapted
     name: Adapted for an LMIC
-    short: Questions written elsewhere, then changed to fit a low- or middle-income setting.
+    short: Items written elsewhere, then changed to fit a low- or middle-income setting.
     long: >-
-      Typical changes are local drug names, units, guidelines or disease patterns. A plain
+      Typical changes are local names, money, units, curriculum content or exam format. A plain
       translation doesn't count; that's "Translated, not adapted".
     term: localization
   - id: origin-translated
     name: Translated, not adapted
-    short: Questions translated into a language used in a low- or middle-income country, with no other changes.
+    short: Items translated into a language used in a low- or middle-income country, with no other changes.
     long: >-
-      These test whether a model copes with the language. Whether its advice fits the local
-      health system is a separate question.
+      These test whether a model copes with the language. Whether its teaching fits the local
+      curriculum and classroom is a separate question.
   - id: origin-high
     name: High-income
-    short: All of the questions come from high-income countries.
+    short: All of the items come from high-income countries.
   - id: origin-global
     name: No specific country
-    short: The questions were written to be general, with no particular country in mind.
+    short: The items were written to be general, with no particular country in mind.
   - id: origin-unstated
     name: Not stated
-    short: The source doesn't say where the questions come from.
+    short: The source doesn't say where the items come from.
     long: >-
-      This is the largest group. It often means the questions were generated by an LLM or pulled
-      from the web without a record of where they came from.
+      It often means the items were generated by an LLM, role-played by crowdworkers or pulled from
+      the web without a record of where they came from.
   - id: income-group
     name: Income group
-    short: The World Bank income group of the countries an entry's questions come from.
-    long: Low, lower-middle, upper-middle or high income. An entry with questions from several countries can sit in several groups.
+    short: The World Bank income group of the countries an entry's items come from.
+    long: Low, lower-middle, upper-middle or high income. An entry with items from several countries can sit in several groups.
     term: world-bank-income-group
   - id: region
     name: Region
-    short: One of WHO's six regions, for the countries the questions come from.
+    short: One of WHO's six regions, for the countries the items come from.
     term: who-region
   - id: country
     name: Country
-    short: Countries where the questions were written.
-    long: The people who rated answers and the team that built the entry can be based elsewhere; entry pages list those separately.
+    short: Countries where the items were written, such as the country of an exam or the school whose students wrote the essays.
+    long: The people who rated outputs and the team that built the entry can be based elsewhere; entry pages list those separately.
   - id: language
     name: Language
-    short: Languages the questions are written in.
+    short: Languages the items are written or spoken in.
   - id: localization
     name: Made for this setting?
-    short: Whether the questions were written for the place they come from, adapted from another source, or translated.
+    short: Whether the items were written for the place they come from, adapted from another source, or translated.
     term: localization
 
   # Filters: how it works
   - id: kind
     name: Benchmark or framework
-    short: Benchmarks ship test questions and a scoring method; frameworks are rubrics or criteria, with or without their own questions.
+    short: Benchmarks ship test items and a scoring method; frameworks are rubrics or criteria, with or without their own items.
     term: benchmark
   - id: benchmark
     name: Benchmark
-    short: Test questions or cases plus a way to score a model's answers, released or described so others can reuse them.
+    short: Test items plus a way to score a model's outputs, released or described so others can reuse them.
     term: benchmark
   - id: framework
     name: Evaluation framework
-    short: A rubric or set of criteria for judging a model's health answers, with or without its own test questions.
+    short: A rubric or set of criteria for judging a model's educational outputs, with or without its own test items.
     term: evaluation-framework
   - id: methods
     name: How it's scored
-    short: The ways a model's answers are judged, of which an entry can use several.
+    short: The ways a model's outputs are judged, of which an entry can use several.
   - id: mcq
     name: Multiple choice or exact match
-    short: The model picks an option or gives a short answer that is checked automatically.
+    short: The model picks an option or gives a short answer that is checked against an answer key.
     term: exact-match
   - id: metric
-    name: Automatic text metric
-    short: Answers are compared with a reference answer by a formula, such as BLEU, ROUGE or BERTScore.
-    term: bleu-rouge
+    name: Automatic metric
+    short: A formula scores the output, such as word overlap with a reference (BLEU, ROUGE) or agreement with human grades (QWK, correlation).
+    term: automatic-metric
+  - id: trained-scorer
+    name: Trained scoring model
+    short: A model trained to score outputs, such as a reward model or a fine-tuned classifier.
+    term: trained-scorer
   - id: llm-judge
     name: LLM judge with a rubric
-    short: Another language model scores each answer against a rubric.
+    short: Another language model scores each output against a rubric or a reference.
     term: llm-judge
-  - id: expert
-    name: Expert rating
-    short: Clinicians or other experts read and rate the answers.
-    term: expert-rating
+  - id: educator
+    name: Educator rating
+    short: Teachers, tutors or education experts read and rate the outputs.
+    term: educator-rating
+  - id: annotator
+    name: Annotator rating
+    short: Trained annotators, crowdworkers or researchers who are not educators read and rate the outputs.
+    term: annotator-rating
   - id: simulated
-    name: Simulated conversation
-    short: The model talks with a simulated patient or user over several turns.
-    term: simulated-patient
+    name: Simulated learner
+    short: A language model plays the student in a conversation with the model under test.
+    term: simulated-learner
+  - id: role-play
+    name: People role-playing learners
+    short: People act as learners in live conversations with the model under test.
+    term: human-role-play
   - id: real-users
-    name: Real users' conversations
-    short: Answers are scored on conversations with real people using a deployed chatbot.
-    term: real-user-queries
+    name: Real users' sessions
+    short: Outputs are scored on real learners' or teachers' sessions with a deployed tool.
+    term: real-user-data
+  - id: rated
+    name: Rated responses
+    short: Whether the release includes people's ratings of tutor or model responses, so you can check an automatic judge against them.
+    long: Ratings of student work, such as essay scores, don't count; ratings that were collected but not released don't either.
+    term: rated-responses
+  - id: modality
+    name: Format
+    short: Whether the items are text, include images (such as diagrams or photographed work), or are spoken.
   - id: provenance
-    name: How the questions were made
-    short: Where the test questions came from.
+    name: How the items were made
+    short: Where the test items came from.
     long: >-
-      Real user questions, written by clinicians, written by community members, exam questions,
-      generated by an LLM, taken from an earlier dataset, web forums, or research literature. An entry
-      can use several.
+      Real users' messages, written by educators, learners or researchers, exam questions,
+      textbooks and curricula, student work, transcripts of human teaching, role-played dialogues,
+      generated by an LLM or by code, taken from an earlier dataset, or web forums. An entry can
+      use several.
 
   # Filters: access and source
   - id: data-access
     name: Data access
     short: Whether you can get the test data.
     long: >-
-      Open means anyone can download it; request access means sign-up or approval first. Not
-      released means the authors keep it private; described only means the paper describes the set
-      but shares no data.
+      Open means anyone can download it; request access means sign-up, approval or competition
+      registration first. Not released means the authors keep it private; described only means the
+      source sets out the rubric or items but shares no dataset.
   - id: builders
     name: Who built it
     short: The kind of organization behind the entry.
-    long: Academic, industry lab, implementer or NGO, government, or multilateral agency.
+    long: >-
+      Academic; industry lab (AI model companies); implementer (NGOs, edtech companies and school
+      networks that run programs or deploy tools); research organization or funder (foundations
+      and research nonprofits that build or fund evaluations); government (including national
+      assessment bodies); multilateral agency; or an individual with no stated affiliation, as on
+      many Hugging Face and GitHub uploads.
+    term: implementer
   - id: venue
     name: Published as
-    short: Peer-reviewed paper, preprint, or grey literature such as reports, dataset cards and websites.
+    short: Peer-reviewed paper, preprint, or grey literature such as reports, blog posts, competition pages and dataset cards.
+  - id: grey
+    name: Grey literature
+    short: Described in a report, blog post, program page or dataset card rather than a paper.
+    long: >-
+      Grey-literature entries are kept when they describe items or a rubric in enough detail to
+      reuse. The catalog lists entries with a paper or released dataset first.
   - id: family
     name: Adaptation family
-    short: An original benchmark plus the translations and adaptations others built from it.
-    long: MedQA has the largest family. The catalog groups a family under its original by default.
+    short: An original benchmark plus the translations, extensions and adaptations built from it.
+    long: The catalog groups a family under its original by default.
   - id: signals
     name: Citations, downloads and stars
     short: Citations from OpenAlex, downloads from Hugging Face and stars from GitHub, as of the build date.
     long: They measure attention rather than quality.
   - id: featured
     name: Featured
-    short: A short hand-picked list of widely used or LMIC-grounded entries to start with, including the Global Health AI Benchmarks set.
+    short: A short hand-picked list of widely used, LMIC-built and implementer-built entries to start with.
 
   # Matching terms to constructs
   - id: match
@@ -187,8 +239,8 @@ labels:
     name: Narrower
     short: The term covers one part of the construct.
     long: >-
-      For example, "tells the user to call emergency services" is a narrower form of emergency
-      escalation. Most matches are narrower, because benchmarks tend to score specific behaviours.
+      For example, "points to where the student's mistake is" is a narrower form of diagnosing the
+      learner's mistake.
   - id: match-broader
     name: Broader
     short: The term covers this construct and more besides.
@@ -197,11 +249,10 @@ labels:
     short: The term overlaps the construct but also measures something else.
   - id: disagree
     name: Benchmarks disagree
-    short: Benchmarks disagree on what a good answer looks like here, so their scores aren't comparable without reading each definition.
+    short: Benchmarks disagree on what a good output looks like here, so their scores aren't comparable without reading each definition.
     long: >-
-      Three constructs carry this flag: appropriate test use and cost of care, scope boundaries, and
-      fairness across groups. For example, some benchmarks treat "consult a professional" as always
-      safe, while others penalize it as an empty deflection.
+      The flag is set when the taxonomy is reconciled, for constructs whose sources define a good
+      output in conflicting ways.
 
   # Sources
   - id: full-text

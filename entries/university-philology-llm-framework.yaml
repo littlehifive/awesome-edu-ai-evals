@@ -42,6 +42,49 @@ facets:
   modality:
   - text
   size: '5 rubric criteria and 6 error codes (pilot: 120 excerpts, 45 answers, not released)'
+card:
+  task: Transcribe, normalize, expand abbreviations or link names in a historical fisheries record, or grade a student's
+    emendation and glossing answer against a rubric.
+  items_built: The pilot selected 120 multi-line station-log excerpts from ICES archives (1902-1939) and U.S. Fish
+    Commission/NOAA logs (1885-1925); two domain experts independently prepared reference transcriptions, normalizations
+    and entity links using WoRMS and digitized catch tables. A classroom pilot used 45 anonymous graduate seminar
+    answers to 15 ICES station logs.
+  example: ''
+  scoring: Record-task outputs are compared with expert keys using abbreviation-expansion exact match, entity-linking
+    F1, unit and numeral normalization accuracy, transcription character error rate, and unsupported-assertion and
+    citation-error counts. Grading predictions are compared with lecturer scores using quadratic weighted Cohen's
+    kappa or intraclass correlation; the example emendation and glossing rubric weights reading accuracy at 30%,
+    evidence use and reasoning quality at 25% each, and uncertainty handling and presentation at 10% each.
+  judge: Expert keys provide the record-task references, and two philology lecturers provide the classroom grading
+    references.
+  scale: Exact-match and normalization accuracy percentages, entity-linking F1, character error rate and error counts;
+    grading agreement as quadratic weighted kappa or intraclass correlation.
+  validation: The two experts constructing the record keys achieved inter-annotator κ = 0.91. Model-lecturer grading
+    agreement was κw = 0.87 for reading accuracy, 0.84 for evidence use and 0.72 for reasoning quality; the native
+    versus non-native English comparison gave Δκw = 0.02, p = 0.64.
+  score_meaning: Higher accuracy, F1 and agreement values are better, while lower character error rates and error
+    counts are better. The proposed moderation thresholds are κw ≥ 0.80 for sample moderation, 0.60 ≤ κw < 0.80
+    for full moderation, and κw < 0.60 for human-only scoring.
+  annotation_process: Two domain experts independently transcribed, normalized and linked every record, and two
+    philology lecturers graded the 45 anonymous seminar answers alongside the moderated LLM. The prescribed grading
+    workflow calibrates the model on instructor-scored submissions, examines conflicts and updates prompts. Human
+    graders then moderate all failing and borderline submissions, a random sample of others, and cases exceeding
+    a disagreement threshold before grades are distributed.
+  results: GPT-4o with retrieval, structured justification and uncertainty flagging achieved 94.1% abbreviation-expansion
+    exact match, 0.91 entity-linking F1, 96.2% unit and numeral normalization accuracy, and 0.049 transcription
+    character error rate. It produced two unsupported assertions versus 31 for GPT-4o without retrieval, a 93.5%
+    reduction.
+  limitations: ''
+  sources:
+  - https://nesciences.com/wp-content/uploads/2026/12/263166.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_76a40664f6

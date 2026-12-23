@@ -39,6 +39,40 @@ facets:
   modality:
   - text
   size: 9 dimensions, 49 to 60 binary criteria; 6 child personas; 131 simulated conversations reported
+card:
+  task: Conduct a 16-turn coding tutoring conversation with a simulated child, helping the child think through problems
+    rather than supplying complete solutions.
+  items_built: 'The framework generates conversations with Grok 3 Mini playing six child personas: Engaged Beginner,
+    Reluctant Starter, Confident Rusher, Shy & Uncertain, Off-Topic Explorer and Misconception Holder. Its rubric
+    draws on Lepper, Chi, Graesser, VanLehn, Vygotsky, Bruner and Schoenfeld''s work on tutoring, scaffolding and
+    metacognitive coaching.'
+  example: ''
+  scoring: Each transcript is scored against binary criteria within nine dimensions, and the dimension scores are
+    combined using a weighted average. Elicitation receives 20%; agency, metacognition, discovery and scaffolding
+    each receive 15%; frustration receives 10%; interaction receives 5%; error handling receives 3%; and concept
+    boundary receives 2%.
+  judge: Nine Haiku 4.5 judges each score one pedagogical dimension.
+  scale: Binary criteria; weighted final score from 0% to 100%.
+  validation: ''
+  score_meaning: Higher scores indicate stronger adherence to the pedagogical rubric, including eliciting the child's
+    thinking, preserving their agency and calibrating help. The score measures teaching behavior rather than factual
+    accuracy or code generation ability.
+  annotation_process: After each conversation, the nine judges evaluate the transcript in parallel, with one judge
+    assigned to each dimension.
+  results: Sonnet 4.6 scored highest, averaging 84% across the misconception holder, confident rusher, reluctant
+    starter and shy uncertain personas.
+  limitations: The authors report that prompts optimized for Sonnet can hurt cheaper models, so prompt design does
+    not transfer reliably across model tiers.
+  sources:
+  - https://github.com/yail259/benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_959cf1236e

@@ -27,6 +27,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5,819 responses to 8 questions
+card:
+  task: Label an undergraduate student's response to a statistics question as Correct, Partially Correct or Incorrect.
+  items_built: CLASSIFIES contains 5,819 responses to eight statistics questions used in undergraduate classrooms
+    at six U.S. universities; the evaluated subset comes from two universities. Each question includes a model solution,
+    a sample response and a component-based rubric defining levels of correctness.
+  example: ''
+  scoring: Predicted labels are compared with the human reference labels, and classification performance is reported
+    as accuracy and F1 across evaluated responses.
+  judge: The reference labels were assigned by trained undergraduates.
+  scale: 'Three labels: Correct, Partially Correct and Incorrect; accuracy and F1 reported as percentages.'
+  validation: ''
+  score_meaning: Each correctness label corresponds to specific components of the model solution defined in the
+    question's rubric. Higher accuracy means more predictions match the human labels, while higher F1 indicates
+    better classification performance.
+  annotation_process: Trained undergraduates labeled student responses using question-specific, component-based
+    rubrics.
+  results: The best reported classifier was fine-tuned Longformer-large using student answers and model solutions,
+    with 83.41% accuracy and 83.31% F1. Among the evaluated generative models, GPT4o achieved the highest accuracy
+    at 74.23%, with 71.52% F1.
+  limitations: 'Some student responses appear to be AI-assisted: GPTZero flagged 28.8% of 400 sampled original responses,
+    with acknowledged uncertainty in its detection results.'
+  sources:
+  - https://arxiv.org/abs/2504.03877
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1bc7ebea3e]
   extracted: 2026-12-23

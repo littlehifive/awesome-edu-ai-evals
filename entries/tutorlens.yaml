@@ -24,6 +24,32 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,000 conversation snapshots with per-conversation rubrics (4-8 criteria each); responses from five models under two prompts
+card:
+  task: Write the next tutor response given a tutoring conversation history and the learner's latest utterance.
+  items_built: A Gemini multi-agent pipeline generated the conversation snapshots, with each record containing the
+    conversation history, learner utterance, latent state summary and schema metadata. Rubrics were generated through
+    the Gemini batch API, pairing each snapshot with a learner-state analysis, an ideal next move and 4-8 weighted
+    criteria.
+  example: ''
+  scoring: An LLM judge evaluates each candidate tutor response against its conversation-specific rubric and outputs
+    a rating.
+  judge: The judge is gemini-3.1-pro-preview.
+  scale: ''
+  validation: The README states that the LLM judge was validated against teacher annotations.
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/cyoon47/TutorLens
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_03296d6e4e]
   extracted: '2026-12-23'

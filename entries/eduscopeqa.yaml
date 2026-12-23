@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3,176 QA pairs in the paper; 2,405 in the repository
+card:
+  task: Answer an open-ended classroom question using the supplied source text, retrieving a specific fact or synthesizing
+    information across a section or an entire work.
+  items_built: GPT-4.1 generated questions and reference answers from sampled text chunks, section summaries and
+    recursively produced whole-text summaries, then filtered out unanswerable or trivial questions. The repository
+    releases 2,405 pairs covering History, Literature and Science, while the paper also includes Computer Science
+    monographs from arXiv.
+  example: '"Which genera of soil bacteria are involved in the denitrification process?"'
+  scoring: For each question, every pair of systems' answers is compared on comprehensiveness, directness, faithfulness
+    to ground truth and learnability. The two order-swapped judgments are combined into a winner or tie, and results
+    are aggregated as win rates by criterion, subject and question type.
+  judge: GPT-4.1-Nano assigns the pairwise judgments.
+  scale: Win, loss or tie per pair and criterion; aggregate win rates from 0 to 1.
+  validation: ''
+  score_meaning: Comprehensiveness measures coverage, directness measures concision and relevance, faithfulness
+    measures consistency with ground truth, and learnability measures explanatory clarity, reasoning and teaching
+    value. Higher win rates indicate stronger performance relative to the systems compared, rather than an absolute
+    proportion of correct answers.
+  annotation_process: A fixed prompt presents two candidate answers as Option A and Option B and asks for a preferred
+    answer or a tie on each criterion. Each comparison is judged twice with the answer order reversed to reduce
+    positional bias.
+  results: The branching system achieved the highest overall faithfulness, with reported win percentages of 68.5%
+    against OpenAI RAG, 79.8% against GraphRAG Local and 60.2% against GraphRAG Global.
+  limitations: The authors identify the need to validate alignment with educational outcomes through classroom pilots
+    and teacher-student co-design, extend evaluation beyond text to images and videos, and test the branching mechanism
+    more rigorously.
+  sources:
+  - https://arxiv.org/abs/2509.07846
+  - https://github.com/Amay-J/EduScopeQA
+  extracted: '2026-12-23'
+signals:
+  citations: 14
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_68c7a72e75]
   extracted: 2026-12-23

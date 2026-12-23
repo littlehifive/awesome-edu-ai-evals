@@ -24,6 +24,48 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 666 problems across 12 topics
+card:
+  task: Solve each introductory physics problem and return a numerical answer or multiple-choice selection with
+    a step-by-step solution.
+  items_built: The researchers generated 666 questions across 12 Newtonian mechanics topics from template problems,
+    using chained prompts and Python tools to vary numerical values, spatial arrangements and contexts while checking
+    solutions. Banks contain 10-48 items in four response formats, and at least one physics faculty member reviewed
+    each bank for pedagogical accuracy and technical correctness.
+  example: A ball is rolling with some initial speed. It enters a 2.0 m long patch of mud, which provides a constant
+    resistive force. Nearing the middle of the mud patch, it hits an elastic band that stretches until the ball
+    stops.
+  scoring: Correct-answer proportions are calculated for each item and averaged across models, with bank-level mean
+    accuracy and standard deviation across variants reported. An extended Fisher's exact test checks whether accuracy
+    differs across variants, and Pearson correlation compares model and student item-level accuracies within each
+    bank.
+  judge: ''
+  scale: Accuracy from 0 to 1; within-bank standard deviation; homogeneous or heterogeneous classification at α
+    = 0.05; Pearson correlation.
+  validation: Across 15 banks with student data, correlations between model and student item-level accuracy ranged
+    from −0.198 to 0.594, with six banks exceeding 0.30.
+  score_meaning: Higher accuracy means easier problems for the evaluated group, while lower standard deviation means
+    more consistent difficulty across variants. Banks are classified as homogeneous when Fisher's test gives p >
+    0.05 and heterogeneous otherwise; higher positive Pearson correlation indicates closer alignment between model
+    and student difficulty patterns.
+  annotation_process: The 17 models received zero-shot prompts requesting JSON-formatted reasoning and answers,
+    using settings from their model cards. Analysis was restricted to numerical-response and multiple-choice items
+    because smaller models struggled with multiple-answer and categorization formats.
+  results: Qwen3-4B Thinking achieved numerical-response accuracy of 0.915, while Qwen3-4B Instruct achieved multiple-choice
+    accuracy of 0.821. Student responses classified 11 of 15 deployed banks, or 73%, as homogeneous.
+  limitations: The authors state that small models show floor effects, very large models show ceiling effects, and
+    model-based validation is ineffective for banks with ceiling effects or multiple-choice questions whose difficulty
+    depends heavily on distractor design.
+  sources:
+  - https://arxiv.org/abs/2602.05114
+  - https://github.com/Zhongzhou/ESTELA-physics-problem-bank
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f80e241896]
   extracted: '2026-12-23'

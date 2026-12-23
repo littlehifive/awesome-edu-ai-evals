@@ -4,7 +4,7 @@
 
 import { card, listHead, listRow } from "../cards.js";
 import { D, domainOf, tally } from "../data.js";
-import { FACETS, FACET_KEYS, MORE, PRIMARY, help, valueName } from "../labels.js";
+import { FACETS, FACET_KEYS, MORE, PRIMARY, activeFacets, help, valueName } from "../labels.js";
 import { pageHead } from "../ui.js";
 import { $, $$, debounce, esc, fmt, setTitle } from "../util.js";
 
@@ -22,7 +22,7 @@ const FROM = {
 let S; // state while mounted
 const hayCache = new Map();
 const hay = (e) => {
-  if (!hayCache.has(e.id)) hayCache.set(e.id, `${e.name} ${e.summary} ${e.id} ${e.languages.join(" ")} ${e.country_names.join(" ")} ${e.collection ? e.collection.title : ""}`.toLowerCase());
+  if (!hayCache.has(e.id)) hayCache.set(e.id, `${e.name} ${e.summary} ${e.id} ${e.languages.join(" ")} ${e.country_names.join(" ")} ${e.curricula.join(" ")} ${e.collection ? e.collection.title : ""}`.toLowerCase());
   return hayCache.get(e.id);
 };
 
@@ -48,8 +48,10 @@ function matches(e, st, except) {
 }
 
 const cite = (e) => (e.signals && e.signals.citations) || 0;
+// Entries with a paper or a released dataset come before grey literature in the default order.
+const grey = (e) => (e.source_type === "report or web page" ? 1 : 0);
 const SORT_FN = {
-  featured: (a, b) => (b.featured - a.featured) || cite(b) - cite(a) || a.name.localeCompare(b.name),
+  featured: (a, b) => (b.featured - a.featured) || grey(a) - grey(b) || cite(b) - cite(a) || a.name.localeCompare(b.name),
   citations: (a, b) => cite(b) - cite(a) || a.name.localeCompare(b.name),
   year: (a, b) => b.year - a.year || a.name.localeCompare(b.name),
   name: (a, b) => a.name.localeCompare(b.name),
@@ -113,10 +115,11 @@ function facetHtml(key, st) {
 }
 
 function moreHtml(st) {
-  const anySel = MORE.some((k) => (st.sel[k] || []).length) || MORE.includes(st.open);
+  const more = activeFacets(MORE);
+  const anySel = more.some((k) => (st.sel[k] || []).length) || more.includes(st.open);
   const open = S.open.has("more") ? S.open.get("more") : anySel;
   return `<details class="more" data-key="more"${open ? " open" : ""}><summary>More filters <i class="ph ph-caret-down" aria-hidden="true"></i></summary>
-    <ul class="more-list">${MORE.map((key) => {
+    <ul class="more-list">${more.map((key) => {
       const F = FACETS[key];
       const n = (st.sel[key] || []).length;
       const isOpen = S.open.has(key) ? S.open.get(key) : (n > 0 || st.open === key);
@@ -131,7 +134,7 @@ function renderRail(st) {
     : a.dataset.find ? `[data-find="${a.dataset.find}"]` : a.dataset.seg ? `[data-seg="${a.dataset.seg}"][value="${a.value}"]`
       : a.dataset.more || a.dataset.less ? `[data-list="${a.dataset.more || a.dataset.less}"] + .linkbtn` : null) : null;
   const scroll = $("#filters").scrollTop;
-  box.innerHTML = segHtml(st) + PRIMARY.filter((k) => k !== "kind").map((k) => facetHtml(k, st)).join("") + moreHtml(st);
+  box.innerHTML = segHtml(st) + activeFacets(PRIMARY).filter((k) => k !== "kind").map((k) => facetHtml(k, st)).join("") + moreHtml(st);
   $("#filters").scrollTop = scroll;
   if (focusKey) { const el = $(focusKey, box); if (el) el.focus({ preventScroll: true }); }
 }
@@ -261,7 +264,7 @@ function bind(app) {
 export function mount({ app, query }) {
   S = { st: read(query), limit: PAGE, open: new Map(), expanded: new Set(), find: new Map() };
   app.innerHTML = `<div class="wrap">
-    ${pageHead({ title: "Catalog", lede: "Benchmarks and frameworks for evaluating health AI." })}
+    ${pageHead({ title: "Catalog", lede: "Benchmarks and frameworks for evaluating AI in education." })}
     <div id="banner"></div>
     <button class="btn filters-btn" id="filters-btn" type="button" aria-controls="filters"></button>
     <div class="cat-grid">
@@ -271,7 +274,7 @@ export function mount({ app, query }) {
         <div class="filters-head" style="border:0;margin-top:16px;justify-content:flex-end"><button class="btn primary" id="filters-done" type="button">Show results</button></div>
       </aside>
       <section aria-label="Results">
-        <label class="search"><span>Search the catalog</span><span class="field"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input type="search" id="q" placeholder="Name, summary, country or language" autocomplete="off" value="${esc(S.st.q)}"></span></label>
+        <label class="search"><span>Search the catalog</span><span class="field"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input type="search" id="q" placeholder="Name, summary, country, language or curriculum" autocomplete="off" value="${esc(S.st.q)}"></span></label>
         <div class="res-head" id="res-head"></div>
         <div id="results"></div>
         <div id="more"></div>

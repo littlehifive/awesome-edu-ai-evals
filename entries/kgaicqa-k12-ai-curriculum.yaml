@@ -42,6 +42,32 @@ facets:
   modality:
   - text
   size: 1,098 questions (364 simple, 367 moderate, 367 difficult)
+card:
+  task: Answer an open-ended question about the third-grade artificial intelligence curriculum.
+  items_built: Subject-matter experts wrote 1,098 questions from both volumes of Guangzhou's third-grade AI textbooks,
+    organized into three difficulty levels. The dataset is available in Chinese and English.
+  example: ''
+  scoring: G-Eval assesses generated answers without reference answers on fluency, coherence, topicality, general
+    quality and attribute relevance.
+  judge: DeepSeek-V3 assigns the scores.
+  scale: Ratings from 1 to 5 on each of five dimensions.
+  validation: Three AI experts rated answers to 100 sampled questions; average correlations between their ratings
+    and the automated scores were approximately r = 0.34 to 0.49.
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: The authors report that incorporating non-declarative knowledge can reduce answer fluency and coherence.
+  sources:
+  - https://github.com/ZhangShuranscnu/KGAICQA
+  - https://doi.org/10.3390/app16073552
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c3e78ebe2b

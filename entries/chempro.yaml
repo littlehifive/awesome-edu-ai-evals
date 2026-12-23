@@ -25,6 +25,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,100 questions
+card:
+  task: Answer a chemistry question by selecting the correct multiple-choice option or providing a numerical answer
+    with the specified rounding and units.
+  items_built: The authors collected 795 elementary web-quiz questions, 335 questions from NCERT grades 9-10, 665
+    from NCERT grades 11-12, and 2,315 from JEE Main exams held in 2020-2024, converting chemistry visuals into
+    text. Each question underwent source verification, expert review for correctness and unambiguity, and AI-assisted
+    checks for formatting, duplication and possible leakage.
+  example: ''
+  scoring: Multiple-choice answers are compared with the answer key, while parsed numerical answers are checked
+    both for exact numerical equality and for an absolute difference no greater than 0.1 times the mean absolute
+    magnitude of the predicted and reference values. Each accuracy is the proportion of questions answered correctly
+    in one attempt, with results reported by difficulty section and chemistry subfield.
+  judge: Automated comparison with reference answers assigns the scores.
+  scale: Binary correctness per answer; pass@1 accuracy, with separate exact-match and tolerance-based numerical
+    accuracies.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of questions answered correctly on the first attempt. Exact
+    numerical matching measures computational precision, while tolerance-based matching accepts approximate numerical
+    answers and is interpreted as measuring conceptual understanding.
+  annotation_process: Outputs are automatically compared with the answer key, with numerical values extracted from
+    the FINAL ANSWER field rather than compared as raw strings.
+  results: OpenAI o1 achieved MCQ accuracies of 97%, 99%, 85% and 76% across the Easy, Medium, Challenging and Difficult
+    sections, respectively, with the highest reported Difficult-section score. The human reference is 97-100% chemistry
+    performance among the top 100 students in historical examinations, an indirect comparison rather than a ChemPro
+    test result.
+  limitations: The historical human comparison is an indirect proxy because those students did not take ChemPro
+    end-to-end and its sampled questions need not match any single historical examination.
+  sources:
+  - https://arxiv.org/abs/2602.03108
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_78c01dbc1f]
   extracted: 2026-12-23

@@ -39,6 +39,41 @@ facets:
   - text
   size: 10 criteria; 1,120 generated questions per model evaluated
   rated_responses: false
+card:
+  task: Generate assessment questions in specified formats and question types that match a teacher's instructional
+    goals and the concepts and interactions available in a virtual science simulation.
+  items_built: The evaluation used eight teacher-system conversations across five simulations, including six conversations
+    from an initial case study with four K-12 teachers who defined knowledge units and relationships and reviewed
+    generated questions for clarity and relevance. Seven question types, five output formats and four prompt-detail
+    levels produced 1,120 questions per model for 19 open-source models.
+  example: ''
+  scoring: Each generated question receives ratings on ten criteria, which are aggregated into a composite quality
+    score; results report average quality by model, prompt level, format and question type. Separate structural
+    checks measure the proportion of outputs that parse as JSON, the proportion that follow the requested format,
+    and coverage of the five expected formats.
+  judge: GPT-4.1, Gemini 2.0 and Claude 3.7 assign the quality ratings.
+  scale: Quality ratings from 1 to 5, with composite and average quality scores; JSON and format accuracy as proportions;
+    existence scores up to 5.
+  validation: Krippendorff's alpha between the three model graders ranged from 0.592 to 0.702 across the 19 models
+    evaluated.
+  score_meaning: For each quality criterion, 1 means "absolutely not" and 5 means "yes, definitely," so higher ratings
+    indicate stronger satisfaction of the criterion, including freedom from bias. Higher structural scores indicate
+    more reliable output, with one existence point awarded for each expected format containing a valid question.
+  annotation_process: Each question was independently rated by all three model graders using a standardized rubric.
+  results: Qwen-2.5-7B achieved the highest average quality score, 4.519 out of 5.
+  limitations: The authors identify the restriction to small and mid-sized open-source models and a curated subset
+    of physics simulations, remaining JSON parsing failures, and automated quality ratings that may miss classroom
+    nuances and educator preferences.
+  sources:
+  - https://arxiv.org/abs/2510.06411
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2a9a4574f6

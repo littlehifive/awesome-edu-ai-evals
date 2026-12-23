@@ -24,6 +24,30 @@ facets:
   rated_responses: false
   modality: [text]
   size: over 100 problems
+card:
+  task: Grade a synthetic student response to a proof-based or short-answer discrete mathematics problem.
+  items_built: The dataset contains over 100 problems drawn from a second-year undergraduate course. An LLM generated
+    synthetic student responses to mitigate privacy concerns, and a current Discrete Mathematics course instructor
+    edited and graded them.
+  example: ''
+  scoring: LLM-assigned grades are evaluated by their agreement with the instructor's grades.
+  judge: A current Discrete Mathematics course instructor provides the reference grades.
+  scale: ''
+  validation: A second expert grader separately annotated 12% of the examples to establish inter-rater reliability.
+  score_meaning: Higher agreement means the model's grades align more closely with the instructor's grades.
+  annotation_process: ''
+  results: LLMs matched or exceeded the agreement observed between two human graders.
+  limitations: The authors advise instructors to assess model suitability for their specific course before adoption.
+  sources:
+  - https://doi.org/10.1145/3795867.3830990
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_cdf175c19a]
   extracted: 2026-12-23

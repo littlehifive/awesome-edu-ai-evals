@@ -39,6 +39,45 @@ facets:
   rated_responses: false
   modality:
   - text
+card:
+  task: Write the next tutor utterance in a math tutoring dialogue to help a student work toward the correct solution.
+  items_built: The authors hand-crafted the rubric using earlier feedback-assessment studies and work on common
+    errors in LLM-generated math feedback. They applied it to 3,101 tutor turns across 588 filtered MathDial test
+    dialogues, in which crowdworkers tutored GPT-3.5 students on incorrect solutions to GSM8K problems.
+  example: '"How long does it take to download 200 GB at a rate of 2 GB/minute?"'
+  scoring: GPT-4o assesses each generated utterance against the rubric, using the original MathDial tutor utterance
+    as a comparison, especially for accuracy. It assigns six binary labels and a separate overall score rather than
+    calculating the overall score by averaging the labels.
+  judge: GPT-4o assigns the automated rubric scores.
+  scale: Six binary labels per utterance and an overall score from 1 to 10; human evaluation reports mean overall
+    scores.
+  validation: On 50 evaluation instances, Pearson's correlation for overall rubric scores was 0.15 between the two
+    human annotators and averaged 0.27 between GPT-4o and the annotators; the latter correlation was statistically
+    significant.
+  score_meaning: The binary criteria check for accurate statements, progress toward a solution, correct identification
+    of mistakes, useful new guidance, withholding the final answer, and encouragement to persist. Higher overall
+    scores indicate stronger adherence to these pedagogical principles.
+  annotation_process: The GPT-4o grading prompt asks for reasoning before scores. For the human check, two independent
+    volunteer university students each evaluated five consecutive tutor turns from 10 randomly sampled test dialogues
+    after filtering for toxicity and low-quality original tutor utterances. They saw the dialogue history and candidates
+    from human tutors, GPT-4o, and DPO in randomized order without method names, and assigned overall scores using
+    the same rubric.
+  results: In the human evaluation, the DPO-trained Llama 3.1 8B scored 8.55, compared with 8.07 for GPT-4o and
+    7.36 for the original human tutor utterances. Both differences from DPO were statistically significant at p
+    < 0.05.
+  limitations: The authors identify the absence of evaluation with real students as their main limitation and note
+    that GPT-4o's automated rubric scores may reflect self-bias.
+  sources:
+  - https://arxiv.org/abs/2503.06424
+  - https://github.com/umass-ml4ed/tutorbot-dpo
+  extracted: '2026-12-23'
+signals:
+  citations: 110
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 14
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_484b990b2b

@@ -29,6 +29,43 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: about 7,000 recitations (6,828 in the Hugging Face split), 1,166 labeled
+card:
+  task: Classify a recorded recitation of a specified Quran verse into one of six categories covering pronunciation
+    correctness, verse completeness and audio validity.
+  items_built: Beginner learners voluntarily recorded short verses and prayers through a Quran player integrated
+    into NamazApp, producing 11.5 hours of audio. Recordings were converted to mono 16 kHz WAV files, with silence
+    removal and background-noise reduction.
+  example: أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ
+  scoring: ''
+  judge: Reference labels come from volunteer proficient reciters, combined by performance-weighted majority voting,
+    or from experts for gold samples.
+  scale: 'Six categorical labels: correct, in_correct, not_related_quran, not_match_aya, multiple_aya and in_complete.'
+  validation: Across 958 tasks with three judges each, Krippendorff's alpha was 0.63. Against expert labels on 50
+    randomly selected tasks, aggregated labels achieved accuracy of 0.94, MCC of 0.91, F1 of 0.94 and inter-rater
+    agreement of 0.89; individual annotators averaged accuracy of 0.77, MCC of 0.68 and F1 of 0.74.
+  score_meaning: Correct and incorrect refer to pronunciation of letters and diacritics, without assessing Tajweed
+    rules. The remaining labels identify empty, incomprehensible or unrelated audio; a different verse; multiple
+    verses regardless of correctness; or an incomplete verse.
+  annotation_process: Volunteers recruited through social media received written and video instructions and had
+    to reach MCC of at least 0.6 on an eight-question entrance test drawn from 62 expert-labeled gold tasks. Sixty-two
+    volunteers contributed 4,117 annotations across 1,427 recitations, starting with three judgments per recording
+    and using control tasks to monitor annotator performance. Weighted majority voting produced final labels for
+    1,166 recordings, while 261 awaited additional judgments.
+  results: ''
+  limitations: The authors identify confusion between categories, unclear recordings that fit multiple labels, and
+    participation barriers including fear of labeling errors, distrust, technological difficulties and limited perceived
+    benefit.
+  sources:
+  - https://arxiv.org/abs/2405.02675
+  - https://huggingface.co/datasets/RetaSy/quranic_audio_dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: 1465
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9b4396eb5e]
   extracted: "2026-12-23"

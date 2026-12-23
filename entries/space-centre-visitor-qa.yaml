@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 141 questions (12 used in the evaluation)
+card:
+  task: Answer a visitor's space question in 50 words or fewer for an 8-year-old audience, under either a standard
+    instruction or an instruction to be creative and novel.
+  items_built: An internal National Space Centre review collected 141 questions from visitor polling, staff frequently
+    asked questions and adult Ask-the-Experts events. After removing duplicates and unsuitable entries, the researchers
+    selected 12 questions, with three each in closed, open, divergent and wildcard categories.
+  example: '"What is the purpose of the golden disc on Voyager 1?"'
+  scoring: Experts rated each response on accuracy, clarity, engagement, difference from their usual answer and
+    surprise. Ratings were averaged for each model and prompt type, and separately by question category across models,
+    with standard deviations shown as error bars.
+  judge: Five National Space Centre space experts with relevant academic qualifications, education experience and
+    science communication careers assigned the scores.
+  scale: Five dimensions rated from 1 to 5 per response; mean ratings by model, prompt type and question category.
+  validation: ''
+  score_meaning: Scores run from 1 (lowest) to 5 (highest), with higher accuracy, clarity and engagement ratings
+    indicating more correct answers, more understandable language and greater expected interest for an 8-year-old.
+    Higher difference and surprise ratings indicate greater departure from an expert's usual answer and greater
+    novelty, rather than necessarily better educational quality.
+  annotation_process: A subset of responses was selected for varied outputs across models, randomized and sent to
+    the experts. Each expert answered five rating questions for each presented response, with the original prompt
+    visible but the generating model hidden.
+  results: Claude 3.5 Sonnet had the highest accuracy under both prompt types and the highest clarity and engagement
+    under creative prompting. Its mean accuracy fell by 0.4 points with creative prompting, while its mean clarity
+    remained unchanged.
+  limitations: The evaluation relied on expert assessments without direct feedback from the target young audience.
+  sources:
+  - https://arxiv.org/abs/2412.05200
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_23e53dd348]
   extracted: 2026-12-23

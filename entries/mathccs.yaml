@@ -24,6 +24,42 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,834 annotated samples; separate sequential set of 40,772 GPT-4o-annotated records from 1,063 students
+card:
+  task: Use a mathematics problem, its correct answer and explanation, and a student's answer and draft work to
+    classify the error category and subcategory, explain its cause, and suggest improvements.
+  items_built: The collection began with 70,000 elementary-school problem-solving records from educational platforms;
+    GPT-4o filtered drafts for quality, followed by text deduplication and embedding-based clustering into 50 groups,
+    with 200 samples selected per group. GPT-4o preclassified the resulting 10,000 samples to support sampling across
+    error categories, and educator annotation of 3,700 samples produced the final 1,834-item benchmark.
+  example: '"Calculate the equation: 567 × 89 + 345 = ____." Correct answer: 50,808. Student answer: 50968. Student
+    draft: 567 × 89 → partial products 5103 and 4552 → 50623 → +345 → 50968.'
+  scoring: Error-category and subcategory predictions are compared with the educator-assigned labels, and accuracy
+    is the percentage of correct classifications. GPT-4o compares generated explanations and suggestions with expert
+    references, rating explanation relevance and suggestion actionability from 0 to 10; reported results use average
+    ratings.
+  judge: Category scores use agreement with educator-assigned labels, and GPT-4o grades explanations and suggestions.
+  scale: Category and subcategory accuracy as percentages; explanation relevance and suggestion actionability rated
+    from 0 to 10 and averaged.
+  validation: ''
+  score_meaning: Higher accuracy means more predicted error labels match the educator labels. For explanations and
+    suggestions, 0-2 means completely mismatched, 3-5 partially correct, 6-8 nearly correct, and 9-10 fully correct
+    relative to expert references, with suggestions also assessed for practicality and specificity.
+  annotation_process: GPT-4o supplied preliminary error labels, explanations and suggestions before human annotation.
+    Professional educators then assigned categories and subcategories, explained root causes, and wrote tailored
+    improvement suggestions.
+  results: None of the evaluated models exceeded 30% classification accuracy. Reported explanation scores ranged
+    from 1 to 4 out of 10, and suggestion scores ranged from 1 to 3.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2502.13789
+  extracted: '2026-12-23'
+signals:
+  citations: 13
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0f80fb9ff6]
   extracted: 2026-12-23

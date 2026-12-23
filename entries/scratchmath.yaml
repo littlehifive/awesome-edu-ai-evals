@@ -45,6 +45,49 @@ facets:
   - text
   - image
   size: 1,720 samples (1,479 primary, 241 middle school)
+card:
+  task: Given a math problem, correct answer, reference solution, student answer and handwritten scratchwork image,
+    explain the cause of the student's error and classify it into one of seven categories.
+  items_built: Students completed teacher-assigned tasks on an online education platform; about 1.1 million entries
+    were filtered and deduplicated to around 3,400 questions, excluding incomplete records, poor-quality scratchwork
+    and questions containing images. Post-annotation screening removed unclear cases, leaving 1,479 samples from
+    grades 1-6 and 241 from grades 7-9.
+  example: '"Solve for x: 4x - 3(20 - x) = 6x - 7(9 - x)"'
+  scoring: Generated explanations are compared with expert reference explanations for semantic alignment, while
+    classifications count as correct only when they exactly match the annotated category. Classification results
+    use weighted-average accuracy, with task scores reported separately for primary and middle school and an overall
+    average across the four scores.
+  judge: o3-mini judges explanations; automatic exact matching against expert labels scores classifications.
+  scale: Semantic-alignment scores for explanations; weighted-average classification accuracy; overall average reported
+    as a percentage.
+  validation: On 70 randomly sampled explanation cases, the judge agreed with manual verification in 88.6% of cases,
+    compared with 91.4% human-human agreement.
+  score_meaning: Higher scores indicate closer agreement with expert error diagnoses; a classification is wrong
+    whenever its category differs from the reference label. The explanation judge sometimes rejects plausible error
+    causes that are absent from the reference annotation.
+  annotation_process: gpt-4o-2024-05-13 drafted explanations and category labels, which five Beijing mathematics
+    teachers with over three years of primary and middle school teaching experience revised and validated; three
+    handled primary questions and two handled middle school questions. Researchers trained them with rules and examples,
+    then repeated trial annotation and discussion on 30 questions until agreement exceeded 90%. After two meetings
+    finalized the protocols, formal annotation took one month, followed by screening for low-quality scratchwork
+    and indeterminate diagnoses.
+  results: Among 16 models, o4-mini achieved the highest overall average at 57.2%, compared with 83.9% for human
+    experts.
+  limitations: All samples came from Chinese students using one online education platform, limiting generalizability
+    to other languages, demographics and educational contexts.
+  sources:
+  - https://arxiv.org/abs/2603.24961
+  - https://huggingface.co/datasets/songdj/ScratchMath
+  - https://github.com/ai-for-edu/ScratchMath
+  - https://bbsngg.github.io/ScratchMath/
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: 597
+  github_stars: 9
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3bd0d75a21

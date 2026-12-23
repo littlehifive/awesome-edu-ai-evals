@@ -24,6 +24,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5,339 labeled error steps
+card:
+  task: Assign one of 19 error classes to a student's erroneous algebra-solving step using the current and previous
+    equations, with student-selected action information included in some tests.
+  items_built: The authors processed the DataShop 'Cog Tutor 2010 Equation Solving (sch_bd1124)' logs, grouping
+    action selections and equation entries into steps and retaining 5,339 error steps. They grouped the tutor's
+    rule-based feedback messages into 19 categories, excluding system errors unrelated to math operations and error
+    types occurring fewer than 30 times.
+  example: '{"eq1":"-6=3+y/9","action":"DIV_SIDE","Input":"9","eq2":"-6/9=3+y/9/9","Label Name":"DIVIDE_TO_SIMPLIFY"}'
+  scoring: Predicted error classes are compared with the reference labels, and classification accuracy is the percentage
+    of test steps labeled correctly. The reported result is the mean and standard deviation of final-epoch test
+    accuracy across five cross-validation folds, each using four folds for training and one for testing.
+  judge: Automatic comparison with reference labels derived from Cognitive Tutor feedback assigns correctness.
+  scale: Correct or incorrect per step; mean classification accuracy (%) and standard deviation across five folds.
+  validation: ''
+  score_meaning: Higher accuracy means more predictions match the feedback-derived error categories; an accuracy
+    of 85.90% means roughly 86 out of 100 test steps receive the reference class. It measures agreement with those
+    categories rather than certainty about the student's underlying mistake.
+  annotation_process: The authors analyzed feedback messages produced by the tutor's 92 predefined rules and grouped
+    them into 19 error categories. Model predictions are compared automatically with these reference labels.
+  results: BERT with student action information achieved the best accuracy on the 19-class dataset, at 85.90% with
+    a standard deviation of 1.86 percentage points across five folds.
+  limitations: The authors state that overlapping error classes and unknown student intent make some labels ambiguous,
+    so the tutor's selected feedback cannot be treated as absolute truth.
+  sources:
+  - https://arxiv.org/abs/2305.06163
+  - https://github.com/umass-ml4ed/CogTutorBugs
+  extracted: '2026-12-23'
+signals:
+  citations: 69
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_06a154c961]
   extracted: '2026-12-23'

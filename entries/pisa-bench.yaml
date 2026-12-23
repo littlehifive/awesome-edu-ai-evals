@@ -28,6 +28,46 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 122 questions in each of 6 languages
+card:
+  task: Answer a reading or mathematics question using the supplied instructions and image, either by generating
+    a free-form answer or selecting a multiple-choice option.
+  items_built: Annotators selected 122 complete, clear, image-dependent questions from released OECD PISA tests
+    from 2012 and earlier, made subquestions self-contained, and used GPT-4o to add missing answer options and rephrase
+    questions; two independent reviewers checked every English item and corrected or regenerated unsuitable content.
+    GPT-4 translated the questions and options into German, Spanish, French, Italian and Chinese, with automatic
+    translation checks and a native speaker reviewing 50 randomly selected items per language; images retain their
+    English text.
+  example: ''
+  scoring: An LLM judge compares each generated answer with the gold answer extracted from the original test solutions,
+    and accuracy is the percentage judged correct, with an additional mean across languages. For items with published
+    PISA difficulty parameters, binary correctness is fitted to a Rasch model by maximum likelihood and the estimated
+    ability is converted to an approximate PISA score.
+  judge: The results table and dataset card identify GPT-4o-mini as the judge, while the paper's evaluation protocol
+    names GPT-4.
+  scale: Correct or incorrect per item; accuracy (%) by language and averaged across languages; estimated PISA scores
+    bounded at approximately 200-800.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of answers match the gold answers according to the judge.
+    Higher estimated PISA scores indicate greater inferred ability on the subset with difficulty parameters; 800
+    is the imposed upper bound, reached when all available items are answered correctly, rather than evidence of
+    proficiency on the full PISA assessment.
+  annotation_process: Generated answers are checked automatically against the gold answers by the LLM judge.
+  results: GPT-4o reached the estimated PISA ceiling of 800 in reading by answering every available item in that
+    subset correctly. The evaluated vision-language models performed worse than human test takers in mathematics.
+  limitations: The authors identify missed linguistic nuances in machine translations, a small dataset that limits
+    detailed error analysis, image-translation errors, approximate PISA scores based on limited item parameters,
+    and LLM judges that can miss subtle reasoning errors or reward overly general answers.
+  sources:
+  - https://arxiv.org/abs/2510.24792
+  - https://huggingface.co/datasets/PisaBench/pisa-bench
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: 138
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c405d6df39]
   extracted: 2026-12-23

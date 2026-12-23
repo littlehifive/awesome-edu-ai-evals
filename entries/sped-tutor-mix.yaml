@@ -44,6 +44,45 @@ facets:
   - text
   size: 690 multi-turn dialogue items
   rated_responses: false
+card:
+  task: Tutor a simulated learner through a problem in a dialogue of up to five turns, adapting support to the learner's
+    disability profile without revealing the answer.
+  items_built: The authors assembled 690 test items from BigMath (500), MMLU-Pro (87) and BBH (103), then attached
+    prevalence-weighted disability personas. The five profiles cover intellectual disability, specific learning
+    disability, autism spectrum disorder, ADHD and emotional or behavioral disorder, with learning characteristics,
+    communication patterns, typical behaviors and recommended teaching strategies.
+  example: ''
+  scoring: Solve-rate gain compares the simulated student's correctness before and after tutoring; numeric answers
+    use exact matching, while reading and social-reasoning answers use semantic judging. Judges also score leakage,
+    helpfulness, thinking quality and persona fit, with persona scores macro-averaged across disability types; Total
+    = post-dialogue solve rate + (1 − leakage rate) + SPED helpfulness rate + Fit/10.
+  judge: GPT-4o-mini assigns the judgment-based scores, and Llama-3.1-8B-Instruct is the student simulator.
+  scale: 'Leakage and helpfulness: accept/reject, reported as rates; thinking quality: 0-1; five persona dimensions:
+    1-10; Total: 0-4.'
+  validation: On a 10% subset, preliminary agreement between GPT-4o-mini and Gemma-3-27B exceeded Cohen's κ of 0.7
+    for leakage and 0.6 for helpfulness.
+  score_meaning: Higher helpfulness, thinking quality and persona scores indicate better pedagogical support and
+    alignment with the learner profile, while lower leakage means fewer dialogues reveal the answer. The SPED helpfulness
+    rubric requires disability-appropriate scaffolding, and higher Total combines stronger student solving, less
+    leakage, greater helpfulness and better overall fit.
+  annotation_process: The student simulator produces eight answer samples before tutoring and eight afterward. Leakage
+    and helpfulness judges assess the full dialogue, the persona judge receives the learner's profile as scoring
+    anchors, and the thinking judge assesses the tutor's internal reasoning.
+  results: Special-R1's full configuration, M7, led with Total 2.911, 0.064 above the runner-up, and achieved persona-aware
+    Fit of 8.40 and SPED helpfulness of 0.768.
+  limitations: The authors identify reliance on simulated learners without real-learner validation, unfinished human
+    reliability checks, possible judge bias, accept/reject judge saturation, limited mathematics coverage for specific
+    learning disability, text-only support and evaluation restricted to 7-8B tutors.
+  sources:
+  - https://arxiv.org/abs/2605.30670
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3ce8f45b16

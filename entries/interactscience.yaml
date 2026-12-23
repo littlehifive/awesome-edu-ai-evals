@@ -28,6 +28,49 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 150 problems (30 per discipline)
+card:
+  task: Turn a detailed implementation plan into a self-contained HTML file with embedded CSS and JavaScript that
+    runs an interactive scientific demonstration in a browser without external dependencies.
+  items_built: The authors manually selected 150 demonstrations from the Wolfram Demonstrations Project, with 30
+    per discipline and 50 each at easy, medium and hard difficulty, defined by 1-3, 4-6 and 7-10 interactive components.
+    Gemini-2.5-Pro generated implementation plans, test cases, executable test scripts and checklists from demonstration
+    metadata and snapshots; manual inspection and rule-based validation followed each synthesis step to correct
+    obvious errors and ensure scripts could run.
+  example: ''
+  scoring: Functional tests simulate user actions and check the resulting page state; reported scores are the percentage
+    of tests passed across the benchmark, the mean of problem-level pass rates, and the percentage of problems passing
+    every test. Visual testing reports action success, CLIP similarity between generated and reference screenshots,
+    and checklist-guided visual correctness scores.
+  judge: Playwright tests assign functional results, CLIP measures visual similarity, and Gemini-2.5-Pro judges
+    visual correctness.
+  scale: Functional tests score 0 or 1; functional and action success rates are percentages, and CLIP and VLM-Judge
+    scores are normalized to 0-100.
+  validation: On 30 randomly sampled outputs scored by human experts, the full VLM judge configuration had Spearman
+    correlation 0.8827 with human scores, compared with 0.8224 without reference snapshots and 0.3837 without checklists.
+  score_meaning: A functional test earns 1 only if every assertion passes, so higher pass rates mean more reliable
+    implementation of the specified interactions. Higher CLIP scores indicate greater visual similarity and higher
+    VLM-Judge scores indicate greater scientific correctness; action success alone can reflect working controls
+    without correct scientific behavior.
+  annotation_process: The pipeline extracts generated HTML and runs separate Playwright scripts for functional checks
+    and for action sequences ending in screenshot capture. Generated screenshots are compared automatically with
+    reference screenshots, with checklists directing the visual judge to inspect numerical values, graphical alignment,
+    labels, legends and scientific fidelity.
+  results: Among 30 evaluated models, Claude-Sonnet-4-20250514 led Overall Pass Rate at 41.47%. GPT-5 led VLM-Judge
+    scoring at 57.02/100 and Perfect Pass Rate at 16.08%.
+  limitations: The authors identify limited dataset size and expert verification, leaving some subtle interactive
+    or semantic cases untested.
+  sources:
+  - https://arxiv.org/abs/2510.09724
+  - https://huggingface.co/datasets/internlm/InteractScience
+  - https://github.com/open-compass/InteractScience
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: 400
+  github_stars: 9
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7ff4a2006a]
   extracted: 2026-12-23

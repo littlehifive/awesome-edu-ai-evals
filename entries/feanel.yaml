@@ -27,6 +27,49 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,000 essays (500 elementary, 500 secondary), 8,676 error annotations
+card:
+  task: Given an essay prompt, a student essay, its corrected version and the edits, assign each edit its highest-priority
+    error type and a severity score, and explain all errors involved and how to correct or prevent them.
+  items_built: The authors selected 500 essays by children aged 9-11 from a global online education platform and
+    500 essays by learners aged 12-18 from the TECCL corpus of Chinese EFL writing. Annotators excluded off-topic,
+    too-short, error-free, incomplete and nonsensical essays; education experts made minimal corrections, reviewed
+    them for accuracy and used CLEME to extract edits.
+  example: 'Correct Sentence: Mr. Cool Clothes Store''s clothes are very cheap now. Ground Truth: Error Type: Subject-Verb
+    Agreement Error, Error Severity: 4'
+  scoring: Predicted error types are compared with expert labels using accuracy and Macro-F1 across the 29 categories,
+    while severity predictions are compared with expert ratings using mean absolute error. Generated explanations
+    are compared with expert reference explanations using BLEU, METEOR and ROUGE-L, with separate results reported
+    for elementary and secondary essays.
+  judge: Automatic reference-based metrics compare predictions with annotations by English education experts with
+    over five years of teaching experience.
+  scale: One of 29 error types and severity from 1 to 5 per edit; classification accuracy and Macro-F1, severity
+    MAE, and explanation BLEU, METEOR and ROUGE-L.
+  validation: Annotators had to achieve at least 90% accuracy in a pre-annotation trial before formal annotation.
+  score_meaning: Severity indicates how seriously an error affects sentence structure and meaning. Higher accuracy
+    and Macro-F1 indicate better classification, lower MAE indicates closer agreement with expert severity ratings,
+    and higher explanation scores indicate greater overlap with reference feedback.
+  annotation_process: Experts followed a detailed annotation manual, and annotators who failed the pre-annotation
+    threshold were retrained or replaced. Experts assigned the highest-priority error type and a severity rating
+    to each edit; at least two experts independently wrote explanations, and another expert selected and, when necessary,
+    refined the reference explanation.
+  results: No model led all three subtasks; in Zero-shot-naive evaluation, Gemini-2.5-pro achieved the highest classification
+    accuracy, at 72.06% for elementary essays and 76.34% for secondary essays. English teachers uninvolved in dataset
+    construction achieved 79.90% and 76.66%, respectively, on a subset of 500 errors from each school level, so
+    these results are not fully comparable with the full-dataset model results.
+  limitations: The authors identify limited generalization beyond K-12 writing, an English taxonomy tied to Chinese
+    curricular requirements, and reference-based metrics that can penalize useful alternative feedback while missing
+    readability and learner uptake.
+  sources:
+  - https://arxiv.org/abs/2511.22883
+  - https://huggingface.co/datasets/Feanel/FEANEL
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 71
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_07cf271f26]
   extracted: 2026-12-23

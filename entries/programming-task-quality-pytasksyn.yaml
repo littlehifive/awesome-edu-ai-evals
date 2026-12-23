@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4 binary ratings; applied to 250 tasks from 25 theme-concept contexts
+card:
+  task: Generate a Python programming task with a description and test suite for a given theme and set of target
+    programming concepts.
+  items_built: The evaluation used 5 themes collected from prior work, with 5 uniformly sampled sets of 3 to 5 Python
+    concepts per theme, giving 25 contexts. GPT-4o generated 10 task candidates per context, producing 250 tasks
+    for expert evaluation before the validation techniques were applied.
+  example: ''
+  scoring: Experts assign Q-Overall scores after solving each task and checking its tests, contextual relevance
+    and description; the two experts' scores are averaged for each task. Precision measures the average quality
+    of tasks a technique provides, while Coverage measures the percentage of requests for which it provides a task.
+  judge: Two human annotators with expertise in Computer Science and Python programming assign the quality scores.
+  scale: Binary Q-Overall and three Yes/No quality checks, averaged across two experts; Precision and Coverage reported
+    as percentages.
+  validation: Cohen's kappa was 0.8 for Q-Overall and at least 0.7 for each of the three additional quality questions.
+  score_meaning: Q-Overall is 1 for high quality and 0 for low quality; a task the expert cannot solve is low quality.
+    Higher Precision means better quality among provided tasks, while higher Coverage means fewer requests receive
+    no task.
+  annotation_process: Each expert first formulates a solution, then checks whether the tests correctly validate
+    it and cover base and corner cases, whether the theme and all requested concepts are required, and whether the
+    description gives students sufficient information. Both annotators rate every task and answer three additional
+    Yes/No questions about test quality, contextual relevance and comprehensibility.
+  results: At 10 generation attempts per context, PyTaskSyn achieved the highest reported precision at 87.3%, with
+    84.0% coverage, compared with baseline precision of at most 60%.
+  limitations: The authors identify accept/reject validation without task refinement, an untested relationship between
+    the simulated-student passing threshold and task difficulty, a focus on Python, and small user studies without
+    assessment of learning outcomes.
+  sources:
+  - https://arxiv.org/abs/2504.07655
+  - https://github.com/machine-teaching-group/aied2025-pytasksyn
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_887bdc9533]
   extracted: 2026-12-23

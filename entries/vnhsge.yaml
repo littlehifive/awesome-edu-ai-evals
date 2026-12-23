@@ -45,6 +45,36 @@ facets:
   - text
   - image
   size: 19,000 multiple-choice questions and 300 literature essay questions across 9 subjects (50 exams each for maths and English)
+card:
+  task: Choose the correct answer to a four-option exam question, or write a response to a literature reading-comprehension
+    or essay question.
+  items_built: The authors collected official and illustrative ministry exams and similar exams written by teachers
+    and high schools from free public Vietnamese websites, organizing 50 exams per subject. Subject experts checked
+    the questions, answers and step-by-step solutions, with detailed explanations supplied by qualified teachers.
+  example: 'The volume of a cube with edge 2a is: A. 8a^3 B. 2a^3 C. a^3 D. 6a^3'
+  scoring: Multiple-choice answers are compared with the answer key and reported as accuracy.
+  judge: Exact match with the answer key.
+  scale: 'Multiple-choice accuracy: the proportion of answers that are correct.'
+  validation: ''
+  score_meaning: Higher accuracy means that the model selects the correct option on a larger share of questions.
+  annotation_process: Multiple-choice outputs are checked against reference answers drawn from ministry answer keys
+    and teacher solutions, which subject experts validated.
+  results: Both ChatGPT and BingChat were reported to perform at a human level in literature, English, history,
+    geography and civic education. In physics, their performance was comparable to Vietnamese students' average
+    score but below the most common student score.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2305.12199
+  - https://huggingface.co/datasets/roshansk23/Vietnam_HighSchool_Exam_Dataset
+  - https://github.com/Xdao85/VNHSGE
+  extracted: '2026-12-23'
+signals:
+  citations: 73
+  citations_source: OpenAlex
+  hf_downloads: 94
+  github_stars: 31
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bfd7ff30fe

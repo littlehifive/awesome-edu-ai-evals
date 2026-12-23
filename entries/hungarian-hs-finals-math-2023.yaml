@@ -28,6 +28,34 @@ facets:
   rated_responses: true
   modality: [text]
   size: 33 questions; hand-graded solutions from 17 models
+card:
+  task: Write a solution to each mathematics question from the 2023 Hungarian national high-school finals exam.
+  items_built: The questions were taken from the May 2023 English-language intermediate-level national exam and
+    transcribed in LaTeX. Formatting errors in question 14a and missing information in question 14b were corrected,
+    and the reported scores were updated.
+  example: ''
+  scoring: Written solutions are graded by hand against the official exam marking scheme, and the results are reported
+    as a percentage exam score.
+  judge: Keiran Paster assigns the grades.
+  scale: Points under the official marking scheme; overall Exam Score reported as a percentage.
+  validation: ''
+  score_meaning: A higher Exam Score means the model earned more of the available exam credit. Solutions to questions
+    requiring a figure to be read or drawn count as incorrect.
+  annotation_process: One grader scored all model solutions over the course of one day. The released solutions include
+    the model answers and their corresponding grades.
+  results: GPT-4 achieved the highest reported Exam Score at 68%, followed by Grok-1 at 59% and Claude 2 at 55%.
+  limitations: Questions requiring figures were marked incorrect rather than evaluated for the models' ability to
+    read or draw them.
+  sources:
+  - https://huggingface.co/datasets/keirp/hungarian_national_hs_finals_exam
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 490
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_dba7ce10bb]
   extracted: '2026-12-23'

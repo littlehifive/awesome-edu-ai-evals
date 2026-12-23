@@ -26,6 +26,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: "54 exam items"
+card:
+  task: Decide whether an existing exam question contains a flaw.
+  items_built: 'The benchmark contains 54 exam items from three technical university courses: 18 clean items and
+    36 items with injected flaws covering eight flaw types.'
+  example: ''
+  scoring: Models' flaw-detection decisions are compared with the clean or flawed item labels using recall, specificity
+    and balanced accuracy, alongside an always-flawed baseline.
+  judge: ''
+  scale: Clean or flawed classification; recall, specificity and balanced accuracy.
+  validation: ''
+  score_meaning: Recall measures detection of flawed items, while specificity measures recognition of clean items;
+    balanced accuracy gives equal weight to both, and higher values indicate better performance. Labeling every
+    item flawed yields recall of 1.00, specificity of 0 and balanced accuracy of 0.50.
+  annotation_process: ''
+  results: Gemma 2 9B achieved the highest balanced accuracy, up to 0.83. Llama 3.1 8B achieved recall of 1.00 but
+    matched the always-flawed baseline, with specificity of 0 and balanced accuracy of 0.50.
+  limitations: Factual errors and unsolvable questions were among the least reliably detected flaw types, and the
+    authors conclude that current open-weight models can assist but cannot replace a lecturer in exam quality assurance.
+  sources:
+  - https://doi.org/10.1109/isncc70543.2026.11693841
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ec957fc896]
   extracted: 2026-12-23

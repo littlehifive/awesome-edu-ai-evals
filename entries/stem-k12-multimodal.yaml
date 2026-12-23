@@ -52,6 +52,44 @@ facets:
   - text
   - image
   size: 1,073,146 questions (214,077 test) across 448 skills
+card:
+  task: Select the correct answer to a STEM multiple-choice question using text and images in the question or answer
+    choices.
+  items_built: The authors collected science, engineering and math questions from IXL Learning and technology questions
+    from Triviaplaza Computer, with skills organized according to U.S. National Education and California Common
+    Core Content Standards. They excluded questions with text-only questions and answers, deduplicated science questions
+    and shuffled their answer choices, and split the dataset into 644,797 training, 214,272 validation and 214,077
+    test questions.
+  example: '"The three scatter plots below show the same data set. Choose the scatter plot in which the outlier
+    is highlighted."'
+  scoring: Predicted choices are compared with the correct answers to calculate accuracy for each subject, and the
+    four subject accuracies are averaged with equal weight. For science, engineering and math, responses are also
+    graded by IXL's SmartScore system under simulated online exam conditions.
+  judge: The answer key determines correctness, and IXL's SmartScore system assigns exam scores.
+  scale: Correct or incorrect per question; subject accuracy and macro average accuracy as percentages, plus IXL
+    SmartScore.
+  validation: ''
+  score_meaning: Higher accuracy means more correct answers, with each subject contributing equally to the macro
+    average regardless of its size. SmartScore starts at 0, rises with correct answers and falls with incorrect
+    answers; a score above 90 indicates excellent mastery of a skill.
+  annotation_process: Outputs are compared automatically with an answer key; test answers are withheld, and test
+    predictions are submitted to the leaderboard for evaluation.
+  results: Fine-tuned CLIP ViT-L/14@336px achieved the highest macro average accuracy at 76.3%, while CLIP-RN50x64
+    led zero-shot models at 54.9%. Seven university students averaged 83.0% accuracy on 80 sampled questions, with
+    20 from each subject.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2402.17205
+  - https://huggingface.co/datasets/stemdataset/STEM
+  - https://github.com/stemdataset/STEM
+  extracted: '2026-12-23'
+signals:
+  citations: 19
+  citations_source: OpenAlex
+  hf_downloads: 941
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_34d54859aa

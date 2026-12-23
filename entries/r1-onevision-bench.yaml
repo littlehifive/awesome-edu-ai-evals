@@ -29,6 +29,34 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 942 questions (783 multiple-choice, 159 free-form), 938 unique images
+card:
+  task: Answer a question using its text and image, either selecting an available choice or giving a free-form answer.
+  items_built: The authors newly collected 942 questions, comprising 783 multiple-choice questions and 159 free-form
+    questions, with 938 unique images. They organized the questions into 38 subcategories.
+  example: ''
+  scoring: GPT-4o-mini extracts the final answer from each model response and checks it against the ground-truth
+    answer. Results are reported as average accuracy overall and by educational level and subject.
+  judge: GPT-4o-mini assigns the scores.
+  scale: Answer correctness per question; average accuracy reported as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means that more questions were answered correctly.
+  annotation_process: Model responses are automatically processed through an answer-extraction and scoring procedure
+    using the benchmark's stored ground-truth answers.
+  results: Gemini-2.0-Flash achieved the highest overall accuracy at 59.1%. Qwen2.5-VL-72B led the open-source models
+    at 52.0%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2503.10615
+  - https://huggingface.co/datasets/Fancy-MLLM/R1-Onevision-Bench
+  - https://github.com/Fancy-MLLM/R1-Onevision
+  extracted: '2026-12-23'
+signals:
+  citations: 514
+  citations_source: OpenAlex
+  hf_downloads: 110
+  github_stars: 583
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7362e07f68]
   extracted: '2026-12-23'

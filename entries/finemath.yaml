@@ -30,6 +30,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,584 questions
+card:
+  task: Solve a Chinese elementary school math word problem by generating an answer or selecting the correct multiple-choice
+    option.
+  items_built: The authors collected problems from textbooks, workbooks and the Internet, removing non-word problems,
+    questions shorter than 10 Chinese characters, image-dependent questions and questions without definite answers.
+    Annotators rewrote problems to contain one unambiguous query and manually added distractor options.
+  example: 学校买来120本课外读物，其中的40%分给高年级，剩下的课外读物按5:3分给中年纪和低年级，低年级分到多少本？
+  scoring: Generated answers or selected options are compared with the ground-truth answers, and accuracy is reported
+    overall, by problem category and by required reasoning-step level.
+  judge: Correctness is determined against the manually checked answer key.
+  scale: Correct or incorrect per problem; accuracy overall and within problem categories and difficulty levels.
+  validation: ''
+  score_meaning: Accuracy is the proportion of problems answered correctly, so higher values mean more correct answers.
+    Category results describe performance on particular mathematical concepts, while reasoning-step results describe
+    performance at different levels of problem difficulty.
+  annotation_process: Annotators manually solved each problem and recorded atomic, indivisible reasoning steps,
+    counting calculations using a fixed formula as one step. Humans double-checked the ground-truth answers.
+  results: GPT-4 achieved the highest overall accuracy at 73% when given only the question in a zero-shot evaluation,
+    followed by GPT-3.5-Turbo at 62%.
+  limitations: Overlap with training data can inflate accuracy, and changes to prompts, task format and answer options
+    can substantially change model results.
+  sources:
+  - https://arxiv.org/abs/2403.07747
+  - https://github.com/tjunlp-lab/FineMATH
+  extracted: '2026-12-23'
+signals:
+  citations: 27
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_71523b4cc6]
   extracted: 2026-12-23

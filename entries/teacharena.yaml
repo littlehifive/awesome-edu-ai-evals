@@ -46,6 +46,47 @@ facets:
   modality:
   - text
   size: 354 tasks
+card:
+  task: Make and justify a teaching decision from supplied evidence, tutor a simulated learner through a multi-turn
+    dialogue, or complete an instructor's requested intervention using LMS tools, depending on the item.
+  items_built: The authors built each task around a target instructional insight grounded in transformed educational
+    material, published pedagogy or deterministic course data, then paired it with observable evidence and a matching
+    verifier. The judgment items include 26 MathDial transformations, 17 MathTutorBench transformations, 22 open-resource
+    or literature-grounded cases and 52 authored evidence contracts; tutoring uses controlled learner profiles,
+    and workflows use fictional course records.
+  example: ''
+  scoring: Judgment scores are the fraction of task-specific assertions passed; tutoring scores combine 75% turn
+    and trajectory quality with 25% environment assertions. Workflow scores multiply the environment-assertion pass
+    fraction, LLM-judged assertion pass fraction, goal-state match, process multiplier and an artifact-quality factor
+    of 0.5 + 0.5 × content quality; the overall score is the unweighted mean of the three stage scores.
+  judge: A neutral multi-judge LLM panel scores judged components, alongside programmatic environment, goal-state
+    and process checks.
+  scale: Normalized component and stage scores from 0 to 1; overall score is the mean of three stage scores.
+  validation: ''
+  score_meaning: Higher scores indicate greater satisfaction of the task's teaching and execution requirements,
+    rather than agreement with a preferred answer style. A zero workflow multiplier makes the entire workflow score
+    zero, and learner-change credit requires reasoning or engagement the learner produces independently rather than
+    repeats after the tutor.
+  annotation_process: LLM-judged components are scored by multiple judges and averaged. During tutoring, separate
+    fidelity and learner-state calls check simulated replies against the assigned profile and track changes after
+    each accepted reply; the tutor sees neither the hidden profile nor evaluator outputs. For the 83 workflows that
+    create or revise instructional materials, evaluators inspect persisted content using artifact-specific rubrics.
+  results: Claude Opus 4.8 had the highest overall score, 0.803, across 17 evaluated models, with 0.773 on situated
+    tutoring and 0.704 on workflows. It was the only model ranked in the top three on all three stages.
+  limitations: The authors identify simulated learners, a deterministic synthetic LMS and STEM-weighted subject
+    coverage as limitations, and call for connections to longitudinal learning outcomes and evaluation with more
+    diverse learners under real classroom and institutional constraints.
+  sources:
+  - https://arxiv.org/abs/2605.14322
+  - https://huggingface.co/datasets/CinderD/TeachArena
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: 409
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bc1e39f9f8

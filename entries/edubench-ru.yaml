@@ -25,6 +25,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 50 prompts in 4 modules (15 Chuvash)
+card:
+  task: Respond to a prompt requesting Russian K-12 teaching materials, a subject answer, teacher support, or Chuvash
+    translation and language education.
+  items_built: The set contains 15 Russian pedagogy prompts, 10 subject knowledge prompts, 10 teacher-copilot prompts
+    and 15 ChuvashBench prompts.
+  example: ''
+  scoring: LLM judges rate responses on pedagogical quality, language quality, factual accuracy, actionability and
+    cultural or regional context, with Chuvash accuracy added for Module D. Reported scores average dimension ratings
+    with consensus across judges, and include an overall score and separate EduRU and ChuvashBench scores.
+  judge: GPT-5.4, Claude Sonnet 4.6 and Gemini 3.1 Pro form the three-model judging panel.
+  scale: Each dimension is rated from 1 to 4; results are reported as average scores.
+  validation: The evaluation includes human validation on a test set and native-speaker validation of Chuvash accuracy.
+  score_meaning: The criteria cover alignment with Russian federal educational standards, structure, grade appropriateness,
+    Russian fluency, teacher register, factual correctness, concrete steps, timelines, differentiation and regional
+    educational context. Higher scores indicate better performance on these criteria.
+  annotation_process: The three-model panel assigns automated ratings and reaches consensus across judges.
+  results: Gemini 3.1 Pro leads the March 2026 leaderboard with an overall score of 3.61, an EduRU score of 3.64
+    and a ChuvashBench score of 3.43.
+  limitations: ''
+  sources:
+  - https://github.com/csylabs-org/edubench-ru
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e40bcabe35]
   extracted: 2026-12-23

@@ -2,6 +2,7 @@ id: asap-aes
 name: ASAP-AES
 kind: benchmark
 year: 2012
+featured: true
 summary: About 21,450 English essays (12,978 with scores released for training) written by US students in grades 7, 8 and 10 on eight persuasive, source-dependent and narrative prompts, double-scored by human raters on prompt-specific rubrics; models are scored by quadratic weighted kappa against the resolved human score.
 readme_section: assessment_feedback
 links:
@@ -28,6 +29,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 21,450 essays on 8 prompts (12,978 training, 4,218 validation, 4,254 test)
+card:
+  task: Assign a score to a student's essay using the rubric and score range for its prompt.
+  items_built: Open Education Solutions, The Common Pool and Kaggle built the benchmark with cooperation from the
+    PARCC and SBAC testing consortia and sponsorship from the William and Flora Hewlett Foundation.
+  example: ''
+  scoring: Model scores are compared with resolved human scores using quadratic weighted kappa.
+  judge: Resolved human ratings provide the reference scores.
+  scale: Prompt-specific score ranges; quadratic weighted kappa measures agreement with human scores.
+  validation: ''
+  score_meaning: Higher quadratic weighted kappa indicates closer agreement with the human scores.
+  annotation_process: Two human raters scored each essay using its prompt-specific rubric, producing a resolved
+    reference score.
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/nlpatunt/D_ASAP-AES
+  - https://huggingface.co/datasets/abdlh/Dataset_Automatic_Essay_Scoring_Essay-EssayScore_and_24_textual_features
+  - https://www.kaggle.com/c/asap-aes
+  - https://www.kaggle.com/c/asap-aes/data
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 234
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_125b29d027, r_a2c49995b2, r_3678a48561]
   extracted: 2026-12-22

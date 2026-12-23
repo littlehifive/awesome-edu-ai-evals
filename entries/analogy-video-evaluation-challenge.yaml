@@ -29,6 +29,36 @@ facets:
   rated_responses: true
   modality: [text, image]
   size: 74 analogies with videos (12 validation, 62 test)
+card:
+  task: Predict human quality ratings on six textual and video criteria for a given concept, its description, a
+    long-form textual analogy and an accompanying animation video.
+  items_built: The dataset has 12 validation items and 62 test items, with each item containing a target concept,
+    description, textual analogy and video path.
+  example: ''
+  scoring: Predicted ratings are compared with human ratings using Kendall's tau-b and Spearman's rho, reported
+    separately for each criterion.
+  judge: Human ratings are the reference for evaluating model predictions.
+  scale: 'Target Concept Coverage, Mapping Strength and Metaphoricity: 0-2; Visual Clarity/Design, Alignment with
+    Textual Analogy and Visual Engagement: 0-3; final metrics: Kendall''s tau-b and Spearman''s rho.'
+  validation: ''
+  score_meaning: Higher rank correlations mean that the model orders analogies more similarly to the human raters
+    on the criterion being evaluated.
+  annotation_process: ''
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/analogy-evaluation/release-dataset
+  - https://huggingface.co/datasets/analogy-evaluation/challenge-dataset
+  - https://github.com/yurinoviello/analogy-eval-baseline-INLG
+  - https://www.aclweb.org/portal/content/analogy-evaluation-challenge
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 107
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: 2026-12-23

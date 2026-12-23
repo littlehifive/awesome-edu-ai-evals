@@ -48,6 +48,45 @@ facets:
   modality:
   - text
   size: 53,298 student answers from 2,508 users
+card:
+  task: Classify a student's math response as correct or wrong using the question, expected answer and student response.
+  items_built: The dataset collects 53,298 responses from 2,508 at-home Rori users between January 1 and April 30,
+    2024, spanning 151 micro-lessons and 35 skills. AMMORE-hard contains 4,463 unique responses, including 1,528
+    correct and 2,935 wrong answers, after removing non-attempts, duplicates, trivial cases, ambiguous questions
+    and incorrect expected answers.
+  example: 'question_text: 3^2 + 3^1 = __; expected_answer: 12; student_response: =6+6=12; human_grade: correct'
+  scoring: Predicted correct or wrong labels are compared with human reference labels across the evaluation set,
+    using accuracy, precision, recall, F1 and Linear Weighted Kappa. Fleiss's Kappa measures consistency across
+    repeated model runs.
+  judge: Human-reviewed labels provide the reference grades.
+  scale: Binary correct/wrong labels; accuracy, precision, recall, F1 and Linear Weighted Kappa, with Fleiss's Kappa
+    for repeated-run consistency.
+  validation: On 100 examples evaluated 10 times, zero-shot prompting had Fleiss's Kappa agreement with human labels
+    of 0.62 to 0.70, while chain-of-thought prompting ranged from 0.66 to 0.86. Agreement across runs was 0.90 for
+    zero-shot and 0.88 for chain-of-thought prompting.
+  score_meaning: Correct responses can express an answer in an equivalent form rather than match the expected answer
+    exactly; higher classification scores indicate closer agreement with human grades. Kappa ranges from -1 to 1,
+    with 1 indicating perfect agreement, 0 chance-level agreement and negative values agreement worse than chance.
+  annotation_process: Rori's existing rules-based classifier first labeled responses correct, wrong or other, with
+    other covering inputs such as voice notes and stickers. Human reviewers checked these classifications and changed
+    them where necessary to produce the reference labels.
+  results: GPT-4o with chain-of-thought prompting correctly graded 92% of the challenging responses that the rules-based
+    classifier struggled with, raising overall grading accuracy from 98.7% to 99.9%. Errors in estimating student
+    mastery fell from 6.9% to 2.6%.
+  limitations: The authors note that binary correct/incorrect grading does not capture the full range of partial
+    understanding in students' responses.
+  sources:
+  - https://arxiv.org/abs/2409.17904
+  - https://github.com/owenhenkel/ammore_dataset
+  - https://www.risingacademies.com/risingnews/what-53000-maths-responses-can-teach-us-about-ai
+  extracted: '2026-12-23'
+signals:
+  citations: 17
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ea603d7292

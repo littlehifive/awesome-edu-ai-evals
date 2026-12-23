@@ -44,6 +44,33 @@ facets:
   modality:
   - text
   size: 1,887 test questions (plus 5 validation)
+card:
+  task: Select the correct answer to each Arabic multiple-choice question from Saudi qualification tests.
+  items_built: The ALLaM team curated the benchmark in-house from tests run by Saudi Arabia's Education and Training
+    Evaluation Commission, which offers over 42 types of qualification tests. The dataset card lists 1,887 selected
+    questions, including Qudurati aptitude items for grades 3 to 10, while the paper reports 1,891 questions and
+    says the training team had no access to the benchmark.
+  example: ''
+  scoring: Model answers are compared automatically with the answer key, and accuracy is the share of questions
+    answered correctly.
+  judge: Scores are assigned by automatic answer-key matching using the Language Model Evaluation Harness.
+  scale: Correct or incorrect per question; overall accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means the model answers a larger share of the qualification-test questions correctly.
+  annotation_process: Outputs are compared automatically with the answer key.
+  results: ALLaM-70B achieved the highest ETEC performance among the models evaluated.
+  limitations: The authors note that multiple-choice and cloze-test evaluations may not be robust.
+  sources:
+  - https://arxiv.org/abs/2407.15390
+  - https://huggingface.co/datasets/humain-ai/Etec
+  extracted: '2026-12-23'
+signals:
+  citations: 254
+  citations_source: OpenAlex
+  hf_downloads: 44
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8c6009227c

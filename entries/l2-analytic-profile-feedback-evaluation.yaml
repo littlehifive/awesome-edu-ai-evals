@@ -38,6 +38,47 @@ facets:
   modality:
   - text
   size: 10 analytic aspects; demonstrated on 140 essays
+card:
+  task: Assign scores to ten analytic aspects of each essay so that relative strengths and weaknesses within the
+    writer's own proficiency profile can be identified.
+  items_built: The evaluation uses 140 essays from the ICNALE Global Rating Archive, written by Asian learners of
+    English and four first-language English writers. The framework was developed to evaluate within-writer profiles
+    rather than rankings between writers, using an English as a Lingua Franca assessment perspective.
+  example: ''
+  scoring: Predicted aspect scores and Rasch-calibrated human reference scores are standardised separately across
+    essays, then compared with each essay's mean across aspects to identify relative strengths and weaknesses. The
+    evaluation reports the best F0.5 for each aspect and feedback direction, with precision normalised to 10% prevalence,
+    and averages performance across aspects.
+  judge: Predictions are compared automatically with reference profiles calibrated from 12 selected trained human
+    raters.
+  scale: Human analytic scores from 0 to 10 in half-point increments; best prevalence-normalised F0.5 for positive
+    and negative feedback.
+  validation: ''
+  score_meaning: Positive feedback identifies relative strengths and negative feedback identifies relative weaknesses,
+    using a one-standard-deviation threshold. Higher F0.5 means better agreement with these reference labels, with
+    precision weighted more heavily than recall; the random-classifier baseline is approximately 12.19 on the reported
+    scale.
+  annotation_process: Each essay was rated by 80 trained raters with diverse first-language and occupational backgrounds,
+    who assigned holistic scores before analytic scores. The researchers retained the 12 raters whose Rasch infit
+    values fell between 0.5 and 1.5 on all ten analytic aspects and holistic proficiency, yielding 18,480 ratings.
+    Separate two-facet Rasch models calibrated rater severity and learner ability to produce fair average reference
+    scores.
+  results: GPT-4.1 achieved the highest average F0.5 for negative feedback, while Llama 3.1 achieved the highest
+    average among the LLMs for positive feedback and human operational raters were stronger at identifying relative
+    strengths. Averaged across aspects, an ensemble of two operational raters outperformed the LLMs.
+  limitations: The authors identify reliance on one small dataset, uncertain generalisation beyond Asian learners
+    in an English as a Lingua Franca setting, zero-shot-only experiments, and the heuristic choice of a one-standard-deviation
+    threshold as limitations.
+  sources:
+  - https://arxiv.org/abs/2605.04298
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_447ec3a587

@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,500 questions (500 for testing)
+card:
+  task: Select the single correct answer from four options for each physics question in Bangla or its English translation.
+  items_built: The authors extracted questions using OCR, removed duplicates, graph or image questions and multi-hop
+    questions, and retained answers only when they unambiguously matched the original sources; domain experts checked
+    mathematical expressions and physics terminology. Gemini-2.5 Pro assigned topic and question-type labels and
+    translated the questions and options into English, which the authors manually checked and corrected.
+  example: '"If the momentum of an object of mass 50 kg is 200 kgms-1; its kinetic energy will be-,200 J,300 J,400
+    J,500 J"'
+  scoring: Predicted option letters are compared with the answer key, and only incorrectly answered questions are
+    submitted again in subsequent rounds. Cumulative Accuracy@k is the percentage of all evaluated questions answered
+    correctly at least once within k attempts, reported for k = 1, 2, 3 and 4.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per attempt; Cumulative Accuracy@1 through @4, expressed as percentages.
+  validation: ''
+  score_meaning: Higher scores mean that more questions were answered correctly within the allowed attempts. A question
+    counts as correct once any attempt matches the key, so cumulative accuracy measures eventual success rather
+    than consistent correctness across retries.
+  annotation_process: Outputs are checked against the reference option letters in the answer key.
+  results: GPT-4.1 achieved the highest first-attempt accuracy on Bangla questions at 86.67%; after four attempts,
+    GPT-4.1 and Gemini-2.5 Pro tied at 89.52%. GPT-4.1 reached 89.90% cumulative accuracy on English questions after
+    four attempts.
+  limitations: The authors note that multiple-choice questions do not fully capture explanatory ability, visual
+    questions are excluded, coverage is limited to physics, and translation-induced semantic shifts can affect cross-language
+    comparisons.
+  sources:
+  - https://aclanthology.org/2025.banglalp-1.16/
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_626f807130]
   extracted: 2026-12-23

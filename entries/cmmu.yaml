@@ -30,6 +30,42 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 3,603 questions (1,800 validation, 1,803 test)
+card:
+  task: Use the text and image in a Chinese exam question to select the correct option or options, or supply the
+    missing word or phrase.
+  items_built: The authors extracted text and images from exam PDFs, converted formulas to LaTeX, and split 639
+    fill-in-the-blank questions into 1,632 sub-questions. They manually removed poorly parsed questions and low-quality
+    images, corrected conversion errors, and had experienced teachers classify difficulty as normal or hard.
+  example: '"In the diagram, the areas of two squares are 25 and 16, and the shaded portions have areas a and b
+    respectively. What is the value of (a - b)? (A) 9 (B) 8 (C) 7 (D) 6"'
+  scoring: Multiple-choice answers receive 1 only if correct under every circular rotation of the options; multiple-response
+    answers are checked against the correct options without allowing incorrect choices, and GPT-4 assigns blanks
+    0 or 1 against reference answers, accepting equivalent meanings. Results are reported as accuracy, with BiasRate
+    calculated as the variance of option-selection frequencies among questions that fail the rotation check.
+  judge: Automatic answer-key checks grade option questions, and GPT-4 grades fill-in-the-blank answers.
+  scale: Binary correctness, 0 or 1; accuracy as a percentage and BiasRate as a variance.
+  validation: ''
+  score_meaning: Higher accuracy means more answers satisfy the correctness rules, including consistency across
+    option positions for multiple-choice questions. Higher BiasRate means greater preference for particular option
+    positions among questions that fail the rotation check.
+  annotation_process: Evaluation retains only the last line of each response and extracts option letters for automatic
+    checking. Each multiple-choice question is tested in three or four option orders, matching its number of options;
+    fill-in-the-blank responses are passed to GPT-4 with the reference answers.
+  results: GPT-4V ranked highest, with 30.19% accuracy on validation and 30.91% on the test set.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2401.14011
+  - https://huggingface.co/datasets/BAAI/CMMU
+  - https://github.com/FlagOpen/CMMU
+  - https://flageval.baai.ac.cn/
+  extracted: '2026-12-23'
+signals:
+  citations: 57
+  citations_source: OpenAlex
+  hf_downloads: 2130
+  github_stars: 28
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ec4edbbc34]
   extracted: '2026-12-23'

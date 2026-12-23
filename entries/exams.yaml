@@ -47,6 +47,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 24,143 questions in 16 languages (9,857 parallel question pairs)
+card:
+  task: Select the single correct answer to a high school examination question from three to five options in the
+    question's language.
+  items_built: Educational experts wrote the questions for official state examinations prepared by ministries of
+    education, and the researchers extracted questions, choices and answer keys from well-formatted exam PDFs. They
+    removed questions requiring visual information, manually checked every question and its choices for text and
+    symbol errors, filtered out about 17% during cleaning, and shuffled the answer choices.
+  example: 'Мутационите изменения: A) дължат се на фенотипни изменения B) имат масов характер C) са наследствени
+    D) са обратими'
+  scoring: The selected option is compared with the question's answer key, and accuracy is the proportion of questions
+    answered correctly. Results are reported by language and subject, with the overall score averaged over all test
+    questions rather than over language scores.
+  judge: Scores are assigned by exact match with the answer key.
+  scale: Each answer is correct or incorrect; the final metric is percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means that the model selects the keyed answer for more questions; an accuracy of
+    50% means it answers half the evaluated questions correctly.
+  annotation_process: Model answers are checked automatically against the answer keys extracted from the examinations.
+  results: ''
+  limitations: The authors identify noisy Wikipedia retrieval contexts and inadequate multilingual knowledge selection
+    and ranking as limitations of their evaluated approach.
+  sources:
+  - https://arxiv.org/abs/2011.03080
+  - https://huggingface.co/datasets/mhardalov/exams
+  - https://huggingface.co/datasets/inceptlabs/Arabic_EXAMS-Redux
+  - https://github.com/mhardalov/exams-qa
+  extracted: '2026-12-23'
+signals:
+  citations: 117
+  citations_source: OpenAlex
+  hf_downloads: 7731
+  github_stars: 49
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e72dc85bb6, r_e7a5f5f645, r_24238f85cd]
   extracted: 2026-12-22

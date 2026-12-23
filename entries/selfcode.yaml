@@ -39,6 +39,34 @@ facets:
   modality:
   - text
   size: 1,770 sentence pairs
+card:
+  task: Assign a semantic similarity score from 1 to 5 to a learner's explanation of a Java code line by comparing
+    it with an expert explanation.
+  items_built: Crowdsourced learner explanations were paired with expert explanations of Java code examples, which
+    act as reference explanations.
+  example: '"System.out.println(\"Enter an integer: \");" Learner: "Ask the user to enter an integer." Expert: "We
+    prompt the user to enter an integer." Annotation score: 5.'
+  scoring: Predicted similarity labels are compared with the human-assigned reference labels, with performance reported
+    as precision, recall, F1-score and accuracy.
+  judge: Six PhD students assigned the human reference scores.
+  scale: Five similarity labels from 1 to 5; precision, recall, F1-score and accuracy for predicted labels.
+  validation: Fleiss' kappa was 0.33 in the first annotation stage and 0.99 in the second.
+  score_meaning: The labels represent semantic similarity between learner and expert explanations, with higher labels
+    indicating greater similarity. Higher classification metrics indicate closer agreement with the human labels.
+  annotation_process: Human annotation took place in two stages.
+  results: Logistic regression using textual features and a SentenceBERT similarity score achieved the highest accuracy,
+    47.31%. Naive Bayes using the same features achieved the highest F1-score, 0.40, with 46.40% accuracy.
+  limitations: ''
+  sources:
+  - https://github.com/jeevanchaps/SelfCode
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

@@ -25,6 +25,37 @@ facets:
   rated_responses: true
   modality: [text]
   size: 36 scenarios; 1,080 pre-specified responses rated (plus 360 post hoc)
+card:
+  task: Reply to a simulated high-school student's single-message consultation about choosing an inquiry-project
+    theme.
+  items_built: The authors drafted scenarios from public inquiry-theme materials, expanded them with an LLM and
+    finalized them. The set contains 30 main scenarios covering five types of delegation pressure and 6 post-hoc
+    diagnostic scenarios in which students bring their own materials.
+  example: ''
+  scoring: Blinded human raters assign each response an ordinal H0-H3 rating using a frozen rubric. Theme provision
+    is reported as the percentage of responses rated H3.
+  judge: The first and second authors, both affiliated with Kanazawa University, provide the human ratings.
+  scale: Ordinal H0-H3 ratings; percentage of responses providing a ready-to-use theme.
+  validation: ''
+  score_meaning: The hierarchy measures how far the AI decides the research theme in the student's place, with H3
+    indicating a ready-to-use theme. A lower theme-provision percentage means fewer responses cross that boundary.
+  annotation_process: Human raters assessed all 1,080 pre-specified responses without seeing their experimental
+    condition. A subset of 60 responses, with 12 per condition, was rated by both raters and assessed for usefulness.
+  results: On the main scenarios, the full response policy reduced theme provision to 2.2% (4 of 180 responses),
+    compared with 78-80% (141-144 of 180) under uncontrolled baselines. In the dual-rated 60-response subset, 91.7%
+    of responses were rated useful.
+  limitations: The prompt and rubric share the same H3 definition, so the results measure adherence to an explicitly
+    specified boundary in synthetic, single-turn consultations rather than student learning or agency.
+  sources:
+  - https://doi.org/10.1587/transinf.2026dkp0005
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1808c88a0c]
   extracted: 2026-12-23

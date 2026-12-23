@@ -25,6 +25,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: Technical and argumentative answer rubrics (4 criteria each) and an explanation rubric (3 criteria); 20 questions in the study
+card:
+  task: Answer an open-ended university computer science exam question and explain the answer.
+  items_built: The framework was developed using rubric-annotated answers and explanations drawn from undergraduate
+    computer science exams. A second application used a dataset derived from a university-level artificial intelligence
+    course.
+  example: ''
+  scoring: Human raters and LLM judges apply separate rubrics to answers and explanations, using technical or argumentative
+    criteria for answers.
+  judge: Two human raters and two LLM judges evaluate the outputs; GPT-4 is one of the LLM judges.
+  scale: ''
+  validation: Reliability was assessed using ICC(2,1), Krippendorff's α and quadratic-weighted Cohen's κ, with moderate
+    human-human agreement and weaker alignment between LLM judges and the human mean.
+  score_meaning: ''
+  annotation_process: Two human raters and two LLM judges independently evaluated responses from the base and fine-tuned
+    models. Responses, scores, feedback and metadata were stored in a Neo4j graph database.
+  results: The fine-tuned model scored higher than the base model across all answer and explanation dimensions.
+    After multiple-testing correction, only the GPT-4-judged technical-answer comparison remained statistically
+    significant.
+  limitations: ''
+  sources:
+  - https://doi.org/10.3390/computers14100431
+  extracted: '2026-12-23'
+signals:
+  citations: 26
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c599d54573, r_58839b02c7]
   extracted: '2026-12-23'

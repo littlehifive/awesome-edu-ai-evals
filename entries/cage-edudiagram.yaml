@@ -45,6 +45,43 @@ facets:
   - text
   - image
   size: 400 benchmark prompts; about 2,000 diagram pairs
+card:
+  task: Generate an educational diagram for a given K-12 STEM topic with every specified label included.
+  items_built: The authors curated curriculum-aligned prompts covering biology (110), chemistry (95), physics (95)
+    and mathematics (100), spanning elementary through high school. For EduDiagram-2K, GPT-4o and Claude 3.5 Sonnet
+    generated code for about 2,000 paired diagrams; code outputs were checked for execution, label completeness
+    and structural plausibility, and annotators selected stylized counterparts for label preservation, topology
+    and visual quality.
+  example: '"Generate a labeled diagram of the human digestive system showing: mouth, esophagus, stomach, liver,
+    gallbladder, pancreas, small intestine, large intestine, rectum."'
+  scoring: OCR-extracted text is compared with required labels using case-insensitive exact matches and normalized
+    character-level edit distance, while FID compares generated image sets with 500 textbook-quality diagrams from
+    openly licensed K-12 materials. Human ratings across color quality and contrast, professional appearance, visual
+    engagement and visual hierarchy are combined into a mean composite visual-appeal score.
+  judge: Automated OCR comparisons and FID assign the automated scores, and six annotators with educational publishing
+    or instructional design experience assign visual-appeal ratings.
+  scale: LEM and CER as percentages; set-level FID; HVA on a 1-5 Likert scale, reported as a mean composite.
+  validation: Human visual-appeal ratings had Krippendorff's alpha of 0.78 across six annotators.
+  score_meaning: Higher LEM means more required labels appear verbatim, and lower CER means fewer character edits
+    are needed to match the expected labels. Lower FID indicates closer visual alignment with textbook diagrams,
+    while higher HVA indicates greater visual appeal.
+  annotation_process: Label scores are computed automatically against each prompt's required labels. The human panel
+    rated a stratified random subset of 200 generated diagrams, with 50 per paradigm.
+  results: Code-based generation using GPT-4o and Claude 3.5 Sonnet achieved 96% LEM, with FID of 188 and HVA of
+    2.1/5. Open-source diffusion achieved the best reported visual scores, FID of 95 and HVA of 4.1/5, but its mean
+    LEM remained below 19%.
+  limitations: The authors state that standard image-quality metrics are designed for photorealism rather than pedagogical
+    effectiveness and call for evaluation that also measures structural fidelity and learning efficacy.
+  sources:
+  - https://arxiv.org/abs/2604.09691
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fbffb17fef

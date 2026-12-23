@@ -53,6 +53,49 @@ facets:
   - text
   - image
   size: 30 lessons (5,158 15-second scenes; 39 codes); 4,045 atomic narrative claims
+card:
+  task: Assign 39 binary teaching-observation codes to each 15-second classroom scene using its transcript, with
+    or without a mid-frame image, or produce ratings and a written evaluation of a whole lesson.
+  items_built: Researchers selected recordings from the TIMSS 1999 Video Study, Massachusetts DESE calibration videos
+    and Korean public classroom lessons, then generated transcripts and scene descriptions as coding aids. The observation
+    scheme adapted prior work on teaching observation, classroom dialogue and multimodal instruction, while expert
+    lesson narratives were decomposed by GPT-5.5 into category-deduplicated reference claims, including 1,030 claims
+    across seven test lessons.
+  example: '"We''re going to start this morning with reading, so I want you to get yourselves..."'
+  scoring: Scene-code predictions are compared automatically with human reference labels using macro F1, averaged
+    equally across the 39 codes, and micro F1, pooled across scenes and codes. For lesson evaluations, an LLM judge
+    checks whether the generated narrative semantically covers each expert reference claim, and coverage is reported
+    both as an equal-weight mean across lessons and pooled across claims.
+  judge: Human labels provide the scene-coding reference, and openai/gpt-5-mini judges lesson-narrative coverage.
+  scale: Binary presence or absence for each scene code, summarized by macro and micro F1; covered or missed for
+    each reference claim, summarized by macro and micro coverage.
+  validation: For the 23 codes with prevalence of at least 5%, median Krippendorff's alpha was 0.77, ranging from
+    0.37 to 0.90; rare codes had median Gwet's AC1 of 0.98. On six reference claims from one lesson evaluated across
+    five models, three independent experts' majority decisions agreed with the coverage judge on 30/30 pairs, with
+    a 95% Wilson interval of 88.6% to 100%; individual rater agreement with the judge was 85/90, or 94.4%.
+  score_meaning: Higher F1 means closer agreement with the human scene labels, balancing correct detections against
+    missed and falsely attributed codes. Higher coverage means more expert reference claims are recovered, so coverage
+    of 0.331 represents roughly one-third of those claims rather than a measure of teaching quality.
+  annotation_process: Seven educational-technology researchers completed five training rounds on videos outside
+    the target corpus and then independently coded every scene. Gold labels used inclusive consensus for rare codes
+    and frequent lower-reliability action codes, and majority voting for frequent reliable codes. Two expert raters
+    evaluated all 30 lessons and a third evaluated 10; lesson-narrative coverage used a single LLM judge.
+  results: On the six-lesson scene-coding comparison, Claude Opus 4.7 led text-only coding with macro/micro F1 of
+    0.277/0.387, while Gemini 3.1 Pro Preview led text-plus-frame coding with 0.510/0.655. Grok 4.3 led lesson-narrative
+    coverage with a per-lesson mean of 0.331 and pooled coverage of 0.328.
+  limitations: The authors identify the large Korean share of lessons and exclusively Korean annotator pool, unequal
+    expert coverage across lessons, a missing mid-frame attachment that reduces the scene-coding comparison to six
+    lessons, reliance on one coverage judge, and human re-judgment restricted to one lesson.
+  sources:
+  - https://arxiv.org/abs/2605.30673
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_42a533c4ca

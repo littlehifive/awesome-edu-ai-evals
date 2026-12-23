@@ -49,6 +49,42 @@ facets:
   - text
   - image
   size: 5,050 problems across four subsets
+card:
+  task: Solve each geometry problem from its text and any accompanying diagram, returning a numerical answer or
+    an option letter.
+  items_built: The authors selected the main problems for geometric-shape coverage from 24,912 problems in Geometry3K,
+    PGPS9K, UniGeo, GeoQA+, GeometryQA, MATH and MathQA, then created backward questions by hiding a given number
+    and supplying the original answer, and rephrased questions by randomly choosing one of five GPT-3.5 variants.
+    For the hard subset, keyword filtering reduced a template-based collection of 10,000 problems to about 3,100
+    candidates, followed by manual review to select 300 solid and analytic geometry problems.
+  example: ''
+  scoring: GPT-4 extracts the final value or option letter from each response, with regular expressions used when
+    extraction fails. The extracted answer is compared with the gold answer or gold option letter, and accuracy
+    is reported separately for each subset and for text-only problems in the main subset.
+  judge: Automatic matching against gold answers follows GPT-4 answer extraction and regular-expression fallback.
+  scale: Correct or incorrect per problem; percentage accuracy.
+  validation: Manual review of 200 uniformly sampled examples found answer-extraction accuracy above 97%.
+  score_meaning: A response counts as correct if its extracted value matches the gold answer or its option letter
+    matches the gold option letter. Higher accuracy means a larger share of problems answered correctly, without
+    assessing the quality of the reasoning or explanation.
+  annotation_process: Extracted model answers are automatically compared with the answer key.
+  results: WizardMath-70B led the main subset with 55.67% accuracy, while WizardMath-7B-V1.1 led the rephrased subset
+    with 47.75%. Excluding InstructBLIP, whose results the authors questioned, mPLUG-Owl2 led the backward and hard
+    subsets with 35.33% and 22.66%, respectively.
+  limitations: The authors note that accuracy overlooks reasoning and explanation quality, external-knowledge tests
+    cover constants rather than broader theorems and principles, and the benefits of GPT-based rephrasing may not
+    generalize to other problems or models.
+  sources:
+  - https://arxiv.org/abs/2402.10104
+  - https://github.com/GeoEval/GeoEval
+  extracted: '2026-12-23'
+signals:
+  citations: 89
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 28
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3b14ce1ab5

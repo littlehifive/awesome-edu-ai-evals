@@ -38,6 +38,39 @@ facets:
   modality:
   - text
   size: 3,700 texts (3,000 train, 350 development, 350 test)
+card:
+  task: Correct all grammatical, lexical and spelling errors in each tokenised English sentence and return the corrected
+    text.
+  items_built: The compilers selected 3,600 annotated Write & Improve submissions, including letters, stories, articles
+    and essays written in response to prompts, and 100 LOCNESS essays by native-speaking undergraduates. The blind
+    test set contains 350 texts, comprising 4,477 sentences on approximately 50 topics by 334 authors.
+  example: 'Input: "Travel by bus is exspensive , bored and annoying ." Output: "Travelling by bus is expensive
+    , boring and annoying ."'
+  scoring: ERRANT extracts edits from the model's corrected text and compares their spans and corrections with human
+    reference edits, selecting the reference that maximises the global F0.5 score. Precision and recall are combined
+    into the overall span-based correction F0.5 score.
+  judge: The ERRANT scorer assigns scores against human reference corrections.
+  scale: Overall span-based correction precision, recall and ERRANT F0.5, reported on a 0 to 100 scale.
+  validation: ''
+  score_meaning: Higher F0.5 means better agreement with the reference edits, with precision weighted twice as much
+    as recall. A correction earns credit only when both its edit span and replacement match the reference.
+  annotation_process: Write & Improve annotators manually corrected submissions and also annotated the selected
+    LOCNESS essays. Test texts received five annotations to capture alternative corrections.
+  results: UEDIN-MS led the Low Resource track with an ERRANT F0.5 score of 64.24, precision of 72.97 and recall
+    of 47.86.
+  limitations: Automatically extracted edit spans can differ from human reference spans, so a system can lose credit
+    even when it produces exactly the same corrected sentence as a reference.
+  sources:
+  - https://aclanthology.org/W19-4406/
+  - https://www.cl.cam.ac.uk/research/nl/bea2019st/
+  extracted: '2026-12-23'
+signals:
+  citations: 539
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_31120aa50a

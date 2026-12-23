@@ -26,6 +26,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: '6,803 dialogues, over 42,000 turns (10% test split: 680 dialogues)'
+card:
+  task: Generate the next teacher response in a primary-school science dialogue, guiding the student toward a solution
+    through Socratic questioning and feedback.
+  items_built: Seven trained graduate students with relevant educational backgrounds screened questions from CSQ,
+    and GPT-4o reviewed and refined the selection to 6,000 questions; another 800 questions came from real primary-school
+    exams. Using the resulting question materials, GPT-4o simulated teacher-student dialogues under SocRule, with
+    human review and intervention to check language quality and rule consistency.
+  example: 学生：帮我解答一下这道题：电磁铁和磁铁相比，其不同点是？（选项："有磁性" "有两极" "两极和磁力大小都可以改变"） 教师：你能告诉我电磁铁和普通磁铁有什么共同点吗？
+  scoring: Human raters assign binary judgments to individual teacher responses, reported as rates for each dimension,
+    while GPT-4o assigns five separate scores to complete dialogues. Generated responses are also compared automatically
+    with reference teacher responses using ROUGE-1, ROUGE-2, ROUGE-L and BLEU-4.
+  judge: Eight graduate students with relevant educational backgrounds judge single turns, and GPT-4o judges complete
+    dialogues.
+  scale: Four yes/no single-turn rates; five dialogue-level ratings from 1 to 5; ROUGE-1, ROUGE-2, ROUGE-L and BLEU-4.
+  validation: Human agreement checks on 100 single-turn dialogues per metric produced kappa values of 0.65 for PRR,
+    0.71 for NDAR, 0.75 for SPR and 0.75 for IAR. On 100 complete dialogues, agreement between GPT-4o and one graduate
+    student with a relevant educational background had ICC values ranging from 0.68 to 0.83.
+  score_meaning: The binary judgments check relevance to the problem and student input, avoidance of direct answers,
+    correctness and coverage of the final summary, and adherence to instructions. Dialogue ratings assess guidance,
+    logical coherence, adaptation to student feedback, diversity rather than repetition, and clarity; higher values
+    indicate better performance on all reported metrics.
+  annotation_process: The evaluation sampled 680 complete dialogues and decomposed them into 4,245 single turns
+    for automatic text comparison. Eight graduate students manually rated 620 turns drawn from 100 of those dialogues,
+    with summary quality assessed specifically at the final turn. GPT-4o scored all 680 complete dialogues and supplied
+    detailed analyses alongside its scores.
+  results: SocratTeachLLM outperformed GPT-4o across all reported Socratic teaching metrics and achieved a PRR score
+    of 75.13.
+  limitations: The authors identify limited transfer beyond primary-school science and continuing weaknesses in
+    question relevance and rule compliance.
+  sources:
+  - https://aclanthology.org/2025.findings-emnlp.888/
+  - https://github.com/yuanpan1020/KELE
+  extracted: '2026-12-23'
+signals:
+  citations: 21
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d3176ce0c8]
   extracted: '2026-12-23'

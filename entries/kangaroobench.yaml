@@ -29,6 +29,33 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: "3,557 problems (about 61% text-only solvable, 39% visually necessary)"
+card:
+  task: Choose the correct option from A to E for a German school mathematics problem presented with its image.
+  items_built: The 3,557 problems were extracted from 140 official competition PDFs comprising 560 pages. Processing
+    included task localization and cropping, manual screening, alignment with official solutions, and the addition
+    of structured fields and derived labels.
+  example: ''
+  scoring: Predicted options are compared with the official answers, and accuracy is reported as the percentage
+    answered correctly, rounded to one decimal place, overall and by mathematical category and difficulty.
+  judge: Exact match with the official answer key.
+  scale: Each answer is correct or incorrect; the final metric is percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means that the model selects the official answer for a larger share of problems.
+  annotation_process: Model answers are compared automatically with the aligned official solutions.
+  results: OpenAI GPT-5.4 achieved the highest overall zero-shot accuracy at 80.0%, with 92.7% in arithmetic and
+    61.6% in geometry.
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/DFKI-SLT/kangaroo_math_benchmark
+  - https://github.com/hugson-d/studienarbeit_vlm_dfki
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 2469
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_24df0d8cae]
   extracted: 2026-12-23

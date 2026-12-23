@@ -29,6 +29,44 @@ facets:
   rated_responses: false
   modality: [text, voice]
   size: "318 Arabic and 696 English essays; 1,835 Arabic, 2,491 English and 930 code-switched utterances"
+card:
+  task: Correct spelling and grammar errors in an Arabic or English student essay with minimal changes, or assign
+    the essay one of the six CEFR writing levels.
+  items_built: The written component combines earlier essays with newly collected essays from Zayed University students,
+    totaling 318 Arabic and 696 English essays. Faculty coordinated the new writing on the earlier collection's
+    topics, and the essays received manual corrections and CEFR ratings.
+  example: ''
+  scoring: Correction edits are compared automatically with reference edits using MaxMatch for Arabic and ERRANT
+    for English to calculate precision, recall and F0.5. Essay-level predictions are compared with averaged human
+    CEFR labels using Quadratic Weighted Kappa and macro precision, recall and F1, with an additional evaluation
+    against the three individual ratings.
+  judge: Automatic scorers compare outputs with human reference corrections and CEFR labels.
+  scale: CEFR labels A1, A2, B1, B2, C1 and C2; essay scoring uses QWK and macro precision, recall and F1, while
+    correction uses precision, recall and F0.5.
+  validation: Average pairwise CEFR exact agreement was 61% for Arabic and 62% for English, with weighted kappa
+    of 0.56 and 0.43, respectively. Independently corrected texts had character-level similarity of 98.3% for Arabic
+    and 98.7% for English, and word-level overlap of 95% and 97.2%.
+  score_meaning: CEFR levels range from A1 (Beginner) to C2 (Proficient), and higher QWK indicates closer agreement
+    with human essay ratings. F0.5 emphasizes precision over recall, rewarding accurate corrections more than finding
+    every error.
+  annotation_process: Three assessors independently rated each essay, and their CEFR levels were converted to numbers
+    from 1 to 6, averaged and rounded to produce the reference label. Correction annotators followed Arabic and
+    English correction guidelines, correcting spelling, grammar and punctuation while avoiding lexical changes except
+    to closed-class words such as prepositions, pronouns and articles.
+  results: ''
+  limitations: The authors identify the corpus's relatively small size as a challenge for training and note that
+    reliance on closed-source commercial LLMs introduces uncertainty about reproducibility over time.
+  sources:
+  - http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.137.pdf
+  - https://www.zaebuc.org/
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e82f111a8f]
   extracted: 2026-12-23

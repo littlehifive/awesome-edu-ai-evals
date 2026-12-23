@@ -56,6 +56,38 @@ facets:
   modality:
   - text
   size: 57,444 responses across 6 datasets
+card:
+  task: Assign a grade to a student's essay or short answer on the exercise's grading scale.
+  items_built: Álvaro Francisco Gil converted existing student responses and grades from ASAP, ASAP 2.0, ELLIPSE,
+    Mohler, PT-ASAG 2018 and AR-ASAG into a shared schema. The responses include school essays, English learner
+    essays, computer science short answers, Brazilian student answers and answers from three Arabic university exams.
+  example: ''
+  scoring: Model grades are compared with the human grades using Exact Grade Match, MAE, RMSE, Pearson correlation,
+    Spearman correlation, the Kolmogorov-Smirnov statistic and Wasserstein distance. The leaderboard displays overall
+    and dataset-level results.
+  judge: The reference grades come from the original datasets' human graders.
+  scale: Exercise-specific grade ranges, including 0-5 for Mohler; seven agreement, error, correlation and distribution
+    metrics.
+  validation: ''
+  score_meaning: ''
+  annotation_process: ASAP, ELLIPSE, Mohler and AR-ASAG list two graders, while ASAP 2.0 and PT-ASAG 2018 list one.
+    For ELLIPSE and Mohler, only responses on which both raters agreed were retained.
+  results: Experiments with gpt-4o-mini found that adding rubrics, examples, ideal answers and explanatory reasoning
+    to prompts consistently improved performance.
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/alvaro-francisco-gil/mentor-eval
+  - https://github.com/alvaro-francisco-gil/mentor-eval
+  - https://hdl.handle.net/20.500.14468/31689
+  - https://alvaro-francisco-gil.github.io/mentor-eval/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 73
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_524791610a

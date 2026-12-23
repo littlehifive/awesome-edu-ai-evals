@@ -28,6 +28,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 12 tests, about 476 blanks
+card:
+  task: Fill each blank in a Japanese curriculum passage with the exact wording of the official Curriculum Guidelines
+    or their mathematics commentary.
+  items_built: The authors adapted 12 tests containing about 476 blanks from problems used in a university teacher-training
+    lecture, covering the 2017 junior high school Curriculum Guidelines' General Provisions and mathematics commentary.
+    They took screenshots from the learning management system, used Claude to convert them into text and TeX, produced
+    text and PDF versions, and checked them against the Guidelines for conversion errors.
+  example: 次は，中学校学習指導要領の一部である。適切な語句を記入せよ。第１節 中学校教育の基本と教育課程の役割 1 各学校においては，[空欄1]法及び[空欄2]法その他の法令並びにこの章以下に示すところに従い，生徒の人間として調和のとれた育成を目指し...
+  scoring: Each answer is compared with the original wording at the corresponding blank and counted as correct only
+    if it matches. Accuracy is the number of correctly answered blanks divided by the number of evaluated blanks,
+    reported as a percentage.
+  judge: Exact match with the original Curriculum Guidelines wording determines correctness.
+  scale: Each blank is correct or incorrect; final accuracy is a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of blanks reproduce the official wording exactly, with 100%
+    meaning every evaluated blank is correct. Near-synonyms, answers that include surrounding words, and answers
+    assigned to the wrong blank count as errors.
+  annotation_process: The authors manually submitted the tests through the models' web interfaces in text, image
+    and PDF formats. They followed the initial response with a second prompt requesting answers only to standardize
+    the output format, then checked each blank's answer against the original Guidelines.
+  results: Claude Sonnet 4.6 had the highest overall accuracy in Experiment 1 at 24.7%, across the three input formats.
+    With the Guidelines attached for Tests 7 to 11, Claude Opus 4.7 scored 89.7% to 100% per test, but no model
+    answered all five tests completely correctly.
+  limitations: The authors tested minimal prompts, noted that model updates require repeated evaluation, and could
+    not confirm proposed causes of errors because the models' internal structures were undisclosed.
+  sources:
+  - https://arxiv.org/abs/2612.30714
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_940364efa3]
   extracted: 2026-12-23

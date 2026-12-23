@@ -29,6 +29,50 @@ facets:
   rated_responses: true
   modality: [text]
   size: 8,400 questions, 50,400 tutor answers; five rosters of simulated students
+card:
+  task: For each tutoring question, choose two of six tutor personas to show a simulated student, using the current
+    student's earlier choices and completed students' sessions.
+  items_built: gpt-5.6-sol generated 350 test packs of 24 questions, totaling 8,400 questions, across topics disjoint
+    from development; each session covers four topics with definition, computation and why-questions plus cues about
+    the student's needs. gpt-5.6-terra generated 50,400 answers in six teaching styles, using prompts drafted by
+    an LLM and edited and selected by the authors.
+  example: ''
+  scoring: For each student and question, ridge-regularized Bradley-Terry models fit utilities to the judge's probabilities
+    for all 15 persona pairs; strong regret sums both displayed answers' utility gaps from the best answer across
+    every round. The benchmark score is 100 × (expected random-pair regret − policy regret) / (expected random-pair
+    regret − the minimum regret possible when showing two distinct personas), reported as a mean across seeds.
+  judge: gpt-6-luna, with reasoning off, supplies the preference probabilities used for scoring; a second version
+    uses TypeSafe Jev (jev-1.13.0).
+  scale: Per-question strong regret; cumulative excess regret and percentage of random pairs' excess regret removed.
+  validation: On 204 comparisons, the main judge agreed with the two authors on 74.0% and 73.0%, versus 69.6% agreement
+    between authors. Its average advantage was 3.9 percentage points, with a 95% cell-bootstrap interval of −2.5
+    to 10.0; Jev matched its 73.5% average agreement with the authors, and the two judges agreed on 81.4%.
+  score_meaning: Lower excess regret and higher benchmark scores mean the policy shows answers closer to the student's
+    preferred answers. Random pairs score 0, while 100 requires reaching the distinct-pair floor on every question,
+    including question-specific preferences and display-order disagreement, so no policy is expected to reach it.
+  annotation_process: The main judge role-played the written student profile under both answer orders and both A/B
+    label assignments, producing four sampled choices per prompt and 16 choices across four calls for each comparison.
+    The choices were combined by averaging aligned, smoothed log-odds and applying the sigmoid to obtain stored
+    preference probabilities, from which each round's feedback was sampled. For human validation, both authors independently
+    labeled every comparison with answers randomly ordered and the judge's output hidden.
+  results: CODuel ranked first and removed 44-48% of random pairs' excess regret on the three rosters with new students
+    and new topics. The per-user linear oracle, fitted in hindsight without learning costs, scored 81-85.
+  limitations: Preferences and reference utilities come from the same simulated judge, human checks involve only
+    two authors, satisfaction and learning outcomes were not measured, preferred styles need not improve learning,
+    generated content may contain errors, and average gains do not imply gains for every student profile.
+  sources:
+  - https://arxiv.org/abs/2610.17203
+  - https://huggingface.co/datasets/romainpuech/tutorduel
+  - https://github.com/RoGy-Labs/tutorduel-code
+  - https://rogy-labs.github.io/tutorduel/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 474
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_46e1339930, r_13014b309b]
   extracted: 2026-12-23

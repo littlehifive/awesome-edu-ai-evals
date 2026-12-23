@@ -24,6 +24,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 rubrics with 5 score levels each; 100 student texts (63 Korean, 37 English) across 15 writing types
+card:
+  task: Score a student's text against its writing instructions on five writing-quality criteria and give feedback
+    on its strengths and weaknesses.
+  items_built: The framework adapts the Prometheus evaluation pipeline with five custom rubrics for student writing.
+    It was applied to 100 manually written texts and their instructions supplied by 32 Korean students, with classification
+    tasks and short answers excluded; the authors categorized the texts into 15 writing types and corrected formatting
+    without changing content or grammar.
+  example: ''
+  scoring: The evaluator assigns a separate integer score and verbal feedback for each criterion using the custom
+    rubrics through the prometheus-eval library. Results are reported as score distributions and mean scores across
+    the 100 texts for each criterion.
+  judge: GPT-4-Turbo-April assigns the writing scores and feedback.
+  scale: Integer scores from 1 to 5 per criterion; distributions and mean scores by criterion.
+  validation: Students judged 87% of grammaticality judgments, 93% of fluency judgments, 81% of coherence judgments,
+    82% of consistency judgments and 77% of relevance judgments valid.
+  score_meaning: Higher scores indicate better grammar, readability, logical organization, consistency of style,
+    tone and tense, or relevance to the writing instructions, depending on the criterion. A valid judgment means
+    the student accepted both the score and feedback rather than finding them overly critical or overly optimistic.
+  annotation_process: The evaluator produced 500 judgments, one for each text and criterion, using the library's
+    default hyperparameters. Each writer then reviewed the scores and feedback for their own texts and classified
+    the judgments as valid, overly critical or overly optimistic; participants received $10 per writing piece for
+    submission and verification, with verification taking 15 minutes per instance.
+  results: GPT-4-Turbo-April gave mean scores of 3.63 for grammaticality, 3.24 for fluency, 3.77 for coherence,
+    4.00 for consistency and 3.89 for relevance.
+  limitations: The authors note that subjective writing was sometimes penalized for informality under inappropriate
+    criteria, age-group comparisons used different writing instructions, and cost constraints prevented testing
+    whether students improved through revision.
+  sources:
+  - https://arxiv.org/abs/2407.17022
+  - https://github.com/seungyoon1/llm-as-a-judge-human-eval
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_44a7999d92]
   extracted: '2026-12-23'

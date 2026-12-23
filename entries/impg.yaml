@@ -26,6 +26,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 195 source problems with 2,410 symbolic relationships
+card:
+  task: Generate variants of a source math problem, including solutions and final answers, changing numerical expressions
+    while preserving the natural-language text, structure and mathematical relationships.
+  items_built: The authors sampled expert-authored, field-tested problems, retaining only text-based items represented
+    in LaTeX and balancing coverage across curriculum units and three difficulty levels. The source problems contain
+    2,410 identified symbolic relationships.
+  example: Let the integer part of \sqrt{10} - 2 be a, and the decimal part be b. Find the value of a - b.
+  scoring: For each source problem, a problem-specific symbolic verifier checks the generated variants, and the
+    number passing is divided by the number requested; MPSR averages these rates across source problems. TPS divides
+    total tokens by successful generations, CPS divides token costs by successful generations, and success@15 measures
+    the share of source problems yielding at least 15 valid variants out of 30 requested.
+  judge: Problem-specific automatic symbolic verification algorithms assign pass or fail.
+  scale: Binary pass or fail per variant; MPSR from 0 to 1, success@15 as a percentage, TPS as tokens per success,
+    and reported CPS as USD per 1,000 successes.
+  validation: ''
+  score_meaning: A successful variant preserves the source's structure and quantitative relationships while changing
+    its mathematical expressions; higher MPSR and success@15 indicate more reliable generation. An MPSR of 0.89
+    means that, averaged across source problems, 89% of requested variants passed verification, while lower TPS
+    and CPS indicate lower resource use per successful variant.
+  annotation_process: Generated variants are checked automatically by problem-specific verification algorithms rather
+    than compared with fixed gold answers.
+  results: 'CBIT achieved the best MPSR at every tested request size: 0.93 for 10 variants, 0.89 for 30 and 0.83
+    for 100, with a reported cost of $0.71 per 1,000 successes at 100 variants. In deployment, its user-reported
+    content error rate requiring correction was 0.1867%, compared with 0.2271% for expert-authored problems.'
+  limitations: The framework relies on carefully specified heuristic templates, skeleton code and LaTeX parsing
+    conventions, and excludes problems whose correctness depends on logical structure rather than numerical variation.
+  sources:
+  - https://arxiv.org/abs/2511.07932
+  - https://github.com/eric-jhoon/IMPG
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_84404d536e]
   extracted: 2026-12-23

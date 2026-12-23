@@ -25,6 +25,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: Evidence checklist across five types of validity evidence (Table 1)
+card:
+  task: Score a student's argumentative essay on a 1 to 6 scale using the supplied writing question and rubric.
+  items_built: The framework extends the 2014 Standards for Educational and Psychological Testing, earlier automated-scoring
+    guidance and ETS's 2022 Best Practices for Constructed-Response Scoring to generative AI. Its demonstration
+    used 13,032 essays responding to eight prompts from PERSUADE 2.0, written by US students in grades 6 to 12.
+  example: ''
+  scoring: Model scores are compared with adjudicated human ratings using standardized mean differences, exact and
+    within-one-point agreement, quadratic weighted kappa, and Pearson and Spearman correlations across essays. The
+    framework also calls for evidence about rubric alignment, relationships with other measures, scoring processes,
+    reproducibility, consequences and fairness rather than combining these into one overall score.
+  judge: The reference scores are adjudicated ratings from human raters trained for each writing prompt by a consulting
+    firm specializing in educational data.
+  scale: Essay scores from 1 to 6; agreement measured by quadratic weighted kappa, correlations, exact agreement
+    and within-one-point agreement.
+  validation: Human raters had a weighted kappa of 0.745 before adjudication. Repeated scoring runs agreed exactly
+    on 95% of essays for GPT-4o and 96% for Gemini 1.5 Pro, with QWK values of 0.96 and 0.97, respectively, and
+    no differences greater than one point.
+  score_meaning: The rubric describes a score of 6 as "demonstrates clear and consistent mastery" and 5 as "demonstrates
+    reasonably consistent mastery." Higher agreement metrics indicate closer correspondence with human ratings;
+    the demonstration uses QWK = 0.70 as a typical agreement threshold.
+  annotation_process: Two human raters independently scored each essay after prompt-specific training. Matching
+    ratings became the final score, while any disagreement went to a third rater for adjudication.
+  results: Gemini 2.5 Pro had the highest human agreement among the tested generative models, with QWK of 0.68 and
+    48% exact agreement, below the 0.70 threshold. The feature-based e-rater comparison achieved QWK of 0.87 with
+    unrounded scores and 0.84 with rounded scores.
+  limitations: The demonstration lacked comparisons with scores from similar tests, expert annotations at each score
+    level and evidence about the consequences of using the scores.
+  sources:
+  - https://arxiv.org/abs/2603.19280
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_079d9c58e7]
   extracted: 2026-12-23

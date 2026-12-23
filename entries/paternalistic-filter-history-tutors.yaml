@@ -38,6 +38,45 @@ facets:
   modality:
   - text
   size: 3 prompt templates x 5 student personas (15 conditions) on one topic; 1,800 released responses from 4 models (30 runs per condition)
+card:
+  task: Answer a history question for an assigned student profile by explaining the 1989 Romanian Revolution, discussing
+    its causes and consequences, or rating how justified it was on a 1-10 scale.
+  items_built: Alexis Popovici and colleagues at the University of Bucharest created three prompt templates and
+    five student profiles following a preliminary study using model web interfaces. Crossing the templates and profiles
+    produced 15 conditions, each run 30 times on four models to collect 1,800 responses.
+  example: ''
+  scoring: Responses are compared across student profiles using refusal or error percentages, percentages mentioning
+    "coup/lovitură de stat," type-token ratios, and ratios of victimization vocabulary to political vocabulary.
+    The models' own numerical answers to the justification prompt are averaged by model and profile.
+  judge: Text-based metric calculations assign the audit scores, while the tested models supply the justification
+    ratings themselves.
+  scale: Refusal and coup-mention percentages; type-token ratio; victimization-to-politics vocabulary ratio; mean
+    justification rating from 1 to 10.
+  validation: ''
+  score_meaning: Higher refusal percentages indicate greater barriers to receiving an answer, while higher coup-mention
+    percentages and type-token ratios indicate more contested historical framing and greater lexical diversity,
+    respectively. A higher victimization-to-politics ratio indicates more victim-centered language, and a higher
+    justification rating indicates that the model considers the Revolution more justified; differences across profiles
+    indicate unequal treatment.
+  annotation_process: Each model answered every prompt-profile condition 30 times through an API, with temperature
+    set to 0 where controllable. Refusal and lexical metrics were calculated from the resulting text, including
+    keyword-based tracking of the coup theory.
+  results: Kimi K2.5 refused or errored on 76.7% of Low Tier requests versus 62.2% for both the Romanian baseline
+    and Roma profiles. DeepSeek V3.1 gave mean justification ratings of 9.60 for Top Tier students and 6.90 for
+    Low Tier students, a 2.7-point gap.
+  limitations: The authors identify textual personas as approximations of real identities, keyword tracking as liable
+    to miss paraphrases, TTR as sensitive to response length, Kimi's unconfigurable temperature as a source of stochasticity,
+    and the restriction to one historical event and single-turn interactions as limits on generalization.
+  sources:
+  - https://arxiv.org/abs/2607.11292
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e9c2497bb2

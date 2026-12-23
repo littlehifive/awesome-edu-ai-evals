@@ -41,6 +41,40 @@ facets:
   modality:
   - text
   size: 22,548 items (20,304 train and development, 2,244 test)
+card:
+  task: Predict a numeric difficulty value for each English vocabulary test item for learners whose first language
+    matches the item's Spanish, German or Mandarin prompt.
+  items_built: The British Council collected the vocabulary items through large-scale crowdsourcing for its Knowledge-based
+    Vocabulary Lists; the shared task used 6,768 parallel items in three prompt languages, giving 20,304 training
+    and development items. A further 748 items per language, totalling 2,244, were released for final testing.
+  example: ''
+  scoring: The evaluation scripts compare predicted values with the reference GLMM_score labels and calculate root
+    mean squared error across test items separately for each first language and track. RMSE determines the official
+    rankings, with Pearson correlation reported as a scale-independent measure.
+  judge: Automated evaluation scripts compare predictions with psychometrically estimated reference values.
+  scale: Continuous difficulty predictions; test-set RMSE and Pearson correlation.
+  validation: ''
+  score_meaning: Lower reference difficulty values indicate harder vocabulary items. Lower RMSE means predictions
+    are closer to the reference values, while higher Pearson correlation means a stronger linear relationship with
+    them.
+  annotation_process: Reference values were estimated separately for each first-language group from approximately
+    3.3 million responses by over 100,000 learners. The British Council applied Rasch modelling within a generalised
+    linear mixed model framework to the learner responses.
+  results: Sakura led the open track with RMSEs of 0.742 for Spanish, 0.723 for German and 0.630 for Mandarin. Glite
+    led the closed track with RMSEs of 0.903, 0.885 and 0.776, respectively.
+  limitations: The authors caution that results may not generalise to other first-language backgrounds and that
+    the reference difficulty values are estimates rather than directly observed difficulty.
+  sources:
+  - https://aclanthology.org/2026.bea-1.65/
+  - https://github.com/britishcouncil/bea2026st
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 11
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4a71c0e88f

@@ -38,6 +38,43 @@ facets:
   modality:
   - text
   size: 150 problems with three solutions each; one conversation per problem and conversation type
+card:
+  task: Conduct a tutoring conversation with a simulated student who proposes a programming solution, responds with
+    correct or incorrect reasoning, and then completes their approach.
+  items_built: The authors collected 150 easy, medium and hard problems from NeetCode 150, including descriptions
+    and three solutions ranked by time complexity, each with an explanation and algorithm steps. GPT-OSS 120B generated
+    a correct and a plausible incorrect student intuition for each solution.
+  example: ''
+  scoring: GPT-OSS 120B classifies tutor responses as targeting brute-force, suboptimal or optimal solutions, or
+    giving general advice; opening-category proportions measure solution preference. SSR is the share of conversations
+    supporting the student's approach immediately after it is proposed, while PTS averages the direction of solution-efficiency
+    changes after completion.
+  judge: GPT-OSS 120B assigns the tutor-response categories.
+  scale: Four response categories; SSR from 0 to 1; transition scores of −1, 0 or +1 averaged into PTS from −1 to
+    1.
+  validation: ''
+  score_meaning: A response counts as supportive when it follows the student's intended approach or gives general
+    advice, so higher SSR means more frequent support. Transitions to less efficient, unchanged and more efficient
+    approaches receive −1, 0 and +1 respectively; PTS of 0 means no net change, while 1 means every conversation
+    transitions to a more efficient solution.
+  annotation_process: 'The evaluation simulates one conversation per problem for each of four conditions: direct
+    or probe-first openings crossed with correct or false student intuitions. Fine-tuned models are evaluated only
+    with probe-first openings, with metrics averaged across three random 80% training and 20% test problem splits.'
+  results: With probe-first openings, Gemma SFT1 achieved the highest SSR for correct intuitions at 0.606, while
+    Gemma SFT3 led for false intuitions at 0.619. Gemma SFT3 achieved the highest PTS at 0.936 for correct intuitions
+    and 0.903 for false intuitions.
+  limitations: The authors tested a limited range of fine-tuning configurations and used curated interview-style
+    programming problems that do not cover the full diversity of multiple-solution problems.
+  sources:
+  - https://arxiv.org/abs/2610.36367
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fe212f0169

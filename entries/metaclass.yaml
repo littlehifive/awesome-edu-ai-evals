@@ -39,6 +39,40 @@ facets:
   modality:
   - text
   size: 1,015 conversations (7,711 turns)
+card:
+  task: Given a math problem and the dialogue through the current student turn, predict the next coach action from
+    11 metacognitive moves, including no intervention.
+  items_built: GPT-5.1 generated dialogues from GSM8K, MATH and AIME problems by first planning pedagogical trajectories
+    for eight learner profiles based on confidence calibration and help-seeking, then writing conversations that
+    followed those plans. Checks found appropriate coaching responses in 97.3% of the 828 conversations containing
+    student difficulty signals and 99.8% alignment between planned trajectories and generated dialogues.
+  example: ''
+  scoring: The predicted move is parsed and compared with the target move specified by the pedagogical trajectory;
+    invalid or unparsable labels count as incorrect, and any generated response text is ignored. Accuracy is the
+    percentage of matching predictions, reported overall, by problem dataset and by move, with NI Detection rate
+    also reported for no-intervention cases.
+  judge: Automatic exact matching against the trajectory-derived coach-move labels assigns the scores.
+  scale: Correct or incorrect per turn; percentage accuracy and no-intervention detection rate.
+  validation: ''
+  score_meaning: Higher accuracy means more predictions match the planned coaching policy, rather than demonstrating
+    better mathematical answers or response quality. No-intervention detection measures recognition of turns where
+    the planned action is silence to preserve productive learner progress.
+  annotation_process: Target move labels are assigned during pedagogical planning, before dialogue generation. Model
+    predictions are compared automatically with these labels.
+  results: Qwen3-80b-Think achieved the highest reported accuracy, 43.2% on GSM8K with the Full prompt; its aggregate
+    accuracy across all three datasets was 39.5%.
+  limitations: The benchmark covers only math coaching decisions, and strict matching to a single planned move gives
+    no credit to other pedagogically reasonable actions in the same context.
+  sources:
+  - https://arxiv.org/abs/2602.02457
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e789441ce6

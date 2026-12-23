@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,034 questions (Biology 515, Chemistry 401, Physics 88, other 30)
+card:
+  task: Generate a deep question based on a context paragraph and consistent with a prompt giving the learner's
+    background knowledge or conditions for the question.
+  items_built: Six annotators with a US high school diploma or equivalent examined 30,000 of 100,908 learner question-answer
+    pairs collected from 1,284 Khan Academy course sections in 11 areas, separating learner questions into prompts
+    and questions and rewriting tutors' answers into self-contained contexts. Quality checks retained 1,034 of 1,217
+    annotated samples, and annotators were checked after their first 10% of tasks and retrained if their accuracy
+    fell below 85%.
+  example: 'Prompt: Water have strong cohesion Question: How does water evaporate?'
+  scoring: Generated questions are compared with learner-written reference questions using BLEU1-4, METEOR and ROUGE-L.
+    Human evaluation separately rates semantic correctness, grounding in the context, consistency with the prompt
+    and depth of reasoning.
+  judge: Automatic text-comparison metrics and annotators who participated in constructing the dataset assign the
+    scores.
+  scale: BLEU1-4, METEOR and ROUGE-L; human ratings from 1 to 5 on appropriateness, coverage, coherence and complexity.
+  validation: ''
+  score_meaning: 'For human ratings, 1 is worst and 5 is best: appropriateness measures semantic correctness regardless
+    of the inputs, coverage measures whether the question follows from the context, coherence measures consistency
+    with the prompt, and complexity measures deep reasoning. Higher automatic scores indicate closer agreement with
+    the reference question.'
+  annotation_process: Human evaluation covered 80 test items, each with one human-written question and five model-generated
+    questions, for 480 questions in total. Dataset annotators rated these questions on all four criteria.
+  results: Google-T5 led BLEU1-4 and ROUGE-L, while BART led METEOR; all models scored below the human baseline
+    on every automatic metric. Human-written questions also led all four human-rated dimensions, scoring 4.32 for
+    appropriateness, 4.44 for coverage, 4.13 for coherence and 3.83 for complexity.
+  limitations: ''
+  sources:
+  - https://aclanthology.org/2022.coling-1.518/
+  - https://github.com/Huanli-Gong/KhanQ
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

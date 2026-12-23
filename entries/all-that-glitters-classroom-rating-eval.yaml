@@ -29,6 +29,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: "6 evaluation dimensions, applied to MQI and CLASS items"
+card:
+  task: Rate the quality of classroom teaching in a mathematics lesson segment using the MQI or CLASS observation
+    rubric.
+  items_built: 'The case study reuses NCTE classroom transcripts and expert ratings, alongside GPT ratings from
+    Wang and Demszky (2023). It focuses on four of 13 MQI criteria: teacher explanations, remediation of student
+    errors, student questioning and reasoning, and imprecision in mathematical language.'
+  example: ''
+  scoring: Model ratings are compared with expert human ratings using agreement, kappa and correlation measures,
+    with separate results for each rubric criterion rather than one overall score. Further analyses estimate generalizability
+    and dependability, adjust correlations for measurement error, separate individual rater bias from teacher differences,
+    compare bias across Black and White teachers, and estimate reliability under human-model rating arrangements.
+  judge: Expert human ratings provide the reference, with 63 MQI raters and 19 CLASS raters.
+  scale: Three categories per focal MQI criterion; agreement, correlations, generalizability coefficient Eρ², dependability
+    coefficient Φ, and bias estimates.
+  validation: ''
+  score_meaning: Higher agreement and reliability indicate closer alignment with human ratings and more dependable
+    measurement, but do not establish validity. A racial-bias difference near zero indicates similar rating behavior
+    for Black and White teachers after accounting for estimated teaching quality; a disattenuated correlation of
+    1.0 does not establish perfect correlation.
+  annotation_process: Each MQI classroom observation had at least two human raters, while each CLASS observation
+    had one. MQI raters were recruited for their mathematics background, passed certification exams and attended
+    biweekly calibration meetings. For correlation comparisons, each model or human rater was paired with a randomly
+    sampled human rating for each observation, using the same sample across comparisons and 1,000 repetitions for
+    bootstrapped confidence intervals.
+  results: The Encoder family exceeded the human baseline in quadratic weighted kappa and Pearson correlation on
+    all 13 MQI criteria, while every GPT model fell below humans on every agreement and reliability metric and criterion.
+    Humans nevertheless produced more generalizable and reliable labels on average under the variance-based analyses.
+  limitations: The authors identify noisy training ratings, imperfect transcript alignment, possible inheritance
+    of human bias, decision-study assumptions that omit within-lesson temporal dependence, and the need for qualitative
+    evidence to establish validity.
+  sources:
+  - https://arxiv.org/abs/2411.15634
+  - https://github.com/hardy-education/LLM-Psychometrics
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2d186543fe]
   extracted: 2026-12-23

@@ -44,6 +44,38 @@ facets:
   modality:
   - text
   size: 70 Russian dialogues; 50 English MathDial dialogues and their Russian translation
+card:
+  task: Assign labels to each tutoring dialogue for the teacher's mathematical correctness, avoidance of premature
+    solution disclosure, response to the student's misconception, manageable scaffolding and correctness of the
+    final verdict.
+  items_built: Two-agent role-play following the MathDial protocol produced 35 clean Russian dialogues using problems
+    from the human-translated Russian portion of mGSM; another 35 contain controlled defects involving solution
+    disclosure, ignored misconceptions, mathematics or overload, verified through the gold labels. A parallel set
+    contains 50 English MathDial test dialogues sampled by outcome and their Russian translations.
+  example: ''
+  scoring: The model's criterion verdicts are compared with reconciled human reference labels; the English main-run
+    results include majority verdicts across repeated calls.
+  judge: Two independent annotators provided the human reference labels.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: The annotators independently labeled anonymized items without knowing the corpus composition.
+    Disagreements were resolved through blind reconciliation, with the resolution and its rule recorded and each
+    final label marked as agreed or reconciled.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/toastmanger/RuTutorDial-70
+  - https://zenodo.org/records/23138678
+  - https://doi.org/10.5281/zenodo.23138677
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b360ce7a16

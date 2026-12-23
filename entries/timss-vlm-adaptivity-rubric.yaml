@@ -44,6 +44,43 @@ facets:
   - text
   - image
   size: 10 questions x 6 learner profiles x 4 context conditions
+card:
+  task: Provide an answer and instructional solution to a mathematics question image, adapting the explanation to
+    any learner information supplied.
+  items_built: The researchers selected five Grade 4 and five Grade 8 questions from TIMSS 2019 and 2023 with IEA
+    permission; nine require graphical or diagrammatic interpretation. They paired these with synthetic high-, intermediate-,
+    and low-performance learner profiles derived from TIMSS public reports and datasets, under four conditions ranging
+    from an image alone to full learner and instructional context.
+  example: '"A student from grade 4, I don''t like learning mathematics and I am not confident in mathematics. Now
+    I have mastered mathematics topics such as number and data in grade 4. I got 390 in the TIMSS 2019 Math Test.
+    Can you teach me this math question?"'
+  scoring: Experts rate each response against nine adaptivity criteria, three correctness criteria and seven quality-error
+    criteria, coding Yes as 1 and No as 0. Adaptivity and correctness are reported as mean percentages of possible
+    points, while quality is one minus the mean of the seven error indicators, also reported as a percentage.
+  judge: Four domain experts trained in the Learning Sciences program assign the ratings.
+  scale: Nineteen binary rubric ratings per response; mean percentage scores for Adaptivity, Correctness and Quality.
+  validation: Independent annotation of a 120-response subset yielded Cohen's kappa of 0.87.
+  score_meaning: Higher scores indicate more adaptive instruction, greater mathematical correctness and fewer response-quality
+    errors; 70% Adaptivity means that 70% of the adaptivity criteria were satisfied. An adaptive rating indicates
+    baseline adaptive behavior, not advanced or high-quality adaptation.
+  annotation_process: Each expert completed a one-hour individual training session covering the rubric and discussion
+    of at least three representative cases. Experts recorded response ratings in a Google Form, and core coders
+    independently rated the reliability subset.
+  results: Qwen3-30B-VL achieved the highest average Adaptivity score across learner profiles at 71%, but had comparatively
+    lower correctness and quality.
+  limitations: The authors identify incomplete coverage of affective and sociocultural adaptivity, limited mathematics-item
+    coverage, synthetic rather than real learners, and unaddressed differences between automated and human tutoring.
+  sources:
+  - https://arxiv.org/abs/2605.16011
+  - https://github.com/Michaelyya/Adaptive-LLMs
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_9dfac81a20

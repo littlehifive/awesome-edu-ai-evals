@@ -29,6 +29,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: "6 binary criteria (4 per utterance type); applied to 289 hint and prompt utterances, 3 raters each"
+card:
+  task: Write a hint or prompt that helps a student complete the current step of a math word problem without revealing
+    that step's answer.
+  items_built: The authors derived the criteria from their AutoTutor-style definitions of hints and prompts. They
+    applied them to MathDial tutoring conversations, collecting 102 hints and 29 prompts from MWPTutorcachedGPT4
+    and 88 hints and 70 prompts from MWPTutorliveGPT4.
+  example: 'Tell me this instead: How many tickets does Cody have left after spending 25 on a beanie from his original
+    49 tickets?'
+  scoring: Human evaluators assign binary judgments on four applicable criteria to each utterance, using the dialogue
+    context and current solution step. Results summarize the judgments by criterion, including counts of utterances
+    meeting a criterion according to a majority of evaluators.
+  judge: Three human annotators working in the education sector score each utterance.
+  scale: Binary judgments on four criteria per utterance; counts summarized separately by criterion and tutor.
+  validation: ''
+  score_meaning: Positive judgments mean the utterance is grammatical and does not reveal the step's answer; hints
+    must also require completing the current step and avoid repeating what the student has already done. Prompts
+    must be specific to the step and help the student progress given their previous response, so more positive judgments
+    indicate closer adherence to these requirements.
+  annotation_process: Evaluators received each utterance alongside the preceding conversation, original math word
+    problem and current solution step. They were recruited through Prolific and paid its suggested wage of £10 per
+    hour.
+  results: All 29 cached-tutor prompts were judged helpful by a majority of evaluators, while five of the live tutor's
+    70 prompts were judged unhelpful. The live tutor had only two prompts judged non-specific.
+  limitations: The authors state that the quantitative metrics do not fully capture what makes a good tutor, with
+    further weaknesses emerging during manual review of conversations.
+  sources:
+  - https://arxiv.org/abs/2402.09216
+  - https://github.com/eth-lre/MWPTutor
+  extracted: '2026-12-23'
+signals:
+  citations: 147
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_41f1ff3490]
   extracted: 2026-12-23

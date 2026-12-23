@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 473 questions
+card:
+  task: Choose the correct answer from four options for a chemistry exam question using its text and accompanying
+    image.
+  items_built: The authors manually transcribed questions and captured high-resolution screenshots from local USNCO
+    exams from 2000-2025 and national exams from 1999-2025, producing 204 local and 269 national items. They labeled
+    each image as a table, chart, molecular structure, apparatus or other.
+  example: ''
+  scoring: The extracted answer letter is compared with the ground-truth answer, and accuracy is calculated separately
+    for the local and national subsets; the reported average is the unweighted mean of those two accuracies. Proprietary
+    models also receive pass@5 and consistency@5 scores from five independent predictions per question.
+  judge: Exact match with the answer key.
+  scale: Each response is correct or incorrect; accuracy with 95% confidence intervals, plus pass@5 and consistency@5
+    where applicable.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of answers are correct, and outputs without a valid answer
+    letter count as incorrect. Pass@5 is the percentage of questions answered correctly at least once in five attempts,
+    while consistency@5 averages the largest share of the five predictions agreeing on a valid option, whether correct
+    or not.
+  annotation_process: Answers are parsed automatically with a strict regular expression to extract a standalone
+    option letter and compared with the answer key. Open-source models use deterministic decoding, while proprietary-model
+    reliability scores use five independent runs; stochastic few-shot and Chain-of-Thought experiments report mean
+    accuracy and its standard error across five trials.
+  results: GPT-5, the top-performing model, achieved 86.3% accuracy on the 2025 national subset, compared with an
+    estimated participant score of 44.6% derived from publicly reported cutoff data.
+  limitations: ''
+  sources:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12717038/
+  extracted: '2026-12-23'
+signals:
+  citations: 22
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_796e6a66a8]
   extracted: '2026-12-23'

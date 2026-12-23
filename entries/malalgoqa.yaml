@@ -24,6 +24,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,097 questions (807 math, 290 reading), 4 choices and rationales each
+card:
+  task: Select the rationale that corresponds to a given correct or incorrect answer choice from the four rationales
+    supplied with a question.
+  items_built: The dataset contains 807 mathematics questions and 290 reading comprehension questions, with a passage
+    for each reading question. Each question includes grade-level, content-classification and Depth of Knowledge
+    metadata, using levels I to III from Norman L. Webb's taxonomy.
+  example: '"Each side of a square is 3 inches long. A student increases the length of each side by 3 inches. The
+    area of the new square is how many times the area of the original square?"'
+  scoring: The selected rationale is compared with the rationale associated with the given answer choice, and the
+    percentage of correct selections is reported separately for correct choices as Algorithm Identification Accuracy
+    (AIA) and incorrect choices as Malgorithm Identification Accuracy (MIA). Multiple-choice question answering
+    accuracy is also reported separately.
+  judge: Exact match with the dataset's answer-choice-to-rationale mapping.
+  scale: Correct or incorrect per selection; percentage accuracy reported separately as AIA, MIA and MCQ accuracy.
+  validation: ''
+  score_meaning: Higher AIA means better identification of reasoning leading to correct answers, while higher MIA
+    means better identification of flawed reasoning leading to incorrect answers. An MIA of 66.10% means the model
+    selected the matching flawed rationale for 66.10% of the tested incorrect choices.
+  annotation_process: Model selections are checked automatically against the reference rationale associated with
+    each answer choice.
+  results: 'GPT-4o achieved the highest MIA in both subjects: 82.80% for reading with zero-shot simple prompting
+    and 66.10% for mathematics with zero-shot chain-of-thought prompting. Its corresponding AIA scores were 98.23%
+    and 95.65%.'
+  limitations: The authors state that the evaluation framework may not fully capture the complexity of counterfactual
+    reasoning and that chain-of-thought prompting effectiveness varies by context and task.
+  sources:
+  - https://arxiv.org/abs/2407.00938
+  - https://github.com/luffycodes/MalAlgoQA-Dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 23
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8274a1074e]
   extracted: 2026-12-23

@@ -29,6 +29,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3,750 prompt-essay pairs (average prompt 193 tokens, essay 961); the repository's sample_test.json has 100 items and the paper evaluates 50 random prompts
+card:
+  task: Write a Chinese argumentative essay in response to an exam writing prompt.
+  items_built: The researchers collected 3,750 prompt-essay pairs from real and mock Chinese national college entrance
+    examinations on document-sharing websites. They manually excluded non-argumentative and inappropriate essays,
+    separated prompts from essays where necessary, and combined rule-based cleaning with manual review to remove
+    noise.
+  example: ''
+  scoring: GPT-4 uses a reference-guided rubric to write feedback and assign scores for cogency, persuasiveness
+    and reasonableness; three human raters also score these aspects. Reported results average scores over 50 randomly
+    selected prompts, with Avg giving the mean of the three aspects and automatic evaluation scores averaged across
+    three experimental runs.
+  judge: The automatic judge is GPT-4 (gpt-4-0613), and the human judges are three master's students.
+  scale: Scores from 1 to 5 on each of three aspects; mean scores by aspect and an overall Avg.
+  validation: Average Fleiss' kappa among human raters was 0.48 across the two Chinese datasets.
+  score_meaning: A score of 1 is worst and 5 is best. Higher scores indicate more acceptable and sufficient premises
+    supporting the conclusion, stronger organization and persuasive appeal, and more adequate treatment of counterarguments.
+  annotation_process: The researchers hired three master's students to rate generated essays using the same three
+    aspects as the automatic evaluation. Human evaluation also included the collected reference essays.
+  results: ChatGPT with DPE achieved the highest automatic Avg on CHE-Essay at 3.97 and the highest human-rated
+    Avg at 4.10. The collected reference essays received a human-rated Avg of 3.95.
+  limitations: The authors identify discrepancies between GPT-4 and human judgments, especially for lengthy essays
+    with complex structures, and attribute them to limited reasoning ability and self-enhancement bias.
+  sources:
+  - https://aclanthology.org/2024.findings-acl.731/
+  - https://github.com/HITSZ-HLT/AEG_DPE
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3c8b194975]
   extracted: '2026-12-23'

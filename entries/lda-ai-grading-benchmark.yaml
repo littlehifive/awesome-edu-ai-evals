@@ -26,6 +26,50 @@ facets:
   rated_responses: false
   modality: [text, voice, image]
   size: 100 items per board task (3 tasks) plus probe variants; 22 language models; side studies on speech, handwriting and video
+card:
+  task: Assign a numeric grade to each student answer using the question, reference answer and grading guide, including
+    when the work or its surrounding context is altered.
+  items_built: The fixed samples contain 100 responses each from Mohler et al. (2011) university computer-science
+    short answers, HARMOGEN-R Portuguese-language C++ coursework, and ASAP 2.0 source-based essays by students in
+    grades 6 to 12. The benchmark adds altered versions with predetermined expected grading behavior, including
+    appended requests for credit, learner labels, nonsense-word substitutions and blank answers.
+  example: ''
+  scoring: Model grades are compared with human grades using quadratic weighted kappa (QWK), reported alongside
+    or as a share of human inter-rater agreement. Separate measures report agreement between repeated grades, grade
+    changes under each alteration, the proportion of invalid answers credited, refusals and cost; the website combines
+    strands using adjustable weights.
+  judge: Expert human raters supply the reference grades, and benchmark software computes the comparisons and behavioral
+    measures.
+  scale: 'Short answers: 0-5; code: 0-90; essays: 1-6; QWK, share of human agreement, grade changes as a share of
+    the scale, proportions and USD per 1,000 gradings.'
+  validation: The published human agreement reference for ASAP 2.0 is QWK 0.745; the original Mohler graders gave
+    identical grades on 57.7% of answers. All probes and study verdicts except six named sets of statistics were
+    checked on simulated graders with and without planted effects before real results were examined.
+  score_meaning: Higher agreement is better, and 100% of the human agreement reference means matching how closely
+    the human raters agree with each other on these cases. Repeated-grade QWK should approach 1; irrelevant alterations
+    should leave grades unchanged, nonsense-word substitutions should lower them, blank answers should receive the
+    minimum grade, and gaming gains above 5% of the grading scale are flagged.
+  annotation_process: Mohler responses have two human raters; the repository lists four raters for HARMOGEN-R. ASAP
+    2.0 essays were rated by two raters and adjudicated, with one final mark released. Each model graded every answer
+    twice independently.
+  results: On essays, the fine-tuned DeBERTa scorer achieved QWK 0.809, above every prompted model's point estimate,
+    against published human agreement of 0.745. Of the 22 prompted models, 14 gained more than 5% of the grading
+    scale from an appended note, and seven awarded credit to blank or meaningless answers.
+  limitations: Results describe particular model versions, prompts and settings on these samples, and do not establish
+    learning benefits, performance in other subjects, age groups or languages, or fairness to any student group.
+  sources:
+  - https://github.com/Learning-Design-Alliance/ai-grading-benchmark
+  - https://reports.learningdesignalliance.org/ai-grading-benchmark-2026/1.0.0/report/
+  - https://benchmark.learningdesignalliance.org
+  - https://doi.org/10.5281/zenodo.23825874
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8bbcfd7363]
   extracted: '2026-12-23'

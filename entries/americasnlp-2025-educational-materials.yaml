@@ -79,6 +79,34 @@ facets:
   modality:
   - text
   size: 3,352 examples (391/176/120 Nahuatl, 584/149/310 Maya, 309/212/480 Bribri, 178/79/364 Guarani train/dev/test)
+card:
+  task: Rewrite a given sentence in the same Indigenous language to apply the requested grammatical changes.
+  items_built: The Bribri, Guarani and Yucatec Maya items were reused from the 2024 task. The new Western Sierra
+    Puebla Nahuatl items use sentences from an unreleased corpus of grammatical examples from Omitlán, Tepetzintla,
+    with transformed sentences verified by a native-speaking expert.
+  example: ''
+  scoring: Each generated sentence is compared with the target sentence for an exact match. Accuracy is reported
+    separately for each language, and the overall average determines the ranking.
+  judge: Scores are assigned by exact match with the target sentences.
+  scale: Each sentence is correct or incorrect; final scores are percentage accuracy by language and overall.
+  validation: ''
+  score_meaning: A sentence counts as correct only when it exactly matches the target sentence, with no partial
+    credit. Higher accuracy means a larger share of exact matches.
+  annotation_process: System outputs are compared automatically with the withheld target sentences.
+  results: NAIST achieved an overall sample-wise accuracy of 36.97%, with a 95% confidence interval of 34.46% to
+    39.56%; its difference from JHU System 1 was not statistically significant.
+  limitations: The authors state that the systems are scientific experiments, are not production-ready and should
+    not be used to solve real-world problems.
+  sources:
+  - https://aclanthology.org/2025.americasnlp-1.16/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

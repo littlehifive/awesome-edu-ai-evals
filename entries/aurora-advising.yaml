@@ -39,6 +39,42 @@ facets:
   modality:
   - text
   size: 20 advising queries
+card:
+  task: Answer a student's academic advising query with course recommendations, a degree plan or an explicit fallback
+    when the request cannot be answered.
+  items_built: The authors designed the queries in a synthetic advising environment using an institutional course
+    catalog, simulated academic histories, degree requirements and credit limits, with course-skill mappings based
+    on common taxonomies. The environment covered CS, Data Science, IT and Product Management.
+  example: ''
+  scoring: Automated scoring compares sentence embeddings of each generated answer with the expert reference using
+    cosine similarity, and extracted course IDs with the reference course set using precision, recall and F1. Results
+    include per-query mean cosine similarity and averages across in-scope queries.
+  judge: Automated sentence-embedding similarity and course-ID comparisons assign the scores.
+  scale: Cosine similarity and course-level precision, recall and F1, reported as mean scores.
+  validation: ''
+  score_meaning: Higher cosine similarity means closer semantic alignment with the reference explanation. Precision
+    measures how many recommended courses match the reference, recall measures how many reference courses were recommended,
+    and perfect precision and recall mean the course sets match.
+  annotation_process: Two senior students serving in advisor roles independently produced reference answers for
+    each query and reconciled them through consensus. Each benchmark query was evaluated over five runs, with outputs
+    compared automatically against the references.
+  results: Aurora, using DeepSeek-R1-Distill-Qwen-7B, achieved mean cosine similarity of 0.93 on in-scope queries,
+    compared with 0.68 for the same model without retrieval or symbolic reasoning. Its mean course-level precision,
+    recall and F1 were 0.81-0.83.
+  limitations: The authors state that simulated student data and a single institution's catalog limit realism and
+    generalization, while the absence of live interaction leaves student outcomes, trust, interpretability and cognitive
+    load untested.
+  sources:
+  - https://arxiv.org/abs/2602.17999
+  - https://github.com/Damrl-lab/Aurora
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e122f006bd

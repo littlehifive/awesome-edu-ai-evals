@@ -40,6 +40,35 @@ facets:
   modality:
   - text
   size: '98,000 questions (paper split: 10,000 train and 4,000 test per subject)'
+card:
+  task: Choose the single correct answer from four options for a Chinese high-school exam question.
+  items_built: The creators curated questions from Chinese mock examinations and college-entrance-exam-style materials,
+    removing items with images or incomplete solutions. They formatted the questions as instruction-following records
+    with answer labels and merged the original splits into one release.
+  example: 以下题目为单选题，只有一个正确选项，请根据问题文本和选项给出正确答案 题目文本为： 已知等差数列{$a_{n}},$满足$a_{2}+a_{11}=36,a_{8}=24,$则$a_{5}$等于$\SIFChoice$
+    选项为： (A) $6$ (B) $8$ (C) $10$ (D) $12$
+  scoring: Model answers are compared with the answer key, and accuracy is reported on the per-subject test splits.
+  judge: The answer key determines correctness.
+  scale: Correct or incorrect per question; accuracy across questions.
+  validation: ''
+  score_meaning: Accuracy is the share of questions answered correctly, so higher values mean more correct answers.
+  annotation_process: ''
+  results: ''
+  limitations: The dataset covers only Chinese exam-style single-choice questions in one educational and cultural
+    context, retains some source-formatting noise, and should not be treated as a comprehensive measure of educational
+    competence.
+  sources:
+  - https://huggingface.co/datasets/guoyx18/EduData
+  - https://huggingface.co/datasets/wxqfree/EduData
+  - https://github.com/Guoyxustc/CASS
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 244
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0a7a16cda0

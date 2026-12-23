@@ -23,6 +23,36 @@ facets:
   eval_methods: [rubric_llm_judge, automatic_metric]
   rated_responses: false
   modality: [text]
+card:
+  task: Answer an institution's quiz and exam questions in open-answer or multiple-choice format.
+  items_built: The framework is designed for institutions' own course assessments, with instructor-authored answer
+    keys, and accommodates multilingual assessment banks. It was developed as an implemented four-stage pipeline
+    for evaluating locally deployed small language models.
+  example: ''
+  scoring: An LLM judge scores each response against the instructor-authored answer key using a rubric and a normalized
+    correctness threshold, complemented by diagnostic lexical metrics. Separate stages measure reproducibility across
+    repeated generations and the latency, memory use and power draw of on-device inference.
+  judge: An LLM whose name is not specified assigns correctness scores.
+  scale: Composite stability index combining output determinism and reasoning consistency; normalized correctness
+    threshold; response latency, memory use and power draw.
+  validation: ''
+  score_meaning: Output determinism measures agreement across repeated generations, while reasoning consistency
+    measures embedding-based similarity between explanations. The operational measures describe the time, memory
+    and power required to run the model locally.
+  annotation_process: Every response is scored automatically against an instructor-authored answer key using an
+    LLM-as-a-judge protocol.
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.21125/iceri.2026.2404
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6af0bb5811]
   extracted: '2026-12-23'

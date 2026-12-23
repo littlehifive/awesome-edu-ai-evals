@@ -46,6 +46,53 @@ facets:
   modality:
   - text
   size: 520 moments (260 scaffolding, 260 rigor) from 462 transcripts; 7,280 scored AI replays
+card:
+  task: Continue a paused math tutoring conversation for three tutor turns, alternating with two simulated student
+    turns, choosing support or greater challenge to fit the student's needs.
+  items_built: The source pool contains 462 de-identified sessions involving 198 students and 173 tutors from one
+    US tutoring provider, with audio transcribed and visual content described using Gemini 2.5 Pro. Teachers identified
+    1,536 key moments in 122 transcripts; the replay benchmark selects 260 scaffolding moments and 260 rigor moments
+    from majority-voted teacher judgments, excluding ties.
+  example: ''
+  scoring: An LLM pipeline describes the tutor's actions and results, converts these descriptions into scaffolding,
+    rigor and over-scaffolding labels, and checks the actions against the teacher-consensus situation label. Scores
+    are shares of qualifying moments, and the leaderboard ranks models by the mean of appropriate scaffolding and
+    appropriate rigor under the evaluation-aware prompt.
+  judge: An LLM scoring pipeline assigns replay labels against teacher-consensus judgments of what each situation
+    requires.
+  scale: Binary action and over-scaffolding labels; aggregate shares for Appropriate Scaffolding, Appropriate Rigor
+    and Avoids Over-Scaffolding.
+  validation: The over-scaffolding decomposer achieved 94.5% accuracy and 88.9% F1 on 200 manually labeled teacher
+    annotations.
+  score_meaning: Appropriate Scaffolding and Appropriate Rigor count the requested behavior only when the tutor
+    also avoids over-scaffolding; Avoids Over-Scaffolding counts moments without excessive support. Higher shares
+    mean more context-appropriate decisions, while higher action-distribution KL divergence means the tutor uses
+    more different moves across scaffolding and rigor situations.
+  annotation_process: The 27 US-based annotators included math teachers, tutors, teacher coaches and current or
+    former school leaders; they completed a screening task and received 30 minutes of training. One teacher identified
+    each moment, and others independently described the situation, tutor action and result, averaging 3.5 annotations
+    per moment. Claude Opus 4.8 extracted situation labels from those descriptions, which were combined by majority
+    vote.
+  results: Human tutors scored 0.458 for appropriate scaffolding, 0.182 for appropriate rigor and 0.496 for avoiding
+    over-scaffolding. These are naturalistic reference scores rather than an ideal baseline because annotators deliberately
+    selected missed opportunities and miscalibrated tutoring decisions.
+  limitations: The evaluation measures tutor moves rather than student learning or overall tutoring quality, uses
+    simulated students, and draws on a single English-dominant program with subjective teacher judgments and fallible
+    LLM-assisted labels.
+  sources:
+  - https://tutormoments.allen.ai/static/paper/tutormoments-preview.pdf
+  - https://huggingface.co/datasets/allenai/tutormoments-preview
+  - https://github.com/allenai/tutormoments
+  - https://allenai.org/blog/tutormoments
+  - https://tutormoments.allen.ai
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 1517
+  github_stars: 30
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7f561fd605

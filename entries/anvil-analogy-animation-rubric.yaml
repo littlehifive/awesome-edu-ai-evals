@@ -24,6 +24,50 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 4 human-rated criteria and 3 fidelity dimensions, each on a 4-point scale
+card:
+  task: Generate a textual analogy explaining a given computer science concept definition and an accompanying animation.
+  items_built: The authors curated nine topics across data structures, algorithms and software engineering patterns,
+    then generated analogies and animations using gpt-4o for text and screenplays and claude-3.7-sonnet for code.
+    Analogy criteria were adapted from prior educational analogy evaluation, animation criteria drew on multimedia
+    learning and motivation theories, and automated evaluation used three controlled negative analogies and 50 generated
+    concept-analogy and screenplay-animation pairs.
+  example: ''
+  scoring: Human ratings are summarized by median and interquartile range for each artifact and criterion; automated
+    analogy scores average coverage across target properties and mapping strength across covered properties. For
+    video fidelity, a judge compares the intended screenplay with a screenplay reconstructed from the video and
+    averages scene-level scores separately for scene, element and action fidelity.
+  judge: Human judges were 11 CS educators, comprising eight university professors and three PhD candidates; automated
+    judging used gpt-5.2, with gemini-3.0-pro reconstructing videos.
+  scale: Four-point ordinal ratings; per-artifact human medians and interquartile ranges, automated dimension scores,
+    and percentages meeting the 3-4 threshold.
+  validation: Against expert medians, the analogy judge achieved Krippendorff's alpha of 0.66 for TCC and 0.67 for
+    MS, rising to 1.00 and 0.81 after collapsing scores into 1-2 versus 3-4. Human ordinal agreement was alpha ≤0.15
+    with 36.8-45.7% exact agreement; collapsed exact agreement was 66.9-81.0%, with Gwet's AC1 of 0.77 for TCC,
+    0.71 for MS, 0.75 for ATA and 0.45 for VC.
+  score_meaning: Automated TCC levels mean missing (1), marginally implied (2), adequately stated (3) and comprehensively
+    covered (4); MS levels mean misleading (1), weak (2), consistent (3) and robust (4). Higher scores indicate
+    better quality or fidelity, and scores of 3-4 count as meeting the baseline standard.
+  annotation_process: Educators from five institutions across three countries were shown each topic's definition,
+    generated analogy and rendered animation and rated them using metric-specific anchors without a neutral midpoint.
+    Automated analogy and fidelity scoring each used three independent gpt-5.2 runs, averaged their outputs and
+    rounded to the nearest integer.
+  results: Across 50 ANVIL outputs, 88% of analogies met the TCC threshold and 92% met the MS threshold, with mean
+    scores of 3.52 and 3.55 respectively. Videos met the scene, element and action fidelity thresholds in 94%, 88%
+    and 52% of cases respectively.
+  limitations: The authors identify limited expert-study coverage, weaker agreement on fine-grained scores, possible
+    LLM/VLM biases and reconstruction errors, and automated measures that do not directly capture visual aesthetics
+    or pedagogical effectiveness.
+  sources:
+  - https://arxiv.org/abs/2605.16295
+  - https://github.com/yurinoviello/AI_Metaphors
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8e706d881a]
   extracted: '2026-12-23'

@@ -40,6 +40,47 @@ facets:
   modality:
   - text
   size: 8 criteria; 10 feedback reports rated by 2 authors; 1 student report released as input
+card:
+  task: Generate feedback on a university student's software architecture report, identifying requirements, use
+    cases, architecture, testing details, missing features and issues, with specific recommendations in the required
+    template.
+  items_built: The authors developed the rubric from established software architecture quality criteria and refined
+    it through a pilot evaluation. They applied it to feedback generated for 10 top-scoring student project reports
+    from one university software engineering course, separate from 10 reference reports used to build the system's
+    knowledge base.
+  example: ''
+  scoring: Raters assess the generated feedback against the student report using eight binary criteria. The overall
+    pass rate averages across reports and criteria, using either the minimum of the two ratings for strict aggregation
+    or their arithmetic mean for lenient aggregation.
+  judge: Two authors of the paper assign the scores.
+  scale: Eight Pass/Valid = 1 or Fail/Invalid = 0 ratings per report; overall strict and lenient pass rates.
+  validation: The raters agreed on 75 of 80 report-criterion decisions, giving 93.75% raw agreement and Cohen's
+    kappa of 0.582. Criterion-level kappa was 1.000 for requirements extraction, 0.615 for architecture and design
+    patterns, 0.348 for grounded issues and 0.000 for template and tone; it was undefined for the four criteria
+    with unanimous passes.
+  score_meaning: A pass requires complete and correct extraction, correct feature-status assignments, evidence-grounded
+    issues with no false positives or missed high-severity problems, issue-specific recommendations, or complete
+    sections in a formal, objective tone, depending on the criterion. Higher rates mean more criteria were satisfied;
+    the strict rate counts only decisions where both raters passed the output.
+  annotation_process: Each rater independently reviewed all 10 feedback reports on all eight criteria, without prior
+    discussion. For feature validation, they manually checked that features marked present existed in the student
+    reports and those marked missing were absent.
+  results: CAPRA achieved an overall strict pass rate of 88.8% and a lenient pass rate of 91.9%. Grounded issues
+    had the lowest pass rates, at 50% strict and 65% lenient.
+  limitations: The authors identify limited rubric coverage and binary-score granularity, potential author-rater
+    bias, selection of only top-scoring reports, a small single-course sample and single model configuration, untested
+    threshold sensitivity, cross-language output contamination, feedback-scope calibration difficulties and no direct
+    evaluation of educational usefulness with students.
+  sources:
+  - https://arxiv.org/abs/2606.18976
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a939ff494b

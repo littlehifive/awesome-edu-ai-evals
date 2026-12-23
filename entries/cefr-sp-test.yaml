@@ -29,6 +29,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 1,460 test sentences (698 SCoRE, 762 Wiki-Auto)
+card:
+  task: Rewrite each complex sentence at the learner's target CEFR level while including as much vocabulary from
+    that level and the next level as possible.
+  items_built: The authors used GPT-4o and manually prepared prompts to generate complex counterparts for 1,458
+    expert-labeled CEFR-SP test sentences from SCoRE and Wiki-Auto, excluding Newsela. The prompts requested sentences
+    at least as complex as CEFR C2, and the original sentences became the simplification references.
+  example: The considerable distance, compounded by Jamie's current condition of pregnancy, which inexorably engenders
+    a state of increased fatigue, renders the prospect of ambulation to said location prohibitively challenging
+    for her.
+  scoring: Outputs are evaluated against the original CEFR-SP references using LENS and SALSA for simplicity, an
+    instruction-tuned language model for fluency and adequacy, and target-vocabulary frequency and diversity measures.
+    Human evaluation reports the proportions of positive judgments for simplicity, adequacy, fluency, target-level
+    matching and preference over an output targeting another level.
+  judge: LENS, SALSA, an instruction-tuned language model, vocabulary measures and three graduate-level linguistics
+    students assign scores.
+  scale: Automatic LENS, SALSA, fluency, adequacy, vocabulary frequency and diversity scores; binary human judgments
+    reported as positive proportions from 0 to 1.
+  validation: ''
+  score_meaning: A positive Level judgment means the output matches the simplicity of a reference with the desired
+    CEFR level; a positive Prefer judgment means it is more suitable for that level than an output targeting another
+    level. A human score of 0.83 means 83% of judgments were positive on that dimension.
+  annotation_process: The three evaluators received background training and an evaluation guideline. For each CEFR
+    level, 30 simplifications were randomly sampled for Level and Prefer judgments, with a level-labeled reference
+    shown to support the decisions. Simplicity, adequacy and fluency were also judged as binary outcomes.
+  results: The proposed phi3-A model had the highest reported CEFR-SP-Test LENS and SALSA scores, 67.29 and 76.23,
+    and the highest human Level score, 0.83. The phi3-B and phi3-C models received Level scores of 0.63 and 0.60,
+    respectively.
+  limitations: The authors assume access to each learner's target vocabulary, do not control vocabulary proportions
+    to specified values, and require separate models for proficiency levels, increasing computation.
+  sources:
+  - https://arxiv.org/abs/2502.11457
+  - https://github.com/JumpyPizza/align-sentence-simplification-with-ESL-learner
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_61c9d3c7d0]
   extracted: 2026-12-23

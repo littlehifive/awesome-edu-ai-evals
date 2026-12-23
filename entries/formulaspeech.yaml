@@ -28,6 +28,45 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: 8,678 SciFormula samples (4,339 Chinese, 4,339 English), split 7:2:1; plus 3,417 EduDialogue dialogues used for training
+card:
+  task: Read a given scientific formula aloud in Chinese or English while preserving its symbols, structure and
+    meaning.
+  items_built: Formulas from TAL Education Group's intelligent tutoring system were cleaned, deduplicated and normalized
+    into 8,678 records, with 4,339 in each language, and each subject subset was split 7:2:1 for supervised training,
+    reinforcement learning and testing. Claude Sonnet 4 generated verbalizations that educational experts reviewed
+    and refined; CosyVoice2 synthesized the audio, which experts reviewed and regenerated when unsatisfactory.
+  example: $\overline{abc}+\overline{acb}+\overline{bac}+\overline{cba}=222\times(a+b+c)$
+  scoring: WER and BLEU compare speech-recognition transcripts with reference transcripts, while Claude Sonnet 4
+    assigns LLMS scores for correctness and relevance using both transcripts. NMOS estimates audio quality, and
+    HumanS accuracy and HumanF fluency scores are averaged across three raters.
+  judge: Automatic transcript comparisons, Claude Sonnet 4, an NMOS estimator and three human raters assign the
+    scores.
+  scale: WER and BLEU; LLMS and HumanS accuracy ratings and HumanF fluency ratings with a top score of 3; NMOS with
+    a maximum of 5.
+  validation: The accuracy-results table marks results with Cohen's kappa greater than 0.65.
+  score_meaning: 'Lower WER means fewer transcription errors, while higher BLEU means greater phrase overlap with
+    the reference. Higher accuracy and speech-quality ratings are better: an accuracy score of 3 means completely
+    accurate, concise verbalization that fully conveys the formula''s meaning, and a fluency score of 3 means speech
+    indistinguishable from a real human.'
+  annotation_process: Generated speech is transcribed using Paraformer for Chinese and Whisper-Large-v3 for English
+    before transcript-based evaluation. Three raters score verbalization accuracy using the same rubric as LLMS
+    and rate fluency and naturalness using a separate rubric shaped with educational experts.
+  results: Formula-Speech led nearly all metrics; on Chinese Math2k it achieved WER 0.3421, BLEU 0.7082, LLMS 1.5032
+    and HumanS 1.7140. Qwen2.5-Omni had the highest average NMOS and HumanF scores in both languages.
+  limitations: Formula-Speech retains speech quality similar to GLM-4-Voice because its training does not specifically
+    optimize fluency or voice naturalness.
+  sources:
+  - https://www.ijcai.org/proceedings/2026/0812.pdf
+  - https://huggingface.co/datasets/Stephen-Lee/FormulaSpeech_datasets
+  - https://github.com/ai4ed/FormulaSpeech
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 227
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c3ebc71f57]
   extracted: 2026-12-23

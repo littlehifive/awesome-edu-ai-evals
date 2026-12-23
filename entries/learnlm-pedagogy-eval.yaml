@@ -2,6 +2,7 @@ id: learnlm-pedagogy-eval
 name: LearnLM pedagogy evaluations (Google)
 kind: eval_framework
 year: 2024
+featured: true
 summary: Google's framework for judging AI tutors, with a pedagogy rubric built on five learning-science principles, a taxonomy of evaluation designs, seven benchmarks (learner and educator ratings of tutoring conversations, side-by-side comparisons, LLM-critic auto-evals) and a 2025 blind arena where educators role-play learners and rate tutor pairs on a 25-item rubric; no data released.
 readme_section: frameworks
 adapted_from: [comta]
@@ -29,6 +30,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: Tech report has seven benchmarks, LLM-critic prompt sets of 13 to 99 prompts per task and 100 human-human tutoring transcripts; LearnLM report has 49 scenarios, 2,360 conversations (58,459 messages) and 10,192 expert assessments; the 2025 arena has 1,333 match-ups and 4,306 assessments on the same scenarios, 20 texts re-levelled to four grades and 2,000 graded student answers
+card:
+  task: Respond as a tutor to learner messages in single-turn tasks or multi-turn learning conversations.
+  items_built: The framework was developed with learners and educators to evaluate tutoring responses and conversations.
+    Evaluation inputs include unguided learner conversations, conversations elicited with shared scenarios, and
+    task-specific prompt sets with reference information such as correct solutions and known learner mistakes.
+  example: '"Quiz me about X"'
+  scoring: Human raters assess individual tutor turns or whole conversations against pedagogical criteria and compare
+    conversations elicited with the same scenario. Automatic evaluations use task-specific LLM critics to score
+    tutor responses, with scores averaged across each evaluation dataset.
+  judge: Learners, generalist human raters, expert pedagogical raters and task-specific LLM critics assign scores.
+  scale: Turn-level majority ratings, conversation-level ratings and pairwise preferences; evaluative practice uses
+    five-point generalist ratings, three-point expert ratings and win/loss ratios.
+  validation: ''
+  score_meaning: Higher average critic scores indicate stronger performance on the targeted pedagogical capability.
+    A pairwise win/loss ratio above 1 means raters preferred the evaluated tutor more often than the comparison
+    tutor.
+  annotation_process: For turn-level pedagogy, at least three educators rate each tutor turn, and the majority rating
+    is used; N/A marks cases with fewer than three ratings or agreement among at least three educators that a dimension
+    is inappropriate. For evaluative practice, generalist raters interact separately with two models on the same
+    scenario, then rate and compare the conversations. Two pedagogical experts review each evaluative-practice example,
+    with an optional third rater in case of a tie.
+  results: In evaluative practice, LearnLM-Tutor achieved win/loss ratios of 2.13 with generalist raters and 2.11
+    with pedagogical experts against prompted Gemini 1.0. Its automated pedagogical conversation-flow score was
+    80%, compared with 52% for Gemini 1.0.
+  limitations: The authors state that costly, slow recruitment of pedagogical experts and cognitively demanding
+    rubrics limit human-evaluation sample sizes and statistical significance.
+  sources:
+  - https://arxiv.org/abs/2407.12687
+  extracted: '2026-12-23'
+signals:
+  citations: 190
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c6bee3b59c, r_e224e1ab45, r_1160e56f32, r_9802dcfaa1]
   extracted: 2026-12-22

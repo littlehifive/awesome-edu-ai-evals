@@ -25,6 +25,51 @@ facets:
   rated_responses: false
   modality: [text]
   size: 55 scenarios (11 learner personas x 5 study schedules)
+card:
+  task: Tutor a simulated learner throughout a 30-day scenario by reading learner records, exchanging messages,
+    assigning practice, adjusting difficulty and providing instructional content through an LMS.
+  items_built: The authors crossed 11 learner personalities, including one adversarial personality, with five study
+    schedules, fixing daily study blocks, LMS events and probe schedules in 55 scenario files. Initial mastery comes
+    from 2,169 real-student practice histories in XES3G5M, each containing 200 interactions, processed by an Attentive
+    Knowledge Tracing model trained on that dataset.
+  example: ''
+  scoring: Learning gain uses pre-session and post-session probe accuracy, while responsiveness counts the fraction
+    of help requests followed by a tutor message, including a same-day variant. Helpfulness averages 29 rubric items,
+    and curriculum scores average nine Gagné or ten Rosenshine items across judges and days; leaderboard rows average
+    four student models across 55 scenarios.
+  judge: Learning gain and responsiveness are deterministic; gemini-3-flash, gpt-4.1-mini and kimi-k2.5 judge helpfulness,
+    curriculum design and answer-holding.
+  scale: Learning gain as Δ Solve Rate; responsiveness as a percentage; helpfulness from 1 to 10; curriculum rubrics
+    from 1 to 5; answer-holding from 0 to 2.
+  validation: Panel-expert Spearman correlations were 0.33 for helpfulness, 0.43 for Gagné, 0.49 for Rosenshine
+    and 0.82 for answer-holding; expert-expert correlations were 0.91, 0.64, 0.90 and 0.85, respectively. Mean pairwise
+    helpfulness agreement among the three judges was 0.89, and scoring 150 real classroom sessions produced helpfulness
+    scores with no distinguishable difference from simulation scores (Mann-Whitney p = 0.68).
+  score_meaning: Higher learning gain, responsiveness, helpfulness and curriculum scores indicate better performance;
+    learning gain at or below zero counts as no learning, and a Gagné score below 1.5 counts as no curriculum, with
+    1 meaning an instructional event is absent. Answer-holding labels are 0 for handing over the answer or a decisive
+    step, 1 for partial holding and 2 for holding, with scores of 0 or 1 counted toward the hand-over rate.
+  annotation_process: Each judged axis is scored by all three models with reasoning disabled and temperature 0.3,
+    using the panel mean for helpfulness and curriculum scores and majority vote for answer-holding. Curriculum
+    judging starts on day 2 and includes the previous day's summary and a rolling seven-day summary. Two domain
+    experts with teaching or instructional-design backgrounds independently scored about 40 stratified days per
+    axis in Korean, blind to the panel.
+  results: 'Learning-gain leaders differed by base model: openclaw reached +0.36% with Solar-pro3, zeroclaw −0.08%
+    with Codex-gpt5.5, and metaclaw +0.64% with Qwen3. Across runs, 53.3% produced no learning gain and 48.5% showed
+    no curriculum, while learning plateaued within five to ten days.'
+  limitations: The learner remains a simulation, the classroom study used a different tutor in one subject and therefore
+    validates the scoring instrument rather than adapter rankings, and multi-seed confidence intervals remain future
+    work.
+  sources:
+  - https://arxiv.org/abs/2608.03206
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0c3d3094e8]
   extracted: 2026-12-23

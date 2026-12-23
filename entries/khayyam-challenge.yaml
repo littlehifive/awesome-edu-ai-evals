@@ -30,6 +30,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: "20,192 questions, 15,933 with human performance data"
+card:
+  task: Choose the correct answer to each Persian exam question from four options.
+  items_built: The questions were obtained from Kanoon Farhangi Amoozesh's Pellekan Yadgiri platform, including
+    items from Iran's national university entrance examination, and verified by subject experts. Human experts also
+    identified 3,531 questions containing a misleading answer choice.
+  example: کیان پسر عمه زهرا، پسر خاله من است. من ۲ خاله و ۳ دایی دارم. زهرا به ترتیب چند عمه و چند عمو دارد؟
+  scoring: Extracted answer choices are compared with the correct answers, and accuracy is reported both across
+    all questions and as the average of the 38 task accuracies. The main results use model-specific regular expressions
+    to extract choices, with embedding similarity as a fallback; alternative evaluations select choices using single-token
+    probabilities or length-normalized full-answer probabilities.
+  judge: Automatic comparison with the answer key assigns correctness.
+  scale: Correct or incorrect per question; accuracy across questions and mean accuracy across tasks.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of answers are correct; 0.50 means 50% accuracy, while uniform
+    random guessing among four choices has an expected accuracy of 0.25.
+  annotation_process: Model answers are extracted automatically and compared with the answer key.
+  results: GPT-4 led the zero-shot evaluation with 0.50 accuracy both across all questions and averaged across tasks.
+    The reported human baseline was 0.77 across questions and 0.74 across tasks, with student response data available
+    for 15,933 questions excluding national university entrance exam items.
+  limitations: The evaluation did not include few-shot prompting.
+  sources:
+  - https://arxiv.org/abs/2404.06644
+  - https://github.com/raia-center/khayyam-challenge
+  extracted: '2026-12-23'
+signals:
+  citations: 46
+  citations_source: OpenAlex
+  hf_downloads: 92
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1f4cdd06da]
   extracted: 2026-12-23

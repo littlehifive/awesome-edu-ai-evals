@@ -46,6 +46,44 @@ facets:
   - image
   - text
   size: 646 answer sheets, over 14,000 answers
+card:
+  task: Transcribe a student's handwritten answer sheet, assign scores using the answer key and rubric, and generate
+    personalized feedback.
+  items_built: An English teacher and a mathematics teacher, each with over 10 years of classroom experience and
+    a Master's degree in Education, designed each subject assessment from the national curriculum with 10 multiple-choice,
+    10 short-answer and 2 essay questions, plus answer keys and scoring rubrics. Students completed pre-tests and
+    post-tests around a lesson, producing 414 answer sheets from urban schools and 232 from rural schools.
+  example: ''
+  scoring: Predicted scores are compared with teacher-assigned scores using mean absolute error, reported separately
+    for each question type and the total score; transcriptions are compared with teacher transcriptions using exact
+    match for multiple-choice and short answers and ROUGE-L F1 for essays. Generated feedback receives human ratings
+    for Correctness, Personalization, Clarity and Educational Value/Helpfulness.
+  judge: Professional teachers provide reference transcriptions and scores; an experienced educator with a Master's
+    degree in teaching rates feedback.
+  scale: Assessment component scores from 0 to 100, evaluated by MAE; transcription exact match and ROUGE-L F1;
+    feedback ratings from 1 to 5 on four dimensions.
+  validation: ''
+  score_meaning: Lower MAE means closer agreement with teacher scores, while higher exact match and ROUGE-L F1 mean
+    closer transcription agreement. Higher feedback ratings indicate better quality, with 1 the lowest rating and
+    scores below 3 considered poor.
+  annotation_process: Professional teachers manually transcribed and scored every answer sheet. An experienced educator
+    rated generated feedback using evaluation guidelines and definitions for the four dimensions.
+  results: With GPT-4o transcription, GPT-4o achieved the lowest essay-scoring MAE in both English (5.6) and mathematics
+    (1.5). With human transcription, Deepseek-Chat achieved the lowest total-score MAE in English (6.8) and mathematics
+    (0.8).
+  limitations: The authors limit generalizability to Grade 4 fractions and English parts-of-the-house assessments
+    under Kurikulum Merdeka in public schools across three Indonesian provinces, and note that the tested models'
+    emphasis on English and globally dominant contexts can hinder interpretation of Bahasa Indonesia responses.
+  sources:
+  - https://arxiv.org/abs/2506.04822
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_143f969f97

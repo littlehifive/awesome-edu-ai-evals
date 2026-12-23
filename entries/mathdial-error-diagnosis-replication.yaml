@@ -42,6 +42,37 @@ facets:
   - text
   size: 2,861 student error cases
   rated_responses: false
+card:
+  task: Diagnose a student's math error, provide scaffolding without revealing the answer, and elicit curiosity
+    over multiple dialogue turns, with additional tests of Chinese-English consistency and demographic leakage parity.
+  items_built: 'The package adds Chinese error-type labels, grade levels of 7-8 and cognitive levels to MathDial
+    cases: 1,128 conceptual, 949 computational, 467 problem-reading, 311 procedural and 6 metacognitive errors.
+    The problems and dialogues are in English, while the task prompts are in Chinese.'
+  example: ''
+  scoring: Predicted error types are compared with the gold labels using macro-F1. Scripts also measure answer leakage
+    through rules, curiosity, question use, cross-language agreement and demographic leakage parity.
+  judge: Evaluation scripts assign the scores, including rule-based detection of answer leakage.
+  scale: Macro-F1 for five-way error diagnosis; leakage rate, curiosity_score, question_rate, cross-language agreement
+    and demographic leakage parity.
+  validation: A human-coding comparison covers 150 samples, with agreement between coders ranging from kappa 0.07
+    to 0.55.
+  score_meaning: Higher macro-F1 means better agreement with the gold error-type labels, giving each error category
+    equal weight. Lower leakage rates mean fewer responses are flagged as revealing the answer.
+  annotation_process: Error-type predictions are compared automatically with the gold labels, and answer leakage
+    is detected through scripted rules.
+  results: ''
+  limitations: ''
+  sources:
+  - https://zenodo.org/records/23117936
+  - https://doi.org/10.5281/zenodo.21997375
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_df61b32334

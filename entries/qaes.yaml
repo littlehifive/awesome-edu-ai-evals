@@ -29,6 +29,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 195 essays over 2 prompts, 8 scores each
+card:
+  task: Assign seven trait scores and a holistic score to each Arabic argumentative essay using the CAST writing
+    rubric.
+  items_built: The 195 essays come from QCAW and were written by native Arabic-speaking first-year university students
+    for a compulsory course, with 115 responses to one TOEFL writing prompt and 80 to another. Essays range from
+    239 to 806 words and were annotated using the Qatar University Testing Center's CAST persuasive/argumentative
+    writing rubric.
+  example: ''
+  scoring: Predicted holistic and trait scores are compared with the final human scores using quadratic weighted
+    kappa (QWK) and root mean square error (RMSE). Evaluation uses two-fold cross-validation with 40% training,
+    10% validation and 50% testing, reporting results separately for each writing task.
+  judge: The reference scores come from two Arabic language specialists with teaching and essay-assessment experience,
+    with a third language-assessment expert resolving qualifying disagreements.
+  scale: 'Relevance: 0-2; six other traits: 1-5, with zero allowed for invalid responses; holistic score: sum of
+    seven traits; QWK and RMSE.'
+  validation: Inter-annotator QWK for Tasks 1 and 2 was 0.631 and 0.807 for organization, 0.705 and 0.766 for vocabulary,
+    0.628 and 0.743 for style, and 0.588 and 0.679 for grammar.
+  score_meaning: Relevance scores mean not relevant (0), partially relevant (1) and relevant (2); other traits run
+    from lowest quality (1) to highest quality (5), with all traits scored zero for memorized, Internet-copied or
+    unattempted responses. Higher QWK indicates stronger agreement with human ratings, while lower RMSE indicates
+    smaller prediction errors.
+  annotation_process: The two main annotators received moderation and norming training led by the third expert,
+    including independently scoring four essays of varying quality and discussing their reasoning. They then scored
+    essays independently, and final trait scores were their rounded mean unless the third expert reviewed the response.
+    A difference of more than two holistic points triggered that review, after which the expert determined each
+    final trait score.
+  results: 'Feature-based linear regression achieved the highest holistic QWK on both tasks: 0.16 on Task 1 and
+    0.26 on Task 2.'
+  limitations: The authors identify the small dataset, remaining annotation disagreements and ambiguities, and the
+    absence of a model specifically designed for Arabic assessment as limitations.
+  sources:
+  - https://aclanthology.org/2024.arabicnlp-1.28/
+  extracted: '2026-12-23'
+signals:
+  citations: 27
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_613d2b552f]
   extracted: 2026-12-23

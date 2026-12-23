@@ -40,6 +40,42 @@ facets:
   modality:
   - text
   size: 10 questions; human ratings of 40 responses (4 models) by 5 raters
+card:
+  task: Answer a learner's question by providing an explanation, analogy, quiz, misconception correction, balanced
+    discussion or practical guidance.
+  items_built: The researchers defined ten questions from prior requirements for a robotic tutor, including adaptable
+    learning support. Six use gravity to test different teaching functions while controlling topic difficulty; four
+    cover casual interaction, critical thinking and student guidance.
+  example: Give a common myth about gravity and explain why it is false.
+  scoring: GPT-4o-mini rates each answer against eight teaching criteria, and ratings are averaged across criteria
+    and the ten questions to produce each model's teaching score.
+  judge: GPT-4o-mini assigns the automated scores, with five independent human raters providing validation scores.
+  scale: Each criterion is rated from 1 to 10; the final metric is the model's mean teaching score.
+  validation: Across four models, human and automated mean scores had Pearson r = 0.967 (p = 0.033), with GPT-4o-mini
+    scoring 0.75 points higher on average. Human agreement was Krippendorff's alpha = 0.210, rising to 0.517 after
+    removing rater mean offsets; consistency was ICC(C,1) = 0.51 for individual raters and ICC(C,k) = 0.84 [0.75,
+    0.91] for their average.
+  score_meaning: Higher scores indicate clearer, more accurate, engaging, organized and complete answers, with suitable
+    language, helpful examples and practical next steps. The score measures judged teaching quality rather than
+    demonstrated student learning.
+  annotation_process: Each model generated one response per question in a single session, after which GPT-4o-mini
+    rated the answers. For human validation, each of five independent raters scored all 40 responses from four models
+    using the same eight criteria, yielding 200 response-level evaluations.
+  results: Gemma3 1B achieved the highest automated mean teaching score, 8.5/10, among 25 models. It also had the
+    highest human mean among the four validated models, at 7.74/10.
+  limitations: The authors describe the ten-question evaluation as exploratory, note that size-dependent prompting
+    confounds comparisons across the 1.4B-parameter boundary, and caution that judge biases and weak rubric anchoring
+    limit interpretation of absolute scores.
+  sources:
+  - https://arxiv.org/abs/2605.03111
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_456e370d38

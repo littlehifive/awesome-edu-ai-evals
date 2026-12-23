@@ -31,6 +31,42 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 2,009 problems
+card:
+  task: Solve a K-12 mathematics problem using interleaved text and multiple images, selecting an option or giving
+    answers to one or more parts.
+  items_built: The authors collected over 300,000 K-12 mathematics problems in PDF format and used Mathpix to extract
+    questions, answers, analyses and images, identifying 49,538 multi-image candidates. They filtered these to 2,009
+    problems by checking text-image alignment, missing or inaccurate text and image quality, with every screening
+    stage cross-verified by at least two graduate students.
+  example: In the given solid shapes, which can be obtained by rotating a plane figure around a certain straight
+    line for a full revolution? A. <image_1> B. <image_2> C. <image_3> D. <image_4>
+  scoring: The Deepseek API extracts answers and evaluates them against the reference answers, and evaluation scripts
+    combine the results into overall accuracy. For multi-step problems, Step Accuracy Rate (SAR) counts correctly
+    answered steps divided by all steps, while Question Completeness Rate (QCR) counts questions with every step
+    correct divided by all multi-step questions.
+  judge: The Deepseek API performs answer extraction and evaluation.
+  scale: Correct or incorrect answers; overall accuracy, Step Accuracy Rate (SAR) and Question Completeness Rate
+    (QCR), reported as percentages.
+  validation: ''
+  score_meaning: Higher percentages mean more correct answers, steps or complete solutions. QCR gives credit only
+    when every step in a multi-step question is correct, whereas SAR gives credit for individual correct steps.
+  annotation_process: Outputs are evaluated automatically using question-type-specific prompts for multiple-choice,
+    single-step free-form and multi-step free-form answers.
+  results: At release, Claude-3.5-Sonnet led with 33.9% overall accuracy. The human baseline was 76.5%, measured
+    by recruiting 50 high school students to independently answer the 200-question test-mini set.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2502.20808
+  - https://huggingface.co/datasets/PeijieWang/MV-MATH
+  - https://github.com/eternal8080/MV-MATH
+  extracted: '2026-12-23'
+signals:
+  citations: 54
+  citations_source: OpenAlex
+  hf_downloads: 189
+  github_stars: 15
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e6937aba85, r_ef2b11fd08]
   extracted: '2026-12-23'

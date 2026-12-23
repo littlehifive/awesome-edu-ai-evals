@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 10 dimensions (4 learner-side, 6 tutor-side)
+card:
+  task: Conduct a text-based tutoring conversation with a learner on an assigned topic and learning milestones.
+  items_built: The study collected 270 tutoring conversations from 45 students at the authors' institution across
+    three model families, three academic domains and three topic complexity levels. Participants completed six conversations
+    each, using standardized opening prompts and counterbalanced assignments, with 10, 20 or 30 minutes per conversation
+    depending on complexity.
+  example: '"What is the psychological explanation of sunk cost fallacy?"'
+  scoring: Judges assess each conversation against the rubric's behavioral anchors rather than an answer key. Reported
+    dimension scores are means across evaluations, aggregated over domains and complexity levels, with standard
+    errors where applicable.
+  judge: The judges are gemini-3-flash-preview, gpt-5 and claude-sonnet-4-6.
+  scale: Seven-point behaviorally anchored ratings per dimension; reported as mean dimension scores.
+  validation: Initial construct validation was conducted with human instructors.
+  score_meaning: Higher learner-side scores indicate stronger observable exploratory behavior, while higher tutor-side
+    scores indicate stronger instructional and conversational support. These ratings measure behavior visible in
+    the dialogue, not direct evidence of internal curiosity or learning gains.
+  annotation_process: Each judge model independently evaluated every conversation three times, producing nine evaluations
+    per conversation. This repeated, multi-model procedure was used to reduce run-to-run variance and self-preference
+    bias.
+  results: Among the curiosity-modulated models, Claude had the highest learner curiosity score at 3.63 ± 0.12,
+    productive struggle score at 3.02 ± 0.11 and conversational agency score at 3.54 ± 0.10; GPT led exploratory
+    questioning at 3.32 ± 0.12. All three model families improved on all four learner-side dimensions relative to
+    their unmodulated baselines, with p < 0.005.
+  limitations: Text-only LLM judgments risk measurement bias when inferring psychological states and may underscore
+    highly engaged learners who use technical inputs rather than verbose conversational markers.
+  sources:
+  - https://arxiv.org/abs/2606.22349
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4f65d4ac91]
   extracted: '2026-12-23'

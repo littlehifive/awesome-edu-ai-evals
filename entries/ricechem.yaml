@@ -41,6 +41,39 @@ facets:
   modality:
   - text
   size: 1,264 answers; 8,392 rubric-item labels
+card:
+  task: Predict whether a student's long chemistry answer satisfies each applicable rubric item, assigning a TRUE
+    or FALSE label.
+  items_built: The dataset pairs students' college chemistry exam responses with the rubric items for each question;
+    responses average 120 words. For each question, responses were randomly divided into disjoint training, validation
+    and test sets in an 80:10:10 ratio.
+  example: '"Rubric Items: 1. Correctly cites decreased electron electron repulsion"'
+  scoring: Predicted rubric-item labels are compared automatically with teaching assistants' reference labels to
+    calculate accuracy, precision, recall and F1. Transformer experiments report metric means and standard deviations
+    across five runs with different random seeds.
+  judge: Automated comparison with reference labels assigned by multiple teaching assistants.
+  scale: Binary TRUE/FALSE labels per response-rubric pair; accuracy, precision, recall and F1 across pairs.
+  validation: ''
+  score_meaning: TRUE means the response correctly addresses the rubric item, and FALSE means it does not; higher
+    evaluation metrics indicate closer agreement with the teaching assistants. Accuracy is the share of labels predicted
+    correctly, so 86.8% accuracy means agreement on 86.8% of evaluated response-rubric pairs.
+  annotation_process: Multiple teaching assistants graded responses against individual rubric items, producing 4,880
+    TRUE labels and 3,512 FALSE labels. Each rubric item has a designated point value, and a student's total score
+    is the sum of points for correctly answered items.
+  results: RoBERTa-large-mnli achieved the highest reported overall performance, with 86.8% accuracy and 0.888 F1.
+    Among zero-shot LLMs, GPT-4 performed best with 70.9% accuracy and 0.689 F1.
+  limitations: The authors note that creating high-quality rubrics requires substantial care and effort.
+  sources:
+  - https://arxiv.org/abs/2404.14316
+  - https://github.com/luffycodes/Automated-Long-Answer-Grading
+  extracted: '2026-12-23'
+signals:
+  citations: 40
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_034f86d32d

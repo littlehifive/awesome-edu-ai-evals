@@ -2,6 +2,7 @@ id: roars-ghana
 name: "ROARS (Ghanaian Student Reading Comprehension Short Answer Dataset)"
 kind: benchmark
 year: 2023
+featured: true
 summary: "1,068 written and transcribed spoken short answers by students in Ghana to reading comprehension questions on two PrePIRLS stories, scored by human raters, for testing LLM grading by agreement (weighted kappa, F1) with the raters."
 readme_section: assessment_feedback
 links:
@@ -30,6 +31,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: "1,068 student short answers (768 written, 300 spoken then transcribed)"
+card:
+  task: Given a passage, a comprehension question and a student's answer, classify the answer as correct or incorrect,
+    or as incorrect, partially correct or correct.
+  items_built: University of Oxford researchers and Rising Academies collected 768 written responses and 300 spoken
+    responses from students in Ghana using two released PrePIRLS 2016 stories and their questions. Expert annotators
+    transcribed the scanned written answers, and recorded spoken answers were also transcribed.
+  example: '"Why were the animals trying to climb to the treetops?"'
+  scoring: Model predictions are compared with human consensus labels across all 1,068 responses. The evaluation
+    reports precision, recall and F1, plus Linear Weighted Kappa for binary classifications and Quadratic Weighted
+    Kappa for three-class classifications.
+  judge: Expert human raters provide the reference labels.
+  scale: Binary labels 0-1 or three-class labels 0-2; precision, recall, F1, LWK and QWK.
+  validation: Approximately 90% of answers received unanimous human ratings. Repeating the best-performing binary
+    grading configuration at temperature zero changed seven labels, with Cohen's kappa of 0.98 between runs.
+  score_meaning: 'On the three-class scale, 0 means the answer is wrong, 1 means it gets part of the answer but
+    omits important information, and 2 means it includes the key information; the binary scale uses 0 for incorrect
+    and 1 for correct. Higher kappa means closer agreement with the human reference labels: 1 is perfect agreement,
+    0 is chance-level agreement, and negative values indicate agreement worse than chance.'
+  annotation_process: Two raters scored every response on both rubrics after reading the stories, with access to
+    the relevant passage, student answer and examples of correct and incorrect answers. They were instructed to
+    ignore minor spelling and grammar errors. The lead author also rated the responses, and their rating broke ties
+    between the first two raters.
+  results: Few-shot GPT-4 performed best, achieving QWK 0.92 on the three-class task and LWK 0.89 on the binary
+    task. Expert human raters scored QWK 0.91 and LWK 0.96 against the consensus labels.
+  limitations: The authors note that real-world implementation requires technical infrastructure and support.
+  sources:
+  - https://arxiv.org/abs/2310.18373
+  - https://github.com/owenhenkel/ROARS-dataset
+  - https://ora.ox.ac.uk/objects/uuid:ca18a35f-b656-4097-af58-7056c765e79b
+  extracted: '2026-12-23'
+signals:
+  citations: 61
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2076d32ae4, r_8980e71a03, r_d2b035f061]
   extracted: 2026-12-23

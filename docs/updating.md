@@ -69,10 +69,15 @@ or the normalized title), so a record keeps its ID across runs and the indexes b
     entries. `uv run scripts/pass2_lists.py` lists entries with no `terms/<id>.yaml`; agents follow
     `docs/pass2.md`.
 15. **Taxonomy.** `uv run scripts/cluster_terms.py` clusters every term (`--append` after a small
-    addition keeps cluster ids stable); proposer and challenger agents follow `docs/taxonomy.md`;
-    `uv run scripts/map_terms.py` maps only unmapped terms.
-16. **Cards.** `uv run scripts/build_cards.py run` writes every card field in one pass on the Flex
-    tier, after review, so dropped entries cost nothing. Entries whose card is filled are skipped.
+    addition keeps cluster ids stable); new terms are embedded through the Batch API, and a batch
+    still running after `--wait` minutes is collected on the next run. Proposer and challenger
+    agents follow `docs/taxonomy.md`; `uv run scripts/map_terms.py` maps only unmapped terms, on
+    the Flex tier (`--dry-run` prints the projected cost).
+16. **Cards.** `uv run scripts/build_cards.py test --ids a,b` to check the prompt, then `run`
+    (`--dry-run` prints the projected cost first) writes every card field in one pass on the Flex
+    tier, after review, so dropped entries cost nothing; `apply` writes the cards into
+    `entries/*.yaml`. Entries whose card is filled are skipped. If Flex capacity stays short,
+    `submit` and `collect` use the Batch API at the same price.
 17. **Signals and related work.** `uv run scripts/fill_signals.py`, `uv run scripts/build_related.py`.
 18. **Check and build.** `uv run scripts/validate.py`, `build_site.py`, `build_readme.py`,
     `build_skills_data.py`.

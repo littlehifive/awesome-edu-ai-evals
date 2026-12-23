@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: about 315 hours of audio (55 hours transcribed and error-annotated); 300 fully annotated test submissions each in dev and eval
+card:
+  task: For a learner's recorded English speaking test, transcribe the speech, predict speaking proficiency, produce
+    grammatically corrected speech text, or identify grammatical corrections for feedback, depending on the task.
+  items_built: Learners recorded practice tests from 2019 to 2024 using questions written exclusively for Speak
+    & Improve by Cambridge University Press & Assessment's Multi-Level Testing team. The development and evaluation
+    sets each contain 300 fully annotated complete submissions, extended to 438 and 442 submissions respectively
+    for proficiency assessment, after excluding poor-quality and inappropriate responses.
+  example: '"i am sti- still care about %hesitation% the the environment" becomes the fluent transcription "i am
+    still care about the environment" and the grammatical correction "i still care about the environment".'
+  scoring: Predictions are compared with human proficiency scores, manual transcriptions or grammatical corrections,
+    depending on the task. Reported measures are SpWER for speech recognition; RMSE, PCC, SRC and percentages within
+    0.5 and 1.0 points for proficiency; WER and TER for correction; and ERRANT F0.5 for feedback.
+  judge: Automatic metrics compare outputs with reference annotations produced by ELiT human annotators.
+  scale: Proficiency references range from 2.0 to 5.5 in half-point steps; final measures include error rates, RMSE,
+    correlations, percentages within score tolerances and ERRANT F0.5.
+  validation: ''
+  score_meaning: 'Proficiency scores represent an annotator''s overall impression of performance: 2.0 corresponds
+    to A2, 3.0 to B1, 4.0 to B2 and 5.0 to C1, with intervening half-points denoting plus levels through C1+. The
+    reference score for a complete submission is the mean across its four included test parts.'
+  annotation_process: ELiT annotators first rated audio quality and assigned holistic proficiency scores to each
+    test part. They then corrected ASR output to preserve errors, hesitations, false starts, repairs and code-switching,
+    and marked phrase boundaries and lexical pronunciation errors. Finally, error annotators worked from text only,
+    correcting fluent phrases after disfluencies were removed and excluding incomplete phrases or those containing
+    unknown words, foreign proper nouns or code-switching.
+  results: ''
+  limitations: Insufficient first-language and speaker information prevented selection using those attributes, so
+    the same speaker could appear in both training and test sets.
+  sources:
+  - https://arxiv.org/abs/2412.11986
+  extracted: '2026-12-23'
+signals:
+  citations: 30
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6aa0c13f14, r_319fbc73c4, r_edca3b0ed6]
   extracted: '2026-12-23'

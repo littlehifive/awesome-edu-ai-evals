@@ -28,6 +28,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 10,000 general-domain and 10,000 single-discipline contexts, plus interdisciplinary tasks
+card:
+  task: Generate questions at six cognitive levels from a given context, or generate questions that meaningfully
+    connect multiple subjects.
+  items_built: The authors collected 10,000 contexts from SQuAD's Wikipedia passages and used GPT-4 to generate
+    10,000 contexts from MMLU questions and all their answer choices. Three graduate students from different disciplines
+    checked a random 1% of questions in each discipline, with contexts regenerated if they scored below 4 on a 1
+    to 5 scale.
+  example: ''
+  scoring: GPT-4 evaluates generated questions against binary criteria, and reported percentages summarize how often
+    each criterion is met. Domain averages combine the corresponding metric scores; interdisciplinary questions
+    receive only relevance and representativeness scores.
+  judge: GPT-4 assigns the automatic scores.
+  scale: Binary 0 or 1 per criterion; percentage scores by criterion and averages within domains.
+  validation: Automatic and human scores had Pearson correlation 0.947 and Spearman rank correlation 0.870. Ten
+    education experts rated the evaluation criteria at least 4 out of 5 for effectiveness.
+  score_meaning: A score of 1 means alignment with a taxonomy level, more than 50% relevance to the context, coverage
+    of more than 50% of the context across the question set, or representation of more than 50% of its important
+    content; otherwise the score is 0. Higher percentages mean a greater share meets the criterion.
+  annotation_process: GPT-4 scores each question three times, with two positive ratings required to pass a criterion,
+    without knowing which model generated the question. For the human check, three education graduate students received
+    task explanations and scoring guidelines and rated 1,000 randomly selected questions per model per task using
+    the same criteria. Items with Krippendorff's alpha below 0.7 were removed and replaced.
+  results: GPT-4 led the general domain with 100% consistency, 100% relevance, 54.5% coverage and 80.1% representativeness,
+    and also ranked first in humanities, science and overall performance. Claude2 led interdisciplinary generation
+    with 89.1% relevance and 93.3% representativeness.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2408.10947
+  extracted: '2026-12-23'
+signals:
+  citations: 54
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2c9d872747]
   extracted: 2026-12-23

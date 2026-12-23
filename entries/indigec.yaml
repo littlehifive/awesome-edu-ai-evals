@@ -24,6 +24,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,199 Hindi student sentence pairs (the full corpus has 8,131 pairs, adding 2,801 Bengali, 2,260 Marathi and 871 Tamil Wikipedia-edit pairs)
+card:
+  task: Rewrite each student-written Hindi sentence to correct its grammatical errors.
+  items_built: Trained annotators identified, extracted and corrected erroneous sentences from handwritten notebooks
+    collected from students in grades 5 to 10 at various schools, producing 2,199 Hindi sentence pairs.
+  example: ''
+  scoring: Model corrections are compared automatically with the annotators' reference corrections using GLEU on
+    the held-out test set.
+  judge: The automated GLEU metric assigns scores.
+  scale: GLEU.
+  validation: ''
+  score_meaning: Higher GLEU scores indicate closer agreement with the reference corrections.
+  annotation_process: Annotators held master's degrees in the respective languages, and some were high-school teachers.
+    They identified erroneous notebook sentences and wrote corrected versions to create the human references used
+    for automatic evaluation.
+  results: ''
+  limitations: ''
+  sources:
+  - https://aclanthology.org/2025.emnlp-main.1139/
+  - https://github.com/ujjwalsharmaIITB/IndiGEC
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4836a31373]
   extracted: 2026-12-23

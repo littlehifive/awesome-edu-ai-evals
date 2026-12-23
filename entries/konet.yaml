@@ -45,6 +45,38 @@ facets:
   - text
   - image
   size: 2,377 questions (400 elementary, 540 middle, 540 high school, 897 CSAT)
+card:
+  task: Answer a Korean exam question presented as an image, choosing an answer option or giving a short response.
+  items_built: The builder parses official Korea Institute of Curriculum and Evaluation PDFs, including both 2023
+    GED sessions, and extracts one image per question with its answer choices. The four subsets contain 400 elementary
+    GED, 540 middle GED, 540 high school GED and 897 CSAT questions.
+  example: ''
+  scoring: An LLM judge checks whether each response is correct, and accuracy is the percentage marked correct across
+    all questions and within each exam subset. The repository evaluator automatically marks all listening questions
+    correct.
+  judge: The paper uses GPT-4o as the judge; the repository defaults to gpt-4o-mini-2024-07-18.
+  scale: Correct or incorrect per response; overall and per-exam accuracy as percentages.
+  validation: ''
+  score_meaning: Higher accuracy means more exam questions receive credit. Human Error Rate is the percentage of
+    examinees who answered a question incorrectly, so a higher value indicates greater difficulty for students.
+  annotation_process: Submitted responses are evaluated through a judgment API, whose parameters can change the
+    judgments even for identical responses. Human error rates for 327 CSAT questions come from official statistics
+    covering approximately 505,000 examinees.
+  results: The multimodal gpt-4o-2024-05-13 achieved the highest overall accuracy at 83.4% with chain-of-thought
+    prompting and OCR assistance, including 66.1% on KoCSAT.
+  limitations: The authors note that predominantly multiple-choice and short-response questions do not fully assess
+    problem-solving explanations, and that periodic updates are needed to reduce bias and data contamination.
+  sources:
+  - https://arxiv.org/abs/2502.15422
+  - https://github.com/naver-ai/KoNET
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 27
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fa9af11df4

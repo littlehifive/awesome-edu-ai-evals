@@ -46,6 +46,41 @@ facets:
   modality:
   - text
   size: 2,609 questions (865 native, 1,744 synthetic)
+card:
+  task: Answer Arabic STEM questions, either by selecting one of four options or by answering without visible choices.
+  items_built: Qwen3-235B-A22B extracted and standardized 865 native questions from Arabic educational materials
+    processed with text and mathematics OCR; Arabic-speaking reviewers with STEM backgrounds checked every question.
+    An Arabic adaptation of YourBench generated 1,744 synthetic questions from the same source collection, retained
+    questions with estimated difficulty of at least 6 out of 10, removed visually dependent items, and used LLM
+    and human quality review.
+  example: ما هو الغاز الذي يتنفسه الإنسان؟ أ. الأكسجين ب. ثاني أكسيد الكربون ج. النيتروجين د. الهيدروجين
+  scoring: For multiple-choice evaluation, lighteval selects the Arabic option letter with the highest likelihood
+    and compares it with the answer key, reporting accuracy separately for the native and synthetic sets. For completion
+    evaluation, it uses the joint likelihood of each candidate answer text and reports accuracy normalized for answer
+    length.
+  judge: Automated answer-key comparison using lighteval assigns the scores.
+  scale: Correct or incorrect per question; percentage accuracy for multiple-choice evaluation and length-normalized
+    accuracy for completion evaluation.
+  validation: ''
+  score_meaning: Higher scores mean more correct answers under the selected evaluation format; 90% multiple-choice
+    accuracy means the model selected the keyed answer on nine out of ten questions.
+  annotation_process: Model choices are compared automatically with the stored correct answers in a zero-shot evaluation.
+  results: Among base models, Qwen2.5-72B led multiple-choice evaluation with 94.45% accuracy on NativeQA and 91.9%
+    on SyntheticQA. Gemma-3-27B led completion evaluation with 67.63% and 59.42%, respectively.
+  limitations: The authors identify limited coverage beyond middle and high school, potential model-derived biases
+    in synthetic questions, and the exclusion of diagrams, graphs and other visual material.
+  sources:
+  - https://arxiv.org/abs/2507.15850
+  - https://huggingface.co/datasets/tiiuae/NativeQA
+  - https://huggingface.co/datasets/tiiuae/SyntheticQA
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: 285
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ee036464fd

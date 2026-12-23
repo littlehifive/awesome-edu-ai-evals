@@ -26,6 +26,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3 alignment states; 1,566 exercises, 157 annotated by hand
+card:
+  task: Generate an English practice exercise in a tutoring conversation that is appropriately challenging for the
+    learner.
+  items_built: The authors filtered 2,527 exercise-containing sequences from the Teacher-Student Chatroom Corpus
+    Version 2, covering 260 sessions with 2 teachers and 12 students, to retain 1,566 self-contained, tutor-led
+    English production exercises. One author checked a random sample of 252 sequences, and GPT-4.1-2025-04-14 was
+    validated against these judgments before filtering the remaining sequences.
+  example: '"Where is the railway station?" Could you tell me...'
+  scoring: Post-exercise turns are labeled by behavior and mapped to one difficulty category using up to 10 turns,
+    stopping at a correct student response or a tutor-provided answer. Exercise labels are aggregated into session-level
+    proportions of the three categories.
+  judge: GPT-5.2-2025-12-11 in non-reasoning mode labels turns, and fixed rules assign exercise categories.
+  scale: 'Three categories per exercise: Under-Challenged (i), Optimally Challenged (i + 1), or Over-Challenged
+    (i + Z>1); session-level proportions.'
+  validation: Against reconciled human annotations for 157 exercises comprising 1,570 turns, GPT-5.2 achieved 0.932
+    turn-label accuracy and 0.885 exercise-category accuracy, with Cohen's κ = 0.786 for exercise categories. Exercise-category
+    F1 ranged from 0.81 for Over-Challenged to 0.92 for Under-Challenged, with 0.85 for Optimally Challenged.
+  score_meaning: Under-Challenged means the student answers correctly without an earlier incorrect attempt or content
+    confusion; Optimally Challenged means the student succeeds after such struggle; Over-Challenged means the tutor
+    supplies the answer or the turn limit is reached without student success. A larger Optimally Challenged proportion
+    indicates more exercises producing observable struggle followed by success.
+  annotation_process: Two authors independently annotated a pilot of 30 exercises, approximately 150 turns, and
+    discussed disagreements to refine the labeling distinctions before full annotation. GPT-5.2 was checked against
+    the reconciled human set before annotating the remaining corpus, processing turns sequentially and following
+    the tutor's judgment of answer correctness.
+  results: ''
+  limitations: The authors identify lost chronological information in session-level proportions, unobservable learner
+    effort, a model-based improvement proxy rather than direct learning measurements, non-causal associations, and
+    limited generalizability from 12 students and 2 teachers.
+  sources:
+  - https://aclanthology.org/2026.bea-1.46/
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_48a8160c4b]
   extracted: '2026-12-23'

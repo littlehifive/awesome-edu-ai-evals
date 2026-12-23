@@ -40,6 +40,46 @@ facets:
   modality:
   - text
   size: 516 proof states from 32 problems
+card:
+  task: Assess a student's proposed next proof step, including its inference rule and supporting statements, and
+    give two or three sentences of scaffolded feedback without revealing the answer.
+  items_built: The authors extracted 516 distinct proof states from student interaction logs covering 32 problems
+    across five practice levels in a Spring 2023 undergraduate discrete mathematics course at a large public U.S.
+    university. Each state has step-level annotations, difficulty measures and a knowledge graph encoding alternative
+    derivation paths, inference rules and supporting statements.
+  example: ''
+  scoring: After one feedback round, a simulated student revises its proposed step, and the knowledge graph checks
+    whether the revised statement, rule and supporting statements form a valid inference that reduces the distance
+    to the goal; Post accuracy is the proportion of optimal predictions across all 516 states, and learning gain
+    is the increase over pre-feedback accuracy in percentage points. Additional measures are Tutor rule prediction
+    accuracy, the count of states where Judge succeeds but Teacher fails, and expert ratings of feedback quality.
+  judge: Automated knowledge-graph checks score next steps, while three domain experts with at least two years of
+    undergraduate Discrete Structures teaching experience rate feedback.
+  scale: Next steps are Optimal or Invalid; aggregate metrics include accuracy percentages, percentage-point learning
+    gains and Unique Improvement Count, alongside ratings of Mistake Identification, Correctness, Answer Revelation
+    and Actionability.
+  validation: Expert ratings achieved Krippendorff's alpha of at least 0.65 across the four feedback dimensions.
+  score_meaning: Optimal means a valid single-step inference that reduces the distance to the goal by one; an incorrect
+    rule or unsupported parent statements makes a step Invalid even when its resulting statement is correct. Higher
+    Post accuracy means more simulated-student responses become optimal after feedback, while a higher Unique Improvement
+    Count means more cases succeed only with Judge rather than Teacher.
+  annotation_process: The same initial simulated-student responses were reused across pipelines, with one feedback
+    round per interaction and each model acting as both student and feedback agent. Three experts independently
+    rated a sample of 10 responses per model; the annotators were tutoring-system researchers and study co-authors.
+  results: Deepseek-R1 with the Teacher pipeline achieved the highest Post accuracy, 84.30%, compared with its 56%
+    pre-feedback accuracy.
+  limitations: The authors limit their claims to propositional logic, simulated rather than human learners, a predefined
+    solution space, single-step interactions, a small expert-reviewed sample and the model architectures tested.
+  sources:
+  - https://arxiv.org/abs/2603.27076
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4a450b1ed0

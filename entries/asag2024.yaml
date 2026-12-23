@@ -31,6 +31,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 19,000 question-answer-grade triplets from 7 datasets
+card:
+  task: Assign a grade from 0 to 1 to a student's short answer using the question and reference answer.
+  items_built: Gérôme Meyer curated existing human-graded answers from Beetle, CU-NLP, DigiKlausur, Mohler, SAF
+    (English), SciEntsBank and Stita. The items cover physics, natural language processing, machine learning, data
+    structures, computer science, science education and statistics, from upper secondary through graduate education.
+  example: ''
+  scoring: Predicted grades are compared with human grades using weighted root mean square error (wRMSE) for each
+    source dataset, and the reported overall score is the mean across the seven datasets. Each of ten grade intervals
+    of width 0.1 receives 10% of the total weight, shared among its entries; empty intervals have their weight redistributed
+    equally among the others.
+  judge: The human grades supplied by the original datasets are the reference scores.
+  scale: Each answer receives a grade from 0 to 1; the final metric is mean wRMSE across seven datasets.
+  validation: ''
+  score_meaning: Lower wRMSE means closer agreement with human grades, with zero indicating perfect agreement. Equal
+    weighting of grade intervals prevents frequently occurring grades from dominating the error.
+  annotation_process: ''
+  results: GPT-4o-2024-05-13 achieved the best mean wRMSE of 0.27. The authors compare this with a human error of
+    0.1 cited from SAF.
+  limitations: The authors describe the benchmark and evaluation as preliminary and conclude that grading systems
+    are not yet mature enough for fully automated exam grading.
+  sources:
+  - https://arxiv.org/abs/2409.18596
+  - https://huggingface.co/datasets/Meyerger/ASAG2024
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: 415
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_460f558d7e, r_df1eeb8d46]
   extracted: '2026-12-23'

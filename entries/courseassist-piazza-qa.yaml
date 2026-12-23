@@ -39,6 +39,37 @@ facets:
   modality:
   - text
   size: 50 question-answer pairs, with rated responses from two systems
+card:
+  task: Answer a student's programming languages course question with useful, accurate guidance that supports learning.
+  items_built: The authors sampled 50 question-answer pairs from 185 Piazza posts, including 33 homework questions
+    and 17 conceptual questions about lecture materials. They rewrote the questions for clarity and conciseness
+    while preserving meaning, retained only instructor or teaching assistant answers, and fully anonymized the data.
+  example: ''
+  scoring: The course instructor rated each generated response separately for usefulness, accuracy and pedagogical
+    appropriateness. Scores were averaged across the 50 questions and two experimental runs, with an overall average
+    across the three criteria.
+  judge: One instructor of the programming languages course assigned the scores.
+  scale: Each criterion uses 0, 0.5 or 1; results are reported as mean scores by criterion and an overall mean.
+  validation: ''
+  score_meaning: A score of 0 means poor, 0.5 means fair and 1 means good, so higher averages indicate better responses.
+    Pedagogical appropriateness measures whether a response promotes student learning, such as by giving hints rather
+    than direct answers.
+  annotation_process: Each system was run twice to account for variation in generated responses. The course instructor
+    scored the generated responses on all three criteria.
+  results: CourseAssist scored 0.94 overall, with 0.91 for usefulness, 0.92 for accuracy and 1.00 for pedagogical
+    appropriateness. The GPT-4 baseline scored 0.79 overall, with respective scores of 0.83, 0.71 and 0.82.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2407.10246
+  - https://github.com/ytyfeng/CourseAssist-Data
+  extracted: '2026-12-23'
+signals:
+  citations: 46
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7a4f66af27

@@ -42,6 +42,50 @@ facets:
   modality:
   - text
   size: 10,273 problem triplets (250 for tutoring evaluation); 20,477 action-labelled states
+card:
+  task: Tutor a simulated student through related math word problems, deciding when to intervene and what guidance
+    to give, or predict the next pedagogical action for a supplied tutoring state.
+  items_built: The authors used a frontier language model to generate skill-preserving easier and harder variants
+    of SocraTeach problems from GSM8K and MAWPS, checking solution correctness and structural difficulty. The tutoring
+    evaluation uses 250 triplets selected with seed 42, while the policy test contains 2,046 decision points grouped
+    by source problem to keep related states and variants in the same split.
+  example: ''
+  scoring: Predicted actions are compared with model-generated reference labels using accuracy and macro-F1, with
+    intervention errors also measured after collapsing the six actions into intervention versus non-intervention.
+    Tutoring results aggregate problem and session success, variants solved, turns used, and rates of unnecessary
+    intervention and incorrect acceptance.
+  judge: Policy evaluation uses frontier-model action labels as references; IV progress scoring uses a frontier
+    judge model.
+  scale: Six action classes; action accuracy and macro-F1; tutoring success and error rates, mean variants solved
+    out of three, and mean turns.
+  validation: ''
+  score_meaning: Higher success, action accuracy, macro-F1 and variants solved are better, while fewer turns and
+    lower error rates are better; All-3 success is the share of sessions in which all three variants are solved.
+    Over-intervention means interrupting an already-correct student, false acceptance means accepting an incorrect
+    response, and unsafe final-answer acceptance means accepting an incorrect response that looks like a final answer.
+  annotation_process: 'A frontier model assigned one of six actions to states extracted from SocraTeach dialogues
+    or constructed from variant solution steps: accept and advance, arithmetic repair, conceptual hint, handle a
+    question, ask for justification, or refocus the subgoal. For IV estimates on 7,379 states, independent student
+    continuations were sampled under both the annotated action and non-intervention, then judged as helpful progress,
+    partial progress or no progress.'
+  results: With Qwen-2.5-7B-Instruct as teacher and Qwen-2.5-1.5B-Instruct as student, DICE-Cost achieved the best
+    session All-3 success rate of 0.564, averaging 2.324 variants solved and 11.940 turns. DICE-MAP achieved the
+    best single-problem accuracy of 0.797.
+  limitations: The benchmark covers English math word problems with synthetic variants, model-generated labels and
+    simulated students, and its IV estimates depend on the simulator and rubric rather than directly measuring learning
+    in human students.
+  sources:
+  - https://arxiv.org/abs/2610.04825
+  - https://huggingface.co/datasets/chocokiddo/DICE-Bench
+  - https://github.com/Sayantan-world/DICE
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 3755
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_952adf4afd

@@ -32,6 +32,39 @@ facets:
   rated_responses: false
   modality: [image]
   size: "1,941 exam questions in scope (456 maths, 361 physics, 302 chemistry, 341 biology, 481 geography), of 2,548 in all"
+card:
+  task: Choose the correct answer option or options by reading the Vietnamese question and interpreting the visual
+    evidence in its image.
+  items_built: The academic items comprise 456 Mathematics, 361 Physics, 302 Chemistry, 341 Biology and 481 Geography
+    questions collected from national graduation exams, Ministry of Education and Training sample tests and provincial
+    mock exams. Exam PDFs were rendered as images, split using Tesseract-based question detection and filtered for
+    visual content, then checked by three native Vietnamese-speaking co-authors.
+  example: ''
+  scoring: The answer inside curly brackets is extracted and compared with the stored answer key. Accuracy is reported
+    by subject, with an overall accuracy and a mean across domains.
+  judge: Automatic comparison with the answer key.
+  scale: Correct or incorrect per item; percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more answers match the key; 100% means every evaluated item is answered correctly.
+  annotation_process: Three native Vietnamese-speaking co-authors checked the answer keys and independently reviewed
+    item quality through a web interface using accept/reject decisions.
+  results: In the initial seven-domain evaluation, o3 led with 74.07% mean accuracy. The reference figures from
+    official national graduation exam results were 66.54% for average test-takers and 99.60% for the best test-takers
+    across the five academic subjects.
+  limitations: The authors did not evaluate models with tool-use capabilities.
+  sources:
+  - https://arxiv.org/abs/2508.13680
+  - https://huggingface.co/datasets/anvo25/vmmu
+  - https://github.com/vytuongdang/VMMU
+  - https://vmmu-bench.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: 472
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_446f40279c]
   extracted: 2026-12-23

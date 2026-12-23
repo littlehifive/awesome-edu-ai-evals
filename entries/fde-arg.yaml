@@ -28,6 +28,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 100 essays (2,595 labeled segments)
+card:
+  task: Assign one of six argumentative content-zone labels to each supplied segment of a German student essay.
+  items_built: Students wrote stand-alone essays on four accessible discussion topics, presenting opposing positions
+    and their own stance. Bai et al. developed and validated the annotation scheme on 50 essays, and Bai and Stede
+    annotated another 50; complex sentences were manually split into argumentative units when needed.
+  example: '1: Was ist nun besser, Fast Food oder selbsgekochtes, gesundes Essen? 2: Immer öfter findet eine Diskussion
+    zwischen den beiden Seiten statt, in der über die bessere Art von Essen debattiert, doch was ist nun besser?'
+  scoring: Predicted segment labels are compared with the human gold labels using accuracy and macro-average F1,
+    with cross-validation results averaged across folds. Essays with invented labels or a label count different
+    from the input segment count are excluded from evaluation and counted separately as invalid outputs.
+  judge: Automatic comparison with human-annotated gold labels assigns the scores.
+  scale: Segment-level accuracy and macro-average F1 across six classes, both from 0 to 1.
+  validation: An inter-annotator agreement study on 30 essays using the first annotation version achieved Cohen's
+    kappa of 0.79.
+  score_meaning: Accuracy is the share of segment labels predicted correctly, while macro F1 gives equal weight
+    to each of the six classes; higher values mean closer agreement with the gold labels among essays with valid
+    outputs. The labels distinguish the central stance, two opposing theses, supporting and opposing arguments,
+    and non-argumentative material; a concluding restatement is non-argumentative if the central thesis has already
+    been marked.
+  annotation_process: Human annotators used an annotation guide, and the scheme underwent multiple phases with minor
+    revisions. They were instructed to prioritize thesis labels over argument labels in doubtful cases.
+  results: ''
+  limitations: The authors identify the small dataset size and the absence of hyperparameter tuning as limitations,
+    and describe their fine-tuning findings as tentative.
+  sources:
+  - https://aclanthology.org/2026.bea-1.27/
+  - https://github.com/discourse-lab/FairDebArgMining
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_075b160714]
   extracted: 2026-12-23

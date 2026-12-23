@@ -38,6 +38,41 @@ facets:
   modality:
   - text
   size: 928 questions (the conclusion says 1,000)
+card:
+  task: Solve a high-school physics or mathematics question and explain the steps leading to the final answer.
+  items_built: The authors scraped questions and worked solutions from online high-school study resources as LaTeX,
+    converted equations to plain text and symbols to ASCII, removed duplicate or near-duplicate questions, and split
+    the data 60/20/20 for training, validation and testing. Five individuals familiar with high-school physics and
+    mathematics each reviewed 50 questions and rated dataset quality, giving an average of 9 out of 10.
+  example: '"100g of water is supercooled to -10 degrees . At this point, due to some disturbance , mechanised or
+    otherwise. Some of it suddenly freezes to ice. What will be the temperature of the resultant mixture and how
+    much mass would freeze?"'
+  scoring: Generated solutions are compared with reference solutions using BERTScore, METEOR, ROUGE-N and ROUGE-L.
+    Human evaluators also judge whether each response aligns with the reference answer, with response-match accuracy
+    reported as a percentage.
+  judge: Automatic text-comparison metrics and human evaluators assign the scores.
+  scale: BERTScore, METEOR, ROUGE-N and ROUGE-L similarity scores; human response-match accuracy (%).
+  validation: ''
+  score_meaning: Higher text-comparison scores indicate closer semantic or word-sequence alignment with the reference
+    solution. Accuracy is the percentage of responses judged to align with the reference, without requiring exact
+    wording.
+  annotation_process: Automatic metrics compare outputs with reference solutions, while human evaluators assess
+    response alignment. Outputs with TF-IDF cosine similarity below 0.3 are regenerated to discard responses that
+    deviate substantially from the topic.
+  results: Mixtral 8x7B achieved the highest reported human response-match accuracy, 66.2%, with Analogical CoT
+    prompting, compared with its 42% baseline.
+  limitations: The authors state that the dataset's 928 questions limit its comprehensiveness for fine-tuning and
+    that it is biased toward questions with shorter explanations.
+  sources:
+  - https://arxiv.org/abs/2412.05023
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_df75744b2f

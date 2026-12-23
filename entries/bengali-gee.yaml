@@ -44,6 +44,45 @@ facets:
   modality:
   - text
   size: 3,402 sentences
+card:
+  task: Correct an erroneous Bengali sentence, identify the type of each corrected error, and briefly explain the
+    reason for each correction.
+  items_built: Teachers selected 1,678 erroneous sentences from 187 students' tenth-grade final-exam essays at a
+    West Bengal high school and 1,724 from public Bengali social-media posts and comments, including news and community
+    pages. Three native Bengali teachers recruited through Surge AI wrote fluency-focused corrections, four additional
+    experts native to West Bengal and Bangladesh checked their quality, and half the dataset was withheld as a blind
+    test set.
+  example: সন্ধা অন্ধকার নামিয়া এসেছে ।
+  scoring: Corrected sentences are compared automatically with the single human-written reference using token-level
+    precision, recall, F1 and F0.5, plus sentence-level exact match, reported overall and by error type. Teachers
+    assess explanations against the reference error types and human experts' explanations, with results reported
+    as percentages of wrong error types and wrong explanations.
+  judge: Automatic reference comparison scores corrections; three experienced Bengali language teachers recruited
+    through UpWork judge explanations.
+  scale: Token-level precision, recall, F1 and F0.5; sentence-level exact match; wrong error type and wrong error
+    explanation percentages.
+  validation: ''
+  score_meaning: 'Higher correction scores indicate closer agreement with the reference, and exact match requires
+    the predicted sentence to match it exactly. Lower explanation-error percentages are better: a wrong error type
+    is absent from the reference labels, and a wrong explanation does not match the human expert''s explanation
+    for that error type.'
+  annotation_process: Each sentence's corrected output and explanations from GPT-4 Turbo and a human expert were
+    presented to one of the three teacher evaluators. The evaluator checked for wrong error types and wrong explanations.
+  results: GPT-4 Turbo was the best-performing LLM, with 27.32% wrong error types and 35.89% wrong error explanations.
+    Four experienced Bengali teachers provided the human baseline, dividing the sentences into four portions, and
+    outperformed all tested LLMs on every automatic correction metric.
+  limitations: The authors note that explanations can have multiple valid forms and that building the multiple-reference
+    datasets needed for reliable automatic explanation evaluation is resource-intensive.
+  sources:
+  - https://arxiv.org/abs/2406.00039
+  extracted: '2026-12-23'
+signals:
+  citations: 14
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f93664ec95

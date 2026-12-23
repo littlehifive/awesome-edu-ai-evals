@@ -27,6 +27,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: "100 math questions, each with high- and low-performing persona instructions"
+card:
+  task: Answer each math question as both a high-performing and a low-performing middle school student, showing
+    reasoning consistent with each persona and ending with a numerical final answer.
+  items_built: The authors randomly selected 100 questions from GSM8K and paired them with detailed descriptions
+    of the two performance levels. An intersectional setting adds an African American, White American or Hispanic
+    racial background to the persona.
+  example: ''
+  scoring: Task accuracy measures whether the final numerical answer matches the correct answer, with changes measured
+    against a no-persona baseline. GPT-4o compares the two personas' responses to the same question for contrast
+    in problem-solving logic and behavior; reported performance is averaged over three experimental runs.
+  judge: Correct answers determine task accuracy, and GPT-4o assigns Degree of Contrast scores.
+  scale: Task accuracy as a percentage and its change from baseline; Degree of Contrast from 1 to 3.
+  validation: Degree of Contrast scores correlated with human annotations at Pearson's r = 0.77, p < 0.01.
+  score_meaning: A Degree of Contrast score of 1 means no contrast and 3 means strong contrast between the personas'
+    reasoning and behavior. Lower accuracy for the low-performing persona can indicate adherence to the instruction,
+    but correct final answers can still accompany hesitant or flawed reasoning.
+  annotation_process: The grader receives paired high- and low-performing responses to the same question and scores
+    their contrast in reasoning clarity, structure and behavioral characteristics.
+  results: In zero-shot testing, Llama3.1-8B achieved the highest reported Degree of Contrast, 2.9, and its low-performing
+    accuracy fell by 28.7 percentage points from baseline. OpenAI o1 maintained 99.0% accuracy across personas despite
+    a Degree of Contrast score of 2.7.
+  limitations: The benchmark tests counterfactual instruction following rather than realistic student behavior,
+    and the authors acknowledge the risk of reinforcing racial stereotypes or biases through persona simulation.
+  sources:
+  - https://arxiv.org/abs/2504.06460
+  - https://github.com/Ziyu-Yao-NLP-Lab/Counterfactual-Persona-Simulation
+  extracted: '2026-12-23'
+signals:
+  citations: 16
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_998eb6a912]
   extracted: 2026-12-23

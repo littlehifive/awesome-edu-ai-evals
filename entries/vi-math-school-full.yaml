@@ -28,6 +28,31 @@ facets:
   rated_responses: false
   modality: ["text"]
   size: "8,656 problems (single file, no test split); 8,178 have four choices"
+card:
+  task: Answer a Vietnamese school mathematics question using the provided answer choices.
+  items_built: The source data was stored as six nested arrays and flattened into one row per problem without deduplication
+    or content rewriting. Each row contains a question, answer choices, an explanation and an answer field; one
+    row has a null answer.
+  example: ''
+  scoring: ''
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: Data quality and formatting vary across samples, and the authors recommend additional cleaning or
+    filtering and independent verification of generated mathematical answers for educational or high-stakes use.
+  sources:
+  - https://huggingface.co/datasets/ngquocvinh/vi_math_school_full
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 50
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: ["r_7362311b05"]
   extracted: '2026-12-23'

@@ -39,6 +39,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 64 English concepts and 20 Hindi concepts, with 5 probe sets of planted analogies
+card:
+  task: Generate a teaching analogy for a given school-level STEM concept.
+  items_built: The dataset contains 64 English school-curriculum concepts and a paired Hindi subset of 20 concepts.
+    Separate probe sets include a deliberately wrong analogy in each set to test whether judges detect it.
+  example: ''
+  scoring: Four model judges compare analogies through rankings as the primary quality measure and score each analogy
+    on five SAQR dimensions as a secondary measure. A separate comprehension experiment compares student-model accuracy
+    with and without an analogy.
+  judge: A panel of four small open language models assigns the quality judgments.
+  scale: Comparative rankings, five rubric dimensions scored from 1 to 5, comprehension accuracy, and probe detection
+    rate.
+  validation: Every judge detected the planted wrong analogies in English 100% of the time, but inter-judge agreement
+    on rankings of the generated analogies was near zero. In Hindi, wrong-analogy detection fell to 58%, and rubric
+    outputs parsed successfully 35% of the time, compared with 97% in English.
+  score_meaning: Higher SAQR scores indicate better judged analogy quality across conceptual accuracy, clarity,
+    memorability, absence of misleading simplification, and overall usefulness. Probe detection measures whether
+    judges can identify deliberately wrong analogies rather than distinguish among good ones.
+  annotation_process: The evaluation uses no human annotation; the four-model panel evaluates every analogy. Evaluation
+    calls use temperature 0 and fixed seeds, with deterministically seeded option and label orders.
+  results: The small judge panel found all four prompting strategies statistically equivalent within ±0.3 rank,
+    while a larger judge found a modest advantage for unconstrained generation (p<0.001). A plain explanation improved
+    the weakest student model's comprehension accuracy by about 16 percentage points, but adding an analogy produced
+    no reliable gain for any student model.
+  limitations: The authors identify verbosity bias, poor agreement when ranking good analogies, sharply degraded
+    Hindi evaluation, and the use of model judges and students as proxies rather than human raters and learners.
+  sources:
+  - https://github.com/Sriharsha-Meduri/Automatic-Analogy-Generation-STEM
+  - https://doi.org/10.20944/preprints202610.0397.v1
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bca89cb429]
   extracted: '2026-12-23'

@@ -25,6 +25,39 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: 3 metric groups
+card:
+  task: Transcribe a child's read-aloud recording exactly as spoken, preserving substitutions, omissions, repetitions
+    and other reading mistakes.
+  items_built: The framework is intended for children's read-aloud recordings paired with the assigned passages
+    and annotators' verbatim transcripts. It was developed to distinguish transcription of correctly read words
+    from preservation of reading mistakes and recovery of individual reading operations.
+  example: The passage says, "The little dog ran to the big red ball." The child says, "The little dog ran ran to
+    the bag ball."
+  scoring: A custom aligner compares the passage, verbatim transcript and ASR output to calculate separate word
+    error rates for correct and mistake regions. Reading events are compared by operation, spoken content and passage
+    location for precision and recall, while hallucination analysis counts output words the child did not speak.
+  judge: Automated comparisons use a custom sequence aligner and annotators' verbatim transcripts as the reference.
+  scale: Correct-region and mistake-region WER; operation-wise precision and recall; hallucinated-word count.
+  validation: ''
+  score_meaning: Lower region-specific WER means more faithful transcription, higher operation-wise precision and
+    recall mean better recovery of reading events, and fewer hallucinated words means less unspoken content. Mistake-region
+    WER can exceed 100% when insertions outnumber the few spoken mistake words.
+  annotation_process: Annotators are explicitly instructed to capture the child's speech exactly as spoken, including
+    mistakes. Automated alignments identify the child's reading operations from the passage and verbatim transcript,
+    then compare the ASR output against them using shared anchor positions.
+  results: ''
+  limitations: Words omitted by the child have no corresponding token in the verbatim transcript and cannot be assigned
+    directly to a token-level mistake region.
+  sources:
+  - https://www.wadhwaniai.org/evaluating-verbatim-asr-for-oral-reading-fluency-assessment/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_71d4ec22d0]
   extracted: '2026-12-23'

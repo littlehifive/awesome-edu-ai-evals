@@ -38,6 +38,42 @@ facets:
   modality:
   - text
   size: 682 buggy submissions from 4 assignments
+card:
+  task: Repair the semantic errors in a student's C program so that it meets the assignment specification and passes
+    the test cases.
+  items_built: The authors collected students' last incorrect attempts and corresponding correct submissions from
+    four college Data Structures assignments, retaining 682 pairs with semantic errors and differences of at most
+    five lines. Each correct submission passed all five assignment test cases.
+  example: ''
+  scoring: Each generated repair is checked against the assignment's test cases, and a submission counts as passed
+    if at least three of five repair attempts are correct. Pass Rate is the number of passed submissions divided
+    by the number evaluated, reported for each assignment and the full dataset.
+  judge: Automated execution against the assignment's test cases determines correctness.
+  scale: Binary pass or fail per submission; aggregate Pass Rate as a percentage.
+  validation: ''
+  score_meaning: A pass means that at least three of five generated repairs pass all assignment test cases. A higher
+    Pass Rate means the model reliably repairs a larger share of submissions under this criterion, rather than establishing
+    correctness beyond the tests.
+  annotation_process: Each buggy program receives five repair requests, each in a new conversation context, and
+    the resulting programs are checked automatically against the test cases. Separately, four authors with more
+    than three years of C programming experience labeled bug lines, bug types, repair types and bug correlations
+    using students' correct code as a reference. They developed the bug-type classification over four labeling rounds,
+    starting with 250 sampled items and then extending and refining it across all items.
+  results: PAR-CodeLlama with bug-location information achieved the best result, repairing 301 of 682 submissions
+    for a Pass Rate of 44.13%. Without supplied bug locations, PAR-ChatGPT led with 259 repaired submissions and
+    a Pass Rate of 37.97%.
+  limitations: The authors identify potential training-data leakage, limited generalization beyond stand-alone programming
+    assignments, and test-based correctness checks that are less robust than formal verification.
+  sources:
+  - https://arxiv.org/abs/2404.01754
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_39c670d82c

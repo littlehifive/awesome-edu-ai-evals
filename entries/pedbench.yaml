@@ -40,6 +40,49 @@ facets:
   modality:
   - voice
   size: 334 child, 1,188 acted and 1,083 synthetic utterances; also evaluates on L2-ARCTIC and CMU-Kids
+card:
+  task: Transcribe each speech recording as a phoneme sequence so that pronunciation errors can be detected and
+    diagnosed against the intended pronunciation.
+  items_built: 'The benchmark includes L2-ARCTIC-Perceived (3,599 recordings), CMU-Kids (5,180), and three new evaluation
+    sets: 1,083 Amazon Polly utterances built from 60 GFTA-3 target words with controlled substitutions or deletions,
+    1,188 scripted recordings by three phonetically trained adult native English speakers, and 334 naturally occurring
+    error recordings from 147 children. The child items were selected from 3,574 independently transcribed utterances
+    elicited through picture naming with 33 target words and three target sentences.'
+  example: ''
+  scoring: An automated pipeline projects the intended, human-transcribed and model-predicted sequences onto the
+    CMU-39 phoneme inventory and aligns them on a common grid. Counts of accepted phones, rejected phones and correctly
+    diagnosed errors produce dataset-level error rates and diagnosis-weighted precision, recall and F1, with credit
+    for diagnosis-weighted scores requiring both error detection and identification of the realized phone.
+  judge: The PRiSM-based evaluation pipeline scores predictions against verified phoneme transcriptions.
+  scale: Phoneme-level error rates and diagnosis-weighted precision, recall and F1, reported as percentages.
+  validation: Phonetically trained annotators retranscribed 100 randomly sampled utterances from each public dataset;
+    agreement with the original annotations was F1 42.25 on L2-ARCTIC and 66.22 on CMU-Kids.
+  score_meaning: False rejection means flagging a correctly pronounced phone, false acceptance means missing a pronunciation
+    error, and diagnostic error means detecting an error but identifying the realized phone incorrectly. Lower error
+    rates and higher diagnosis-weighted scores are better; diagnosis-weighted F1 balances precision and recall for
+    correctly diagnosed errors rather than measuring the percentage of recordings passed.
+  annotation_process: Phonetically trained annotators reviewed synthetic recordings in two independent rounds, and
+    any flagged recording was excluded. Each adult speaker confirmed their recordings, another speaker checked them
+    against the script, and flagged items were rerecorded until none remained. Two phonetically trained annotators
+    independently transcribed the child recordings, retaining only items both labeled erroneous and transcribed
+    identically.
+  results: Audio Flamingo 3 fine-tuned on TIMIT and synthetic combined data achieved the highest child-speech F1
+    of 63.82, while Qwen2.5-Omni-7B fine-tuned on TIMIT and synthetic word data led acted speech with F1 90.06.
+    On synthetic speech, the best F1 scores were 74.32 for Azure on words, 39.27 for Azure on sentences and 14.22
+    for ZIPA-CTC on passages.
+  limitations: The authors identify limited coverage of speakers and error types, residual transcription ambiguity,
+    dependence on human-verified TTS generation, English-only evaluation, audio-only inputs and incomplete model
+    coverage.
+  sources:
+  - https://arxiv.org/abs/2610.20830
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_08d59610dd

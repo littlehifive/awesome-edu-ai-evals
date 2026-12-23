@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 7 exam questions; 5 student exams graded
+card:
+  task: Solve each Spanish programming exam question, or assign a quality score from 0% to 100% to a student's answer.
+  items_built: The seven questions came from a May 2023 final exam taken by 90 students in a first-year, second-semester
+    course covering programming, linear data structures and computational complexity. The researchers removed supporting
+    figures from two questions and transcribed five handwritten student exams selected to span official grades of
+    38%, 50%, 66%, 74% and 94%.
+  example: ''
+  scoring: 'For solving, the course instructor marked model answers using the official exam criteria and combined
+    question scores using their maximum points: 1.5, 1.5, 1.5, 1, 1, 2 and 1.5. For grading, model-assigned quality
+    scores were compared with the instructor''s marks question by question, and overall grades were calculated using
+    the same question weights.'
+  judge: The course's main instructor, a professor in computer science and artificial intelligence, marked model
+    solutions and supplied the reference marks for student answers.
+  scale: Per-question percentages and a weighted overall exam percentage; grading deviations from instructor marks.
+  validation: ''
+  score_meaning: Higher exam percentages indicate better solutions under the official marking criteria, with 50%
+    required to pass. For grading, smaller deviations from the instructor's marks indicate closer agreement with
+    the reference scores.
+  annotation_process: The instructor assessed solutions from both prompt variants without knowing which variant
+    produced each response. The student exams were anonymised, and each transcribed question and answer was submitted
+    individually to the model for grading.
+  results: GPT-3.5-turbo scored 65% with the simple prompt and 51.5% with the complex prompt, compared with a student
+    mean of 57.55% and standard deviation of 20.29%. As a grader, it assigned every sampled exam more than 84%,
+    including the exam officially marked 38%.
+  limitations: The authors limited the study to Spanish exams, GPT-3.5-turbo and two initial prompt variants, and
+    noted that removing the figures could disadvantage the model and that more advanced models or prompting could
+    improve performance.
+  sources:
+  - https://arxiv.org/abs/2409.15112
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ef963aa8d0]
   extracted: 2026-12-23

@@ -28,6 +28,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: "1,197 passages (393 language, grades 2, 4, 6; 804 history, grades 4, 6, 10, 12)"
+card:
+  task: Assign a readability score to each Greek textbook passage.
+  items_built: The authors curated 393 passages from publicly available Greek language textbooks and 804 from Greek
+    history textbooks. The passages average 161 and 209 words, respectively.
+  example: ''
+  scoring: Pearson correlation is calculated separately for each dataset between the model's readability scores
+    and the grade levels of the textbooks from which the passages were taken.
+  judge: The source textbook's grade level provides the reference label.
+  scale: Model ratings from 1 to 9; dataset-level Pearson correlation with textbook grade.
+  validation: ''
+  score_meaning: A higher correlation means the model's scores track textbook grade levels more closely. It does
+    not establish that the model can assign the correct absolute grade level to a passage.
+  annotation_process: Each passage inherits its reference label from the grade level of its source textbook, rather
+    than receiving an individual readability rating.
+  results: ''
+  limitations: The authors could not test other open-access textbook collections to determine whether poor performance
+    on the Greek textbooks reflected limited Greek training resources or a limitation of the method.
+  sources:
+  - https://arxiv.org/abs/2604.24470
+  - https://github.com/rag24/LAURAE
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_23629e1967]
   extracted: 2026-12-23

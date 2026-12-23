@@ -29,13 +29,14 @@ import pycountry
 import yaml
 
 from common import ROOT, load_yaml, search_stats
-from counts import catalog_counts, fill, load_terms
-from derive import country_name, grounding, income_groups, item_countries, research_or_practice, who_regions
+from counts import SITE, catalog_counts, fill, load_terms
+from derive import (country_name, found_via, grounding, income_groups, item_countries, research_or_practice,
+                    source_type, who_regions)
 from validate import load_entries
 
 SRC = ROOT / "site" / "src"
 DIST = ROOT / "site" / "dist"
-SITE_URL = "https://awesome-health-ai-evals-iota.vercel.app"
+SITE_URL = SITE
 
 # derive.grounding() values -> the site's origin keys. "global or unknown" is split by
 # whether the entry says its items are general (GLOBAL) or doesn't say at all.
@@ -115,8 +116,10 @@ def main() -> None:
             "income": income_groups(codes), "regions": who_regions(codes), "grounding": grounding(e),
             "origin": origin_of(e, codes), "setting": research_or_practice(e),
             "builders": origin["builder_types"], "provenance": origin["item_provenance"], "venue": origin["venue"],
-            "health_areas": facets["health_areas"], "users": facets["intended_users"],
-            "methods": facets["eval_methods"], "modality": facets["modality"], "size": facets.get("size") or "",
+            "source_type": source_type(e), "found_via": found_via(e),
+            "subjects": facets["subjects"], "levels": facets["education_levels"], "curricula": geo.get("curricula") or [],
+            "users": facets["intended_users"], "methods": facets["eval_methods"], "modality": facets["modality"],
+            "rated": bool(facets.get("rated_responses")), "size": facets.get("size") or "",
             "signals": e.get("signals") or {},
             "confidence": e["provenance"]["confidence"], "read_full_text": e["provenance"].get("read_full_text"),
             "extracted": str(e["provenance"].get("extracted") or ""),

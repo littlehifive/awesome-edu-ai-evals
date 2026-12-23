@@ -27,6 +27,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 511 questions, 262 passages
+card:
+  task: Rank university-document passages by their relevance to a Vietnamese university-admission counseling question.
+  items_built: Questions were collected through a RAG chatbot deployed at education fairs and advising events, capturing
+    spontaneous questions from high-school students and parents. They were aligned with official university documents
+    segmented into coherent passages, and advisor responses were incorporated.
+  example: ''
+  scoring: Retrieved passages are compared with the ground-truth relevant passages for each question using P@1,
+    R@10, MRR@10, nDCG@10 and R@20. Each metric is averaged across questions and reported as a percentage.
+  judge: Automated retrieval metrics use the ground-truth question-passage alignments.
+  scale: P@1, R@10, MRR@10, nDCG@10 and R@20, averaged across questions and expressed as percentages.
+  validation: ''
+  score_meaning: P@1 measures whether the first passage is relevant, while recall measures the share of relevant
+    passages retrieved within the cutoff. MRR rewards placing the first relevant passage earlier, and nDCG rewards
+    ranking relevant passages nearer the top; higher values indicate better retrieval.
+  annotation_process: The evaluation automatically compares ranked passage lists with the reference relevance labels.
+  results: ''
+  limitations: The authors state that the benchmark does not fully capture long-tail query distributions, large-scale
+    corpus effects, or complex multi-hop and long-context retrieval.
+  sources:
+  - https://aclanthology.org/2026.findings-eacl.110/
+  - https://github.com/longstnguyen/ViRE
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 95
+  github_stars: 9
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_54850e7077]
   extracted: 2026-12-23

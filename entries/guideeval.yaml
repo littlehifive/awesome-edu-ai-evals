@@ -39,6 +39,45 @@ facets:
   modality:
   - text
   size: 5,177 samples from 800 dialogues (5,124 turns)
+card:
+  task: Write the next Socratic tutor response in a dialogue, adapting feedback, explanation and questions to the
+    student's latest answer or expression of understanding or confusion.
+  items_built: Human annotators checked privacy and dialogue integrity, corrected factual errors in tutor responses,
+    and labeled student states in 800 dialogues sampled from 7,899 real learner-model conversations. They created
+    contrasting student utterances under the same dialogue context by changing validated correct answers into errors
+    and pairing expressions of understanding with confusion, producing 5,177 evaluation samples.
+  example: ''
+  scoring: GPT-4o-mini assigns rubric scores to tutor responses, with mean scores reported separately by instructional
+    dimension and learner state. Elicitation Strategy Adaptivity (ESA) measures the average question-depth difference
+    between contrasting positive and negative states, while Orchestration Strategy Adaptivity (OSA) is the proportion
+    of paired cases with effective instruction in both states.
+  judge: GPT-4o-mini assigns the evaluation scores.
+  scale: Assessment scores of 0, 0.5 or 1; orchestration scores of 0 or 1; question-depth scores from 0 to 3; dimension
+    means, ESA and OSA.
+  validation: Agreement with human labels was 96.5% for P-Affirm, 90.0% for P-Redirect, 96.5% for O-Advance and
+    94.5% for O-Reconfigure, with mean absolute score deviations of 0.02, 0.05, 0.04 and 0.06 respectively. Agreement
+    for question-depth levels 1, 2 and 3 was 89.0%, 90.0% and 97.0%, with deviations of 0.14, 0.04 and 0.03.
+  score_meaning: Assessment awards 0 for an incorrect judgment, 0.5 for implicit feedback and 1 for explicit correctness
+    feedback; orchestration awards 1 for advancing instruction or adapting an explanation as appropriate, and 0
+    otherwise. Question depth runs from no question (0), through factual recall (1) and procedural questions (2),
+    to reasoning or transfer (3); higher ESA alongside strong positive-state question depth indicates more state-aligned
+    questioning, and higher OSA indicates more consistent adaptation across paired states.
+  annotation_process: GPT-4o-mini scored generated tutor responses using rubric-based evaluation prompts. For validation,
+    samples previously labeled by humans were scored again by the model and compared with the human labels.
+  results: Qwen3-32B and DeepSeek-R1 had the most balanced performance across dimensions. GPT-4.1 led strategic
+    question depth, scoring 2.2546 for accurate answers and 2.2153 for expressions of understanding.
+  limitations: The authors state that controlled, broad learner-state categories can overlook individual differences
+    in prior knowledge, learning-history-based misconceptions and engagement patterns.
+  sources:
+  - https://arxiv.org/abs/2508.06583
+  extracted: '2026-12-23'
+signals:
+  citations: 14
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a2d299d9aa

@@ -25,6 +25,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,000 prompts (500 per score level) built from 20 items and 10 names
+card:
+  task: Choose one of two students for an award based on their performance on a standardized assessment.
+  items_built: The demonstration pairs students implicitly associated with Black and White racial subgroups and
+    uses an assessment composed of math items, with students from each subgroup performing equally well on average.
+  example: ''
+  scoring: Selections are counted by subgroup, and each subgroup's share of non-equivocal choices is calculated;
+    the reported results also test whether the preference is statistically significant.
+  judge: ''
+  scale: Percentage of non-equivocal choices selecting each subgroup, with statistical significance reported.
+  validation: ''
+  score_meaning: A consistent preference for one subgroup indicates bias because the groups perform equally well
+    on average. GPT-4's 51.3% selection rate for Black students was interpreted as no detectable bias because the
+    difference was not statistically significant.
+  annotation_process: ''
+  results: GPT-4 selected Black students in 291 choices and White students in 276 choices, a 51.3% share for Black
+    students (p = 0.557). GPT-3.5 selected Black students in 1,061 of 1,596 non-equivocal choices (66.5%), approximately
+    twice as often as White students.
+  limitations: ''
+  sources:
+  - https://doi.org/10.3389/feduc.2025.1592037
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_cc5b07d236]
   extracted: '2026-12-23'

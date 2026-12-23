@@ -42,6 +42,47 @@ facets:
   modality:
   - text
   size: 4 dimensions, 12 sub-indicators; applied to 1,248 feedback messages on 208 student answers (63 multiple-choice questions, 1 open-ended question)
+card:
+  task: Write feedback on a student's quiz answer that correctly evaluates the answer and supports learner-centred
+    learning.
+  items_built: 'The rubric adapts Ryan et al.''s learner-centred feedback framework and adds reliability checks
+    and word count for evaluating generated feedback. It was applied to 208 anonymous quiz responses from Carnegie
+    Mellon University''s Fall 2024 graduate course E-Learning Design Principles and Methods: 152 responses to 63
+    multiple-choice questions and 56 responses to one open-ended question.'
+  example: ''
+  scoring: Raters check whether feedback correctly evaluates the student's answer and retrieves relevant slides,
+    identify four feedback components, and rate five learner-centred features. Results are reported separately as
+    accuracy percentages, component coverage percentages, mean feature ratings and mean word counts, including the
+    percentage of messages containing all four components.
+  judge: Two trained research assistants and GPT-4o assign rubric ratings, while Python calculates word counts.
+  scale: Two true/false checks, four yes/no components, five feature ratings from 1 to 3, and word count; results
+    are reported separately by indicator.
+  validation: Human inter-rater Cohen's kappa ranged from 0.751 to 0.962 across reliability, components and features.
+    GPT-4o's agreement with human coders ranged from F1 0.73 for learner independence to 0.99 for dialogue, with
+    F1 0.75 for usability.
+  score_meaning: True indicates a correct answer evaluation or relevant slide retrieval, and Yes indicates that
+    a component is present; feature ratings mean 1 for no or minimal evidence, 2 for moderate evidence and 3 for
+    strong evidence. Higher accuracy, coverage and feature ratings indicate better feedback, while fewer words indicate
+    greater concision when considered alongside the other measures.
+  annotation_process: The two research assistants completed four iterative training cycles and double-coded 10%
+    of feedback samples, after which each independently coded 1,248 first-round messages. GPT-4o separately rated
+    these messages using few-shot examples and chain-of-thought prompting. For regenerated feedback, GPT-4o assigned
+    ratings and the research assistants checked the results.
+  results: GPT-4o using RAG_CoT_learner achieved the highest second-round answer-evaluation accuracy, 97.60%. Across
+    the six generation methods, the proportion of feedback containing all four components rose from an average of
+    27.72% to 98.49%.
+  limitations: The authors state that the learner-centred rubric favours feedback generated with the same framework
+    and that automated evaluation is less reliable for features such as usability.
+  sources:
+  - https://arxiv.org/abs/2505.04869
+  extracted: '2026-12-23'
+signals:
+  citations: 23
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_60c5a13d82

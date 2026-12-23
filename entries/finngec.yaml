@@ -27,6 +27,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 17,854 test instances from about 1,000 snippets (9,981 with errors); 10,668 training and 1,372 validation pairs
+card:
+  task: Correct grammatical errors in a Finnish text snippet with minimal changes, leaving error-free snippets unchanged.
+  items_built: The authors combined observed learner-error variants in cloze-exercise contexts, using about 3,700
+    snippets and 23,000 distinct errors from 890 texts, with the original text providing one reference correction
+    per instance. They split data by snippet, filtered validation and test references that overlapped with training
+    references, and used stratified sampling to obtain 9,981 test instances before adding clean text instances.
+  example: ''
+  scoring: Finnish ERRANT compares the model's edits with the edits needed to reach the reference correction and
+    computes overall and error-type precision, recall and F0.5. The evaluation also reports the proportion of error-free
+    instances that the model changes.
+  judge: Finnish ERRANT assigns the automatic scores using reference corrections.
+  scale: Edit-based precision, recall and F0.5, plus over-correction rate on error-free instances.
+  validation: Manual inspection found that 51% to 85% of corrections flagged as false positives were valid, including
+    85% for GPT-5.4 and 65% for FinT5.
+  score_meaning: Higher precision means more proposed edits match the reference, higher recall means more reference
+    edits are recovered, and F0.5 weights precision more heavily than recall. Lower over-correction rates mean fewer
+    error-free instances are changed.
+  annotation_process: Outputs and references are compared automatically after Unicode, quotation-mark and whitespace
+    normalization. For a separate manual check, one Finnish expert judged 100 false-positive instances across four
+    models at sentence level as Correct, meaning a valid correction penalized by ERRANT, or Wrong, meaning an incorrect
+    correction.
+  results: ''
+  limitations: The authors identify a small learner dataset from one platform, single-reference corrections, underrepresented
+    insertion, deletion and punctuation errors, reliance on Finnish ERRANT for automatic evaluation, and coverage
+    limited to zero-shot prompting and selected model approaches.
+  sources:
+  - https://aclanthology.org/2026.bea-1.33/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_295bc36ad6]
   extracted: 2026-12-23

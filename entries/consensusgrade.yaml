@@ -25,6 +25,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: demonstrated on 1,000 answers (100 students, 10 questions, 4 graders)
+card:
+  task: Assign a score to each open-ended student answer for comparison with the range of scores assigned by four
+    human evaluators.
+  items_built: The framework was demonstrated on 1,000 open-ended answers from 100 students across 10 questions,
+    each graded by four evaluators. It compared six previously generated and aligned automated grading configurations
+    from GradeAgentOps.
+  example: ''
+  scoring: Automated scores are compared with a four-rater human scoring envelope rather than a single reference
+    score, and the proportion inside that envelope is reported alongside a chance-adjusted score. A central-trimmed
+    envelope is also used.
+  judge: Four human evaluators provide the reference scores.
+  scale: Inside-envelope percentage, chance-adjusted inside score and central-trimmed inside-envelope percentage.
+  validation: Human inter-rater agreement was ICC(A,1) = 0.712; exact agreement among all four raters occurred in
+    2.2% of records, and broad score dispersion occurred in 59.0%.
+  score_meaning: The inside-envelope rate is the share of automated scores that fall within the human scoring envelope.
+    It should not be read as a stand-alone measure of grading accuracy.
+  annotation_process: Four evaluators graded each student answer. The automated score sets used Llama 3.3 70B Instruct
+    as the primary grader and Qwen 2.5 14B Instruct for semantic repair.
+  results: FULL achieved 68.5% inside-envelope positioning and a chance-adjusted score of 0.454; its central-trimmed
+    rate was 34.3%, with configuration ordering preserved. All six automated configurations showed negative bias
+    relative to the human median.
+  limitations: ''
+  sources:
+  - https://doi.org/10.3390/asi9090174
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f22af9fbd8]
   extracted: '2026-12-23'

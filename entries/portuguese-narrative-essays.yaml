@@ -31,6 +31,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,235 essays (740 train, 125 validation, 370 test)
+card:
+  task: Assign a Brazilian Portuguese student narrative essay a score from 1 to 5 for formal register, thematic
+    coherence, narrative rhetorical structure and textual cohesion.
+  items_built: Students in Brazil's public education system continued fictional stories using prompts their teachers
+    used in classroom activities; the dataset article identifies them as 5th-grade students aged 10-14. Teachers
+    photographed the handwritten essays, which were transcribed and anonymized, and the 1,235 essays were split
+    into 740 training, 125 validation and 370 test items.
+  example: '"Chovia muito naquele dia, com trovões muito altos, vindos do céu. E depois que a chuva passou encontrei
+    no quintal da minha cada uma pedra muito gigante brilhante não acreditei no que estava vendo..."'
+  scoring: Predicted competency scores are compared with the final human-assigned grades using Cohen's kappa and
+    weighted F1-score in the PROPOR 2024 competition.
+  judge: The reference grades come from linguistically trained teachers experienced in assessing narrative essays.
+  scale: Integer scores from 1 to 5 for each of four competencies; Cohen's kappa and weighted F1-score against human
+    grades.
+  validation: Average Cohen's kappa across the four competencies was 0.2475 between the two initial raters, 0.5405
+    between the first and third raters, and 0.5650 between the second and third raters; most initial disagreements
+    were between adjacent levels.
+  score_meaning: Level I means complete lack of mastery and Level V means full mastery, with competency-specific
+    criteria covering language errors, development of the prompt, narrative elements and connections within the
+    text. Higher agreement metrics indicate closer reproduction of the human grades.
+  annotation_process: Two evaluators independently scored every essay on all four competencies over twelve weeks
+    using a predefined rubric adopted by Brazil's Center for Public Policy and Evaluation of Education. A third,
+    more experienced evaluator resolved disagreements.
+  results: ''
+  limitations: The authors identify the dataset as relatively small for deep neural networks and note that the time
+    and effort required for manual annotation make expansion difficult.
+  sources:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12008585/
+  - https://huggingface.co/datasets/MTEB-BR/narrative-essays
+  - https://aclanthology.org/2024.propor-2.1/
+  - https://www.kaggle.com/datasets/aibox-lab/portuguese-narrative-essays
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: 1054
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c22630575b]
   extracted: '2026-12-23'

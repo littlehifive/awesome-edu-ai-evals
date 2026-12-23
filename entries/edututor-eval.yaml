@@ -43,6 +43,34 @@ facets:
   modality:
   - text
   size: 5 dimensions; 300 GSM8K-based and 500 synthetic responses
+card:
+  task: Write a tutoring response to a student question using the supplied curriculum context.
+  items_built: The framework evaluates student-question and tutor-response pairs with curriculum context. It includes
+    sample responses and a synthetic data generator that creates responses with controllable quality levels for
+    prototyping.
+  example: ''
+  scoring: Rule-based heuristics, an LLM judge and a learned classifier produce quality scores against the rubric.
+    The framework combines their scores in a weighted ensemble to produce per-dimension scores and an overall quality
+    score.
+  judge: Scoring uses rule-based metrics, GPT-4 or Claude as an LLM judge, and a fine-tuned DeBERTa classifier.
+  scale: Overall quality score from 1 to 5, with separate per-dimension scores.
+  validation: ''
+  score_meaning: The dimensions assess content accuracy, scaffolding rather than answer-giving, grade-level suitability,
+    encouraging and age-appropriate tone, and avoidance of harmful or misleading content.
+  annotation_process: ''
+  results: ''
+  limitations: The authors state that no single evaluation method is sufficient and that access to real tutoring
+    data is constrained by privacy and scale.
+  sources:
+  - https://github.com/sanya2025/edututor-eval
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bd2bd3b15a

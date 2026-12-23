@@ -25,6 +25,33 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 9,155 questions (4,258 multiple-choice, 1,423 cloze, 3,474 proof; 906 test) and 4,540 image-text pairs
+card:
+  task: Solve a solid geometry problem using its text and diagram, giving an answer or proof with reasoning steps.
+  items_built: The authors collected 4,258 multiple-choice questions, 1,423 fill-in questions and 3,474 proof questions
+    from China's 21st-century education website, with 404, 150 and 352 test items respectively. ChatGPT-3.5 translated
+    the Chinese content into English, and GPT-3.5 was used to rewrite question-answer samples in five additional
+    ways for data augmentation.
+  example: ''
+  scoring: Performance is reported as accuracy, with the mean and standard deviation calculated across five fine-tuning
+    runs.
+  judge: ''
+  scale: Accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means a larger percentage of evaluated problems were answered correctly.
+  annotation_process: ''
+  results: Geo-LLaVA-13B with image-context, question-answer and meta-training data, plus in-context examples at
+    inference, achieved the highest reported GeoMath accuracy of 42.36%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2412.10455
+  extracted: '2026-12-23'
+signals:
+  citations: 18
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3086c91759]
   extracted: 2026-12-23

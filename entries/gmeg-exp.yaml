@@ -24,6 +24,46 @@ facets:
   rated_responses: true
   modality: [text]
   size: 3,699 sentences with human and LLM explanations
+card:
+  task: Explain why each grammatical or fluency revision was made in a sentence, given its original, revised and
+    change-aligned versions.
+  items_built: Sentences and existing corrections came from GMEG, covering Yahoo! Answers posts, Wikipedia articles
+    and First Certificate in English essays, and were aligned to mark the changes. Eleven professional annotators
+    with linguistic training wrote explanations; two selected annotators checked 304 explanations and accepted 200
+    (65.8%).
+  example: '"In 1994, Rose fired guitarist Gilby Clarke and hired an old friend of his {,=>} named Paul Tobias."'
+  scoring: Human evaluators compared model and human explanations side by side for Overall preference, Coverage,
+    Informativeness and Correctness. Preferences were coded as -1 for Human, 0 for No Preference and 1 for LLM,
+    averaged across annotators for each item, and reported as category means; item-level Overall averages at or
+    below -0.5 were classified as Human, at or above 0.5 as LLM, and otherwise as No Preference.
+  judge: Thirteen annotators with a mixture of annotation and copy-editing experience judged the explanations.
+  scale: Three-way preference judgments on four dimensions; numerical preference means from -1 to 1.
+  validation: Krippendorff's alpha was 0.41 for Overall preference and 0.27 for Correctness.
+  score_meaning: Coverage measures whether all revisions are addressed, Informativeness measures whether the explanation
+    helps readers understand what changed and why, and Correctness measures whether it gives accurate information
+    and valid reasons. Negative means favor human explanations, positive means favor model explanations, and zero
+    indicates no net preference.
+  annotation_process: Evaluators saw the aligned sentence and two explanations in random order with their sources
+    hidden, and could flag items as not annotatable. Each item required two judgments, with a third requested when
+    the first two disagreed on Overall preference, but not for disagreements on the other dimensions. The study
+    collected 8,271 judgments, including 48 marked not annotatable.
+  results: Across 3,398 items evaluated side by side, GPT-3.5 received mean preferences of -0.18 Overall, 0.01 for
+    Coverage, -0.12 for Informativeness and -0.22 for Correctness. Human explanations were preferred Overall and
+    for Informativeness and Correctness, with no significant preference for Coverage.
+  limitations: The authors note that results may change with longer passages or better prompts, that evaluation
+    covered whole explanations rather than individual statements, and that human and model annotations can contain
+    biases.
+  sources:
+  - https://aclanthology.org/2024.lrec-main.688/
+  - https://github.com/grammarly/gmeg-exp
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4268b51074]
   extracted: 2026-12-23

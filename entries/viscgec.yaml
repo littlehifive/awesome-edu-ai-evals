@@ -41,6 +41,42 @@ facets:
   - image
   - text
   size: 2,451 sentence images (1,960 train, 245 dev, 246 test) from 581 handwritten essays
+card:
+  task: Read an image of a handwritten Chinese sentence by a foreign-language learner and produce a grammatically
+    corrected sentence.
+  items_built: Researchers collected 885 handwritten essay images from 303 learners from 39 countries and retained
+    581 after filtering image and writing quality, then segmented them into 2,451 sentence images. The split contains
+    1,960 training, 245 development and 246 test images.
+  example: 而且好多家店X都有它门的直播。
+  scoring: ChERRANT compares character-level edits in model corrections with reference edits and calculates precision,
+    recall and F0.5; results also include sentence-level detection and correction scores. Character recognition
+    is evaluated separately using Character Accuracy, Character Error Rate and F1.
+  judge: ChERRANT automatically scores corrections against expert-reviewed reference corrections.
+  scale: Character-level and sentence-level precision, recall and F0.5, reported as percentages; recognition CA,
+    CER and F1.
+  validation: Annotation agreement with senior experts was 89.83%.
+  score_meaning: Higher F0.5 means better agreement with reference edits, with precision weighted more heavily than
+    recall. Higher recognition accuracy and F1 are better, while lower Character Error Rate is better.
+  annotation_process: Eighteen Chinese undergraduates majoring in Chinese language or international Chinese education,
+    with Chinese teaching experience, received intensive training and annotated errors and corrections; three senior
+    teachers reviewed their work. Annotators also marked character bounding boxes, manually checked OCR transcriptions
+    and represented invented characters with "X". Senior experts reviewed annotated images and sampled batches,
+    with batches exceeding 20% disagreement reassigned to a new annotator until consensus.
+  results: The best approach combined OCR recognition with fine-tuned Qwen; the abstract reports an F0.5 of 28.9%,
+    while the introduction gives 28.59%.
+  limitations: The authors state that sentence-level cropping loses long-range context, while limited training data
+    and complex learner handwriting constrain recognition performance.
+  sources:
+  - https://aclanthology.org/2025.naacl-long.261/
+  - https://github.com/xiaoAugenstern/VisCGEC
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_acbf9a534e

@@ -38,6 +38,38 @@ facets:
   modality:
   - text
   size: 24 questions, 1,885 graded responses
+card:
+  task: Assign a letter grade to a student's open-ended software-engineering answer using the question and its reference
+    answer.
+  items_built: The dataset contains 1,885 responses collected from 110 university students answering 24 questions
+    in a software-engineering course, with particular emphasis on Scrum. Reference answers were based on course
+    materials.
+  example: Explain the term sprint.
+  scoring: Model grades are compared with grades from two human experts using precision, recall, F1-score, false
+    positive and false negative rates, and agreement measures including Fleiss' Kappa and Krippendorff's Alpha.
+  judge: Two human expert graders provide the reference grades.
+  scale: Letter grades; classification performance and inter-rater agreement.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Two human evaluators each assigned a grade to every student response, and both grades are
+    retained in the dataset.
+  results: GPTo1 achieved the highest agreement with human evaluations among eleven models, described as almost
+    perfect agreement, with low false positive and false negative rates. Claude3 and PaLM2 showed substantial agreement
+    but struggled to identify failing grades.
+  limitations: The authors identify limitations in reference-based grading because semantically correct responses
+    can contradict reference answers, difficulties for embedding models in capturing context and semantic nuances,
+    and scalability concerns arising from the cost of high-performing proprietary models.
+  sources:
+  - https://github.com/J-Pecuchova/genai-automated-grading
+  - https://doi.org/10.1007/s40593-025-00517-2
+  extracted: '2026-12-23'
+signals:
+  citations: 55
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_26081eea12

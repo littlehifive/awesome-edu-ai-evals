@@ -26,6 +26,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3,162 questions (572 conceptual, 2,590 problem solving) plus 2,700 contextualized variants
+card:
+  task: Answer each physics question with an explanation and supporting reasoning, selecting an option for multiple-choice
+    items and producing an answer for open-ended items.
+  items_built: The authors extracted end-of-chapter exercises, converted equation images to LaTeX with OCR, cleaned
+    inconsistencies, made parallel plain-text versions and annotated questions using Bloom's cognitive and knowledge
+    dimensions. Cultural adaptations preserved the physics principles while using regional details generated and
+    verified with search-enabled Google Gemini models.
+  example: ''
+  scoring: The grader compares multiple-choice answers and reasoning with the ground truth, and assesses open-ended
+    responses for the required physics concepts while allowing valid alternative approaches. Results include percentages
+    for correct answers, fully correct reasoning and correct calculations, plus weighted reasoning accuracy using
+    2 points for fully correct reasoning, 1 for partially correct reasoning and 0 for incorrect reasoning.
+  judge: Google's Gemini 2.5 Flash assigns the scores.
+  scale: 'Answer: correct or incorrect; reasoning: fully correct, partially correct or incorrect; calculations:
+    not required, correct or incorrect; aggregate accuracy percentages and weighted reasoning accuracy.'
+  validation: The authors manually reviewed approximately 185 randomly selected questions across question formats,
+    physics topics and all tested models to check automated evaluations.
+  score_meaning: Fully correct reasoning demonstrates complete understanding of the physics, partially correct reasoning
+    contains some correct reasoning, and incorrect reasoning contains fundamental misunderstandings. Higher accuracy
+    percentages mean more responses meet the relevant criterion, while weighted reasoning gives partial credit.
+  annotation_process: Three grading prompts handled structured multiple-choice responses, unstructured multiple-choice
+    responses and open-ended responses. For unstructured multiple-choice responses, the grader first extracted the
+    selected option and reasoning before assessing them.
+  results: Qwen 3 1.7B led the reported 1,306-question original-dataset evaluation with 84.68% answer accuracy,
+    but only 38.25% of its responses had fully correct reasoning.
+  limitations: The authors identify potential LLM evaluator bias and reduced nuance compared with expert review,
+    along with incomplete global cultural coverage and country-level adaptations that can miss local nuances.
+  sources:
+  - https://arxiv.org/abs/2505.20707
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1cd4ef33cf]
   extracted: 2026-12-23

@@ -25,6 +25,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 metrics; applied to 283 student solutions to 119 problems (not released)
+card:
+  task: Assess a student's circuit-analysis solution against an official solution and final-answer summary for completeness,
+    method, final-answer correctness, arithmetic errors and units.
+  items_built: The dataset pairs 283 real student solutions from Georgia Tech's Fall 2021 undergraduate circuit-analysis
+    course with official textbook solutions. Handwritten solutions were converted to LaTeX using Mathpix, manually
+    proofread and corrected, and supplemented with final-answer summaries; circuit diagrams and problem statements
+    were excluded.
+  example: '"Is the student''s solution complete? In other words, does the student''s solution answer the question?"'
+  scoring: A human rater classifies each model assessment on each metric by its accuracy against the student's solution
+    and official reference solution. Results are reported as percentages of correct assessments by metric and topic,
+    with partially correct assessments counted as incorrect.
+  judge: Liangliang Chen, the first author and a teaching assistant for the course, assigns the scores.
+  scale: Correct, partially correct or incorrect per metric; percentage correct by metric and topic.
+  validation: ''
+  score_meaning: Partially correct means that an assessment contains both accurate and erroneous statements. A higher
+    percentage means that more assessments were fully correct on the metric being evaluated.
+  annotation_process: One rater manually reviewed the free-form model responses in PDF form. He used his subject
+    expertise and the feedback he had previously given on the student solutions as a teaching assistant.
+  results: GPT-4o and Llama 3 70B outperformed GPT-3.5 Turbo across all five metrics, with different strengths across
+    evaluation aspects.
+  limitations: The authors identify unreliable image recognition, difficulty detecting arithmetic errors without
+    an official solution, and inconsistent handling of rounding and equivalent expressions as limitations of the
+    tested models.
+  sources:
+  - https://arxiv.org/abs/2506.06390
+  extracted: '2026-12-23'
+signals:
+  citations: 22
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6b891142df]
   extracted: '2026-12-23'

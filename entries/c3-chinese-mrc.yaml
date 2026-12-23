@@ -26,6 +26,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 19,577 questions on 13,369 documents (60/20/20 train/dev/test)
+card:
+  task: Select the one correct answer from the options for a question about a supplied Chinese dialogue or mixed-genre
+    text.
+  items_built: The authors collected expert-designed problems from freely accessible real and practice HSK and MHK
+    examinations. They removed duplicates and randomly split problems into 60% training, 20% development and 20%
+    test, keeping each document and its questions together.
+  example: 沈从文没拿教材，是因为他觉得： A. 讲课内容不多 B. 自己准备得很充分 C. 这样可以减轻压力 D. 教材会限制自己的发挥
+  scoring: The selected option is compared with the question's correct answer, and accuracy is the percentage of
+    questions answered correctly.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; overall accuracy as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; 100% means every selected option matches
+    the answer key.
+  annotation_process: Predictions are checked automatically against the correct answer stored with each question.
+  results: BERT-wwm-ext was the best-performing baseline at 68.5% accuracy, compared with 96.0% for human readers.
+  limitations: The authors state that the relatively short documents make C³ unsuitable for evaluating comprehension
+    of lengthy texts.
+  sources:
+  - https://arxiv.org/abs/1904.09679
+  - https://github.com/nlpdata/c3
+  - https://dataset.org/c3/
+  extracted: '2026-12-23'
+signals:
+  citations: 171
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 174
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6371b8b614]
   extracted: 2026-12-23

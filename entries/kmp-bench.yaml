@@ -28,6 +28,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: "about 4,600 tutoring dialogues (KMP-Dialogue) and tasks from 6,000 seed problems (KMP-Skills)"
+card:
+  task: Generate the next tutor response under specified teaching principles, answer connected math questions, identify
+    and correct solution errors, or generate follow-up and similar problems with solutions.
+  items_built: Seed problems came from nine mathematics datasets covering 11 domains, with model-ensemble correctness
+    checks and standardized solutions; 6,000 problems retained all four generated component types. Gemini-2.0-Flash
+    primarily generated the components using human-written examples, and human reviewers checked dialogue plans
+    for invented material and illogical teaching sequences, removing 451 plans before dialogue expansion.
+  example: ''
+  scoring: For dialogue responses, the evaluator compares the output with the original tutor turn, assigns Win,
+    Tie or Lose on applicable criteria and overall, and computes composite accuracy by averaging the general-criteria
+    win rate with the mean of six principle-level win rates. Skills scores comprise per-turn solution accuracy,
+    error-identification F1, correction accuracy, MR-Score combining correction, first-error location and error-reason
+    validity, and the average proportion of Pass judgments for generated problems.
+  judge: Gemini-2.0-Flash is the LLM evaluator.
+  scale: 'Dialogue: Win, Tie or Lose, aggregated as percentage win rates; skills: solution and correction accuracy,
+    F1, MR-Score, and percentage Pass.'
+  validation: 'On 300 randomly selected dialogue instances, the evaluator agreed with human expert judgments on
+    89.8% of criteria: 89.7% for LearnLM-2.0-Flash responses, 87.1% for Claude-3.7-Sonnet and 92.5% for DeepSeek-V3.'
+  score_meaning: Dialogue scores measure how often a response beats the reference, so a higher score indicates more
+    frequent wins rather than absolute teaching proficiency. Problem-generation scores measure the share of dimensions
+    passed under strict fail-by-default grading of problem construction, solution correctness, solution quality
+    and, for similar problems, similarity appropriateness.
+  annotation_process: Dialogue grading uses four general criteria plus three criteria for each applicable teaching
+    principle, adapted to the dialogue context. For evaluator validation, human experts annotated responses from
+    three models to establish reference judgments.
+  results: DeepSeek-V3 achieved the highest KMP-Dialogue composite Overall Accuracy at 73.1%, followed by Claude-3.7-Sonnet
+    at 72.5%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2603.02775
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_244ec30ae8]
   extracted: 2026-12-23

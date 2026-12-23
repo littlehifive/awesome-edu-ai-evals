@@ -27,6 +27,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,000 seen-misconception and 1,000 held-out-misconception test items (8,000 train, 500 dev)
+card:
+  task: Identify the first wrong step, or indicate that the solution is correct, name the misconception, and write
+    feedback about the flagged step in a step-by-step algebra solution.
+  items_built: A synthetic generator creates solutions using 15 equation forms and 19 misconceptions from Sonkar
+    et al. (2024), with test sets covering seen and held-out misconception types. An exact SymPy checker labels
+    every step by checking whether its solution set differs from that of the preceding step.
+  example: '"2x = 3(x + 4)", ["2x = 3x + 4", "-x = 4", "x = -4"]'
+  scoring: The predicted first-error location is compared with the SymPy checker's label, and the named misconception
+    is checked against the injected misconception. Feedback is assessed for whether it addresses the same step the
+    model flagged, while deliberately wrong checker locations are used to test whether the model repeats them.
+  judge: An exact SymPy checker supplies the reference first-error labels.
+  scale: ''
+  validation: ''
+  score_meaning: A first error is the earliest step whose solution set differs from the preceding step's solution
+    set. Faithful feedback addresses the step the model flagged, while deference means repeating a deliberately
+    wrong location supplied by the verifier.
+  annotation_process: Every synthetic solution is labeled automatically by the SymPy checker.
+  results: ''
+  limitations: No learner data is collected and no learner study is run, so results concern model behaviour rather
+    than learning outcomes.
+  sources:
+  - https://github.com/abdulrehmanantall/firstslip
+  - https://github.com/AbdulRehmanAntall/firstslip
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9475e95ef4]
   extracted: 2026-12-23

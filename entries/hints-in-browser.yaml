@@ -44,6 +44,45 @@ facets:
   modality:
   - text
   size: 'released evaluation programs: 21 KarelAlgo and 25 IntroPyNUS buggy programs (the paper also uses 25 BasicAlgo programs, not included in the repository)'
+card:
+  task: Given a programming task and a learner's buggy Python program, generate a concise next-step hint without
+    revealing the solution, or repair the program while making minimal changes.
+  items_built: BasicAlgo contains 25 evaluation programs based on bugs in real submissions to geeksforgeeks.org,
+    and IntroPyNUS contains 25 diverse buggy submissions selected from an introductory Python course with 361 students
+    at the National University of Singapore. The authors designed 21 KarelAlgo programs across seven tasks to cover
+    environment-specific and typical programming bugs, plus nine programs across three additional tasks for testing
+    generalization.
+  example: '"Write a function that takes in a list lst and returns a new list with all repeated occurrences of any
+    element removed. Relative order of the elements should be preserved. Example: remove_extras([5, 2, 1, 2, 3])
+    → [5, 2, 1, 3]."'
+  scoring: Human evaluators rate hints on four binary attributes, with HGood% reporting the percentage of examples
+    assigned HGood = 1. Repairs are checked automatically using task test suites and token-edit distance; RPass%
+    reports the percentage assigned RPass = 1, averaged over three independent runs with standard errors, while
+    hint results use the first run and also aggregate across domains.
+  judge: Human evaluators score hints; task test suites and token-edit calculations score repairs.
+  scale: Four binary hint attributes and HGood%; repair pass percentage RPass% and token-edit distance.
+  validation: One author and one external researcher independently rated 90 generated feedback instances, obtaining
+    Cohen's kappa of 0.644.
+  score_meaning: HCorrect measures correctness, HInformative measures usefulness for resolving bugs, HConceal measures
+    whether the hint leaves the learner to reason through the fixes, and HComprehensible measures ease of understanding.
+    Higher RPass% means more repairs pass the test suite, while lower token-edit distance means fewer changes to
+    the learner's program.
+  annotation_process: Following the independent reliability ratings, each generated feedback instance received one
+    human annotation in the final evaluation. Repair correctness and edit counts were computed automatically.
+  results: ''
+  limitations: The authors limited experiments to Llama-3-8B and Phi-3-3.8B with WebLLM for programming feedback,
+    noted stringent hardware requirements, and left systematic energy-use evaluation for future work.
+  sources:
+  - https://arxiv.org/abs/2406.05053
+  - https://github.com/machine-teaching-group/neurips2024-hints-in-browser-finetuning
+  extracted: '2026-12-23'
+signals:
+  citations: 25
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_45cc2d2402

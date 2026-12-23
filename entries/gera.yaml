@@ -25,6 +25,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6,681 sentences (4,592 train, 775 dev, 1,314 test) from 456 essays
+card:
+  task: Correct grammatical errors in each Russian sentence.
+  items_built: The corpus was split into 4,592 training sentences, 775 validation sentences and 1,314 test sentences,
+    with similar distributions of essay topics and error types across splits. In the test split, 48.48% of sentences
+    contain errors.
+  example: ''
+  scoring: Model corrections are evaluated against the annotated edits using F0.5.
+  judge: The reference corrections were annotated by university students with linguistic backgrounds.
+  scale: F0.5-score, reported as a percentage.
+  validation: ''
+  score_meaning: Higher F0.5 indicates better correction performance.
+  annotation_process: Annotators recorded each edit's span, error type, correction, optional or required status,
+    remarks and annotator ID in M2 format. Sentences without mistakes received a single annotation with the span
+    "-1 -1" and error type "noop".
+  results: Fine-tuned YandexGPT performed best, with an F0.5-score of about 73%. Among smaller models, the ranker-generator
+    pipeline scored highest at 71%.
+  limitations: ''
+  sources:
+  - https://github.com/ReginaNasyrova/GERA
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

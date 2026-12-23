@@ -1,5 +1,5 @@
 // Entry page: a model-card-like page for one benchmark or framework. Every entry has the same
-// sections in the same order (what it tests, what's in it, how answers are scored, access,
+// sections in the same order (what it tests, what's in it, how it's scored, access,
 // who built it, related entries, sources), and each fact appears once. The rail holds the
 // table of contents. The `card` block written by scripts/build_cards.py supplies the prose
 // facts (task, how the items were made, scoring procedure, judge, scale, validation, results,
@@ -7,7 +7,7 @@
 
 import { domainsText } from "../cards.js";
 import { D, constructName, countryName, domainOf, languageName, loadDetails, realCountries } from "../data.js";
-import { LABELS, help, lab, originTag } from "../labels.js";
+import { LABELS, greyTag, help, lab, levelsText, originTag } from "../labels.js";
 import { bindToc, compareBtn, docPage, facts, tag } from "../ui.js";
 import { $, REPO, catalogHref, esc, fmt, join, lower, setTitle } from "../util.js";
 
@@ -30,6 +30,7 @@ function linkRow(e) {
   if (L.dataset) out.push(["Dataset", L.dataset, "ph-database"]);
   (L.huggingface || []).forEach((h) => out.push([`Dataset (Hugging Face${(L.huggingface || []).length > 1 ? `: ${h}` : ""})`, hfUrl(h), "ph-database"]));
   if (L.code) out.push(["Code", L.code, "ph-code"]);
+  if (L.report && !out.some(([, u]) => u === L.report)) out.push(["Report", L.report, "ph-article"]);
   if (L.website) out.push(["Website", L.website, "ph-globe"]);
   return out.map(([t, u, i]) => `<a href="${esc(u)}" target="_blank" rel="noopener"><i class="ph ${i}" aria-hidden="true"></i>${esc(t)}</a>`).join("");
 }
@@ -116,11 +117,13 @@ function judgedSection(e, det) {
   const mcq = e.methods.length === 1 && e.methods[0] === "mcq_exact_match";
   let metrics;
   if (!terms.length) {
-    metrics = `<p class="terms-intro">${e.read_full_text ? "None were extracted: the source reports one score without naming the qualities it judges." : "None were extracted because the full text wasn't read."}</p>`;
+    metrics = `<p class="terms-intro">${!D.meta.counts.terms ? "Scoring terms haven't been extracted for the catalog yet."
+      : e.read_full_text ? "None were extracted: the source reports one score without naming the qualities it judges." : "None were extracted because the full text wasn't read."}</p>`;
   } else {
     const cons = new Set(terms.flatMap((t) => t.constructs.map((m) => m.construct)));
     const verbatim = terms.some((t) => t.definition_verbatim !== false && hasDefinition(t));
-    metrics = `<p class="terms-intro">${terms.length} ${terms.length === 1 ? "term" : "terms"} from the source, matched to ${cons.size} of the catalog's ${help("construct", "constructs")}.${verbatim ? " Definitions in quotation marks are the source's own words; the rest are paraphrased." : ""}</p>
+    const matched = D.constructs.size ? `, matched to ${cons.size} of the catalog's ${help("construct", "constructs")}` : "";
+    metrics = `<p class="terms-intro">${terms.length} ${terms.length === 1 ? "term" : "terms"} from the source${matched}.${verbatim ? " Definitions in quotation marks are the source's own words; the rest are paraphrased." : ""}</p>
       ${termsTable(terms)}`;
   }
   const rubrics = facts([
@@ -134,6 +137,7 @@ function judgedSection(e, det) {
     ["Process", said(c.annotation_process, mcq ? "Automatic comparison with the answer key; no human or model rater." : NS)],
     ["Checked against people", said(c.validation, `<span class="none">Not reported</span>`)],
     ["Raters based in", e.rater_countries.length ? join(names(e.rater_countries)) : ""],
+    [help("rated", "Rated responses"), e.rated ? "Released: the data includes people's ratings of tutor or model responses, so you can check an automatic judge against them." : "Not released"],
   ]);
   return `<p class="terms-intro">Metrics are what is measured, rubrics are how a measurement becomes a score, and annotators are who or what does the scoring.</p>
     <h3 id="judged-terms">Metrics</h3>${metrics}
@@ -157,17 +161,19 @@ function familyRows(e) {
   return html;
 }
 
-// Entries that judge the same constructs for the same people and health areas.
+// Entries that judge the same constructs for the same people, subjects and education levels.
 function similar(e, n = 5) {
-  const A = new Set(e.constructs), U = new Set(e.users.filter((u) => u !== "unspecified")), H = new Set(e.health_areas);
+  const known = (xs) => xs.filter((x) => x !== "unspecified");
+  const A = new Set(e.constructs), U = new Set(known(e.users)), H = new Set(known(e.subjects)), V = new Set(known(e.levels));
   const fam = new Set([...(D.families[e.id] || []), ...e.adapted_from]);
   const jac = (a, arr) => { const b = new Set(arr); if (!a.size || !b.size) return 0; let i = 0; b.forEach((x) => { if (a.has(x)) i += 1; }); return i / (a.size + b.size - i); };
   return D.entries.filter((x) => x.id !== e.id && !fam.has(x.id)).map((x) => {
     const shared = x.constructs.filter((c) => A.has(c)).length;
-    const score = jac(A, x.constructs) * 10 + jac(H, x.health_areas) * 3 + jac(U, x.users) * 2 + (x.origin === e.origin && !["unstated", "global"].includes(e.origin) ? 1 : 0);
+    const score = jac(A, x.constructs) * 10 + jac(H, x.subjects) * 3 + jac(V, x.levels) * 2 + jac(U, x.users) * 2 + (x.origin === e.origin && !["unstated", "global"].includes(e.origin) ? 1 : 0);
     const why = [];
     if (shared) why.push(`${shared} shared ${shared === 1 ? "construct" : "constructs"}`);
-    if (jac(H, x.health_areas) > 0) why.push("same health area");
+    if (jac(H, x.subjects) > 0) why.push("same subject");
+    if (jac(V, x.levels) > 0) why.push("same education level");
     if (jac(U, x.users) > 0) why.push("same users");
     if (x.origin === e.origin && !["unstated", "global"].includes(e.origin)) why.push("same origin");
     return { x, score, why };
@@ -179,11 +185,12 @@ function relatedSection(e) {
   const sim = similar(e);
   const seeAlso = [];
   e.users.filter((u) => u !== "unspecified").slice(0, 2).forEach((u) => seeAlso.push([`Entries for ${lower(lab("users", u))}`, catalogHref({ users: u }, { from: "entry", back: `#/e/${e.id}` })]));
-  e.health_areas.slice(0, 2).forEach((h) => seeAlso.push([`${lab("health_areas", h)} entries`, catalogHref({ health_areas: h }, { from: "entry", back: `#/e/${e.id}` })]));
-  realCountries(e).slice(0, 2).forEach((c) => seeAlso.push([`Entries with questions from ${countryName(c)}`, catalogHref({ countries: c }, { from: "entry", back: `#/e/${e.id}` })]));
+  e.subjects.filter((h) => !["unspecified", "any_subject", "multi_subject"].includes(h)).slice(0, 2).forEach((h) => seeAlso.push([`${lab("subjects", h)} entries`, catalogHref({ subjects: h }, { from: "entry", back: `#/e/${e.id}` })]));
+  e.levels.filter((l) => l !== "unspecified").slice(0, 2).forEach((l) => seeAlso.push([`${lab("levels", l)} entries`, catalogHref({ levels: l }, { from: "entry", back: `#/e/${e.id}` })]));
+  realCountries(e).slice(0, 2).forEach((c) => seeAlso.push([`Entries with items from ${countryName(c)}`, catalogHref({ countries: c }, { from: "entry", back: `#/e/${e.id}` })]));
   if (!fam && !sim.length && !seeAlso.length) return "";
   return `${fam}
-    ${sim.length ? `<h3 ${fam ? "" : 'style="margin-top:0"'}>Similar entries</h3><p class="note">Matched on shared constructs, health areas and users.</p>
+    ${sim.length ? `<h3 ${fam ? "" : 'style="margin-top:0"'}>Similar entries</h3><p class="note">Matched on shared constructs, subjects, education levels and users.</p>
       <ul class="sim">${sim.map(({ x, why }) => `<li><a href="#/e/${x.id}">${esc(x.name)}</a><span class="yr num">${x.year}</span>${originTag(x)}<a class="cmp" href="#/compare?ids=${e.id},${x.id}">Compare the two</a><span class="why">${esc(why.join(", "))}</span></li>`).join("")}</ul>` : ""}
     ${seeAlso.length ? `<h3>In the catalog</h3><div class="seealso">${seeAlso.map(([t, h]) => `<a class="btn small quiet" href="${h}">${esc(t)}</a>`).join("")}</div>` : ""}`;
 }
@@ -193,15 +200,17 @@ function sourcesSection(e, det) {
   const L = e.links || {};
   const ids = [L.doi && `<span class="ids">DOI ${esc(L.doi)}</span>`, L.arxiv && `<span class="ids">arXiv ${esc(L.arxiv)}</span>`, L.pmcid && `<span class="ids">${esc(L.pmcid)}</span>`].filter(Boolean).join("");
   const paper = L.paper || (L.doi && `https://doi.org/${L.doi}`) || (L.arxiv && `https://arxiv.org/abs/${L.arxiv}`) || (L.pmcid && `https://pmc.ncbi.nlm.nih.gov/articles/${L.pmcid}/`);
-  const seen = new Set([paper, ...(L.huggingface || []).map(hfUrl), L.dataset, L.code, L.website].filter(Boolean));
+  const seen = new Set([paper, ...(L.huggingface || []).map(hfUrl), L.dataset, L.code, L.report, L.website].filter(Boolean));
   const termSources = (det.sources || []).filter((u) => !seen.has(u));
   const cardSources = ((det.card || {}).sources || []).filter((u) => !seen.has(u) && !termSources.includes(u));
   const rows = [
     ["Paper", paper ? link(paper) + ids : ""],
     ["Dataset card", [...(L.huggingface || []).map((h) => link(hfUrl(h))), L.dataset && link(L.dataset)].filter(Boolean).join("<br>")],
     ["Code", L.code ? link(L.code) : ""],
+    ["Report", L.report && ![L.dataset, L.code, ...(L.huggingface || []).map(hfUrl)].includes(L.report) ? link(L.report) : ""],
     ["Website", L.website ? link(L.website) : ""],
     ["Also read", [...termSources, ...cardSources].map((u) => link(u)).join("<br>")],
+    ["Found through", esc(join((e.found_via || []).map((t) => lab("found_via", t))))],
     ["Catalog files", `${link(`${REPO}/blob/main/entries/${e.id}.yaml`, `entries/${e.id}.yaml`)}${det.terms.length ? `, ${link(`${REPO}/blob/main/terms/${e.id}.yaml`, `terms/${e.id}.yaml`)}` : ""}`],
     ["Something wrong?", `<a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${e.name}`)}&body=${encodeURIComponent(`Entry: entries/${e.id}.yaml\n\nWhat's wrong:\n`)}">Report a mistake</a>`],
   ];
@@ -221,9 +230,11 @@ function sectionsFor(e, det) {
     { id: "purpose", title: "What it tests", body: facts([
       ["Task", said(c.task)],
       ["Who it's for", list("users", e.users)],
-      ["Health areas", list("health_areas", e.health_areas)],
+      ["Subjects", list("subjects", e.subjects)],
+      [help("levels", "Education levels"), esc(levelsText(e.levels) || lab("levels", "unspecified"))],
+      [help("curricula", "Curriculum or exam"), e.curricula.length ? esc(join(e.curricula)) : ""],
       ["Main focus", `<a href="${catalogHref({ section: e.section }, { from: "entry", back: `#/e/${e.id}` })}">${esc(lab("section", e.section))}</a>`],
-      ["Format", e.modality.includes("voice") ? list("modality", e.modality) : ""],
+      ["Format", e.modality.some((m) => m !== "text") ? list("modality", e.modality) : ""],
       ["Limits the authors state", c.limitations ? esc(c.limitations) : ""],
     ]) },
     { id: "contents", title: "What's in it", body: facts([
@@ -231,11 +242,11 @@ function sectionsFor(e, det) {
       ["How the items were made", c.items_built ? esc(c.items_built) : (madeBy || NS), c.items_built ? madeBy : ""],
       ["Example item", c.example ? `<q class="ex">${esc(c.example)}</q>` : ""],
       ["Languages", esc(join(e.languages.map(languageName)))],
-      ["Where the questions come from", esc(whereFrom(e)), esc(incomeRegion(e))],
+      ["Where the items come from", esc(whereFrom(e)), esc(incomeRegion(e))],
       [help("localization", "Localization"), esc(lab("localization", e.localization))],
     ]) + (e.origin_note ? `<p class="note">${esc(e.origin_note)}</p>` : "")
       + (e.subsets.length ? `<h3>Subsets</h3><table class="subsets"><thead><tr><th>Subset</th><th>Languages</th><th>Countries</th><th>Localization</th></tr></thead><tbody>${e.subsets.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(join((x.languages || []).map(languageName)))}</td><td>${esc(join(names(x.countries || [])))}</td><td>${esc(x.localization ? lab("localization", x.localization) : "")}</td></tr>`).join("")}</tbody></table>` : "") },
-    { id: "judged", title: "How answers are scored", body: `<div id="judged-body">${judgedSection(e, det)}</div>` },
+    { id: "judged", title: "How it's scored", body: `<div id="judged-body">${judgedSection(e, det)}</div>` },
     { id: "access", title: "Access and license", body: facts([
       [help("data-access", "Data access"), esc(lab("open_data", e.open_data))],
       ["License", e.license ? esc(e.license) : NS],
@@ -271,7 +282,7 @@ export async function mount({ app, arg }) {
   try { back = sessionStorage.getItem("lastCatalog") || back; } catch (err) { /* default */ }
 
   const titleBlock = `<h1>${esc(e.name)}</h1>
-    <p class="meta">${tag(lab("kind", e.kind))}<span class="num">${e.year}</span>${originTag(e)}${e.featured ? `<span class="tag featured" data-help="featured" tabindex="0">Featured</span>` : ""}</p>
+    <p class="meta">${tag(lab("kind", e.kind))}<span class="num">${e.year}</span>${originTag(e)}${greyTag(e)}${e.featured ? `<span class="tag featured" data-help="featured" tabindex="0">Featured</span>` : ""}</p>
     <p class="lede">${esc(e.summary)}</p>
     <p class="links">${linkRow(e)}${compareBtn(e.id, "btn small")}</p>`;
 

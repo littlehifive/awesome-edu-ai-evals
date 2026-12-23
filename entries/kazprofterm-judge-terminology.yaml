@@ -42,6 +42,36 @@ facets:
   modality:
   - text
   size: 30 items (10 IT, 9 electrical equipment, 11 cooking), 2 answer qualities x 2 term forms x 3 reference conditions
+card:
+  task: Score a Kazakh vocational student answer against the supplied reference answer on overall quality, relevance,
+    correctness, completeness and terminology.
+  items_built: 'An AI assistant drafted questions, reference points and synthetic full and partial answers for 30
+    term pairs: 10 in IT, 9 in electrical equipment and 11 in cooking. One subject teacher per specialty at Talgar
+    Polytechnic College reviewed the wording and accepted both term forms.'
+  example: ''
+  scoring: The planned analysis compares scores for otherwise identical answers using the two accepted term forms
+    under English, Kazakh and glossary-augmented Kazakh reference conditions. It uses Wilcoxon signed-rank tests
+    over items with Holm correction across judges, plus TOST equivalence tests within ±0.25 rubric points.
+  judge: The planned judges are Claude Haiku 4.5, Gemini 3.8 Flash and self-hosted Sherkala-8B.
+  scale: Five dimensions scored from 1 to 5; paired score differences between term forms.
+  validation: ''
+  score_meaning: A term-form difference of zero means the paired answers receive equal scores; the planned equivalence
+    margin is ±0.25 rubric points.
+  annotation_process: Each judge is scheduled to score every combination of 30 items, two answer qualities, two
+    term forms and three reference conditions three times, totaling 1,080 requests per judge. Calibration used only
+    non-study practice prompts; the teacher reviewers do not score answers.
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.5281/zenodo.25455934
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_080e727b3e

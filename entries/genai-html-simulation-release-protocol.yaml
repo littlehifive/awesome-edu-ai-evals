@@ -25,6 +25,54 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 release conditions; 12-criterion rubric with 5 levels; 18 demonstration tasks
+card:
+  task: Generate a single-file HTML learning object for a specified engineering topic and task level, combining
+    explanations, equations, visualizations, simulations and self-scored questions as required.
+  items_built: The instructor specified 18 tasks across six engineering courses and three difficulty levels, using
+    the courses' PPTX, LaTeX and MATLAB materials, textbook models and instructor-set tolerances. The resulting
+    six course pages were checked through code inspection, mathematics and physics review, browser testing and numerical
+    comparisons.
+  example: '"CTL-M | M | Second-order step response | Sliders ζ, ωₙ; pole map; overshoot, Tₚ, Tₛ"'
+  scoring: Simulation values are compared with analytical solutions or MATLAB references using relative error for
+    scalar quantities and range-normalized root-mean-square error for waveforms. Release requires all required layers,
+    error-free browser operation, every default-setting numerical check within tolerance, successful stress testing
+    and instructor approval; the separate format rubric produces criterion profiles rather than a total score.
+  judge: Numerical checks and instructor review determine release; the first author and 12 engineering lecturers
+    assign the separate format ratings.
+  scale: Release or no release, with numerical PASS/FAIL checks at a default tolerance of 1%, or 2% for FDTD; separate
+    format ratings use 12 criteria scored 1-5 without a total.
+  validation: All reported default-setting numerical checks passed comparisons with analytical references, Python
+    re-computations and a value-blinded MATLAB cross-check. For the separate format rubric, quadratic-weighted kappa
+    between the first author and the lecturers' median profile was 0.60 across 48 cells; individual lecturer agreement
+    with the author had a median of 0.31 and ranged from −0.04 to 0.74.
+  score_meaning: A numerical PASS means that the quantity meets its stated tolerance at the tested settings, not
+    that the physical model is experimentally validated or that untested settings are correct; an explained FAIL
+    at a deliberately under-resolved setting is expected and does not block release. The format rubric rates native
+    teaching capabilities, with higher C12 scores meaning lower authoring demand.
+  annotation_process: The instructor tested default and extreme settings plus 40 random parameter combinations per
+    file in desktop and mobile browsers, requesting revisions or making manual corrections after failures. The developer
+    performed Python re-computations, and Võ Thế Duy, a colleague uninvolved in development, ran a developer-prepared
+    package in MATLAB R2024a on another computer without seeing the page values; a script applied a rule fixed before
+    the run. For the separate rubric, the first author rated five formats, while 12 engineering lecturers recruited
+    from colleagues at Eastern International University independently rated four after reviewing the demonstrators,
+    workflow and embedded MATLAB scripts.
+  results: The six generated pages implemented all 18 tasks and met every default-setting verification criterion.
+    Stress testing produced no runtime errors and visibly flagged under-resolved runs, including a 1.12% waveform
+    error for MAT-C and a 27% relative error for an EMF-C quantity.
+  limitations: Verification routes were not fully independent, the MATLAB cross-check covered only eight tasks at
+    default settings, random stress testing was not reproducible, generation details and manual interventions were
+    unrecorded, and learning effectiveness was not tested.
+  sources:
+  - https://arxiv.org/abs/2611.15686
+  - https://github.com/Xdao85/GenAI_HTML
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5945c03bee]
   extracted: '2026-12-23'

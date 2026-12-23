@@ -40,6 +40,50 @@ facets:
   modality:
   - text
   size: 3 engagement and 3 learning dimensions on 0-4 scales; 500 test problems per student simulator
+card:
+  task: Guide a simulated student through a math problem without giving away the solution, in a dialogue of up to
+    15 messages that the student can end early.
+  items_built: The evaluation uses 500 held-out Big-Math problems with UserLM-8B and 500 held-out OpenR1-Math problems
+    with OSIM-8B, generating one dialogue per problem for each tutor. The engagement rubric draws on behavioral,
+    affective and cognitive definitions of engagement, while the learning rubric draws on prior knowledge-tracing
+    and pedagogical evaluation work.
+  example: ''
+  scoring: The judge scores engagement and learning on each student turn; each metric averages its three dimensions,
+    rescales to 0-1, averages within each dialogue and then across problems, excluding turns flagged as role drift.
+    Quit rate is the fraction of dialogues ended early by the student, messages is mean dialogue length, and leak
+    rate is the fraction of tutor turns flagged for revealing the answer or key solution steps.
+  judge: gpt-oss-20b assigns the main rubric scores and leakage flags.
+  scale: Six per-turn dimensions scored from 0 to 4; engagement and learning reported on 0-1 scales, alongside quit
+    rate, mean messages and leak rate.
+  validation: On IntrEx lesson segments rated by three human annotators, judged affective engagement correlated
+    with mean human interestingness ratings at Spearman ρ=0.13 (p=0.006). Rescoring with Qwen3-32B and Gemma-3-27B-IT
+    produced tutor-ranking correlations of 0.92-1.00 for learning and 0.93-0.97 for engagement relative to the main
+    judge.
+  score_meaning: Higher engagement scores indicate greater participation and persistence, interest, and depth of
+    reasoning; higher learning scores indicate more solution progress, demonstrated understanding and misconception
+    repair. Lower leakage means less answer-giving, while a lower quit rate means fewer early departures, although
+    OSIM also leaves after solving a problem.
+  annotation_process: In the supplementary blind pairwise study, 20 adult Prolific raters compared tutor dialogues
+    for 100 Big-Math problems, with randomized sides and the correct final answer displayed. Raters knew the student
+    was simulated and judged only the tutor, choosing which better supported engagement and independent learning,
+    selecting an overall preference, and flagging answer-giving separately for each chat. Each rater was paid US$2.00
+    for an estimated 10 minutes.
+  results: With UserLM, Learning+Engagement achieved the best engagement and learning scores, 0.492 and 0.142, with
+    a quit rate of 0.046 and leak rate of 0.011. With OSIM, it achieved the highest engagement score, 0.743, while
+    Learning only achieved the highest learning score, 0.374, versus 0.300 for Learning+Engagement.
+  limitations: The students are general-purpose user models rather than models trained on learners, and judged behavior
+    in simulated dialogues does not measure real student learning or establish classroom outcomes.
+  sources:
+  - https://arxiv.org/abs/2612.14193
+  - https://github.com/xueyan-lii/EngagementRL2026
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_783ea0ebba

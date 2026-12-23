@@ -24,6 +24,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3,220 synthetic essays (155 prompts) and 176 ZAEBUC essays plus QAES, each paired on and off topic
+card:
+  task: Classify an Arabic essay as relevant or non-relevant to its assigned writing prompt.
+  items_built: The authors paired 3,220 GPT-4o essays covering 155 prompts and CEFR levels A1-C2 with both their
+    original prompts and mismatched prompts, balancing the two labels and separating prompts and essays across training,
+    development and test splits. Real-student evaluation used QAES with partially relevant essays excluded and ZAEBUC
+    filtered from 214 to 176 essays by checking prompt alignment and excluding essays addressing multiple prompts,
+    with randomly reassigned prompts creating non-relevant pairs.
+  example: '"ﺗﺣدث ﻋن أھﻣﯾﺔ اﻟﺗﻌﻠﯾم اﻟرﻗﻣﻲ ﻓﻲ ﻋﺻرﻧﺎ اﻟﺣﺎﻟﻲ."'
+  scoring: Predicted relevance labels are compared with the reference labels, and accuracy and F1-score are reported
+    as percentages separately for the synthetic, QAES and combined QAES+ZAEBUC test sets.
+  judge: Automatic comparison with reference relevance labels.
+  scale: Binary relevance labels; accuracy and F1-score in percent.
+  validation: ''
+  score_meaning: Relevant means the essay addresses the prompt, while non-relevant means it is off-topic. Higher
+    accuracy and F1 indicate better classification; 95% accuracy means 95% of evaluated pairs received the correct
+    label.
+  annotation_process: Synthetic reference labels came from whether an essay was paired with its original prompt
+    or a mismatched prompt. QAES supplied existing relevance annotations, while ZAEBUC essays underwent an alignment
+    check comparing the most likely prompt with the original assignment before mismatched pairs were generated.
+  results: On the combined QAES+ZAEBUC test set, FalconH1-1.5B-DeepInstruct achieved 95% accuracy and 94% F1 using
+    original prompts, the highest F1 among the small LLMs reported for that set. Fine-tuned SBERT achieved 91% F1
+    on the same set with original prompts.
+  limitations: The authors identify scarce manually annotated data and heavy reliance on synthetic examples, limited
+    generalization of fixed similarity thresholds across domains and prompt types, and annotation ambiguity caused
+    by essays addressing multiple prompts and semantically similar prompts.
+  sources:
+  - https://aclanthology.org/2025.arabicnlp-main.13/
+  - https://github.com/mbzuai-nlp/arabic-aes-bea25
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c7ef2c6f74]
   extracted: '2026-12-23'

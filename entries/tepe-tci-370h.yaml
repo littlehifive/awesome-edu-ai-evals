@@ -40,6 +40,41 @@ facets:
   - voice
   - text
   size: 370+ hours, 105 classrooms in 41 preschools (112 ECQRS-EC and 94 SSTEW indicators)
+card:
+  task: For each classroom recording, judge whether each language-accessible teacher behavior defined by ECQRS-EC
+    and SSTEW indicators is present or absent.
+  items_built: Eight research assistants recorded natural classroom activities over six weeks in 41 public preschools,
+    covering children aged 3-4 in district-, municipal- and provincial-level institutions. The annotations cover
+    112 indicators across 17 ECQRS-EC items and 94 indicators across 14 SSTEW items.
+  example: '"Adults scaffold children''s conversations"'
+  scoring: The model's binary indicator predictions are compared with human expert annotations using percentage
+    agreement and Cohen's kappa. Results are reported by rubric dimension and as overall means for each scale.
+  judge: Reference labels come from eight professional assessors trained on both rubrics.
+  scale: Binary indicator labels, 0 or 1; percentage agreement and Cohen's kappa, with means reported for each rubric.
+  validation: Trained human assessors achieved inter-rater kappa of approximately 0.82-0.85.
+  score_meaning: An indicator label of 1 means the behavior was observed, and 0 means it was not; higher percentage
+    agreement and kappa mean closer agreement with expert labels, with kappa accounting for chance agreement. Derived
+    rubric scores use anchors of 1 for inadequate, 3 for minimal, 5 for good and 7 for excellent, awarding the highest
+    level whose indicators are all met and a midpoint if more than half of the next level's indicators are also
+    met.
+  annotation_process: All assessors underwent extensive training on both scales and had to exceed kappa 0.80 before
+    scoring independently. Two assessors scored each classroom during validation; after the reliability threshold
+    was reached, single assessors completed the evaluations.
+  results: 'DeepSeek-v3.1 achieved the highest mean agreement on both rubrics: 87.3% with kappa 0.710 on ECQRS-EC
+    and 87.9% with kappa 0.741 on SSTEW.'
+  limitations: Audio-based assessment covers verbal interaction but cannot assess physical environments, gestures
+    or non-verbal engagement.
+  sources:
+  - https://arxiv.org/abs/2603.24389
+  - https://qingyonghu.github.io/Interaction2Eval/
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_faa93b2b3c

@@ -38,6 +38,42 @@ facets:
   modality:
   - text
   size: 3 rubric criteria; demonstration of 6 prompt templates, 213 preference judgments by 8 judges
+card:
+  task: Write a follow-up question that builds on a learner's response to a self-explanation reading question about
+    a textbook passage.
+  items_built: The demonstration used 120 authentic STAIRS interactions from three textbook deployments involving
+    economics, psychology and programming. Each prompt included the textbook title and description, a passage of
+    one to three paragraphs, the initial reading question and the learner's response.
+  example: ''
+  scoring: Judges chose the preferred question from pairs generated for the same interaction, considering all three
+    rubric dimensions together. The preference decisions fed into Glicko2 prompt ratings and estimated Bradley-Terry
+    win probabilities for each pair of prompts.
+  judge: 'Eight intelligent text development team members judged the outputs: one faculty member, four doctoral
+    students and three undergraduates.'
+  scale: Pairwise preference or skip; final Glicko2 ratings and pairwise win probabilities.
+  validation: ''
+  score_meaning: Preferred questions use direct question format, build on the dialogue to deepen thinking, and treat
+    adult learners respectfully while encouraging connections to experience and reflection on reading strategies.
+    Higher ratings indicate stronger relative preference, and an 81% win probability estimates that one prompt's
+    output will be preferred over the other's 81% of the time.
+  annotation_process: Judges were trained with example response pairs illustrating differences in question quality.
+    In Prodigy, they viewed the dialogue, interaction metadata and two candidate questions, then selected a preference
+    or skipped if the questions were equivalent or both unacceptable; they made 213 preference decisions in total.
+    After each round, the two highest-rated prompts were prioritized for further comparison.
+  results: Using Llama 3, the Strategic Reading Coach template ranked first, with estimated win probabilities of
+    81% to 100% against the other five templates. The existing Baseline template ranked third.
+  limitations: The evaluation covered only follow-up questions in one reading-comprehension setting and used only
+    Llama 3, limiting generalization to other educational contexts and models.
+  sources:
+  - https://arxiv.org/abs/2601.16134
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_904fd046c7

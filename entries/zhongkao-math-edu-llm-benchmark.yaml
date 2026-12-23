@@ -27,6 +27,32 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,205 questions (1,119 single choice, 86 fill in the blank)
+card:
+  task: Answer each Chinese junior secondary mathematics question by selecting one option or filling in the blank.
+  items_built: The authors collected Zhongkao questions from publicly accessible exam papers, recalculated and manually
+    checked 173 answers, and solved and checked another 55 by substitution. They added the TAL Education Group's
+    junior secondary subset, removed questions that depended on diagrams, and retained only one record for each
+    identical question stem within the same school stage.
+  example: ''
+  scoring: The evaluation script automatically compares model answers with the answer keys and reports accuracy.
+  judge: An automatic scoring script uses the answer keys.
+  scale: Accuracy against the answer keys.
+  validation: ''
+  score_meaning: Higher accuracy means that more model answers agree with the answer keys.
+  annotation_process: Model outputs are scored automatically against the stored answer keys.
+  results: ''
+  limitations: The benchmark excludes questions that require diagrams, and 55 Zhongkao answers were worked out and
+    checked by the authors rather than taken from official answer keys.
+  sources:
+  - https://github.com/ZWR211/-Educational-LLM-Benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b438ec51bf]
   extracted: 2026-12-23

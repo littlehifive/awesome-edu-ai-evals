@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 100 utterances with expert reframings
+card:
+  task: Rewrite an unsupportive teacher utterance in its classroom conversation context to support a growth mindset
+    while preserving its task-related meaning.
+  items_built: Two growth-mindset-trained teachers, each with more than eight years of experience, identified 100
+    unsupportive utterances from eight randomly sampled National Center for Teacher Effectiveness grade 4-5 math
+    classroom transcripts. They developed a reframing guide through repeated pilot annotations and feedback sessions,
+    then independently identified and rewrote utterances.
+  example: ''
+  scoring: Teachers and students rate conversation excerpts containing original utterances, expert reframings or
+    model reframings; the two perceived-mindset items are reverse-coded and averaged. Results are reported separately
+    by response type and evaluator group as conditional means adjusted for raters' demographics and baseline motivational
+    beliefs.
+  judge: The evaluators are 174 teachers and 1,006 students aged 13-15.
+  scale: Six-point agreement ratings for mindset, shame and respect; binary easy-versus-hard assignment choice for
+    challenge-seeking; adjusted means for each outcome.
+  validation: ''
+  score_meaning: Agreement ratings run from 1, Strongly Disagree, to 6, Strongly Agree; higher adjusted mindset
+    and respect scores and lower shame scores indicate more supportive language. Challenge-seeking is the adjusted
+    proportion choosing the hard assignment, so 0.37 represents 37% choosing it.
+  annotation_process: Sixteen teacher evaluators were recruited through the Hollyhock Fellowship Program and 158
+    through Prolific; students were recruited through Dynata. Participants first answered questions about their
+    baseline growth mindset beliefs, then rated classroom conversation excerpts, with only students answering the
+    hypothetical extra-credit assignment choice.
+  results: 'GPT-4 with one self-critique performed best: student ratings were 4.25 for perceived mindset, 3.34 for
+    shame, 4.89 for respect and 0.37 for challenge-seeking. Expert-teacher reframings scored 3.94, 3.67, 4.47 and
+    0.30, respectively.'
+  limitations: The authors identify limited generalizability beyond elementary math, insufficient coverage of cultural,
+    linguistic and classroom differences, and reliance on hypothetical judgments rather than long-term student outcomes.
+  sources:
+  - https://arxiv.org/abs/2310.10637
+  - https://github.com/kunhanda/growth_mindset
+  extracted: '2026-12-23'
+signals:
+  citations: 30
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c78e313b64]
   extracted: 2026-12-23

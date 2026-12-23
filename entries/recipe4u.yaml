@@ -25,6 +25,41 @@ facets:
   rated_responses: true
   modality: [text]
   size: 504 dialogues, 4,330 utterances (1,913 student, 2,417 ChatGPT) from 212 students
+card:
+  task: Classify a student's utterance into one of 13 intent categories using the surrounding ChatGPT replies, or
+    predict the student's satisfaction rating from a student utterance and the following ChatGPT reply.
+  items_built: The interactions were collected through the RECIPE essay-revision platform in Intermediate Writing,
+    Advanced Writing and Scientific Writing courses, involving 91 undergraduates and 121 graduate students at a
+    South Korean college. The dataset contains 504 dialogues, 1,913 student utterances, 2,417 ChatGPT utterances
+    and 1,913 utterance-level essay edit histories.
+  example: '"Could you check if my essay has unity and coherence? Here is my essay."'
+  scoring: Predicted intent labels are compared with author-assigned labels, and predicted satisfaction classes
+    are compared with students' self-ratings. Results are reported as micro-averaged F1, with five-fold validation
+    for fine-tuned M-BERT and XLM-R and five different prompts for GPT-3.5 and GPT-4.
+  judge: Automatic comparison uses intent labels assigned by four authors and satisfaction ratings supplied by the
+    students themselves.
+  scale: Thirteen intent classes; binary helpfulness or satisfaction from 1 to 5; micro-averaged F1.
+  validation: ''
+  score_meaning: For binary satisfaction estimation, ratings of 1 or 2 count as unhelpful and ratings of 4 or 5
+    count as helpful; ordinal estimation requires the exact rating from 1 to 5. Higher micro-averaged F1 means closer
+    agreement with the human reference labels, rather than better ChatGPT replies or greater student learning.
+  annotation_process: Four authors jointly labeled 10.45% of the dialogue dataset, after which two annotators independently
+    labeled each remaining sample. All four authors discussed disagreements until they reached consensus. During
+    conversations, students rated their satisfaction with ChatGPT's last response on a five-point scale.
+  results: ''
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2403.08272
+  - https://github.com/zeunie/RECIPE4U
+  - https://zeunie.github.io/RECIPE4U/
+  extracted: '2026-12-23'
+signals:
+  citations: 50
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c3a9be8bf0, r_385a1c8454]
   extracted: '2026-12-23'

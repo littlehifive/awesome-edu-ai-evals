@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 407 samples, 65 problems, average 89 test cases per problem
+card:
+  task: Repair a learner's buggy program to meet the programming problem's requirements while preserving its structure
+    and logic, and explain its bugs point by point.
+  items_built: The authors filtered the ACPR test set by code length and LLM repair success to remove overly simple
+    samples, then used GPT-4o to draft bug descriptions that three programmers with five years of experience reviewed
+    and refined. A separate retrieval database drawn from CodeNet contains 274,349 submissions from 21,584 users
+    across 110 problems.
+  example: ''
+  scoring: Generated programs are executed against test cases to calculate the percentage passing every test and
+    the average improvement in test-case performance over the original buggy programs. Generated bug descriptions
+    are matched point by point against reference descriptions to calculate precision, recall and F1.
+  judge: Test-case execution scores code, and GPT-4o-mini judges whether pairs of bug descriptions identify the
+    same logical bug.
+  scale: Binary code correctness and description-pair matches; Acc, Improve, description precision, recall and F1
+    reported as percentages.
+  validation: On 189 randomly selected GPT-4o outputs comprising 1,390 description pairs, automatic and human judgments
+    agreed on 67.72% of samples and 93.02% of individual points, with Pearson correlation r = 0.848.
+  score_meaning: A program counts as correct only if it passes every test case; higher Improve means a larger gain
+    in test-case performance after repair. A description-pair match is 1 when both descriptions identify the same
+    logical bug and 0 otherwise; higher precision indicates fewer unmatched generated descriptions, higher recall
+    indicates greater coverage of reference bugs, and F1 balances both.
+  annotation_process: The automatic description grader runs at temperature 0.0 and compares generated and reference
+    descriptions using the programming problem and buggy code as context. For the validation study, two experienced
+    evaluators independently judged each description pair, then resolved disagreements through discussion led by
+    the first author.
+  results: LSGEN with three retrieval-enhancement iterations achieved the highest code accuracy with Claude-4 at
+    91.65%. The same method with GPT-4o achieved the highest bug-description F1 at 38.46%.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2601.08545
+  - https://github.com/PandaAB/LSGen
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c403c16fba]
   extracted: '2026-12-23'

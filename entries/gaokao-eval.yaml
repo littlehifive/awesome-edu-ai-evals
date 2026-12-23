@@ -47,6 +47,46 @@ facets:
   - text
   - image
   size: about 3,950 questions, about 490 new each year
+card:
+  task: Answer a Gaokao exam question, including its subquestions, in the required multiple-choice, fill-in-the-blank,
+    short-answer or essay format.
+  items_built: The benchmark builds on Gaokao-Bench and GAOKAO-MM and contains 3,950 questions, with 490 added annually;
+    Gaokao experts write new questions under sealed conditions and test them with recruited students. The team collected
+    exam papers online after the exam and manually standardized text, images and LaTeX formulas, removing images
+    from Chinese, Mathematics and English questions.
+  example: ''
+  scoring: Responses receive points under Gaokao grading rules, with subjective answers graded by teachers; question
+    scores are combined into subject scores and science or humanities totals. Additional analyses measure the correlation
+    between difficulty and scoring rate, scoring-rate variance within similar difficulty bands, and the Inconsistent
+    Score Rate, defined as the share of scores more than one standard deviation from the subject-model mean.
+  judge: 54 high school teachers with Gaokao examining experience graded subjective responses.
+  scale: Question-specific Gaokao points; subject scores, science and humanities totals, scoring rates, difficulty
+    correlations, within-difficulty variance and ISR.
+  validation: The reported ISR reached 41.18% for Politics in some models and was often below 20% for Physics. The
+    separate difficulty-rating procedure combined manual annotations and Elo comparisons and reached a reported
+    correlation of up to 0.94 with expert judgments.
+  score_meaning: Higher exam scores indicate more credit under the grading rules, rather than stronger human-like
+    reasoning. A difficulty-correlation value near zero indicates little relationship between difficulty and scoring
+    rate, while higher within-difficulty variance indicates less consistent performance on similarly difficult questions.
+  annotation_process: Teachers were not told that the responses came from AI and received guidelines for misunderstood
+    questions, repeated answers and explanations given instead of direct answers. At least three teachers reviewed
+    each question, and their scores were averaged for the final grade. Significant scoring discrepancies were re-evaluated
+    and adjusted.
+  results: InternLM-WQX+VL-20B led the New Curriculum science totals with 468.5, while text-only Qwen2-72B led the
+    humanities totals with 546. Text-only Qwen2-72B led the reported National A science totals with 488.
+  limitations: The authors caution that teachers can misjudge unusual model errors, scores and rankings vary across
+    papers, and Gaokao performance does not measure overall model capability or user experience.
+  sources:
+  - https://arxiv.org/abs/2412.10056
+  - https://github.com/open-compass/GAOKAO-Eval
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 129
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_9eec153e08

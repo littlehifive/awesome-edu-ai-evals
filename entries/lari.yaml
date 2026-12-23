@@ -40,6 +40,43 @@ facets:
   - text
   size: 464 context-question-answer triples
   rated_responses: true
+card:
+  task: Answer a question using a supplied Brazilian Portuguese textbook paragraph, or generate a question and its
+    answer from that paragraph.
+  items_built: 'The creators scraped paragraphs from the second edition of Processamento de Linguagem Natural: Conceitos,
+    Técnicas e Aplicações em Português, removed non-text elements and retained contexts of 150 to 950 tokens. Sabiá-7B,
+    fine-tuned with QLoRA on Pirá, generated 1,624 candidate triples; experts evaluated 688, of which 464 were retained
+    as adequate and coherent.'
+  example: '"There is still a type of morpheme (or phoneme, depending on the approach) that has not been explored
+    here because it is not relevant to NLP studies: the linking vowels and consonants. They have no meaning, but
+    are sometimes inserted between a root and a suffix or an affix for phonological reasons."'
+  scoring: For dataset construction, experts rated contextual coherence, question formulation and answer adequacy,
+    then made an overall adequacy judgment used to exclude triples. Component results were calculated as weighted
+    averages of the ratings, and the overall result was the simple mean of the three component averages.
+  judge: Thirty-nine domain experts, all contributing authors of the source textbook, assigned the dataset ratings.
+  scale: Ratings from 1 to 5 for context, question and answer; component averages and an overall mean.
+  validation: ''
+  score_meaning: 'Higher ratings indicate better quality: 3 means acceptable, 4 means good and 5 means excellent.
+    The released triples all have an overall judgment of "Sim," meaning adequate and coherent.'
+  annotation_process: Experts evaluated subsets from their respective textbook chapters, with at most 25 triples
+    assigned to each annotator. Each received a brief tutorial and a rating form covering the three components and
+    a final eliminatory question about overall quality.
+  results: The Sabiá-7B-generated material received an overall human quality score of 4.47 out of 5, with averages
+    of 4.58 for contexts, 4.48 for questions and 4.37 for answers.
+  limitations: The dataset draws on one textbook, has uneven chapter coverage, retains some contexts that refer
+    to missing material, and excludes negative overall judgments; insufficient contexts also reduced question and
+    answer quality.
+  sources:
+  - https://aclanthology.org/2026.propor-1.110/
+  - https://huggingface.co/datasets/jjuliar/plndataset
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 76
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2507db267e

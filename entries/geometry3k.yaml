@@ -41,6 +41,38 @@ facets:
   - text
   - image
   size: 3,002 problems (2,101 train, 300 validation, 601 test)
+card:
+  task: Choose the correct numerical answer from four options using a geometry problem's text and diagram.
+  items_built: Trained annotators with undergraduate degrees manually collected the problem text, diagram, four
+    choices and correct answer, then labeled each problem's goal and geometric shapes. They added 6,293 text literals
+    and 27,213 diagram literals using a formal language with 91 predicates; the paper splits the problems into 2,101
+    training, 300 validation and 601 test items.
+  example: '"In triangle ABC, AD = 3 and BD= 14. Find CD. A. 6.0 B. 6.5 C. 7.0 D. 8.5"'
+  scoring: Predicted choices are compared with the answer key, and accuracy is the percentage correct across the
+    601 test problems, with breakdowns by problem goal and shape. For Inter-GPS, the choice closest to its numerical
+    solution is scored, and failure to produce a solution within the allowed steps triggers a random choice.
+  judge: Automatic comparison with the answer key.
+  scale: Correct or incorrect per problem; overall and per-category accuracy as percentages.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of problems answered correctly; 25% is the random-choice baseline
+    for four options.
+  annotation_process: Outputs are compared automatically with the collected correct answers.
+  results: Inter-GPS achieved 57.5% accuracy from raw problem inputs and 78.3% with ground-truth formal annotations.
+    Human participants achieved 56.9%, while dozens of science or engineering graduates achieved 90.9%.
+  limitations: The dataset has limited training examples for neural methods and no annotated theorem application
+    sequences because producing them would require substantial worker effort.
+  sources:
+  - https://arxiv.org/abs/2105.04165
+  - https://github.com/lupantech/InterGPS
+  - https://lupantech.github.io/inter-gps
+  extracted: '2026-12-23'
+signals:
+  citations: 691
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 178
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a63c631f5c

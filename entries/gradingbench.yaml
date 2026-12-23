@@ -47,6 +47,40 @@ facets:
   - text
   - image
   size: 3,284 sub-questions; 1,579 single-question crops and full pages (L1, L2) and 300 pages (L3)
+card:
+  task: Given an exam image and grading instructions, locate the requested answer regions, transcribe students'
+    answers, and judge their correctness in structured JSON, deriving the reference answers when none are supplied.
+  items_built: The dataset contains 3,284 question groups covering elementary, junior high and senior high schooling,
+    with multiple-choice, fill-in-the-blank, true/false and problem-solving questions in text-only and chart-based
+    formats.
+  example: ''
+  scoring: Outputs pass through a text-recognition gate that drops samples whose transcription exceeds an edit-distance
+    threshold and, in answer-free mode, an answer-verification gate that checks semantic equivalence with the reference
+    answer. End-to-End Accuracy is the share of question groups whose final correctness judgment matches the ground
+    truth, with breakdowns by subject, educational stage, question type and content format.
+  judge: Automated comparison with ground-truth annotations assigns correctness scores, while a text LLM verifies
+    answer equivalence in answer-free mode.
+  scale: Question-group correctness matches; End-to-End Accuracy, Reasoning Recall, and false-negative and false-positive
+    counts.
+  validation: ''
+  score_meaning: Higher End-to-End Accuracy means more final grading judgments match the ground truth, while higher
+    Reasoning Recall means more groups pass answer verification in answer-free mode. A false negative marks a correct
+    student answer as wrong, and a false positive marks a wrong student answer as correct.
+  annotation_process: Model outputs are automatically compared with reference text and ground-truth correctness
+    annotations, with an additional text-LLM answer-equivalence check in answer-free mode.
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/ERRORSEMI/GradingBench
+  - https://github.com/ERRORSEMI/GradingBench
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 1104
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5cdcd10997

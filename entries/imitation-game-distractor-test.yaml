@@ -37,6 +37,42 @@ facets:
   modality:
   - text
   size: protocol with statistical sample-size requirements; no items
+card:
+  task: Generate a related question and predict the wrong answer a particular student will give, using that student's
+    incorrect response to an earlier question.
+  items_built: The framework is designed for students' open-ended answers, with each incorrect response becoming
+    the basis for a new AI-generated question. It was developed through theoretical analysis of misconception sampling,
+    prediction-rate comparisons and the need to condition predictions on individual mistakes.
+  example: '"1 + 2 * 3 + 4 = ?" with a student response of 13 from solving left to right, followed by the related
+    question "3 + 4 * 3 + 7 = ?"'
+  scoring: For each follow-up response, the AI and human predictions each receive 1 if selected by the student and
+    0 otherwise; these indicators are averaged across all follow-up responses. Statistical tests compare the paired
+    selection rates against an equivalence margin and require both rates to exceed the defined random-guessing baseline
+    of 1/4 by a minimum margin.
+  judge: Students' answer selections determine the scores.
+  scale: Binary selection indicators per response; mean prediction rates, their difference, and an AI win, human
+    win or draw.
+  validation: ''
+  score_meaning: A higher selection rate means the predicted wrong answer more often matches the student's choice.
+    A draw means the AI and human rates differ by no more than the allowed margin; either side wins by exceeding
+    the other's rate beyond that margin, with all outcomes requiring both rates to beat the random baseline by the
+    required amount.
+  annotation_process: 'For each earlier mistake, the AI and a human expert independently predict a wrong answer
+    to the new question. The same student then answers it with four options in random order: the correct answer,
+    the AI prediction, the expert prediction and a randomly generated wrong answer.'
+  results: ''
+  limitations: Empirical validation remains future work, and the sample-size analysis assumes independent responses
+    even though answers from the same student may be correlated.
+  sources:
+  - https://arxiv.org/abs/2502.15127
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_9d3bd7a037

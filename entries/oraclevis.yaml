@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 2,396 training samples over 289 glyphs; 1,000-sample test set
+card:
+  task: Identify an oracle bone glyph with five ranked modern Chinese character predictions and explain its pictographic
+    structure and meaning in language non-specialists can understand.
+  items_built: The authors collected glyphs from databases, scanned ancient texts and expert-created illustrations,
+    manually selected matching real-world images, and compiled annotations from linguistic and archaeological resources;
+    evaluation covers familiar glyph types in different writing styles and unseen glyphs. GPT-4o drafted pictographic
+    explanations, which domain experts checked and refined for structural correspondence, historical consistency
+    and linguistic precision.
+  example: ''
+  scoring: Human raters and GPT-based evaluation score explanations on pictographic rationality, semantic rationality
+    and readability; the three human ratings per sample are averaged. Recognition predictions are compared with
+    the correct character, reporting the percentage correct at rank one and anywhere in the top five.
+  judge: Eight undergraduate-level institutional volunteers without paleography expertise and a GPT-based evaluator
+    rate explanations; recognition uses the correct character labels.
+  scale: Explanation ratings from 1 to 5 on three dimensions; averaged ratings and Top-1 and Top-5 recognition accuracy.
+  validation: Human ratings had a Krippendorff's alpha of 0.82.
+  score_meaning: Pictographic rationality measures clarity about the glyph's visual features, semantic rationality
+    measures accuracy of its modern Chinese meaning, and readability measures coherence and ease of understanding,
+    with 1 lowest and 5 highest. Higher accuracy means more glyphs are correctly identified, either by the first
+    prediction or within the five predictions.
+  annotation_process: Each sample receives ratings from three of the eight institutional volunteers. The evaluation
+    also includes GPT-based scoring.
+  results: OBS-VM led recognition with 23% Top-1 and 33% Top-5 accuracy and received human ratings of 3.79 for pictographic
+    rationality, 4.33 for semantic rationality and 4.19 for readability. In a separate comparison on 50 glyphs,
+    explanations from five native Chinese speakers scored 4.20, 4.56 and 4.30, respectively, versus OBS-VM's 3.78,
+    4.20 and 4.28.
+  limitations: The authors identify high expert annotation costs and find that OBS-VM's explanations lack the semantic
+    depth and pictographic reasoning of human explanations despite similar readability.
+  sources:
+  - https://arxiv.org/abs/2612.01735
+  - https://drive.google.com/drive/folders/1bwEQnHB7kD37C-S5ALkBfq5Cks-yu34_
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_091136aff5]
   extracted: 2026-12-23

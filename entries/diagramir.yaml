@@ -46,6 +46,41 @@ facets:
   - text
   - image
   size: 398 request-diagram pairs (12 for calibration, 386 test; 208 2D and 190 3D shapes)
+card:
+  task: Label a geometric diagram's mathematical and spatial correctness on six rubric criteria using its TikZ code,
+    rendered image, or both.
+  items_built: The researchers sampled 398 teacher-request and generated-code pairs from 6,000 random Coteach conversations
+    grounded in the Illustrative Mathematics K-12 Math v.360 curriculum, comprising 208 2D diagrams and 190 3D diagrams.
+    They used 12 diagrams for human-rating calibration and pipeline development, leaving 386 test items.
+  example: ''
+  scoring: Automated criterion labels are compared with human reference labels using Cohen's κ, reported overall
+    and separately for each criterion.
+  judge: Human annotators provide the reference labels.
+  scale: Six criteria labeled Yes or No, with N/A allowed for three criteria; overall and per-criterion Cohen's
+    κ against human labels.
+  validation: Agreement with human ratings ranged from κ = 0.483 to 0.562 for back-translation and from κ = 0.388
+    to 0.498 for LLM judges given both code and image across four models.
+  score_meaning: Yes means the diagram meets the criterion, No means it fails, and N/A marks an inapplicable criterion.
+    Higher Cohen's κ means closer agreement with human judgments after accounting for chance agreement, rather than
+    a higher proportion of correct diagrams.
+  annotation_process: The researchers developed the rubric by reviewing a small sample of Coteach diagrams and open-coding
+    recurring errors. They refined the criteria through calibration rounds, using 12 diagrams for human-rating calibration
+    and pipeline development; the repository contains per-rater labels and a consensus file.
+  results: GPT-4.1 with back-translation achieved the highest overall agreement with human labels, κ = 0.562. The
+    strongest code-and-image LLM judge was GPT-5 at κ = 0.498.
+  limitations: The authors identify the exclusion of pedagogical usefulness, a restricted set of geometric primitives
+    and relations, stochastic errors in LLM-based TikZ parsing, and reliance on one curriculum as limitations.
+  sources:
+  - https://arxiv.org/abs/2511.08283
+  - https://github.com/EduNLP/DiagramIR
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a512dac7bb

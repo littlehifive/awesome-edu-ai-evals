@@ -25,6 +25,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 101 problems
+card:
+  task: Solve each Chinese mathematics problem, selecting an option for multiple-choice items or giving a final
+    answer for other items.
+  items_built: The Qwen team collected 101 problems from the 2024 China High School Entrance Examination; 41 items
+    have a multiple-choice answer field.
+  example: ''
+  scoring: Extracted final answers are compared automatically with the reference answers, and accuracy is reported
+    across the test set. Greedy pass@1 uses one response, Maj@8 uses the majority answer among eight sampled responses,
+    and RM@8 uses the response selected by the reward model from eight samples.
+  judge: An automatic answer checker determines correctness; Qwen2.5-Math-RM-72B selects responses for RM@8.
+  scale: Correct or incorrect per item; answer accuracy for greedy pass@1, Maj@8 and RM@8.
+  validation: ''
+  score_meaning: Higher accuracy means more problems have correct final answers under the specified response-selection
+    method; it is not a score for the quality of the written reasoning.
+  annotation_process: Final answers are checked automatically against the answer key. Multiple-choice items receive
+    five worked examples in the prompt, while other items receive none.
+  results: ''
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2409.12122
+  - https://github.com/QwenLM/Qwen2.5-Math
+  extracted: '2026-12-23'
+signals:
+  citations: 1522
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1092
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_216d0db10e]
   extracted: 2026-12-23

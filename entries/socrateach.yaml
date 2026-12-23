@@ -24,6 +24,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 35K multi-round dialogues and 22K single-round dialogues; test samples of 1,000 (overall quality) and 100 per teaching ability
+card:
+  task: Write the next teacher response in a primary-school math tutoring dialogue, using Socratic guidance appropriate
+    to the student's latest reply.
+  items_built: GPT-4 simulated Dean, Teacher and Student agents, with the Dean checking and revising teacher turns
+    against pedagogical criteria and the Student following six cognitive profiles. Evaluation uses 1,000 randomly
+    sampled turns from the 35K multi-round dialogues based on GSM8K and MAWPS, plus 100 examples for each of four
+    response types from 22K augmented single-round dialogues.
+  example: 'Teacher: "Julie read twice as many pages today as she did yesterday. If she read 12 pages yesterday,
+    can you calculate the result of 12 times 2?" Student: "Was it 14 pages?"'
+  scoring: Annotators blindly rank paired teacher responses for overall Socratic quality. Four separate success
+    rates measure recognition of incorrect and correct answers, satisfactory explanations and refusal of irrelevant
+    questions; BLEU-4 and ROUGE-1, ROUGE-2 and ROUGE-L compare generated replies with human-written teacher responses.
+  judge: Ten well-educated annotators judge overall quality, and automatic text-overlap metrics compare replies
+    with human-written references.
+  scale: Pairwise overall-quality ranking; four binary success rates; BLEU-4 and ROUGE-1, ROUGE-2 and ROUGE-L.
+  validation: All 10 annotators judged the same 100 SocraticLM versus GPT-4 response pairs, with a kappa score of
+    0.70.
+  score_meaning: Higher values indicate better performance on every metric. Overall quality rewards Socratic instruction
+    and student experience, while the four success rates indicate how often a tutor recognizes answer correctness,
+    explains satisfactorily or refuses an off-topic question.
+  annotation_process: Overall-quality response pairs were presented blindly to annotators. Human annotators also
+    wrote a teacher response for each testing dialogue, which was used as the reference for automatic BLEU and ROUGE
+    comparisons.
+  results: ''
+  limitations: The simulated student tends to choose simpler cognitive profiles and gives only one reply per teacher
+    instruction, leaving uncommon student responses underrepresented in the multi-round dialogues.
+  sources:
+  - https://proceedings.neurips.cc/paper_files/paper/2024/file/9bae399d1f34b8650351c1bd3692aeae-Paper-Conference.pdf
+  - https://github.com/Ljyustc/SocraticLM
+  extracted: '2026-12-23'
+signals:
+  citations: 222
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 188
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a5fd637c0c]
   extracted: 2026-12-23

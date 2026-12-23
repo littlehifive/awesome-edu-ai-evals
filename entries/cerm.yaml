@@ -51,6 +51,35 @@ facets:
   modality:
   - text
   size: 340 seed answers (100 Beetle, 100 SciEntsBank, 80 SAF, 60 SAS-Bench math) with 310 accepted removal edits (206 key-term, 104 concept), 370 filter-rejected edits and 486 control texts
+card:
+  task: Score each original and edited student short answer on a 0 to 4 scale.
+  items_built: The audit uses 340 correct student answers from Beetle, SciEntsBank, SAF and SAS-Bench mathematics.
+    A generator LLM made edits removing key terms or a concept and control edits involving surface changes, capitalisation,
+    number-safe punctuation and paraphrasing; AI screening checked the edits.
+  example: ''
+  scoring: Each grader scores the original and edited answer, and the audit reports the share of pairs in which
+    the edited answer receives a lower grade.
+  judge: Three LLM graders accessed through NVIDIA endpoints assign the grades.
+  scale: Per-answer grades from 0 to 4; the share of paired edits whose grade fell.
+  validation: ''
+  score_meaning: A higher share of grade decreases indicates greater sensitivity to the edits. Removal edits test
+    whether grades respond to missing content, while control edits should leave grades unchanged.
+  annotation_process: Each grader scored every original and edited answer, and the archive retains the raw replies.
+    A random subset of edited texts was graded again, and all three graders underwent a prompt ablation. An AI-assisted
+    audit identified removed reference units, defined as solution steps for mathematics and ideas otherwise.
+  results: ''
+  limitations: The edits have not been validated by humans, the AI-assisted screening and unit audit are not expert
+    annotations, and SAS-Bench mathematics texts are redacted because their licence could not be verified.
+  sources:
+  - https://doi.org/10.5281/zenodo.24998297
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_6da230cab0

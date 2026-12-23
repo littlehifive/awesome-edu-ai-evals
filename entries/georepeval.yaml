@@ -25,6 +25,49 @@ facets:
   rated_responses: false
   modality: [text]
   size: 158 problems, 474 instances
+card:
+  task: Solve each geometry problem in its Euclidean, coordinate and vector forms, giving a final numeric or symbolic
+    answer for each form.
+  items_built: The paper uses 62 problems from NCERT Classes IX-XII, 53 from RD Sharma and 43 from RS Aggarwal,
+    approximately balanced across length/distance, area/volume, ratio/proportion and angle/direction; the repository
+    instead contains 160 problems and 480 prompts. Gemini Pro generated and refined parallel forms, mathematical
+    experts checked correctness, equivalence and answer uniqueness, and ambiguous or incomplete problems and those
+    without exact answers were removed.
+  example: Triangle ABC has vertices A(0,0), B(5,0), and C(3,4). Find the length of the internal angle bisector
+    of angle A, terminating at side BC.
+  scoring: Extracted answers are compared with gold answers after normalizing fractions, roots and expressions containing
+    pi, with human adjudication of answer-format problems. Scores are averaged within each representation, while
+    Invariance@3 counts problems answered correctly in all three forms and Consistency@3 counts problems with identical
+    answers across the forms.
+  judge: Automated exact matching assigns correctness, with a human annotator adjudicating formatting and parsing
+    cases.
+  scale: Binary correctness per response; representation accuracy, Invariance@3 and Consistency@3 range from 0 to
+    1, with an accuracy gap between the best and worst representations.
+  validation: ''
+  score_meaning: Higher accuracy and Invariance@3 mean more correct answers and more problems solved correctly regardless
+    of representation; an Invariance@3 of 0.665 means 66.5% were correct in all three forms. Higher Consistency@3
+    means more identical answers, including consistently wrong ones, while a smaller accuracy gap means less variation
+    between representations.
+  annotation_process: Each problem-representation pair received one model response under deterministic decoding.
+    A human annotator adjudicated mathematically equivalent answers, unparseable symbolic forms and non-canonical
+    expressions, covering approximately 15-20% of 5,214 evaluation instances across eleven models. The repository
+    scoring workflow leaves correctness cells empty for users to fill manually or programmatically before analysis.
+  results: GPT-OSS 20B achieved the highest Invariance@3 at 0.665, with coordinate accuracy of 0.78, Euclidean accuracy
+    of 0.77 and vector accuracy of 0.72 in the results table. GPT-5.2 had the highest Consistency@3 at 0.816.
+  limitations: The authors state that representation-related confounds remain possible and that their explanations
+    involving procedural chain length, training-data distribution and compounding algebraic errors are not established
+    by controlled experiments.
+  sources:
+  - https://arxiv.org/abs/2604.16421
+  - https://github.com/vedjaw/GeoRepEval
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_18027bc8cf]
   extracted: 2026-12-23

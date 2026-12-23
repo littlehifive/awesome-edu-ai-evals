@@ -23,6 +23,46 @@ facets:
   eval_methods: [automatic_metric, trained_scorer]
   rated_responses: false
   modality: [text]
+card:
+  task: Generate incorrect but plausible and diverse answer options for a multiple-choice reading comprehension
+    question and its passage.
+  items_built: The framework was developed to assess distractor sets without reference distractors and was demonstrated
+    on 5,642 RACE++ test questions from middle school, high school and college exams. It was also applied to 448
+    Cambridge Multiple-Choice Questions Reading Dataset pre-test questions across CEFR levels B1 to C2, selected
+    because candidate answer distributions were available.
+  example: ''
+  scoring: A binary reading-comprehension model classifies each distractor as incorrect when its correctness probability
+    falls below a chosen threshold, and the dataset score is the percentage classified as incorrect. Question-level
+    plausibility is one minus the multi-class model's highest option probability, while diversity is one minus mean
+    pairwise BERT Equivalence Metric similarity; both are averaged across questions.
+  judge: ELECTRA-large reading-comprehension systems and the BERT Equivalence Metric assign the scores.
+  scale: Binary incorrectness labels and continuous plausibility and diversity scores from 0 to 1; dataset results
+    are reported as percentages.
+  validation: Against answer-key labels, the correctness detector achieved F1 scores of 76.2% on RACE++ and 64.0%
+    on CMCQRD. Plausibility had Spearman correlations of 0.25 with candidate distractor rankings within questions
+    and 0.22 across questions; scores were higher for gpt-3.5-turbo's increased versus decreased variants in 69.1%
+    of questions for plausibility and 63.3% for diversity.
+  score_meaning: Higher incorrectness means more distractors are judged not to be valid answers, higher plausibility
+    means more model probability is assigned away from the most likely option, and higher diversity means less semantic
+    overlap among distractors. BERT equivalence scores of 1 and 0 represent identical and completely semantically
+    different answers, respectively.
+  annotation_process: Each reading-comprehension system uses an ensemble of three models, with incorrectness thresholds
+    of 0.25 for RACE++ and 0.04 for CMCQRD in the reported evaluation. BERT Equivalence Metric scores every distractor
+    pair in both orders, without the passage, and the two orderings are averaged.
+  results: The existing RACE++ distractors scored 91.8% for incorrectness, 15.0% for plausibility and 74.1% for
+    diversity. CMCQRD distractors scored 86.7%, 27.7% and 78.2%, respectively.
+  limitations: The authors describe the correlations with candidate plausibility as weak and find substantial scope
+    for answering both original and revised questions using knowledge outside the passage.
+  sources:
+  - https://aclanthology.org/2023.eval4nlp-1.2/
+  extracted: '2026-12-23'
+signals:
+  citations: 13
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2e32498d37]
   extracted: '2026-12-23'

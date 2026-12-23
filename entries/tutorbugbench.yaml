@@ -37,6 +37,35 @@ facets:
   modality:
   - text
   size: 100 submissions over 20 exercises
+card:
+  task: Judge whether an introductory Python submission is correct, identify the buggy line if it is not, and give
+    a hint without revealing the fix.
+  items_built: The 100 submissions cover 20 exercises, each with a reference solution, an alternative correct solution
+    and three single-line bug mutations. Every correctness label is checked against executable tests.
+  example: ''
+  scoring: Model outputs are evaluated for verdict accuracy, bug recall, false alarms on correct code, exact and
+    ±1 bug-line accuracy, lexical solution leaks in hints and JSON parsing success. Complete runs are aggregated
+    with bootstrap confidence intervals over exercises.
+  judge: Automated checks use execution-verified labels and a lexical solution-leak check.
+  scale: Accuracy and rate metrics, with exact and ±1-line tolerance for bug localization.
+  validation: ''
+  score_meaning: Higher verdict accuracy, bug recall, bug-line accuracy and JSON parse rate indicate better performance.
+    Lower false-alarm and lexical solution-leak rates indicate fewer incorrect bug reports on correct code and fewer
+    hints flagged as revealing the fix.
+  annotation_process: Outputs are checked automatically against execution-verified labels, and hints undergo a lexical
+    solution-leak check.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/shatadip/tutorbugbench
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2d0c0b7504

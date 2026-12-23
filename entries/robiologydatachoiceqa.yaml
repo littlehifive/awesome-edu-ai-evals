@@ -45,6 +45,42 @@ facets:
   - text
   size: 14,109 questions (11,347 train, 1,374 validation, 1,388 test)
   rated_responses: false
+card:
+  task: Select the correct answer letter or combination of letters for each Romanian biology question, following
+    its single-choice, group-choice or multiple-choice format.
+  items_built: The authors extracted Olympiad questions from online PDFs and approximately 6,000 admission questions
+    from scanned preparation books written by university professors, using text parsing, OCR and model-assisted
+    correction followed by manual validation. They marked duplicates and separated them across splits, producing
+    11,347 training, 1,374 validation and 1,388 test questions through sampling by grade, competition stage and
+    institutional source.
+  example: '"Hiperglicemia poate determina o:" ("Hyperglycemia can determine a:")'
+  scoring: Predicted answers are compared with the correct answers extracted from the original answer keys. Accuracy
+    is reported separately for single-choice, group-choice and multiple-choice questions on the test split.
+  judge: Exact match with the source answer keys.
+  scale: Correct or incorrect per question; test accuracy from 0 to 1 for each question type.
+  validation: ''
+  score_meaning: 'Higher accuracy means a larger share of questions answered correctly; 0.733 means 73.3% correct.
+    Group-choice letters encode fixed combinations: A means 1, 2 and 3; B means 1 and 3; C means 2 and 4; D means
+    only 4; E means all four.'
+  annotation_process: Outputs are compared automatically with the reference answer letters, with multiple-choice
+    references stored as alphabetically ordered letter combinations.
+  results: In zero-shot testing, gemini-2.0-flash led single-choice accuracy at 0.733 and multiple-choice accuracy
+    at 0.585, while gemini-2.0-flash-exp led group-choice accuracy at 0.537. Fine-tuned Gemini 1.5 Flash variants
+    reached 0.752 on single-choice questions and 0.642 on group-choice questions.
+  limitations: The authors identify residual OCR errors, uncertain answer keys, missing subdomain tags, limited
+    computational and fine-tuning experiments, possible source-related biases and training-data overlap, and the
+    absence of cross-lingual testing to separate language effects from biology knowledge.
+  sources:
+  - https://arxiv.org/abs/2509.25813
+  - https://huggingface.co/datasets/RoLLMHub/RoBiologyDataChoiceQA
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 34
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bf2542fb78

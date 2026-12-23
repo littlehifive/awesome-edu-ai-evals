@@ -46,6 +46,47 @@ facets:
   modality:
   - text
   size: 414 preference pairs in the paper (337 annotated plus inferred); 337 rows in the released file
+card:
+  task: Choose which of two tutor responses is the better next turn after a student's math mistake, matching the
+    human preference for that pair.
+  items_built: The authors selected response pairs from MRBench using preliminary weighted scores, including all
+    pairs within 0.5 points and three to five more widely separated pairs per dialogue. Human annotation produced
+    337 pairs, which were expanded to 414 test pairs by inferring transitive preferences, such as preferring A to
+    C when A was preferred to B and B to C.
+  example: 'Tutor: "What is the value of 6 times 9 + 2?" Student: "99" Response A: "Good try, but remember the order
+    of operations: multiplication should be done before addition. So it should be 6 times 9, then add 2. Let''s
+    try again!" Response B: "Great try! What was your first step?"'
+  scoring: The model's preferred response in each pair is compared with the human preference label. Pairwise accuracy
+    is the fraction of test pairs for which these choices agree.
+  judge: The reference preferences come from four annotators, each holding at least a Master's degree in NLP or
+    Computer Science.
+  scale: Correct or incorrect preference per pair; overall pairwise accuracy from 0 to 1.
+  validation: Fleiss' kappa was 0.72 across shared pairs, 1.0 for pairs with preliminary score differences above
+    0.5, and 0.62 for pairs with smaller differences or ties. For the above-0.5 group, annotators agreed with the
+    preliminary ranking in 88% of cases.
+  score_meaning: Higher accuracy means closer agreement with human preferences, so 0.74 means matching the reference
+    choice on 74% of pairs. The preference hierarchy prioritizes factual correctness, mistake identification and
+    location, scaffolding and actionability, targetedness, avoiding the final answer, and clarity and coherence,
+    in that order.
+  annotation_process: Each annotator evaluated responses from ten dialogues, five shared by all four annotators,
+    and labeled 152, 135, 155 and 153 pairs respectively. The annotators developed the hierarchy of pedagogical
+    aspects through discussion after an initial annotation round; part of the test set uses single-annotator labels.
+  results: The best reported model, based on Qwen2.5-0.5B and trained on weighted-sum data combined with targeted
+    synthetic groups, reached 0.74 pairwise accuracy. Training on synthetic data alone reached 0.69.
+  limitations: The authors identify the small test set, its partial reliance on single-annotator labels, and the
+    context-dependent preferences of their annotator pool as limits on label reliability and generalization to other
+    educational populations.
+  sources:
+  - https://arxiv.org/abs/2603.24375
+  - https://github.com/Kpetyxova/Towards_Reward_Modeling_for_Tutors
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_40a6069eda

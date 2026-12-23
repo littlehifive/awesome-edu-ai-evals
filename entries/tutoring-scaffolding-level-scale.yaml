@@ -39,6 +39,44 @@ facets:
   modality:
   - text
   size: 5 levels; 300 validation responses (annotations not released)
+card:
+  task: Respond to a student's coursework prompt in a tutoring dialogue, with the response evaluated for how directly
+    it helps the student complete the task.
+  items_built: The authors developed the scale to characterize assistance in tutoring responses, drawing on Cognitive
+    Apprenticeship and the Assistance Dilemma. They applied it to StudyChat programming-assignment conversations,
+    retaining responses followed by a student turn and the two preceding turns as classification context.
+  example: ''
+  scoring: GPT-4o-mini assigns each response a scaffolding level using the category definitions, target response
+    and preceding context. Results are summarized as the percentage of responses at each level and the mean level
+    overall and across student request types and assignments.
+  judge: GPT-4o-mini assigns the automated scaffolding labels.
+  scale: Five ordinal levels from L0 to L4; reported as level percentages and mean scaffolding level.
+  validation: Two authors achieved Cohen's kappa of .901 and 95.0% raw agreement, with kappa of .894 at the L3/L4
+    boundary. Against adjudicated human labels on a held-out set of 150 responses, the classifier achieved 75.3%
+    accuracy and weighted F1 of .751.
+  score_meaning: L0 Minimal gives no substantive task-relevant help; L1 Prompting asks the student to reason or
+    try without directing a solution; L2 Hinting identifies a relevant concept, function or error location; L3 Explaining
+    describes an approach the student must apply; L4 Solving supplies a complete, directly usable task-specific
+    solution. Higher scores mean more direct assistance and less work left to the student, not better tutoring or
+    greater learning.
+  annotation_process: Two authors independently labeled all 300 validation responses, blind to each other's labels
+    and the classifier outputs, then resolved disagreements through discussion. Automated classification used GPT-4o-mini
+    at temperature 0.
+  results: The evaluated GPT-4o-mini tutor had a mean scaffolding level of 3.43 (SD 0.84), with 55.2% of responses
+    labeled Solving and 40.3% Explaining.
+  limitations: The authors identify limited generalizability from one course and model configuration, classification
+    errors concentrated between Explaining and Solving, rare low-assistance examples, observational analyses that
+    omit within-student dependence, and a modest assessment sample that cannot establish causal learning effects.
+  sources:
+  - https://arxiv.org/abs/2608.22993
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ac38b61503

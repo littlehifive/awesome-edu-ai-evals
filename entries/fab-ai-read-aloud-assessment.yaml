@@ -38,6 +38,44 @@ facets:
   - voice
   size: 19.3 hours of audio from 133 children
   rated_responses: false
+card:
+  task: Transcribe a child's Kiswahili read-aloud recording and identify reading mistakes relative to the text shown
+    to the child.
+  items_built: The independent evaluation used 19.3 hours of held-out audio from 133 children, withheld from Zevo
+    Tech during model development. Laterite transcribed and annotated recordings of Grade 2 and Grade 3 children
+    in noisy schools across Dar es Salaam, Dodoma and Kagera, with double annotation and expert resolution of disagreements
+    for the evaluation set.
+  example: ''
+  scoring: WER compares the model transcription with the human reference using substitutions, deletions and insertions;
+    MER compares reading-mistake decisions obtained by independently matching each transcription to the text shown
+    to the child. Correlation compares human and system counts of correctly read items across all children in the
+    test set, separately by reading task.
+  judge: Human reference annotations underpin the metrics, which Herman Kamper and his team at Stellenbosch University
+    calculated for the independent evaluation.
+  scale: WER and MER as percentages; correlation between human and system reading scores by task.
+  validation: ''
+  score_meaning: Lower WER means fewer transcription edits are needed, while lower MER means fewer reading-assessment
+    decisions differ from the human reference. Higher correlation means children's system scores track their human
+    scores more closely.
+  annotation_process: Two annotators labeled the independent evaluation recordings, and a third expert reviewed
+    and resolved disagreements.
+  results: Fab AI's released model, model 41, was selected as the best overall of 61 variants, and the external
+    evaluation reported 18.3% WER. Correlations with human scores were 0.98 for syllable-grid, non-word-grid and
+    passage reading, and nearly 1.0 for letter-grid reading.
+  limitations: Syllable transcription was the hardest task for both humans and the model because of similar-sounding
+    syllables and the large number of Kiswahili syllables, with performance strongly related to syllable frequency
+    in training.
+  sources:
+  - https://www.fab-ai.org/resources/blog/lessons-from-developing-kiswahili-voice-models-for-read-aloud-assessment
+  - https://www.fab-ai.org/benchmarks
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7b2cb1243f

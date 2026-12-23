@@ -24,6 +24,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 dimensions; 4 models compared
+card:
+  task: Answer a Python programming question, generate requested code, or respond to the next turn in a multi-turn
+    Python learning dialogue.
+  items_built: Research group members designed and classified questions based on the GitHub project Devinterview-io/python-interview-questions,
+    drawing on company interview cases and classic programming textbooks with explanations and code examples. Topics
+    include basic syntax, data structures, algorithms, exception handling and concurrent programming.
+  example: ''
+  scoring: Responses receive five dimension scores, with accuracy checked against Python official documentation
+    or authoritative textbooks and code quality assessed for correctness, readability and compatibility. The evaluation
+    combines human ratings with automated checks such as flake8, reports descriptive statistics by dimension and
+    a total score, and uses measures such as context-reference frequency for multi-turn dialogue.
+  judge: Human raters assign scores with support from automated tools such as flake8.
+  scale: Scores from 1 to 5 on each of five dimensions; reported dimension scores and an overall total.
+  validation: Human scoring and automated checks such as flake8 were combined to check scoring consistency.
+  score_meaning: Higher scores indicate more accurate and complete answers, clearer language, better use of dialogue
+    history, and more functional, readable and compatible code examples.
+  annotation_process: Research group members developed the scoring standards. Human ratings and subjective feedback
+    were combined with automated evaluation data.
+  results: Qwen-plus ranked first with a reported total of 22.5, followed by Ernie Bot 8k and sparkV3.5 at 21.5
+    each, and GPT-4 at 21.0.
+  limitations: The authors identify outdated training data, limited context modeling and domain adaptation problems
+    as limitations of the evaluated models.
+  sources:
+  - https://pdf.hanspub.org/csa_1543641.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0e1f061970]
   extracted: 2026-12-23

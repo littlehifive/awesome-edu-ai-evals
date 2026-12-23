@@ -26,6 +26,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 24 criteria
+card:
+  task: Generate a SAT Math multiple-choice question for assessment against the rubric.
+  items_built: The framework applies to generated and human-written SAT Math multiple-choice questions. An AI system
+    drafted the rubric at the researcher's request, and the evaluation criteria were expanded from 15 to 24 during
+    the study.
+  example: ''
+  scoring: LLM judges assess each question against the rubric, including its grounding text and intended domain,
+    skill, difficulty and cognitive level, rather than comparing wording with a reference question. Scores are averaged
+    across the 24 criteria and questions, with results reported separately for each judge.
+  judge: Gemini-2.5-Flash and GPT-5-nano assign the scores.
+  scale: Each criterion receives a 1-5 rating; overall quality is the mean across 24 criteria and questions.
+  validation: ''
+  score_meaning: Higher scores indicate stronger judged question quality, with 5 the maximum rating. Strict comparability
+    requires equivalence on all 24 criteria, while practical comparability requires equivalence on at least 19.
+  annotation_process: Both judges independently scored the baseline set and both generated sets without being told
+    each question's origin. The researcher spot-checked outputs and reviewed model ratings.
+  results: 'Gemini-2.5-Flash-generated questions had the highest mean under both judges: 4.89 with Gemini and 4.68
+    with GPT-5-nano, compared with 4.80 and 4.64 for the human-vetted SAT baseline. Only 9-12 of 24 criteria met
+    equivalence across question sources, below both comparability thresholds.'
+  limitations: The authors identify shared blind spots between LLM generators and judges, an AI-drafted rubric that
+    may underweight pedagogical expertise, and the need for human expert validation and testing with real students.
+  sources:
+  - https://arxiv.org/abs/2602.18891
+  - https://github.com/anyuanay/context_aware_sat_math_mcqs
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0007a863e4]
   extracted: '2026-12-23'

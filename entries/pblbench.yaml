@@ -45,6 +45,43 @@ facets:
   - text
   - image
   size: 500 student projects
+card:
+  task: Score each student's STEM project against the supplied evaluation criteria and rank the projects by their
+    scores.
+  items_built: Students produced projects in chemical experiment design, robotic-arm control using image classification,
+    embedded-system development, and mathematical modeling competitions in Chinese and English. The researchers
+    converted videos into summaries, manually selected core project code while excluding library code, and converted
+    circuit diagrams into model-compatible formats.
+  example: ''
+  scoring: Model-assigned project scores are compared with human experts' reference scores using reported averages
+    and standard deviations. Projects are also ranked by their scores, and the accuracy of the model's ranking is
+    reported against the human ranking.
+  judge: Human experts provide the reference project scores and rankings.
+  scale: Average project score (Ave), score standard deviation (Std), and ranking accuracy (Acc, percentage).
+  validation: All expert judgment matrices used to construct the rubric had Analytic Hierarchy Process consistency
+    ratios below 0.1.
+  score_meaning: Higher ranking accuracy means closer agreement with the human ordering of projects; 59% ranking
+    accuracy does not mean that 59% of project scores match human scores. A smaller standard deviation indicates
+    more stable scoring, while model score averages closer to human averages indicate closer alignment at the aggregate
+    level.
+  annotation_process: Ten experts experienced in STEM education and project-based learning completed pairwise comparisons
+    of rubric indicators, and their judgments were combined using the geometric mean to set indicator weights. Each
+    model assessed each project five times; the highest and lowest scores were discarded before calculating the
+    average and standard deviation.
+  results: o4-mini achieved the highest reported ranking accuracy, 59% in technology. Human reference scores averaged
+    90.68 in science, 84.94 in technology, 83.27 in engineering, and 84.83 in mathematics.
+  limitations: Converting videos into text or images can lose information relevant to project assessment.
+  sources:
+  - https://arxiv.org/abs/2505.17050
+  - https://github.com/shuaizhao95/PBLBench
+  extracted: '2026-12-23'
+signals:
+  citations: 28
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c75c795a23

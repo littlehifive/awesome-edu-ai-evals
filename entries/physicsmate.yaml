@@ -30,6 +30,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,834 QA pairs (1,374 train, 185 validation, 275 test)
+card:
+  task: Answer each Bengali physics question in Bengali without access to reference materials, using the terminology,
+    formulas and units of the NCTB Grade 9-10 curriculum.
+  items_built: The authors generated the questions from textbook passages linked to 811 semantic units and a curriculum
+    knowledge graph, after Gemini 3.1 Flash Lite processed 359 pages across 13 chapters. They stratified the splits
+    by chapter and programmatically checked that no question ID appeared in more than one split.
+  example: Express power in terms of current and resistance.
+  scoring: Predictions are compared with gold answers using Bengali-token overlap F1 and multilingual BERTScore.
+    Gemini-2.5-Flash-Lite also compares each prediction with the question and gold answer, and accuracy is the percentage
+    of test predictions it marks correct.
+  judge: Automatic reference-based metrics and Gemini-2.5-Flash-Lite assign the scores.
+  scale: Token F1 and BERTScore; binary correct/incorrect judgments reported as percentage accuracy.
+  validation: ''
+  score_meaning: A prediction is marked correct only if it conveys the gold answer's key fact, so 82.9% accuracy
+    means the judge accepted 82.9% of test answers. Higher Token F1 indicates greater lexical overlap, while higher
+    BERTScore indicates greater semantic similarity to the reference answers.
+  annotation_process: The judge receives the question, gold answer and prediction in Bengali at temperature 0 and
+    returns a single correct or incorrect token. The same grading prompt and protocol are applied to all evaluated
+    models.
+  results: Zero-shot Gemini-2.5-Flash-Lite had the highest judge accuracy at 82.9%. Fine-tuned Qwen3-4B had the
+    highest Token F1 at 0.350 and BERTScore at 0.782, with 50.9% judge accuracy.
+  limitations: The authors identify text-only evaluation, an unvalidated judge that also grades its own model's
+    answers, contamination checks limited to question IDs, coverage of one curriculum, and possible factual errors
+    and stylistic homogenization from synthetic question generation.
+  sources:
+  - https://arxiv.org/abs/2610.00664
+  - https://huggingface.co/datasets/JAHIN7/PhysicsMate
+  - https://github.com/jahin-7/physicsmate
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 35
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f091910d17]
   extracted: 2026-12-23

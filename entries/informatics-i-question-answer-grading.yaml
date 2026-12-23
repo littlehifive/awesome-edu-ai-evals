@@ -29,6 +29,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 120 questions, 450 answers
+card:
+  task: Assign one of seven evaluation labels to a Japanese short answer to an Informatics I question.
+  items_built: The creators wrote five questions for each of 24 units in the Ministry of Education's Informatics
+    I teacher-training materials, producing 120 questions. Fifteen respondents each answered 30 questions while
+    consulting those materials, producing 450 answers.
+  example: データと情報の違いは何ですか
+  scoring: Predicted labels are compared with the final human-assigned labels in five-fold tests of unseen answers
+    or unseen questions. The unseen-answer setup uses 330 training answers and 120 test answers; the unseen-question
+    setup uses 360 training answers and 90 test answers.
+  judge: The reference labels come from three human raters.
+  scale: Seven categorical labels numbered 1 to 7; two-category and four-category evaluation formats are also supported.
+  validation: Agreement among the three raters across 450 answers was Fleiss' kappa = 0.432653488509699.
+  score_meaning: Labels distinguish out-of-domain answers, including admissions of not knowing (1), irrelevant answers
+    (2), insufficient content or the wrong answer type (3), contradictions or incorrect relationships (4), missing
+    or partly incorrect list entries (5), incorrect or missing modifiers despite correct core terms and relationships
+    (6), and correct answers or paraphrases (7). Correct answers must cover the model answer, but the correctness
+    of additional content is ignored.
+  annotation_process: Each of the three raters labeled all 450 answers using the seven-category rubric. A label
+    chosen by at least two raters became the final reference label; when all three disagreed, the lowest-numbered
+    label was selected.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/mmi-kit/TutoringData
+  - https://doi.org/10.1527/tjsai.37-4_b-lc2
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_26ccef4626]
   extracted: 2026-12-23

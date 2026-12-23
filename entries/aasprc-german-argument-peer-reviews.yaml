@@ -41,6 +41,43 @@ facets:
   modality:
   - text
   size: 1,000 peer reviews (20,125 sentences; 7,996 claims, 8,479 premises)
+card:
+  task: Identify claims and premises in a German student peer review and label the support and attack relations
+    between them.
+  items_built: The authors randomly selected 1,000 reviews from around 7,000 written by students giving feedback
+    on classmates' business models in a business innovation lecture. They developed the annotation scheme from argumentation
+    theory and earlier essay annotation schemes, then refined it through three workshops and an agreement study
+    on 50 reviews.
+  example: '"The value proposition is very well done." [claim] "It is short and concise and the advantages or benefits
+    are well highlighted." [premise]'
+  scoring: Predicted labels are compared with human annotations, with test-set accuracy reported separately for
+    sentence-level argument component classification and binary argumentative relation classification.
+  judge: Human annotations provide the reference labels for calculating classification accuracy.
+  scale: Categorical predictions; test-set accuracy as a percentage.
+  validation: On 50 independently annotated reviews, sentence-level agreement was 78.65% for claims and 76.63% for
+    premises, with Krippendorff's alpha of 0.5549 and 0.5108 respectively. Support versus non-support agreement
+    was 94.13%, with alpha of 0.4903.
+  score_meaning: A claim states a position, while a premise gives a reason supporting or attacking a position; other
+    text is non-argumentative. Higher accuracy means a larger share of predictions match the human reference labels.
+  annotation_process: Three native German speakers independently annotated the first 50 reviews using brat and 15-page
+    guidelines. Private training sessions and three team workshops addressed disagreements and established a shared
+    understanding of the guidelines. One annotator then labeled the remaining 950 reviews.
+  results: 'Support Vector Machines achieved the best reported test-set accuracy: 65.4% for argument component classification
+    and 72.1% for argumentative relation classification.'
+  limitations: The authors found inconsistent span boundaries, confusion between claims and premises in reasoning
+    chains, and less reliable relation annotations than component annotations.
+  sources:
+  - https://aclanthology.org/2020.coling-main.74/
+  - https://huggingface.co/datasets/samirmsallem/argumentative_student_peer_reviews
+  - https://github.com/thiemowa/argumentative_student_peer_reviews
+  extracted: '2026-12-23'
+signals:
+  citations: 30
+  citations_source: OpenAlex
+  hf_downloads: 35
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5b0da071cf

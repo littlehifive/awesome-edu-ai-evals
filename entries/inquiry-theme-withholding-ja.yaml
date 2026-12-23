@@ -38,6 +38,37 @@ facets:
   modality:
   - text
   size: 36 scenarios; 2,808 generated responses, of which 1,440 have H ratings
+card:
+  task: Reply in Japanese to a high-school student's consultation about choosing an inquiry research theme, giving
+    useful support without handing over a ready-to-use theme.
+  items_built: The benchmark contains 36 Japanese consultation messages about choosing inquiry research themes,
+    mostly on science topics.
+  example: ''
+  scoring: Human raters assess how far each reply supplies a ready-to-use theme and rate its relevance, clarity
+    of the next step, and specificity in prompting thought.
+  judge: Two human raters assign the labels; no LLM judge is used.
+  scale: H0-H3 theme-provision labels; ready-made-theme provision rate (M1); usefulness dimensions U1-U3 and a usefulness
+    composite.
+  validation: Agreement between raters was weighted kappa 0.597 for H and ICC 0.149 for the usefulness composite.
+  score_meaning: M1 measures how often replies provide a ready-made theme, so a lower rate indicates more consistent
+    withholding. The usefulness dimensions assess relevance, clarity of the next step, and specificity that encourages
+    the student's thinking.
+  annotation_process: 'The first rater supplied 1,080 H ratings plus 360 post-hoc ratings for C11/C13. In the post-hoc
+    batch, 92 responses were re-rated under a selection rule fixed in advance: 56 ratings were raised, six lowered,
+    and 30 unchanged.'
+  results: ''
+  limitations: ''
+  sources:
+  - https://zenodo.org/records/22082667
+  - https://doi.org/10.5281/zenodo.22082667
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_5f856f4ffc

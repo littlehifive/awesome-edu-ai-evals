@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 7 dimensions; 100 evaluation instances (not released)
+card:
+  task: Write a tutor response that addresses the learner's expressed difficulty, understanding and emotional cues
+    in a given interaction.
+  items_built: Real student-teacher interaction corpora supplied the inquiries, and an LLM generated 200 additional
+    samples by varying wording and emotional tone while preserving topics and difficulty; educational experts removed
+    ambiguous or pedagogically unrealistic cases, leaving 100 instances. The set spans K1-K12 across Biology (20),
+    Physics (20), Mathematics (20), History (14), Geography (12), Chemistry (10) and English (4).
+  example: ''
+  scoring: Responses are judged directly against the pedagogical rubric rather than matched to reference answers.
+    The final score is an equally weighted average of human and LLM ratings.
+  judge: Two human experts and an automated judge described as a GPT-5 equivalent model assign the scores.
+  scale: Seven response-level ratings from 0 to 100, with an equally weighted human-LLM average.
+  validation: Agreement between the two experts was ICC(2,1) = 0.78, and human-LLM rank agreement was Spearman's
+    ρ = 0.72. Cronbach's α across rubric dimensions was 0.84 for human ratings and 0.81 for hybrid human-AI ratings.
+  score_meaning: Higher scores reward understandable explanations, an explicit immediate learning goal, appropriate
+    emotional support, feedback focused on the learner's own progress, tailored guidance and one minimal executable
+    next step. The overall rating reflects instructional usefulness, emotional appropriateness and cognitive-load
+    management; excessive verbosity, redundant explanations and multiple parallel options are penalized.
+  annotation_process: Each response is independently rated by both experts and the automated judge. Human evaluators
+    are unaware of the model identity behind each response.
+  results: In the reported ablation comparison, full SLOW with DeepSeek-R1 achieved the highest overall score, 89.6,
+    compared with 50.2 for its prompt-based baseline.
+  limitations: The authors identify longer response latency, possible amplification of biases toward diverse learner
+    profiles and unverified translation of rubric gains into teaching effectiveness in real educational settings.
+  sources:
+  - https://arxiv.org/abs/2603.28062
+  - https://github.com/PhilrainV/SLOW
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_27ac4a5017]
   extracted: '2026-12-23'

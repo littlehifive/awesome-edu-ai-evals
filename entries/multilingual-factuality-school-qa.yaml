@@ -24,6 +24,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 54 questions in 12 languages
+card:
+  task: Answer a short factual question in the language in which it is asked.
+  items_built: The authors compiled 54 questions covering middle and high school curricula, designed each to be
+    answerable in one sentence, and manually curated the target words needed for a correct answer.
+  example: '"What is photosynthesis?" Target words: "sunlight", "carbon dioxide", and "glucose".'
+  scoring: Manual evaluation counts target-word coverage and rates incorrectness and extraneous information, with
+    scores averaged by model and language. Automated analysis searches for target words in original-language and
+    English-translated responses and measures keyword counts and repetition using KeyBERT.
+  judge: Bilingual evaluators assign manual scores; automated analysis uses target-word searches and KeyBERT.
+  scale: Target-word coverage as a percentage; incorrectness from 1 to 3; extraneous information from 1 to 5; keyword
+    and repetition counts.
+  validation: ''
+  score_meaning: Higher keyword coverage means more of the required content is present. Incorrectness is 1 for no
+    incorrect information, 2 for some incorrect information and 3 for clearly incorrect information; extraneous
+    information ranges from 1 for none to 5 when most of the answer is unnecessary, so lower scores are better on
+    both ratings.
+  annotation_process: Responses were machine-translated into English using the Google Translate API for analysis.
+    Bilingual evaluators assessed responses for target keywords, factual accuracy and extraneous information, with
+    manual results reported for English, Hindi, Hebrew and Persian.
+  results: Llama 3.1 70B achieved the highest reported keyword coverage, 97.48% in English, with mean incorrectness
+    of 1.09 and extraneous information of 1.26. The authors found that responses were less factual in languages
+    with fewer speakers and less representation in training material.
+  limitations: The authors acknowledge potential limitations from machine translation and identify evaluation of
+    more models and use of professional human translators as future work.
+  sources:
+  - https://arxiv.org/abs/2506.03051
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9c97520aed]
   extracted: 2026-12-23

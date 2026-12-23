@@ -33,6 +33,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 137 English and 135 Kiswahili items (20 of each public)
+card:
+  task: Answer an English-language multiple-choice or short-answer question about a formal feature of English or
+    Kiswahili relevant to foundational literacy.
+  items_built: An automated pipeline extracted linguistic facts from curricula, reference grammars, teacher guides
+    and pupil books, drafted questions, checked for flaws and selected items using responses from 10 models to preserve
+    coverage and distinguish performance. A pedagogy expert reviewed each language's selected items, followed by
+    a native-speaking early-literacy expert for Kiswahili, producing 137 English and 135 Kiswahili items.
+  example: In the written word fedha, the letters d and h together stand for how many consonant sounds? (A) one
+    single sound (B) three separate sounds (C) two separate sounds (D) no sound at all
+  scoring: Multiple-choice responses are parsed and compared with the correct option, while short answers receive
+    a majority verdict from three LLM judges against the accepted-answer list. Accuracy is the percentage correct
+    among scored responses, with unresolved multiple-choice responses excluded from the denominator and their count
+    reported separately.
+  judge: Regular-expression answer matching, Claude Sonnet 5, GPT-5.6 Terra and Gemini-3.6 Flash assign verdicts.
+  scale: Correct or incorrect per scored item; percentage accuracy over scored items.
+  validation: Pairwise short-answer judge agreement was 97.5-98.7% in Kiswahili (Cohen's κ 0.944-0.970) and 92.8-96.4%
+    in English (κ 0.773-0.897). All three judges agreed on 97.0% and 92.1% of responses, respectively; checks found
+    no meaningful preference for responses from a judge's own provider.
+  score_meaning: Higher accuracy means more linguistic facts answered correctly; 90% means nine in ten scored responses
+    were accepted as correct. Short-answer matching permits differences in capitalisation, hyphenation and spacing,
+    but not unlisted synonyms or paraphrases.
+  annotation_process: Each short answer is scored by one judge from each of three providers, with disagreements
+    resolved by majority vote. Reasoning blocks are removed before judging, and each judge returns a boolean verdict
+    and written justification. Multiple-choice responses that fail parsing go to Claude Sonnet 5 to determine whether
+    they indicate the correct letter.
+  results: Among models costing at most $0.10 per million tokens under a 3:1 input-to-output ratio, Qwen3.7 Flash
+    performed best, scoring 96.4% in English and 69.6% in Kiswahili.
+  limitations: English-language questions provide a favourable setting that can overstate target-language performance,
+    factual recall does not establish classroom application, and results reflect one fixed inference configuration.
+  sources:
+  - https://arxiv.org/abs/2611.34823
+  - https://github.com/Fab-Inc/qa-benchmarks-monorepo
+  - https://www.fab-ai.org/quality
+  - https://www.fab-ai.org/benchmarks?benchmarkType=foundational-literacy
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 73
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7816a542e0, r_94a79cc0c0, r_9b3d7c7d01]
   extracted: 2026-12-23

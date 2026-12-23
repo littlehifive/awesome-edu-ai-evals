@@ -28,6 +28,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 47,234 conversations (40,000 train, 7,234 test)
+card:
+  task: Conduct a multi-turn conversation as a teacher to help a simulated student learn an assigned topic.
+  items_built: The authors prompted Gemini Ultra to generate each complete teacher-student conversation at once,
+    sampling teaching and learning preferences and reactions to mismatched methods to vary the interactions. The
+    prompt requested roughly 10 to 15 turns, producing 40,000 training conversations and 7,234 test conversations
+    with topic and preference metadata.
+  example: ''
+  scoring: A prompted LLM compares two complete conversations with the same initial context using instructions defining
+    a good learning interaction. Results are average pairwise preferences over 1,600 conversations for Flan-T5 XL
+    evaluations and 1,000 conversations for Gemini Ultra evaluations.
+  judge: Flan-T5 XL (3B) judges the broad comparison, and Gemini Ultra judges the best candidates.
+  scale: Pairwise preference probability from 0 to 1; average preference against each comparison model.
+  validation: The authors verified that Flan-T5 XL judgments correlated with Gemini Ultra judgments.
+  score_meaning: Higher average preference means the judge favors a model's complete teaching conversations more
+    often than its opponent's; 0.5 indicates equal preference. The score measures alignment with the LLM judge's
+    preferences, rather than human preferences.
+  annotation_process: Conversation pairs sampled from the teacher and student models were labeled by prompting a
+    high-capacity LLM with comparison criteria. For the Flan-T5 XL evaluation, each method was run with three seeds,
+    and results were averaged across all nine seed pairings.
+  results: MTPO-τ outperformed MTPO and multi-turn RLHF, and all multi-turn methods outperformed the single-turn
+    baselines.
+  limitations: The authors identify the relatively small T5-based models and prompt-based environments as limitations
+    of the experimental setup.
+  sources:
+  - https://arxiv.org/abs/2405.14655
+  - https://github.com/google-research-datasets/Education-Dialogue-Dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 70
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 37
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_00d86c65f6, r_c61100300c]
   extracted: 2026-12-23

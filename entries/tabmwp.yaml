@@ -29,6 +29,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 38,431 problems (23,059 train, 7,686 dev, 7,686 test)
+card:
+  task: Use the table and question text to produce a numerical answer for a free-text problem or select an answer
+    from the supplied choices.
+  items_built: The authors used a script to extract tables, questions, options, correct answers and detailed solutions
+    from web pages using HTML tags. They shuffled choice options, removed redundant solution text, manually rewrote
+    some solutions for readability, and removed problems with identical table, question and answer text.
+  example: '"As part of a project for health class, Cara surveyed local delis about the kinds of sandwiches sold.
+    Which shop sold fewer sandwiches, Sandwich City or Express Sandwiches?"'
+  scoring: 'Generated answers are compared automatically with the correct answers: numerical predictions and references
+    are normalized to two decimal places, while multiple-choice predictions are mapped to the most similar option.
+    Accuracy is computed on 7,686 test problems, with the two few-shot GPT-3 baselines and PromptPG reporting mean
+    accuracy across three runs.'
+  judge: An automated answer checker assigns correctness.
+  scale: Correct or incorrect per problem; percentage answer accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more final answers are correct; an accuracy of 80% means four out of five
+    evaluated problems were answered correctly.
+  annotation_process: Manually designed regular expressions extract the answer from GPT-3 output before automatic
+    comparison with the answer key.
+  results: At release, PromptPG with GPT-3 achieved the best model accuracy of 68.23%, compared with 62.92% for
+    the strongest baseline, few-shot chain-of-thought GPT-3. Human accuracy was 90.22%.
+  limitations: The authors identify failures on problems with complex tables or requiring higher-level mathematical
+    reasoning.
+  sources:
+  - https://arxiv.org/abs/2209.14610
+  - https://github.com/lupantech/PromptPG
+  - https://promptpg.github.io/
+  extracted: '2026-12-23'
+signals:
+  citations: 508
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 164
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a47d43822c]
   extracted: "2026-12-23"

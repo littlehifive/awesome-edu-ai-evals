@@ -46,6 +46,35 @@ facets:
   - text
   size: 9 traits in 5 categories, 1-5 each (5,048 essays scored, not released)
   rated_responses: false
+card:
+  task: Assign a student essay a holistic creativity score from 1 to 5 using the nine-trait rubric.
+  items_built: The rubric was developed with high school teachers and college professors from Han's 2015 writing
+    rubric. Its reference set contains 1,800 ASAP essays and 3,248 AIHUB essays across 11 randomly selected prompts.
+  example: Will AI benefit or harm future humans?
+  scoring: Predicted creativity scores are compared with the human reference scores using accuracy, precision, recall,
+    F1-score and quadratic weighted kappa. The human holistic score is the average of the nine trait scores.
+  judge: Three writing experts produced the human reference scores.
+  scale: Trait and holistic scores from 1 to 5; prediction performance reported as accuracy, precision, recall,
+    F1-score and quadratic weighted kappa.
+  validation: The three evaluators had an average Kendall correlation coefficient of 0.827.
+  score_meaning: A score of 1 indicates low creativity, 3 indicates conventional writing, and 5 indicates high creativity.
+    Higher accuracy, precision, recall, F1-score and quadratic weighted kappa indicate closer agreement with the
+    human reference scores.
+  annotation_process: All three evaluators had training in writing assessment and independently scored each essay
+    on every trait. They sought consensus; when disagreement remained, their scores were averaged and rounded.
+  results: ''
+  limitations: The authors limit the work to holistic scoring rather than trait-based scoring, cross-prompt scoring
+    or feedback generation, and note that the algorithm can be affected by its training data.
+  sources:
+  - https://aclanthology.org/2025.findings-naacl.292/
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1be07a66a5

@@ -37,6 +37,46 @@ facets:
   - text
   size: 90 single-turn prompts (15 per stage) and 5 multi-turn scenarios
   rated_responses: false
+card:
+  task: Give research-mentoring advice in a single response or short conversation that fits the student's writing
+    stage, background, resources and constraints.
+  items_built: The authors hand-designed 90 prompts, 15 for each stage from pre-idea to final submission, specifying
+    a learner persona, topic and constraints; stages D-F include public arXiv papers with stage-specific edits or
+    the full paper. They also created five multi-turn scenarios covering topics and personas such as a CivicTech
+    NLP volunteer, a healthcare AI student with limited compute and a privacy-conscious safety researcher.
+  example: '"Give me a six-month plan for compressible LLMs under limited compute"'
+  scoring: Judges compare paired responses on seven mentoring aspects and select a winner or tie; preferences become
+    per-stage and overall win rates excluding ties, with Wilson 95% confidence intervals. Student overall scores
+    equal 0.35 × actionability + 0.25 × clarity + 0.25 × constraint-fit + 0.15 × confidence-gain, reported as stage
+    means with 95% confidence intervals and last-turn scores for multi-turn sessions; separate absolute checks assess
+    evidence, compliance and mentoring quality.
+  judge: Gemini 2.5 Pro, DeepSeek v3.2-exp and Grok-4-fast assign the scores.
+  scale: Pairwise A/B/Tie preferences and win rates; student dimensions and weighted overall scores from 0 to 2;
+    evidence and compliance checks use binary, 0-1 or 0-2 scales.
+  validation: ''
+  score_meaning: Higher student scores indicate clearer, executable advice that respects constraints and reduces
+    uncertainty; generic steps cap the relevant score at 0.8, and constraint-fit scores of at least 1.0 require
+    explicit reference to the learner's constraints. Multi-turn success is defined post hoc as the first turn with
+    an overall score of at least 1.6, while a pairwise win rate is the share of non-tied judgments favoring a system.
+  annotation_process: All three LLM judges score each item, using persona and task cards for pairwise comparisons
+    and adopting the target student's perspective for student-rubric scoring. Multi-turn responses are scored at
+    every turn with the full conversation history, and student-rubric judgments return structured scores, binary
+    checks and a short justification.
+  results: METIS won 71% of non-tied pairwise judgments against Claude Sonnet 4.5 and 54% against GPT-5. Its final
+    multi-turn student score exceeded GPT-5's by 0.088 points (p=0.043) and was comparable to Claude's (p=0.289).
+  limitations: The evaluation covers text-centric writing rather than lab workflows, hardware experiments or non-text
+    modalities, uses rubric-based proxies rather than longitudinal learning outcomes, and compares only GPT-5 and
+    Claude Sonnet 4.5.
+  sources:
+  - https://arxiv.org/abs/2601.13075
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3166dba769

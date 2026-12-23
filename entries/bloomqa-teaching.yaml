@@ -37,6 +37,38 @@ facets:
   modality:
   - text
   size: 20,000 MCQs from 5,000 scenarios; 4,987 dialogues (teaching domain); 2,400 MCQs sampled for the reported evaluation
+card:
+  task: Choose the correct teaching practice from five options for a classroom scenario, identifying the violation,
+    explaining its cause, selecting a corrective action, or comparing relevant practices.
+  items_built: GPT-4o-mini generated 5,000 implicit violation scenarios from expert-verified practices in Lang's
+    Small Teaching, then expanded each into Remember, Understand, Apply and Analyze questions. Automatic checks
+    covered required fields, length, duplicates, realism and answer leakage, retaining 36 teaching practices; three
+    experts independently reviewed 50 randomly sampled teaching scenarios.
+  example: Which practice should be used next time to address the problem?
+  scoring: Each selected option is automatically compared with the labeled correct answer, and accuracy is the proportion
+    of questions answered correctly. The reported Teaching evaluation gives each model the same 2,400 questions,
+    evenly divided across the four Bloom levels.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; accuracy overall and by Bloom level.
+  validation: Across the three domains, expert review of generated items yielded 94% inter-rater agreement (141/150)
+    and 96% overall acceptability. In Teaching, 35 of 36 practices (97.2%) strongly separated models, and 26 of
+    36 (72.2%) showed large differences across Bloom levels.
+  score_meaning: Higher accuracy means the model more often selects the keyed teaching practice for the scenario
+    and question type. Random guessing among the five options gives 20% accuracy.
+  annotation_process: Model answers are scored automatically against the answer key.
+  results: ''
+  limitations: The authors could not fit full Item Response Theory models because the evaluation used too few models
+    and their outputs were correlated.
+  sources:
+  - https://arxiv.org/abs/2601.20253
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7b806f865a

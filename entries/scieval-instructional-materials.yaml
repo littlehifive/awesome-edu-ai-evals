@@ -44,6 +44,50 @@ facets:
   modality:
   - text
   size: 273 lesson-level materials, 3,549 criterion scores (13 criteria)
+card:
+  task: Assign a 0 to 3 EQuIP criterion score to a K-12 science lesson and justify it with evidence quoted from
+    the lesson and page references.
+  items_built: The authors paired instructional materials from OpenSciEd, BSCS, CREATE for STEM Institute, and K-12
+    Alliance at WestEd with official EQuIP evaluation reports, transferring unit-level scores and rationales to
+    individual lessons. The reported final dataset spans 32 units and 4,499 pages, with 218 training PDFs and 55
+    test PDFs split by document and stratified by mean rubric score.
+  example: ''
+  scoring: Predicted criterion scores are compared automatically with expert reference scores using accuracy, recall,
+    quadratic weighted kappa and macro-F1 across evaluated test instances; prediction failures are excluded. Evidence
+    Match Rate is the proportion of predicted evidence sentences whose maximum similarity to any reference evidence
+    sentence exceeds 0.65.
+  judge: Automatic metrics compare predictions with reference scores and evidence prepared by two science education
+    researchers.
+  scale: Criterion scores from 0 to 3; accuracy, recall, macro-F1, quadratic weighted kappa and Evidence Match Rate,
+    reported as percentages.
+  validation: On 29 calibration lessons, agreement improved from 60.6% and Cohen's kappa 0.227 to 89.7%, kappa 0.724
+    and ICC(2,1) 0.725. On 24 overlapping lessons during full annotation, agreement was 95%, kappa 0.858 and ICC(2,1)
+    0.872.
+  score_meaning: A score of 0 means N/A when lesson-level evidence cannot be traced, 1 means Inadequate, 2 means
+    Adequate and 3 means Extensive. Higher evaluation metrics indicate closer agreement with expert scores or evidence,
+    but Evidence Match Rate measures semantic similarity rather than correct page locations.
+  annotation_process: Two researchers familiar with NGSS independently annotated 29 lessons under training and review
+    led by two senior science education researchers. After two senior-led adjudication meetings, they established
+    shared decision rules, revised annotations and independently rescored those lessons. They then annotated the
+    full corpus, double-coding 24 overlapping lessons to monitor reliability.
+  results: Qwen3-4B-Instruct fine-tuned with data augmentation achieved the highest macro-F1 of 38.69%, recall of
+    38.77% and quadratic weighted kappa of 25.73%, with 45.53% accuracy. The unfine-tuned Qwen3-4B-Instruct had
+    the highest Evidence Match Rate at 36.04%, compared with 28.42% for the augmented fine-tuned model.
+  limitations: The authors identify unreliable page grounding, an evidence metric that misses page-location errors,
+    insufficient training data for larger models, long PDF inputs and computational limits that restricted prompt
+    and model comparisons.
+  sources:
+  - https://arxiv.org/abs/2604.25472
+  - https://github.com/SciEval-Benchmark/SciEval
+  - https://scieval-benchmark.github.io/SciEval/
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a9b7217679

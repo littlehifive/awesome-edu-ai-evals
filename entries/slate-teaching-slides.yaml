@@ -25,6 +25,47 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 90 instructional units, 1,133 assessable sub-items
+card:
+  task: Generate a self-contained HTML teaching slide deck from a puzzle-derived instructional unit and structured
+    course outline to teach the target linguistic rules without exposing assessment answers.
+  items_built: Trained annotators converted 90 linguistics olympiad puzzles into concept-centered teaching units
+    containing 1,133 assessment sub-items, extracting rules, examples, exceptions and difficulty ratings. They compiled
+    outlines specifying objectives, required rules, prohibited content, visual aids and transfer design, and created
+    two near-transfer and two far-transfer items per unit, withholding transfer answers from generators.
+  example: ''
+  scoring: D1 and D2 scores average ratings across five subdimensions, three judges and five independent runs per
+    judge; D3 automatically measures rendered-deck properties such as words per slide, visual aid completeness and
+    exercise inclusion. D4 measures a student model's accuracy before and after studying the deck and on new transfer
+    items, reporting puzzle-level macro averages and posttest minus pretest accuracy.
+  judge: Claude Opus 4.7, Gemini-3.1-Pro and GPT-5.4 grade D1/D2; automated measurements assess D3, and Qwen3-VL-8B-Instruct
+    supplies D4 learner responses.
+  scale: D1/D2 ratings from 1 to 5; D3 visual-property measurements; D4 posttest gain in percentage points and near-
+    and far-transfer accuracy.
+  validation: On 29 decks, human-human ICC was 0.80 for D1 and 0.72 for D2, while human-model Pearson correlation
+    was 0.80 and 0.69, respectively. A 30-participant, three-system human pilot showed 85.7% per-puzzle directional
+    agreement with the VLM learner and identical system rankings (Spearman ρ = 1.0).
+  score_meaning: Higher D1 and D2 scores indicate better linguistic validity and instructional design; positive
+    posttest gain means the learner answered more source items correctly after study, while negative gain means
+    performance worsened. Near-transfer accuracy measures applying taught rules to new inputs with the same structure,
+    whereas far-transfer accuracy measures generalization across domains or functional contexts.
+  annotation_process: Each panel judge independently rated all ten D1/D2 subdimensions in five runs. For validation,
+    three doctoral-trained linguistics experts independently rated 29 stratified-sample decks after rubric calibration;
+    two had low-resource language experience, and one had more than three years of language-teaching and slide-design
+    experience.
+  results: Claude Opus 4.7 achieved the largest posttest gain, 5.46 percentage points above the 23.78% pretest baseline;
+    GPT-5.4 had the highest D1 score, 4.20 out of 5. Four of the ten systems produced negative learning gains.
+  limitations: The authors limit SLATE to explicit rule-based instruction and static, single-session study, noting
+    that VLM learners differ from humans and that human validation covers only three systems and 30 participants.
+  sources:
+  - https://arxiv.org/abs/2609.06212
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7ce5166859]
   extracted: '2026-12-23'

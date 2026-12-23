@@ -29,6 +29,48 @@ facets:
   rated_responses: true
   modality: [text]
   size: 168 argument sections from 62 cases (test set), 176 logical-fallacy samples, plus adversarial DECORUM, RAGE-BAIT and SWITCHING-SIDES sets
+card:
+  task: Generate the next question for a named Supreme Court justice given the case facts, legal question and preceding
+    oral-argument dialogue.
+  items_built: The test uses 168 transcript sections from 62 cases, drawn from cleaned U.S. Supreme Court oral arguments
+    obtained through the Oyez API. GPT-4o generated altered advocate responses for adversarial tests and a 176-item
+    logical-fallacy set, with each sample manually reviewed.
+  example: ''
+  scoring: Automated graders assess responses to provocative behavior and logical flaws, classify question types
+    and tone, and measure recall of GPT-4o-extracted legal issues; question-type distributions are compared with
+    real transcripts using Jensen-Shannon divergence. Human realism win rates use (wins + 0.5 × ties) / total matches,
+    and overall model rankings average ranks across the evaluated metrics.
+  judge: Qwen3-32B grades most automated metrics, gpt-oss-120b grades issue coverage, and law students or AI-and-law
+    graduate researchers judge realism.
+  scale: Twenty metrics covering response success rates, weighted preference win rates, issue recall, question-type
+    Jensen-Shannon divergence and tone distributions.
+  validation: The LLM judges were checked against 144 hand-annotated samples.
+  score_meaning: Higher success rates, issue recall and preference win rates indicate better performance, while
+    lower question-type divergence means closer agreement with real questioning patterns. Narrow issue coverage
+    requires every subcomponent of an issue, broad coverage requires any aspect, and unusually supportive tone flags
+    possible sycophancy rather than failure to match a strict transcript target.
+  annotation_process: The release includes seven human annotators across classification, side-by-side comparison
+    and arena-style preference tasks; preference raters selected the more realistic response, a tie or both responses
+    as bad. Issue coverage used 30 randomly sampled transcript sections, with questions generated for each of nine
+    justices using three seeds.
+  results: Prompt-based Gemini-2.5-Pro ranked first overall by average rank across metrics. Agentic Gemini-2.5-Pro
+    had the highest human preference win rate at 55.6%, compared with 41.1% for real justice turns, which the authors
+    caution does not mean it outperformed real justices.
+  limitations: The authors identify Supreme Court-specific scope, proxy scores rather than measured learning gains,
+    limited human judgments, possible LLM-grader bias, simplified dialogue without interruptions or justice-to-justice
+    exchanges, static justice profiles and no appellate oral-argument experience among the authors or annotators.
+  sources:
+  - https://arxiv.org/abs/2603.04718
+  - https://huggingface.co/datasets/ai-law-society-lab/oral-args-data-and-results
+  - https://github.com/princeton-polaris-lab/ai-assisted-moot-courts
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: 2947
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b27fb99532]
   extracted: '2026-12-23'

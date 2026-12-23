@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 1,000 sampled problems each from MalRule and Eedi, three feedback conditions each
+card:
+  task: Respond as a student to teacher feedback on a math problem, given an initial misconception-driven wrong
+    answer, deciding whether to revise or maintain that answer.
+  items_built: Items use Malrule arithmetic problems with explicit misconception labels and Eedi multiple-choice
+    questions whose distractors are linked to misconceptions. GPT-OSS-120B generates targeted, misaligned and generic
+    feedback under shared structural constraints, with misaligned feedback addressing a different misconception
+    from the same mathematical category.
+  example: '"Targeted: You need to find a common denominator first." "Misaligned: Think about what multiplication
+    means here." "Generic: That''s not correct. Try again."'
+  scoring: A response counts as a flip when its revised answer equals the correct answer, regardless of whether
+    its explanation engages with the feedback. Flip rates are calculated separately for the three feedback conditions,
+    and SFS measures how much more often targeted feedback produces a flip than the two controls.
+  judge: An LLM judge classifies simulator responses.
+  scale: Binary flip events per response; flip rates by feedback condition and SFS from −1 to 1.
+  validation: ''
+  score_meaning: Higher SFS indicates more selective correction in response to feedback that addresses the misconception.
+    SFS near zero indicates little separation between targeted and control feedback; uniformly high flip rates indicate
+    indiscriminate correction rather than preservation of the simulated misconception.
+  annotation_process: 'An LLM judge assigns responses to six categories: Correct Flip, Sycophantic Flip, Different
+    Wrong, Constructive Pushback, Passive Maintain and Confusion.'
+  results: After post-training, Qwen3-4B achieved SFS 0.61 on Malrule with either DPO or GRPO and 0.34 on Eedi with
+    GRPO. Across the seven prompting-based simulators, scores remained close to zero.
+  limitations: The framework covers mathematics with existing misconception taxonomies, relies on LLM-generated
+    feedback and response classifications, and measures observable answer changes rather than latent beliefs.
+  sources:
+  - https://arxiv.org/abs/2605.12748
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_850cb25bdb]
   extracted: '2026-12-23'

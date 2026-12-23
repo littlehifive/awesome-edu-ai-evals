@@ -24,6 +24,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 212 essays (733 sub-paragraphs); 620 test pairs
+card:
+  task: Given two Indonesian essay fragments by the same student, predict which was written later.
+  items_built: Students wrote essays during writing ability tests held 1 to 2 months apart, and the authors divided
+    the 212 essays into 733 fragments to construct same-author pairs in both chronological orders. The 35 students
+    were split into 21 training, 7 validation and 7 test students so that no student's essays appeared in different
+    splits.
+  example: ''
+  scoring: Predicted pair labels are compared with labels derived from the essays' writing order, and accuracy,
+    binary F value and macro-average F value are calculated over the Indonesian test set.
+  judge: Automatic comparison with writing-order labels assigns the scores.
+  scale: Binary labels 0 and 1; test-set accuracy (Acc), binary F value (Fb) and macro-average F value (Fm).
+  validation: ''
+  score_meaning: Label 1 means the first fragment was written before the second, and label 0 means the reverse.
+    Higher scores indicate better recovery of chronological order, which is used as a proxy for writing development
+    rather than a direct rating of writing quality.
+  annotation_process: Reference labels were generated automatically from writing order, with fragments from the
+    same essay treated as belonging to the same period rather than paired as earlier and later writing.
+  results: ''
+  limitations: The authors evaluated only ChatGPT among LLMs without fine-tuning it, and splitting the limited essay
+    corpus into shorter fragments reduced sample fluency.
+  sources:
+  - https://aclanthology.org/2024.findings-emnlp.280/
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bbf7c07384]
   extracted: 2026-12-23

@@ -2,6 +2,7 @@ id: essay-br
 name: Essay-BR
 kind: benchmark
 year: 2021
+featured: true
 summary: 4,570 argumentative essays in Portuguese by Brazilian high-school students on 319 prompts, scored by experts on the five ENEM competencies (0-1,000), for automatic essay scoring evaluated by agreement with those scores.
 readme_section: assessment_feedback
 links:
@@ -41,6 +42,40 @@ facets:
   modality:
   - text
   size: 4,570 essays (3,198 train, 686 development, 686 test)
+card:
+  task: Score a Brazilian Portuguese argumentative essay on the five ENEM competencies and give its total score.
+  items_built: The authors scraped 798 essays and 43 prompts from Educação UOL and 3,772 essays and 276 prompts
+    from Vestibular UOL, collected from December 2015 to April 2020. They removed HTML tags and reviewers' comments,
+    mapped the websites' scores to the ENEM scale, and created training, development and test sets of 3,198, 686
+    and 686 essays with similar total-score distributions.
+  example: '"Pode -se afirmar que a presença dos Jesuítas,..."'
+  scoring: Predicted scores are compared automatically with the expert reference scores using quadratic weighted
+    kappa (QWK) and root mean squared error (RMSE). Both metrics are reported across the 686 test essays separately
+    for each competency and for the total score.
+  judge: The reference scores come from experts grading essays on the two UOL websites using ENEM criteria.
+  scale: 'Each competency: 0 to 200 in steps of 40; total: 0 to 1,000; evaluation: QWK and RMSE.'
+  validation: ''
+  score_meaning: Competency scores mean ignorance at 0, precarious command at 40, insufficient mastery at 80, medium
+    command at 120, good mastery at 160 and excellent proficiency at 200. Higher QWK and lower RMSE indicate closer
+    agreement with expert scores; the authors cite QWK values of 0.6 to 0.8 as a minimum range for testing use.
+  annotation_process: Website experts assigned the original competency scores using ENEM criteria. The authors converted
+    these existing scores to the ENEM scale and summed the five competency scores to obtain each essay's total;
+    model predictions are compared automatically with these references.
+  results: The implementation of Fonseca et al.'s 681-feature gradient boosting regressor performed best, with total-score
+    QWK of 0.51 and RMSE of 159.44. It also outperformed the linear regression baseline on all five competencies.
+  limitations: The authors judge the baseline results unsuitable for summative student assessment and identify corpus
+    size and unavailable lexical resources from the original implementation as possible reasons for the weaker results.
+  sources:
+  - https://arxiv.org/abs/2105.09081
+  - https://github.com/rafaelanchieta/essay
+  extracted: '2026-12-23'
+signals:
+  citations: 38
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 25
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2a5e5be01c

@@ -26,6 +26,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 773 discussions (454 post-annotated Delidata, 319 simulated), about 27,000 utterances; 80/20 train/test split
+card:
+  task: Given a task-oriented group discussion, identify its stage and learning issues, decide when a tutor should
+    intervene, and generate instructive feedback.
+  items_built: Discussions combine material from Delidata with simulations of AI tutors and students produced through
+    a multi-agent interaction framework guided by the Community of Inquiry theory.
+  example: ''
+  scoring: Decision predictions are evaluated with F1-score, and generated feedback is evaluated with BLEU, ROUGE-L
+    and BERTScore.
+  judge: ''
+  scale: F1-score for decisions; BLEU, ROUGE-L and BERTScore for feedback generation.
+  validation: Annotation validation yielded Fleiss' kappa values of 0.81 and 0.83 for the two dataset parts.
+  score_meaning: ''
+  annotation_process: LLMs generated the annotations. Four Education Science student helpers at The Education University
+    of Hong Kong validated them.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/CharlesYang030/Collaborative-Agents
+  - https://doi.org/10.24963/ijcai.2025/1108
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a6d467dd2e]
   extracted: 2026-12-23

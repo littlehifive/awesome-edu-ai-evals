@@ -28,6 +28,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5,491 problems (2,955 one-unknown linear, 1,636 two-unknown linear, 900 one-unknown non-linear)
+card:
+  task: Generate an equation or set of equations that solves a Chinese math word problem.
+  items_built: The authors extracted problems from a Chinese K-12 math word problem bank and labeled them with structured
+    equations and answers. They report 2,955 one-unknown linear problems, 1,636 two-unknown linear problems and
+    900 one-unknown nonlinear problems.
+  example: 鸡兔同笼 ， 上数 有 NUM(n0 [20]) 个头 ， 下数 有 NUM(n1 [50]) 条腿， 可知 鸡 数量 为 多少 ？
+  scoring: A prediction is correct when the calculated value of its expression tree equals the reference answer,
+    rather than requiring an identical equation. Answer accuracy is the percentage of correct predictions, evaluated
+    using five-fold cross-validation.
+  judge: Automatic comparison with the reference answer.
+  scale: Correct or incorrect per problem; percentage answer accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more problems have the correct numerical answer; it does not require the
+    generated equation to match the reference equation exactly.
+  annotation_process: Predicted expressions are evaluated automatically and their calculated answers are compared
+    with the stored reference answers.
+  results: SAU-Solver achieved the highest HMWP answer accuracy at 44.83%, compared with 27.4% for StackDecoder
+    and 23.2% for Seq2Seq-attn with significant number identification.
+  limitations: The authors report that their solver's accuracy decreases as expression trees grow larger, showing
+    limitations in predicting long equations and handling more complex reasoning.
+  sources:
+  - https://aclanthology.org/2020.emnlp-main.309/
+  - https://github.com/QinJinghui/SAU-Solver
+  extracted: '2026-12-23'
+signals:
+  citations: 75
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 14
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_deae8675a9]
   extracted: 2026-12-23

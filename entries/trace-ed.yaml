@@ -24,6 +24,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 dimensions with metrics; demonstration on 10 synthetic responses, 900 runs
+card:
+  task: Grade a short-answer response against three rubric indicators and provide an explanation for the grade.
+  items_built: TRACE-ED was developed using Design Science Research to evaluate the transparency of LLM grading
+    architectures. Its demonstration used 10 synthetic short-answer responses and a Monte Carlo experimental design.
+  example: ''
+  scoring: Reliability is measured using ICC(1,k), while grounding and explanation coherence are measured using
+    semantic similarity thresholds and polarity alignment metrics. Architectural differences are compared using
+    Welch's t-test and Cohen's d effect sizes.
+  judge: ''
+  scale: ICC(1,k), grounding rate, coherence score and contradiction rate.
+  validation: ''
+  score_meaning: Transparency is represented across five dimensions rather than as a single overall score. Higher
+    grounding and coherence scores indicate more semantic grounding and more coherent explanations, while a higher
+    contradiction rate indicates more contradictions.
+  annotation_process: The experiment compared single-agent and multi-agent graders at multiple temperature settings,
+    with 15 repetitions per condition and 900 runs in total.
+  results: The multi-agent architecture achieved ICC(1,k) = 0.9921, grounding rate = 0.763 and coherence score =
+    0.782, with grounding and coherence improvements of d = 3.72 and d = 7.90. Its contradiction rate was 0.031,
+    a minor increase with d = 0.43.
+  limitations: ''
+  sources:
+  - https://doi.org/10.21203/rs.3.rs-8985839/v1
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ac2b61a06b]
   extracted: 2026-12-23

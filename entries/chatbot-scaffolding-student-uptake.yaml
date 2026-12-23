@@ -46,6 +46,42 @@ facets:
   modality:
   - text
   size: 2 metrics with 5-level anchors; applied to 9,490 chats from 9 datasets
+card:
+  task: Conduct a tutoring dialogue in which each tutor turn is evaluated for scaffolding and each student turn
+    for uptake of that scaffolding.
+  items_built: The framework applies to multi-turn student-tutor chats involving human or LLM participants. Its
+    scaffolding rubric draws on MathDial, MathTutorBench, EduBench and LearnLM, and both metric definitions were
+    iteratively validated during scoring-pipeline development.
+  example: ''
+  scoring: GPT-5-mini assigns rubric-based scores to each turn using the chat history up to that turn as context.
+    Turn scores are averaged within each chat, and the Student Uptake mean is linearly mapped from 1-5 to −1-+1.
+  judge: GPT-5-mini assigns the turn-level scores.
+  scale: Integer scores from 1 to 5 per turn; per-chat means, with Student Uptake rescaled to −1 to +1.
+  validation: The scaffolding judge distinguished human-labeled high- and low-scaffolding responses with 93.8% accuracy
+    on a random 15% sample of MathTutorBench reward-model training data comprising 550 chats. Two human raters reviewing
+    282 chats agreed with an average of 78.9% of the uptake judge's per-chat scores; agreement between their agree/disagree
+    judgments was Gwet's AC1 = 0.580.
+  score_meaning: Higher scaffolding scores indicate more guidance through targeted questions and minimal hints rather
+    than answer revelation. Higher uptake indicates that students follow the chatbot's framing, while lower uptake
+    indicates that students direct the interaction themselves; +1 represents pure uptake, and +0.5 includes on-topic
+    observations, elaborations or follow-up questions.
+  annotation_process: Empty turns, greetings and structurally predefined exchanges such as opening questions are
+    removed before scoring. For the uptake validation, chats were sampled across rounded per-chat score bins to
+    include typical and outlier interactions, and both raters reviewed all turn scores before recording agreement
+    or disagreement with each chat's score.
+  results: ''
+  limitations: Student Uptake measures whether students follow the chatbot's framing, not whether doing so is productive
+    for learning.
+  sources:
+  - https://arxiv.org/abs/2606.15766
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_af2e1910a8

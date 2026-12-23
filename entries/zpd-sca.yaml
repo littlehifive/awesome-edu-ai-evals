@@ -28,6 +28,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: "about 4.7 million characters of labeled text in 12 genres"
+card:
+  task: Classify each Chinese reading text as most suitable for elementary, middle or high school students.
+  items_built: Researchers with expertise in educational psychology selected extracurricular book texts across 12
+    genres, including fairy tales, fantasy, science fiction, campus life and adventure. Annotation and filtering
+    removed unsuitable or controversial texts, reducing the corpus from over 8 million to 4.7 million Chinese characters.
+  example: ''
+  scoring: Model predictions are compared with the teachers' educational-stage labels to calculate accuracy and
+    F1 across texts. Cross-Level Migration Concentration (CLME) measures non-adjacent classification errors with
+    distance weighting, while the Weighted Directional Bias Index (WDBI) compares weighted upward and downward errors
+    while adjusting for class imbalance.
+  judge: The reference labels come from 60 Chinese "Special Grade" teachers, a government-recognized group representing
+    the top 0.15% of active teachers nationwide.
+  scale: 'Three labels: Elementary, Middle and High; aggregate accuracy, F1, CLME and WDBI.'
+  validation: ''
+  score_meaning: Each label identifies the educational stage whose average reading comprehension level matches the
+    text; higher accuracy and F1 mean closer agreement with the teachers, while lower CLME means fewer severe cross-stage
+    errors. Positive WDBI indicates overestimated text difficulty, negative WDBI indicates underestimated difficulty,
+    and values closer to zero indicate less directional bias.
+  annotation_process: At least 20 teachers independently evaluated each book for its suitability for specific educational
+    stages. Teachers were compensated at the highest rate permitted by the state, and unsuitable or controversial
+    texts were excluded after annotation.
+  results: Deepseek-V3 achieved the highest overall in-context performance, with 83.13% accuracy and an F1 score
+    of 0.8352; its CLME was 0.0350 and WDBI was 0.1081.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2508.14377
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1eef7664ac]
   extracted: 2026-12-23

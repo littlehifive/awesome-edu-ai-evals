@@ -25,6 +25,50 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3 published LLM judges; offline sets of 63 and 794 items (not released)
+card:
+  task: Respond to a student's tutoring request using the conversation and problem context, or classify the request
+    into the appropriate tutoring category.
+  items_built: The 63 answer-giveaway cases came from randomly sampled production completions flagged by an LLM
+    judge and confirmed by a human expert; each includes conversation history and system-prompt context, including
+    the problem and correct answer. The 794 Tutor Me classification cases came from randomly sampled production
+    requests, excluding test messages and inputs containing images, and pair each request with its expected category.
+  example: '"help, I don''t know how to do this" when the student works on the skill "Multiply with partial products
+    (2-digit numbers)."'
+  scoring: Offline assertions score each test-case/version output using expressions, custom logic or LLM judges,
+    then aggregate results by version into metrics such as precision, recall and F1; classification predictions
+    are compared with expected categories. Live metrics use conversation threads as the unit of analysis, with judge-based
+    estimates corrected using observed false-positive and false-negative rates and reported with 95% confidence
+    intervals.
+  judge: GPT-4o judges cognitive engagement; other LLM judges assess math errors and answer giveaways, while classification
+    uses the expected category and operational metrics use logs.
+  scale: 'Cognitive engagement: 1-10 rubric; live outcomes: percentages, turns per conversation, median latency,
+    Flesch-Kincaid grade level and words per response; offline classification: precision, recall and F1.'
+  validation: Against human ground truth, cognitive engagement achieved F1 0.83, Matthews correlation coefficient
+    0.75, false-positive rate 0.08 and false-negative rate 0.17; math error achieved 0.61, 0.55, 0.05 and 0.41 respectively;
+    answer giveaway achieved 0.77, 0.74, 0.03 and 0.29 respectively.
+  score_meaning: Cognitive engagement ratings mean off topic at 1, passive at 2-4, active at 5-7 and constructive
+    at 8-10. Higher next-item correctness means more students correctly answer a subsequent same-skill item independently
+    in the same session; lower math-error and pre-submission answer-giveaway rates mean fewer targeted tutor failures.
+  annotation_process: The cognitive-engagement judge was trained and calibrated against human pedagogical experts,
+    and the math-error judge against humans including math and pedagogy experts. The published cognitive-engagement
+    prompt instructs the judge to read the entire conversation and make a holistic judgment of the student's contributions.
+  results: Replacing GPT-4o with GPT-4.1 for Exercise tutor responses reduced answer giveaways by 96.66% ± 4.66%
+    and increased behavioral engagement by 9.93% ± 2.11%. Across more than 40 experiments over five months, next-item
+    correctness improved by 10% and cognitive engagement by 14%.
+  limitations: Single-turn offline evaluations cannot capture subsequent student behavior or the primary live outcomes,
+    small datasets quickly saturate and are difficult to keep representative, and students develop new ways to elicit
+    answers after changes.
+  sources:
+  - https://arxiv.org/abs/2608.11259
+  - https://sites.google.com/khanacademy.org/aied2026supplementalmaterial/home
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_69957af5a4]
   extracted: '2026-12-23'

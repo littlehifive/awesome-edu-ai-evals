@@ -29,6 +29,42 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 23,856 questions (18,191 multiple choice, 5,665 free-form)
+card:
+  task: Solve a Chinese K-12 mathematics question using its text and accompanying image, giving a selected option
+    or a free-form answer.
+  items_built: The authors selected 23,856 questions from a private bank of Internet-collected K-12 mathematics
+    questions, filtering out unsuitable images, non-Chinese questions and questions that did not require visual
+    information. GPT-4 checked question quality, while GPT-4 and a fine-tuned language model assigned knowledge
+    points followed by manual multi-level verification.
+  example: 如图，在矩形$$ABCD$$中，$$\angle DBC=30{}^\circ $$，$$DC=2$$，$$E$$为$$AD$$上一点，以点$$D$$为圆心，以$$DE$$为半径画弧，交$$BC$$于点$$F$$，若$$CF=CD$$，则图中的阴影部分面积为
+    $$\underline{}$$ ．（结果保留$$ \pi $$）
+  scoring: GradeGPT receives the question, reference answer and model response, extracts the answer-bearing content
+    and judges whether it is equivalent to the reference answer. Accuracy is the percentage of questions answered
+    correctly.
+  judge: GradeGPT, a 14-billion-parameter answer-comparison model trained on GPT-4-generated judgments, assigns
+    correctness labels.
+  scale: Per-answer <Yes> or <No>; overall accuracy as a percentage.
+  validation: GradeGPT achieved 96.1% judgment accuracy against GPT-4 API judgments.
+  score_meaning: <Yes> means the model's answer is equivalent to the reference answer, and <No> means it is not.
+    Higher accuracy means more questions were answered correctly; 35.2% means about 35 of every 100 questions were
+    judged correct.
+  annotation_process: Model responses are compared automatically with the reference answers. GradeGPT first identifies
+    the answer-bearing sentences, interprets key Chinese sentences in English, and then checks consistency with
+    the reference answer.
+  results: GPT4o had the highest overall model accuracy at 35.2%. Human performance on testmini was 80.1%.
+  limitations: CMMaTH primarily contains single-image problems and excludes multi-image contextual reasoning and
+    tasks requiring auxiliary line drawing, while GradeGPT evaluates results with only coarse assessment of reasoning.
+  sources:
+  - https://arxiv.org/abs/2407.12023
+  - https://github.com/zzli2022/CMMaTH
+  extracted: '2026-12-23'
+signals:
+  citations: 25
+  citations_source: OpenAlex
+  hf_downloads: 410
+  github_stars: 14
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2a7bdfe609]
   extracted: '2026-12-23'

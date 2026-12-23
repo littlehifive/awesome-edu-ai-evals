@@ -28,6 +28,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: "1,578 minimal pairs over 263 grammar items"
+card:
+  task: Correct the grammatical error in each English sentence while making only necessary changes.
+  items_built: Each teacher independently created three sentence pairs per grammar item, restricting errors to the
+    target grammar and adding alternative valid corrections where applicable. The sentences were designed to mimic
+    common learner errors and follow American English conventions.
+  example: '"*I want play soccer ." → "I want to play soccer ."'
+  scoring: The M2 scorer compares model edits with reference corrections, reporting precision, recall and F0.5 as
+    macro-averages across grammar items, either overall or within each CEFR level. Individual grammar items are
+    evaluated by recall; a separate targeted-recall evaluation uses only references that preserve the target grammar
+    item.
+  judge: The M2 scorer automatically scores corrections against teacher-written references.
+  scale: Precision, recall and F0.5 on a 0-100 scale; recall by grammar item and targeted recall.
+  validation: ''
+  score_meaning: 'Higher scores indicate better correction performance: precision measures how many proposed edits
+    match reference edits, while recall measures how many reference edits are recovered, and F0.5 weights precision
+    more heavily. Targeted recall measures correction against references that use the intended grammar item, rather
+    than alternative grammatical constructions.'
+  annotation_process: An annotation company recruited the two English teachers and an independent certified English
+    teacher as reviewer. The reviewer checked the sentence pairs and returned them to the writers for revision.
+    ERRANT automatically converted the source and reference sentences into M2 files for scoring.
+  results: GPT-4 outperformed Transformer and GECToR across all overall metrics. All three models performed worse
+    on B2 grammar items than on lower-level items.
+  limitations: The authors identify the dataset's small size, its error-operation distribution differing from learner-written
+    benchmarks, and its restriction to English as limitations.
+  sources:
+  - https://aclanthology.org/2025.acl-long.1026/
+  - https://github.com/SDS-NLP/CTSEG
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f24c1d5b69]
   extracted: 2026-12-23

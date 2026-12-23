@@ -43,6 +43,45 @@ facets:
   modality:
   - text
   size: 3,668 test essays (1,100 TOEFL11, 2,568 ELLIPSE), each with 8 kinds of counterfactual intervention
+card:
+  task: Assign a proficiency score to each original and counterfactual English-learner essay and, for feedback evaluation,
+    explain the score using the scoring rubric.
+  items_built: The authors generated eight intervention types using GPT-4 Turbo and rules applied to 1,100 TOEFL11
+    test essays from the 2006-2007 TOEFL exams and 2,568 ELLIPSE test essays written by grades 8-12 English learners.
+    They checked generated edits with seven linguistic measures and embedding similarity to assess targeted changes
+    and preservation of meaning.
+  example: '"In the up coming years i wanna save up and work hard to get money, so that i can open my own personal
+    store.."'
+  scoring: Predicted scores are compared with human ratings using weighted F1 and QWK for TOEFL11, and RMSE and
+    QWK for ELLIPSE. For each intervention, the original score is subtracted from the counterfactual score and averaged
+    across essays; feedback evaluation reports the percentage of pairs whose intervention annotators could identify.
+  judge: Human essay ratings provide the scoring reference, and three trained annotators evaluate feedback differences.
+  scale: 'TOEFL11: low, medium or high; ELLIPSE: 1-5 in 0.5-point increments; intervention effects: mean score change
+    on a 1-5 scale; feedback: detection percentage.'
+  validation: ''
+  score_meaning: Higher QWK and weighted F1 and lower RMSE indicate closer agreement with human ratings. Rubric
+    alignment means scores rise after error correction or increased language complexity and fall after errors, simplification
+    or sentence shuffling; higher feedback detection rates mean interventions are more identifiable from feedback
+    alone.
+  annotation_process: For feedback evaluation, the authors used a stratified sample of 200 ELLIPSE essays to obtain
+    200 original-counterfactual feedback pairs from GPT-4 Turbo. Three hired, trained annotators evaluated pairs
+    grouped by intervention type without seeing the essays, and results were determined by annotator voting.
+  results: DeBERTa achieved the highest QWK on both datasets, with 0.741 on TOEFL11 and 0.720 on ELLIPSE, and the
+    lowest ELLIPSE RMSE of 0.422; RoBERTa achieved the highest TOEFL11 weighted F1 of 0.795. LLMs responded more
+    comprehensively to rubric-based interventions than BERT-like models despite lower scoring agreement.
+  limitations: The interventions exclude prompt relevance and task fulfillment, and the feedback analysis examines
+    differences between paired outputs rather than comprehensively evaluating feedback quality.
+  sources:
+  - https://arxiv.org/abs/2405.19433
+  - https://github.com/YpLarryWang/beyond-agreement-aes-2024
+  extracted: '2026-12-23'
+signals:
+  citations: 33
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_07a10a95c8

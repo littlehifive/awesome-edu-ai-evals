@@ -24,6 +24,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: over 52,000 explanations on 15 questions
+card:
+  task: Predict ranked correctness and misconception labels for a student's written explanation of an answer to
+    a multiple-choice math question.
+  items_built: Students in grades 4 to 8 wrote over 52,000 explanations justifying their answer choices on 15 Eedi
+    Diagnostic Questions, each with one correct option and three distractors. Responses were selected for text quality
+    and labeled using a taxonomy developed by content experts at Vanderbilt University.
+  example: ''
+  scoring: Up to three ranked label predictions are compared automatically with the human-assigned reference label
+    for each response. The resulting average precision scores are averaged across responses to produce MAP@3.
+  judge: Automated comparison with reference labels assigned by 15 trained annotators with math tutoring experience.
+  scale: Per-response scores of 1, 0.5, approximately 0.33 or 0; overall MAP@3 from 0 to 1.
+  validation: ''
+  score_meaning: A response earns 1 if the reference label is ranked first, 0.5 if second, approximately 0.33 if
+    third, and 0 if absent from the three predictions. Higher MAP@3 means the model places the human-assigned label
+    nearer the top more often.
+  annotation_process: Annotators first determined whether the explanation was correct, then whether it contained
+    a target error or was incorrect for another reason, and finally which specific error was present. They assigned
+    labels based on the reasoning observable in the written explanations.
+  results: The top-performing models achieved MAP@3 scores above 0.94 and primarily used ensembles of large language
+    models.
+  limitations: The authors identify a need to expand coverage to additional grade levels and misconception types
+    and test the models' generalizability.
+  sources:
+  - https://the-learning-agency.com/the-cutting-ed/article/case-study-math-misconceptions-competition/
+  - https://www.kaggle.com/competitions/map-charting-student-math-misunderstandings
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_07fe4ab1a2, r_85816ac4a4]
   extracted: 2026-12-23

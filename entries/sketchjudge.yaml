@@ -25,6 +25,44 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 300 problems, 1,015 hand-drawn answers (470 correct, 545 incorrect)
+card:
+  task: Judge whether a hand-drawn answer satisfies the problem and identify its error types if incorrect, using
+    either the question and answer alone or an additional clean reference diagram.
+  items_built: Geometry and physics questions came primarily from past exams and textbooks, while chart and flowchart
+    tasks also included a small set of synthetic questions; three independent raters verified all questions and
+    reference diagrams, resolving disagreements by consensus. Eighteen contributors produced 1-9 paper or digital
+    drawings per question, which were digitized while preserving uneven strokes, construction traces and minor skew.
+  example: ''
+  scoring: Predicted correctness labels are compared automatically with the annotated labels to calculate accuracy
+    and false-negative and false-positive rates. Error diagnosis uses example-based F1, averaging the overlap between
+    predicted and annotated error sets only over answers that both the model and the annotation classify as incorrect.
+  judge: Automated evaluation compares predictions with human-verified correctness and error-type annotations.
+  scale: Binary correctness and sets of error labels per answer; overall accuracy and mean example-based F1.
+  validation: ''
+  score_meaning: Higher accuracy means more correct grading decisions, while higher example-based F1 means closer
+    agreement on error types within the jointly identified incorrect answers. False-negative rates measure rejection
+    of correct drawings, and false-positive rates measure acceptance of incorrect drawings.
+  annotation_process: Three annotators independently described errors in all incorrect sketches and cross-checked
+    their descriptions; GPT-4o clustered 50 representative descriptions per domain into draft categories, which
+    were manually reviewed and refined with subject experts, including frontline physics and math teachers. GPT-4o
+    then mapped the written descriptions to error types without seeing the sketches, and human annotators verified
+    and corrected these labels; correct answers received no error labels.
+  results: With reference diagrams, GPT-5 led the 16 evaluated models with 78.42% accuracy and 61.13 example-based
+    F1 on the full test set. Three non-expert human raters achieved 83.33% accuracy and 66.42 example-based F1 on
+    a stratified subset of 160 answers, with 40 per domain balanced between correct and incorrect answers.
+  limitations: The authors identify labor-intensive annotation and taxonomy updates, residual ambiguity between
+    closely related error categories, and limited coverage of broader real-world grading settings.
+  sources:
+  - https://arxiv.org/abs/2601.06944
+  - https://github.com/yuhangsu82/SketchJudge
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 7
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d801de2e63]
   extracted: '2026-12-23'

@@ -24,6 +24,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3,397 questions (2,726 train, 671 test)
+card:
+  task: Generate a question from a source passage and target answer, generate distractors for a question and correct
+    answer, or convert a question between normal and fill-in-the-blank formats.
+  items_built: Educators wrote and peer-reviewed the OpenStax textbook questions; the researchers filtered 43,578
+    crawled questions to retain 3,397 multiple-choice questions from 13 books after checking answer support and
+    removing problematic items. Two linguistics annotators linked answers to supporting sentences and created equivalent
+    question formats, and the researchers split the data by chapter into 2,726 training and 671 test questions.
+  example: ''
+  scoring: Generated outputs are compared automatically with reference questions, distractors or format conversions
+    using BLEU, ROUGE-L, METEOR, token-level F1 and exact match. For distractor generation, each generated distractor
+    is evaluated against the entire reference distractor set, and the metrics are averaged across generated distractors.
+  judge: Automatic text-comparison metrics assign the scores.
+  scale: BLEU, ROUGE-L, METEOR, token-level F1 and exact match.
+  validation: For supporting-passage annotations on 125 double-annotated questions, paragraph-level agreement was
+    90.4%, with kappa of 0.8. Sentence selections matched fully for 42.9% of paragraphs and shared at least one
+    sentence for 76.3%.
+  score_meaning: Higher scores indicate closer agreement with the reference wording; exact match requires the generated
+    output to match a reference exactly.
+  annotation_process: Generated outputs are scored automatically against the reference texts.
+  results: ''
+  limitations: The Bloom-labeled subset contains no Evaluate or Create questions, and the distractor-generation
+    evaluation does not measure distractor diversity.
+  sources:
+  - https://arxiv.org/abs/2210.06104
+  - https://github.com/hadifar/question-generation
+  extracted: '2026-12-23'
+signals:
+  citations: 51
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 20
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a63ed73051]
   extracted: 2026-12-23

@@ -25,6 +25,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 questions, 240 scored student answers
+card:
+  task: Assign a score to a student's operating systems answer using the question, reference answer, grading criteria
+    and any supplementary code.
+  items_built: The authors collected 40 student answers to each of six tutorial and assignment questions from the
+    undergraduate Operating Systems course at City University of Hong Kong. A professional team of teachers and
+    teaching assistants produced the reference answers, which had been repeatedly verified through years of classroom
+    teaching.
+  example: '"Now let''s look at vector-avoid-hold-and-wait.c. What is the main problem with this approach? How does
+    its performance compare to the other versions (i.e., vector-global-order and vector-try-wait), when running
+    both with -p and without it?"'
+  scoring: Predicted scores are compared with the mean of three teaching assistants' scores using MAE, RMSE, NRMSE
+    and Pearson correlation, reported separately for each question. Each metric is measured multiple times and averaged
+    across runs.
+  judge: Numerical comparisons use reference scores assigned by three course teaching assistants.
+  scale: Scores from 0 to each question's maximum; MAE, RMSE, NRMSE and Pearson correlation against mean human scores.
+  validation: ''
+  score_meaning: Points reflect the question-specific grading criteria, with full credit at the question's maximum.
+    Lower error values indicate closer agreement with human scores, while higher Pearson correlation indicates stronger
+    alignment in how scores vary across answers.
+  annotation_process: Three teaching assistants independently scored each answer without knowing the student's identity.
+    They had participated in teaching the course, received reference answers, written grading guidance and short
+    training, and ran code while grading. The full TA team checked the scores, and the three ratings were averaged
+    to form the reference score.
+  results: ''
+  limitations: The authors identify the study's narrow subject coverage, increased response time from repeated LLM
+    interactions and growing token costs as limitations.
+  sources:
+  - https://arxiv.org/abs/2405.19694
+  - https://github.com/wenjing1170/llm_grader
+  extracted: '2026-12-23'
+signals:
+  citations: 99
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_51788ecfc7]
   extracted: '2026-12-23'

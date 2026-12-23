@@ -27,6 +27,43 @@ facets:
   rated_responses: true
   modality: [text]
   size: 45 student solutions; 190 labeled feedback hints
+card:
+  task: Judge whether a student's Python solution meets an assignment's requirements and return JSON containing
+    a correctness decision and, for incorrect code, hints identifying each issue's line number, code line and explanation.
+  items_built: The benchmark contains 45 Python 3.11 submissions by five students to five introductory assignments
+    collected from an online grading system, including repeated attempts at the same assignment. The system checked
+    problem requirements and test cases, labeling 19 solutions correct and 26 incorrect.
+  example: ''
+  scoring: Correctness accuracy is the percentage of model decisions matching the automated submission system's
+    labels across the 45 solutions. For solutions correctly identified as incorrect, teaching assistants classify
+    each generated hint into one of five categories, and category counts and proportions are reported.
+  judge: The automated submission system supplies correctness labels, and two teaching assistants judge feedback
+    hints.
+  scale: Binary correctness decisions scored as percentage accuracy; individual hints labeled AC, ALO, AIO, FP or
+    MS and summarized by category frequency.
+  validation: ''
+  score_meaning: Higher correctness accuracy means more agreement with the submission system. AC means the line
+    and explanation are correct; ALO means only the line is correct; AIO means the issue is correct but the line
+    is wrong; FP means the claimed issue does not exist; MS means a real error is addressed with both an incorrect
+    line and an incorrect fix.
+  annotation_process: Correctness decisions were compared automatically with the submission system's labels. Two
+    teaching assistants categorized hints individually using an adaptation of the Hellas et al. framework, treating
+    any error in a hint as making it incorrect. They resolved disagreements through discussion and consensus.
+  results: GPT-4o and GPT-4-Turbo tied for the highest correctness accuracy at 88.89%. GPT-4o-mini produced the
+    most Accurate and Complete hints, 36 of 49, while 63% of hints across all four models were Accurate and Complete.
+  limitations: The authors identify the small participant pool, uneven submission counts across assignments, possible
+    prompt effects, evaluation of only four specific models and subjectivity in human annotations as limitations.
+  sources:
+  - https://arxiv.org/abs/2503.14630
+  - https://github.com/priscylla/Assessing-LMMs-for-Feedback-Generation
+  extracted: '2026-12-23'
+signals:
+  citations: 26
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_527fa6dca2]
   extracted: '2026-12-23'

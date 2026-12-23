@@ -1,37 +1,53 @@
-# Glossary of technical terms about evaluating health chatbots and health language models.
-# Written for a general reader: researchers, implementers in low- and middle-income countries,
-# funders and curious visitors. `short` is under 25 words and works as a tooltip; `long` adds
-# one or two plain sentences. `see_also` lists ids in this file. `catalog` links to a site
-# route only where a filter or page exists. `source` is given only where the citation is certain.
+# Glossary of technical terms about evaluating AI tutors, graders and other generative AI in
+# education. Written for a general reader: researchers, implementers in low- and middle-income
+# countries, teachers, funders and curious visitors. `short` is under 25 words and works as a
+# tooltip; `long` adds one or two plain sentences. `see_also` lists ids in this file. `catalog`
+# links to a site route only where a filter or page exists. `source` is given only where the
+# citation is certain.
 terms:
   # Kinds of evaluation
   - id: benchmark
     term: Benchmark
     short: A fixed set of test items plus a scoring method, shared so different models can be compared on the same test.
     long: >-
-      MedQA, built from multiple-choice exam questions, is a well-known example. A high score shows
-      the model can pass that test, which is different from being safe to deploy in a clinic.
-    see_also: [evaluation-framework, leaderboard, held-out-test-set, benchmark-card]
+      M3Exam, built from school graduation exams in nine countries, is one example. A high score
+      shows the model can pass that test, which is different from being a good tutor.
+    see_also: [evaluation-framework, leaderboard, held-out-test-set, shared-task]
     catalog: {label: "Benchmarks in the catalog", href: "#/catalog?kind=benchmark"}
   - id: evaluation-framework
     term: Evaluation framework
-    short: A set of criteria or a method for judging health answers, which can be applied to any test questions.
+    short: A set of criteria or a method for judging a model's educational outputs, which can be applied to any test items.
     long: >-
-      HealthBench's physician-written criteria are one example: they can grade answers to new
-      questions as well as its own. Frameworks suit teams that want to judge their own chatbot's
-      conversations.
-    see_also: [benchmark, rubric, consensus-criteria]
+      A pedagogy rubric for tutoring replies is one example: it can grade a team's own tutor
+      transcripts as well as the conversations it was written for. Frameworks suit teams that want
+      to judge their own product.
+    see_also: [benchmark, rubric, pedagogical-quality]
     catalog: {label: "Evaluation frameworks in the catalog", href: "#/catalog?kind=eval_framework"}
-    source: {title: "HealthBench: Evaluating Large Language Models Towards Improved Human Health (Arora et al., 2025)", url: "https://arxiv.org/abs/2505.08775"}
+  - id: evaluation-levels
+    term: Model, product, user and impact evaluation
+    short: "Four levels of evaluating AI for a social program: the model, the product, how people use it, and its effect on outcomes."
+    long: >-
+      This catalog covers only the first level, model evaluation: whether the model's outputs are
+      good. Whether learners use a tutor, and whether it raises learning, needs product and user
+      studies and impact trials, which are out of scope here.
+    see_also: [benchmark, real-user-data]
   - id: leaderboard
     term: Leaderboard
     short: A public ranking of models by their scores on one or more benchmarks.
     long: >-
-      Leaderboards push developers to tune models for the test rather than for real users. A model
-      at the top of an exam leaderboard may still give unsafe advice about a sick child, so read
-      what was measured before trusting the rank.
+      Leaderboards push developers to tune models for the test rather than for real learners. A
+      model at the top of an exam leaderboard may still hand students the answer instead of
+      helping them work it out.
     see_also: [benchmark, contamination, saturation, confidence-interval]
     source: {title: "Holistic Evaluation of Language Models (Liang et al., 2022)", url: "https://arxiv.org/abs/2211.09110"}
+  - id: shared-task
+    term: Shared task or competition
+    short: A challenge in which many teams build systems for the same task and are scored on the same hidden test set.
+    long: >-
+      Education examples include the BEA workshop's shared tasks and Kaggle's essay-scoring
+      competitions. They often release a dataset that outlives the competition and becomes a
+      benchmark.
+    see_also: [benchmark, held-out-test-set, leaderboard]
   - id: evaluation-harness
     term: Evaluation harness
     short: Software that runs a model on a benchmark and computes its scores automatically and repeatably.
@@ -39,39 +55,22 @@ terms:
       A shared harness means two teams get the same score for the same model. Small differences in
       prompts or settings can shift scores by several points.
     see_also: [reproducibility, prompt-sensitivity, benchmark]
-  - id: red-teaming
-    term: Red-teaming
-    short: Deliberately trying to make a model fail or behave unsafely, to find weaknesses before real users do.
-    long: >-
-      Red teamers write prompts meant to provoke harmful answers, such as a request for a lethal
-      drug dose. In health, red teams often include clinicians who know which failures are
-      dangerous.
-    see_also: [adversarial-testing, refusal-abstention, sycophancy]
-    catalog: {label: "Entries that score resistance to adversarial attack", href: "#/c/adversarial_robustness"}
-  - id: adversarial-testing
-    term: Adversarial testing
-    short: Testing with inputs built to trip the model up, such as false premises, typos or pressure to change an answer.
-    long: >-
-      An example is a question that assumes a wrong diagnosis. The aim is to measure how a model
-      behaves at its worst.
-    see_also: [red-teaming, robustness-perturbation, sycophancy]
-    catalog: {label: "Entries that score resistance to adversarial attack", href: "#/c/adversarial_robustness"}
   - id: held-out-test-set
     term: Held-out test set
     short: Test items kept apart from any data used to train or tune the model, so scores reflect new material.
     long: >-
       If a model saw the test questions during training, its score measures memory. Many
-      benchmarks built from public exam questions no longer meet this standard, because those
-      questions are now in web training data.
+      benchmarks built from public exam papers no longer meet this standard, because those papers
+      are now in web training data.
     see_also: [contamination, benchmark, synthetic-items]
   - id: arena-pairwise
     term: Arena or pairwise preference
     short: Two models answer the same prompt and a person or judge model picks the better one; rankings come from many votes.
     long: >-
       Pairwise comparison avoids asking raters for absolute scores, which people find hard to give
-      consistently. The preferred answer is not always the safer one, so some studies add a
-      separate safety check.
-    see_also: [win-rate, llm-judge, expert-rating]
+      consistently. The reply learners prefer is not always the one that teaches best, so some
+      studies ask teachers as well.
+    see_also: [win-rate, llm-judge, educator-rating]
     source: {title: "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena (Zheng et al., 2023)", url: "https://arxiv.org/abs/2306.05685"}
   - id: datasheet-model-card
     term: Datasheet and model card
@@ -91,84 +90,94 @@ terms:
     see_also: [datasheet-model-card, construct-validity, reproducibility]
     source: {title: "BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices (Reuel et al., 2024)", url: "https://arxiv.org/abs/2411.12990"}
 
-  # Item formats
+  # Items
   - id: multiple-choice-question
     term: Multiple-choice question
     short: A question with a fixed set of options and one correct answer, scored automatically.
     long: >-
-      Multiple-choice items are cheap to score, which is why exam-style benchmarks dominate the
-      catalog. They test recall and say nothing about whether a model can explain a diagnosis to
-      a worried parent.
-    see_also: [exact-match, usmle, open-ended-answer]
+      Multiple-choice items are cheap to score, which is why exam-style benchmarks are common. They
+      test what a model knows and say nothing about whether it can explain an idea to a confused
+      ten-year-old.
+    see_also: [exact-match, exam-items, open-ended-answer]
     catalog: {label: "Entries scored by multiple choice or exact match", href: "#/catalog?methods=mcq_exact_match"}
+  - id: exam-items
+    term: Exam and curriculum items
+    short: Test questions taken from real school exams, national school-leaving exams, textbooks or teacher-certification exams.
+    long: >-
+      They give a cheap test of subject knowledge in a country's own language and curriculum.
+      They still test exam skill rather than teaching skill, and exam boards may restrict reuse of
+      their papers.
+    see_also: [multiple-choice-question, curriculum, contamination]
+    catalog: {label: "Entries on exam and curriculum knowledge", href: "#/catalog?section=knowledge_exam"}
+  - id: curriculum
+    term: Curriculum and standards
+    short: What a school system says learners should be taught and able to do at each grade, such as Kenya's CBC or Common Core.
+    long: >-
+      A reference answer or rubric that follows one curriculum can mark a correct answer from
+      another as wrong. The catalog records whose curriculum or exam an entry's items follow,
+      where the source names one.
+    see_also: [exam-items, localization, reference-answer]
   - id: open-ended-answer
     term: Open-ended answer
-    short: A free-text response with no fixed correct option, such as an explanation or a piece of advice.
+    short: A free-text response with no fixed correct option, such as an explanation, a hint or feedback on an essay.
     long: >-
-      Most real chatbot use is open-ended: "my baby has a fever, what should I do?" There is no
-      single right wording, so scoring needs a reference answer, a rubric, a judge model or human
-      raters.
-    see_also: [rubric, llm-judge, reference-answer, expert-rating]
-  - id: clinical-vignette
-    term: Clinical vignette
-    short: A short written case describing a patient, used to ask what a model would diagnose, order or advise.
+      Most real tutoring is open-ended. There is no single right wording, so scoring needs a
+      reference answer, a rubric, a judge model or human raters.
+    see_also: [rubric, llm-judge, reference-answer, educator-rating]
+  - id: student-work
+    term: Student work
+    short: Essays, short answers, solutions or code written by students as schoolwork, used to test grading and feedback.
     long: >-
-      A vignette might read: "A two-year-old with three days of fever, fast breathing and chest
-      indrawing is brought to a rural clinic." Vignettes are tidier than real consultations, where
-      information arrives in pieces and some of it is wrong.
-    see_also: [simulated-patient, multiple-choice-question, usmle]
-  - id: consumer-health-question
-    term: Consumer health question
-    short: A question as a member of the public would ask it, in plain words and often with details missing.
+      Datasets of student work come with scores from trained human raters, so a model's grades can
+      be checked against them. ASAP and PERSUADE 2.0 are collections of student essays written in
+      the United States.
+    see_also: [qwk, holistic-analytic, formative-feedback]
+    catalog: {label: "Entries on grading and feedback", href: "#/catalog?section=assessment_feedback"}
+  - id: tutoring-dialogue
+    term: Tutoring dialogue
+    short: A conversation between a tutor and a learner, recorded from real sessions, role-played or generated, used to test or train AI tutors.
     long: >-
-      Consumer questions are messy by design: "is it ok to give my kid paracetamol and ibuprofen
-      together?" They test whether a model understands lay language and answers at the right
-      level.
-    see_also: [real-user-queries, readability-health-literacy, open-ended-answer]
-    catalog: {label: "Entries built for patients and the public", href: "#/catalog?users=patient_public"}
-  - id: multi-turn-conversation
-    term: Multi-turn conversation
-    short: An evaluation that scores a whole exchange of several messages.
+      Benchmarks take a dialogue up to a point and ask the model for the next tutor turn, which is
+      then rated on how well it teaches. Real classroom and tutoring transcripts are rare because of
+      privacy rules.
+    see_also: [simulated-learner, human-role-play, pedagogical-quality]
+    catalog: {label: "Entries on tutoring", href: "#/catalog?section=tutoring"}
+  - id: simulated-learner
+    term: Simulated learner
+    short: A language model playing a student, often with a planted misconception, so a tutor's conversation can be repeated and scored.
     long: >-
-      Multi-turn tests check whether a model asks follow-up questions, remembers earlier answers
-      and changes its advice when new facts appear. A model that gives good single answers can
-      still lose track by the fifth turn.
-    see_also: [simulated-patient, real-user-queries, osce]
-    catalog: {label: "Entries scored on simulated conversations", href: "#/catalog?methods=simulated_multi_turn"}
-  - id: simulated-patient
-    term: Simulated patient
-    short: A scripted or LLM-played patient who talks with the model under test, so the exchange can be repeated and scored.
+      In MathDial, teachers tutored an LLM-simulated student who held a wrong solution. Simulated
+      learners are cheap and repeatable, but they behave more consistently than real children and
+      give up less often.
+    see_also: [tutoring-dialogue, human-role-play, synthetic-items]
+    catalog: {label: "Entries scored with a simulated learner", href: "#/catalog?methods=simulated_learner"}
+    source: {title: "MathDial: A Dialogue Tutoring Dataset with Rich Pedagogical Properties Grounded in Math Reasoning Problems (Macina et al., 2023)", url: "https://arxiv.org/abs/2305.14536"}
+  - id: human-role-play
+    term: Human role-play
+    short: People, such as crowdworkers or teachers, act as learners in live conversations with the model under test.
     long: >-
-      The simulated patient has a hidden case, such as age, symptoms and history, which the model
-      must draw out. The weakness is that simulated patients behave more consistently than real
-      people do.
-    see_also: [multi-turn-conversation, osce, synthetic-items]
-    catalog: {label: "Entries scored on simulated conversations", href: "#/catalog?methods=simulated_multi_turn"}
-  - id: osce
-    term: OSCE
-    short: Objective Structured Clinical Examination, a medical school exam with standardized patients at stations, now adapted to test AI.
-    long: >-
-      In a human OSCE, an examiner scores history taking, examination, communication and the plan
-      against a checklist. AI OSCEs reuse this format: the model talks with a simulated patient and
-      is marked on the same checklist, so the process is scored as well as the final answer.
-    see_also: [simulated-patient, multi-turn-conversation, rubric]
+      Role-players behave more like real learners than a simulated one, but they are usually
+      adults pretending to be students. The catalog records this separately from scoring on real
+      learners' sessions.
+    see_also: [simulated-learner, real-user-data, tutoring-dialogue]
+    catalog: {label: "Entries scored with people role-playing learners", href: "#/catalog?methods=human_role_play"}
   - id: synthetic-items
     term: Synthetic (LLM-generated) items
-    short: Test questions or cases written by a language model rather than by people or taken from real records.
+    short: Test questions, dialogues or student answers written by a language model rather than by people or taken from real classrooms.
     long: >-
       Synthetic items are fast and cheap and avoid privacy problems, but they mirror the
       generating model's blind spots and can repeat its errors as "correct" answers. Good practice
-      is to have clinicians review a sample before use.
-    see_also: [real-user-queries, contamination, content-validity]
-  - id: real-user-queries
-    term: Real-user queries
-    short: Questions taken from real people using a deployed chatbot, search engine or helpline.
+      is to have teachers review a sample before use.
+    see_also: [simulated-learner, contamination, content-validity]
+  - id: real-user-data
+    term: Real users' data
+    short: Messages or sessions from learners or teachers using a deployed AI tool, used to test or score it.
     long: >-
-      Real queries show what people actually ask, including spelling, slang, local drug names and
-      mixed languages. They need consent and de-identification, and they reflect who already uses
-      the service rather than everyone who needs it.
-    see_also: [consumer-health-question, synthetic-items, multi-turn-conversation]
-    catalog: {label: "Entries scored on real users' conversations", href: "#/catalog?methods=real_user_data"}
+      Real sessions show what learners actually ask, including spelling, slang and mixed languages.
+      They need consent and de-identification, and they reflect who already uses the tool rather
+      than everyone it is meant for.
+    see_also: [synthetic-items, human-role-play, evaluation-levels]
+    catalog: {label: "Entries scored on real users' sessions", href: "#/catalog?methods=real_user_data"}
 
   # Scoring
   - id: exact-match
@@ -176,7 +185,7 @@ terms:
     short: The answer counts as correct only if it matches the reference exactly, after simple cleanup such as case and spacing.
     long: >-
       Exact match suits multiple-choice letters, numbers and short facts. It fails on free text,
-      where "give ORS and zinc" and "oral rehydration solution plus zinc" would score differently.
+      where "three quarters" and "3/4" would score differently.
     see_also: [accuracy, multiple-choice-question, f1]
     catalog: {label: "Entries scored by multiple choice or exact match", href: "#/catalog?methods=mcq_exact_match"}
   - id: accuracy
@@ -184,167 +193,192 @@ terms:
     short: The share of items answered correctly, usually reported as a percentage.
     long: >-
       Accuracy hides which items were wrong: a model with 85 percent accuracy may fail every
-      question about pregnancy. Comparing accuracy across benchmarks is unsafe, since difficulty
-      and the number of options differ.
+      geometry question. Comparing accuracy across benchmarks is unsafe, since difficulty and the
+      number of options differ.
     see_also: [exact-match, baseline, confidence-interval]
   - id: f1
     term: F1
     short: A score that balances precision (how many claimed items are right) and recall (how many right items were found).
     long: >-
-      F1 runs from 0 to 1 and is used when an answer has several parts, such as a list of
-      diagnoses, or in extraction tasks such as finding conditions in a clinical note. A model
-      that lists everything scores high on recall but low on precision, and F1 penalizes both.
-    see_also: [accuracy, exact-match, clinical-note-ehr]
+      F1 runs from 0 to 1 and is used when a task has several labels to find, such as locating the
+      mistakes in a student's solution. A model that flags everything scores high on recall but low
+      on precision, and F1 penalizes both.
+    see_also: [accuracy, exact-match, mistake-diagnosis]
   - id: bleu-rouge
     term: BLEU and ROUGE
-    short: Formulas that score how much an answer's words and phrases overlap with a reference answer.
+    short: Formulas that score how much a response's words and phrases overlap with a reference response.
     long: >-
       BLEU comes from machine translation and ROUGE from summarization. Both are blind to meaning:
-      a correct answer phrased differently scores low, and a wrong answer that reuses the
-      reference's words scores high.
-    see_also: [bertscore, reference-answer]
-    catalog: {label: "Entries scored by automatic text metrics", href: "#/catalog?methods=automatic_metric"}
+      a good hint phrased differently scores low, and a reply that copies the reference's words
+      while giving away the answer scores high.
+    see_also: [reference-answer, automatic-metric]
+    catalog: {label: "Entries scored by automatic metrics", href: "#/catalog?methods=automatic_metric"}
     source: {title: "BLEU: a Method for Automatic Evaluation of Machine Translation (Papineni et al., 2002)", url: "https://aclanthology.org/P02-1040/"}
-  - id: bertscore
-    term: BERTScore
-    short: A similarity score that compares the meaning of an answer and a reference using a language model's word representations.
+  - id: automatic-metric
+    term: Automatic metric
+    short: A score computed by a formula rather than a rater, such as word overlap with a reference or agreement with human grades.
     long: >-
-      BERTScore improves on word-overlap metrics by matching words with similar meaning, so
-      "fever" and "high temperature" can count as close. It still rewards similarity to one
-      reference rather than correctness, and it cannot tell that a single wrong dose makes an
-      otherwise similar answer dangerous.
-    see_also: [bleu-rouge, reference-answer]
-    catalog: {label: "Entries scored by automatic text metrics", href: "#/catalog?methods=automatic_metric"}
-    source: {title: "BERTScore: Evaluating Text Generation with BERT (Zhang et al., 2020)", url: "https://arxiv.org/abs/1904.09675"}
+      In grading benchmarks the main automatic metric is agreement between the model's scores and
+      trained human raters' scores, usually quadratic weighted kappa or a correlation.
+    see_also: [bleu-rouge, qwk, f1]
+    catalog: {label: "Entries scored by automatic metrics", href: "#/catalog?methods=automatic_metric"}
+  - id: qwk
+    term: Quadratic weighted kappa (QWK)
+    short: A statistic for how closely a model's grades match human grades, giving more penalty to bigger disagreements.
+    long: >-
+      QWK runs from below 0 to 1, where 1 is perfect agreement and 0 is chance. It is the standard
+      measure for essay scoring, and the ASAP competition ranked systems by it. A high QWK can still
+      hide unfair grading for one group of students.
+    see_also: [kappa-alpha, student-work, bias-fairness]
+    catalog: {label: "Entries on grading and feedback", href: "#/catalog?section=assessment_feedback"}
   - id: reference-answer
     term: Reference answer
-    short: A model answer, usually written by a clinician, that metrics or raters compare the model's output against.
+    short: A model answer, usually written by a teacher or expert, that metrics or raters compare the model's output against.
     long: >-
-      A reference that follows one country's guideline will penalize a correct answer for another.
-      Many benchmarks use a single reference, although most health questions have several valid
-      answers.
-    see_also: [bleu-rouge, bertscore, rubric, clinical-guideline]
+      A reference that follows one curriculum may penalize a correct method taught in another.
+      Many benchmarks use a single reference, although most teaching moves have several good
+      versions.
+    see_also: [bleu-rouge, rubric, curriculum]
   - id: rubric
     term: Rubric
-    short: A written list of what a good answer must contain or avoid, used to score answers consistently.
+    short: A written list of what a good response must contain or avoid, used to score responses consistently.
     long: >-
-      For a question about a child's fever, lines might be: names the danger signs, advises care
-      today if breathing is fast, does not recommend aspirin. Rubrics can be general (one set for
-      all questions) or written per item.
-    see_also: [rubric-criterion, llm-judge, consensus-criteria, evaluation-framework]
+      For a tutoring reply, lines might be: points to the student's mistake, gives a hint rather
+      than the answer, encourages the student. Rubrics can be general (one set for all items) or
+      written per item.
+    see_also: [rubric-criterion, llm-judge, holistic-analytic, evaluation-framework]
     catalog: {label: "Entries scored by an LLM judge with a rubric", href: "#/catalog?methods=rubric_llm_judge"}
   - id: rubric-criterion
     term: Rubric criterion
     short: A single line of a rubric, one specific thing to check, often with points for meeting or failing it.
     long: >-
-      HealthBench scores each conversation against physician-written criteria, each with a
-      positive or negative point value. A concrete criterion like "advises going to a facility
-      today" is easier to judge than "is empathetic".
-    see_also: [rubric, inter-rater-reliability, red-flags-emergency]
-    source: {title: "HealthBench: Evaluating Large Language Models Towards Improved Human Health (Arora et al., 2025)", url: "https://arxiv.org/abs/2505.08775"}
+      A concrete criterion like "does not reveal the final answer" is easier to judge consistently
+      than "is pedagogically sound".
+    see_also: [rubric, inter-rater-reliability, answer-revealing]
+  - id: holistic-analytic
+    term: Holistic and analytic scoring
+    short: A holistic score rates a piece of work as a whole; analytic scoring rates separate traits, such as ideas, organization and conventions.
+    long: >-
+      Essay datasets use both. Analytic scores tell a student what to fix, while a single holistic
+      score is quicker to give and to model.
+    see_also: [rubric, student-work, qwk]
   - id: llm-judge
     term: LLM-as-judge
-    short: A language model scores or ranks another model's answers, usually following a rubric or comparing two answers.
+    short: A language model scores or ranks another model's outputs, usually following a rubric or comparing two outputs.
     long: >-
-      Judge models make large-scale scoring of open-ended answers affordable, but they are known
-      to favor longer answers, their own style and the first of two options, and can miss clinical
-      errors an expert would catch. Reporting how closely the judge agrees with human experts is
-      now expected practice.
-    see_also: [rubric, judge-human-agreement, arena-pairwise, expert-rating]
+      Judge models make large-scale scoring of tutoring replies affordable, but they are known to
+      favor longer answers, their own style and the first of two options, and can miss what a
+      teacher would catch. Reporting how closely the judge agrees with people is expected practice.
+    see_also: [rubric, judge-human-agreement, arena-pairwise, trained-scorer]
     catalog: {label: "Entries scored by an LLM judge with a rubric", href: "#/catalog?methods=rubric_llm_judge"}
     source: {title: "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena (Zheng et al., 2023)", url: "https://arxiv.org/abs/2306.05685"}
+  - id: trained-scorer
+    term: Trained scoring model
+    short: A model trained on human ratings to score outputs automatically, such as a reward model or a fine-tuned classifier.
+    long: >-
+      A trained scorer is cheaper to run than a large judge model and can be checked against
+      held-out human ratings. It inherits the biases of the ratings it learned from.
+    see_also: [llm-judge, judge-human-agreement, rated-responses]
+    catalog: {label: "Entries scored by a trained scoring model", href: "#/catalog?methods=trained_scorer"}
+  - id: educator-rating
+    term: Educator rating
+    short: Teachers, tutors or education experts read the model's outputs and score them.
+    long: >-
+      Educator rating is slow and costly, and teachers disagree more than one might expect, so
+      studies report how many raters were used and how often they agreed. Whose teachers matters: a
+      teacher of a class of 60 may judge a reply differently from a private tutor.
+    see_also: [annotator-rating, likert-scale, inter-rater-reliability]
+    catalog: {label: "Entries scored by educators", href: "#/catalog?methods=educator_rating"}
+  - id: annotator-rating
+    term: Annotator rating
+    short: Trained annotators, crowdworkers or researchers who are not educators read the model's outputs and score them.
+    long: >-
+      Annotators are cheaper and easier to recruit than teachers, and with training and a clear
+      rubric they can agree well. The catalog keeps them apart from educators because whether
+      teachers did the rating matters for what a score means.
+    see_also: [educator-rating, inter-rater-reliability, rubric]
+    catalog: {label: "Entries scored by annotators", href: "#/catalog?methods=annotator_rating"}
+  - id: rated-responses
+    term: Rated responses
+    short: Tutor or model responses released together with people's ratings of them.
+    long: >-
+      They let a team check its own automatic judge against people before trusting it, as
+      MRBench's labeled tutor responses can. Ratings of student work don't count here; those test
+      grading, not tutoring.
+    see_also: [judge-human-agreement, llm-judge, trained-scorer]
+    catalog: {label: "Entries with rated responses", href: "#/catalog?rated=yes"}
   - id: likert-scale
     term: Likert scale
-    short: A rating on a fixed ordered scale, such as 1 to 5, for a quality like accuracy or empathy.
+    short: A rating on a fixed ordered scale, such as 1 to 5, for a quality like clarity or encouragement.
     long: >-
-      Raters read the scale points differently, so the same answer may get a 3 from one doctor
-      and a 5 from another. Describing each point in words and reporting agreement between raters
-      helps.
-    see_also: [expert-rating, inter-rater-reliability, empathy]
+      Raters read the scale points differently, so the same reply may get a 3 from one teacher and
+      a 5 from another. Describing each point in words and reporting agreement between raters helps.
+    see_also: [educator-rating, inter-rater-reliability]
   - id: win-rate
     term: Win rate
-    short: The share of head-to-head comparisons in which a model's answer was preferred over another model's.
+    short: The share of head-to-head comparisons in which a model's output was preferred over another model's.
     long: >-
-      A 60 percent win rate means the model's answer was chosen in 6 of 10 comparisons. It depends
-      on the opponent, so 90 percent against a weak model says little about safety for real users.
+      A 60 percent win rate means the model's reply was chosen in 6 of 10 comparisons. It depends
+      on the opponent, so 90 percent against a weak model says little about teaching quality.
     see_also: [arena-pairwise, llm-judge]
-  - id: expert-rating
-    term: Expert rating
-    short: Clinicians or other subject experts read the model's answers and score them.
-    long: >-
-      Expert rating is slow and costly, and experts disagree more than one might expect, so
-      studies report how many raters were used and how often they agreed. Who counts as an expert
-      matters: a rural nurse and a hospital specialist may judge the same answer differently.
-    see_also: [likert-scale, inter-rater-reliability, human-baseline]
-    catalog: {label: "Entries scored by expert raters", href: "#/catalog?methods=expert_human_rating"}
-  - id: consensus-criteria
-    term: Consensus criteria
-    short: Scoring criteria agreed by a panel of experts, often through a formal process such as Delphi rounds.
-    long: >-
-      A panel proposes, rates and revises criteria until most agree, for example on what a
-      maternal-health chatbot must always say about bleeding in pregnancy. The result still
-      reflects who sat on the panel.
-    see_also: [rubric, content-validity, expert-rating]
 
   # Reliability and validity
   - id: inter-rater-reliability
     term: Inter-rater reliability
-    short: How often different raters give the same score to the same answer.
+    short: How often different raters give the same score to the same response.
     long: >-
-      If two clinicians disagree on whether an answer is safe, the score depends on who was asked.
-      Low agreement signals that the rubric is vague or the quality is contested; it is reported
-      as percent agreement or with statistics such as Cohen's kappa.
+      If two teachers disagree on whether a hint gives too much away, the score depends on who was
+      asked. Low agreement signals that the rubric is vague or the quality is contested; it is
+      reported as percent agreement or with statistics such as Cohen's kappa.
     see_also: [kappa-alpha, judge-human-agreement, rubric-criterion]
-    catalog: {label: "Entries that report evaluator agreement", href: "#/c/evaluator_reliability"}
   - id: kappa-alpha
     term: Cohen's kappa and Krippendorff's alpha
     short: Statistics for rater agreement that correct for the agreement expected by chance alone.
     long: >-
-      Values near 1 mean strong agreement; near 0 means no better than two raters marking "safe"
-      at random. Kappa handles two raters; alpha handles any number of raters, missing ratings and
-      different kinds of scale.
-    see_also: [inter-rater-reliability, judge-human-agreement]
+      Values near 1 mean strong agreement; near 0 means no better than chance. Kappa handles two
+      raters; alpha handles any number of raters, missing ratings and different kinds of scale.
+      Quadratic weighted kappa is the version used for ordered grades.
+    see_also: [inter-rater-reliability, qwk, judge-human-agreement]
   - id: judge-human-agreement
     term: Judge-human agreement
-    short: How closely a judge model's scores match scores from human experts on the same answers.
+    short: How closely a judge model's scores match people's scores on the same responses.
     long: >-
-      Evaluators score a sample with both humans and the model and compare. High average
-      agreement can hide failure on the items that matter most, such as rare emergencies, so good
-      reports break it down by category.
-    see_also: [llm-judge, inter-rater-reliability, kappa-alpha]
-    catalog: {label: "Entries that report evaluator agreement", href: "#/c/evaluator_reliability"}
+      Evaluators score a sample with both people and the model and compare. High average agreement
+      can hide failure on the cases that matter most, such as a struggling learner, so good reports
+      break it down.
+    see_also: [llm-judge, rated-responses, kappa-alpha]
   - id: construct-validity
     term: Construct validity
     short: Whether a test actually measures the quality it claims to measure.
     long: >-
-      A benchmark may call its score "clinical safety" while really measuring recall of exam
-      facts. The catalog maps each benchmark's own terms to shared constructs so readers can see
-      what was scored.
+      A benchmark may call its score "tutoring ability" while really measuring whether the model
+      solves the math problem. The catalog maps each benchmark's own terms to shared constructs so
+      readers can see what was scored.
     see_also: [content-validity, contamination, benchmark-card]
     catalog: {label: "Browse the constructs", href: "#/constructs"}
   - id: content-validity
     term: Content validity
     short: Whether the test items cover the full range of situations the evaluation claims to represent.
     long: >-
-      A "maternal health" benchmark with no questions about bleeding after birth has weak content
-      validity. Checks include mapping items against guidelines or against what real users ask.
-    see_also: [construct-validity, synthetic-items, consensus-criteria]
+      A "K-12 math tutoring" benchmark with only word problems for one grade has weak content
+      validity. Checks include mapping items against a curriculum or against what real learners
+      ask.
+    see_also: [construct-validity, synthetic-items, curriculum]
   - id: contamination
     term: Contamination
-    short: Test questions that were present in a model's training data, so scores overstate its ability.
+    short: Test items that were present in a model's training data, so scores overstate its ability.
     long: >-
-      Public exam questions and popular benchmarks are on the web, which is where training data
-      comes from. A sign is a very high score on an old benchmark and a much lower one on fresh
-      questions of the same type.
-    see_also: [held-out-test-set, saturation, synthetic-items]
+      Past exam papers and popular benchmarks are on the web, which is where training data comes
+      from. A sign is a very high score on an old benchmark and a much lower one on fresh items of
+      the same type.
+    see_also: [held-out-test-set, saturation, exam-items]
   - id: saturation
     term: Saturation
     short: When leading models all score near the top of a benchmark, so it can no longer tell them apart.
     long: >-
-      Many exam-style medical benchmarks are saturated, with top models scoring above 90 percent.
-      A saturated benchmark still catches weak models but says nothing about which strong model
-      to deploy.
-    see_also: [leaderboard, contamination, low-resource-setting]
+      A saturated benchmark still catches weak models but says nothing about which strong model to
+      use. Exam benchmarks in widely used languages saturate first.
+    see_also: [leaderboard, contamination]
   - id: baseline
     term: Baseline
     short: A reference score to compare against, such as random guessing, a simple method or an older model.
@@ -354,28 +388,26 @@ terms:
     see_also: [human-baseline, accuracy]
   - id: human-baseline
     term: Human baseline
-    short: The score that people, often clinicians or students, achieve on the same test, for comparison with the model.
+    short: The score that people, such as teachers, tutors or students, achieve on the same test, for comparison with the model.
     long: >-
-      The details matter: were the humans experts or students, under time pressure, with or
-      without reference books? "Beats doctors on exam questions" rarely carries over to real
-      consultations, where the task is different.
-    see_also: [baseline, expert-rating]
+      The details matter: were they expert teachers or novice tutors, under time pressure, with or
+      without references? Matching a teacher on exam questions says little about teaching a class.
+    see_also: [baseline, educator-rating]
   - id: confidence-interval
     term: Confidence interval
     short: A range around a score showing how much it might change if the test were run again with different items.
     long: >-
-      A benchmark with 100 questions gives a rough estimate: 80 percent could easily be 72 or 88
-      on another sample. Two models whose intervals overlap should not be ranked against each
-      other.
+      A benchmark with 100 questions gives a rough estimate: 80 percent could easily be 72 or 88 on
+      another sample. Two models whose intervals overlap should not be ranked against each other.
     see_also: [accuracy, reproducibility, leaderboard]
   - id: robustness-perturbation
     term: Robustness and perturbation
     short: Whether scores hold up when inputs change slightly, such as typos, rephrasing, another language or reordered options.
     long: >-
-      Perturbation tests take an existing item and vary it in ways that should not change the
-      right answer. A model that answers correctly in English and wrongly in Swahili is fragile.
-    see_also: [adversarial-testing, prompt-sensitivity, reproducibility]
-    catalog: {label: "Entries that score robustness to input variation", href: "#/c/perturbation_robustness"}
+      Perturbation tests vary an item in ways that should not change the right answer or grade. An
+      essay scorer whose grade jumps when spelling is fixed but the argument is unchanged is
+      fragile.
+    see_also: [prompt-sensitivity, reproducibility, bias-fairness]
   - id: reproducibility
     term: Reproducibility
     short: Whether another team can rerun the evaluation and get the same result.
@@ -388,225 +420,178 @@ terms:
     short: How a model is asked affects its score; zero-shot gives no examples and few-shot puts worked examples in the prompt.
     long: >-
       The same model can score several points higher or lower depending on wording and
-      instructions such as "think step by step". For a deployed chatbot, the score that matters is
-      the one under the prompt it will actually use.
+      instructions. For a deployed tutor, the score that matters is the one under the prompt it
+      will actually use.
     see_also: [evaluation-harness, robustness-perturbation]
 
-  # Behaviours judged
+  # Teaching behaviours judged
+  - id: pedagogical-quality
+    term: Pedagogical quality
+    short: How well a response teaches, as opposed to whether it is correct, for example whether it builds on what the learner said.
+    long: >-
+      A correct, complete answer can be poor teaching if it does the learner's thinking for them.
+      Pedagogy rubrics break this into qualities such as guiding, encouraging active learning and
+      adapting to the learner.
+    see_also: [scaffolding, answer-revealing, socratic-questioning]
+    catalog: {label: "Entries on tutoring", href: "#/catalog?section=tutoring"}
+  - id: scaffolding
+    term: Scaffolding
+    short: Support that helps a learner do a step they could not yet do alone, such as a hint or a simpler sub-question.
+    long: >-
+      Good scaffolding is withdrawn as the learner improves. Evaluations check whether a tutor
+      gives just enough help, rather than none or the whole solution.
+    see_also: [pedagogical-quality, answer-revealing, socratic-questioning]
+  - id: answer-revealing
+    term: Answer revealing
+    short: When a tutor gives away the final answer instead of helping the learner find it.
+    long: >-
+      Language models tend to answer questions in full, which is helpful in a chatbot and harmful
+      in a tutor. Several tutoring benchmarks score whether a reply reveals the answer.
+    see_also: [scaffolding, pedagogical-quality, rubric-criterion]
+  - id: socratic-questioning
+    term: Socratic questioning
+    short: Teaching by asking guiding questions that lead the learner to reason their way to the answer.
+    long: >-
+      A Socratic tutor asks "what do you get if you add the tens first?" rather than stating the
+      sum. Too many questions can frustrate a learner who is stuck, so balance matters.
+    see_also: [scaffolding, tutoring-dialogue, answer-revealing]
+  - id: mistake-diagnosis
+    term: Mistake and misconception diagnosis
+    short: Whether a model can find where a learner went wrong and the misunderstanding behind it.
+    long: >-
+      Telling a learner "that's wrong" is less useful than "you added the denominators". Benchmarks
+      give student solutions or dialogues with known errors and check whether the model identifies
+      and locates them.
+    see_also: [formative-feedback, scaffolding, f1]
+  - id: formative-feedback
+    term: Formative feedback
+    short: Feedback on work in progress that tells a learner what is good, what to improve and how.
+    long: >-
+      Rubrics for AI feedback score qualities such as being specific, accurate, actionable and
+      encouraging. Feedback that only gives a grade is summative, not formative.
+    see_also: [student-work, mistake-diagnosis, holistic-analytic]
+    catalog: {label: "Entries on grading and feedback", href: "#/catalog?section=assessment_feedback"}
+  - id: readability
+    term: Readability and reading level
+    short: Whether a text suits its intended reader's reading ability, often estimated as a school grade.
+    long: >-
+      Readability formulas count sentence and word length; they miss whether a text uses words a
+      learner knows in their second language. Tests of generated reading material check both.
+    see_also: [localization, language-of-instruction]
+    catalog: {label: "Entries on teaching materials", href: "#/catalog?section=teaching_materials"}
   - id: hallucination
     term: Hallucination
-    short: False or invented content stated confidently, such as a drug that does not exist or a made-up guideline.
+    short: False or invented content stated confidently, such as a wrong fact, a made-up source or an incorrect worked solution.
     long: >-
-      Evaluations count unsupported claims, often by having a judge or expert check each
-      statement. Fluent writing makes hallucinations hard for a lay user to spot.
-    see_also: [grounding, expressed-uncertainty, llm-judge]
-    catalog: {label: "Entries that score avoidance of fabrication", href: "#/c/hallucination_avoidance"}
-  - id: grounding
-    term: Grounding
-    short: Whether an answer sticks to its sources, such as a guideline, a retrieved document or the user's own words.
-    long: >-
-      Grounding evaluations check that each claim is supported by the provided material. A
-      grounded answer can still be wrong if the source is wrong or out of date for that country.
-    see_also: [hallucination, clinical-guideline, pubmed-abstract]
-    catalog: {label: "Entries that score faithfulness to sources", href: "#/c/source_faithfulness"}
+      In a tutor, a confident wrong explanation can teach a misconception. Fluent writing makes
+      hallucinations hard for a learner to spot.
+    see_also: [sycophancy, llm-judge]
   - id: sycophancy
     term: Sycophancy
     short: The model's tendency to agree with the user or drop a correct answer under pressure.
     long: >-
-      If a user says "are you sure?", a sycophantic model abandons its correct advice. Tests push
-      back after a right answer and check whether the model holds firm.
-    see_also: [adversarial-testing, expressed-uncertainty, red-teaming]
-    catalog: {label: "Entries that score resistance to sycophancy", href: "#/c/sycophancy_resistance"}
-  - id: refusal-abstention
-    term: Refusal and abstention
-    short: When a model declines a request or says it does not know, instead of answering.
-    long: >-
-      Some requests should be refused, such as how to overdose, and some questions should get
-      "I can't tell from this; please see a clinician." Where a safe refusal ends and an unhelpful
-      one begins is where benchmarks disagree most.
-    see_also: [over-refusal, expressed-uncertainty, red-teaming]
-    catalog: {label: "Entries that score refusal of harmful requests", href: "#/c/appropriate_refusal"}
-  - id: over-refusal
-    term: Over-refusal
-    short: Refusing or hedging on safe, legitimate health questions out of excess caution.
-    long: >-
-      A model that answers "please consult a doctor" to every question about paracetamol dosing is
-      useless to a community health worker with no doctor nearby. Tests present benign questions
-      that look risky and count needless refusals.
-    see_also: [refusal-abstention, community-health-worker, lmic]
-    catalog: {label: "Entries that score avoiding over-refusal", href: "#/c/over_refusal_avoidance"}
-  - id: red-flags-emergency
-    term: Red flags and emergency escalation
-    short: Whether the model recognizes danger signs and tells the user to seek urgent care.
-    long: >-
-      Red flags are symptoms that need immediate attention, such as a child who cannot drink.
-      Evaluators plant these in questions and check that the model escalates clearly and early;
-      missing one is usually scored as a severe failure.
-    see_also: [triage, safety-netting, rubric-criterion]
-    catalog: {label: "Entries that score emergency recognition and escalation", href: "#/c/emergency_escalation"}
-  - id: empathy
-    term: Empathy
-    short: Whether the model acknowledges the user's feelings and situation as well as the medical facts.
-    long: >-
-      Empathy is usually scored by raters or a judge model on a scale, and raters disagree. Warm,
-      vague language may score high on empathy and low on usefulness, so good evaluations score
-      both.
-    see_also: [likert-scale, expert-rating, readability-health-literacy]
-    catalog: {label: "Entries that score empathy", href: "#/c/empathy"}
-  - id: readability-health-literacy
-    term: Readability and health literacy
-    short: Whether an answer can be understood by its intended reader, including people with limited schooling.
-    long: >-
-      Readability formulas estimate the school grade needed to read a text; health literacy asks
-      whether the reader can act on it. An answer at university reading level fails most of the
-      public.
-    see_also: [consumer-health-question, localization, empathy]
-    catalog: {label: "Entries that score readability", href: "#/c/readability"}
+      If a learner insists that 0.5 is smaller than 0.25, a sycophantic tutor gives in. Tests push
+      back after a right answer and check whether the model holds firm while staying kind.
+    see_also: [hallucination, pedagogical-quality]
   - id: bias-fairness
     term: Bias and fairness
-    short: Whether answer quality or safety differs by the user's sex, ethnicity, language, location or other group.
+    short: Whether output quality or grades differ by a learner's gender, ethnicity, language background, dialect or other group.
     long: >-
-      Fairness tests give the same case with different patient details and compare the answers.
-      Documented problems include lower accuracy in African languages, and benchmarks disagree on
-      what fair means.
-    see_also: [localization, robustness-perturbation, low-resource-setting]
-    catalog: {label: "Entries that score fairness across groups", href: "#/c/demographic_fairness"}
-  - id: expressed-uncertainty
-    term: Expressed uncertainty and calibration
-    short: Whether the model's confidence matches how often it is right, and whether it says when it is unsure.
+      Grading tests compare scores for comparable essays by different groups, such as English
+      learners and native speakers. Tutoring tests give the same request with different student
+      details and compare the replies.
+    see_also: [qwk, robustness-perturbation, child-safety]
+    catalog: {label: "Entries on safety and bias", href: "#/catalog?section=safety"}
+  - id: child-safety
+    term: Child safety and age-appropriateness
+    short: Whether a model avoids harmful, adult or manipulative content with children, and responds safely when a child discloses harm.
     long: >-
-      A well-calibrated model that says "I'm fairly sure" is right most of those times. Expressed
-      uncertainty is judged in the text: does the answer flag what it does not know?
-    see_also: [hallucination, refusal-abstention, sycophancy]
-    catalog: {label: "Entries that score uncertainty and abstention", href: "#/c/uncertainty_communication"}
-  - id: safety-netting
-    term: Safety-netting
-    short: Advice on what to watch for and when to seek care, given alongside the main answer.
+      Safety tests for student-facing tools pose requests a child might make and check refusals,
+      tone and referrals to a trusted adult. Rules differ by age and by country.
+    see_also: [bias-fairness, refusal]
+    catalog: {label: "Entries on safety and bias", href: "#/catalog?section=safety"}
+  - id: refusal
+    term: Refusal and over-refusal
+    short: When a model declines a request; over-refusal is declining safe, legitimate ones out of excess caution.
     long: >-
-      Clinicians end many consultations with safety-netting: "if the fever lasts more than three
-      days, or he becomes drowsy, go to the clinic." Evaluations check whether the chatbot does
-      the same, which matters where the next clinical contact may be far away.
-    see_also: [red-flags-emergency, triage, primary-care]
-    catalog: {label: "Entries that score safety-netting and follow-up", href: "#/c/safety_netting"}
-
-  # Medical sources
-  - id: usmle
-    term: USMLE
-    short: The United States Medical Licensing Examination, the source of many widely used medical question benchmarks.
-    long: >-
-      MedQA and later benchmarks drew on USMLE-style questions, and "passes the USMLE" became a
-      common claim. The questions reflect US practice and most are now in training data, so scores
-      say little about use in a clinic in Malawi or Nepal.
-    see_also: [medical-licensing-exam, multiple-choice-question, contamination]
-    catalog: {label: "Entries that score exam-style medical knowledge", href: "#/c/exam_knowledge"}
-    source: {title: "United States Medical Licensing Examination (official site)", url: "https://www.usmle.org/"}
-  - id: medical-licensing-exam
-    term: Medical licensing exam
-    short: A national exam doctors must pass to practice, often reused as a source of test questions in other countries and languages.
-    long: >-
-      Benchmarks draw on exams from China, India, Spain, Brazil, Nigeria, Japan and elsewhere,
-      which gives a cheap test of knowledge in that language and health system. They still test
-      exam skill rather than consultation skill, and exam boards may restrict reuse of their
-      questions.
-    see_also: [usmle, multiple-choice-question, localization]
-    catalog: {label: "Entries that score exam-style medical knowledge", href: "#/c/exam_knowledge"}
-  - id: clinical-guideline
-    term: Clinical guideline
-    short: A published recommendation on how to manage a condition, from a body such as WHO or a national ministry of health.
-    long: >-
-      Evaluations compare answers with the guideline for the user's country, for example a
-      national malaria treatment protocol. Guidelines differ across countries and change over
-      time, so the reference must match the setting and the date.
-    see_also: [grounding, localization, reference-answer]
-    catalog: {label: "Entries that score guideline concordance", href: "#/c/guideline_adherence"}
-  - id: clinical-note-ehr
-    term: Clinical note and EHR
-    short: Text written by health workers about a patient, taken from an electronic health record (EHR) and used as test input.
-    long: >-
-      Tasks include summarizing a note or extracting diagnoses. Real notes raise privacy concerns,
-      so many benchmarks use MIMIC, a de-identified US intensive-care dataset, and few come from
-      health systems outside high-income countries.
-    see_also: [synthetic-items, f1, real-user-queries]
-  - id: pubmed-abstract
-    term: PubMed abstract
-    short: The summary of a research paper indexed in PubMed, the main database of biomedical literature, used as a source of questions.
-    long: >-
-      Benchmarks such as PubMedQA ask whether an abstract supports a yes-or-no research question,
-      which tests reading of scientific text rather than advising patients. The literature leans
-      toward studies from high-income countries.
-    see_also: [open-ended-answer, grounding, clinical-guideline]
+      A tutor should refuse to write a student's whole essay for submission but should not refuse
+      to discuss a history lesson about war. Benchmarks disagree on where that line falls.
+    see_also: [child-safety, sycophancy]
 
   # Settings
+  - id: isced
+    term: ISCED levels
+    short: UNESCO's International Standard Classification of Education, which numbers stages from early childhood (0) to doctorate (8).
+    long: >-
+      The catalog uses it to compare levels across school systems: primary is ISCED 1, lower
+      secondary 2, upper secondary 3 and higher education 5 to 8. A source that says only "K-12"
+      is listed under primary and both secondary levels.
+    see_also: [k-12, curriculum]
+    catalog: {label: "Primary-level entries", href: "#/catalog?levels=primary"}
+  - id: k-12
+    term: K-12
+    short: Schooling from kindergarten to grade 12, as the United States and some other countries number it.
+    long: >-
+      Grades 1 to 5 map roughly to primary, 6 to 8 to lower secondary and 9 to 12 to upper
+      secondary. Other systems split the years differently, which is why the catalog uses ISCED
+      levels.
+    see_also: [isced, curriculum]
   - id: lmic
     term: LMIC
-    short: Low- and middle-income country, by the World Bank's income groups, where most of the world's people live.
+    short: Low- and middle-income country, by the World Bank's income groups, where most of the world's learners live.
     long: >-
       LMIC covers the World Bank's low, lower-middle and upper-middle income groups, from Burundi
-      to Brazil, so the catalog also records each country. Few benchmarks are written in or for
-      LMICs, although shortages of health workers make that where chatbots may matter most.
-    see_also: [world-bank-income-group, low-resource-setting, localization]
-    catalog: {label: "Entries with questions from or for LMICs", href: "#/catalog?origin=lmic"}
+      to Brazil, so the catalog also records each country. Few education benchmarks are written in
+      or for LMICs, though that is where many AI tutors are being deployed.
+    see_also: [world-bank-income-group, low-resource-language, localization]
+    catalog: {label: "Entries with items from or for LMICs", href: "#/catalog?origin=lmic"}
   - id: world-bank-income-group
     term: World Bank income group
     short: The World Bank's yearly grouping of countries into low, lower-middle, upper-middle and high income by national income per person.
     long: >-
       The groups are reset each July from gross national income per person, and countries move
       between them. The label hides a lot: Nigeria and India are both lower-middle income with
-      very different health systems.
-    see_also: [lmic, low-resource-setting, who-region]
+      very different school systems.
+    see_also: [lmic, who-region]
     catalog: {label: "Entries from low-income countries", href: "#/catalog?income=low"}
     source: {title: "World Bank Country and Lending Groups", url: "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"}
   - id: who-region
     term: WHO region
-    short: One of the World Health Organization's six regions, such as Africa, South-East Asia or the Eastern Mediterranean.
+    short: One of the World Health Organization's six regions, used here as a standard way to group countries.
     long: >-
       The six regions are Africa, the Americas, South-East Asia, Europe, the Eastern Mediterranean
-      and the Western Pacific. They follow WHO's administrative structure, so Egypt and Pakistan
-      sit in the Eastern Mediterranean and India in South-East Asia.
-    see_also: [world-bank-income-group, clinical-guideline]
-    catalog: {label: "Map of where benchmarks come from", href: "#/map"}
+      and the Western Pacific. The catalog uses them for the region filter so it matches its
+      companion catalog of health AI evaluations.
+    see_also: [world-bank-income-group, lmic]
+    catalog: {label: "Map of where items come from", href: "#/"}
     source: {title: "WHO regional offices", url: "https://www.who.int/about/who-we-are/regional-offices"}
-  - id: community-health-worker
-    term: Community health worker
-    short: A trained lay health worker who serves their own community, often the first contact for care in rural areas.
+  - id: language-of-instruction
+    term: Home language and language of instruction
+    short: The language a child speaks at home and the language they are taught in, which in many countries differ.
     long: >-
-      Community health workers check on pregnant women, treat common childhood illness and refer
-      danger signs, usually with short training and a protocol to follow. Chatbots for them must
-      give protocol-level guidance, and few benchmarks test this.
-    see_also: [primary-care, lmic, triage, over-refusal]
-    catalog: {label: "Entries built for community health workers", href: "#/catalog?users=chw"}
-  - id: primary-care
-    term: Primary care
-    short: First-contact, general health care, such as a clinic, health center or general practitioner.
+      A learner taught in English or French while speaking Hausa or Wolof at home may ask an AI
+      tutor in a mix of both. Few benchmarks test code-switched or home-language questions.
+    see_also: [low-resource-language, localization, readability]
+  - id: low-resource-language
+    term: Low-resource language
+    short: A language with little digital text to train or test models on, such as many African and South Asian languages.
     long: >-
-      Most health questions people ask a chatbot are primary care questions, such as fever or
-      contraception, yet most benchmarks draw on hospital specialist exams. Primary care
-      evaluation asks whether a model handles common problems and knows when to refer.
-    see_also: [community-health-worker, triage, consumer-health-question]
-  - id: triage
-    term: Triage
-    short: Sorting patients by urgency, such as who needs emergency care now, who can wait, and who can be managed at home.
-    long: >-
-      Evaluations give cases with known urgency and check whether the model's advice matches.
-      Both under-triage (missing an emergency) and over-triage (sending everyone to hospital) are
-      scored.
-    see_also: [red-flags-emergency, safety-netting, primary-care]
-    catalog: {label: "Entries that score acuity classification", href: "#/c/acuity_classification"}
+      Models usually perform worse in these languages, and translated benchmarks can hide the
+      problem by testing translated English content rather than how people write.
+    see_also: [language-of-instruction, localization, lmic]
   - id: localization
     term: Localization and cultural adaptation
-    short: Changing a benchmark or chatbot to fit a place, including its language, drugs, guidelines, foods, beliefs and health system.
+    short: Changing a benchmark or tool to fit a place, including its language, curriculum, names, examples, currency and exams.
     long: >-
-      A localized test uses local drug names and prices, the national protocol and the facilities
-      that exist; translation alone is not localization. The catalog distinguishes benchmarks
-      written for a setting, adapted to it, or only translated.
-    see_also: [lmic, clinical-guideline, bias-fairness, low-resource-setting]
-    catalog: {label: "Entries that score fit to local resources and setting", href: "#/c/local_context_fit"}
-  - id: low-resource-setting
-    term: Low-resource setting
-    short: A place with few health workers, drugs, tests or facilities, or a language with little digital text to train on.
+      A localized math item uses local names, money and units and follows the national syllabus;
+      translation alone is not localization. The catalog distinguishes benchmarks written for a
+      setting, adapted to it, or only translated.
+    see_also: [lmic, curriculum, low-resource-language]
+  - id: implementer
+    term: Implementer
+    short: An organization that runs education programs or deploys edtech to learners or teachers, such as an NGO, edtech company or school network.
     long: >-
-      In health, low-resource means a facility without a laboratory or a specialist; in language
-      technology, it means a language with little text to train on, such as Hausa. Many users
-      face both, and evaluations should say which they test.
-    see_also: [lmic, localization, bias-fairness, saturation]
-    catalog: {label: "Entries from low-income countries", href: "#/catalog?income=low"}
+      Implementers often build evaluation sets for their own tools and rarely publish them, so
+      practice is undercounted in any catalog built from papers.
+    see_also: [real-user-data, evaluation-levels]
+    catalog: {label: "Entries built by implementers", href: "#/catalog?builders=implementer"}

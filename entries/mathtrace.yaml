@@ -25,6 +25,48 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,419 student submissions
+card:
+  task: Inspect a mathematics problem and the student's written work, decide whether a diagnosable error exists,
+    and return a structured diagnosis with a student-facing explanation of the cause, correction, final answer and
+    verification check.
+  items_built: Squirrel Ai Learning selected authentic student submissions with aligned images and text, legible
+    key steps and enough evidence for diagnosis, excluding work that required guesswork. Model-assisted annotations
+    were independently checked against the images and reviewed by humans for supported error locations, classifications
+    and mathematical explanations; submissions with material mismatches or diagnostic errors were excluded.
+  example: ''
+  scoring: Each judge evaluates the student-facing explanation against the original problem, student work and a
+    shared, precomputed mathematical verification, assigning scores to all 18 criteria. The three criterion scores
+    within each dimension are averaged, the six dimension means are combined using instructional weights into a
+    0-100 score, and reported benchmark scores average across items and both judges.
+  judge: GLM-5.3-Flash and DeepSeek-V4.1-Flash independently assign the scores.
+  scale: Integer scores from 0 to 4 per criterion; weighted overall score from 0 to 100, averaged across items and
+    both judges.
+  validation: A human expert audit on five public benchmarks, rather than MathTrace, covered 1,230 paired items
+    and 2,460 human-judge reviews across 15 models and 41 error categories. Experts approved 96.1% of DeepSeek-V4.1-Flash
+    ratings and 95.2% of GLM-5.3-Flash ratings; both ratings were approved on 94.0% of paired items.
+  score_meaning: A score of 2 marks a clear explanation, while higher scores reward additional actionable support
+    for student learning, with explicit verification gates required for a 4. For original-error verification, level
+    2 checks the corrected answer, level 3 checks both the student's answer and the correction, and level 4 also
+    helps the student interpret the check and recover from a mismatch.
+  annotation_process: Every explanation is scored independently by both judges, using the same model-independent
+    mathematical verification as a factual reference. Only the student-facing explanation is extracted from the
+    model response for scoring.
+  results: LAM-MathDiag ranked first on MathTrace under both judges, scoring 85.0 with GLM-5.3-Flash and 77.2 with
+    DeepSeek-V4.1-Flash, for a dual-judge mean of 81.1.
+  limitations: The study covers single-turn diagnosis rather than multi-turn tutoring or longitudinal learner modeling,
+    and extremely messy handwriting, missing intermediate steps and densely annotated geometry figures remain difficult.
+  sources:
+  - https://arxiv.org/abs/2612.28730
+  - https://github.com/ai-for-edu/LAM-MathDiag
+  - https://ai-for-edu.github.io/LAM-MathDiag/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b8f66ee361]
   extracted: '2026-12-23'

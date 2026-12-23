@@ -41,6 +41,44 @@ facets:
   modality:
   - text
   size: 1,200 QA pairs in six tasks (500 in five tasks in the first version)
+card:
+  task: Answer an NLP tutoring question by judging a relation, listing prerequisites, finding a learning path, completing
+    a subgraph, identifying similar concepts or proposing a project using specified concepts.
+  items_built: The authors assembled 1,200 question-answer pairs across six tasks to mimic college-level tutoring
+    questions, and human experts validated them.
+  example: In the domain of Natural Language Processing, I want to learn about Meta-Learning, what concepts should
+    I learn first?
+  scoring: Tasks 1 and 4 use accuracy against reference answers; Tasks 2 and 3 average the cosine similarities of
+    pre-trained BERT embeddings across every predicted-reference concept pair; Task 5 uses hit rate against a target
+    concept list. Task 6 uses expert ratings on four criteria, reported as average scores.
+  judge: Reference-based automatic metrics score Tasks 1-5, and two NLP experts rate Task 6.
+  scale: Accuracy and hit rate as percentages; mean concept-embedding similarity; project ratings from 1 to 5 on
+    four criteria.
+  validation: The two NLP experts' Task 6 ratings had a Kappa score of 0.6689.
+  score_meaning: Higher automatic scores indicate more correct answers, stronger semantic alignment with reference
+    concepts or more target concepts retrieved. Higher project ratings indicate better alignment with the requested
+    concepts, broader coverage of those concepts, greater persuasiveness and practical feasibility, and greater
+    scientific accuracy.
+  annotation_process: Tasks 1-5 compare outputs automatically with reference answers or concept lists. For Task
+    6, two NLP experts assessed generated project proposals for Concept Relevancy, Concept Coverage, Project Convincity
+    and Scientific Factuality.
+  results: The Graphusion-enhanced GPT-4o pipeline outperformed zero-shot GPT-4o on all five automatic tasks, scoring
+    92.00, 80.29, 77.85, 50.00 and 15.65 for Tasks 1-5, respectively. Its Task 6 average ratings were 4.845 for
+    relevancy, 4.905 for coverage, 4.720 for convincity and 4.770 for factuality.
+  limitations: The similarity metric for Tasks 2 and 3 ignores concept order, including the order of concepts in
+    learning paths.
+  sources:
+  - https://arxiv.org/abs/2407.10794
+  - https://huggingface.co/datasets/li-lab/tutorqa
+  - https://github.com/IreneZihuiLi/Graphusion
+  extracted: '2026-12-23'
+signals:
+  citations: 25
+  citations_source: OpenAlex
+  hf_downloads: 1219
+  github_stars: 33
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_52d3dd3c44

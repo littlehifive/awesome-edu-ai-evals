@@ -30,6 +30,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 10,431 pairs (v1 train), 7,156 (v2 train), 512 validation, 512 test
+card:
+  task: Write a French answer to a student's question using only the supplied course document passages.
+  items_built: About 20 annotators without teaching experience and 6 with teaching experience wrote questions, supporting
+    excerpts, answer evidence and reference answers from lelivrescolaire.fr textbooks and curriculum-matched Wikipedia
+    articles. Human review and correction produced 8,180 verified question-answer pairs, split into 7,156 training,
+    512 validation and 512 test items, with 128 test items for each of four question types.
+  example: ''
+  scoring: ROUGE-1 and ROUGE-L compare generated answers with reference answers through textual overlap, while BERTScore
+    compares their semantic similarity. GPT receives the generated and reference answers and returns a quality score
+    and an explanation.
+  judge: ROUGE and BERTScore compute automatic comparisons, and gpt-3.5-turbo-0125 grades answer quality.
+  scale: GPT scores from 0 to 10; reported metrics are GPT score, BERTScore, ROUGE-1 and ROUGE-L.
+  validation: ''
+  score_meaning: Higher ROUGE and BERTScore values indicate closer textual and semantic agreement with the reference
+    answer, respectively. Higher GPT scores indicate better judged answer quality.
+  annotation_process: Generated answers are compared automatically with the human-written reference answers. To
+    check reference quality, five annotators reviewed 9,243 question-answer pairs for correctness, correctable errors
+    and irrelevance, with all five reviewing a shared set of 192 pairs. Corrections covered 2,565 answers and 1,840
+    questions across 3,140 pairs.
+  results: With annotator-selected passages, unadapted Llama2 7B had the highest GPT score, 8.53 out of 10. Mistral
+    trained on the original training set led the other metrics, with BERTScore 0.854, ROUGE-1 0.605 and ROUGE-L
+    0.540.
+  limitations: The authors state that GPT grading depends on the prompt, grader model and generation seed, does
+    not penalize answers in English, and is difficult to interpret; the corrected corpus also contains fewer examples
+    than the original.
+  sources:
+  - https://aclanthology.org/2024.jeptalnrecital-taln.4/
+  - https://huggingface.co/datasets/LsTam/CQuAE
+  - https://hal.science/hal-05242257
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: 65
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5251132a7a]
   extracted: 2026-12-23

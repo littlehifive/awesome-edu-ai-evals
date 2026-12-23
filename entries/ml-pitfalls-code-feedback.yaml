@@ -24,6 +24,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 20 code samples (one per pitfall)
+card:
+  task: Identify the practice pitfall in each machine-learning program and explain the problem and possible solutions
+    to a university learner.
+  items_built: Google Gemini generated 20 code samples for problems based on a survey of university-level machine-learning
+    courses, and a human expert checked their functionality and correctness. Samples were retained when they contained
+    the target pitfall, with fresh-session prompting or manual error insertion used otherwise.
+  example: '"Analyze the following machine learning code. The output should list the issues identified in the code
+    with a detailed explanation and possible solutions."'
+  scoring: Responses are compared with expert-written ground truth to calculate recall of the target pitfalls and
+    are coded for knowledge of the mistake (KM) and knowledge of how to proceed (KH). Results include mean recall
+    across pitfalls and the proportion of KM responses that also contain KH.
+  judge: The first author, Smitha Kumar, evaluated the responses.
+  scale: Per-response pitfall detection and KM/KH presence; recall and the proportion of KM responses containing
+    KH.
+  validation: ''
+  score_meaning: Higher recall means more responses identify the target pitfall. KM requires explaining how the
+    mistake occurs and its consequences, while KH requires guidance on code changes that would remedy it.
+  annotation_process: The first author checked all 1,600 responses against expert-written ground truth formulated
+    with the second and third authors, without cross-coding. Each open model produced five responses per pitfall
+    at each of five temperatures, 0.3, 0.5, 0.7, 0.8 and 1.0, giving 500 responses per model; GitHub Copilot produced
+    five per pitfall, giving 100.
+  results: GitHub Copilot had the highest overall mean recall but produced no correct responses for 50% of the pitfalls,
+    while DeepSeek Coder identified 85% of the pitfalls at least once. Every Copilot response that correctly identified
+    the pitfall also provided guidance on how to proceed.
+  limitations: The study uses one semi-synthetic sample per pitfall and a non-exhaustive pitfall set, excludes error-free
+    code and multiple simultaneous errors, does not examine prompt engineering, and assesses feedback from an educator's
+    rather than a learner's perspective.
+  sources:
+  - https://arxiv.org/abs/2505.18220
+  - https://github.com/ssk705/ML_Pitfalls
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_10a8d7d219]
   extracted: 2026-12-23

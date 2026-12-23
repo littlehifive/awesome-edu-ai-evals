@@ -49,6 +49,53 @@ facets:
   modality:
   - text
   size: Over 3,000 teacher-annotated word problems; over 11,000 evaluated
+card:
+  task: Generate a math word problem and a readable, step-by-step solution for a specified US grade from 3 to 5
+    and a Virginia Standards of Learning math standard.
+  items_built: Llama 3.3 70B IT generated 3,012 problems covering 38 combinations of Virginia math standards, which
+    teachers checked against four criteria. The generator comparison used eight examples from STEM per prompt and
+    evaluated 1,000 generated problems per open model and 250 per closed model.
+  example: ''
+  scoring: Gemma 3 27B IT checks all four criteria together and assigns a binary meeting-all-criteria (MaC) label;
+    the main score is the percentage of generated problems that pass. Additional automatic measures cover reading
+    complexity using eight normalized readability metrics, GPT-2 perplexity, and BERTScore F1 similarity within
+    generated sets and against the grade 3-5 ASDIV subset.
+  judge: Gemma 3 27B IT assigns the generator evaluation labels.
+  scale: Binary MaC label per problem; percentage meeting all four criteria per model, plus average readability,
+    perplexity and BERTScore F1.
+  validation: On 100 randomly selected evaluation problems, a researcher with K-12 teaching experience and an undergraduate
+    education student agreed with each other on MaC 76% of the time and averaged 75% agreement with Gemma 3 27B
+    IT. Among the first two teacher raters of the synthetic dataset, agreement was 90.1 ± 1.2% for solvability,
+    76.6 ± 1.5% for accuracy, 77.5 ± 1.5% for educational appropriateness, 75.3 ± 1.6% for standards alignment and
+    65.5 ± 1.7% for MaC.
+  score_meaning: A MaC pass requires one solvable answer, correct and readable reasoning, school-appropriate content
+    and wording, and incorporation of the specified standard, so a higher MaC percentage means more usable problems
+    under these requirements. Lower readability scores mean easier reading, lower perplexity indicates higher output
+    quality, and higher within-set BERTScore means greater similarity among problems rather than necessarily better
+    performance.
+  annotation_process: The synthetic dataset was labeled by 1,372 annotators screened as US teachers on Prolific
+    and paid $12 per hour; each problem received two ratings, with a third if either rater disagreed on any criterion,
+    followed by majority voting. Gemma 3 27B IT then reviewed every problem using few-shot examples and the teachers'
+    directions, and human MaC passes were changed to failures when Gemma rejected them, but human failures were
+    retained. For the generator evaluation, Gemma assessed all criteria together and returned a MaC label with an
+    explanation.
+  results: EDUMATH 30B had the highest MaC rate among the evaluated open and closed models.
+  limitations: The authors identify the restriction to text-only grade 3-5 problems, use of a single standard prompt,
+    high human annotation costs and the automated judge's potential to miss nuances recognized by experienced teachers
+    as limitations.
+  sources:
+  - https://arxiv.org/abs/2510.06965
+  - https://huggingface.co/datasets/bryanchrist/EDUMATH_annotations
+  - https://huggingface.co/datasets/bryanchrist/STEM
+  - https://github.com/bryanchrist/EDUMATH
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: 146
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a7b385fc73

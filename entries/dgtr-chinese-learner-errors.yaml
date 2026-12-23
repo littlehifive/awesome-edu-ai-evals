@@ -25,6 +25,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 500 learner edits (300 development, 200 test; 297 and 197 after removing extraction errors); 150 expert-labeled
+card:
+  task: Label a marked edit in a Chinese learner sentence relative to its reference correction, first screening
+    for orthographic changes and otherwise assigning operation, domain, part-of-speech and extension labels.
+  items_built: The authors extracted edits from the MuCGEC development split using each sentence's first reference
+    correction and a linguistically informed Chinese alignment tool, retaining 4,426 edits after removing extraction
+    errors. They drew stratified samples of 300 development and 200 test edits that oversampled hard-to-label classes,
+    then excluded three further extraction errors from each sample, leaving 297 and 197 edits.
+  example: 'Learner: ... 父母和子女 看法是不同的。 Correction: ... 父母和子女的看法是不同的。 ''...the views of parents and children are
+    different.'' Edit: ∅ → 的 de'
+  scoring: Model labels are compared with adjudicated expert consensus labels on 150 test edits, reporting percentage
+    agreement for each model and the five-model majority label, plus Cohen's κ for the majority. Agreement among
+    models is also calculated for each layer and the full label using pairwise observed agreement, Fleiss' κ and,
+    for optional lexical sub-labels, Krippendorff's α.
+  judge: Automatic label comparison uses consensus labels from two author-experts with backgrounds in linguistics
+    and natural language processing.
+  scale: Categorical labels per edit; percentage agreement, Cohen's κ, Fleiss' κ and Krippendorff's α.
+  validation: The experts independently agreed on 60% of full labels (Cohen's κ = 0.59) and 93-97% of screening,
+    operation and domain labels.
+  score_meaning: Operation labels distinguish insertion, replacement, deletion and word-order changes; domain labels
+    distinguish content-word choice, function-word choice and structure. Higher agreement with expert consensus
+    means more model labels match the reference, while higher agreement among models measures consistency rather
+    than correctness.
+  annotation_process: The taxonomy designer and a second expert who had no part in its design independently labeled
+    150 test edits under T3 without seeing model outputs or each other's labels. They adjudicated their differences
+    to produce consensus labels, recording a second acceptable label for 19 edits.
+  results: Under T3, the five-model majority label matched expert consensus on 76% of edits (κ = 0.75), while individual
+    models averaged 71%, rising to 75% when second acceptable labels counted as matches. Full-label agreement among
+    the five models on the test set was 73.7% (Fleiss' κ = 0.73).
+  limitations: The authors state that the consensus reference is not independent validation because both experts
+    were authors, that complex edits remain unresolved, and that benefits for correction systems or learner feedback
+    have not been tested.
+  sources:
+  - https://arxiv.org/abs/2612.02935
+  - https://github.com/open-writing-evaluation/taxonomy-refinement
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b3036ed214]
   extracted: '2026-12-23'

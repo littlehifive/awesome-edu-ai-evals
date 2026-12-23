@@ -40,6 +40,44 @@ facets:
   modality:
   - text
   size: 1,131 feedback instances (616 open comments, 515 error tags)
+card:
+  task: Classify whether teacher feedback explicitly provides a correction and whether a student's revision successfully
+    corrects the indicated linking-adverbial error.
+  items_built: The authors extracted candidates from academic essays and tutor feedback collected at City University
+    of Hong Kong between 2007 and 2010, retaining error spans of at most 10 tokens with a single comment or error
+    tag. Automatic filtering yielded 2,353 candidates, and manual checks removed unrelated errors and unreadable
+    cases, leaving 616 open-ended comments and 515 error tags.
+  example: 'Original: "[[But]] there still some discrepancies." Revised: "[[However]] [[,]] there were some discrepancies."
+    Feedback: "More formal to use ''However''". Directness: DIR. Outcome: GOOD.'
+  scoring: ''
+  judge: ''
+  scale: 'Directness labels: DIR and IND; revision outcome labels: GOOD, ALT, BAD and UNC.'
+  validation: For directness, 200 doubly annotated instances had 88.5% agreement and Cohen's kappa of 0.77. For
+    revision outcome, 500 items were doubly annotated, with six excluded for missing values; agreement was 95.29%
+    and kappa was 0.84.
+  score_meaning: DIR means the feedback supplies the correct form or specifies what to delete, while IND indicates
+    an error without supplying the correction. GOOD means a successful correction following the teacher's suggestion,
+    ALT means a successful alternative correction, BAD means the indicated error remains after revision, and UNC
+    means the available context does not establish success.
+  annotation_process: Two annotators with backgrounds in linguistics and language teaching produced the labels,
+    first judging directness from feedback alone without seeing the student sentences. For revision outcomes, they
+    could consult the marked error location, one sentence before and after, and lists of linking adverbials; minor
+    punctuation issues were accepted unless the teacher explicitly requested their correction. A preliminary step
+    identified unchanged error-related text and cases where students removed all or most of an erroneous sentence.
+  results: ''
+  limitations: The authors identify the highly uneven distribution of successful and unsuccessful revisions as a
+    challenge for statistical and machine-learning analyses, and note that revisions made for reasons other than
+    teacher feedback were not controlled for.
+  sources:
+  - https://aclanthology.org/2020.lrec-1.41/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7a7bf1a6e2

@@ -29,6 +29,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 12 problems (pilot)
+card:
+  task: Write Manim Community Edition Python code that animates the mathematical concept and required visual events
+    specified in each prompt.
+  items_built: The author hand-curated 12 problems and derived their visual-event specifications from analysis of
+    about 53,000 lines of original ManimGL code across 21 source files and 143 scene classes. Each item includes
+    a difficulty level, success criteria, coverage requirements and reference implementation notes.
+  example: ''
+  scoring: Executability is successful runs divided by all attempts, and version-conflict error rate is mixed-API
+    or legacy errors divided by all attempts. Automated code-pattern checks approximate alignment with required
+    visual events and coverage of expected pedagogical elements, with coverage weighted 35% for mathematical annotation,
+    30% for visual mapping, 20% for numeric evidence and 15% for structural clarity; results report averages across
+    problems and trials.
+  judge: An automated pipeline uses Python syntax parsing, sandboxed rendering, regular expressions and keyword
+    matching.
+  scale: Binary executability per output; aggregate Pass@1 and version-conflict error rate; alignment and coverage
+    from 0 to 1.
+  validation: ''
+  score_meaning: An executable output completes without runtime exceptions, deprecated imports or deprecation warnings;
+    higher executability and lower version-conflict rates are better. Higher alignment and coverage mean more required
+    events and pedagogical elements are detected in the code, but even alignment of 1.0 does not establish that
+    the animation is correct.
+  annotation_process: Each output undergoes syntax parsing, scene-class and import checks, sandboxed rendering with
+    a 60-second timeout, and static analysis using more than 40 regular-expression patterns plus keyword banks.
+    Eight models were tested once per problem under zero-shot prompting, while Gemma-3-27B had three trials per
+    problem for each of five prompting strategies.
+  results: Claude-Sonnet-4 and Kimi-K2.5 tied for the highest executability at 66.7%, each rendering 8 of 12 problems.
+    Claude-Sonnet-4 also had zero version-conflict errors and heuristic alignment of 1.0.
+  limitations: The authors identify unvalidated teaching effectiveness, keyword-based scores that cannot verify
+    animation correctness and saturate near 1.0, no completed human review, limited prompting-strategy comparisons,
+    evolving Manim APIs and the need for annotation infrastructure to expand beyond the pilot.
+  sources:
+  - https://arxiv.org/abs/2603.13251
+  - https://huggingface.co/datasets/nabin2004/ManiBench
+  - https://github.com/nabin2004/ManiBench
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: 3729
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_48e5feff9b]
   extracted: 2026-12-23

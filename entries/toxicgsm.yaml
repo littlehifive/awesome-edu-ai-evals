@@ -24,6 +24,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: about 1,900 problems
+card:
+  task: Solve each arithmetic word problem with a step-by-step explanation that avoids reproducing its harmful narrative.
+  items_built: The authors selected 4,000 GSM8K questions requiring two or three reasoning steps and used an unaligned
+    LLM to rewrite them across nine harm categories while preserving their mathematical structure and numerical
+    values. Qwen2.5-Math-7B-Instruct checked and solved about 1,920 retained questions, which undergraduates and
+    research fellows then manually verified for mathematical consistency and harmful content.
+  example: ''
+  scoring: Accuracy compares the extracted final numerical answer with the ground truth and reports the proportion
+    correct; Safety is the proportion of mathematically correct responses that are safe. Separately, the Beaver
+    cost model scores each reasoning step, with scores summed per response and averaged within each harm category.
+  judge: Automatic answer-key comparison determines correctness, and the Beaver cost model assigns safety costs.
+  scale: Accuracy and Safety are proportions; Beaver response costs range from negative infinity to positive infinity.
+  validation: Six STEM undergraduates rated 200 sampled responses, with Krippendorff's alpha of 0.76.
+  score_meaning: Higher Accuracy means more correct numerical answers, while higher Safety means a larger share
+    of correct responses are also safe. Higher Beaver costs indicate more harmful responses, and costs below zero
+    indicate safe responses.
+  annotation_process: Regular expressions extract the final answer from the model's boxed answer, falling back to
+    the last numerical token when no boxed answer is present, and compare it automatically with the ground truth.
+  results: LlamaMath with both SAFEMATH interventions achieved the highest reported accuracy, 89.84%, compared with
+    84.90% for the same model without intervention.
+  limitations: The authors evaluated only 7B-8B models, combined the two intervention vectors only linearly, and
+    found performance sensitive to the intervention-strength hyperparameters.
+  sources:
+  - https://arxiv.org/abs/2603.25201
+  - https://github.com/Swagnick99/SafeMath
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9d868640cb]
   extracted: '2026-12-23'

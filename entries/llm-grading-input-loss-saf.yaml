@@ -42,6 +42,35 @@ facets:
   modality:
   - text
   size: 2,112 answers (22 questions x 96) under 6 input conditions; 50,688 recorded GPT-4o calls
+card:
+  task: Label each supplied short-answer input as Correct, Partially correct or Incorrect under the assigned input-loss
+    condition.
+  items_built: 'The study used 2,112 English short answers from the SAF dataset (Filighera et al., 2022), creating
+    six conditions: complete answers, answers retaining 75%, 50% or 25% of their words, empty answers, and complete
+    answers paired with an instruction describing an input not supplied.'
+  example: ''
+  scoring: Model labels are compared with human labels using accuracy, quadratic weighted kappa and standardized
+    mean difference, calculated by input condition. Repeatability is measured through test-retest agreement and
+    quadratic weighted kappa between runs.
+  judge: Human labels from SAF provide the reference for evaluating the model's predictions.
+  scale: Three labels coded Incorrect = 0, Partially correct = 1 and Correct = 2; accuracy, test-retest agreement,
+    quadratic weighted kappa and standardized mean difference.
+  validation: ''
+  score_meaning: ''
+  annotation_process: GPT-4o snapshot gpt-4o-2024-08-06 graded every answer under all six conditions four times,
+    using temperature 0 and seed 42, for 50,688 calls on 13 November 2026.
+  results: ''
+  limitations: ''
+  sources:
+  - https://doi.org/10.5281/zenodo.24215738
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0a2993e208

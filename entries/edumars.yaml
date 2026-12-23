@@ -40,6 +40,43 @@ facets:
   - text
   - image
   size: 4,501 student responses, 8 subjects
+card:
+  task: Grade a handwritten student response image using the question and standard answer, assigning scores and
+    evidence-based rationales to individual solution steps and a total score.
+  items_built: More than 2,000 response sheets from over 100 examinees taking two mock national college entrance
+    examinations were segmented into question-response images. Expert review and filtering produced 4,501 samples
+    across eight subjects.
+  example: ''
+  scoring: Predicted total scores are compared with teacher scores using Spearman's rank correlation, normalized
+    mean absolute error and weighted F1 over score classes. Predicted grading steps are aligned with teacher annotations
+    and evaluated using Jaccard, recall and F1, with alignment checking step content, rationale similarity and score
+    equality.
+  judge: Automated comparisons use expert teacher annotations as the reference.
+  scale: Question-specific numerical scores; final-score Spearman correlation, NMAE and weighted F1, plus grading-process
+    Jaccard, recall and F1.
+  validation: Human experts reviewed 100 randomly sampled step-matching results from each tested model to check
+    the automated alignment.
+  score_meaning: Higher correlation and F1 values indicate closer agreement with teacher grading, while lower NMAE
+    indicates smaller score errors relative to the question's score range. Grading-process metrics assess whether
+    the model reproduces the teachers' individual grading steps rather than merely reaching a similar total.
+  annotation_process: Ten professional high school teachers with extensive teaching experience first developed question-specific
+    rubrics that accommodated alternative valid responses, then annotated key steps, step scores and rationales.
+    Each sample was independently checked by two expert reviewers with comparable teaching expertise, and removal
+    required both reviewers to agree that it was invalid.
+  results: Gemini-3-Flash-Preview achieved a grading-process F1 of 0.356, while human graders showed near-perfect
+    process consistency. The training-free RARG method achieved a grading-process F1 of 0.426.
+  limitations: The authors identify limited question-type diversity, dependence on high-quality educational priors
+    for unseen or specialized problems, and difficulties interpreting complex handwritten responses.
+  sources:
+  - https://aclanthology.org/2026.findings-acl.466/
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_258caea08d

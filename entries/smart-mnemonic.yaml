@@ -29,6 +29,46 @@ facets:
   rated_responses: true
   modality: [text]
   size: 472 preference pairs (2,684 labels) and 500 test terms
+card:
+  task: Write a keyword mnemonic for a given English GRE vocabulary term, linking it to a simpler, similar-sounding
+    keyword and explaining the connection to its meaning.
+  items_built: The researchers selected 500 test terms from 2,380 public English GRE terms collected from seven
+    tutoring sites, excluding terms used for fine-tuning or preference collection. For the preference data, they
+    sampled five mnemonics per term from an initial fine-tuned LLaMA-2 70B model for 1,000 other terms and selected
+    pairs for high model probability and diversity.
+  example: '"Term: benevolent\nMnemonic:"'
+  scoring: GPT-4 compares two models' mnemonics for each test term, recording wins, losses and ties; the repository
+    describes the overall comparison as a Win/Loss Ratio. Experts separately assess keyword quality with two yes/no
+    questions and explanation quality with three ratings out of five.
+  judge: GPT-4 assigns pairwise judgments, and two mnemonic researchers assess keyword and explanation quality.
+  scale: Pairwise win, loss or tie and overall Win/Loss Ratio; yes/no Phonetic Similarity and Simplicity; Clarity,
+    Strength and Imageability ratings out of five.
+  validation: GPT-4 agreed with student judgments on 80% of 200 held-out mnemonic pairs.
+  score_meaning: A higher Win/Loss Ratio means a model's mnemonics win more comparisons against the other model.
+    Expert criteria assess whether the keyword sounds like the term and is simpler, and whether the explanation
+    is understandable, clearly links the keyword to the term, and evokes mental imagery.
+  annotation_process: GPT-4 judges each mnemonic pair in both orders, and a model wins only if selected in both
+    orders; all other outcomes are ties. Student preference labels came from flashcard users recruited through exam
+    preparation forums, Google ads and university courses, with two of 47 users excluded after quality checks. Pairwise
+    labels use the most-voted choice, rating labels compare mean five-point ratings, and learning labels favor fewer
+    mean recall attempts; pairs with two or fewer labels were omitted.
+  results: The expert assessment found SMART matched GPT-4 overall, while a freelance creative writer surpassed
+    both models, especially in keyword simplicity and explanation imageability.
+  limitations: The authors identify small datasets, potential GPT-4 judging biases, and evaluation focused on pairwise
+    preferences rather than all three preference measures.
+  sources:
+  - https://arxiv.org/abs/2406.15352
+  - https://huggingface.co/datasets/nbalepur/Mnemonic_Pref
+  - https://huggingface.co/datasets/nbalepur/Mnemonic_Test
+  - https://github.com/nbalepur/Mnemonic
+  extracted: '2026-12-23'
+signals:
+  citations: 18
+  citations_source: OpenAlex
+  hf_downloads: 391
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_216162db8a]
   extracted: 2026-12-23

@@ -42,6 +42,42 @@ facets:
   modality:
   - text
   size: 1,239 incorrect programs
+card:
+  task: Repair an incorrect student C++ program so that it passes the programming problem's test cases.
+  items_built: The company collected submissions from its data structure and algorithm courses, with problems adapted
+    from real-world development contexts into single-task exercises assessed using standardized input-output tests.
+    Duplicate programs were removed while ignoring whitespace differences, and each retained program was paired
+    with a problem description, tutor guidance, a solution description, failing test cases and corrected code.
+  example: ''
+  scoring: Generated programs are checked automatically against the problem's test cases; TOP-5 reports the share
+    of programs repaired successfully at least once in five attempts, and AVG-5 averages repair success across the
+    five attempts. RPSR compares the abstract-syntax-tree edit distance from the original program to the model's
+    repair with the corresponding distance to the ground-truth corrected program.
+  judge: An automated programming judge checks correctness, and an abstract-syntax-tree comparison measures patch
+    size.
+  scale: Binary repair success per attempt; TOP-5 and AVG-5 percentages; Relative Patch Size Ratio (RPSR).
+  validation: ''
+  score_meaning: Higher TOP-5 and AVG-5 values mean more successful repairs, with TOP-5 allowing up to five attempts
+    and AVG-5 reflecting average success per attempt. Lower RPSR means a smaller, more precise patch relative to
+    the reference repair, and values below 1 mean the model changed less than the ground-truth patch.
+  annotation_process: Each incorrect program receives five repair attempts using the same prompt to account for
+    variation in model outputs. Generated code is submitted to the benchmark's automated judging API for test-case
+    evaluation.
+  results: GPT-4 achieved the highest baseline AVG-5 at 52.0%, compared with 41.5% for GPT-3.5 and 6.8% for the
+    leading open-source model. GPT-4 using the CREF conversational repair framework reached an AVG-5 of 76.6%.
+  limitations: The authors identify benchmark scale, possible training-data leakage and the choice of evaluation
+    metrics as threats to generalizability and validity.
+  sources:
+  - https://arxiv.org/abs/2406.13972
+  - https://github.com/buaabarty/CREF
+  extracted: '2026-12-23'
+signals:
+  citations: 95
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7aa7705d5a

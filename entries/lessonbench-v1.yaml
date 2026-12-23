@@ -45,6 +45,41 @@ facets:
   - text
   - image
   size: 647 lesson and lesson-plan pairs across 240 topics
+card:
+  task: Write a complete lesson from a structured plan specifying the topic, learning objectives and instructional
+    approach.
+  items_built: Topics were drawn from TheoremExplainBench, with one to five lessons collected per topic; downloaded
+    HTML was converted to Markdown and cleaned with Qwen 3.6 35B A3B while preserving the educational content. GPT-4.1
+    generated plans using Bloom's Taxonomy, Gagné's Events, Merrill's First Principles and the 5E model, after which
+    human reviewers manually fixed formatting and structural issues in the lessons and plans.
+  example: ''
+  scoring: Generated lessons are compared with the cleaned human-written references using BERTScore for contextual
+    overlap and ROUGE-L for longest common subsequence overlap. Pedagogical alignment is evaluated by deriving a
+    plan from each generated lesson and comparing its Bloom's level coverage and instructional-role distributions
+    with the input plan.
+  judge: BERTScore and ROUGE-L automatically compare generated lessons with reference lessons.
+  scale: ''
+  validation: ''
+  score_meaning: Higher similarity scores indicate closer agreement with the human-written reference; pedagogical
+    alignment concerns how closely the generated lesson follows the input plan's cognitive levels and instructional
+    roles.
+  annotation_process: Generated lessons are automatically compared with the corresponding cleaned reference texts.
+  results: ''
+  limitations: The dataset contains only English-language sources, and the GPT-4.1-generated plans have not yet
+    undergone systematic statistical checks of completeness and accuracy against expert-written plans.
+  sources:
+  - https://arxiv.org/abs/2607.13041
+  - https://huggingface.co/datasets/SuienR/lesson-bench-v1
+  - https://github.com/SuienS/lesson-bench-v1
+  - https://www.kaggle.com/datasets/ravidussilva/lessonbench-v1
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 67
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_65abc4cb65

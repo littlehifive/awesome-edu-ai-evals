@@ -29,6 +29,52 @@ facets:
   rated_responses: false
   modality: [text]
   size: 564 drafts (371 essays, 155 students), 5,684 inline annotations
+card:
+  task: Write feedback on a target paragraph from a student essay, using the paragraph and surrounding essay context.
+  items_built: Students wrote coursework across 34 assignments in 9 English Department classes over two semesters;
+    materials from 155 consenting students were collected, de-identified and parsed from annotated PDF or DOCX files
+    while preserving paragraph boundaries and comment locations. The evaluation uses 3,499 paragraphs with instructor
+    annotations, including a subset of 2,324 paragraphs with exactly one annotation.
+  example: ''
+  scoring: UniMatch segments generated and instructor feedback into units, scores each cross-set pair for semantic
+    similarity, and finds the maximum-weight one-to-one matching. The matched similarity total is divided by four
+    times the generated-unit count for precision and four times the instructor-unit count for recall, with F1 combining
+    precision and recall.
+  judge: GPT-5-nano segments feedback, and gemini-3.1-flash-lite-preview scores unit-pair similarity against instructor
+    feedback.
+  scale: Unit-pair similarity from 0 to 4; similarity-weighted precision, recall and F1 from 0 to 1.
+  validation: Two graduate students achieved segmentation agreement of WindowDiff 0.073 and boundary F1 0.96; GPT-5-nano
+    achieved 0.036 and 0.97 against their consensus. On 120 similarity pairs, human agreement was Pearson r = 0.7572
+    and Spearman ρ = 0.7558, while the selected scorer reached r = 0.813 and ρ = 0.818 against mean human scores.
+    Across 60 feedback texts for 20 paragraphs, end-to-end F1 correlated with a writing expert's rankings at r =
+    0.836 and ρ = 0.837.
+  score_meaning: Similarity 0 means irrelevant or contradictory feedback, 2 means sharing an important point but
+    differing on another, and 4 means near-equivalent feedback. Higher precision means more generated feedback aligns
+    with instructor comments, higher recall means more instructor feedback is recovered, and higher F1 means a better
+    balance of both rather than a direct measure of helpfulness.
+  annotation_process: Reference comments were written during coursework by instructors with 12-25 years of teaching
+    experience. For segmentation validation, two graduate students independently annotated more than 50 feedback
+    instances and resolved disagreements into a consensus reference. For similarity validation, they refined an
+    instructor-developed guideline through piloting and discussion, then independently scored 120 unit pairs whose
+    mean scores became the reference; automated similarity scoring used batches of 50.
+  results: Qwen_72B achieved the best reported full-corpus configuration at approximately 0.32 F1 and reached 0.387
+    on the single-reference subset. No tested configuration exceeded 0.4 F1.
+  limitations: Evaluation covers feedback on preselected paragraphs rather than identifying spans needing comments,
+    excludes overall assessments and analytic scores, treats instructor feedback as ground truth, depends on closed-source
+    graders with cost and reproducibility constraints, and does not directly assess helpfulness, pedagogical appropriateness
+    or actionability.
+  sources:
+  - https://arxiv.org/abs/2607.00274
+  - https://huggingface.co/datasets/ShayanPey/SEFORA
+  - https://github.com/ShayanPey/SEFORA
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 111
+  github_stars: 8
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c79fc4299c]
   extracted: 2026-12-23

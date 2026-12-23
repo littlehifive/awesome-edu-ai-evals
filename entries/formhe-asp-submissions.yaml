@@ -24,6 +24,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 115 student submissions (52 incorrect) on 5 assignments; 500 synthetic evaluation instances
+card:
+  task: Identify faulty lines or missing rules in an incorrect Answer Set Programming submission and produce a corrected
+    program.
+  items_built: Students submitted 115 programs across five Automated Reasoning assignments over two years, covering
+    graph coloring, vertex cover, pairwise disjoint sets and set cover; 52 were semantically incorrect and 63 were
+    correct. The authors randomly introduced one to eight mutations into correct submissions, including wrong predicate
+    names and omitted constraints, to create 95,000 training programs and 500 evaluation programs.
+  example: ''
+  scoring: Fault localization is scored by whether the identified lines include all, some or none of the faulty
+    lines, with the headline percentage counting programs where at least one fault was found. Repair success is
+    the percentage of programs whose repaired answer sets pass comparison with the reference implementation on all
+    test cases.
+  judge: Repair correctness is checked automatically using the Clingo ASP grounder and solver, version 5.6.2, against
+    reference implementations.
+  scale: Five fault-localization categories, summarized as percentage with at least one fault found; binary repair
+    success, summarized as a percentage.
+  validation: ''
+  score_meaning: Exact identification finds all faulty lines and no others; superset identification finds all faulty
+    lines plus extra lines; partial identification finds some faults; non-identification finds none; wrong identification
+    flags only correct lines. A repair passes when every answer set it produces is valid under the reference and
+    it produces at least one answer set whenever the reference does; higher percentages mean more submissions were
+    successfully localized or repaired.
+  annotation_process: Repair candidates are checked automatically against reference answer sets after projecting
+    them onto the assignment's solution predicates, so auxiliary predicates do not affect the comparison. Each evaluation
+    instance has a limit of 10 minutes of wall-clock time and 60 GB of RAM.
+  results: The recommended FormHe configuration with Gemma 2B found at least one faulty line in 94% of real incorrect
+    submissions and all faulty lines in 85%. The combined repair configuration with CodeGemma 7B repaired 58% of
+    real incorrect submissions.
+  limitations: The authors report poorer LLM performance on real submissions than on synthetic programs and note
+    that MSICS fault localization can miss a faulty rule whose body is never satisfied.
+  sources:
+  - https://arxiv.org/abs/2410.20962
+  - https://github.com/RicardoBrancas/formhe
+  extracted: '2026-12-23'
+signals:
+  citations: 13
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7283f39cd9]
   extracted: '2026-12-23'

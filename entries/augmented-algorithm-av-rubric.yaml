@@ -28,6 +28,38 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: "4 rubric dimensions; applied to 30 generated visualizations (10 pseudocode samples each for insertion sort, linked-list traversal and binary search tree search)"
+card:
+  task: Generate an interactive algorithm visualization from a textbook pseudocode example.
+  items_built: The authors collected 23 data structures and algorithms textbooks and randomly selected 10 pseudocode
+    examples each for insertion sort, linked-list traversal and binary search tree search, yielding 30 samples.
+    They developed the rubric to assess generated animations because no standardized method existed for evaluating
+    algorithm visualizations.
+  example: ''
+  scoring: Each animation is rated on Execution Fidelity, Data Encoding, Visualization Type and Aesthetics using
+    the rubric's guiding questions. The two raters' scores are averaged, and results are reported by dimension and
+    algorithm.
+  judge: Two authors assign the animation quality scores.
+  scale: Ratings from 1 to 5 per dimension; mean ratings reported by dimension and algorithm.
+  validation: ''
+  score_meaning: A rating of 1 means poor and 5 means excellent, so higher scores indicate better visualization
+    quality. Execution Fidelity concerns correct, complete and properly ordered algorithmic steps without hallucinations,
+    while Data Encoding concerns accurate representation of the data structure at every step.
+  annotation_process: Both authors independently rated every generated animation on all four dimensions.
+  results: Augmented Algorithm scored 5.0 for Execution Fidelity and Visualization Type across all three algorithms;
+    Data Encoding scores were 5.0 for insertion sort and binary search tree search and 4.6 for linked-list search.
+    Aesthetics scores were 3.7, 3.3 and 2.9, respectively.
+  limitations: The authors note that generated visualizations can contain errors or hallucinations, and that their
+    controlled usability evaluation did not establish effects on learning outcomes or long-term knowledge retention.
+  sources:
+  - https://arxiv.org/abs/2611.35634
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e85e47b267]
   extracted: 2026-12-23

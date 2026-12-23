@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,404 computer science, 438 K-12 math and 100 social science exemplar questions
+card:
+  task: Generate a new educational question from an exemplar while matching its intended knowledge unit and Bloom
+    cognitive level.
+  items_built: Experienced educators authored exemplars matched to knowledge units and Bloom levels, with computer
+    science questions spanning all six levels. The evaluation also uses 438 application-level mathematics problems
+    sampled from the Squirrel AI tutoring system across 19 knowledge units and 100 social-science exam questions
+    from a public repository, manually assigned Bloom levels and knowledge units.
+  example: '"Recall and list the steps involved in preprocessing text data for NLP."'
+  scoring: Automated judges assess each generated question against its exemplar for uniqueness, readability and
+    answerability, and report usability as the percentage passing all three checks. Among useful questions, they
+    compare assigned Bloom levels and knowledge units with the original annotations to report category consistency,
+    knowledge coverage, and cognitive-shift proportions and magnitudes.
+  judge: GPT-3.5-Turbo-0613, GPT-4o-mini and GPT-4.1-mini assign the automated judgments.
+  scale: Binary usability checks; six Bloom-level labels; percentages for usability, category consistency and knowledge
+    coverage; CogShift and shift-type proportions and totals.
+  validation: On the social-science subset, average agreement with expert annotations was 90.75% for uniqueness,
+    98.08% for readability, 95.83% for answerability and 46.58% for Bloom level.
+  score_meaning: A useful question must differ substantially from its exemplar, be clearly written and be reasonably
+    answerable; knowledge coverage requires accurate representation of all core concepts in the annotated unit.
+    Higher category consistency means closer alignment with the intended Bloom level, while cognitive-shift measures
+    describe departures from that level rather than question quality alone.
+  annotation_process: The three automated judges' decisions are combined by majority vote, and low-agreement cases
+    with Krippendorff's alpha below 0.7 are discarded. Questions failing any usability check are excluded from subsequent
+    Bloom-level and knowledge-coverage evaluation.
+  results: Under fine-grained prompting, GLM-4-9B achieved the highest reported computer science usability at 99.43%.
+    Spark Max led mathematics usability at 97.48%.
+  limitations: Fine-grained cognitive-depth estimation remains difficult, with automated Bloom-level judgments agreeing
+    with experts on only 46.58% of social-science questions.
+  sources:
+  - https://arxiv.org/abs/2606.18257
+  - https://github.com/wmm228/LLM-Eval
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b7b21b2201]
   extracted: '2026-12-23'

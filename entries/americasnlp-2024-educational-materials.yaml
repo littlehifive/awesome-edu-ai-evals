@@ -73,6 +73,38 @@ facets:
   modality:
   - text
   size: 2,675 examples (309/212/480 Bribri, 594/149/310 Maya, 178/79/364 Guarani train/dev/test)
+card:
+  task: Rewrite a source sentence to apply a specified grammatical change, such as negation, aspect or tense.
+  items_built: Bribri examples were constructed from textbooks, a grammar and oral-literature materials; native-speaking
+    scholarship recipients wrote the Maya phrases, partly for an earlier Duolingo request. Guarani sentences came
+    from Jojajovai, Common Voice and a grammar-based generator, with modified sentences written manually by three
+    annotators, including two native speakers.
+  example: ''
+  scoring: Generated sentences are compared with the expected target sentences using exact accuracy, BLEU and chrF.
+    Systems are ranked by the mean exact accuracy across the three languages.
+  judge: Automatic comparison with reference target sentences assigns the scores.
+  scale: Exact match per item; percentage exact accuracy, BLEU and chrF per language, with mean accuracy across
+    three languages for ranking.
+  validation: ''
+  score_meaning: Exact accuracy counts a sentence as correct only when it matches the expected output exactly, so
+    50% accuracy means half the outputs match their references. Higher scores indicate closer agreement with the
+    references, but chrF can be high because the transformations retain many words and morphemes from the source.
+  annotation_process: Outputs are compared automatically with reference target sentences.
+  results: JAJ system 1 ranked first with 35.91% average accuracy, scoring 54.17% on Bribri and 53.55% on Maya,
+    with Guarani recorded as 0 because the team did not submit predictions for it. The highest Guarani accuracy
+    was 34.62%, achieved by Meenzer Team system 1.
+  limitations: The authors note that chrF scores are inflated by the substantial overlap between source and target
+    sentences.
+  sources:
+  - https://aclanthology.org/2024.americasnlp-1.27/
+  extracted: '2026-12-23'
+signals:
+  citations: 22
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 7
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_36bb0d16ca

@@ -2,6 +2,7 @@ id: kaleidoscope
 name: Kaleidoscope
 kind: benchmark
 year: 2025
+featured: true
 summary: "20,911 four-option exam questions in 18 languages from 18 countries, 11,459 of them needing an image, scored by exact-match accuracy; school, university-entrance and competition exams form the bulk, alongside university, professional, civil-service and driving-licence exams."
 readme_section: multilingual_regional
 links:
@@ -29,6 +30,44 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: "20,911 questions (11,459 with images); about 11,900 labeled high school, international or standardized competition, national olympiad or Lithuanian graduation exam, and 6,131 labeled undergraduate (largely entrance exams)"
+card:
+  task: Select the single correct answer from four options for an exam question in its original language, using
+    the accompanying image when required.
+  items_built: Native-speaking contributors from 20 nations, mostly independent researchers in the Cohere for AI
+    community, collected original, domain-expert-written exams from government websites, question banks and public
+    educational repositories. They extracted and aligned text, images and answer choices from PDFs, with two independent
+    annotators approving each exam, automated formatting and duplicate checks, and two validators reviewing the
+    final files.
+  example: Em uma xícara que já contém certa quantidade de açúcar, despeja-se café. A curva abaixo representa a
+    função exponencial $\mathrm{M}(\mathrm{t})$, que fornece a quantidade de açúcar não dissolvido (em gramas),
+    t minutos após o café ser despejado. Pelo gráfico, podemos concluir que
+  scoring: The extracted answer choice is compared with the answer key to calculate accuracy across all responses
+    and separately across valid responses. Reported grouped scores give each language equal weight, and the format
+    error rate measures the share of responses without a valid answer.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; language-macro-averaged accuracy (%), valid-response accuracy (%) and
+    format error rate (%).
+  validation: ''
+  score_meaning: Higher accuracy means more correct answers, with random selection among four options giving a 25%
+    baseline. Valid-response accuracy excludes missing choices, options outside A-D and refusals, while overall
+    accuracy counts these as failures and a lower format error rate means fewer invalid responses.
+  annotation_process: Answers are extracted automatically from <ANSWER> tags for closed models or a JSON choice
+    field for smaller open-weight models, then compared with the answer key.
+  results: Claude 3.5 Sonnet led with 62.91% overall accuracy, including 55.63% on multimodal questions and 73.54%
+    on text-only questions. Qwen2.5-VL-72B was the highest-scoring open-weight model at 52.94% overall accuracy.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2504.07072
+  - https://huggingface.co/datasets/CohereLabs/kaleidoscope
+  - http://cohere.com/research/kaleidoscope
+  extracted: '2026-12-23'
+signals:
+  citations: 28
+  citations_source: OpenAlex
+  hf_downloads: 608
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d4ab8f00af]
   extracted: 2026-12-23

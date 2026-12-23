@@ -24,6 +24,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: Three criteria (relevance, Bloom accuracy, marks alignment)
+card:
+  task: Generate an exam question for a specified topic, Bloom's Taxonomy level and assigned marks.
+  items_built: ChatGPT, Gemini, DeepSeek and Copilot each generated 1,000 questions from an Operating Systems syllabus
+    covering process management, memory management, scheduling, file systems and deadlocks. The 4,000 questions
+    spanned all Bloom's Taxonomy levels.
+  example: ''
+  scoring: Topic relevance is assessed through keyword overlap, concept coverage and cosine similarity between the
+    question and reference topic; experts assess alignment with the intended Bloom level and assigned marks. Predict
+    Score combines relevance R, Bloom alignment B and marks alignment M as αR + βB + γM, with model results reported
+    as component percentages and overall accuracy.
+  judge: NLP-based relevance checks and domain experts assessing Bloom levels and marks alignment assign the scores.
+  scale: Topic Relevance, Bloom Accuracy, Marks Alignment and Overall Accuracy are reported as percentages; Predict
+    Score is a weighted sum.
+  validation: ''
+  score_meaning: Higher scores indicate closer alignment with the requested topic, cognitive level and marks allocation.
+    Bloom alignment concerns the intended cognitive category, while marks alignment concerns whether question difficulty
+    and expected response depth fit the assigned marks.
+  annotation_process: Domain experts manually reviewed each generated question using predefined pedagogical guidelines.
+    They checked its cognitive category and the appropriateness of its marks, producing the reported Bloom Accuracy
+    and Marks Alignment scores.
+  results: ChatGPT achieved the highest overall accuracy at 96.00%, with 100% Topic Relevance, 99% Bloom Accuracy
+    and 89% Marks Alignment.
+  limitations: Evaluation was restricted to Operating Systems, limiting generalization to other disciplines, and
+    manual expert judgment introduces potential evaluator bias and limits scalability.
+  sources:
+  - https://scienceandculture-isna.org/uploads/latestIssue/1793094558_15_Atanu_Kumar_Paul.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b8141c494f]
   extracted: '2026-12-23'

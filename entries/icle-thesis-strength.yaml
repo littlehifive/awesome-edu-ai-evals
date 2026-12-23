@@ -39,6 +39,45 @@ facets:
   modality:
   - text
   size: 1,021 essays (120 triply annotated)
+card:
+  task: Identify the thesis sentences in a persuasive essay and predict their thesis-strength score and the scores
+    for 10 related attributes.
+  items_built: The researchers selected 1,021 ICLE essays written for 13 prompts to maximize overlap with essays
+    previously annotated for other writing-quality dimensions. The essays average 7.6 paragraphs, 31.3 sentences
+    and 680.9 tokens.
+  example: ''
+  scoring: Predicted thesis-strength scores are compared with human scores using Pearson correlation (PC) and mean
+    absolute error (ME), with results reported through five-fold cross-validation using three folds for training,
+    one for development and one for testing. Thesis-sentence identification is evaluated using sentence-level precision,
+    recall and F1.
+  judge: Human annotations are the reference for automatically evaluating model predictions.
+  scale: 'Thesis strength: 1-6; attributes: 1-3; scoring metrics: PC and ME; thesis identification: precision, recall
+    and F1.'
+  validation: On 120 triply annotated essays, Krippendorff's alpha was 0.816 for thesis-sentence identification
+    and 0.635 for thesis strength; all 10 attributes had alpha above 0.5.
+  score_meaning: A thesis-strength score of 1 means no thesis is present, and 6 means a very strong thesis; higher
+    attribute scores generally indicate qualities that strengthen the thesis. Higher PC and F1 indicate better predictions,
+    while lower ME means predictions are closer to human scores in points on the six-point scale.
+  annotation_process: Three human annotators studied the thesis definition and scoring rubrics and trained on 10
+    essays outside the corpus. All three identified thesis statements in 120 essays and resolved discrepancies through
+    discussion, then scored their strength and attributes and discussed disagreements. The remaining essays were
+    divided into three roughly equal sets for individual annotation; essays without a thesis received no attribute
+    scores.
+  results: The SVM achieved the best thesis-identification F1, approximately 24%. In the experiment predicting thesis
+    strength from human-labeled attributes for 793 essays with a thesis, the SVM regressor achieved PC of 0.758,
+    compared with 0.749 for the neural network.
+  limitations: The authors report that annotators had difficulty distinguishing intermediate attribute ratings from
+    adjacent ratings, especially for "mostly yes" and "mostly no" cases.
+  sources:
+  - https://aclanthology.org/P19-1390/
+  extracted: '2026-12-23'
+signals:
+  citations: 45
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_02e09739f6

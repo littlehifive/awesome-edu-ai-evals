@@ -45,6 +45,35 @@ facets:
   modality:
   - text
   size: ~6,500 essays (train and test splits); a raw-rating file covers ~9,000
+card:
+  task: Score an English learner's essay for overall English proficiency and for cohesion, syntax, vocabulary, phraseology,
+    grammar and conventions.
+  items_built: The initial pool contained 8,890 essays on 44 prompts from US statewide standardized tests; the prompts
+    required no background knowledge. A many-facet Rasch measurement analysis retained about 6,500 reliable essays
+    on 29 prompts.
+  example: I think that students would benefit from learnin...
+  scoring: Model predictions are compared with the average human proficiency scores released for each essay.
+  judge: The reference scores come from trained human raters with ESL teaching experience.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: At least two of 26 trained raters from a research university in the southeastern United States
+    scored each essay. Essays judged unreliable at the text or rater level were excluded from the final corpus.
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/HYUKI5/tasksource__english-grading
+  - https://github.com/scrosseye/ELLIPSE-Corpus
+  - https://www.kaggle.com/competitions/feedback-prize-english-language-learning
+  - https://doi.org/10.1075/ijlcr.22026.cro
+  extracted: '2026-12-23'
+signals:
+  citations: 98
+  citations_source: OpenAlex
+  hf_downloads: 28
+  github_stars: 40
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_470e721dca

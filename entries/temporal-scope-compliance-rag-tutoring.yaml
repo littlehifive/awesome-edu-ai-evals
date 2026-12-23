@@ -41,6 +41,34 @@ facets:
   modality:
   - text
   size: 187 questions
+card:
+  task: Answer a diagnostic question helpfully while staying within the concepts covered at the learner's current
+    position in the curriculum.
+  items_built: The benchmark contains 187 LLM-generated and validated questions. An automated Knowledge Component
+    extraction pipeline builds the curriculum concept timeline from lecture transcripts.
+  example: ''
+  scoring: The metric suite measures Scope Violation Rate, answer utility and question-level success to capture
+    the balance between curricular scope compliance and helpfulness.
+  judge: ''
+  scale: ''
+  validation: The curriculum concept extraction pipeline achieved inter-judge agreement of 0.84.
+  score_meaning: ''
+  annotation_process: ''
+  results: Across Claude Sonnet 4.5 and GPT-4o, hard retrieval filtering reduced scope violations by 69% relative
+    to the unrestricted baseline while maintaining answer quality. Instruction-based suppression was less consistent
+    across models.
+  limitations: ''
+  sources:
+  - https://scholarworks.sjsu.edu/etd_projects/1765/
+  - https://doi.org/10.31979/etd.x4k5-7uuj
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e0b507c9d5

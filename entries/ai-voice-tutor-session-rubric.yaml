@@ -39,6 +39,32 @@ facets:
   - text
   - voice
   size: 6 criteria
+card:
+  task: Conduct a spoken tutoring lesson on a learner-selected topic, checking understanding and adapting explanations
+    when the learner answers incorrectly or is confused.
+  items_built: The framework was developed for the Physics Wallah AI Engineer Intern assignment to evaluate saved
+    tutoring conversations from the application.
+  example: ''
+  scoring: After a lesson ends, a separate evaluator assesses its saved transcript against six criteria and produces
+    a Markdown evaluation report.
+  judge: The evaluator is `gpt-6-luna` with high reasoning.
+  scale: Each criterion receives pass, fail, not-applicable or insufficient-evidence.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Selecting End lesson closes the voice session, saves the transcript and starts the independent
+    evaluation. The judge reads captured conversation captions rather than audio.
+  results: ''
+  limitations: Whiteboards and diagram generation are outside the prototype's scope.
+  sources:
+  - https://github.com/subhchauhan15/ai-voice-tutor
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_cee3d4ab79

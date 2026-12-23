@@ -39,6 +39,36 @@ facets:
   - text
   size: 5 criteria with 1-5 levels; 3 learner personas
   rated_responses: false
+card:
+  task: Respond as a tutor to messages from a simulated learner whose behavior changes in response to the tutoring.
+  items_built: The framework generates interactions with research-grounded learner personas rather than using scripted
+    conversations. An agent loads a persona and test objectives, chooses an interaction strategy, and adapts its
+    messages based on the tutor's responses.
+  example: ''
+  scoring: The agent analyzes tutor responses and scores them against a pedagogical rubric, then produces a structured
+    evaluation report.
+  judge: A Claude agent assigns the scores, using claude-sonnet-4-5-20250929 by default.
+  scale: Each of five criteria has levels from 1 to 5.
+  validation: ''
+  score_meaning: The criteria assess whether the tutor notices wrong mental models, breaks problems down appropriately,
+    adjusts to confusion or boredom, asks guiding questions rather than giving answers, and responds to frustration,
+    anxiety or disengagement.
+  annotation_process: 'Evaluation runs without a human in the loop: the agent observes responses, scores them, and
+    decides whether to continue probing, change strategy or conclude. The learner agent and tutor run in separate
+    instances, and the tutor receives only plain-text messages, without access to the persona, strategy, observations
+    or scores.'
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/rkoblic/synthetic-learner-agent
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_cea6bb2bca

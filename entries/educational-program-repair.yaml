@@ -42,6 +42,42 @@ facets:
   modality:
   - text
   size: 2,543 incorrect programs (1,305 FalconCode test, 1,238 Singapore)
+card:
+  task: Write a complete, corrected version of a student's incorrect Python program from the assignment description
+    and student code, while staying close to the student's original solution.
+  items_built: The authors curated real student submissions with associated unit tests from FalconCode and five
+    introductory programming assignments at the National University of Singapore. FalconCode supports evaluation
+    with prior student data available, while Singapore tests repair without prior submissions from the same assignments.
+  example: ''
+  scoring: For pass@k, the evaluator calculates the fraction of all size-k combinations of generated repairs that
+    contain at least one repair passing every unit test, then averages across programs. For rouge@k, passing repairs
+    receive a Rouge similarity score against the original incorrect program and failing repairs receive zero; the
+    evaluator averages the highest score in each size-k combination, then averages across programs.
+  judge: Automated unit tests determine correctness, and Rouge measures similarity to the student's original code.
+  scale: Mean pass@k and rouge@k, reported on a 0 to 100 scale for k = 1, 5 and 10.
+  validation: ''
+  score_meaning: A pass@k of 50 means that a random selection of k repairs has a 50% chance of including a repair
+    that passes all unit tests. Higher rouge@k means that the best correct repair in a selection stays closer to
+    the original student code, with selections containing no correct repair contributing zero.
+  annotation_process: The evaluation generates up to 10 repairs per incorrect program, extracts the complete code
+    from each output, and scores it automatically against the unit tests and original student code. No manual repair
+    annotations are required.
+  results: StarCoder 3B led on FalconCode easy and Singapore, with pass@10 scores of 37.73 and 36.14 and rouge@10
+    scores of 31.12 and 25.73, respectively. StarCoder 1B led on FalconCode hard, with pass@10 of 50.72 and rouge@10
+    of 35.90.
+  limitations: The authors identify coverage limited to Python and two institutions, exclusion of syntax errors,
+    possible pretraining contamination, and code closeness that may not reflect instructors' pedagogical objectives.
+  sources:
+  - https://arxiv.org/abs/2405.05347
+  - https://github.com/KoutchemeCharles/gaied_nips23
+  extracted: '2026-12-23'
+signals:
+  citations: 13
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_60c4ef47a1

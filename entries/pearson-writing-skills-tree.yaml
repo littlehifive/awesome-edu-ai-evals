@@ -40,6 +40,43 @@ facets:
   modality:
   - text
   size: 8 subtraits under 2 traits (4 printed with score levels)
+card:
+  task: Score a middle-school informative/explanatory response on eight writing subtraits and extract passages that
+    support each score.
+  items_built: Pearson developed the Writing Skills Tree by breaking middle-school writing traits into subtraits
+    with descriptions, rubrics and Common Core Standards tags. The pilot used 225 student responses sampled from
+    45 prompts, with five responses per prompt and two expert reads per response.
+  example: ''
+  scoring: Predicted subtrait scores are compared with the first human read using quadratic weighted kappa and exact
+    agreement, calculated separately for each subtrait across all predictions from 10 model runs. MAE, RMSE and
+    ordinal Krippendorff's alpha measure consistency across runs.
+  judge: The reference scores come from the first read by one of four English and Language Arts subject matter experts.
+  scale: Subtrait scores from 0 to 3; agreement with human scores as quadratic weighted kappa and exact agreement.
+  validation: Human agreement was moderate, with QWK between 0.4 and 0.6 for most subtraits; trait-level QWK was
+    0.338 for Purpose and Organization and 0.537 for Evidence and Elaboration.
+  score_meaning: Higher subtrait scores indicate stronger performance in the assessed writing skill, while higher
+    QWK and exact agreement indicate closer agreement with human scores. The study cites 0.70 QWK as a typical requirement
+    for high-stakes assessment.
+  annotation_process: Four experts provided two reads per response, scoring two traits and eight subtraits and highlighting
+    text supporting each subtrait score. Scores were not adjudicated, so the first read was used as the reference
+    for model evaluation. Responses from different prompts were pooled, and the scoring tool did not display the
+    prompt alongside the response.
+  results: GPT-4o mini, the only model tested, achieved fair agreement with human subtrait scores, with QWK between
+    0.2 and 0.4 across subtraits. For some Evidence and Elaboration subtraits, model agreement approached human-human
+    agreement.
+  limitations: The authors identify prompt switching and the lack of inline prompt context as challenges for human
+    scoring, report model overproduction of evidence spans, and conclude that zero-shot scoring is not yet viable
+    for high-stakes use.
+  sources:
+  - https://arxiv.org/abs/2509.08345
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_de7f219614

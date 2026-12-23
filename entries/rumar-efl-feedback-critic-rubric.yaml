@@ -25,6 +25,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 criteria with 1-5 anchors; applied to 300 feedback texts (75 essays x 4 systems)
+card:
+  task: Produce feedback on an EFL student's essay for evaluation against the five rubric criteria.
+  items_built: The framework is intended for feedback on EFL student writing and was applied to essays from ASAP-AES
+    and ELLIPSE, as well as argumentative writing in a classroom trial.
+  example: ''
+  scoring: Feedback receives a separate rating on correctness, specificity, actionability, pedagogical appropriateness
+    and non-leakage using the rubric's anchored criteria. The expert evaluation reports descriptive mean ratings.
+  judge: Four EFL teachers assigned expert ratings, and a language-model Critic applied the rubric within RUMAR.
+  scale: Five criteria, each rated from 1 to 5; descriptive mean ratings.
+  validation: ''
+  score_meaning: The criteria assess whether feedback is correct, identifies specific text spans, gives actionable
+    guidance, fits the learner's proficiency band and avoids revealing corrected answers.
+  annotation_process: Four EFL teachers rated 300 feedback texts from RUMAR and three baselines using the same anchors,
+    blind to which system produced them.
+  results: Descriptive expert ratings favoured RUMAR among the automated systems compared.
+  limitations: The findings are limited to the evaluated datasets, argumentative tasks and automated comparators;
+    the classroom trial involved one institution, lacked human-teacher and no-feedback controls, and used a one-week
+    delayed post-test that cannot establish durable transfer.
+  sources:
+  - https://doi.org/10.1007/s44163-026-02384-9
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c36d947fe1]
   extracted: '2026-12-23'

@@ -42,6 +42,37 @@ facets:
   modality:
   - text
   size: 30 scenarios in config/suggestion-scenarios.yaml, plus 5 elementary scenarios; 8-dimension tutor rubric
+card:
+  task: Respond as a tutor to a learner's messages in a configured teaching scenario, continuing the dialogue in
+    multi-turn tests.
+  items_built: Claude Code agents using Opus 4.5 and 4.6 developed the evaluation framework, synthetic dialogues
+    and initial role prompts with human prompting and suggestion. Teaching content initially came from a course
+    on Hegel and AI, with a separate elementary curriculum added for further experiments.
+  example: ''
+  scoring: LLM judges apply separate rubrics to individual tutor and learner messages and to whole tutoring dialogues.
+  judge: The paper names Claude 4.6 Sonnet, GPT 5.4 and Gemini 3.1 Pro as judges.
+  scale: Eight tutor per-turn dimensions, three tutor whole-dialogue dimensions, five learner per-turn dimensions,
+    and an Overall Score.
+  validation: The same dialogues were scored with different judges to cross-check findings, and aggregate scores
+    were examined alongside individual rubric dimensions and transcripts.
+  score_meaning: ''
+  annotation_process: Automated scoring runs after dialogue generation, and saved runs can be rescored with another
+    judge. During the revised study, a human reviewed sample transcripts, and analysis tools linked score summaries
+    to individual dialogues for inspection.
+  results: ''
+  limitations: The authors identify the absence of human learners and evaluators and the possibility that recognition-oriented
+    prompts produce discourse that LLM judges reward without demonstrating better learning.
+  sources:
+  - https://arxiv.org/abs/2603.10450
+  - https://github.com/liammagee/machinespirits-eval
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_18b0ec743a

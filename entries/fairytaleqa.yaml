@@ -29,6 +29,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 10,580 QA pairs on 278 stories
+card:
+  task: Answer an open-ended comprehension question using a fairytale, or generate a question from a supplied answer
+    and its corresponding story section.
+  items_built: Five annotators with B.A. degrees in education, psychology or cognitive science and substantial teaching
+    and reading-assessment experience wrote the questions under three literacy education experts' supervision. They
+    linked each question to story sections and labeled its narrative element and whether its answer was explicit
+    or implicit.
+  example: why was there great rejoicing in the city and throughout the country ?
+  scoring: For question answering, each generated answer is compared with two reference answers using ROUGE-L F1,
+    retaining the higher score. For question generation, the generated question is compared with the corresponding
+    human-written question using ROUGE-L F1.
+  judge: Automatic ROUGE-L F1 comparison with human-written references assigns the scores.
+  scale: ROUGE-L F1 on a 0 to 1 scale, reported for validation and test splits.
+  validation: Eleven questions for one story were tested with 120 prekindergarten and kindergarten students, yielding
+    Cronbach's alpha of 0.83 and a correlation of 0.76 with a validated language assessment (p < .001).
+  score_meaning: Higher scores mean greater longest-common-subsequence overlap with the reference wording, rather
+    than a direct judgment of educational quality.
+  annotation_process: Annotators completed two weeks of training using the same five stories and met weekly to review
+    their work. All question-answer pairs were cross-checked by two annotators, and an expert supervisor additionally
+    checked 10%. For the 46 validation and test stories, another annotator independently read each story and answered
+    the questions to supply a second reference.
+  results: 'BART fine-tuned on FAIRYTALEQA achieved the best test scores: 0.536 for question answering and 0.527
+    for question generation. The human question-answering baseline, calculated by scoring the two reference answers
+    against each other, was 0.644.'
+  limitations: The authors state that comparing only two annotated answers underestimates human question-answering
+    performance and recommend collecting more answers per question.
+  sources:
+  - https://arxiv.org/abs/2203.13947
+  - https://huggingface.co/datasets/WorkInTheDark/FairytaleQA
+  - https://github.com/uci-soe/FairytaleQAData
+  extracted: '2026-12-23'
+signals:
+  citations: 143
+  citations_source: OpenAlex
+  hf_downloads: 780
+  github_stars: 51
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8a3bc14166, r_de953600a1]
   extracted: 2026-12-23

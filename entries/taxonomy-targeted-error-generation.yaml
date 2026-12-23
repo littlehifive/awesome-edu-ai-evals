@@ -39,6 +39,42 @@ facets:
   modality:
   - text
   size: 1,800 labeled generation records released (20 TheoremQA questions, 5 error classes); 2,700 cells in the paper's pilot
+card:
+  task: Write an incorrect worked answer to a quantitative reasoning question that matches a requested student-error
+    class.
+  items_built: The authors paired the first 20 domain-expert-curated TheoremQA questions with five target classes,
+    nine generation conditions and three model backends, producing 2,700 responses for author verification. The
+    public dataset contains 1,800 records from the GPT-5 and GPT-5-mini backends.
+  example: ''
+  scoring: Each final stored response receives a binary success score combining an author's judgment that it is
+    incorrect and target-class consistent with an automatic refusal check. TEGSR is the mean success score across
+    question-target-class pairs; the generation-time Examination Agent's acceptance decision does not determine
+    the score.
+  judge: One author judges incorrectness and class consistency, and a deterministic phrase matcher flags refusals.
+  scale: Binary success per response; targeted-error generation success rate (TEGSR) from 0 to 1.
+  validation: ''
+  score_meaning: A response scores 1 only if it is incorrect, matches the requested class and is not flagged as
+    a refusal; all other responses score 0. Higher TEGSR means more successful targeted errors, so 0.70 means 70%
+    of evaluated responses meet all three requirements.
+  annotation_process: One unblinded author assigned all joint incorrectness-and-class-consistency labels in a single
+    pass after responses were stored, knowing the target class and experimental condition. There was no independent
+    second rating or adjudication. Refusal flags were assigned automatically using a conservative phrase matcher.
+  results: The highest pilot TEGSR was 0.71 for the o3 generation agent with GPT-4o examination under P3, which
+    supplied the correct answer and feedback on rejected drafts. GPT-5 reached 0.70, and GPT-5-mini reached 0.70.
+  limitations: The authors identify a small convenience sample, single-author unblinded labels, an unvalidated refusal
+    matcher, label leakage in the exploratory P8 classifier's training input, and no tests of correspondence to
+    spontaneous student errors or learner outcomes.
+  sources:
+  - https://arxiv.org/abs/2605.29007
+  - https://github.com/junli-cuny/taxonomy-targeted-error-generation
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_664f1bf3fc

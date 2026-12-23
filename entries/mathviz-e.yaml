@@ -26,6 +26,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 312 queries (70 utterance-focused, 147 textbook-focused, 95 multi-turn)
+card:
+  task: Generate Desmos graphing expressions for a natural-language math request, using the current calculator state
+    for multi-turn requests.
+  items_built: The authors created 70 utterance-focused queries across seven categories, 147 textbook-focused queries
+    across fourteen categories, and 95 multi-turn utterances across seven categories, using Common Core learning
+    objectives and representative standards-based problems. Teacher feedback refined the categories and command
+    wording; GPT-4 generated spoken-language versions of the written problems, which were manually checked for accuracy.
+  example: '"Reflect y equals five x minus four across the y-axis"'
+  scoring: Generated graph expressions are compared with the ground-truth answers, and accuracy is the percentage
+    judged correct within each dataset. The released auto-evaluator uses SymPy to isolate a variable and compare
+    expressions, with GPT-4 comparing statements when SymPy cannot parse them.
+  judge: Human evaluators judged the reported results; the released automatic evaluator uses SymPy with GPT-4 as
+    a fallback.
+  scale: Correct or incorrect per output; percentage accuracy for each dataset.
+  validation: Against manual judgments, the SymPy-plus-GPT-4 evaluator achieved 86% agreement on the utterance-focused
+    dataset and 88% on an older textbook-focused dataset, compared with 77% and 76% for GPT-4 alone.
+  score_meaning: An output counts as correct when its graph expressions match the correct mathematical answer. Higher
+    accuracy means a larger share of requests produced correct graph expressions.
+  annotation_process: All outputs from both the LLM-only and LLM-plus-solver systems were manually validated for
+    the reported results. To check the automatic evaluator separately, the authors ran all dataset questions through
+    the LLM-only system and manually labeled whether each output matched the correct answer.
+  results: The GPT-4-plus-Wolfram-Alpha system achieved 90% accuracy on utterance-focused queries, 86% on textbook-focused
+    queries, and 91% on multi-turn queries. GPT-4 alone scored 66%, 64%, and 86%, respectively.
+  limitations: The authors identify unreliable solver responses for parabola tangents, difficulties transforming
+    non-parametric shapes, missed sub-queries, errors on sufficiently complex tasks, and automatic evaluation errors
+    that mostly mark correct outputs as incorrect.
+  sources:
+  - https://arxiv.org/abs/2407.17544
+  - https://github.com/EmergenceAI/MathViz-E
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 35
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b75f4987cc]
   extracted: '2026-12-23'

@@ -24,6 +24,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 dimensions
+card:
+  task: Generate a mathematics lesson plan with explanations of knowledge points and worked examples suited to students'
+    knowledge levels and learning needs.
+  items_built: The framework was developed around pedagogical principles for evaluating mathematics lesson plans.
+    Experiments used GSM8K, an OpenAI dataset of 8.5K elementary mathematics word problems, and Algebra, a dataset
+    of 222 examples involving algebraic equations.
+  example: '"Generate an instructional design with the teaching theme of algebraic equations. It contains two parts,
+    the explanation of knowledge points and the explanation of examples."'
+  scoring: An LLM evaluator assesses the lesson plan against the five rubric definitions, assigning a separate score
+    and short analysis to each dimension.
+  judge: The Evaluator Agent is built on Meta-Llama-3-70B.
+  scale: Each dimension is scored from 0 to 100.
+  validation: ''
+  score_meaning: Higher scores indicate simpler and more direct presentation, more complete coverage of concepts
+    and exercises, deeper connections between concepts, more useful real-life applications, and closer alignment
+    with students' needs.
+  annotation_process: The evaluator was trained on 100 instructional designs annotated by education experts for
+    effectiveness, scores, advantages and disadvantages. The evaluation prompt instructs it to assess each dimension
+    independently and avoid bias based on length, appearance, structure or terminology.
+  results: ''
+  limitations: The authors state that the subject-specific Skill-Tree structure may limit the framework's applicability
+    to other disciplines.
+  sources:
+  - https://arxiv.org/abs/2504.05370
+  - https://github.com/Zc0812/Edu_Planner
+  extracted: '2026-12-23'
+signals:
+  citations: 112
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 35
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d514e112ab, r_d1db1f4054]
   extracted: '2026-12-23'

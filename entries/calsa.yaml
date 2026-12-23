@@ -29,6 +29,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: "778 counterarguments, 5,172 sentences (516 train, 128 dev, 134 test)"
+card:
+  task: Given an initial argument and a counterargument, assign a logic-pattern label to each counterargument sentence
+    and extract the text that fills the selected templates' slots.
+  items_built: The authors extended the TYPIC debate dataset with 288 counterarguments responding to three new initial
+    arguments about students having part-time jobs, producing 778 initial-argument-counterargument pairs. The released
+    splits contain 516 training and 128 development counterarguments with single-template labels, and 134 test counterarguments
+    with at least one sentence allowing multiple template labels.
+  example: '"However, if homework is not efficient and effective, we should reform the homework by trying other
+    ways."'
+  scoring: Predicted sentence labels are compared with the human reference labels using sentence-level F1, accepting
+    a prediction if it matches any allowed label. Slot precision counts a generated slot as correct only when its
+    template is correct and its ROUGE-L overlap with a reference slot exceeds 0.5; reported scores are averaged
+    over three runs.
+  judge: Automatic comparison with crowdworker annotations aggregated and checked by experts.
+  scale: Sentence-level template F1 and slot precision, each from 0 to 1.
+  validation: Template annotations achieved Krippendorff's alpha of 0.50 on 469 counterarguments with MACE-assigned
+    labels; a second expert agreed on 78.5% of 50 counterarguments sampled after expert verification. Two experts
+    reviewed 43 slot fillers from 16 argument pairs and, after discussion, agreed that 38 were correct and two were
+    incorrect.
+  score_meaning: Higher scores mean closer agreement with the reference logic labels and slot fillers. Slot precision
+    measures the proportion of generated slots accepted by the template and text-overlap checks, rather than whether
+    all reference slots were recovered.
+  annotation_process: Seven crowdworkers were selected, read guidelines and completed three calibration sessions
+    with gold labels and discussion; three non-experts annotated each argument pair. MACE aggregated template labels
+    using a confidence threshold of 0.8, and an expert verified 872 sentences without an accepted gold label, retaining
+    valid alternatives or assigning a template when none of the proposed labels was suitable. Test data also provide
+    filtered slot annotations that remove text not found verbatim in the counterargument and slots contained within
+    other slots.
+  results: ''
+  limitations: The templates cover Argument from Consequences, while more than 60 argumentation schemes exist and
+    other common schemes remain unexplored.
+  sources:
+  - https://aclanthology.org/2024.findings-emnlp.661/
+  - https://github.com/cl-tohoku/CALSA
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9a93ff70cc]
   extracted: 2026-12-23

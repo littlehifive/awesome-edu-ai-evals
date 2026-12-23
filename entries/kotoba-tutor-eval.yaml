@@ -40,6 +40,40 @@ facets:
   modality:
   - text
   size: 300 sentences (150 correct, 150 with one injected error)
+card:
+  task: Decide whether a Japanese sentence contains an error, identify its type and provide a corrected sentence
+    while leaving correct sentences unchanged.
+  items_built: 'The set uses 150 Tatoeba Japanese sentences as correct items and adds 150 items with one rule-injected
+    error each: 37 particle, 37 conjugation, 37 politeness and 39 word-choice errors. The original Tatoeba sentences
+    are the reference corrections, and the error labels follow the injection rules.'
+  example: ''
+  scoring: Predictions are compared with the correct-item labels, injected error types and original Tatoeba sentences.
+    Results report the false-correction rate on correct items, detection recall separately for each error type and
+    strict correction by exact match with the reference sentence.
+  judge: Automatic comparison with the reference sentences and rule-derived labels assigns the scores.
+  scale: False-correction rate, per-type detection recall and strict exact-correction rate, each from 0 to 1.
+  validation: ''
+  score_meaning: Lower false-correction rates mean fewer correct sentences are wrongly flagged. Higher per-type
+    recall means more errors of that type are detected, and higher strict correction means more outputs exactly
+    restore the reference sentence.
+  annotation_process: Reference corrections are taken from the original Tatoeba sentences, and error-type labels
+    are assigned by the injection rules. Model outputs are compared automatically with these references.
+  results: In the release evaluation, Swallow-8B without memory had false-correction 0.94, particle recall 0.97
+    and strict correction 0.15; with memory, these were 0.92, 0.92 and 0.13. Both conditions had zero recall for
+    the other three error types, and the memory reminder had no detectable effect.
+  limitations: No fluent speaker checked the items, the assumed-correct Tatoeba sentences make false-correction
+    an upper bound, and simulated histories do not support claims about learner gains.
+  sources:
+  - https://huggingface.co/datasets/raihan-js/kotoba-tutor-eval
+  - https://github.com/raihan-js/kotoba-tutor
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 54
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3dd25b7254

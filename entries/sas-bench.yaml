@@ -47,6 +47,46 @@ facets:
   modality:
   - text
   size: 1,030 questions, 4,109 responses
+card:
+  task: Assign an overall score, step-wise scores and predefined error-cause labels to a student response using
+    the question, maximum score, reference answer and scoring guidelines.
+  items_built: The authors took questions from GAOKAO-Benchmark and generated eight positive and eight negative
+    responses per question using LLMs, including rewritten correct answers, deliberately introduced errors and completed
+    partial answers. GPT-4o grouped responses by score, and BLEU and Jaccard similarity filtering removed redundant
+    responses, leaving 1,030 questions and 4,109 responses for expert annotation.
+  example: ''
+  scoring: CCS compares model scores with expert scores using a chance-corrected calculation that gives equal weight
+    to overall and step-wise discrepancies; QWK measures overall-score agreement. ECS aggregates error-type frequencies
+    across each response, groups responses into low, medium and high normalized-score intervals, and averages the
+    Spearman correlations between model and expert error frequencies across the three groups.
+  judge: Evaluation scripts compare model predictions with reference annotations produced and verified by subject-matter
+    experts.
+  scale: Question-specific overall and step-wise point scores and categorical error labels; final metrics include
+    CCS, ECS and QWK, with F1 used in selected analyses.
+  validation: ''
+  score_meaning: Higher CCS and QWK values indicate closer agreement with expert scoring, with CCS also accounting
+    for agreement on individual steps. Higher ECS values indicate closer agreement with experts on the relative
+    frequencies of error types across answer-quality groups, rather than the percentage of responses correctly diagnosed.
+  annotation_process: Eighteen subject-matter experts were divided evenly into an initial annotation group and a
+    verification group. Annotators segmented responses into steps, scored each step and the whole response, and
+    labeled each step's error cause; the verification group reviewed these annotations. Significant discrepancies
+    were discussed until consensus, with re-annotation when needed, and annotators compiled scoring guidelines for
+    each subject and question type.
+  results: Deepseek-V3 achieved the highest average CCS at 74.11%. Deepseek-R1 achieved the highest average QWK
+    and ECS.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2505.07247
+  - https://huggingface.co/datasets/aleversn/SAS-Bench
+  - https://github.com/PKU-DAIR/SAS-Bench
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: 616
+  github_stars: 73
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a4221ef629

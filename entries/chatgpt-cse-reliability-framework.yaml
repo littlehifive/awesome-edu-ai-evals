@@ -36,6 +36,38 @@ facets:
   modality:
   - text
   size: 5 factors; applied to prompts in iterations of 35 scenarios (not released)
+card:
+  task: Answer a college-level computer science or engineering question or complete a project task through dialogue.
+  items_built: The authors created five questions per subject, totaling 35 scenarios per iteration, emphasizing
+    personalized, project-oriented tasks and non-public datasets rather than straightforward conceptual questions.
+    They refined prompts through successive interactions until they collected at least ten unsatisfactory answers.
+  example: Create a PPT with diagram describing Transformer architecture
+  scoring: Each response receives five factor ratings, combined as correctness × 0.4 + usefulness × 0.2 + clarity
+    × 0.2 + coherence × 0.1 + completeness × 0.1. The weighted score is divided by 5 and expressed as a percentage,
+    with averages also reported by subject and task type for unsatisfactory responses.
+  judge: ''
+  scale: Five ratings from 1 to 5 per response; weighted reliability percentage.
+  validation: ''
+  score_meaning: Higher scores indicate more accurate, usable, understandable, context-aware and complete responses,
+    with ratings of 5 representing full attainment and ratings of 1 representing failure on the factor. Reliability
+    scores of 90% or higher are acceptable.
+  annotation_process: All collected responses underwent reliability scoring. Responses below the acceptance threshold
+    received quantitative and qualitative analysis, including line-by-line examination of screenshots of unsuccessful
+    exchanges.
+  results: For GPT-3.5, the reported averages for unsatisfactory responses were 73% when grouped by subject and
+    72% when grouped by task type. Correctness and usefulness were the weakest factors, while clarity and coherence
+    were stronger.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2407.05205
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_684cc3e58c

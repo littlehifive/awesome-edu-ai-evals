@@ -43,6 +43,48 @@ facets:
   modality:
   - text
   size: metric (KDA_disc, KDA_cont); validated on 480 MCQs, 96 also rated by teachers
+card:
+  task: Generate a multiple-choice question with a correct answer and three distractors to test a given target fact.
+  items_built: 'The validation study randomly sampled 40 facts each from OpenBookQA, TabMCQ and SciQ, producing
+    480 questions through four pipelines: fully human-written questions, human stems with KDDG or T5-generated distractors,
+    and T5-generated stems and distractors. A randomly selected subset of 96 questions received expert classroom-usability
+    ratings.'
+  example: '"What type of pollution does Urban sprawl create?" Answer: "thermal pollution". Distractors: "air pollution",
+    "radioactive pollution", "noise pollution".'
+  scoring: Human KDA is the fraction of initially incorrect solvers who answer correctly after seeing the target
+    fact; KDAdisc applies the same calculation to language-model answers, marking the highest-logit option as the
+    prediction and comparing it with the correct answer. KDAcont averages models' probabilities of the correct answer
+    with the fact, weighted by their probabilities of answering incorrectly without it.
+  judge: An ensemble of 18 pretrained language models supplies the automatic scores.
+  scale: Per-question KDA, KDAdisc and KDAcont range from 0 to 1; expert classroom-usability ratings range from
+    1 to 4.
+  validation: The study reports Pearson correlations with student KDA of 0.74 for KDAdisc and 0.80 for KDAcont,
+    both with p < 0.01; a separate model-size comparison reports 0.74 with student KDA and 0.43 with expert ratings
+    for KDAcont using all 18 models. Mean pairwise Cohen's kappa among seven teachers was 0.20.
+  score_meaning: Higher KDA indicates greater answerability after the target fact is supplied among initially incorrect
+    solvers; a human KDA of 0.8 means 80% of those solvers then answered correctly. Teacher ratings mean complete
+    revision is needed at 1, major revision at 2, usable with minor flaws at 3, and ready for classroom use at 4;
+    ratings above 2.5 count as acceptance.
+  annotation_process: 'The 116 student participants were divided into four groups and each answered 120 questions
+    without target facts, then answered them again with the facts shown. Seven current or former secondary school
+    science teachers rated fact-question pairs and, for ratings of 1 or 2, selected one rejection reason: low readability,
+    multiple answers, wrong answer, irrelevancy or other.'
+  results: Among questions with KDAcont above 0.8, 82% were accepted for classroom use. Combining KDA metrics with
+    similarity metrics achieved a test-set Pearson correlation of 0.49 with expert acceptance labels.
+  limitations: The authors identify prompt bias toward the labeled answer, easy questions that obscure prior knowledge,
+    weak detection of readability problems, reasoning demands and uninformative target facts, low teacher agreement,
+    English-only testing, and biases that can remain after filtering.
+  sources:
+  - https://arxiv.org/abs/2211.11902
+  - https://github.com/riiid/question-score
+  extracted: '2026-12-23'
+signals:
+  citations: 19
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 13
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_95d389c3d4

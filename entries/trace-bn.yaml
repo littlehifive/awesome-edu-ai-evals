@@ -28,6 +28,50 @@ facets:
   rated_responses: true
   modality: [text]
   size: 4,099 traces (3,667 train, 367 validation, 432 test)
+card:
+  task: Given a Bangla sentence, produce a seven-field JSON tutoring response with word glosses, literal and natural
+    English translations, Bangla grammar notes, a likely learner error, and a practice question with its answer.
+  items_built: The authors selected curriculum units and grammar coverage, obtained sentences by OCR from the NCTB
+    Classes 9-10 English Grammar textbook, and used Gemini 3.5 Flash Lite to generate 4,450 candidate traces. Automatic
+    checks removed 180 structural failures, 45 script-integrity failures and 126 semantic duplicates, leaving 4,099
+    traces, including 432 held-out examples split by topic cluster.
+  example: তুমি কি প্রতিদিন সকালে চা খাও?
+  scoring: Automatic checks measure schema validity, while BLEU and chrF++ compare extracted natural translations
+    with Gemini-generated references, treating missing or invalid translation fields as empty strings. Two automated
+    judges compare each response with its source sentence and reference trace on seven dimensions, with results
+    reported as mean dimension scores and percentages scoring at least 3.
+  judge: GPT-4o-mini and DeepSeek-V4-Flash-0731 assign pedagogical ratings; automatic checks compute schema validity,
+    BLEU and chrF++.
+  scale: Schema-valid percentage, BLEU and chrF++; seven 0-4 dimension ratings summarized as means and percentages
+    scoring at least 3.
+  validation: Quadratic weighted Cohen's kappa between the two judges was 0.788 for word glosses, 0.754 for literal
+    translation, 0.803 for natural translation, 0.489 for grammar explanations, 0.585 for learner-error diagnosis,
+    0.529 for practice alignment and 0.700 for overall tutoring quality.
+  score_meaning: A rating of 0 means unusable output and 4 means fully correct; higher ratings indicate better tutoring
+    content relative to the reference. Schema validity means valid JSON containing all seven fields and a parseable
+    English natural translation, while higher BLEU and chrF++ indicate closer agreement with the teacher-model translation
+    rather than independently established translation quality.
+  annotation_process: Both automated judges independently scored the same 432 held-out outputs using the Bangla
+    sentence, reference trace and generated response. Separately, three bilingual English/Bangla language educators
+    independently rated 100 randomly sampled supervision traces on five 1-5 dimensions; these ratings audited the
+    generated references, not the tested model's outputs.
+  results: Gemma-4 E2B achieved the highest translation scores, with 50.91 chrF++ and 33.54 BLEU. TRACE-BN-tuned
+    Qwen3-0.6B achieved the highest schema validity at 95.8%, with 34.77 chrF++, 21.03 BLEU and an overall tutoring
+    rating of 1.14 out of 4.
+  limitations: The authors state that translation metrics measure agreement with synthetic teacher references, schema
+    validity does not establish tutoring quality, and controlled learner studies are needed to establish improvements
+    in learners' English proficiency.
+  sources:
+  - https://arxiv.org/abs/2608.15223
+  - https://huggingface.co/datasets/RaiyanKhaan/Trace-BN
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 113
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8280b435a8]
   extracted: '2026-12-23'

@@ -41,6 +41,37 @@ facets:
   rated_responses: false
   modality: [text]
   size: 911 problems per the card (436 algebra, 312 logic, 163 probability); 850 Russian and 854 English rows on Hugging Face
+card:
+  task: Solve a mathematics word problem in Russian or English, choosing from five answer options and explaining
+    the solution.
+  items_built: The creators parsed text-based problems from two source PDFs, manually categorized them into 436
+    algebra, 312 logic and 163 probability problems, removed parsing errors and added problems to balance the dataset.
+    They translated the Russian descriptions and options into English with Google Translator and manually solved
+    the problems in both languages.
+  example: ''
+  scoring: Generated solutions are compared with the manually written reference solutions using ROUGE-1, ROUGE-2
+    and BERTScore. Error rates are also assessed across models using seven types of reasoning errors.
+  judge: ROUGE-1, ROUGE-2 and BERTScore automatically compare generated solutions with manual references.
+  scale: ROUGE-1, ROUGE-2, BERTScore and reasoning error rates.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Generated solutions are automatically compared with the reference solutions using text-comparison
+    metrics.
+  results: Gemini 1.5 Pro and GPT-4 Turbo showed greater accuracy, while ChatGPT-3.5 Turbo had the highest error
+    rate in both languages and differed significantly from every other model (p < 0.001).
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/lighteval/QazUNTv2
+  - https://data.mendeley.com/datasets/52vc6v4czj/1
+  - https://doi.org/10.7717/peerj-cs.3862
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 82
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d9f6c42043]
   extracted: 2026-12-23

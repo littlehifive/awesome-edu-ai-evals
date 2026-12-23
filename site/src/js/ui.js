@@ -164,7 +164,7 @@ export function initPop() {
 // entry's mark never changes under the reader. Saved in this browser only.
 const KEY = "compare.slots";
 export const MAX_COMPARE = 3;
-export const DEFAULT_COMPARE = ["healthbench", "afrimed-qa", "rwanda-chw-vignettes"];
+export const DEFAULT_COMPARE = ["mrbench", "m3exam", "pedagogy-benchmark"];
 
 export const normalizeSlots = (ids) => Array.from({ length: MAX_COMPARE }, (_, i) => (ids[i] && D.byId.has(ids[i]) ? ids[i] : ""));
 export function getSlots() {
@@ -268,7 +268,7 @@ function loadGeo() {
 
 // Draws a choropleth of `counts` (ISO3 -> entries) into `box`. Clicking a country with entries
 // goes to href(iso3). Returns {highlight(iso3)} for the map page's search.
-export async function drawMap(box, { counts, href, label = "World map shaded by the number of catalog entries whose questions come from each country" }) {
+export async function drawMap(box, { counts, href, label = "World map shaded by the number of catalog entries whose items come from each country" }) {
   try {
     const { d3, features } = await loadGeo();
     const byNumeric = {};

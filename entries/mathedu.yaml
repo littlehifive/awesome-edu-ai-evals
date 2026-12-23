@@ -25,6 +25,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,048 annotated student answers (3,050 correct, 998 incorrect)
+card:
+  task: Assess whether a student's worked math solution is correct, identify incorrect equations, and write feedback
+    explaining how to correct the mistakes.
+  items_built: 'Six university students from different departments each completed 750 MathQA questions with multiple-choice
+    options removed, after a 10-question format check; they wrote solutions on paper for transcription into LaTeX.
+    Questions were sampled proportionally across six categories, defective questions were replaced, and expert review
+    removed unusable cases, leaving 4,048 solutions: 3,050 correct and 998 incorrect.'
+  example: '"Two trains of equal length are running on parallel lines in the same directions at 46 km/hr and 36
+    km/hr. The faster train passes the slower train in 144 seconds. The length of each train is:"'
+  scoring: Correctness predictions are compared with expert labels using accuracy, while extracted erroneous equations
+    are compared with expert annotations using exact-match ratio and character-based textual distance. Generated
+    feedback is compared with teacher feedback using ROUGE-1, ROUGE-2, ROUGE-L, BERTScore and GPT-4 ratings, with
+    selected model outputs also rated by mathematics experts.
+  judge: Automatic reference comparisons, GPT-4, and three mathematics experts assign the evaluation scores.
+  scale: Binary correctness accuracy; error-location exact-match ratio and character distance; ROUGE-1/2/L and BERTScore;
+    GPT-4 ratings from 0 to 5; expert feedback ratings from 0 to 3.
+  validation: Krippendorff's alpha was 0.7818 for expert error-category annotations and 0.7628 for expert ratings
+    of generated feedback.
+  score_meaning: Higher accuracy and exact-match ratios mean more agreement with expert annotations, while lower
+    character distance means closer error localization. Higher GPT-4 ratings mean better feedback quality; expert
+    ratings range from 0 for not helpful to 3 for clear and effective guidance.
+  annotation_process: Each student solution was annotated by all three mathematics-education experts, who identified
+    error steps and types and supplied corrective advice. Majority vote resolved disagreements, cases without a
+    majority were discussed to consensus, and authors with mathematics-education expertise reviewed and refined
+    the annotations. The three experts also rated selected feedback from Llama3 70B, GPT-3.5, o1-mini and the fine-tuned
+    end-to-end model.
+  results: The fine-tuned end-to-end Llama3 8B model with problem rationales achieved the highest correctness accuracy,
+    93.13%, in the leave-one-student-out setting. Expert-rated feedback from all evaluated models remained below
+    the ideal score of 3, and the fine-tuned end-to-end model underperformed larger models on feedback quality.
+  limitations: The authors identify the absence of evaluation by the original students, uncertainty about actual
+    learning benefits, restriction to mathematics, and the limited dataset size as limitations.
+  sources:
+  - https://arxiv.org/abs/2505.18056
+  - https://github.com/NYCU-NLP-Lab/MathEDU
+  extracted: '2026-12-23'
+signals:
+  citations: 11
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0113b5efa9]
   extracted: '2026-12-23'

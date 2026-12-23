@@ -42,6 +42,43 @@ facets:
   modality:
   - text
   size: 2,074 multiple-choice questions, 730 in the test split
+card:
+  task: Select an answer to a Python multiple-choice question and explain the choice while acting as a novice student.
+  items_built: The authors assembled 2,074 questions across 22 Python concept categories by crawling Sanfoundry,
+    GeeksforGeeks and PyNative and using ChatGPT-5.1 to generate questions for underrepresented concepts. They removed
+    duplicates, standardized formatting and screened option completeness and answer consistency, then reserved 730
+    questions from 16 target concepts for testing.
+  example: What is the main purpose of writing raise NewError('msg') from original_error in a Python except block?
+  scoring: Selected answers are compared with the correct answers to calculate test-set accuracy and F1, with results
+    reported across five random seeds and standard deviations shown as error bars. During teaching dialogues, a
+    judge agent evaluates answer correctness and explanation quality, and progress is tracked using rolling and
+    cumulative correctness scores.
+  judge: Correct answers provide the reference for MCQ metrics, and an LLM judge agent evaluates dialogue responses.
+  scale: Test-set answer accuracy and F1; dialogue-level answer correctness and explanation quality.
+  validation: ''
+  score_meaning: Higher accuracy means more correct answer selections, while F1 reflects both precision and recall.
+    Lower performance after unlearning indicates reduced target knowledge, and increases after teaching indicate
+    recovery of that knowledge.
+  annotation_process: MCQ outputs are automatically compared with the answer key. In the interactive loop, the judge
+    evaluates each attempt, with feedback and model updates before another attempt when needed, for up to four rounds
+    per question.
+  results: The original Mistral-7B-Instruct-v0.3 had the highest reported performance, with accuracy around 0.85
+    and F1 around 0.77. Coach-guided relearning achieved higher F1 than static relearning across all tested unlearning
+    ratios, but neither strategy fully recovered the base model's performance.
+  limitations: The authors identify the restriction to Python MCQs and one base model, the inability of knowledge
+    suppression to capture complex cognitive and social factors such as affect, and the need for human studies of
+    educational applicability.
+  sources:
+  - https://arxiv.org/abs/2603.26142
+  - https://github.com/GEMLab-HKU/Unlearn_and_Relearn
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_040491dca1

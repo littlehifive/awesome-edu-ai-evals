@@ -42,6 +42,46 @@ facets:
   modality:
   - text
   size: 29 questions, about 500 to 2,000 answers each
+card:
+  task: Assign rubric-based analytic and holistic scores to a student's short answer and identify the words or phrases
+    that justify each analytic score.
+  items_built: The 2019 dataset contained 12,600 student responses to six reading-comprehension prompts, with 2,100
+    responses per prompt. The prompts and rubrics came from commercial achievement tests and were created by professional
+    experts.
+  example: '"Explain what the author means by the phrase ''this tension has caused several different philosophical
+    viewpoints in Western culture'' (max: 35 words)"'
+  scoring: Predicted scores are compared with human reference scores using quadratic weighted kappa (QWK), while
+    justification spans are evaluated by word-overlap precision, recall and F1 against human annotations. The experiments
+    use 250 test responses per prompt and report averages over ten runs.
+  judge: Automatic comparisons use holistic scores from professional education-company raters and analytic scores
+    and justification spans from expert annotators.
+  scale: Prompt-specific analytic points; holistic maxima of 16, 12, 12, 15, 15 and 14 in the original six prompts;
+    QWK for scores and precision, recall and F1 for spans.
+  validation: Analytic-score inter-annotator agreement averaged 0.84 in Cohen's kappa and 0.87 in QWK, with prompt-level
+    QWK ranging from 0.76 to 0.96.
+  score_meaning: Analytic points reward content specified in each prompt's rubric, with deductions for flaws such
+    as misspellings; the holistic score sums these points. Higher QWK means closer agreement with human scores,
+    and higher span F1 means closer overlap with human-marked justification words.
+  annotation_process: The original holistic raters received rubric instruction and calibrated on a shared trial
+    set. Expert annotators trained on 100 responses per prompt, keeping analytic-score sums equal to the existing
+    holistic scores, and agreement was measured on another 100 responses. One annotator then scored the remaining
+    1,900 responses per prompt with self-double checking, discussing uncertain cases to reach consensus.
+  results: With 100 analytic-score annotations, 100 justification annotations and 1,600 holistic-score annotations
+    for training, the neural +hol. model achieved average analytic-score QWK of 0.859, compared with human agreement
+    of 0.873. For holistic prediction, the +just. model achieved QWK of 0.892 with 1,600 training responses.
+  limitations: The authors note that analytic criteria are prompt-specific and must be learned separately for each
+    prompt, and that their baseline predicts criteria independently despite interdependencies between them.
+  sources:
+  - https://aclanthology.org/W19-4433/
+  - https://www.nii.ac.jp/dsc/idr/rdata/RIKEN-SAA/
+  extracted: '2026-12-23'
+signals:
+  citations: 60
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

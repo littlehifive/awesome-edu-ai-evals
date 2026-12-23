@@ -38,6 +38,37 @@ facets:
   modality:
   - text
   size: 10 weighted criteria
+card:
+  task: Generate a knowledge graph in Turtle format from a description of an XR learning scenario.
+  items_built: The framework was adapted from Saeedizade and Blomqvist (2024) to assess the structural quality and
+    pedagogical content of generated XR scenario ontologies. The study applied it to laser-cutting scenarios using
+    an author-created ontological translation of the IEEE ARLEM standard (IEEE 1589-2020).
+  example: ''
+  scoring: An expert checks each generated graph against explicit acceptance and rejection rules, then sums the
+    binary ratings both without weights and with criterion weights of 1, 1.5 or 2. The weighted total is divided
+    by 16 to produce the reported normalized score.
+  judge: One expert assigns the ratings.
+  scale: Ten binary ratings; raw total out of 10, weighted total out of 16, and normalized score from 0 to 1.
+  validation: ''
+  score_meaning: A rating of 1 means the graph meets a criterion's acceptance rule, while 0 means it fails that
+    rule, such as having any property without a domain or range. Higher normalized scores mean more of the weighted
+    requirements are met, with validity, interoperability and logical coherence carrying greater weight.
+  annotation_process: The evaluation used a single expert-based assessment of each generated ontology. Ratings were
+    assigned directly against the grid rather than by matching the output to a reference graph.
+  results: Mistral with retrieval-augmented generation and chain-of-thought prompting scored highest, meeting 7
+    of 10 criteria and earning 12 of 16 weighted points, for a normalized score of 0.750.
+  limitations: The authors identify subjective criterion weights and the absence of inter-rater validation as limitations
+    on the evaluation's robustness.
+  sources:
+  - https://arxiv.org/abs/2612.01304
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_73df4c7e3f

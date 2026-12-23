@@ -39,6 +39,37 @@ facets:
   modality:
   - text
   size: 14 dimensions (1-5 each, 70-point total); applied to 60 scripted sessions on density
+card:
+  task: Conduct a tutoring dialogue that supports the learner's self-regulated learning.
+  items_built: 'The framework is intended for evaluating AI tutoring transcripts using dimensions drawn from self-regulated
+    learning phases and developmental stages, self-determination theory, and Merrill''s First Principles of Instruction.
+    It was applied to 60 scripted middle-school sessions on density, crossing three prompting levels with four learner
+    behaviors: Standard, Misconception, Disengagement and Overconfidence.'
+  example: ''
+  scoring: An LLM judge scores each tutoring transcript on 14 dimensions, and the dimension scores are summed into
+    a total tutoring score.
+  judge: An LLM judge assigns the scores.
+  scale: Each of 14 dimensions is scored from 1 to 5; the total ranges from 14 to 70.
+  validation: An independent judge from a different developer than the tutor model reproduced the pattern in which
+    only Extensive prompting improved performance.
+  score_meaning: The rubric anchors 1 as absent, 3 as partial and 5 as strong. Higher totals indicate stronger support
+    for the tutoring behaviors covered by the framework.
+  annotation_process: The full rubric, including dimension-level anchors, was supplied as the LLM judge's system
+    prompt.
+  results: Claude Sonnet 4.6 scored about 40 out of 70 with Extensive SRL prompting, compared with about 36 under
+    both Minimal and Moderate prompting; the prompting effect had partial η² = 0.24. Learner behavior had a larger
+    effect, with partial η² = 0.37, and sessions with disengaged learners scored lowest.
+  limitations: ''
+  sources:
+  - https://doi.org/10.3390/fi18080397
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   extracted: '2026-12-23'
   records:

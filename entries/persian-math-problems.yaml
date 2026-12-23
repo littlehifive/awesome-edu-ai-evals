@@ -45,6 +45,37 @@ facets:
   modality:
   - text
   size: '67 Sampad exam problems in scope; 178 rows in the released math.jsonl with 111 translated MATH problems (179 per the paper)'
+card:
+  task: Solve a mathematical problem written in Persian and provide a clear, step-by-step solution and final answer
+    in Persian.
+  items_built: The authors selected clear Sampad entrance-exam questions with manageable calculations and screened
+    about 11,000 MATH questions for linguistic challenge without excessive mathematical complexity, then translated
+    the selected MATH questions into Persian and standardized their format. The released set contains 178 items
+    across Algebra, Counting and Probability, Sequences, Geometry, and Number Theory, while the paper describes
+    179 samples.
+  example: ''
+  scoring: Final answers are evaluated against reference answers using the MATH metric from Hendrycks et al. (2021),
+    with performance reported as answer accuracy.
+  judge: The MATH metric from Hendrycks et al. (2021) assigns the scores.
+  scale: Correct or incorrect final answers; aggregate accuracy from 0 to 1.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of problems have correct final answers; an accuracy of 0.564
+    means 56.4% were answered correctly.
+  annotation_process: Model answers are compared automatically with reference answers using the MATH metric.
+  results: GPT-4 achieved the highest accuracy, 0.564, with an English prompt and three examples.
+  limitations: The authors excluded questions with LaTeX problems and omitted calculus questions because they were
+    usually too difficult to calculate.
+  sources:
+  - https://arxiv.org/abs/2404.02403
+  - https://github.com/Ipouyall/Benchmarking_ChatGPT_for_Persian
+  extracted: '2026-12-23'
+signals:
+  citations: 35
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 21
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c7cdea8da1

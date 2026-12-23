@@ -61,6 +61,40 @@ facets:
   modality:
   - text
   size: 12,978 translated essays and 126 original Hindi essays
+card:
+  task: Assign an overall score to a Hindi essay using the score range for its prompt.
+  items_built: ASAP-Hindi was machine-translated from eight English ASAP essay sets, with random subsets checked
+    by skilled bilingual speakers and expert academics. The travel essays were collected through an online writing
+    competition from bilingual students whose first language was Hindi, and averaged 224 words.
+  example: '"Keeping these things in mind, write an essay on how travel brings new experiences and positively impacts
+    your life."'
+  scoring: Predicted scores are rescaled to each prompt's original range and compared with the human reference scores
+    using quadratic weighted kappa (QWK). Results are reported for each prompt and as an average across the eight
+    ASAP-Hindi prompts, using 60/20/20 training, validation and test splits.
+  judge: The references are the original ASAP human scores and scores assigned by three Hindi academics for the
+    travel essays.
+  scale: 'ASAP-Hindi P1-P8: 2-12, 1-6, 0-3, 0-3, 0-4, 0-4, 0-30 and 0-60; travel: 0-12; agreement measured by QWK.'
+  validation: Pairwise inter-rater reliability for travel scorers 1-2, 1-3 and 2-3 was 0.831, 0.798 and 0.867, respectively.
+  score_meaning: The travel score combines the evaluator's overall impression with length sufficiency, coherence,
+    relevance to the prompt, argument quality and vocabulary. Higher QWK means closer agreement with human scores,
+    with 1 indicating perfect agreement, 0 chance-level agreement and negative values agreement below chance.
+  annotation_process: Three Hindi academics scored each travel essay using a rubric prepared by the researchers.
+    Their three scores were averaged to obtain the final reference score.
+  results: Fine-tuned XLM-R achieved the highest average QWK on ASAP-Hindi and led on prompts 4, 5, 6 and 7. Fine-tuned
+    mBERT performed best on the travel essays.
+  limitations: Machine translation tends to correct spelling mistakes, prompts 7 and 8 have atypical scoring rubrics,
+    and the student-written Hindi corpus is small and covers only one prompt.
+  sources:
+  - https://arxiv.org/abs/2302.14635
+  - https://github.com/midas-research/hindi-aes
+  extracted: '2026-12-23'
+signals:
+  citations: 24
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c569856bda

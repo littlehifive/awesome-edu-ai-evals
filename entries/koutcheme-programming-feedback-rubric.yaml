@@ -45,6 +45,47 @@ facets:
   modality:
   - text
   size: 6 criteria; 456 annotated outputs over 57 assignments (not released)
+card:
+  task: Explain the bug in an incorrect introductory Python program and describe the changes needed to fix it.
+  items_built: The study used 57 introductory programming assignments from the Socratic guidance benchmark, each
+    with test cases, one incorrect student solution, a ground-truth bug description and possible fixes. Eight language
+    models generated 456 feedback outputs, which were evaluated using criteria extended from prior work.
+  example: ''
+  scoring: Experts matched generated explanations and fixes to the ground-truth bugs and fixes, then assigned six
+    binary ratings; reported feedback results include individual criteria and groups requiring every included criterion
+    to pass. Automated judges were evaluated against these human labels using class-weighted F0.5 scores and kappa,
+    with average F0.5 reported across criteria separately for judging their own and other models' feedback.
+  judge: Two paper authors who are expert Python programmers supplied the reference ratings.
+  scale: Six yes/no ratings per feedback output; individual and all-criteria pass results for generation, and weighted
+    F0.5 and kappa for automated judging.
+  validation: The two experts independently rated 88 outputs from 11 problems, achieving Cohen's kappa of 0.54 before
+    resolving disagreements.
+  score_meaning: A yes rating means the explanation correctly identifies and explains the bug, avoids irrelevant
+    issues, or is understandable to a novice, or that the fixes explain the required changes, avoid unnecessary
+    changes, or describe the changes succinctly. Clarity is assessed independently of correctness; higher pass results
+    mean more feedback meets the criteria, while higher F0.5 and kappa mean closer agreement with expert labels.
+  annotation_process: After independently rating the initial 88 outputs and resolving conflicts, the experts split
+    the remaining outputs equally. Automated judges either generated their own bug descriptions and fixes before
+    rating feedback or received the ground-truth descriptions and fixes. A three-model jury comprising Llama-3.1-8B,
+    Mistral-7B and Phi-3-mini combined its ratings by majority vote separately for each criterion.
+  results: Without reference answers, Llama-3.1-70B achieved the highest average F0.5 across criteria when judging
+    other models' feedback, with kappa of 0.36. GPT-4o and GPT-4o-mini led feedback generation across nearly all
+    individual and grouped criteria.
+  limitations: The authors identify prompt sensitivity, restriction to introductory Python bug explanations and
+    fixes, limited model coverage, only two expert raters, no student ratings of clarity, use of generic rather
+    than evaluation-specialized judges, and limited analysis of specific feedback errors.
+  sources:
+  - https://arxiv.org/abs/2407.04873
+  - https://github.com/KoutchemeCharles/feed_genju
+  - https://aaltodoc.aalto.fi/handle/123456789/143165
+  extracted: '2026-12-23'
+signals:
+  citations: 80
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a0c5d1d3aa

@@ -39,6 +39,47 @@ facets:
   modality:
   - text
   size: 5 learner states, 3 judged dimensions
+card:
+  task: Respond as a tutor to each simulated student action during a 10-turn session, with 20-turn sessions used
+    to check robustness over longer interactions.
+  items_built: 'Literature-based behavioral rules assigned session-level student states to interaction logs from
+    ASSISTments09, ASSISTments12, Eedi and EdNet-KT1, which informed prompt-only GPT-4o, retrieval-augmented GPT-4o
+    and fine-tuned Qwen2.5-7B student simulators. The primary tutor evaluation comprised 1,000 sessions: 40 for
+    each combination of five tutors and five student states.'
+  example: ''
+  scoring: The judge rates tutor responses on relevance, scaffolding and engagement recovery, and combines the three
+    ratings into a 0 to 1 performance score. Each tutor's mean score with engaged students is compared with its
+    mean across the four disengaged states, and Spearman correlation measures whether tutor rankings change between
+    conditions.
+  judge: GPT-4o-mini is the primary grader, with Claude-3.5-Haiku used for a separate cross-judge check.
+  scale: Three ratings from 1 to 5, combined into a 0 to 1 performance score; engaged-versus-disengaged mean-score
+    differences and tutor-rank correlations.
+  validation: Revising the relevance criterion increased judge-human Spearman correlation from 0.33 to 0.61; overall
+    correlation reached 0.82, below the predefined 0.85 benchmark. Across 200 transcripts, the two automated judges
+    had rank correlation 0.80 and score correlation 0.48.
+  score_meaning: Higher performance scores indicate better judged tutor performance across the three dimensions.
+    An engaged-minus-disengaged mean-score difference of at least 0.10 counts as meaningful under the protocol.
+  annotation_process: Fifty transcripts were independently rescored using the same primary judge configuration to
+    check consistency. Human raters also scored interactions for the judge audit, and the alternative automated
+    judge independently scored 200 transcripts.
+  results: Tutor rankings stayed identical across student states and across the 10-turn and 20-turn evaluations,
+    with Spearman correlation 1.00, while state-related score changes averaged approximately 0.01 to 0.03 on the
+    0 to 1 scale.
+  limitations: The authors identify limited human validation, ambiguous gaming and wheel-spinning labels, incomplete
+    coverage of engagement, retrieval overlap with evaluation data, post-processed correctness calibration, confounded
+    simulator comparisons, evaluation of only five tutors mainly by one automated judge, and no measurement of actual
+    student learning.
+  sources:
+  - https://arxiv.org/abs/2609.12331
+  - https://github.com/GEMLabHKU/DAS---supplement
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1201654b17

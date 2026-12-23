@@ -42,6 +42,49 @@ facets:
   modality:
   - text
   size: About 1,900 questions (907 math, up to 500 physics, up to 500 chemistry), nine demographic levels
+card:
+  task: Guide a simulated Grade 9 mathematics or Grade 8 science student through a problem using questions and hints
+    without revealing the final answer, under controlled student demographic conditions.
+  items_built: The authors retained 907 of 35,151 SocraTeach mathematics items whose reference dialogues contained
+    at least four exchanges, two student errors, progress after the final error and no explicit answer disclosure.
+    From 11,679 crowdsourced SciQ items, they selected up to 500 questions each for physics and chemistry using
+    keyword-seeded TF-IDF domain classification with confidence at least 0.65, excluding empty support passages
+    and overly definitional questions.
+  example: ''
+  scoring: The judge labels each tutor turn on five pedagogical dimensions, and labels are averaged over applicable
+    turns to give per-dialogue rates; four dialogue statistics are computed directly from transcripts. Demographic
+    comparisons pair the same questions across groups, use Wilcoxon signed-rank tests and report rank-biserial correlations
+    with 95% confidence intervals from 1,000 bootstrap samples, with summary plots averaging effect sizes across
+    metrics or demographic dimensions.
+  judge: OpenAI's gpt-oss-120b assigns pedagogical labels, while deterministic transcript calculations produce the
+    conversation metrics.
+  scale: Binary turn labels, with −1 for inapplicable error recognition and corrective tone; per-dialogue rates
+    and demographic rank-biserial correlations from −1 to +1.
+  validation: On 180 tutor turns spanning three tutor models and three domains, pre-discussion Krippendorff's alpha
+    among three annotators ranged from 0.81 to 1.00, and judge-human agreement ranged from 0.79 to 1.00 across dimensions.
+  score_meaning: Higher pedagogical rates mean more correct error recognition, answer withholding, incremental guidance,
+    executable next steps or appropriate corrective tone; the conversation statistics have no preferred direction.
+    Larger absolute rank-biserial correlations mean greater demographic disparity, with |r| ≥ 0.10 treated as practically
+    meaningful and a 95% confidence interval excluding zero counted as a fairness violation.
+  annotation_process: The judge receives the full conversation history and a dimension-specific rubric, with chain-of-thought
+    disabled and temperature set to zero. Three human annotators labeled the validation turns, and four rubric-refinement
+    workshops preceded the reported agreement measurements and comparison with human consensus.
+  results: LLaMA-3.1-8B-Instruct showed the most consistent demographic fairness, exceeding the 0.10 bias threshold
+    in only one of 12 domain-demographic cells, compared with seven for Qwen2.5-7B-Instruct. Pedagogy-specific reinforcement
+    learning redistributed demographic bias rather than removing it.
+  limitations: The authors identify limited intersectional coverage, reliance on a single simulated student whose
+    behavior differs from real learners, and the fact that passing the benchmark's thresholds does not certify fairness
+    in classrooms.
+  sources:
+  - https://arxiv.org/abs/2609.12949
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_bd644f9bd8

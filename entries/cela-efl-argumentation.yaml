@@ -39,6 +39,33 @@ facets:
   modality:
   - text
   size: 144 essays on one prompt, 6 scores each
+card:
+  task: Assign each English argumentative essay a holistic score and five analytic scores for grammar, lexis, global
+    organization, local organization and supporting ideas.
+  items_built: The dataset contains 144 essays written by Chinese non-English-major undergraduates in response to
+    one 300-word writing prompt.
+  example: ''
+  scoring: Predicted scores are compared with the averaged expert scores using quadratic weighted kappa (QWK), with
+    average QWK reported across the six scoring dimensions.
+  judge: The reference scores are the averages of scores assigned by two expert raters.
+  scale: Human ratings on 1-8 integer scales, averaged across two raters; average QWK across six dimensions.
+  validation: ''
+  score_meaning: Higher QWK indicates closer agreement with the expert reference scores.
+  annotation_process: Two expert raters scored each essay holistically and on five analytic dimensions. Only their
+    averaged scores were released.
+  results: The hierarchical BERT-based multi-task model improved average QWK on CELA by 8.1% compared with a strong
+    baseline.
+  limitations: ''
+  sources:
+  - https://doi.org/10.1109/access.2021.3110683
+  extracted: '2026-12-23'
+signals:
+  citations: 103
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_687c10d66a

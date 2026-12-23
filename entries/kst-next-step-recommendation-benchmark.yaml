@@ -40,6 +40,46 @@ facets:
   modality:
   - text
   size: 50 knowledge states over 23 knowledge components in 4 domains
+card:
+  task: Given a task catalogue and a learner's mastered-task set, return all and only the admissible immediate next
+    tasks.
+  items_built: The study used four existing linear-function domain structures and derived all 50 admissible knowledge
+    states and their reference next-task sets using Knowledge Space Theory. Each state was presented under four
+    prompt conditions and two task orders to six models, producing 2,400 recommendation sets.
+  example: ''
+  scoring: Recommendations are mapped to canonical task identifiers and compared as unordered sets with the computed
+    reference next-task set. Exact-set accuracy is the proportion of complete matches; precision, recall, F1 and
+    Jaccard similarity are calculated for each response and then averaged.
+  judge: Deterministic set comparison with Knowledge Space Theory reference sets assigns the scores.
+  scale: Response-level scores from 0 to 1; aggregate exact-set accuracy and macro precision, recall, F1 and Jaccard
+    similarity.
+  validation: The supplementary analysis reconstructs the knowledge spaces and reference sets and reproduces six
+    result tables plus overall, presentation-agreement and terminal-state statistics against archived results within
+    an absolute tolerance of 1e-12.
+  score_meaning: 'Higher scores mean closer agreement with the specified prerequisite structure: precision captures
+    avoidance of inadmissible recommendations, while recall captures coverage of admissible alternatives. Exact-set
+    accuracy of 100% means every response includes every admissible next task and no extras; correctly returning
+    no tasks for a terminal state receives full credit.'
+  annotation_process: Responses were requested as schema-constrained JSON and checked locally before automatic comparison
+    with the reference sets. All 2,400 responses passed validation; predefined invalid responses would count as
+    incorrect, while transport failures without output would be treated as missing rather than empty predictions.
+  results: 'No model led across all conditions: GPT-5.6 Sol, Gemini 3.1 Pro Preview and Gemini 3.7 Flash each achieved
+    100% exact-set accuracy when given the prerequisite relation. Across all models and conditions, exact-set accuracy
+    was 79.7% and macro F1 was 90.2%.'
+  limitations: The authors restrict their findings to four small linear-function domains and the chosen reference
+    structures, without establishing explanation quality, learning benefit, performance in larger or different curricula,
+    or a separation of presentation effects from stochastic variation.
+  sources:
+  - https://arxiv.org/abs/2611.13667
+  - https://github.com/pstnr/Benchmarking-LLM-Next-Step-Recommendations-with-Knowledge-Space-Theory
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b35000c3fa

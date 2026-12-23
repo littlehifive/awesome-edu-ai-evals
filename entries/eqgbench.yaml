@@ -40,6 +40,44 @@ facets:
   modality:
   - text
   size: 900 question-generation requests (300 per subject)
+card:
+  task: Generate one to three middle-school questions, with detailed solutions and final answers, that meet a Chinese
+    user's requested subject, knowledge point, question type and any specified difficulty.
+  items_built: Veteran middle-school teachers designed approximately 40 initial instructions, which the authors
+    parameterized and used with LLM rewriting and analogical generation to produce templates. Stratified random
+    filling produced 300 requests per subject, and all 900 requests were manually reviewed for phrasing, word choice,
+    completeness and formatting.
+  example: '"I am self-studying middle school mathematics, and I have currently reached the basics of rational numbers
+    section. I would like a self-assessment exercise in the form of a solve-and-explain question."'
+  scoring: DeepSeek-R1 evaluates each generated response against the user request and five dimension-specific rubrics.
+    Three independent scores are combined using the mode, or the arithmetic mean if no mode exists; reported results
+    include dimension scores and totals across the five dimensions.
+  judge: DeepSeek-R1 assigns the benchmark scores.
+  scale: Each dimension uses Poor = 0, Good = 1 and Excellent = 2; five dimension scores give a total out of 10.
+  validation: Six experienced middle-school mathematics teachers independently evaluated outputs from GLM-Z1-9B,
+    Spark-X1 and o4-mini on 100 randomly selected mathematics requests. Score-level consistency exceeded 88% on
+    every dimension and reached 97% for question type alignment; Spearman rank correlation was 1 for most dimensions
+    and 0.5 for solution explanation quality.
+  score_meaning: Higher scores indicate closer adherence to the requested content and format, clearer questions,
+    more correct and complete explanations, and meaningful real-world context. Excellent denotes full alignment
+    or high quality, Good denotes partial alignment or defects, and Poor denotes mismatch or serious flaws; for
+    competence-oriented guidance, Excellent requires context relevant to solving the problem and Poor denotes a
+    purely abstract question.
+  annotation_process: The evaluator receives the rubric within its scoring prompt and produces a justification and
+    score in each of three independent runs per sample.
+  results: Doubao-1.5-thinking-pro led physics with 9.02 out of 10 and ranked first in mathematics, where the top
+    three models exceeded 8. Gemini-2.5-pro-preview led chemistry with 8.71 out of 10.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2508.10005
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fa372d87eb

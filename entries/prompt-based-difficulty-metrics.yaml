@@ -43,6 +43,41 @@ facets:
   modality:
   - text
   size: 63 prompt-based metrics; evaluated on 4,548 ScienceQA texts (3,638 train, 910 test)
+card:
+  task: Classify an educational text containing a question, answer choices and an explanation as appropriate for
+    elementary, middle or high school.
+  items_built: The authors developed the prompts from a university-student study that produced 276 education-level
+    labels with explanations and 103 text-adaptation prompts, examining recurring words and phrases and incorporating
+    prior readability research. For classification experiments, they removed image-dependent texts and duplicates
+    from ScienceQA and sampled 4,548 texts, with 1,516 per education level, splitting them into 3,638 training texts
+    and 910 test texts.
+  example: Which figure of speech is used in this text? I've heard that Kinsley & Co. is downsizing, so I'm happy
+    to see that their store in downtown Greenville will remain open for now.
+  scoring: A multinomial logistic regression predicts each text's education level from prompt-based metric values,
+    static metrics or both, and predictions are compared with ScienceQA's grade-derived labels. Performance is reported
+    as macro-F1 across the three classes, with precision, recall and F1 also reported by class.
+  judge: Automatic comparison with ScienceQA's education-level labels determines classification performance.
+  scale: Three education-level classes; overall macro-F1 and per-class precision, recall and F1.
+  validation: Across 1,000 bootstrap samples, t-tests found statistically significant improvements for combined
+    metrics over static metrics, with per-class results marked at p = 0.05.
+  score_meaning: Elementary covers grades 1 to 5, middle covers grades 6 to 8, and high school covers grades 9 to
+    12. Higher macro-F1 means better agreement with these labels, giving each education-level class equal weight.
+  annotation_process: Predictions are compared automatically with reference labels obtained by collapsing ScienceQA's
+    existing US K-12 grade labels into three education-level groups.
+  results: Table 1 reports the highest macro-F1 as 0.95 for the classifier combining Gemma-7b prompt-based metrics
+    with static metrics, compared with 0.81 for static metrics alone.
+  limitations: The authors identify a small, limited-diversity user study and reliance on ScienceQA as constraints
+    on metric development and the generalisability of the results.
+  sources:
+  - https://arxiv.org/abs/2405.09482
+  extracted: '2026-12-23'
+signals:
+  citations: 33
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_d00fd685a4

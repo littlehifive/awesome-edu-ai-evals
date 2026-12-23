@@ -40,6 +40,49 @@ facets:
   modality:
   - text
   size: 1,190 MCQs (962 train, 126 development, 102 test) over 543 texts
+card:
+  task: Generate three plausible but incorrect answer options for a Swedish reading comprehension question, given
+    its passage, question and correct answer.
+  items_built: Three paid linguistics students were instructed to write unambiguous, independent questions with
+    a correct answer and at least two distractors drawn from contiguous passage phrases, allowing grammatical changes
+    to match the correct answer. The dataset contains 962 training, 126 development and 102 test questions, with
+    disjoint sets of passages across splits.
+  example: '"Hur mycket kostar Elsäkerhetsverkets handbok?" Correct answer: "100 kr". Distractors with reformulations:
+    "3 kr" and "2017 kr".'
+  scoring: Automatic evaluation measures exact matches with reference distractors, occurrence in the passage, unwanted
+    output patterns and syntactic similarity to the correct answer, reporting recall, percentages of questions and
+    similarity summaries. Human evaluation measures answer accuracy without the passage, distractor choice frequencies,
+    question-level entropy and teachers' acceptance of generated distractors.
+  judge: Automatic comparisons and dependency-tree calculations, 54 Prolific participants and five teachers assign
+    the evaluation results.
+  scale: Distractor recall and question-level percentages; normalized syntactic similarity from 0 to 1; answer-choice
+    frequencies; entropy from 0 to approximately 0.69; teacher acceptance or rejection.
+  validation: The five teachers' agreement was Goodman-Kruskal multirater γ_N = 0.85.
+  score_meaning: Higher reference recall, passage occurrence and syntactic similarity are preferred, while lower
+    rates of duplicated, empty, repetitive, correct-answer or training-only distractors are preferred. Distractors
+    chosen by fewer than 5% of participants are flagged as low-frequency, entropy above 0.6 indicates at least one
+    plausible distractor, and teacher acceptance means suitability for testing reading comprehension.
+  annotation_process: After automatic model selection, 54 participants recruited through Prolific answered the 102
+    test questions without their passages. For teacher evaluation, questions were divided into five equally sized
+    entropy groups and nine were randomly sampled from each, giving 45 questions. Each of five teachers saw all
+    45 in a randomized order with their passages, selected suitable distractors and gave free-text reasons for rejections.
+  results: The best model, u-PMLM generating shortest distractors first, achieved 15.31% distractor recall and matched
+    at least one reference distractor on 26.47% of test questions. Participants' responses indicated at least one
+    plausible distractor for 51% of questions, while teachers accepted an average of 1.47 of the three generated
+    distractors per question.
+  limitations: The authors state that automatic metrics give limited information about model quality and that the
+    cost and complexity of human evaluation restricted it to the selected model and a 45-question teacher sample.
+  sources:
+  - https://arxiv.org/abs/2108.03973
+  - https://github.com/dkalpakchi/SweQUAD-MC
+  extracted: '2026-12-23'
+signals:
+  citations: 32
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_e3cc6a5c6d

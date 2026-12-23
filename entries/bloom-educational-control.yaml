@@ -24,6 +24,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,520 source tasks (BigCodeBench, LiveCodeBench, SWE-bench Verified), four interventions each
+card:
+  task: Rewrite a programming task to make it harder or easier, or to target higher or lower Bloom levels, while
+    preserving its instructional intent.
+  items_built: 'The evaluation uses 1,140 Python function-call tasks from BigCodeBench, 880 algorithmic problem-solving
+    tasks from LiveCodeBench v5, and 500 repository-level software engineering tasks from SWE-Bench-Verified. Each
+    original task receives four separate interventions: Harder, Easier, Higher and Lower.'
+  example: ''
+  scoring: The judge assigns Bloom levels to original and rewritten tasks; Observed Cognitive Shift (OCS) is the
+    mean rewritten-minus-original level across tasks. Target Zone Accuracy (TZA), used only for Bloom-targeted instructions,
+    is the proportion of rewritten tasks whose assigned level falls within the requested zone.
+  judge: The grader is claude-3.5-haiku.
+  scale: Bloom levels 1 to 6 per task; mean level change as OCS and target-zone hit rate as TZA.
+  validation: In the authors' earlier work, the judge achieved Gwet's AC2 of 0.95 against human consensus on 150
+    questions drawn from the same three benchmark sources.
+  score_meaning: 'The ordered levels are Remember (1), Understand (2), Apply (3), Analyze (4), Evaluate (5) and
+    Create (6); positive OCS means increased cognitive demand and negative OCS means decreased demand. Higher TZA
+    means better target adherence: Lower requires levels 1 or 2, Higher requires levels 5 or 6, and a TZA of 0.792
+    means 79.2% of rewrites reached the requested zone.'
+  annotation_process: Original and rewritten tasks are classified automatically using the Bloom judge prompt. The
+    judge's labels are used primarily to compare relative movement across matched intervention conditions.
+  results: Qwen3-Next-80B-A3B-Instruct achieved the higher overall TZA in both directions, with 79.2% for Higher
+    and 29.2% for Lower. Qwen3-Coder-Next scored 63.4% and 25.1%, respectively.
+  limitations: The authors limit their conclusions to two matched models, English-language and Python-centric tasks,
+    task-level Bloom judgments rather than learner outcomes, zero-shot prompts, possible judge distribution shift
+    on rewrites, and non-causal representation diagnostics.
+  sources:
+  - https://arxiv.org/abs/2607.08009
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e735f2d40b]
   extracted: 2026-12-23

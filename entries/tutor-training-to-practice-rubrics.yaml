@@ -42,6 +42,45 @@ facets:
   modality:
   - text
   size: 6 tutor moves; 2,063 transcript lines and 405 tutor-lesson pairs analysed
+card:
+  task: Grade a human tutor's scenario response or identify opportunities for a target tutoring move in a session
+    transcript and score how effectively the tutor used it.
+  items_built: Learning scientists and tutor trainers co-designed six lessons around authentic tutoring scenarios
+    and expert-validated scoring rubrics. Responses and session transcripts came from 86 paid undergraduate tutors
+    teaching middle-school mathematics remotely, yielding 405 matched transcript-lesson pairs for analysis.
+  example: '"What would you say or how would you respond..."'
+  scoring: Model-assigned scores are compared with reconciled human reference scores using Cohen's kappa, reported
+    separately by tutoring move and by predict/explain question type or transcript opportunity/execution stage.
+  judge: The reference scores come from two expert coders for lesson responses and two experienced researchers for
+    transcripts.
+  scale: Transcript opportunities and execution quality use binary 0/1 labels; agreement with human reference scores
+    is measured by Cohen's kappa.
+  validation: For lesson responses, human-model kappa ranged from 0.41 to 1.00, while human-human kappa ranged from
+    0.57 to 1.00. For transcripts, both human-model and human-human kappa ranged from 0.00 to 1.00.
+  score_meaning: An opportunity label of 1 means the move was applicable, and an execution label of 1 means the
+    tutor used it effectively; 0 means no opportunity or ineffective execution, respectively. For reacting to errors,
+    asking the student to explain or reconsider earns 1, while giving the answer or directly pointing out the error
+    earns 0; higher kappa means closer agreement with human judgments.
+  annotation_process: Two expert coders each graded 40 responses per lesson, split into 20 predict and 20 explain
+    responses, then reconciled disagreements to establish reference scores. Two experienced researchers annotated
+    10 transcripts covering 2,063 dialogue lines for opportunities and execution across all six moves, reconciling
+    all disagreements before comparison with model scores.
+  results: Gemini-2.5-pro achieved perfect agreement with human reference scores on both predict and explain responses
+    for affirming a correct attempt. Transcript agreement varied by move, reaching kappa 1.00 for identifying opportunities
+    to react to errors and 0.80 for evaluating prompts for student explanations.
+  limitations: The authors identify small, imbalanced transcript validation samples, ceiling effects in lesson scores,
+    and over-scaffolded scenarios that assessed how to execute moves rather than when to use them.
+  sources:
+  - https://arxiv.org/abs/2606.18617
+  - https://github.com/CMU-PLUS/tutor_training_to_practice
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_524eec184a

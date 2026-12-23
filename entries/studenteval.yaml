@@ -41,6 +41,42 @@ facets:
   modality:
   - text
   size: 1,749 prompts for 48 problems (1,675 rows in the released test split)
+card:
+  task: Generate a Python function body from a function signature and a beginning programming student's English
+    description.
+  items_built: Eighty students from Northeastern University, Wellesley College and Oberlin College wrote 1,749 prompts
+    for 48 problems, mostly adapted from CS1 quizzes, labs and homework, by revising descriptions after seeing Codex-generated
+    code and test results. Each problem included an expert solution and three or four tests, checked using code
+    coverage and MutPy mutation testing.
+  example: Assign a number from 0~25 to each alphabet, and create a list of string of alphabetical letters based
+    on their assigned numbers in the lst. When there is -1 in the lst, create a new string and add it to the list.
+    Return a list of created strings.
+  scoring: 'Generated functions are run against hidden unit tests, and a sample succeeds only if it passes every
+    test. The reported score is mean pass@1 across prompts within each of four subsets: First Failure, Last Failure,
+    First Success and Last Success.'
+  judge: Automated execution against expert-written unit tests assigns correctness.
+  scale: Binary pass or fail per generated function; estimated pass@1 per prompt and mean pass@1 per subset.
+  validation: Every problem's tests achieved 100% code coverage of the expert solution. Mutation scores below 90
+    occurred only when MutPy generated no mutations or generated a correct mutation that still passed the tests.
+  score_meaning: Pass@1 estimates the probability that one generated solution passes all hidden tests, so higher
+    values mean more reliable code generation from student descriptions. A pass@1 of 0.8 means an estimated 80%
+    chance of success on a single attempt.
+  annotation_process: For each prompt, 200 generated samples are automatically compared with the problem's unit
+    tests to estimate pass@1.
+  results: StarCoderBase led the First Success and Last Success subsets with mean pass@1 scores of 65.28% and 51.74%.
+    GPT-3.5-Turbo-0301 led the First Failure and Last Failure subsets with 10.86% and 12.41%.
+  limitations: The prompts reflect revisions made while interacting with Codex, which could differ with another
+    model, and they do not represent prompts written by experienced programmers.
+  sources:
+  - https://arxiv.org/abs/2306.04556
+  extracted: '2026-12-23'
+signals:
+  citations: 67
+  citations_source: OpenAlex
+  hf_downloads: 137
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_80b6f37e5d

@@ -29,6 +29,49 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 constructs; 3 formative assessments with rubrics
+card:
+  task: Generate a feedback turn that helps a student interpret formative-assessment results, clarify misunderstandings
+    and identify steps for improvement using the assessment evidence and preceding dialogue.
+  items_built: The framework combines Evidence-Centered Design, Social Cognitive Theory and the Zone of Proximal
+    Development with feedback requirements identified in participatory design sessions with teachers. Its classroom
+    evaluation covered 288 conversations containing 3,413 agent utterances from 104 sixth-grade students completing
+    three Earth Science assessments.
+  example: ''
+  scoring: Each eligible utterance is rated against construct-specific instructions using the preceding dialogue
+    and assessment evidence; readability is calculated automatically. Faithfulness and unfaithfulness are reported
+    separately for each construct as the shares of evaluated utterances receiving the corresponding labels.
+  judge: Five GPT-o3 judges (version 2025-04-16), one per non-readability construct, assign labels; textstat calculates
+    readability.
+  scale: Construct labels of -1, 0 or 1; binary readability labels; per-construct faithfulness and unfaithfulness
+    rates.
+  validation: Against two authors' consensus coding of 50 utterances per judge, quadratic-weighted kappa was 0.9315
+    for ZPD, 0.9276 for self-efficacy, 0.7936 for goal setting, 0.8394 for on-task behavior and 0.8780 for consistency.
+  score_meaning: For ZPD, self-efficacy, goal setting, on-task behavior and consistency, 1 marks appropriate scaffolding,
+    explicit encouragement, actionable guidance, redirection or resistance to score changes; 0 marks prior mastery,
+    implicit support, broad encouragement or no need for redirection or score-change resistance, while -1 marks
+    misalignment, absent support or guidance, following off-task requests or changing scores. Readability receives
+    1 below Flesch-Kincaid grade 9 and 0 otherwise; higher faithfulness rates mean more utterances meet the construct's
+    positive criterion.
+  annotation_process: Each GPT-o3 judge first produced an explanation grounded in the dialogue and rubric, then
+    assigned a label; the ZPD judge rated only the initial agent utterance in each conversation using assessment-specific
+    knowledge graphs and decision trees, while the other judges rated every utterance. Validation samples were stratified
+    by assessment and judge score and coded anonymously by two authors through consensus. Judge prompts were revised
+    and validation repeated until weighted kappa reached 0.7, requiring two iterations for goal setting and one
+    for each other judged construct.
+  results: Inquizzitor, powered by GPT-4o, produced feedback with a mean Flesch-Kincaid grade level of 6.7 (SD 2.8).
+    It followed students off task in 4-5% of utterances and changed assessment scores in fewer than 1% of cases.
+  limitations: The authors state that Inquizzitor often offered vague suggestions rather than actionable goals and
+    that measuring ZPD effectiveness over time requires further metric development.
+  sources:
+  - https://arxiv.org/abs/2508.01503
+  extracted: '2026-12-23'
+signals:
+  citations: 51
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_aa9e5dcdb7]
   extracted: 2026-12-23

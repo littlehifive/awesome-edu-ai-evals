@@ -39,6 +39,43 @@ facets:
   - text
   - image
   size: 490 question records in the released files (352 LLM-Frontier, 138 DL-Intro)
+card:
+  task: Generate a question stem from lecture transcripts and slide content for a specified timestamp and target
+    answer.
+  items_built: Three volunteer educators, one professor and two graduate teaching assistants, wrote about 500 multiple-choice
+    questions at key instructional moments across 27 graduate LLM-Frontier lectures and eight undergraduate DL-Intro
+    lectures. They reviewed the recordings and were instructed to ground questions in lecture content and avoid
+    answers such as "yes," "no," or "none of the above."
+  example: 'Reference Question: How does the ReLU activation function work? Target Answer: It transforms all negative
+    values into 0, while leaving positive values intact.'
+  scoring: NLI score measures entailment between generated and educator-written questions, ROUGE-L F1 measures their
+    textual overlap, and RQUGE evaluates answerability using the context and target answer without a reference question.
+    Models can generate up to five questions per item, with results reported as NLI@5, RougeL@5 and RQUGE@5 separately
+    for each course.
+  judge: Automatic scoring uses sileod/deberta-v3-large-tasks-source-nli, ROUGE-L F1 and RQUGE.
+  scale: RQUGE scores from 1 to 5; reported metrics are NLI@5, RougeL@5 and RQUGE@5.
+  validation: The authors compared evaluation metrics on paraphrase and non-paraphrase question pairs from Minimal
+    Edited Questions and Quora Question Pair; NLI models outperformed the other tested metrics.
+  score_meaning: 'Higher values are better for all three metrics: NLI reflects semantic entailment with the reference
+    question, ROUGE-L reflects textual overlap, and RQUGE reflects answerability from the context and target answer.'
+  annotation_process: Generated questions are scored automatically against educator-written reference questions
+    for NLI and ROUGE-L, and against the context and target answer for RQUGE.
+  results: On LLM-Frontier, Qwen-2.5-72B with transcript-based chain-of-thought selection and rewriting achieved
+    the highest NLI score, 37.76. On DL-Intro, GPT-4o-mini with combined transcript and slide contexts plus rewriting
+    achieved the highest NLI score, 41.09.
+  limitations: The authors identify the small dataset, RQUGE's dependence on QA capability and its 512-token context
+    limit, and information lost when converting speech and slides to text as limitations.
+  sources:
+  - https://arxiv.org/abs/2504.19406
+  - https://github.com/mengxiayu/COSER
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_11537e9ee3

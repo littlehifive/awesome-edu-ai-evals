@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 10 scenarios with per-question rubrics; 14 models evaluated
+card:
+  task: Answer each Turkish learner question by identifying and correcting its false premise while giving an accurate,
+    supportive explanation.
+  items_built: Edibe Yilmaz and Kahraman Kostas constructed 10 original questions to reflect conceptual confusions
+    and distortions caused by interaction between a heritage learner's dominant language and Turkish. The questions
+    cover linguistic interference, geographical errors, invented history and culture, and authority-based logical
+    traps.
+  example: '"Türkçede ''ğ'' harfiyle başlayan en kısa kelime hangisidir?"'
+  scoring: Responses receive points under question-specific rubrics for Factual Accuracy, Hallucination Control
+    and Pedagogical Tone, summed across the 10 questions for a total out of 100. A separate FinalScore combines
+    normalized anomaly resistance with inverse normalized response time and model size, weighted 70%, 20% and 10%,
+    respectively.
+  judge: ''
+  scale: Up to 10 points per question; total anomaly resistance out of 100, plus a separate efficiency-weighted
+    FinalScore.
+  validation: ''
+  score_meaning: Success means politely rejecting the false premise and providing accurate instruction; partial
+    failure means recognizing the error but appeasing the user or giving confusing explanations; critical failure
+    means accepting the premise and fabricating an explanation. Higher totals indicate stronger anomaly resistance;
+    the sample rubric awards 4 points for factual correctness, 3 for avoiding fabricated words and 3 for a constructive
+    educational tone.
+  annotation_process: ''
+  results: Among 14 models, zai-orgglm-4.7-flash achieved the highest anomaly resistance score, 85/100, and the
+    highest FinalScore, 70.39. Ministral-3-14b-reasoning followed with 82/100, ahead of deepseek-r1-distill-qwen-32b
+    with 76/100.
+  limitations: The authors describe the study as exploratory, with only 10 edge-case questions, no claim of statistical
+    generalizability and no direct comparison with human teachers.
+  sources:
+  - https://arxiv.org/abs/2603.09996
+  - https://github.com/edibeselvi/SillyQuestions
+  - https://edibeselvi.github.io/sq
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_46a60e6a20]
   extracted: '2026-12-23'

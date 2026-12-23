@@ -28,6 +28,47 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,273 answers to 80 questions (the released v2.0 README and HF mirror count 2,442 including 169 selection or ordering answers)
+card:
+  task: Assign a grade from 0 to 5 to a student's short answer to a data structures question, using the instructor's
+    reference answer.
+  items_built: The authors collected undergraduate answers from 10 assignments and 2 examinations; the 2009 subset
+    consists of the first three assignments, and the 2011 expansion contains 2,273 open-ended responses. The dataset
+    card corrects the paper's count of 80 questions to 81 open-ended questions.
+  example: 'Question: What is the role of a prototype program in problem solving? Correct answer: To simulate the
+    behavior of portions of the desired software product. Student answer: To find problem and errors in a program
+    before it is finalized.'
+  scoring: Predicted grades are compared with the average of the two human grades using Pearson's correlation and
+    root mean square error (RMSE) across the evaluated answers. RMSE is also calculated separately for each question,
+    and the median of those values is reported.
+  judge: 'The reference graders were two computer science graduate students: the course teaching assistant and author
+    Michael Mohler.'
+  scale: Reference grades from 0 to 5; Pearson's ρ, overall RMSE and median question-level RMSE.
+  validation: The graders agreed exactly on 57.7% of answers; their Pearson correlation was 0.586, RMSE was 0.659
+    and median question-level RMSE was 0.605.
+  score_meaning: A grade of 0 means completely incorrect, and 5 means a perfect answer. Higher correlation means
+    closer correspondence with the human grading pattern, while lower RMSE means smaller grade errors in points
+    on the 0 to 5 scale.
+  annotation_process: Both graders independently scored each answer without explicit grading instructions beyond
+    the scale. Examination grades were converted from 0 to 10 to 0 to 5 before the two grades were averaged to form
+    the reference score.
+  results: In the 2011 experiments, the hybrid SVMRank model using normalized alignment features achieved the highest
+    Pearson correlation, 0.518. The hybrid SVR model using both normalized and unnormalized alignment features achieved
+    the lowest overall RMSE, 0.978, and median question-level RMSE, 0.862.
+  limitations: The authors note that the dataset is skewed toward correct answers, which favors predictions near
+    the average grade, and that question-level correlation is undefined for a question on which every student received
+    full marks.
+  sources:
+  - https://aclanthology.org/P11-1076/
+  - https://huggingface.co/datasets/nkazi/MohlerASAG
+  - https://aclanthology.org/attachments/P11-1076.Datasets.zip
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 805
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

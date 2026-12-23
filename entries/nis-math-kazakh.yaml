@@ -28,6 +28,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 100 problems
+card:
+  task: Choose the correct answer from four options for each math word problem written in Kazakh.
+  items_built: The authors parsed 100 sixth-grade-level problems from PDF entrance tests for admission to Nazarbayev
+    Intellectual Schools and checked them by hand. They retained only text-only questions.
+  example: ''
+  scoring: Answers extracted from model responses are compared with the answer key, and accuracy is calculated as
+    the share of the 100 questions answered correctly.
+  judge: Automatic comparison with the answer key assigns the scores.
+  scale: Each answer is correct or incorrect; the final metric is accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more answers match the key; random guessing among the four options gives
+    an expected accuracy of 0.25.
+  annotation_process: Processing scripts extract the selected answers from model responses for automatic comparison
+    with the answer key.
+  results: ''
+  limitations: 'The authors identified an incorrect answer key for item #44, one of three questions that all tested
+    models answered incorrectly.'
+  sources:
+  - https://aclanthology.org/2024.sigturk-1.8/
+  - https://github.com/akylbekmaxutov/LLM-eval-using-Kazakh
+  extracted: '2026-12-23'
+signals:
+  citations: 34
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 6
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5f425cb9dc]
   extracted: 2026-12-23

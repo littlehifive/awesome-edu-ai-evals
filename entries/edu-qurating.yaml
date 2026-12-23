@@ -28,6 +28,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 20 criteria in three rubric families
+card:
+  task: Assign criterion-specific scores to an educational text so that score differences predict which text in
+    a pair better meets each rubric criterion.
+  items_built: The framework applies to educational web text and generated educational responses, using document
+    pairs sampled from FineWeb-Edu-Fortified to develop its scorers. The core scorer comparison used 200,000 training
+    pairs with 512-token excerpts; foundational-literacy samples were first filtered for educational quality and
+    audience relevance.
+  example: ''
+  scoring: Each scorer evaluates the two texts independently, and the sign of their score difference determines
+    the predicted winner for each criterion. Predictions are compared with held-out GPT-4.1-mini preferences to
+    calculate accuracy per criterion and an unweighted mean across the six core criteria.
+  judge: GPT-4.1-mini supplies the reference pairwise preferences.
+  scale: Single-text numerical scores per criterion; pairwise accuracy and its unweighted mean across six core criteria.
+  validation: Evaluation used 50,000 held-out pairs per core criterion, with two-sided 95% Wilson confidence intervals
+    for accuracy. On external educational materials, education-level metadata correlated 0.62 with Overall Education
+    Level scores and 0.64 with Primary-level Suitability scores; combining all six core scores predicted that metadata
+    with cross-validated R² of 0.449.
+  score_meaning: A higher score indicates stronger satisfaction of the relevant criterion, while education-level
+    and audience-suitability dimensions describe the intended learners rather than universally better quality. Pairwise
+    accuracy is the share of comparisons in which the scorer selects the same winner as the reference judge.
+  annotation_process: For each criterion, the judge receives two excerpts and a detailed rubric and produces a soft
+    pairwise preference label. Except when judging level or audience, it is instructed not to base its choice on
+    text length, presentation order or language.
+  results: Gemma-3-4B-PT achieved the best mean pairwise accuracy, 0.917, compared with 0.895 for Sheared-LLaMA-1.3B.
+    Both exceeded 0.86 on every core criterion.
+  limitations: The scorers inherit gaps in the source corpus's languages, curricula and genres, while the downstream
+    evidence is limited by single-run pre-training comparisons, a small GRPO evaluation and no explicit test of
+    generalization beyond the teacher-facing literacy framework.
+  sources:
+  - https://arxiv.org/abs/2609.09425
+  - https://github.com/AI-for-Education/edu-qurating
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_a224bd4394]
   extracted: 2026-12-23

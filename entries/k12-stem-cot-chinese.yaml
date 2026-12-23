@@ -26,6 +26,32 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: "10,025 questions (9,023 train, 501 validation, 501 test; 4,006 math, 3,005 physics, 3,014 chemistry)"
+card:
+  task: Solve a Chinese school-exam question in mathematics, physics or chemistry, using the accompanying diagram
+    when present.
+  items_built: The 10,025 items were selected from a collection of more than 1.54 million problems drawn from real
+    Chinese school exams. Their human-written solutions average 11.2 steps per problem.
+  example: 固定不动的救援车将陷入沙滩中的小轿车沿水平直线方向拉出。若小轿车受到的重力为12000N...
+  scoring: ''
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: The sample covers 0.65% of the full collection, includes only part of its knowledge-point coverage,
+    and is a static snapshot without filtering or full-text search.
+  sources:
+  - https://huggingface.co/datasets/lfaviate/China-K12-STEM-10K-CoT-Reasoning
+  - https://huggingface.co/datasets/a13905873166/China-K12-STEM-10K-CoT-Reasoning
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 1839
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3b0c604ce5, r_9eaefc07fe]
   extracted: 2026-12-23

@@ -42,6 +42,39 @@ facets:
   modality:
   - text
   size: 25 criteria; 5 prompts, 50 rated lesson plans
+card:
+  task: Write a foreign-language lesson plan that meets the teaching context, objectives and requirements specified
+    in a prompt.
+  items_built: The framework uses lesson-planning criteria given to pre-service foreign-language teachers at the
+    University of North Carolina at Charlotte. The authors designed five increasingly specific prompts and entered
+    each into 10 separate ChatGPT 4.0 chats, producing 50 lesson plans.
+  example: ''
+  scoring: Each lesson plan is checked for the presence or absence of each criterion, and the points are summed.
+    Mean totals are calculated across the 10 plans generated for each prompt.
+  judge: The study authors scored the lesson plans.
+  scale: Each criterion receives 0 or 1; each plan receives a total out of 25, with mean totals reported by prompt.
+  validation: ''
+  score_meaning: A criterion receives 1 when present and 0 when absent, so higher totals indicate that more required
+    components appear in the plan. A score of 25 means all checklist criteria are present.
+  annotation_process: The authors saved each generated plan as a text file labeled by prompt and iteration. They
+    scored the plans against the components specified in the fifth, most detailed prompt, recording the labels in
+    a binary matrix.
+  results: ChatGPT 4.0 achieved its highest mean score, 21.6 out of 25, with the fifth prompt, which included the
+    scoring checklist; individual plans in that group scored between 20 and 25. Cultural connections appeared in
+    only five of the 50 plans.
+  limitations: The study used only zero-shot prompting and excluded follow-up dialogue because it would introduce
+    additional variability.
+  sources:
+  - https://arxiv.org/abs/2407.09974
+  - https://zenodo.org/records/11060097
+  extracted: '2026-12-23'
+signals:
+  citations: 84
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b4c9556278

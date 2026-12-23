@@ -24,6 +24,44 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 500 requirements (132 easy, 246 medium, 122 hard)
+card:
+  task: Generate executable Manim code for an educational animation that meets a natural-language teaching requirement.
+  items_built: Domain experts independently wrote 500 requirements covering school and university subjects, task
+    types, and complexity levels. The evaluation set is separate from ManimLayout-1K and was not derived from its
+    source materials.
+  example: ''
+  scoring: Rendering success is measured before and after repair; Claude Opus 4.6 rates instructional quality, computer-vision
+    metrics assess rendered visual quality, and token consumption and elapsed time measure efficiency. Each requirement
+    is executed five times per method, with at most one repair round, and results are reported as means across runs.
+  judge: Claude Opus 4.6 judges instructional quality, while rendering checks and computer-vision metrics assess
+    execution and visual quality.
+  scale: First-attempt and final rendering success rates; separate instructional, visual, token-use and time metrics;
+    human ratings from 0 to 100.
+  validation: Human ratings on 60 tasks were directionally consistent with the automated results, especially for
+    spatial quality. Human-rated overlap and layout quality favored OmniManim over Code2Video by 32.1 and 21.4 points,
+    respectively, with both p-values below 0.00001.
+  score_meaning: Higher instructional and visual scores indicate more accurate content, clearer teaching, greater
+    engagement, less overlap, better spatial organization, smoother transitions, and more stable appearance across
+    frames. Higher rendering success is better, while lower token use and elapsed time indicate greater efficiency.
+  annotation_process: For the human evaluation, 20 undergraduates from four universities and nine academic disciplines
+    each rated 12 tasks from a stratified 60-task subset. Four raters independently scored each task-method output
+    on seven dimensions; ratings were aggregated at task level, and the overall score was the mean of the seven
+    dimensions.
+  results: OmniManim with GPT-5.4 achieved the highest rendering success, at 0.907 on the first attempt and 0.986
+    after repair, while OmniManim with Gemini 3.1 Pro Preview led layout quality at 0.942. Human overall ratings
+    averaged 81.0 for OmniManim, 76.0 for GPT-5.4, and 68.4 for Code2Video.
+  limitations: The authors identify limitations involving Manim-style layouts, short-horizon keyframes, richer typography,
+    camera motion, and long-range narrative planning, and recommend human review of final content.
+  sources:
+  - https://arxiv.org/abs/2605.15585
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_34597ef8db]
   extracted: 2026-12-23

@@ -36,6 +36,33 @@ facets:
   modality:
   - text
   size: 4 dimensions, 5-point scale; 450 artifacts rated in the study
+card:
+  task: Generate an assessment task for a specified academic domain and level of the Revised Bloom's Taxonomy.
+  items_built: Claude 3.5 Sonnet, GPT-4o and Gemini 1.5 Pro generated 450 assessment artifacts under fixed decoding
+    parameters, with 50 per model and domain combination across STEM, Social Sciences and Humanities and coverage
+    of six Bloom levels.
+  example: ''
+  scoring: Experts rated each artifact on cognitive alignment, domain and factual accuracy, rubric coherence, and
+    pedagogical suitability.
+  judge: Three expert raters assigned the scores.
+  scale: Five-point ratings on four dimensions.
+  validation: Inter-rater agreement was Krippendorff's alpha = .53-.60.
+  score_meaning: Higher ratings indicate better pedagogical quality on the rated dimension.
+  annotation_process: The experts rated the generated artifacts blind.
+  results: Claude 3.5 Sonnet scored highest on all four dimensions and significantly above GPT-4o on accuracy, rubric
+    coherence and pedagogical suitability. Gemini 1.5 Pro scored lowest on all four dimensions.
+  limitations: The authors identify moderate inter-rater agreement, the absence of a human-authored baseline and
+    the use of 2024-generation model versions as limitations.
+  sources:
+  - https://doi.org/10.35877/soshum5577
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b1ef817d53

@@ -28,6 +28,35 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 9,693 problems (8,579 text-only, 1,114 diagram-based)
+card:
+  task: Answer a Bangla geometry problem in multiple-choice, open-answer or true/false format, using a diagram when
+    one is included.
+  items_built: The benchmark combines 3,596 problems from textbooks and guidebooks with 6,097 problems created through
+    format conversion, with distractors written by Claude Opus 5.5.
+  example: ''
+  scoring: Model answers are scored using exact-match accuracy.
+  judge: Answers receive exact-match scores, while 18 Bangla-fluent undergraduates rated responses for the human
+    error analysis.
+  scale: Exact-match accuracy.
+  validation: ''
+  score_meaning: ''
+  annotation_process: The reported evaluations use 100 problems per text task and 87 diagram problems. For the human
+    error analysis, 18 Bangla-fluent undergraduates rated 144 responses on visual perception, knowledge, reasoning
+    and language.
+  results: No model dominated across all tasks; Gemma-3 performed well on text-based tasks and received the highest
+    overall human evaluation score. English chain-of-thought prompting outperformed Bangla chain-of-thought prompting
+    for most models.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2612.24448
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4128258cfe]
   extracted: 2026-12-23

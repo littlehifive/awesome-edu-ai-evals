@@ -29,6 +29,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: 226 question-response pairs from 31 teachers, over a bank of 59 problems
+card:
+  task: Assign a Van Hiele reasoning level from 1 to 5 to a pre-service mathematics teacher's written response to
+    a geometry question.
+  items_built: The researchers adapted Usiskin's multiple-choice geometry test into 59 open-ended problems covering
+    quadrilaterals, angle relationships, triangle congruence and similarity. Teachers completed randomly assigned
+    problems through a web platform, and the researchers excluded multiple-choice answers and empty submissions.
+  example: '"List at least two properties that are shared by all squares but not shared by all rhombus, justify
+    your choices".'
+  scoring: Predicted levels are compared automatically with expert-assigned reference levels using macro F1, weighted
+    F1, mean absolute error and quadratic weighted kappa. Results are averaged across five cross-validation test
+    folds that preserve the level distribution, with 15% of each training set reserved for validation.
+  judge: Automatic comparison with reference levels assigned by two mathematics education experts determines model
+    performance.
+  scale: Five ordered labels, 1-5; five-fold mean macro F1, weighted F1, MAE and QWK.
+  validation: The two experts' independent initial level labels achieved Cohen's kappa of 0.84.
+  score_meaning: Levels represent visualization (1), analysis of shape properties (2), informal deduction about
+    relationships (3), formal deduction (4), and reasoning about axiomatic systems (5). Higher F1 and QWK and lower
+    MAE indicate better classification; macro F1 weights levels equally, weighted F1 follows their frequency, MAE
+    measures average distance in levels, and QWK measures chance-adjusted agreement from −1 to 1.
+  annotation_process: Two mathematics education experts independently labeled every response without seeing each
+    other's level labels. They then collaboratively identified the demonstrated skills from the skills dictionary.
+  results: Skills-aware Gemma-3-4B achieved the highest macro F1, 0.725. Skills-aware Gemini 2.0 Flash with retrieval
+    achieved the highest weighted F1, 0.736, the highest QWK, 0.721, and the lowest MAE, 0.376.
+  limitations: The authors identify the small dataset, sparse representation of higher levels, uncertain generalization
+    beyond the fixed 59 questions, and consensus-based skill labels without independent inter-rater reliability
+    as limitations.
+  sources:
+  - https://arxiv.org/abs/2604.13666
+  - https://github.com/zivfenig/Van-Hiele-Level-Classification
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_adcc150b7a]
   extracted: 2026-12-23

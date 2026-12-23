@@ -24,6 +24,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4 codes plus uncodable; applied to 500 feedback messages
+card:
+  task: Assign each AI writing feedback message the highest ICAP level of cognitive activity that its forward-looking
+    request asks the student to perform.
+  items_built: The rubric was adapted from ICAP and refined through pilot coding by two LLM-simulated coders taking
+    conservative and constructivist readings. For testing, claude-haiku-4-5 generated one Two Stars and a Wish message
+    for each of 500 PERSUADE 2.0 essays sampled by grade and task type after excluding essays without grade information
+    or with fewer than 50 words.
+  example: '"…adding specific examples or evidence to support your claims. For instance, … can you give a specific
+    example of how a student might be distracted…?"'
+  scoring: Model labels were compared separately with each human coder's labels using Cohen's kappa, and agreement
+    among the three models was summarized with unanimity rates, pairwise Cohen's kappa and Fleiss' kappa. Human
+    disagreements were not adjudicated, so these measures describe coding consistency rather than accuracy against
+    a reference label.
+  judge: Two human coders provided separate comparison labels.
+  scale: 'One label per message: Passive, Active, Constructive, Interactive or Uncodable; aggregate agreement as
+    kappa and percentage agreement.'
+  validation: The human coders agreed on 73 of 100 messages, with Cohen's kappa of 0.479 and a 95% bootstrap confidence
+    interval of 0.331-0.630. Of their 27 disagreements, 25 concerned the Active-Constructive boundary.
+  score_meaning: Passive means no activity is requested; Active requests an executable change without new understanding;
+    Constructive requests output beyond given information; Interactive requires dialogue with another person; Uncodable
+    covers empty, non-English or system-generated text. The highest requested level wins, but it describes requested
+    activity rather than demonstrated engagement or learning; higher kappa indicates more consistent labeling.
+  annotation_process: Two coders independently labeled a stratified subsample of 100 messages, seeing grade level,
+    task type, prompt name and feedback but no essays, source texts or model labels; they also recorded confidence
+    from 1 to 3 and optional notes. Disagreements were retained without adjudication. Claude-haiku-4-5, claude-sonnet-5
+    and claude-opus-5 each labeled all 500 messages once using the full rubric, with length-truncated outputs rerun
+    at a larger response limit.
+  results: Claude-sonnet-5 and claude-opus-5 had the highest reported pairwise model agreement, with Cohen's kappa
+    of 0.888. Across all three models, unanimity was 80.4% and Fleiss' kappa was 0.742.
+  limitations: The study used one feedback generator, prompt, format and writing genre, with only two human coders
+    on 100 items, no adjudicated reference labels, no essays or sources visible to coders, and three same-vendor
+    models run once per item.
+  sources:
+  - https://arxiv.org/abs/2612.23360
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_92de9d7725]
   extracted: 2026-12-23

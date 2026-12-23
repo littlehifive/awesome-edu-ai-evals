@@ -29,6 +29,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 3,575 questions (1,819 multiple-choice, 1,756 open-ended)
+card:
+  task: Answer a European Portuguese high school exam question by selecting one of four options or writing an open-ended
+    response.
+  items_built: The questions and answers were extracted from IAVE national exams written and curated by educators
+    for correctness and alignment with Portugal's national curriculum. The subjects are Mathematics, Portuguese,
+    History, Geography, Biology/Geology and Philosophy.
+  example: ''
+  scoring: Multiple-choice predictions are compared with the official answer key to calculate overall and per-subject
+    accuracy. Open-ended responses are graded against official correction rubrics, with Gemini 2.5 Pro used in the
+    AMALIA evaluation of 336 Portuguese-subject questions.
+  judge: Three native European Portuguese speakers, two linguists and one biologist, graded open answers; Gemini
+    2.5 Pro was tested as an alternative.
+  scale: Multiple-choice accuracy; official rubric scores for open-ended answers.
+  validation: ''
+  score_meaning: Higher multiple-choice accuracy means a larger share of questions answered correctly. Open-ended
+    rubrics assess both expected content and the quality of the written response.
+  annotation_process: Multiple-choice outputs are checked automatically against the answer key, using either the
+    generated answer or a choice selected through next-token likelihood.
+  results: ''
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2603.26511
+  - https://huggingface.co/datasets/amalia-llm/pt_exams
+  - https://huggingface.co/datasets/tariktuna/pt-exams-math-open
+  - https://github.com/AMALIA-LLM/pheb
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: 437
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_99903112b8, r_8c7a8e75aa, r_51df07e60c]
   extracted: 2026-12-23

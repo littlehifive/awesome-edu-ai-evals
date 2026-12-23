@@ -47,6 +47,47 @@ facets:
   - text
   - image
   size: 240 theorems (80 easy, 80 medium, 80 hard)
+card:
+  task: Generate a video longer than one minute explaining a supplied theorem and short contextual description through
+    animations, structured derivations and voiceover narration, including step-by-step proofs and real-world applications.
+  items_built: 'Max Ku and Thomas Chong curated 240 theorem names and contextual descriptions from OpenStax and
+    LibreTexts across 68 subfields of Mathematics, Physics, Chemistry and Computer Science. Each subject has 20
+    items at each of three levels: high school, undergraduate and graduate.'
+  example: ''
+  scoring: Transcript text, selected video frames and video segments are evaluated on five dimensions, and each
+    video's overall score is their geometric mean. Quality results cover successfully generated videos, while the
+    percentage of complete videos generated is reported separately.
+  judge: GPT-4o grades Accuracy and Depth, Logical Flow, Visual Relevance and Element Layout; Gemini 2.0-Flash grades
+    Visual Consistency.
+  scale: Overall video scores range from 0 to 1; generation success is reported as a percentage.
+  validation: On 40 videos, metric-human Spearman correlations were 0.14 for Accuracy and Depth, 0.72 for Visual
+    Relevance, 0.16 for Logical Flow, 0.42 for Element Layout and 0.17 for Visual Consistency. Krippendorff's alpha
+    for three human raters was 0.45, 0.36, 0.56, 0.31 and 0.36, respectively.
+  score_meaning: Higher quality scores indicate more accurate and thorough explanations, relevant visuals, coherent
+    progression, clear positioning and sizing of elements, and smooth, stylistically consistent animation. Generation
+    is marked unsuccessful if code errors remain after five attempts.
+  annotation_process: Automatic graders use temperature 0, with SRT transcripts for text evaluation, image-processing-selected
+    key frames for frame evaluation and chunked video segments for motion evaluation. For validation, 12 experienced
+    STEM student annotators rated 40 sampled videos, 10 per discipline, on the same five dimensions using scores
+    of 0, 0.5 or 1.
+  results: o3-mini (medium) achieved the highest generation success rate, 93.8%, with an overall quality score of
+    0.77; Claude 3.5-Sonnet v1 had the highest quality score on successful videos, 0.79, but completed only 2.1%
+    of items. Ten human-made theorem explanation videos from YouTube scored 0.77 overall.
+  limitations: The authors identify inconsistent visual element layout in long videos and increased token use, computational
+    cost and inference time with retrieval-augmented generation as limitations.
+  sources:
+  - https://arxiv.org/abs/2502.19400
+  - https://huggingface.co/datasets/TIGER-Lab/TheoremExplainBench
+  - https://github.com/TIGER-AI-Lab/TheoremExplainAgent
+  - https://tiger-ai-lab.github.io/TheoremExplainAgent/
+  extracted: '2026-12-23'
+signals:
+  citations: 62
+  citations_source: OpenAlex
+  hf_downloads: 169
+  github_stars: 1531
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8d69b6bc2c

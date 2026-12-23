@@ -30,6 +30,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,023 texts with questions (public release); the paper reports 8,000 training and 260 evaluation texts
+card:
+  task: Generate Turkish multiple-choice or short-answer questions and their answers from a given educational passage.
+  items_built: The authors scraped secondary-school content from bikifi.com and basarisiralamalari.com, removed
+    emojis, links and overly short fragments, and used GPT-4-Turbo to generate multiple-choice questions; short-answer
+    versions retain the correct answers and discard distractors. The release contains 4,023 texts, while the paper
+    describes 8,000 training texts and 260 evaluation texts.
+  example: ''
+  scoring: ROUGE-1, ROUGE-2 and ROUGE-L compare generated questions with the GPT-4-Turbo reference questions, with
+    results reported separately for multiple-choice and short-answer generation. Human evaluators also assign questions
+    one of five quality ratings, reported as rating distributions.
+  judge: Automatic ROUGE comparison and native Turkish speakers with expertise in Turkish linguistic subtleties
+    assign the scores.
+  scale: ROUGE-1, ROUGE-2 and ROUGE-L scores; five human-rating categories from RATING-A to RATING-E, summarized
+    as percentages.
+  validation: ''
+  score_meaning: RATING-A means factually accurate and focused on significant source concepts; B allows minor grammatical
+    or concept-selection issues; C means loosely related; D means factually inaccurate or minimally relevant; E
+    means wrong, misleading or unrelated. Higher ROUGE scores indicate greater textual overlap with the reference
+    questions, while a larger share of A ratings indicates better human-assessed quality.
+  annotation_process: Turkish language specialists were recruited to rate a representative sample of GPT-4-Turbo
+    questions for dataset quality. The same five-category rubric and evaluation conditions were used to assess model-generated
+    questions before and after fine-tuning.
+  results: Fine-tuned GPT-3.5-Turbo led multiple-choice generation with ROUGE-1/2/L scores of 36.64/20.36/28.82.
+    For short-answer generation, fine-tuned Llama-2-7b-chat led ROUGE-1 and ROUGE-2 at 54.37 and 47.33, while fine-tuned
+    Llama-2-13b-chat led ROUGE-L at 49.54.
+  limitations: The authors state that ROUGE can undervalue relevant questions that differ from the references and
+    does not account for syntactic or grammatical errors.
+  sources:
+  - https://arxiv.org/abs/2406.03397
+  - https://huggingface.co/datasets/Kamyar-zeinalipour/Turkish-Quiz-Instruct
+  - https://github.com/KamyarZeinalipour/Turkish_Quiz_Generator
+  extracted: '2026-12-23'
+signals:
+  citations: 19
+  citations_source: OpenAlex
+  hf_downloads: 91
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_398f2370c8]
   extracted: '2026-12-23'

@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 20+ evaluators; 1,097 annotated text-complexity rows
+card:
+  task: Rate educational content against the selected evaluator's criteria, using the target grade level or academic
+    standard where required.
+  items_built: For informational text complexity, Learning Commons filtered CommonLit's CLEAR Corpus to approximately
+    grades 3-4 using Flesch-Kincaid Grade Level and commissioned annotations against Student Achievement Partners'
+    rubric. A separate literary dataset contains expert annotations of about 500 passages from Cricket Media's Spider
+    and Cricket magazines.
+  example: ''
+  scoring: Text-complexity predictions are checked against expert reference annotations for the corresponding grade
+    and rubric dimension.
+  judge: The text-complexity reference labels come from SAP and Achievement Network literacy experts and qualified
+    ELA educators.
+  scale: Text complexity uses four categories per dimension; writing feedback uses seven binary criteria.
+  validation: ''
+  score_meaning: Text-complexity labels progress from "Slightly complex" through "Moderately complex" and "Very
+    complex" to "Exceedingly complex," relative to the specified grade. Greater complexity means greater reading
+    demands, not better content.
+  annotation_process: Experts established a gold set of about 80 examples per grade covering all four complexity
+    tiers, then used it to qualify ELA educators with at least two years of experience at the corresponding grade
+    level. Annotator scores were calibrated using the Dawid-Skene method, and annotators received LLM-generated
+    assumptions about students' background knowledge.
+  results: ''
+  limitations: Item-level annotator coverage is limited, Flesch-Kincaid estimates omit qualitative difficulty, and
+    the literary dataset is weighted toward moderately complex passages with no exceedingly complex passages.
+  sources:
+  - https://github.com/learning-commons-org/evaluators
+  - https://docs.learningcommons.org/evaluators/dataset/text-complexity
+  - https://learningcommons.org/evaluators/features/
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 90
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d61589ac30, r_5f3d7c19cc, r_b5ee990b8f]
   extracted: '2026-12-23'

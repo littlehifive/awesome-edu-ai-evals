@@ -53,6 +53,53 @@ facets:
   - voice
   - image
   size: 48 topics; 1,709 videos from 77 entries with LLM-judge scores, 246 crowd comparisons and 48 expert rankings
+card:
+  task: Generate a complete instructional video that teaches the specified course requirement to the learner described
+    in the accompanying persona.
+  items_built: National Taiwan University organisers wrote the course requirements and learner personas for 32 preliminary
+    items and 16 expert-designed final items, anchored to the Advanced Placement curriculum in mathematics, physics,
+    biology and computer science. Some items hold the course requirement fixed while changing the learner persona
+    to test adaptation.
+  example: '"teaching goal: Newton''s Second Law, description: F=ma" paired with "Persona 1: University Physics
+    Major" or "Persona 2: 9th Grader".'
+  scoring: The LLM judge applies a 22-item rubric, producing four dimension scores whose mean is averaged across
+    each system's preliminary videos to select the top ten systems. Crowd preferences select three finalists through
+    Elo ratings starting at 1,500 with K = 32 and 90% bootstrap confidence intervals; the finalists' average expert
+    ranks determine the final standings.
+  judge: Gemini 3 Flash scores videos, 59 Prolific raters compare pairs, and 10 secondary-school teachers, school
+    principals and university professors rank finalists.
+  scale: Four dimension scores from 1 to 5; system mean scores, crowd Elo ratings and final average expert rank.
+  validation: Among the ten shortlisted systems, the LLM judge's ranking had Spearman correlation −0.17 with the
+    crowd ranking, with scores concentrated near the ceiling. The winner's 90% Elo interval overlapped neither that
+    of Team 67 nor Kuro, the judge's two highest-ranked systems.
+  score_meaning: Higher LLM scores indicate greater factual accuracy, clearer instructional sequencing, closer fit
+    to the learner and stronger engagement and multimodal presentation; each dimension starts at 4, receives deductions
+    and small bonuses, and is bounded from 1 to 5, with unrelated or empty videos receiving 1 throughout. Higher
+    Elo indicates stronger crowd preference, while expert rank 1 is best and 3 is worst; these judgments measure
+    perceived teaching quality rather than student learning.
+  annotation_process: Each video passes through three judge calls covering timestamped video analysis, content and
+    pedagogy grading, and simulated learner reactions. Crowd raters read a rubric, watched both videos in full,
+    then voted and wrote a reason, producing 246 comparisons; pair selection first matched similar Elo ratings and
+    then focused on identifying the top three. Each final topic was ranked by three experts, two in the subject
+    and one in pedagogy, who directly ranked the three videos using the four dimensions without assigning numerical
+    scores.
+  results: 'tsunumon won the challenge and was the only competing system to outperform all three organiser baselines
+    in crowd comparisons: a cascaded generation pipeline, NotebookLM and retrieval of human-made videos.'
+  limitations: The benchmark is limited to AP-level STEM and single-shot video generation, uses perceived teaching
+    quality rather than measured learning gains, and draws final expert judgments mainly from experience in Taiwan's
+    education system.
+  sources:
+  - https://arxiv.org/abs/2608.08852
+  - https://huggingface.co/datasets/dlion168/teaching-monster-2026
+  - https://github.com/dlion168/teaching-monster
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 167
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b716420d81

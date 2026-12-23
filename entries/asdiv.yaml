@@ -29,6 +29,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,305 problems
+card:
+  task: Solve an English elementary-school math word problem and return its answer.
+  items_built: The authors collected problems from 28 websites, removing or revising those with highly similar wording
+    to produce 2,305 items. One master's-degree research assistant with a background in automatic math word problem
+    solving reused available source annotations and manually supplied missing problem types, equations, answers
+    and grade levels.
+  example: Seven red apples and two green apples are in the basket. How many apples are in the basket?
+  scoring: Predicted answers are compared with the annotated answers to calculate answer accuracy under five-fold
+    cross-validation, with each problem type split into five nearly equal subsets. GTS results average five repeated
+    experiments.
+  judge: Answers are checked against the annotated answer key.
+  scale: Correct or incorrect per problem; five-fold cross-validation answer accuracy.
+  validation: An automatic check verified consistency between annotated equations and answers, and inconsistent
+    items were re-annotated and checked again. A subsequent check of 480 randomly selected problems, 20 per problem
+    type, found all annotations correct.
+  score_meaning: Accuracy is the proportion of problems answered correctly, so higher values mean more correct solutions;
+    0.37 means 37% of problems were answered correctly.
+  annotation_process: Model answers are compared automatically with the reference answers.
+  results: UnitDep achieved the highest accuracy on the full ASDiv dataset at 0.37, compared with 0.36 for both
+    LCA++ and GTS. On the 1,218-item arithmetic subset, ASDiv-A, UnitDep also led with 0.78 accuracy.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2106.15772
+  - https://huggingface.co/datasets/EleutherAI/asdiv
+  - https://github.com/chaochun/nlu-asdiv-dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 587
+  citations_source: OpenAlex
+  hf_downloads: 20092
+  github_stars: 54
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: "2026-12-23"

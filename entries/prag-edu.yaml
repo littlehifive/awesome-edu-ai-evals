@@ -24,6 +24,34 @@ facets:
   rated_responses: false
   modality: [text]
   size: 250 question-answer pairs
+card:
+  task: Answer an AI-course question at a level of complexity suited to a student's academic profile based on historical
+    module grades.
+  items_built: The benchmark contains 250 expert-validated question-answer pairs linked to specific academic profiles
+    and difficulty-calibrated reference responses.
+  example: ''
+  scoring: Generated answers are evaluated against reference responses using BERTScore F1 and ROUGE-L, alongside
+    expert star ratings.
+  judge: BERTScore F1 and ROUGE-L provide automated scores, and expert raters assign star ratings.
+  scale: BERTScore F1, ROUGE-L and an average expert rating out of 5 stars.
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: Across an evaluation of seven open-source LLMs, PRAG-EDU achieved BERTScore F1 of 0.555 versus 0.451
+    for non-personalized baselines, a reported 23.7% improvement, and 18.3% higher ROUGE-L. Its average expert rating
+    was 4.09/5 stars, ahead of Qwen3:1.7B at 3.94.
+  limitations: The authors identify a trade-off between factual alignment and generative fluency, with PRAG-EDU
+    leading in accuracy while Smollm2:1.7B excels in expressiveness.
+  sources:
+  - https://doi.org/10.1002/cae.70153
+  extracted: '2026-12-23'
+signals:
+  citations: 10
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_43fcf0e1fd]
   extracted: '2026-12-23'

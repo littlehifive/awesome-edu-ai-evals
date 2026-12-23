@@ -43,6 +43,50 @@ facets:
   modality:
   - text
   size: 5,078 QA pairs over 63 syllabi (3,018 train, 957 validation, 1,103 test)
+card:
+  task: Answer an open-ended question about course logistics using a course syllabus, indicating when the syllabus
+    provides insufficient information.
+  items_built: AMT and Prolific crowdworkers simulated classroom questions and answers, writing two pairs for each
+    of seven question types per assignment and providing supporting syllabus spans or reasoning steps where applicable.
+    AMT workers passed a screening task, Prolific workers had random samples manually checked, and heuristic checks
+    removed unsuitable questions.
+  example: '"I have not yet taken Advanced Biology, can I still take this course?"'
+  scoring: Fact-QA breaks a predicted answer into atomic facts and uses the annotator-written answer to check the
+    proportion supported, then reverses the comparison to measure recall and combines them as F1. ROUGE-L F1 and
+    BERTScore F1 measure textual similarity to the reference answer; reported scores are averaged across evaluated
+    questions.
+  judge: GPT-4 assigns Fact-QA judgments, while ROUGE-L and BERTScore automatically compare predicted and reference
+    answers.
+  scale: Fact-QA precision, recall and F1, plus ROUGE-L F1 and BERTScore F1, averaged across questions.
+  validation: On 5% of the test set, author judgments of factual overlap correlated with Fact-QA precision, recall
+    and F1 at Pearson r = 0.7785, 0.6602 and 0.7735, respectively. A separate inspection of GPT-4 outputs on 5%
+    of the test set classified 78% as correct, 15% as partly flawed and 7% as poor; on 10% of test questions, reference-answer-based
+    and full-syllabus-based scoring correlated at 0.8223 for precision and 0.7369 for recall.
+  score_meaning: Higher Fact-QA precision means fewer predicted facts unsupported by the reference answer, while
+    higher recall means more reference facts are covered; F1 combines these two measures. Higher ROUGE-L and BERTScore
+    values indicate greater textual similarity, which can remain high even when an answer contains critical factual
+    errors.
+  annotation_process: Crowdworkers completed a tutorial with 14 author-written examples and wrote answers in their
+    own words; adversarial questions received the reference answer "No/insufficient information." An independent
+    expert with college teaching experience answered approximately 20% of randomly sampled test questions to establish
+    a human comparison. An independent expert also checked reference-answer precision and recall on a random 10%
+    of the test set.
+  results: The best-performing approach was LLaMA-2-13B with supervised fine-tuning, retrieval-augmented generation
+    and chain-of-thought prompting, whose Fact-QA precision was reported as 10% below human performance. Expert-to-crowdworker
+    answer agreement yielded Fact-QA precision of 0.707, recall of 0.664, ROUGE-L F1 of 0.419 and BERTScore of 0.684.
+  limitations: The authors identify possible crowdsourcing artifacts, imperfect human recall, incomplete manual
+    quality evaluation and demographic bias risks because annotator demographic information was not collected.
+  sources:
+  - https://arxiv.org/abs/2403.14666
+  - https://github.com/umass-ml4ed/SyllabusQA
+  extracted: '2026-12-23'
+signals:
+  citations: 22
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fba24d5126

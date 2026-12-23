@@ -47,6 +47,39 @@ facets:
   - text
   - image
   size: 141,320 questions (77,857 text-only, 63,463 multimodal); MDK12-mini release of 11,951 rows
+card:
+  task: Answer a K-12 exam question in single-answer or multiple-answer multiple-choice, fill-in-the-blank, true-or-false,
+    or open-ended format, using any accompanying images.
+  items_built: Over 20 researchers and several K-12 educators collected questions from online open-source exam repositories
+    over about two months, using GPT-4o review and human inspection to remove questions with poor images or no specific
+    knowledge points. Domain experts checked GPT-4o's English translations, and images with translated text were
+    checked manually.
+  example: ''
+  scoring: GPT extracts the final answer for comparison with the answer key; exact matches receive full credit,
+    while other responses undergo a finer check using GPT and predefined rules that award credit for correct answer
+    elements. The reported overall accuracy averages scores across grades, difficulty levels and disciplines.
+  judge: Answer-key matching and a GPT interpreter and checker assign scores.
+  scale: Per-question credit from 0 to 1; mean accuracy reported as a percentage.
+  validation: ''
+  score_meaning: A score of 1 means the answer matches the key, while partial credit reflects the proportion of
+    correct elements, such as 0.5 for one correct blank out of two. Higher accuracy means more of the available
+    answer credit was earned.
+  annotation_process: Outputs are automatically parsed and compared with the answer key, with GPT and predefined
+    scoring rules used for responses that do not match exactly.
+  results: Gemini-2.0-flash-thinking-exp led MDK12-Mini with 59.4% overall accuracy, and QVQ-72B led the open-source
+    models with 53.2%. On the dynamically transformed subset, Gemini-2.0-flash-exp scored highest at 47.0%.
+  limitations: Running the full benchmark is computationally intensive.
+  sources:
+  - https://arxiv.org/abs/2504.05782
+  - https://huggingface.co/datasets/IntJudge/MDK12
+  extracted: '2026-12-23'
+signals:
+  citations: 19
+  citations_source: OpenAlex
+  hf_downloads: 201
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b9fe6e3dee

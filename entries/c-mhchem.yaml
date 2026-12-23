@@ -28,6 +28,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 488 questions in the released file (the card says 600)
+card:
+  task: Select the correct answer to each Chinese single-choice chemistry question at middle or high school level.
+  items_built: The ChemLLM authors collected human-written exam questions from across China; the dataset card lists
+    600 entries, while the released C-MHChem.jsonl contains 488 question objects.
+  example: ''
+  scoring: Selected answers are compared with the answer key, and accuracy is calculated as the percentage of questions
+    answered correctly.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; overall percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; a score of 76.4 means 76.4% of answers
+    were correct.
+  annotation_process: Outputs are compared automatically with the answer key.
+  results: ChemLLM achieved the highest reported C-MHChem score of 76.4 in the five-shot evaluation, surpassing
+    GPT-4.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2402.06852
+  - https://huggingface.co/datasets/AI4Chem/C-MHChem-Benchmark-Chinese-Middle-high-school-Chemistry-Test
+  extracted: '2026-12-23'
+signals:
+  citations: 351
+  citations_source: OpenAlex
+  hf_downloads: 1366
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fc411fe72d]
   extracted: '2026-12-23'

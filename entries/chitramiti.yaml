@@ -40,6 +40,47 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 12,874 synthetic problems (1,000 test) and 500 textbook problems
+card:
+  task: Answer each Bengali plane geometry question using its diagram, structured description, or both, depending
+    on the evaluation condition.
+  items_built: ChitraMiti contains 12,874 items filtered from DeepVision-103k, with 11,231 training, 643 validation
+    and 1,000 test items; NCTB-500 contains 500 manually extracted diagram-question pairs retaining the original
+    Bengali questions from Classes 6 to 10 textbooks. Gemini 3.1 Flash Lite translated the synthetic questions and
+    generated 15-attribute Bengali descriptions for both sets, with a stratified 200-item human audit checking descriptions
+    and translations.
+  example: ''
+  scoring: Predicted answers are normalized and compared with reference answers using SymPy, with unmatched predictions
+    passed to an LLM judge for semantic equivalence. Accuracy is the percentage of correct answers, reported separately
+    for each dataset and input condition.
+  judge: SymPy performs symbolic matching, followed by GPT-5.4-nano for semantic judgments, or Gemini 2.5 Flash
+    for GPT-4o-mini outputs.
+  scale: Correct or incorrect per answer; percentage accuracy.
+  validation: ''
+  score_meaning: An answer counts as correct when it matches the reference symbolically or is judged semantically
+    equivalent. Higher accuracy means more questions answered correctly, so 45.2% means 226 of the 500 NCTB questions
+    were answered correctly.
+  annotation_process: Automatic symbolic comparison precedes LLM review of unmatched answers. For the item audit,
+    three bilingual annotators with mathematics education backgrounds were recruited through the authors' academic
+    and research networks and informed of the evaluation criteria. They checked a sample stratified by geometry
+    category and description length, yielding six corrections out of 200 items, with inter-annotator kappa of 0.81
+    for descriptions and 0.78 for translations.
+  results: Gemma-4-26B was the strongest zero-shot model, reaching 45.2% on NCTB-500 with diagrams and descriptions,
+    42.8% with descriptions alone and 35.0% with diagrams alone. It scored 34.0% on ChitraMiti-1k with either descriptions
+    alone or diagrams plus descriptions.
+  limitations: The authors identify possible pretraining exposure to public textbook questions, wider confidence
+    intervals for NCTB-500, reliance on LLM judgments for unmatched answers, diagnostics limited to synthetic items,
+    equivalence conclusions dependent on the chosen margin, indirect measurement of contradiction detection, fine-tuning
+    of only one model, and restriction to Bengali plane geometry.
+  sources:
+  - https://arxiv.org/abs/2609.12509
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 1413
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1c9c21cd5d]
   extracted: '2026-12-23'

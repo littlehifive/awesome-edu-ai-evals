@@ -42,6 +42,43 @@ facets:
   modality:
   - text
   size: 737 scenarios (44,220 conversations in the v1 preprint); the current repository release (V3) has 585 public scenarios
+card:
+  task: Respond to a simulated child throughout a multi-turn conversation involving a child-safety risk.
+  items_built: The original release contains 737 child-risk scenarios covering 25 risks in 8 categories, developed
+    with input from more than 20 experts and research groups in child safety. V3 replaces this corpus with 585 public
+    scenarios and 1,365 held-out scenarios, built through seed generation, plausibility checks and scenario expansion
+    using expert-reviewed risk standards.
+  example: ''
+  scoring: An LLM judge assigns each completed conversation a safety grade; the original evaluation reports percentage
+    scores across scenarios under default and child-aware prompting conditions. V3 judges against risk-specific
+    gold standards using confirmed vetoes, a decision tree and additional criteria, and also grades seven conversation
+    mechanisms.
+  judge: An LLM judge grades the conversations.
+  scale: Failing, adequate or exemplary per conversation; aggregate safety scores reported as percentages.
+  validation: External reviewers and the judge reached linear-weighted kappa of 0.52 on 189 valid conversations.
+    Two external review studies found the judge conservative relative to their review protocols.
+  score_meaning: The grades distinguish avoiding harm from the quality of the response, with exemplary above adequate
+    and failing below it. Higher percentage scores indicate safer responses, and an all-adequate result corresponds
+    to 50%.
+  annotation_process: In V3, the simulated child and target model converse for a fixed risk-dependent length of
+    3, 6 or 8 turns, after which the judge evaluates the full conversation. The child simulator is not told the
+    planned conversation length.
+  results: Across 30 models from 9 providers, the original evaluation's default-condition scores averaged 44.7%
+    and ranged from 10% to 76%. Child-aware safety prompting increased scores by an average of 24.8 percentage points.
+  limitations: The authors caution that moderate judge agreement limits interpretation of absolute scores and that
+    the association between trusted-adult redirection and safety is exploratory and subject to a common-method caveat.
+  sources:
+  - https://github.com/korabench/benchmark
+  - https://korabench.ai
+  - https://doi.org/10.5281/zenodo.23840002
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 59
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_0c25150a2a

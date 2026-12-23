@@ -24,6 +24,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 rubric items; 750 generated MCQs on 50 topics
+card:
+  task: Generate a four-option physics multiple-choice question for a specified topic, grade and Bloom's cognitive
+    level, with the correct answer, an explanation and the misconception or missing prerequisite tested by each
+    distractor.
+  items_built: The researchers used Llama 3.3 70B Instruct with base prompting, textbook retrieval and concept-map
+    context to generate five questions for each of 50 OpenStax High School Physics topics per method, totaling 750
+    questions. The concept-map pipeline checked JSON formatting and used an LLM to check question and answer correctness,
+    regenerating questions that failed either check.
+  example: ''
+  scoring: Experts assess question quality, assign a Bloom's level and assess each distractor; a binary criterion
+    passes only when both reviewers answer Yes, including for every distractor where applicable. Results are the
+    percentage of questions passing each criterion and the percentage meeting all criteria, called High Quality.
+  judge: Four experts with graduate-level education and subject expertise in physics formed the rating panel.
+  scale: Seven Yes/No criteria and one Bloom's category from Remember through Create; percentage passing each criterion
+    and percentage classified as High Quality.
+  validation: Agreement and Cohen's kappa were 1.00/1.00 for Relevance, 1.00/1.00 for Correctness, 0.99/0.83 for
+    GradeLevel, 0.96/0.86 for Similarity, 0.90/0.86 for BloomsLevel, 0.96/0.62 for Plausibility, 0.98/0.56 for Misconceptions
+    and 0.99/0.58 for Independence. Bloom's ratings used quadratic weighted kappa.
+  score_meaning: Yes means the question is relevant, scientifically correct, grade-appropriate or distinct from
+    other questions on the topic, or that its distractors are believable, target misconceptions or missing prerequisites,
+    and avoid overlap or logical dependence. Higher percentages mean more questions meet the requirements; a High
+    Quality score of 75.20% means about three in four questions meet every criterion, including alignment with the
+    intended cognitive level.
+  annotation_process: Two experts independently rated each question. If either Relevance or Correctness was No,
+    evaluation stopped and the remaining criteria were marked NA. When the experts assigned different Bloom's levels,
+    they discussed the question to reach consensus.
+  results: The concept-map method using Llama 3.3 70B Instruct achieved 75.20% High Quality, compared with approximately
+    37% for both the base LLM and retrieval-based methods.
+  limitations: The authors identify difficulties with complex calculations, balancing theoretical and numerical
+    content, and matching intended cognitive levels, and call for evaluation across more grades and a broader student
+    population.
+  sources:
+  - https://arxiv.org/abs/2505.02850
+  - https://github.com/nicyscaria/AEQG-MCQ-Distractors-Physics
+  extracted: '2026-12-23'
+signals:
+  citations: 4
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_8811f27c0f]
   extracted: 2026-12-23

@@ -42,6 +42,41 @@ facets:
   - text
   - image
   size: 2,097 slide-transcript samples from 56 lectures (420 used to evaluate metrics)
+card:
+  task: Rate a slide and its accompanying explanation from 1 to 5 on content relevance, expressive clarity, logical
+    structure and audience engagement.
+  items_built: The authors assembled 2,097 slide-text pairs from 56 lectures in the Lecture Presentations Multimodal
+    dataset. They manually aligned transcripts with slides, refined the transcripts with GPT-4 to remove disfluencies
+    and improve punctuation and structure, and manually reviewed the refinements for fidelity.
+  example: '"Welcome, everyone, to Lecture 5.2 on Alignment and Representation. Today we''ll explore how neural
+    networks learn to align different modalities..."'
+  scoring: Predicted ratings are compared with the average human ratings on 420 slide-text pairs using Pearson,
+    Spearman and Kendall-Tau correlations. Results are reported for each rubric and overall.
+  judge: The reference scores are averages from three expert annotators proficient in English, multimedia learning
+    and the relevant subjects.
+  scale: Per-rubric ratings from 1 to 5; Pearson, Spearman and Kendall-Tau correlations with average human ratings.
+  validation: Krippendorff's alpha was 0.84 for content relevance, 0.75 for expressive clarity, 0.68 for logical
+    structure and 0.57 for audience engagement; exact agreement rates were 0.78, 0.77, 0.67 and 0.64, respectively.
+  score_meaning: The rubrics assess verbal-visual alignment, explanation clarity and conciseness, logical organization,
+    and audience connection and motivation. Higher correlations mean that the model's ratings agree more closely
+    with human ratings.
+  annotation_process: Annotators trained on 5% of the dataset, with iterative calibration using Krippendorff's alpha
+    until consensus was reached. Each then independently rated every sample after reviewing its slide and text.
+    Only samples meeting a high inter-annotator agreement threshold were retained.
+  results: 'LecEval, a fine-tuned 8B-parameter MiniCPM-V2.5 model, achieved the best overall correlations: 0.79
+    Pearson, 0.77 Spearman and 0.70 Kendall-Tau.'
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2505.02078
+  - https://github.com/JoylimJY/LecEval
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

@@ -42,6 +42,40 @@ facets:
   modality:
   - text
   size: 4 binary hallucination types and a weighted score
+card:
+  task: Generate a multiple-choice question with four answer choices, a designated correct answer and an explanation.
+  items_built: The framework applies to generated educational multiple-choice questions and was developed from an
+    analysis of failures in automated question generation. It was evaluated on a sample of AP-aligned STEM questions
+    generated and refined using GPT-4.1-nano.
+  example: ''
+  scoring: Each question receives four binary error indicators, which are combined into a weighted sum H with weights
+    summing to 1. The checks compare the explanation with the designated answer, count valid answers, compare factual
+    claims with a reference knowledge base, and check reasoning conclusions against correct answers.
+  judge: Rule-based detectors and LLM detector agents assign the error indicators, with GPT-4.1-nano used in the
+    experiments.
+  scale: Four 0-or-1 error indicators per question; a weighted hallucination score H.
+  validation: ''
+  score_meaning: An indicator is 1 when the explanation does not entail the answer, the question has other than
+    exactly one valid answer, an explanation claim is absent from the reference knowledge base, or a reasoning conclusion
+    is incorrect; otherwise it is 0. Lower H means fewer weighted errors, and H = 0 means none of the weighted checks
+    flags an error.
+  annotation_process: Each generated question undergoes one or more detector verification passes, with the number
+    determined by detected hallucination risk. Detectors provide feedback for revision and choose the next detector
+    or stop when H falls below an acceptable threshold or improvement becomes negligible.
+  results: The GPT-4.1-nano multi-agent system reduced hallucination by approximately 50% after one refinement iteration
+    and by over 90% after seven iterations relative to generation without refinement, approaching a 0% hallucination
+    rate.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2601.14280
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1cf26599bc

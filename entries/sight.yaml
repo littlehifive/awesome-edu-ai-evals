@@ -30,6 +30,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 15,784 comments (280 human-annotated), 288 lecture transcripts
+card:
+  task: Assign every applicable feedback category to a YouTube comment about an MIT OpenCourseWare math lecture.
+  items_built: The authors collected top-level comments through the Google YouTube API from 10 course playlists,
+    excluded replies, and replaced usernames mentioned with "@" with "[USERNAME]". They developed the rubric by
+    iteratively examining randomly selected comments and consulting research on course evaluations.
+  example: '"34:43 why "directional second derivative" would not give us a clue of whether it is a min or max? I
+    thought it is a promising way. hmmm."'
+  scoring: For each category, Cohen's kappa compares the model's binary predictions with each human annotator's
+    labels across the sample comments. The reported category score is the average kappa across the two human-model
+    pairs.
+  judge: The reference labels come from two co-authors familiar with the rubric.
+  scale: Binary category labels per comment; average human-model Cohen's kappa reported separately for each category.
+  validation: Human-human Cohen's kappa was 0.75 for General, 0.91 for Confusion, 0.79 for Pedagogy, 0.95 for Teaching
+    setup, 0.74 for Personal experience, 0.83 for Clarification, 0.92 for Gratitude, 0.94 for Non-English comment
+    and 0.74 for N/A.
+  score_meaning: A true or 1 label means the category applies to the comment, and false or 0 means it does not;
+    multiple categories can apply. Higher kappa means closer agreement with human labels after accounting for chance
+    agreement.
+  annotation_process: Both co-authors labeled each of 280 randomly selected comments, selecting all categories that
+    applied using the rubric descriptions. During rubric development, they collaboratively revised the categories
+    until both agreed that the categories covered the comments. ChatGPT supplied the full dataset's automated labels.
+  results: ChatGPT's zero-shot agreement ranged from 0.32 for Personal experience to 0.92 for Gratitude. Three-shot
+    prompting with human-written reasoning raised Pedagogy agreement from 0.35 to 0.57, while three-shot prompting
+    without reasoning lowered Clarification agreement from 0.48 to 0.16.
+  limitations: The authors identify self-selection among public commenters, lecture-source selection bias, English-only
+    analysis and human validation on only about 2% of comments as limitations.
+  sources:
+  - https://arxiv.org/abs/2306.09343
+  - https://huggingface.co/datasets/rose-e-wang/sight
+  - https://github.com/rosewang2008/sight
+  extracted: '2026-12-23'
+signals:
+  citations: 26
+  citations_source: OpenAlex
+  hf_downloads: 85
+  github_stars: 10
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_cddc2dbdbc]
   extracted: 2026-12-23

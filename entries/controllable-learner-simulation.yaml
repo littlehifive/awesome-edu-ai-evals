@@ -42,6 +42,45 @@ facets:
   modality:
   - text
   size: 99 items per grade for grades 4 and 5 in the deposit (the preprint describes 100-item sets for grades 1 to 8)
+card:
+  task: Choose one answer option for each mathematics question while acting as a student with a specified profile
+    of retained and forgotten skills.
+  items_built: The authors converted open-format MathCAMPS questions into four-option items with numerically close
+    or conceptually plausible distractors and assigned each item to one skill family. The paper describes 100 items
+    per grade for grades 1-8, replacing ambiguous items identified through repeated cross-model failures with alternatives
+    from the same standard; the released grade 4 and 5 sets contain 99 items each.
+  example: ''
+  scoring: Answers are checked against the answer key and aggregated into accuracy for each skill, then compared
+    with the requested binary mastery profile using RMSE and a controllability score. Additional measures compare
+    performance with the perfect-student baseline, summarize retained-versus-forgotten accuracy and cross-skill
+    effects, and subtract predicted retained-skill accuracy from observed retained-skill accuracy.
+  judge: Exact match with the answer key.
+  scale: Binary item correctness; per-skill accuracy and controllability from 0 to 1, RMSE against the target profile,
+    relative loss, cross-skill influence and prediction score.
+  validation: ''
+  score_meaning: The target assigns 1 to retained skills and 0 to forgotten skills, so lower RMSE and higher controllability
+    indicate closer alignment, with controllability of 1 indicating perfect agreement. A prediction score of zero
+    means retention matches the calibration prediction, while positive and negative values mean better and worse
+    retention than predicted.
+  annotation_process: Each simulated student produces one answer option per item, which is checked automatically
+    against the answer key. The reported experiments use temperature 0 and reuse the same question sets across student
+    profiles.
+  results: Claude showed the strongest controllability and retained-versus-forgotten separation. Hybrid prompting
+    achieved RMSE of 0.08 for grade 4 and 0.12 for grade 5, compared with 0.46-0.59 for instruction-only or example-only
+    prompting.
+  limitations: The evaluation measures multiple-choice answer behavior rather than dialogue quality, explanations,
+    misconceptions or teacher-student interaction, and classroom-facing validation with practicing teachers remains
+    necessary.
+  sources:
+  - https://arxiv.org/abs/2605.25601
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ffde92a61d

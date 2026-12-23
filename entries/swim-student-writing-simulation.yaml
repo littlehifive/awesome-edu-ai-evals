@@ -29,6 +29,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 ASAP writing prompts with trait-score profiles from ASAP/ASAP++ essays, in five cross-validation folds
+card:
+  task: Write a student essay for a given writing instruction and target trait-score profile, producing only the
+    essay without mentioning scores or rubric language.
+  items_built: Test inputs pair writing instructions with human-assigned score profiles from real student essays
+    in ASAP/ASAP++, derived from the Kaggle ASAP dataset. The eight prompts cover argumentative, narrative and source-based
+    English writing; Style and Voice are excluded because each appears in only one prompt.
+  example: '"Writing Instruction: Should computers benefit society?"'
+  scoring: The automated scorer predicts trait scores for each generated essay, which are compared with the target
+    scores using quadratic weighted kappa (QWK) across test essays. Prompt-level results average QWK across traits
+    within each prompt, and trait-level results average QWK across prompts containing that trait.
+  judge: A frozen ArTS multi-trait automated essay scorer assigns the generated essays' scores.
+  scale: Prompt-specific integer trait scales; prompt-level and trait-level QWK, with five-fold means for trained
+    models and one-fold results for prompting.
+  validation: ArTS achieved an average prompt-level QWK of 0.722 on held-out real student essays. In a one-fold
+    cross-evaluator check, GRPO versus supervised fine-tuning scored 0.598 versus 0.479 with an independent DeBERTa
+    scorer and 0.647 versus 0.501 with an evaluation-only ArTS scorer.
+  score_meaning: Higher QWK means closer agreement between the requested proficiency scores and the scores assigned
+    to generated essays, rather than better writing. Profile alignment does not establish that the essays authentically
+    resemble student writing.
+  annotation_process: For each held-out student essay, the generator receives its writing prompt and human-assigned
+    trait profile, and the generated essay is scored automatically. Each fold's ArTS scorer is trained exclusively
+    on that fold's training split and remains fixed across generation methods.
+  results: Qwen3-4B refined with GRPO achieved the strongest overall alignment, improving average trait-level QWK
+    by 0.246 over supervised fine-tuning. The best Claude Sonnet prompting configuration reached an average trait-level
+    QWK of 0.577.
+  limitations: The authors identify reliance on automated scoring rather than human judgments of authenticity, limited
+    coverage of educational contexts and proficiency distributions, and static profiles that omit changes in learners'
+    knowledge, motivation and writing strategies.
+  sources:
+  - https://arxiv.org/abs/2609.03215
+  - https://github.com/doheejin/SWIM
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0ac10de8a3]
   extracted: "2026-12-23"

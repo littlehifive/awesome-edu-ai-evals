@@ -24,6 +24,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 dimensions; applied to 255 tutor responses in 50 dialogues
+card:
+  task: Generate tutor responses across a 5-7-turn Socratic science dialogue with a simulated learner who expresses
+    uncertainty.
+  items_built: The authors curated 10 dialogue scenarios, five about global warming at grade 7 readability and five
+    about moon phases at grade 11 readability, each seeded with a simulated learner utterance expressing uncertainty.
+    Five prompting conditions produced 50 dialogues containing 255 assistant responses.
+  example: '"I think the moon changes shape because clouds move in front of it."'
+  scoring: An LLM judge rated each assistant utterance on the five rubric dimensions and supplied a free-text rationale
+    for each judgment. Ratings were normalized to a 1-5 scale and averaged by prompting condition for each dimension.
+  judge: The grader is identified as GPT-4 in Section 4.2 and GPT-4o in Appendix B.
+  scale: Per-utterance ratings from 1 to 5 on five dimensions; mean ratings by condition and dimension.
+  validation: ''
+  score_meaning: Higher ratings indicate clearer and more appropriate pedagogical support, greater relevance to
+    the learner and dialogue history, more help toward conceptual understanding, stronger evidence of structured
+    reasoning or planning, and better continuity across turns.
+  annotation_process: A structured rubric guided the LLM judge's evaluation of every assistant utterance, with a
+    free-text rationale accompanying each judgment.
+  results: The full symbolic prompting condition using LLaMA 3.1-8B achieved the highest mean ratings on all five
+    dimensions and outperformed vanilla prompting on every dimension with p < 0.001.
+  limitations: The authors limit their conclusions to a study using synthetic users and LLM-based evaluations.
+  sources:
+  - https://arxiv.org/abs/2508.21204
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_50fcf0a0c4]
   extracted: 2026-12-23

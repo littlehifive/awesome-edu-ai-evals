@@ -30,6 +30,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 25,795 scenarios (24,593 train, 1,202 test)
+card:
+  task: Create an instructional program design covering Analysis, Design, Development, Implementation and Evaluation
+    for a scenario with specified learners, goals, delivery mode, resources and constraints.
+  items_built: GPT-4o generated 8,842 scenarios from seed research papers, identified in the repository as SCOPUS
+    papers, and another 16,953 through context variation and targeted synthesis. Rule-based checks verified required
+    fields and compatible constraints, and LLM review filtered logically inconsistent scenarios before a stratified
+    split into 24,593 training and 1,202 test cases.
+  example: 'Task: Design a game-based business leadership course for corporate professionals (30-40s) in online
+    synchronous environment. Learners: Mid-level managers with intermediate leadership experience, class size 20-30.
+    Constraints: Gamification required, real-time interaction, BYOD, project-based assessment, 2-4 weeks duration.
+    ...'
+  scoring: Judges assess the design against 13 ADDIE rubric items and score tool selection, argument accuracy, avoidance
+    of redundant calls and use of tool results, with median aggregation across judges. The final score combines
+    70% ADDIE quality and 30% tool-use trajectory; default ADDIE phase weights are 25% Analysis, 25% Design, 20%
+    Development, 15% Implementation and 15% Evaluation, with context-dependent adjustments.
+  judge: GPT-4o-mini and Gemini-2.5-flash-lite judge the reported experiments.
+  scale: ADDIE items receive 1-10 points; four trajectory dimensions receive up to 25 points each; the combined
+    score is 0-100.
+  validation: Across 5,183 evaluations, mean inter-judge reliability was 0.905, with a standard deviation of 0.084;
+    94.7% of evaluations had good or excellent agreement. Separately, benchmark scores correlated with instructional-theory
+    quality ratings at r = 0.656 (p < 0.001).
+  score_meaning: ADDIE ratings are Absent (1-2), Poor (3-4), Satisfactory (5-6), Good (7-8) and Excellent (9-10).
+    Higher combined scores indicate stronger instructional design quality and more appropriate, accurate and effective
+    tool use.
+  annotation_process: Rubric grading first assigns a component status, then selects a numerical score within its
+    corresponding range. The experimental protocol uses two judges from different providers and takes their median
+    score.
+  results: React-ADDIE achieved the highest mean score, 86.49, across three base models on 1,017 test scenarios.
+    Its GPT-5-mini configuration scored 88.43, compared with 87.61 for Gemini-3-Flash and 83.44 for Solar-Pro3.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2602.10620
+  - https://huggingface.co/datasets/upstage-isd-agent/scenarios
+  - https://github.com/codingchild2424/isd-agent-benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 754
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_044caab97e]
   extracted: 2026-12-23

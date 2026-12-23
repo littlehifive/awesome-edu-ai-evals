@@ -29,6 +29,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 543 narratives (40 of them by adults, as a reference)
+card:
+  task: Predict expert scores from 0 to 10 for a transcribed Chinese oral narrative on macrostructure, microstructure,
+    psychological states and overall narrative ability.
+  items_built: Participants independently read the wordless picture book Frog, Where Are You? and told the story
+    from their interpretations and recollections; the collection also included 40 undergraduate narratives. The
+    543 transcribed narratives were paired with narrative graphs and divided by total-score strata into 380 training,
+    55 validation and 108 test items.
+  example: ''
+  scoring: Model predictions are compared with human reference scores using quadratic weighted kappa (QWK) for each
+    trait and overall narrative ability. Results also include average QWK across these four scores.
+  judge: QWK measures agreement with reference scores assigned by two front-line teachers with clinical or educational
+    experience.
+  scale: Each trait and overall ability receive an integer score from 0 to 10; evaluation uses per-dimension and
+    average QWK.
+  validation: ''
+  score_meaning: The rubric assesses story structure, coherence and causal connections; vocabulary, sentence complexity
+    and rhetorical devices; and characters' emotions and psychological states. Higher QWK means closer agreement
+    with expert scores.
+  annotation_process: The two experts independently scored every narrative. Separately, 14 trained annotators from
+    university linguistics and computer science departments worked in seven pairs to annotate narrative graphs,
+    followed by consistency checks and discussion among linguistic experts to establish gold-standard graphs.
+  results: NarGINA outperformed the strongest baseline, ArTS-Vicuna_7B, by 4.3% in average QWK.
+  limitations: The authors identify deployment and maintenance burdens for clinicians and educators in resource-constrained
+    settings and the need for broader real-world validation.
+  sources:
+  - https://aclanthology.org/2025.findings-acl.767/
+  - https://huggingface.co/datasets/JlexZzz/NarGINA-corpus
+  - https://github.com/JlexZzz/NarGINA
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 59
+  github_stars: 4
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_038030a512]
   extracted: '2026-12-23'

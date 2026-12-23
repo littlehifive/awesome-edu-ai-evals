@@ -24,6 +24,45 @@ facets:
   rated_responses: true
   modality: [text]
   size: DIRECT-Manual 5,025 train and 475 test feedback turns; DIRECT-Generated 3,996 train and 444 test
+card:
+  task: Rank candidate teacher feedback for an incorrect student answer using the reading passage and teacher-student
+    dialogue.
+  items_built: DIRECT-Manual extends DIRECT with five feedback candidates per scenario from humans, DIRECT, PrepTutor,
+    GPT-3.5 and GPT-4, with 5,025 training items and 475 evaluation items. DIRECT-Generated converts MCTest reading-comprehension
+    tasks into tutoring scenarios and uses an LLM to generate feedback pairs, with 3,996 training pairs and 444
+    test pairs in the base version.
+  example: '"Teacher: All right. Do you know how old Bill is? Student: He is eight years old. Reference: Ten. (Bill
+    is ten years old.)"'
+  scoring: Models predict preferences for all possible feedback pairs in DIRECT-Manual, and these predictions are
+    aggregated into rankings compared with the human rankings using rank-biased overlap (RBO). Pairwise accuracy
+    assigns 1 when the model places the chosen feedback above the rejected feedback and 0 for the reverse ordering.
+  judge: Human annotators provide the reference rankings for DIRECT-Manual evaluation.
+  scale: RBO from 0 to 1; binary pairwise correctness reported as accuracy.
+  validation: ''
+  score_meaning: Higher RBO means closer agreement with human rankings, although the five-candidate setting has
+    a baseline similarity of at least 0.4 even for completely different rankings. Human preferences favor specific,
+    accurate feedback that avoids giving the answer directly, prioritizing accuracy when only one of these criteria
+    is met.
+  annotation_process: Human annotators ranked DIRECT-Manual's five candidates using the Correct and Revealing criteria,
+    and each higher-ranked candidate became the chosen response in pairwise combinations. DIRECT-Generated automatically
+    labels feedback generated with the specified criteria as chosen and feedback generated without them as rejected,
+    assuming the criteria-based response is better.
+  results: Models trained on DIRECT-Manual achieved RBO scores of 0.77-0.80 across model sizes and ranking approaches.
+    Among models trained on DIRECT-Generated, the best reported RBO was 0.76, reached by the Llama-1B binary classifier
+    and Qwen-3B-IT RankNet and ensemble approaches.
+  limitations: The authors identify untested generalization beyond the English tutoring datasets, experiments limited
+    to 1B and 3B models, and reliance on pairwise rather than pointwise or listwise training.
+  sources:
+  - https://arxiv.org/abs/2506.19325
+  - https://github.com/hyenee/FEAT
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6abec995c0]
   extracted: 2026-12-23

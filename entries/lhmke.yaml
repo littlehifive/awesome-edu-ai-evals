@@ -29,6 +29,43 @@ facets:
   rated_responses: false
   modality: [text]
   size: "3,555 school questions (2,031 objective, 1,524 subjective) in nine subjects, plus the Teacher Certification subject (count not given), out of 10,465 questions in 75 tasks"
+card:
+  task: Answer an objective or subjective Chinese exam question from primary or secondary school subjects or the
+    Teacher Certification (General Qualifications) exam.
+  items_built: College students collected standard exam questions online, retaining complete examination papers
+    where possible and replacing unwanted questions with questions from the same exams in other years. The school
+    group contains 2,031 objective and 1,524 subjective questions; all benchmark items were screened to exclude
+    examples with ethical concerns.
+  example: ''
+  scoring: Objective answers are compared with the answer key to calculate accuracy, while GPT-4 scores subjective
+    answers against the reference answer. Subject scores are standardized to the total points used in the corresponding
+    official exam.
+  judge: Objective questions use the answer key, and subjective questions use GPT-4 as a reviewer.
+  scale: Objective accuracy; subjective scores from 0 to 10; reported subject scores on official exam point scales.
+  validation: On 100 randomly selected subjective responses rated by three postgraduate students, GPT-4 scores had
+    Spearman correlation 0.704 and Pearson correlation 0.683 with human scores. Human ratings had a standard deviation
+    below 3 on 79 responses, with exact agreement on 23.
+  score_meaning: For subjective answers, 10 means fully correct with no errors of detail, 0 to 5 means partially
+    correct, and 0 to 3 means important details or knowledge points are missing. Irrelevant answers, answers inconsistent
+    with the reference, clear knowledge errors, and extensive copying from the question receive 0; higher scores
+    indicate better performance.
+  annotation_process: GPT-4 receives the question, the reference answer treated as fully correct, the model answer,
+    and explicit scoring standards, then explains its judgment before assigning a score. For the human validation
+    exercise, three postgraduate students scored the selected model responses against their reference answers.
+  results: ''
+  limitations: The authors note that human raters apply different scoring criteria to subjective answers and that
+    GPT-4 without explicit scoring standards tends to award high scores to inaccurate responses.
+  sources:
+  - https://arxiv.org/abs/2403.12601
+  - https://github.com/tjunlp-lab/LHMKE
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_e7349c1a27]
   extracted: "2026-12-23"

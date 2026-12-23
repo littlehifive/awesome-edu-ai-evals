@@ -24,6 +24,32 @@ facets:
   rated_responses: false
   modality: [text]
   size: 204 sections (83 test) plus an 80-section cross-book test set
+card:
+  task: Produce a study summary and a concept table of key terms and definitions for a biology textbook section.
+  items_built: OSB-Note contains 204 sections from OpenStax Biology 2e, paired with each section's author-written
+    summary and glossary as references, plus an 80-section cross-book test set.
+  example: ''
+  scoring: Summaries are evaluated using ROUGE-1 recall and concept coverage, and concept tables using term F1,
+    recall and row retention.
+  judge: ''
+  scale: ROUGE-1 recall, concept coverage, term F1, recall and row retention, reported as percentages.
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: On 83 held-out sections, concept-aware word-frequency ranking (CA-WF) led nine rankers with 56.62% ROUGE-1
+    recall and 46.28% concept coverage. For tabulation, definitional patterns achieved the best term F1 at 26.68%,
+    while the cascade achieved 31.18% recall and 15.60% row retention.
+  limitations: ''
+  sources:
+  - https://doi.org/10.17762/jidmis.v3.5633
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3404b1849e]
   extracted: 2026-12-23

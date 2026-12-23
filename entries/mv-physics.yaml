@@ -25,6 +25,32 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 8,011 items
+card:
+  task: Answer physics exam questions that require reasoning from one or more diagrams.
+  items_built: The benchmark contains 8,011 authentic official junior-high physics exam items covering five core
+    physical subdisciplines and three exam formats, with both single-image and multi-image tasks. An extension covers
+    senior-high physics visual problems.
+  example: ''
+  scoring: Model answers are evaluated for accuracy, with results reported separately for single-image and multi-image
+    tasks.
+  judge: ''
+  scale: Accuracy reported as a percentage.
+  validation: ''
+  score_meaning: Higher accuracy means a greater share of questions answered correctly.
+  annotation_process: ''
+  results: Gemini 2.5 Pro achieved 88.34% accuracy on single-image tasks, while doubao-seed-1-6-vision led multi-image
+    reasoning at 89.96%. Almost all evaluated models scored below 60% on multi-option questions.
+  limitations: ''
+  sources:
+  - https://doi.org/10.1109/metms70800.2026.11705894
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_523d2b344b]
   extracted: '2026-12-23'

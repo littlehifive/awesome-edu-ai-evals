@@ -25,6 +25,36 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 2,970 question-answer pairs
+card:
+  task: Write a tutor reply to a student's computer science course-forum question using the supplied conversation
+    and background.
+  items_built: The 2,970 multimodal question-answer pairs were extracted and refined from real student-tutor conversations
+    in university course forums, covering programming, algorithms, administrative inquiries, and clarification-seeking
+    interactions.
+  example: ''
+  scoring: The evaluation script uses an LLM judge to compare the generated reply with the human tutor's answer
+    on accuracy, clarity, conciseness, personalization and engagement, then calculates a weighted sum of the five
+    scores.
+  judge: GPT-4o is the default LLM judge; the benchmark also uses expert human assessments.
+  scale: Five dimension scores and a weighted sum score per reply.
+  validation: ''
+  score_meaning: ''
+  annotation_process: The evaluation script records the human tutor's answer, the generated answer, the judge's
+    explanation, the five dimension scores and the weighted sum in a CSV file.
+  results: Leading LLMs approached human performance in accuracy and clarity but fell short on personalization and
+    interactive scaffolding.
+  limitations: ''
+  sources:
+  - https://github.com/Yunfeng-Wan/CSTutorBench
+  - https://doi.org/10.1145/3770761.3777333
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1b8cf5194c, r_4131b62dd5]
   extracted: 2026-12-23

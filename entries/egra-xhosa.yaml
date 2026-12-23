@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [voice]
   size: 14,971 recordings (over 19 hours), 12,747 with marker consensus
+card:
+  task: Classify a child's recorded pronunciation of a given Xhosa letter or word as correct or incorrect.
+  items_built: Pupils recorded their responses through an assessment application over eight months in 2024, producing
+    over 19 hours of audio averaging about four seconds per recording. The ten targets were d, v, n, ewe, hayi,
+    hl, inja, kude, molo and ng.
+  example: hayi
+  scoring: Predicted labels are compared automatically with unanimous human labels to calculate false positive rate,
+    false negative rate and diagnostic efficiency, defined as the proportion of correct classifications. Each test
+    partition contains 50 correct and 50 incorrect recordings per target, and results are averaged across ten targets
+    and five randomly selected partitions.
+  judge: The reference labels come from three independent fluent Xhosa speakers.
+  scale: Binary correct or incorrect labels; FPR, FNR and DE reported as percentages.
+  validation: An expert in traditional Xhosa EGRA marking checked 400 recordings, with reported agreement of 71.25%
+    across all marking conditions and 85.00% for unanimous labels.
+  score_meaning: A false positive accepts an incorrect pronunciation, and a false negative rejects a correct pronunciation,
+    so lower rates are better. Higher diagnostic efficiency means more predictions match the human reference labels.
+  annotation_process: The markers labeled recordings online, producing three labels per recording; experiments retained
+    only the 12,747 recordings with unanimous labels. For expert validation, 40 recordings per target were randomly
+    selected, evenly divided among unanimous correct, unanimous incorrect, majority correct and majority incorrect
+    labels.
+  results: Whisper achieved the highest reported diagnostic efficiency at 92.22% with a standard deviation of 4.99
+    percentage points; wav2vec 2.0 reached 91.70% with a standard deviation of 5.28 percentage points.
+  limitations: Classroom noise, multiple pronunciation attempts and variable recording lengths complicate classification,
+    and short sounds are especially challenging.
+  sources:
+  - https://arxiv.org/abs/2505.17371
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_7f9400089c]
   extracted: 2026-12-23

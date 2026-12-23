@@ -29,6 +29,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: "3,586 proofs (1,623, 1,288, 342 and 333 on four problems)"
+card:
+  task: Label each of seven rubric points in a student's free-form mathematical induction proof as correct or incorrect.
+  items_built: Students in a Discrete Mathematics course at the University of Illinois Urbana-Champaign wrote the
+    proofs as pretests and posttests in three studies of Proof Blocks. The proofs were collected as Markdown files
+    and labeled by members of the research team.
+  example: ''
+  scoring: Predicted rubric labels are compared with the research team's labels on the 15% test split to calculate
+    accuracy and F1, with accuracy averaged across rubric points and problems. RMSE and Pearson's r compare total
+    proof scores obtained by summing the seven rubric labels and rescaling to 0-100.
+  judge: The reference labels were assigned by members of the research team.
+  scale: Binary labels for seven rubric points; average accuracy, F1, RMSE and Pearson's r.
+  validation: Research-team graders reached Cronbach's alpha values of 0.82, 0.88 and 0.92 across the three source
+    studies.
+  score_meaning: A label of 1 means the rubric point is fully correct; 0 combines absent and partially correct work,
+    which originally received separate labels. Higher accuracy, F1 and Pearson's r and lower RMSE indicate closer
+    agreement with the research team's grading.
+  annotation_process: Multiple research-team members graded proofs independently and then met to discuss disagreements.
+    For the human comparison, nine graduate teaching assistants from four institutions, all experienced in grading
+    induction proofs, each graded 60 proofs after receiving the problem statements, detailed rubric notes and 15
+    labeled examples per problem.
+  results: The Llemma7b-based grader achieved the highest average accuracy at 90.2%, followed by Llemma34b at 90.0%.
+    The teaching assistants averaged 86.6% agreement with the reference labels, while graders familiar with the
+    original university's rubric outperformed all models.
+  limitations: The authors identify errors in grading mathematical formulas and warn that repeated submissions of
+    similar proofs can produce repeated incorrect grades and skew accuracy measures.
+  sources:
+  - https://arxiv.org/abs/2406.10268
+  extracted: '2026-12-23'
+signals:
+  citations: 34
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_fc6f43e777]
   extracted: 2026-12-23

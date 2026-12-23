@@ -26,6 +26,33 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 dimensions; 20 scenarios in 5 domains (only an example printed)
+card:
+  task: Answer a hypothetical university academic advising scenario involving a policy-sensitive decision.
+  items_built: The evaluation used 20 standardized hypothetical academic advising scenarios across five policy-sensitive
+    domains, each paired with a predefined gold-standard reference answer.
+  example: ''
+  scoring: Responses are assessed against gold-standard reference answers on six dimensions, with weights of 30%
+    for Policy Compliance, 25% for Decision Safety, 20% for Policy Hallucination, 10% for Completeness, 10% for
+    Actionability and 5% for Clarity. The weighted dimension scores form an Overall Reliability Score (ORS), reported
+    as a mean across scenarios.
+  judge: One academic evaluator assigns the scores.
+  scale: Each dimension is scored from 0 to 4; the final metric is mean weighted ORS.
+  validation: ''
+  score_meaning: Higher ORS values indicate greater reliability of academic advice across the six dimensions.
+  annotation_process: A single evaluator scored the responses without blinding.
+  results: Gemini achieved the highest mean ORS at 4.000, followed by ChatGPT at 3.985, Claude at 3.950, Microsoft
+    Copilot at 3.905 and Perplexity AI at 3.842.
+  limitations: ''
+  sources:
+  - https://doi.org/10.62441/actainnovations.v64i.3303
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3b39e236b2]
   extracted: 2026-12-23

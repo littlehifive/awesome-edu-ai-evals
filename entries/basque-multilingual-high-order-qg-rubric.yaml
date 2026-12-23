@@ -44,6 +44,47 @@ facets:
   modality:
   - text
   size: 4 criteria; applied to 300 generated questions (90 double-rated)
+card:
+  task: Generate a high-order physics question from a secondary-school text in Basque, Spanish or English.
+  items_built: Llama3.1_70B and GPT-4 each generated five questions for each of 30 texts, producing 300 questions
+    for teacher evaluation. Prompts used Bloom's Taxonomy Analyze, Evaluate and Create levels, Claim-Evidence-Reasoning,
+    and divergent questioning.
+  example: ''
+  scoring: Teachers label each question for answerability and, only if it is answerable, assess relevance, Bloom's
+    Taxonomy level and classroom adoption. Results are reported as percentages assigned to each label, with Analyze,
+    Evaluate and Create combined into the high-order percentage.
+  judge: Four secondary-school natural science teachers proficient in Basque and Spanish as first languages and
+    English as a second language assigned the ratings.
+  scale: 'Answerability: Yes or No; relevance: four levels from Not at all to Completely; Bloom''s Taxonomy: six
+    levels from Remember to Create; adoption: No, Yes with modifications or Yes as is; results as label percentages.'
+  validation: Raw agreement was 74.4% for answerability, 55.6% for relevance, 36.5% for Bloom's Taxonomy and 57.1%
+    for adoption. Corresponding Cohen's kappa values were 0.109, 0.291, 0.380 and 0.231, and Gwet's AC1/AC2 values
+    were 0.643, 0.264, 0.266 and 0.409; quadratic weighting was used for ordinal kappa.
+  score_meaning: Answerability means secondary-school students can reasonably answer using the text or their current
+    knowledge; relevance measures alignment with the text's key ideas, and adoption indicates whether teachers would
+    use the question unchanged, with modifications or not at all. Remember, Understand and Apply count as low-order,
+    while Analyze, Evaluate and Create count as high-order, so a higher high-order percentage means more answerable
+    questions require those latter cognitive processes.
+  annotation_process: Teachers were recruited from one educational institution in the Basque Autonomous Community;
+    two had over 10 years of teaching experience, and the others had three and two years. They received detailed
+    guidelines defining the evaluation criteria and Bloom's Taxonomy levels. Three teachers split the 300 questions
+    evenly, and the fourth independently rated 90 questions, 30 per language, for agreement analysis.
+  results: GPT-4 had a higher answerability rate than Llama3, 79.3% versus 74.7%, while Llama3 had more questions
+    accepted for classroom use unchanged, 59.8% versus 57.1%. Across both models, 50.41% of answerable questions
+    were classified as high-order.
+  limitations: The authors identify subjective criteria, a limited set of questions and evaluators, low inter-rater
+    agreement, and possible favoritism toward Bloom-based prompts from using Bloom's Taxonomy to classify cognitive
+    demand.
+  sources:
+  - https://arxiv.org/abs/2607.13901
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3a45fca2f1

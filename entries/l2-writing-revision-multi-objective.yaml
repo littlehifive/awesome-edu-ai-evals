@@ -24,6 +24,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 120 student essays, each revised by 4 LLMs and 1 teacher (720 scored texts)
+card:
+  task: Revise an English essay written by a second-language learner to improve its quality while preserving its
+    meaning and discourse structure and avoiding excessive rewriting.
+  items_built: The study used 120 student essays in a within-item repeated-measures design, with each essay independently
+    revised by Doubao-Seed-1.6, DeepSeek-V3, Gemini-2.5-pro, GPT-5 and an experienced teacher.
+  example: ''
+  scoring: Revisions are evaluated through score improvement over the original essay and alignment with it, using
+    embedding similarity and layered rewrite depth. Teacher revisions provide a reference for comparing performance
+    across these objectives.
+  judge: ''
+  scale: Scores from 0 to 9 for task response, coherence and cohesion, lexical resource, and grammatical range and
+    accuracy; score gain, embedding similarity and layered rewrite depth.
+  validation: ''
+  score_meaning: Score improvement measures gains in writing quality, while style alignment reflects preservation
+    of the original meaning without excessive rewriting. The framework considers improvement, meaning preservation
+    and revision effort together rather than treating score gain alone as success.
+  annotation_process: ''
+  results: Gemini-2.5-pro and Doubao-Seed-1.6 achieved the greatest score improvements, while Gemini-2.5-pro most
+    consistently balanced the evaluation objectives. Teacher revisions showed the strongest alignment with the original
+    essays.
+  limitations: ''
+  sources:
+  - https://osf.io/v7zpc/
+  - https://philarchive.org/rec/WANEAL-4
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_db4e76c8cc]
   extracted: '2026-12-23'

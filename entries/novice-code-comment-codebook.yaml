@@ -25,6 +25,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 8 first-round criteria, plus a refined second-round set
+card:
+  task: Write comments explaining a given Java solution so that a novice programmer can understand the reasoning
+    and how the code works.
+  items_built: The evaluation used solutions to 30 easy LeetCode problems from the public cheehwatang/leetcode-java
+    repository, with existing programmer-written comments as the comparison baseline. The codebook was developed
+    from eight criteria adapted from prior research and refined after an initial evaluation to add more specific
+    binary criteria and a tutor-friendliness measure.
+  example: '"Assume I am a novice programmer, am familiar with the problem statement and solution code, but need
+    your help to fully understand the reasoning behind the solution."'
+  scoring: Experts rated comments against the codebook rather than matching them to a reference answer, and first-round
+    ratings were summarized as means and standard deviations for each criterion and comment source. Comparisons
+    used Kruskal-Wallis tests for the initial ratings, chi-square tests for binary criteria, and Mann-Whitney U
+    tests for tutor friendliness.
+  judge: Four experts with at least three years of experience in programming and computer science education assigned
+    the ratings.
+  scale: Five-point Likert ratings and per-criterion means; binary criteria and paired and global Likert ratings
+    in the second round.
+  validation: ''
+  score_meaning: Higher ratings indicate stronger instructional quality on the criterion being assessed, while binary
+    criteria record whether a specified feature is present. Tutor friendliness measures how effectively the comments
+    engage and support beginners.
+  annotation_process: Both evaluation rounds used blind ratings. After the first round, the evaluators removed the
+    broad detail-for-comprehension criterion and introduced more focused criteria, then used binary judgments alongside
+    paired and global Likert ratings.
+  results: GPT-4 was the strongest model overall, with mean ratings of 4.35 for simple vocabulary and 4.28 for code
+    detail, compared with 4.25 and 4.03 for expert-written comments. In the second-round binary comparisons, no
+    significant differences were found between GPT-4 and expert-written comments.
+  limitations: The authors identify the limited dataset, subjective expert evaluations, absence of studies with
+    novice programmers, and risk of overfitting criteria after reviewing responses.
+  sources:
+  - https://arxiv.org/abs/2409.14368
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5037d05d54]
   extracted: '2026-12-23'

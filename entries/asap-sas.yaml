@@ -38,6 +38,35 @@ facets:
   modality:
   - text
   size: 10 questions, about 27,400 answers (17,043 training with scores; about 5,200 leaderboard and 5,100 test answers released without scores)
+card:
+  task: Assign a rubric score to a student's short answer to a science, biology or English language arts assessment
+    question.
+  items_built: Several unnamed US state education departments contributed ten assessment questions and students'
+    answers; some answers were handwritten and later transcribed. The data were divided into approximately 60% training,
+    20% leaderboard and 20% test sets.
+  example: ''
+  scoring: Predicted scores are compared with human reference scores using quadratic weighted kappa.
+  judge: Human raters provide the reference scores for evaluating model predictions.
+  scale: Per-answer scores of 0-3 for questions 1, 2, 5 and 6, and 0-2 for the remaining questions; quadratic weighted
+    kappa.
+  validation: ''
+  score_meaning: Higher quadratic weighted kappa means closer agreement between the model's scores and the human
+    reference scores.
+  annotation_process: Two independent human raters scored each response. Both human scores were provided for training
+    answers, while leaderboard and test answer texts were released without scores.
+  results: ''
+  limitations: ''
+  sources:
+  - https://www.kaggle.com/c/asap-sas
+  - https://www.kaggle.com/c/asap-sas/data
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

@@ -26,6 +26,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 33,370 text pairs from 1,690 article sets (29,990 train, 1,680 validation, 1,700 test)
+card:
+  task: Rewrite a source article, given its Lexile score and a target Lexile score, to reach the target readability
+    while preserving the original meaning.
+  items_built: The authors paired articles within 1,690 same-title sets from language-learning books, each containing
+    two to six readability versions, and assigned each article a score using the Lexile Analyzer. Splitting by set
+    produced 29,990 training pairs, 1,680 validation pairs and 1,700 test pairs; 100 test samples were selected
+    for the preliminary evaluation.
+  example: ''
+  scoring: The Lexile Analyzer scores each generated text, and its score is compared with the target to calculate
+    mean absolute error, the proportion within 50 Lexile points and the proportion moving in the intended direction.
+    Content preservation is assessed against the source article using BERTScore precision, recall and F1, sentence-embedding
+    similarity and normalized edit distance.
+  judge: Automated scoring uses the Lexile Analyzer, microsoft/deberta-xlarge-mnli for BERTScore, sentence-transformers/all-mpnet-base-v2
+    for semantic similarity and normalized edit distance.
+  scale: Lexile-point MAE; match and direction percentages; BERTScore precision, recall and F1; semantic similarity;
+    normalized edit distance.
+  validation: ''
+  score_meaning: Lower MAE means closer agreement with the target readability; higher match rate means more outputs
+    fall within ±50 Lexile points, and higher directional accuracy means more move toward the intended easier or
+    harder level. Higher BERTScores and semantic similarity indicate better content preservation, while higher normalized
+    edit distance indicates fewer edits under the paper's convention.
+  annotation_process: Generated outputs are scored automatically against the target Lexile score and the source
+    text. The authors also manually inspected outputs for 10 test samples, reviewing 30 generated articles and discussing
+    their suitability as educational materials.
+  results: One-shot LLaMA-2 70B achieved the best readability results, with MAE of 172.9 Lexile points and a 22.22%
+    match rate. Three-shot GPT-3.5 performed best on meaning preservation, with BERTScore F1 of 81.45% and semantic
+    similarity of 0.937.
+  limitations: The authors state that rewriting alone cannot reach every readability level, especially for scientific
+    material aimed at younger learners, and identify altered quotations, factual inaccuracies, uneven editing, excessive
+    shortening and unresolved integration of learning objectives.
+  sources:
+  - https://arxiv.org/abs/2406.12787
+  extracted: '2026-12-23'
+signals:
+  citations: 53
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_d3615d11b8]
   extracted: 2026-12-23

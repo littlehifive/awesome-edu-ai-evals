@@ -2,6 +2,7 @@ id: mathdial
 name: MathDial
 kind: benchmark
 year: 2023
+featured: true
 summary: 2,861 English one-to-one math tutoring dialogues in which 91 teachers recruited on Prolific tutored an LLM-simulated sixth-grade student holding a sampled wrong solution to a GSM8K word problem, with teacher-move labels; tutor response generation is scored with sBLEU, BERTScore, uptake, expert ratings, and success and telling rates against a simulated student.
 readme_section: tutoring
 links:
@@ -31,6 +32,50 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,861 dialogues (2,262 train, 599 test; 14,197 teacher-student utterance pairs)
+card:
+  task: Write the next tutor turn that guides a student through a math word problem, given the dialogue history,
+    problem information and a teacher-move category.
+  items_built: Teachers received a GSM8K problem, its worked solution and a student confusion selected from the
+    most frequent wrong final answer among 50 ChatGPT samples; InstructGPT generated student turns using one of
+    six misconception profiles from Booth et al. (2017). Teachers read guidelines and had to score 100% on an example-conversation
+    test before collecting dialogues, then recorded whether the confusion was resolved and whether the simulated
+    student behaved plausibly.
+  example: James writes a 3-page letter to 2 different friends twice a week. How many pages does he write a year?
+  scoring: Generated tutor turns are compared with teacher-written turns using sacreBLEU and BERTScore, with the
+    problem text using BERTScore and token-level F1, and with the preceding student turn using Uptake; experts also
+    rate coherence, correctness and equitable tutoring. Interactive evaluation reports the percentages of conversations
+    in which the simulated student reaches the correct answer or the tutor reveals it first within k turns.
+  judge: Automatic metrics and three expert annotators score tutor responses, with InstructGPT (text-davinci-003)
+    acting as the student in interactive evaluation.
+  scale: Coherence and equitable tutoring use three-point scales; correctness is 0/1; Success@k and Telling@k are
+    conversation percentages.
+  validation: Expert agreement was κ = 0.29 for coherence, 0.69 for correctness and 0.34 for equitable tutoring.
+  score_meaning: Higher coherence means better fit with the preceding dialogue, correctness measures whether the
+    response itself is correct, and equitable tutoring measures room for the student to explore the problem and
+    possible solutions. Higher Success@k means more students reach the answer within k turns, while lower Telling@k
+    means fewer tutors reveal it before the student reaches it independently; higher text overlap can also reflect
+    undesirable telling.
+  annotation_process: Each of the three expert annotators rated 50 responses on the three human-evaluation criteria.
+    During dialogue collection, teachers selected a move before writing each response and subsequently labeled problem-solving
+    success, confusion typicality and interaction typicality.
+  results: Flan-T5 3B had the highest model correctness score at 0.91, while Flan-T5 780M had the highest model
+    equitable-tutoring score at 2.19; their coherence scores were 2.84 and 2.85, respectively. Teacher-written reference
+    turns scored 0.98 for correctness, 2.42 for equitable tutoring and 2.94 for coherence.
+  limitations: LLM-simulated students can misrepresent real student confusions and change teachers' behavior or
+    motivation, the dataset covers only math and a subset of teaching moves in text, and immediate problem-solving
+    success does not measure long-term learning.
+  sources:
+  - https://arxiv.org/abs/2305.14536
+  - https://huggingface.co/datasets/eth-nlped/mathdial
+  - https://github.com/eth-nlped/mathdial
+  extracted: '2026-12-23'
+signals:
+  citations: 236
+  citations_source: OpenAlex
+  hf_downloads: 1672
+  github_stars: 104
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b481417639]
   extracted: 2026-12-22

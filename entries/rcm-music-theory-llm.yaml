@@ -41,6 +41,38 @@ facets:
   modality:
   - text
   size: one exam (9 of 10 questions; 21 sub-question prompts) in 4 encodings
+card:
+  task: Answer a music theory exam question about an encoded musical excerpt, responding in prose or generating
+    music in the requested encoding format.
+  items_built: The authors retained nine of the exam's ten questions, omitting a 10-point melody-composition question
+    because its evaluation was subjective. They manually typeset the music in MuseScore 4.4.4, exported MEI and
+    MusicXML, and converted MusicXML to ABC with abcweb and to Humdrum with the MusicXML-to-Humdrum Batch Converter.
+  example: ''
+  scoring: Responses were manually marked on the retained exam questions, and total evaluation scores were reported
+    as percentages for each model, encoding format and context condition. Scores from three runs of each prompt
+    were averaged.
+  judge: Human evaluators manually assigned the scores.
+  scale: Total evaluation score reported as a percentage, averaged over three runs.
+  validation: ''
+  score_meaning: Higher percentages indicate better performance on the retained exam questions. The RCM passing
+    threshold is 60%, and 70-79% earns Honors.
+  annotation_process: Each prompt was queried three times with temperature set to zero. All responses were manually
+    evaluated, and the results were analysed in Microsoft Excel 16.93.1.
+  results: Claude 3.5 Sonnet 2024-10-22 achieved the highest score, 75%, using MEI with context. The national average
+    for students taking Level 6 exams in 2024 was 88.0%.
+  limitations: The authors note that rapidly evolving models could make the results outdated and that corrupted
+    or unreadable generated files limited performance.
+  sources:
+  - https://arxiv.org/abs/2503.22853
+  - https://github.com/liampond/LLM-RCM
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_348d809cb8

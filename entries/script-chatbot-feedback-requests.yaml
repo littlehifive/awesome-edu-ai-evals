@@ -28,6 +28,44 @@ facets:
   rated_responses: true
   modality: [text]
   size: 1,409 prompt-response pairs from 136 students on 3 programming tasks
+card:
+  task: Label a student's programming-help request and the chatbot's response by feedback type, and classify the
+    response's correctness, problem-solving steps and disclosure of solutions or code.
+  items_built: 'The authors designed three curriculum-aligned programming tasks, checked for relevance and difficulty
+    by the course facilitator: Recursion Snippets, Happy Strings and Rental Properties. Students completed them
+    voluntarily in an unsupervised, self-paced setting, producing 241 chat sessions that were subsequently coded.'
+  example: ''
+  scoring: ''
+  judge: The reference labels were assigned by the first author, who had prior experience in qualitative coding.
+  scale: Up to three feedback-type labels per request or response; categorical labels for response correctness,
+    steps, solutions, examples, templates and corrections.
+  validation: ''
+  score_meaning: Correctness labels distinguish correct, partially correct and incorrect responses; step labels
+    distinguish a single step, multiple steps, and multiple steps with an explicit next step. Solution labels distinguish
+    partial from complete solutions, example labels distinguish simple from complex examples, and template labels
+    distinguish structural templates from completed implementations.
+  annotation_process: The coder first examined approximately 15% of chat sessions to check the deductive feedback
+    typology and add inductive categories, then applied the combined scheme to the remaining material. Each request
+    and response was a separate coding unit, with the full session used to resolve uncertainty; the first author
+    coded all chat data twice. Students could optionally rate responses with thumbs-up or thumbs-down and add written
+    comments.
+  results: SCRIPT, based on GPT-4o-mini, matched the requested feedback types in 75% of 891 feedback-request pairs,
+    including responses that supplied additional feedback types. Among 1,016 problem-related responses, 81% were
+    fully correct, 14% partially correct and 5% incorrect.
+  limitations: The authors identify possible behavior changes from students knowing they were observed, unrestricted
+    tool experimentation, researcher interpretations that may differ from students' intentions, and limited generalizability
+    from one university course in Germany.
+  sources:
+  - https://arxiv.org/abs/2507.17258
+  - https://osf.io/tg5r3/
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_65c4f04611]
   extracted: "2026-12-23"

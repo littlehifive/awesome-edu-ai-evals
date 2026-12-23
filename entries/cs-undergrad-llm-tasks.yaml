@@ -46,6 +46,45 @@ facets:
   modality:
   - text
   size: 150 coding problems, 35 email prompts, 13 concept prompts, plus code and course assignment prompts
+card:
+  task: Respond to a prompt by explaining or commenting on code, helping solve an assignment, solving an interview
+    coding problem, explaining a computer science concept or framework, or drafting an email.
+  items_built: The authors created most datasets using assignments and course materials the evaluators had completed,
+    including Operating Systems, algorithms and humanities coursework. The tasks included 10 code samples in Python,
+    Java, C/C++ and SQL, 150 LeetCode questions selected from the NeetCode roadmap, 13 concept-learning prompts
+    and 35 email scenarios.
+  example: '"Write an email to your university''s accessibility services office to request accommodations for a
+    disability that affects your ability to complete coursework."'
+  scoring: Evaluators rated responses on task-specific criteria, using assignment rubrics for programming and theoretical
+    assignments; task results are means and standard deviations across response ratings. Interview solutions were
+    submitted to LeetCode, with accuracy calculated as the percentage passing all test cases after the initial response
+    and up to three correction attempts.
+  judge: Seven pre-final and final-year undergraduate computer science students from two universities rated responses,
+    while LeetCode test cases determined interview-solution correctness.
+  scale: Human ratings from 1 to 10, summarized by task mean and standard deviation; interview solutions marked
+    correct or incorrect, summarized as percentage accuracy.
+  validation: ''
+  score_meaning: Higher ratings indicate better performance, with 10 denoting outstanding performance. An interview
+    solution is correct only if it passes every test case within the allowed attempts.
+  annotation_process: Each response was rated by one evaluator, who also conducted its qualitative analysis; task
+    assignments reflected coursework the evaluator had completed and aced. The paper gives humanities weights of
+    2 for critical analysis, 1 for informativeness and 3 for creative solutions, while also stating that humanities
+    criteria were equally weighted. For interview problems, failing test cases or errors were fed back to the model
+    for correction.
+  results: ChatGPT (3.5) and GitHub Copilot Chat tied for the highest interview-question accuracy at 96.5%. No single
+    model led across all tasks.
+  limitations: The authors acknowledge potential bias from creating most datasets themselves and basing the results
+    and recommendations on their own interpretations.
+  sources:
+  - https://arxiv.org/abs/2402.01687
+  extracted: '2026-12-23'
+signals:
+  citations: 29
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f36f8a3b32

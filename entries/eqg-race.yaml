@@ -42,6 +42,31 @@ facets:
   modality:
   - text
   size: 20,486 samples (18,501 train, 1,035 development, 950 test)
+card:
+  task: Generate an examination-style reading comprehension question from a passage and a supplied answer.
+  items_built: The dataset was extracted from RACE English exams for Chinese students by removing cloze and general-style
+    questions. Each sample also includes a split passage, a key sentence, its tag and its maximum ROUGE score.
+  example: ''
+  scoring: Generated questions are evaluated with BLEU-1, BLEU-2, BLEU-3, BLEU-4, ROUGE-L and METEOR, alongside
+    human ratings of fluency, relevancy and answerability.
+  judge: Automatic text metrics and three human annotators assign the scores.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: Three annotators rated 100 samples for fluency, relevancy and answerability.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/jemmryx/EQG-RACE
+  - https://doi.org/10.1609/aaai.v35i14.17553
+  extracted: '2026-12-23'
+signals:
+  citations: 74
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 30
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_561b8978d0

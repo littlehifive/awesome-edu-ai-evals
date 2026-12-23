@@ -30,6 +30,39 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: "7,380 tasks from 138 exam forms, 2007-2024 (v1 release)"
+card:
+  task: Answer each Ukrainian exam question with the required option letters or numbers, ordered sequence, matching
+    pairs, or calculated result.
+  items_built: The maintainers parsed and hand-transcribed 7,380 tasks from 138 exam forms dated 2007-2024, comprising
+    118 ZNO and 20 NMT forms. The archival release corrects content in 152 tasks and adds review metadata; all 230
+    mathematics tasks were re-read against the source LaTeX.
+  example: Образ Прометея символізує силу й нескореність народу у творі Тараса Шевченка
+  scoring: Model answers are compared with the official answer keys, and the paper reports average exam points by
+    task type across the selected exams.
+  judge: Answers are checked automatically against the official answer keys using the UA-LLM framework.
+  scale: Accuracy against the answer key; average exam points by task type.
+  validation: ''
+  score_meaning: Higher scores mean more correct answers and more exam points earned. The reported "max solvable"
+    ceiling counts only tasks that can be solved with text-only input.
+  annotation_process: Outputs are compared automatically with the answer key; if a model supplies more answers than
+    required, only the first entry is used.
+  results: GPT-4o performed best overall, while Gemini-1.5 Pro and GPT-4 Turbo outperformed it on complex, unstructured
+    arithmetic reasoning tasks.
+  limitations: The archival release retains documented defects affecting 1,631 tasks, including missing answers,
+    incomplete image and table content, duplicate tasks, malformed fields and incorrect answer keys.
+  sources:
+  - https://arxiv.org/abs/2501.06715
+  - https://huggingface.co/datasets/NLPForUA/zno-eval
+  - https://huggingface.co/datasets/NLPForUA/zno-eval-v2
+  - https://github.com/NLPForUA/ZNO
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: 275
+  github_stars: 12
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f89b57dad0]
   extracted: 2026-12-23

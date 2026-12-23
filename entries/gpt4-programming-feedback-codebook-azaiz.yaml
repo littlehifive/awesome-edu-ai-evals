@@ -42,6 +42,46 @@ facets:
   modality:
   - text
   size: codebook of binary feedback categories; 55 submissions, each given feedback three times (not released)
+card:
+  task: Generate feedback on a student's Java submission using the assignment specification, identifying errors
+    and suggesting corrections and code-style improvements.
+  items_built: The framework was applied to authentic submissions for the SimpleWhileLoop and Queue assignments
+    from LMU Munich's first-year Java course, drawn from data from 695 consenting students in winter 2021/22. Three
+    computing education researchers developed the codebook by extending categories from an earlier GPT-3.5 study
+    with categories identified in the generated feedback.
+  example: '"Find all kinds of errors, including logical ones, and provide hints for their correction or improvement,
+    including suggestions for code style. [CODE OF STUDENT SUBMISSION]"'
+  scoring: Researchers manually coded feedback characteristics and reported their frequencies by assignment. The
+    model's classification of submissions as correct or incorrect was compared with syntactic and functional correctness
+    established using unit tests, yielding accuracy, precision and recall by run, by assignment and overall.
+  judge: Three computing education researchers with extensive experience in correction, feedback and qualitative
+    analysis coded the outputs.
+  scale: Categorical feedback labels and their frequencies; accuracy, precision and recall for submission-correctness
+    classification.
+  validation: ''
+  score_meaning: Completely correct correction means the feedback addresses every issue, contains only correct corrections
+    and meets the assignment requirements; partially correct feedback includes components that introduce new issues.
+    Higher accuracy means more submission-correctness judgments agree with the unit-test-based reference.
+  annotation_process: Feedback was generated three times per submission in randomized order, producing 99 outputs
+    for SimpleWhileLoop and 84 for Queue. All outputs were manually analyzed through qualitative thematic analysis,
+    with all three researchers involved in classification and category development. When correctness judgments were
+    implicit, researchers used terms such as "error" and "correction" to interpret them, excluding style and optimization
+    suggestions from errors.
+  results: GPT-4 Turbo achieved overall classification accuracy of 0.84, precision of 0.91 and recall of 0.56. Its
+    feedback was complete and fully correct in 52% of outputs, compared with 31% for GPT-3.5 in the earlier study
+    on the same dataset.
+  limitations: The authors identify ongoing model changes, variation across regenerated outputs, dependence on programming
+    language and task specifications, and limitations of qualitative content analysis as threats to validity.
+  sources:
+  - https://arxiv.org/abs/2403.04449
+  extracted: '2026-12-23'
+signals:
+  citations: 134
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_4badc88a01

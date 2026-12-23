@@ -43,6 +43,45 @@ facets:
   modality:
   - text
   size: 65 graded solutions (main test set), plus 5 stress-test cases
+card:
+  task: Write feedback on the mathematical correctness, style and presentation of a submitted proof for a first-year
+    university mathematics exercise.
+  items_built: Three student co-authors who had completed Imperial College London's IUM module independently wrote
+    65 solutions to course questions, including inadvertent mistakes and deliberately planted misconceptions or
+    conceptual errors.
+  example: ''
+  scoring: Five grading models independently convert each model's feedback and the exercise question, without seeing
+    the submitted proof, into a numerical grade, which is compared with the reconciled human grades using Pearson
+    correlation across the dataset. The reported score is the lowest correlation across the five graders; average
+    feedback word count measures conciseness.
+  judge: The grading models are gpt-4o, gpt-4.1-nano, gpt-5-nano, gpt-5-mini and gpt-4o-mini, using reconciled human
+    grades as the reference.
+  scale: Derived grades from 0 to 5; worst-grader Pearson correlation and average feedback length in words.
+  validation: The two independent human grading runs had Pearson correlation 0.4910, exact agreement of 32.3% and
+    agreement within one point of 72.3%.
+  score_meaning: The rubric assigns 1/5 to work with some correct ideas but an invalid mathematical argument, and
+    4/5 to a correct solution with minor mistakes. Higher correlation means grades inferred from the feedback track
+    human judgments more closely, even under the least successful grading model.
+  annotation_process: 'Three human markers supplied grades and short feedback: two each marked half the dataset,
+    while the third independently marked all items. One author manually reviewed every disagreement between the
+    two grading runs and reconciled the grades. The automated grading prompt was selected from fewer than 20 candidates
+    by maximizing correlation between grades inferred from human feedback and human grades on the full dataset.'
+  results: GPT-4.1-2025-04-14 with the ms_w_example_final workflow achieved the highest worst-grader Pearson correlation,
+    0.572, with an average feedback length of 264 words.
+  limitations: The authors identify the small dataset, prompt-development leakage affecting 32 questions, ceiling
+    effects from human grading disagreement and relatively simple problems, and limited measurement of pedagogical
+    quality as limitations.
+  sources:
+  - https://arxiv.org/abs/2601.03458
+  - https://github.com/agohr/math_tutor
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c862c73783

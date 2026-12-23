@@ -45,6 +45,46 @@ facets:
   modality:
   - text
   size: 24 benchmarks (19 Likert, 5 boolean); validation case study on 311 quiz questions
+card:
+  task: Generate a lesson plan and classroom resources for a specified subject and key stage.
+  items_built: Oak developed the evaluation criteria from its curriculum principles and codified examples of good
+    lesson design. The study applied them to 2,249 user-created Aila lessons and 2,736 Aila lessons generated without
+    user input or content anchoring.
+  example: '"What is the Atacama Desert known for?" Correct answer: "Being one of the driest places on Earth"; distractors:
+    "Its large rainforest", "Its snowy mountains", "Its tropical beaches".'
+  scoring: The automated judge evaluates relevant lesson components against each criterion and returns a rating
+    with a justification. In the distractor case study, the mean of 10 automated ratings per question was compared
+    with a teacher's rating using mean squared error and quadratic weighted kappa.
+  judge: The automated judge is gpt-4o-2024-08-06 with temperature 0.5.
+  scale: Nineteen criteria use 1-5 ratings and five use true/false; distractor-rating agreement is measured with
+    mean squared error and quadratic weighted kappa.
+  validation: On 311 multiple-choice questions, revising the judge prompt reduced mean squared error against teacher
+    ratings from 3.83 to 2.95 (p = 0.00640) and increased quadratic weighted kappa from 0.17 to 0.32. Exact agreement
+    increased from 19% to 27%.
+  score_meaning: For answer differentiation, 1 means the correct answer and distractors are clearly distinguishable,
+    while 5 means they differ subtly enough to require careful thought while remaining fair. Lower mean squared
+    error and higher quadratic weighted kappa indicate closer agreement with teachers.
+  annotation_process: Oak recruited 20 qualified primary and secondary teachers working at the organisation, with
+    an average of 14 years of teaching experience, to rate randomly assigned questions in their subject specialism
+    and justify each rating. One participant's ratings were excluded because question assignment had not distinguished
+    primary from secondary expertise; each question had one human evaluator. Researchers analysed justifications
+    for scores of 1, 3 and 5 and large human-judge disagreements, then added guidance and example ratings to the
+    judge prompt.
+  results: ''
+  limitations: The authors identify the narrow focus on multiple-choice answer differentiation as a limit on generalisability
+    and note that time constraints prevented multiple human evaluators from rating each question.
+  sources:
+  - https://arxiv.org/abs/2502.10410
+  - https://github.com/oaknational/oak-ai-autoeval-tools
+  - https://www.thenational.academy/blog/how-do-we-ensure-our-ai-generated-resources-are-high-quality
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 18
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3efa9297a6

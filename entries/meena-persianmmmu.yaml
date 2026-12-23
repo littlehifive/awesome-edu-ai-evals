@@ -47,6 +47,39 @@ facets:
   - text
   - image
   size: 7,483 Persian and 3,067 English multiple-choice questions
+card:
+  task: Select the correct answer to a Persian or English multiple-choice educational question using its text and
+    accompanying image.
+  items_built: The authors compiled 6,936 questions from the Pellekan Yadgiri platform and 547 from online sources,
+    drawing on questions written by a broad pool of educators, then cleaned, deduplicated and filtered them for
+    visual content. GPT-4o translated a 3,067-question subset into English and checked semantic alignment on a 1-5
+    scale; translations scoring at least 4 were retained, while lower-scoring translations underwent review or revision.
+  example: ''
+  scoring: The option extracted from each generated response is compared with the correct answer, and accuracy is
+    the proportion of questions answered correctly. Results are reported separately by language and experimental
+    setting.
+  judge: Regex rules extract answer choices, with GPT-4o-mini handling unmatched responses before comparison with
+    the answer key.
+  scale: Correct or incorrect per question; aggregate accuracy from 0 to 1.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; an accuracy of 0.50 means half the evaluated
+    questions were answered correctly.
+  annotation_process: Regex patterns first identify explicit option selections, but fail to match approximately
+    half of responses. GPT-4o-mini then infers the selected option in unmatched responses and identifies reports
+    of missing images, incorrect image references or failure to understand the question.
+  results: Gemini-2.0-flash achieved the highest Persian accuracy, 0.504 with First Describe prompting, and the
+    highest English accuracy, 0.494 in the zero-shot setting.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2508.17290
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: 14
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_d0c68bc981

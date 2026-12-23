@@ -55,6 +55,38 @@ facets:
   modality:
   - text
   size: 805 subject-knowledge and 292 pedagogy multiple-choice items, 3,462 essays, five sets of 471 teacher decision items, and three knowledge-tracing sets (3,146 to 5,000 sequences)
+card:
+  task: Answer subject and pedagogy questions, predict a student's next response correctness from prior interactions,
+    score student essays, or make instructional decisions from classroom discourse, depending on the item.
+  items_built: The authors combined existing exams, student interaction logs, classroom essays and lesson transcripts,
+    including 5,000 sampled XES3G5M sequences and material drawn from 1,660 NCTE transcripts. They translated Chinese
+    exam questions and OCR-extracted Korean exam text with GPT-4.1-mini, manually corrected Korean OCR errors and
+    verified those translations, and reconstructed CSEDM questions and knowledge concepts from student Java code
+    with GPT-4o-mini.
+  example: ''
+  scoring: Knowledge-tracing predictions are evaluated against recorded correctness labels using accuracy and area
+    under the ROC curve (AUC).
+  judge: Recorded student-response correctness labels provide the reference for knowledge tracing.
+  scale: Knowledge tracing uses accuracy and AUC, reported as percentages.
+  validation: ''
+  score_meaning: Higher knowledge-tracing accuracy means more correct predictions of student response correctness;
+    higher AUC means better discrimination between correct and incorrect responses.
+  annotation_process: Knowledge-tracing predictions are compared automatically with correctness labels in the student
+    interaction records.
+  results: Pedagogy-R1-7B achieved the highest reported scores in teacher decision-making (54.76%), pedagogical
+    knowledge (31.67%) and essay scoring (15.83%). Its knowledge-tracing scores were 54.99% AUC and 52.03% accuracy.
+  limitations: Copyright restrictions prevent release of the Korean exam dataset or models trained on it, and access
+    to the NCTE data requires a research data-sharing agreement.
+  sources:
+  - https://arxiv.org/abs/2505.18467
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b472562490

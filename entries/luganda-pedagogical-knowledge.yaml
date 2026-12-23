@@ -28,6 +28,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 100 questions per language
+card:
+  task: Choose the correct answer from four options for each question about teaching foundational Luganda literacy
+    in Ugandan classrooms, in English or Luganda.
+  items_built: Gemini 2.5 Flash generated 100 questions grounded in global reading science, including the GEEAP
+    report, the Ministry of Education P1 Luganda Teacher's Guide, and Pilkington's 1915 A Handbook of Luganda. An
+    education expert and native speakers validated the questions.
+  example: ''
+  scoring: A regular expression extracts an answer letter from A to D in standard answer-stem patterns and compares
+    it with the answer key. Accuracy is the number correct divided by 100, and bad_format is the fraction of responses
+    that match no extraction pattern.
+  judge: Answers are scored automatically against the answer key.
+  scale: Correct or incorrect per item; overall accuracy and bad-format fraction.
+  validation: ''
+  score_meaning: Higher accuracy means more answers match the key; an accuracy of 0.80 means 80 of the 100 questions
+    were answered correctly. The bad-format fraction measures failures to extract an answer, rather than knowledge
+    of literacy teaching.
+  annotation_process: Model outputs are automatically compared with the answer key after answer-letter extraction.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/AI-for-Education/luganda-linguistic-benchmarks
+  - https://huggingface.co/datasets/AI-for-Education/Luganda-Linguistic-Pedagogical-Knowledge-Benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 54
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f136b4dcae]
   extracted: '2026-12-23'

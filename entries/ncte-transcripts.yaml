@@ -41,6 +41,44 @@ facets:
   modality:
   - text
   size: 1,660 lesson transcripts from 317 teachers
+card:
+  task: Classify a student utterance, teacher utterance or student-teacher exchange for on-task talk, student reasoning,
+    high teacher uptake or a focusing question.
+  items_built: Professional transcribers transcribed recordings captured with three cameras and teacher and student
+    microphones, replacing names with anonymous identifiers. Experts labeled 2,348 student-teacher utterance pairs
+    for on-task talk, uptake and focusing questions, and a separate sample of 2,000 student utterances for reasoning.
+  example: 'S: Four fifths - no, 80 percent. T: How come you can''t put it there?'
+  scoring: Predicted discourse labels are compared with the human reference labels using accuracy, precision, recall
+    and F1 for each discourse feature. Reported results are averaged across five-fold cross-validation.
+  judge: Expert annotators provide the reference labels, including two math coaches who are experts in the MQI coding
+    instrument for student reasoning.
+  scale: Binary labels, 0 or 1, for each discourse feature; accuracy, precision, recall and F1 averaged across five
+    folds.
+  validation: The student-reasoning raters reached 90% agreement on a 200-item calibration set.
+  score_meaning: A label of 1 indicates on-task talk or student reasoning, or the top category for uptake or focusing
+    questions; all other cases receive 0. Higher accuracy and F1 indicate closer agreement with the human labels,
+    with F1 balancing precision and recall.
+  annotation_process: Experts' majority labels were used for on-task talk, uptake and focusing questions, with the
+    latter two reduced from multilevel scales to binary labels. For reasoning, the authors sampled student utterances
+    of at least eight words, oversampled lessons with high explanation scores, limited sampling to five utterances
+    per transcript and weighted selection by classroom racial and ethnic diversity. Each reasoning example was randomly
+    assigned to one of two math coaches.
+  results: RoBERTa achieved F1 scores of 0.942 for Student on Task, 0.923 for Teacher on Task, 0.688 for High Uptake,
+    0.651 for Student Reasoning and 0.501 for Focusing Question.
+  limitations: The authors identify limited demographic and historical representativeness, subjective labels and
+    possible rater bias, unmeasured confounders in outcome correlations, missing questionnaire data, student speakers
+    unlinked to administrative records, and speaker-assignment errors in some transcripts.
+  sources:
+  - https://arxiv.org/abs/2211.11772
+  - https://github.com/ddemszky/classroom-transcript-analysis
+  extracted: '2026-12-23'
+signals:
+  citations: 109
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 47
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

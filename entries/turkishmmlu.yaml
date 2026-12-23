@@ -44,6 +44,44 @@ facets:
   modality:
   - text
   size: 10,032 questions (9,807 test); public subset of 900 test and 45 dev questions
+card:
+  task: Choose the correct answer from five options for each Turkish high-school curriculum question.
+  items_built: Curriculum experts wrote and verified the questions on the Ministry of Education's EBA platform;
+    the authors excluded image-based questions and divided the collection into 9,807 test questions and 225 development
+    questions, with a separate 900-question test subset containing 100 per subject. The authors repeatedly reviewed
+    random samples of 30 questions and revised their parsing code until formatting was consistent across consecutive
+    review rounds.
+  example: Aşağıdakilerden hangisi 1923'ten sonra Türk dış politikasında ele alınıp çözümlenmeye çalışılmış konulardan
+    biri değildir?
+  scoring: EleutherAI's lm-evaluation-harness compares predicted options with the correct answers and calculates
+    accuracy for each subject. The reported overall score is the unweighted mean of accuracy across the nine subjects.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; macro-averaged subject accuracy as a percentage.
+  validation: Across 32 open-source models, five-shot scores on the 900-question subset and full test set had a
+    Pearson correlation of 0.999.
+  score_meaning: A response counts as correct when its selected option matches the answer key, with no partial credit.
+    Higher scores mean more correct answers, giving each subject equal weight.
+  annotation_process: 'Answers are scored automatically: open-source models are evaluated using option log probabilities,
+    while closed-source outputs and chain-of-thought solutions are generated with greedy decoding and parsed with
+    regular expressions to extract the predicted option.'
+  results: GPT 4o achieved the highest score on TurkishMMLUsub, reaching 88.2% with five-shot chain-of-thought prompting
+    and 83.1% in the main five-shot evaluation. Llama-3 70B-IT led open-source models in the main evaluation with
+    67.3%.
+  limitations: The benchmark is limited to text-only, high-school multiple-choice assessment, may contain questions
+    encountered during model pretraining, and retains the original answer-choice order despite possible effects
+    on performance.
+  sources:
+  - https://arxiv.org/abs/2407.12402
+  - https://huggingface.co/datasets/AYueksel/TurkishMMLU
+  - https://github.com/ArdaYueksel/TurkishMMLU
+  extracted: '2026-12-23'
+signals:
+  citations: 82
+  citations_source: OpenAlex
+  hf_downloads: 2940
+  github_stars: 15
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8d8b8bd38a

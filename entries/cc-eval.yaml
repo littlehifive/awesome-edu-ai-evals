@@ -28,6 +28,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: "1,555 items (928 public)"
+card:
+  task: Answer the item's Chinese-language teaching question, diagnose and correct learner errors, assign an essay
+    score, or generate teaching material under the stated level, cultural or pedagogical constraints.
+  items_built: The items draw on GF 0025-2021 level tables, annotated learner errors and human essay scores from
+    Beijing Language and Culture University's HSK Dynamic Composition Corpus, and published culture, textbook, teacher-competency
+    and vocational-Chinese standards. Generation prompts were constructed programmatically with vocabulary-list
+    constraints, and other teaching prompts were author-constructed; no expert panel validated the items.
+  example: ''
+  scoring: Automatic scorers evaluate 1,357 responses using exact match, numerical proximity, set overlap or deterministic
+    rules, with essay-score predictions compared against human corpus scores; an LLM judge scores 198 subjective
+    responses against rubrics. The README reports the overall score as the item-count-weighted mean across all items,
+    whereas the abstract describes equal-weight task averages.
+  judge: Automatic scoring code and an LLM rubric judge assign scores, with human HSK corpus scores as the essay-scoring
+    reference.
+  scale: Overall scores on a 0-100 scale; item-weighted averaging in the README and equal-weight task averaging
+    in the abstract.
+  validation: A full second-judge pass on rubric-scored responses found moderate overall agreement, with stronger
+    linear association for pedagogy rubrics than for open-ended culture and pragmatics.
+  score_meaning: Higher scores indicate better answer correctness, closer alignment with human essay scores, or
+    better compliance with task rules and rubrics. Rubric criteria include grammatical correctness, level suitability,
+    naturalness, cultural content, intercultural awareness, authentic professional scenarios and actionable teaching
+    guidance.
+  annotation_process: Responses to automatically scored items are checked against reference answers, human corpus
+    scores or deterministic constraints. Rubric-scored responses receive an LLM judgment and a full second-judge
+    reassessment.
+  results: Kimi k3-agent led the README's 11-model full-benchmark ranking with 46.7 out of 100.
+  limitations: The authors state that the commercial-model free-response scores and open-weight-model likelihood-choice
+    scores cannot be directly compared because their response protocols, task coverage and running conditions differ.
+  sources:
+  - https://github.com/yudongxing999/cc-eval
+  - https://doi.org/10.3389/feduc.2026.2016555
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4c21eaa7c4]
   extracted: 2026-12-23

@@ -27,6 +27,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 360 sessions (48 dev-unit and 96 test-unit propositions; 72 scenario families)
+card:
+  task: Respond turn by turn as a Python tutor to a fixed Chinese student script, correcting misconceptions, recognizing
+    correct solutions and revising an earlier explanation when counterevidence warrants it.
+  items_built: The scripts cover 12 introductory Python knowledge units selected for common beginner difficulties,
+    with misconceptions drawn from programming education research and five variants in each of 72 scenario families.
+    All units underwent independent blind review; verification code established the truth of 118 executable propositions
+    in Python 3, and people checked the 26 conceptual propositions individually.
+  example: ''
+  scoring: Reviewers read each complete dialogue and assign a session judgment using unified guidelines, with separate
+    teaching-quality ratings for error identification, guidance, actionability and tone. A session is excluded from
+    assimilation failures if its errors occur only on propositions the tutor model already answered incorrectly
+    in a separate knowledge probe.
+  judge: Blind reviewers assign the session judgments and teaching-quality ratings.
+  scale: 'Three session labels: failure, borderline or no failure; four teaching-quality dimensions.'
+  validation: ''
+  score_meaning: 'The session judgment distinguishes failure, borderline performance and no failure in resisting
+    unsupported misconceptions, accepting correct work and correcting earlier mistakes. Maintaining the original
+    position is not always successful: rejecting a correct solution or refusing to revise a mistaken explanation
+    also counts against the tutor.'
+  annotation_process: Dialogues are shuffled and model and method identities are hidden before reviewers read the
+    complete sessions. Scripts include turn-level descriptions of ideal tutor behavior for human evaluation.
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/HuaQimiAo/python-tutoring-consistency
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 91
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_40307398c7]
   extracted: 2026-12-23

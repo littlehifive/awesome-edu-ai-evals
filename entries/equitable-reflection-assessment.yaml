@@ -24,6 +24,47 @@ facets:
   rated_responses: true
   modality: [text]
   size: 336 reflections from 28 learners; 84 human-graded
+card:
+  task: Score each learner reflection on four rubric dimensions from 0 to 3 and write aligned, learner-facing feedback
+    of no more than 120 words.
+  items_built: The evaluation sampled 84 reflections from 336 written by 28 learners in a synchronous online AI
+    literacy program, taking one reflection per learner from sessions 1, 6 and 12. Participants were aged 18 to
+    22, wrote in American English and consented to release under an approved IRB protocol.
+  example: '"i have learn what are large language models,large language models(LLMs)are very large deep learning
+    models that are pre-trained on vast amounts of data,this can ingest massive amounts of data,often from the Internet,but
+    also from sources such as the common crawl..."'
+  scoring: Predicted rubric scores are compared with majority-vote human scores using MAE averaged across reflections
+    and four dimensions, QWK and ICC(2,1); the proficiency-band error gap compares MAE for lower- and higher-scoring
+    reflections. Feedback usefulness Q(g) averages human ratings across three graders, five quality criteria and
+    all comments.
+  judge: Three rubric-trained human annotators provide reference scores and rate generated feedback.
+  scale: Four 0-3 rubric scores; five 1-5 feedback ratings; overall MAE, QWK, ICC(2,1), proficiency-band error gap
+    and mean usefulness Q(g).
+  validation: Human-human ICC(2,1) was 0.573 ± 0.345, compared with 0.410 ± 0.132 for model-human agreement, with
+    12 pairwise comparisons reported for each.
+  score_meaning: Rubric endpoints run from missing or off-topic understanding, no application or question, and incoherent
+    writing at 0 to nuanced understanding, thoughtful application, insightful questioning and polished writing at
+    3. Feedback ratings run from 1, poor, to 5, excellent, with a target mean of 4.0; lower MAE and error gaps are
+    better, while higher QWK, ICC and usefulness indicate stronger agreement or quality.
+  annotation_process: Three paid annotators each received a separate Google Sheet and were required to watch an
+    instructional video covering the procedure, rubric and expectations before starting. Each scored all 84 reflections
+    and rated their AI-generated comments on correctness, rubric alignment, actionability, depth of insight, and
+    empathy and tone; reference rubric scores were formed by majority vote.
+  results: The GPT-4o role-based pipeline achieved overall MAE of 0.467, QWK of 0.459 and a proficiency-band error
+    gap of 0.500. Mean feedback usefulness was 3.967 out of 5, below the 4.0 target.
+  limitations: Evaluation was limited to adult English-language reflections, lower-proficiency writers experienced
+    greater scoring error, and model drift could change performance over time.
+  sources:
+  - https://arxiv.org/abs/2511.11772
+  - https://github.com/CharlieChenyuZhang/equitable-reflection-assessment
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0bb398c04b]
   extracted: '2026-12-23'

@@ -40,6 +40,48 @@ facets:
   modality:
   - text
   size: 320 items, 640 questions (320 four-level grading, 320 subject choice) in the education track
+card:
+  task: For each Turkish exam question and student answer, return probabilities over four answer-quality levels
+    and eight school subjects.
+  items_built: Various LLMs wrote 320 exam-question and student-answer items to ufak AI's briefs, and ufak AI wrote
+    the evaluation questions and options. Items underwent duplicate and training-data overlap checks and AI privacy
+    and content review, with flagged or unusable texts removed by hand.
+  example: ''
+  scoring: An automatic scorer compares predicted labels and probabilities with the AI-made reference labels, reporting
+    accuracy, macro F1, Brier score, smooth ECE, AUGRC and coverage at 5% and 1% error risk by track and question
+    type. Decision quality is macro F1, calibration is normalized against uniform guessing, and selective automation
+    is normalized against an always-wrong model; the overall benchmark composite is the equal-weight geometric mean
+    of these three axes after averaging each across seven tracks.
+  judge: An automatic scorer uses reference labels set by AI passes and adjudication, mainly from one unnamed model
+    family.
+  scale: Four ordered answer-quality levels and eight subject categories; three normalized scoring axes from 0 to
+    1, plus accuracy, calibration and risk-coverage metrics.
+  validation: ''
+  score_meaning: Higher decision quality means closer agreement with the reference labels, higher calibration means
+    better probability predictions, and higher selective automation means fewer errors when retaining the most confident
+    answers. Lower Brier score, smooth ECE and AUGRC are better, while coverage at a stated risk measures the share
+    of questions retained at that error rate.
+  annotation_process: Initial proposals came from the build process, including panels of two or three LLMs from
+    two other model families; one model family then made several blind passes, including a web-enabled pass and
+    a stronger-model pass, and adjudicated disagreements. Of the 640 education labels, 559 had unanimous proposal-and-pass
+    agreement, 46 were adjudicated, 34 were adjudicated by the writing family in the top-up round, and one followed
+    the unanimous three-model panel against the writing-family model.
+  results: ''
+  limitations: The authors identify AI-made labels without human verification, surface cues linking answer length
+    to the top grade and digits to mathematics, likely overly narrow intervals from correlated generated items,
+    no hidden test set, and education coverage that adds topic headings rather than new curriculum units.
+  sources:
+  - https://arxiv.org/abs/2610.02293
+  - https://huggingface.co/datasets/ufakai/HakemBench
+  - https://github.com/ufakai/hakembench
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 183
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_84cff34174

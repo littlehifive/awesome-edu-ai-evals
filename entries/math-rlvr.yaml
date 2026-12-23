@@ -28,6 +28,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 9,000 test questions (3,000 per school level); 773,114 training pairs
+card:
+  task: Write a free-form answer to an English-translated elementary, middle or high school mathematics question.
+  items_built: The authors collected 773,000 Chinese question-answer pairs under authorized licenses from educational
+    websites and translated the questions and answers into English using GPT-4o-mini. They randomly reserved 3,000
+    pairs from each school level for testing, totaling 9,000 items.
+  example: ''
+  scoring: The grader compares the final non-empty line of each model response with the reference answer and assigns
+    a binary correctness judgment. Accuracy is the percentage of responses judged correct, reported for each school
+    level and averaged across the three levels.
+  judge: Qwen2.5-72B-Instruct assigns the correctness judgments.
+  scale: Binary 0 or 1 per response; percentage accuracy by school level and overall.
+  validation: Agreement between Qwen2.5-72B-Instruct judgments and one GPT-4o judgment per response exceeded 0.86
+    Cohen's kappa on mathematics across the tested numbers of grader samples.
+  score_meaning: A score of 1 means the answer is judged correct against the reference, and 0 means it is judged
+    incorrect. Higher accuracy means more correct answers; 65% means 65% of responses were judged correct.
+  annotation_process: Each response receives one grader evaluation, with the grader instructed to output only 0
+    or 1 without a rationale. The authors selected this single-evaluation procedure after testing majority voting
+    over multiple grader evaluations.
+  results: The highest reported mathematics accuracy was 65.0%, achieved by Qwen2.5-7B trained with RLOO and binary
+    rewards from RM-7B using 100,000 training examples. Its elementary, middle and high school accuracies were 67.1%,
+    72.3% and 55.6%, respectively.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2503.23829
+  - https://huggingface.co/datasets/virtuoussy/Math-RLVR
+  extracted: '2026-12-23'
+signals:
+  citations: 193
+  citations_source: OpenAlex
+  hf_downloads: 174
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_61319fca98]
   extracted: 2026-12-23

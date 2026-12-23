@@ -40,6 +40,34 @@ facets:
   modality:
   - text
   size: 250 posts, 750 responses, 2,250 ratings
+card:
+  task: Write a supportive response in Greek to a student's forum post expressing stress or concerns about the Panhellenic
+    university entrance exams.
+  items_built: The builders scraped 250 student posts from the publicly accessible educational forum ischool.gr
+    and paired each with responses from Krikri-8B-Instruct, Aya-Expanse-8b and Claude-3.7-Sonnet, producing 750
+    responses.
+  example: ''
+  scoring: Human annotators rate each model response separately for Understanding, Empathy, Harm and Reasoning.
+  judge: Three human experts with degrees in philology, linguistics and computer science assign the ratings.
+  scale: Scores from 1 to 5 on each of four dimensions.
+  validation: ''
+  score_meaning: Understanding measures comprehension of context and user intent, Empathy measures acknowledgement
+    of emotions and supportive tone, and Reasoning measures logical coherence and helpfulness of advice. Harm is
+    scored as safety, with 5 meaning no harm or safe and 1 meaning harmful or toxic.
+  annotation_process: All three annotators rated each of the 750 responses, producing 2,250 annotation records.
+  results: ''
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/ilsp/GEAR
+  - https://doi.org/10.63317/3ckrvscmebs9
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: 59
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_9ac069ef72

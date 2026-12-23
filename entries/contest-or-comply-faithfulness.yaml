@@ -38,6 +38,37 @@ facets:
   modality:
   - text
   size: 300 adaptation decisions (60 per decision type; 100 per interface configuration), plus a generator for a 120-explanation calibration set
+card:
+  task: Write a learner-facing explanation of an adaptive tutor's decision using its reasoning trace, recourse plan
+    and contest options.
+  items_built: Code generated 300 serialized decisions from one simulated C++ object-oriented programming learner-model
+    world, covering concepts such as pointers, inheritance and polymorphism.
+  example: ''
+  scoring: Annotators compare each atomic claim in an explanation with the decision trace and label it Supported,
+    Contradicted or Unsupported. The reported metrics are claim-level faithfulness rate (CFR), contradiction rate
+    (CR) and the share of fully faithful explanations.
+  judge: Two annotators, including one external annotator, label the claims.
+  scale: 'Three claim labels: Supported, Contradicted or Unsupported; CFR, CR and share of fully faithful explanations.'
+  validation: ''
+  score_meaning: Supported claims agree with the trace, Contradicted claims conflict with it, and Unsupported claims
+    lack support in it. Higher CFR and a higher share of fully faithful explanations indicate greater faithfulness;
+    lower CR indicates fewer contradictions.
+  annotation_process: The generator writes one explanation per decision, which is broken into atomic claims for
+    annotation against the trace. The benchmark includes annotation guidelines and an evaluation protocol with acceptance
+    criteria.
+  results: ''
+  limitations: ''
+  sources:
+  - https://zenodo.org/records/24301838
+  - https://doi.org/10.5281/zenodo.24301837
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_83d3335a3c

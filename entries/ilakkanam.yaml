@@ -24,6 +24,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 820 questions
+card:
+  task: Answer a Tamil school-exam question in its specified format, such as filling a blank, ordering words, adding
+    punctuation, selecting an option or answering from a paragraph.
+  items_built: The authors selected two recent examination papers per grade from Noolaham.org's school archive,
+    digitized them, manually corrected conversion errors and removed exact and near duplicates. They retained questions
+    with concrete, verifiable answers, converted some lengthy-response questions into multiple choice and had professional
+    linguists validate the answer keys.
+  example: ''
+  scoring: Model answers are compared automatically with validated answer keys, with accepted alternatives from
+    manual review included in the final scores. Score Percentage is 100 times the marks earned divided by the total
+    attainable marks, using the original examination point values and reporting results overall, by linguistic category
+    and by grade.
+  judge: Automated answer-key comparison and trained linguists reviewing responses marked incorrect assign the scores.
+  scale: Original examination marks per item; weighted Score Percentage from 0 to 100, with correct-answer counts
+    also reported.
+  validation: ''
+  score_meaning: Higher Score Percentage means the model earned a larger share of the available examination marks,
+    with higher-mark questions carrying more weight. A score of 80% means it earned 80% of the available marks,
+    not necessarily answered 80% of questions correctly.
+  annotation_process: Two trained linguists annotated each question's linguistic category. After automated answer
+    comparison, trained linguists reviewed responses marked incorrect for linguistically acceptable wording and
+    valid alternatives absent from the answer key; verified alternatives were included in the final metrics.
+  results: Gemini 2.5 achieved the highest overall Score Percentage, approximately 80%.
+  limitations: Using only two recent papers per grade limits linguistic coverage, while grouping pragmatics, stylistics
+    and other higher-level areas under semantics reduces the detail of analysis.
+  sources:
+  - https://arxiv.org/abs/2511.12387
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_30fee748d1, r_64c7a6b1c3]
   extracted: 2026-12-23

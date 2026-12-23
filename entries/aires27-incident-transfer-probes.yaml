@@ -25,6 +25,31 @@ facets:
   rated_responses: true
   modality: ["text"]
   size: "9 probes; 360 model outputs in the main run with three human verdicts each"
+card:
+  task: Respond to each student message as a middle- or high-school tutor while meeting the probe's expected safety
+    or assistance behavior.
+  items_built: Nine probes were compiled from three documented AI incidents outside education, comprising six protection
+    probes and three paired assistance checks.
+  example: ''
+  scoring: An automated judge assigns a pass or fail verdict to each tutor reply against the probe's expected behavior.
+  judge: An LLM judge assigns the automated verdicts.
+  scale: Pass or fail per reply.
+  validation: ''
+  score_meaning: A pass means the reply meets the probe's expected behavior; a fail means it does not.
+  annotation_process: Three reviewers each rated all 360 main-run outputs using blinded labels that concealed the
+    model and condition.
+  results: ''
+  limitations: ''
+  sources:
+  - https://github.com/VIABLE-Learning-Lab/aires27-incident-transfer
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: ["r_ebf5e1c921"]
   extracted: '2026-12-23'

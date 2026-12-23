@@ -28,6 +28,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: "6 rubric items; 1,100 questions rated in the study"
+card:
+  task: Generate a programming multiple-choice question with a stem, one marked correct answer and distractors for
+    a specified course context and learning objective.
+  items_built: The authors developed the rubric to evaluate programming multiple-choice questions and their alignment
+    with learning objectives. They applied it to 651 GPT-4-generated questions and 449 human-written questions scraped
+    from the internet, covering 246 learning objectives from six Python courses; the human-written questions were
+    manually paired with learning objectives.
+  example: '"Which of the following methods can be used to remove a single element from a list in Python?" A: pop();
+    B: delete(); C: clear().'
+  scoring: Human raters assigned labels on each of the six rubric criteria, and disagreements were resolved before
+    calculating the proportion of questions receiving each label. The study also reported the percentage of generated
+    questions that passed all criteria and used Fisher's exact test to compare generated and human-written questions.
+  judge: Seven students and six computer science instructors, all authors of the paper, assigned the ratings.
+  scale: Categorical labels for six criteria; percentages for each label and the percentage passing all criteria.
+  validation: Overall Fleiss' kappa was 0.22. Gwet's AC1 and Fleiss' kappa were respectively 0.96/0.35 for sufficient
+    information, 0.88/0.31 for correct answer, 0.62/0.16 for unique choices, 0.92/0.07 for no obviously wrong choice,
+    0.88/0.07 for correct code and 0.93/0.23 for learning-objective alignment.
+  score_meaning: Passing all criteria means a question meets every rubric requirement, including alignment with
+    the intended learning objective. A higher all-criteria pass rate means more questions meet these requirements
+    without needing edits.
+  annotation_process: Each question was rated by at least one student and one instructor, producing 3,076 annotations
+    across 1,100 questions; raters had to attempt the question before applying the rubric. Disagreements were resolved
+    in order by majority vote, instructor precedence, precedence for a rater who answered correctly, and finally
+    the least favorable evaluation.
+  results: GPT-4 generated questions passed all evaluation criteria in 81.7% of cases. Multiple correct answers
+    occurred in 4.9% of generated questions versus 1.1% of human-written questions, while distractors that gave
+    away the answer occurred in 4.0% versus 0.9%.
+  limitations: The authors identify possible bias from the limited rater pool, human authors' lack of access to
+    the rubric, manual pairing of human-written questions with learning objectives, and the absence of classroom
+    evaluation, a question-difficulty comparison or assessment of alignment with learning content.
+  sources:
+  - https://arxiv.org/abs/2312.03173
+  extracted: '2026-12-23'
+signals:
+  citations: 244
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_dd23cb3c5c]
   extracted: 2026-12-23

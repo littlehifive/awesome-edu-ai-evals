@@ -24,6 +24,50 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 15,246 questions, 19,850 images (4,524 junior high, 9,217 senior high, 1,505 university; 761 generation tasks)
+card:
+  task: Solve a physics problem using its text and diagram, giving an answer and reasoning or constructing or editing
+    a diagram as requested.
+  items_built: The authors converted Chinese teaching materials and examination PDFs from Zxxk.com and open exam
+    archives into structured questions, reference answers and reasoning chains using MinerU and DeepSeek-OCR. They
+    removed incomplete and duplicate items, retained questions unanimously judged image-essential by three models,
+    filtered out questions solved by both lightweight test models, and conducted expert checks on random subsets.
+  example: A ray of light emitted from point source A propagates along the path shown. Draw another ray from A to
+    determine its image point, labeled as A'.
+  scoring: Objective answers are normalized and compared with reference answers, with binary credit for single-answer
+    items and partial credit for multi-answer items only when no incorrect answer is included; reasoning scores
+    measure the fraction of reference steps correctly recovered. Scores from two independent LLM judges are averaged,
+    while strict mastery rates count items with perfect required scores; diagrams receive separate human physical-correctness
+    and automated instruction-adherence scores.
+  judge: DeepSeek-V3.2 and GPT-4 judge reasoning tasks; three physics graduate students judge diagram correctness,
+    and GPT-5.1 judges diagram instruction adherence.
+  scale: Answer and reasoning scores range from 0 to 1; P_obj and P_open are strict mastery rates; automated diagram
+    scores are 0, 0.5 or 1.
+  validation: Human experts gave slightly lower reasoning scores than the LLM judges but showed consistency in model
+    rankings and error diagnosis. For diagrams, automated scores ranged from 0.51 to 0.75, compared with human scores
+    of 0.10 to 0.29.
+  score_meaning: Higher scores indicate more accurate answers, more complete correct reasoning or better diagrams
+    on the assessed dimension. P_obj counts objective items with both a fully correct answer and complete correct
+    reasoning, while P_open counts open-ended items with flawless derivations.
+  annotation_process: DeepSeek-V3.2 and GPT-4 independently score model responses against reference answers and
+    reasoning steps. For generated diagrams, three physics graduate students grade physical correctness, and GPT-5.1
+    separately grades instruction adherence.
+  results: Gemini-3-Pro led the reasoning evaluation with an average score of 80.41 out of 100 on the full dataset.
+    Gemini-3-pro-Image had the highest human diagram score, 0.29, while GPT-Image-1 had the highest automated diagram
+    score, 0.75.
+  limitations: The authors identify Chinese-language and curriculum effects that confound physics assessment, overly
+    optimistic automated diagram judges that require costly human checks, and failure analysis limited to qualitative
+    examples.
+  sources:
+  - https://arxiv.org/abs/2608.25398
+  - https://github.com/ECNU-RAIL/OmniPhys-EMNLP2026
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_20c16bbebf]
   extracted: 2026-12-23

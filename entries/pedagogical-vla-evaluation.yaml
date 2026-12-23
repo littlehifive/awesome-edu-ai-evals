@@ -43,6 +43,41 @@ facets:
   - text
   - image
   size: 5 science demonstrations; 4 text-quality dimensions; 20-item usability survey
+card:
+  task: Control a robot to carry out a science demonstration from visual observations, joint positions and a task
+    instruction, while generating explanations of its actions, learning goals and safety responses.
+  items_built: Two science education experts on the research team selected electromagnetic induction, flame tests,
+    yeast fermentation, rock classification and agar plate preparation for curriculum relevance, procedural clarity
+    and safety. The evaluation criteria were adapted from laboratory automation benchmarks in collaboration with
+    science education experts.
+  example: '"Hold stick, tap powder, hold over blue 3s, return to cup. Stop if hand detected."'
+  scoring: Human experts score task success, protocol compliance, unnecessary actions and safety events as percentages,
+    while an LLM grades generated explanations and teachers rate usability. Scores are averaged over 10 episodes
+    per task and five demonstrations, with separate results for each metric.
+  judge: Two human experts rate execution, two science teachers with more than five years of experience rate usability,
+    and GPT-4o and GPT-4o-mini are named as text graders.
+  scale: Execution percentages; text quality and usability ratings from 1 to 5; separate averages by metric.
+  validation: ''
+  score_meaning: Higher scores indicate better execution, text quality or usability, except for unnecessary-action
+    rate, where lower is better. Manipulation safety equals 100% minus the average collision, drop and jerk event
+    rates.
+  annotation_process: The two execution raters score independently and resolve disagreements through discussion.
+    The text evaluation covers 1,000 generated utterances, with 50 samples per condition, and usability is assessed
+    through a 20-item Likert questionnaire.
+  results: ACT achieved the highest task success at 78%. Pedagogical VLA led on relevance at 3.7/5, pedagogical
+    value at 3.5/5 and safety communication at 2.7/5, while Text-SmolVLA led on fluency at 3.9/5.
+  limitations: The authors identify a trade-off in which adding text generation reduces action success, and their
+    evaluators state that reliability must improve before classroom deployment.
+  sources:
+  - https://arxiv.org/abs/2601.13876
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7c1d416a08

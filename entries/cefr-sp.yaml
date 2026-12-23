@@ -43,6 +43,48 @@ facets:
   modality:
   - text
   size: 17,676 sentences; public test sets of 698 (SCoRE) and 762 (Wiki-Auto)
+card:
+  task: Assign an English sentence a difficulty level from A1 to C2 based on the CEFR reading proficiency needed
+    to readily understand it.
+  items_built: 'The authors randomly sampled 20,000 stand-alone sentences of 5 to 30 words: 8,500 each from Newsela-Auto
+    and Wiki-Auto and 3,000 from SCoRE, whose sentences were written by native English speakers for language learning.
+    After retaining sentences whose two annotations differed by at most one level, the corpus contained 17,676 unique
+    sentences with 27,841 labels.'
+  example: '"She had a beautiful necklace around her neck."'
+  scoring: Predictions are compared automatically with the human reference labels, counting a prediction as correct
+    if it matches either accepted label; performance is measured with macro-F1 across the six levels and quadratic
+    weighted kappa. Experiments use 12 random seeds, discard the best and worst results, and report the remaining
+    mean scores with 95% confidence intervals.
+  judge: Automatic comparison with CEFR labels assigned by two English-education professionals.
+  scale: Six ordered classes, A1, A2, B1, B2, C1 and C2; macro-F1 (%) and quadratic weighted kappa.
+  validation: The two annotators agreed exactly on 37.6% of sentences and differed by one level on 50.8%, giving
+    88.4% agreement within one level. In the selection trial, their Pearson correlations with the senior expert
+    were 0.75 and 0.73.
+  score_meaning: 'A sentence''s label identifies the learner proficiency needed to readily understand it: A denotes
+    basic, B independent and C proficient language use, with A1 marking beginner proficiency. Higher macro-F1 means
+    better prediction across all six classes, while higher quadratic weighted kappa means stronger agreement with
+    the reference labels while accounting for the distance between levels.'
+  annotation_process: Eight candidates recruited through an annotation company labeled 100 trial sentences, and
+    two were selected for their agreement with a senior English-education expert. They received guidelines containing
+    CEFR reading descriptors and agreed example sentences, then independently labeled every sentence using their
+    teaching experience. Both labels were retained when they differed by one level, and sentences with larger disagreements
+    were excluded.
+  results: The authors' BERT-based metric classifier achieved the best macro-F1 of 84.5% ± 0.7 and quadratic weighted
+    kappa of 0.628 ± 0.010, with 95% confidence intervals.
+  limitations: The authors report only the corpus's lexical profile, leaving syntactic, psycholinguistic and educational
+    analyses for future work, and note that training controllable text simplification models requires parallel sentences
+    that CEFR-SP does not yet provide.
+  sources:
+  - https://arxiv.org/abs/2210.11766
+  - https://github.com/yukiar/CEFR-SP
+  extracted: '2026-12-23'
+signals:
+  citations: 75
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 62
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

@@ -40,6 +40,37 @@ facets:
   - text
   - image
   size: 25,798 questions, 15,720 diagrams (17,880 train, 1,151 validation, 6,767 test)
+card:
+  task: Generate a question about a specified diagram element that assesses knowledge of the given course.
+  items_built: The authors gathered over 25,000 diagrams and 60,000 questions from existing diagram datasets, Hugging
+    Face and Roboflow, then mapped questions to courses. Six co-author graduate students wrote input constraints
+    and filtered samples for educational utility, removing samples rated below 70 out of 100 and retaining the highest-scoring
+    constraints for each diagram-question pair.
+  example: ''
+  scoring: Generated questions are compared automatically with reference questions using pycocoevalcap, with results
+    reported separately for BLEU-1 through BLEU-4, BERTScore, METEOR, CIDEr and ROUGE-L. FLEUR additionally evaluates
+    how relevant generated questions are to their diagrams.
+  judge: Automatic metrics assign the evaluation scores.
+  scale: BLEU-1 to BLEU-4, BERTScore, METEOR, CIDEr, ROUGE-L and FLEUR.
+  validation: ''
+  score_meaning: Higher reference-comparison scores indicate closer alignment with the reference questions; higher
+    FLEUR scores indicate greater relevance to the diagram.
+  annotation_process: Generated outputs are compared automatically with the reference questions.
+  results: HKI-DDCQG using Qwen2.5-VL-7B and T5-Large achieved BLEU-4 of 44.85, METEOR of 50.73, CIDEr of 4.04,
+    ROUGE-L of 59.57 and FLEUR of 69.31. GPT-4o had the highest BERTScore, 98.94.
+  limitations: The approach generates questions without multiple-choice options, and uneven course coverage can
+    reduce performance on courses with fewer training examples.
+  sources:
+  - https://arxiv.org/abs/2411.17771
+  - https://huggingface.co/datasets/zhibei1204/DiagramQG
+  extracted: '2026-12-23'
+signals:
+  citations: 9
+  citations_source: OpenAlex
+  hf_downloads: 334
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_768ea8591d

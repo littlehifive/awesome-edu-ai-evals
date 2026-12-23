@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 587 test items; 3,453 retained reasoning traces over 1,848 training questions
+card:
+  task: Continue a student's flawed reasoning for a math word problem, with the final answer masked, without correcting
+    the student's mistake.
+  items_built: The experiments use 2,220 training rows and 587 test rows from MathDial, which contains gpt-3.5-turbo-generated
+    tutoring examples with explicit student reasoning. For augmentation, Claude Sonnet 4 generated 12 candidate
+    traces per problem-wrong-answer pair; a fine-tuned Llama-3.2-3B-Instruct checked answer consistency, and gpt-oss-120B
+    filtered for realism and selected distinct misconceptions.
+  example: Julia bought a package of plastic spoons. Her husband bought a package of 5 more and gave them to her.
+    She used three spoons to sample her stew. When she set the table she had 12 spoons. How many were in the package
+    Julia bought?
+  scoring: The predicted final answer is compared with both the student's target wrong answer and the problem's
+    correct answer. The reported scores are the percentages of examples matching the target wrong answer, matching
+    the correct answer, or matching neither; Inconsistent Match combines the latter two categories.
+  judge: Answer matching against the target wrong answer and the correct answer determines the scores.
+  scale: Per-item answer-match categories; aggregate percentages, with Consistent Match as the primary metric.
+  validation: ''
+  score_meaning: Higher Consistent Match means the model more often preserves the student's erroneous reasoning
+    through to the intended wrong answer. Correct Answer Match indicates that the model repairs the mistake, while
+    Neither Match indicates that it produces a different answer from both reference answers.
+  annotation_process: Model completions are compared with the reference answers, using greedy decoding at temperature
+    0 for all evaluated models.
+  results: Fine-tuned Llama-3.2-3B-Instruct achieved the highest Consistent Match at 70.2%, with 4.6% Correct Answer
+    Match and 25.2% Neither Match.
+  limitations: The study is limited to MathDial word problems and simulated seventh-grade reasoning, and its LLM-based
+    realism and diversity judges may be biased or differ from human educators' assessments.
+  sources:
+  - https://arxiv.org/abs/2611.18609
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0d12894cf2]
   extracted: 2026-12-23

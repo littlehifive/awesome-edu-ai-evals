@@ -40,6 +40,47 @@ facets:
   modality:
   - text
   size: 60 tasks (20 math, 16 programming, 15 science, 9 study planning)
+card:
+  task: Handle a learner request by producing the requested teaching materials or assistance and making only authorized
+    workspace changes in the required order.
+  items_built: The 60 independently human-authored tasks use synthetic learner personas, requests and restorable
+    workspaces across mathematics (20), programming (16), science (15) and study planning (9). They cover 11 categories,
+    include 20 tasks with fixed learner follow-ups, and were inspected by three human reviewers who also audited
+    model execution traces.
+  example: ''
+  scoring: A trial passes only if it passes independent content assessment, terminates within budget, satisfies
+    every mandatory state and workflow check, and incurs no critical violation. The primary score averages each
+    task's three trial outcomes within categories, then weights categories by their training proportions; additional
+    results count passing trials out of 180 and tasks passing all three trials out of 60.
+  judge: A deterministic verifier checks execution, and DeepSeek-V4.1-Flash-1017 judges content.
+  scale: Binary strict success per trial; category-weighted strict success as a percentage, trial passes out of
+    180, and All-3 consistency out of 60.
+  validation: ''
+  score_meaning: Higher strict success means more trials satisfy both teaching-quality and operational requirements;
+    good content cannot compensate for unauthorized state changes or missing prerequisites. A critical violation
+    includes changing protected records, making unauthorized updates, or recording an unrequested or duplicate learning
+    event.
+  annotation_process: Each model runs three trials per task from restored workspaces, with limits of 16,384 generated
+    tokens, 24 turns, 30 tool calls and 300 seconds. The verifier examines state snapshots and ordered tool traces,
+    including automatic profile updates triggered by event logging. The content judge runs with reasoning enabled
+    and a 32,768-token budget, examines conversations and saved evidence without verifier outputs, and must cite
+    valid evidence identifiers, with up to three retries for invalid citations.
+  results: Qwen3.8-27B-SVRL achieved the highest category-weighted strict success at 80.74%, passing 145 of 180
+    trials and all three trials on 42 of 60 tasks. The strongest external baseline, Gemma 4 26B-A4B Thinking, scored
+    60.20%.
+  limitations: The study trains its full objective on one 27B backbone without systematic component ablations, uses
+    scripted learners rather than measuring long-term learning with real students, and identifies difficulty assigning
+    credit for selective profile updates.
+  sources:
+  - https://arxiv.org/abs/2611.30559
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a94285892d

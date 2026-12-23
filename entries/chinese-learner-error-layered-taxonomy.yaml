@@ -42,6 +42,46 @@ facets:
   modality:
   - text
   size: Taxonomy; LLM consistency study on 391 edits (115 expert-reviewed)
+card:
+  task: Label a marked edit between a Chinese learner sentence and its correction, using operation and subtype for
+    orthographic errors or operation, linguistic domain, part of speech, and an optional pedagogical extension for
+    other errors.
+  items_built: The framework was developed by comparing CGEC datasets and tools, pedagogical error classifications,
+    learner-corpus research, and Mandarin grammar. The consistency test used 391 edits extracted from MuCGEC with
+    a linguistically informed extension of ChERRANT, each presented with the learner sentence, correction, marked
+    edit, and annotation guideline.
+  example: 有益 yǒuyì ('beneficial') → 有害 yǒuhài ('harmful')
+  scoring: The most common model label is compared with an expert reference separately for each layer and for the
+    complete label, averaging over tied model labels. Agreement among models is also measured through pairwise label
+    matches, Fleiss' κ, Krippendorff's α, and partial credit for matching layers.
+  judge: One author supplied the expert reference labels for 115 edits.
+  scale: Categorical labels per edit; percentage agreement, Fleiss' κ, and Krippendorff's α by layer and composite
+    label.
+  validation: Panel labels matched the expert reference on 99.1% of orthographic screening decisions, 100.0% of
+    orthographic labels, 85.6% of non-orthographic operations, 82.7% of domains, 76.1% of POS labels, 75.7% of extensions,
+    and 53.8% of complete labels.
+  score_meaning: Exact composite agreement requires all applicable layers to match, while partial credit counts
+    matching layers when others differ. Higher agreement means more consistent labeling; κ and α adjust for agreement
+    expected by chance.
+  annotation_process: Five LLMs labeled the items independently, and three were run twice. The author independently
+    reviewed 40 items with unanimous model decisions, 39 with majority decisions, and 36 with divided decisions,
+    without seeing model identities or responses. The reference retained alternative labels when the written guideline
+    supported more than one analysis.
+  results: Across the five models, exact composite pairwise agreement was 69.9%, with Fleiss' κ of 0.688 and Krippendorff's
+    α of 0.689. Composite agreement rose to 86.1% with partial credit.
+  limitations: The authors describe the study as preliminary because the expert reference came from one author,
+    trained-human reliability remains untested, models may share failure patterns, coverage used one dataset and
+    extraction method, and discourse-level errors require wider context.
+  sources:
+  - https://arxiv.org/abs/2609.02153
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c8b838b3d5

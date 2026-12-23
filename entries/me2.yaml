@@ -47,6 +47,47 @@ facets:
   - text
   - image
   size: 1,000 problem-solution pairs (763 geometry, 237 graph)
+card:
+  task: Given a math problem's text, diagram and answer, identify visual additions needed to explain its solution,
+    or write a solution explanation that explicitly refers to supplied visual keypoints.
+  items_built: Math experts authored the problem-solution pairs on Mathpresso's education platform; the original
+    MATHEXPLAIN version selected 997 single-image problems whose solution diagrams preserve the original diagram
+    and add visual elements, while the released ME2 contains 1,000 items. GPT-4o drafted visual keypoint annotations
+    and translated the Korean content into English, with human review and refinement.
+  example: ''
+  scoring: In the original MATHEXPLAIN evaluation, GPT-4o parses predicted keypoints and semantically matches them
+    to reference keypoints to calculate precision, recall and F1. Explanations receive human and GPT-4o ratings
+    for correctness, fidelity and visual referencing, reported separately, with BLEU, ROUGE, METEOR and BERTScore
+    as complementary comparisons against reference explanations.
+  judge: GPT-4o and human evaluators score explanations; GPT-4o also matches predicted and reference keypoints.
+  scale: Keypoint precision, recall and F1 from 0 to 1; explanation ratings from 1 to 5 on three dimensions.
+  validation: Spearman correlations between GPT-4o and human ratings were 0.7695 for correctness, 0.7831 for fidelity
+    and 0.7829 for visual referencing.
+  score_meaning: Keypoint precision measures the share of predicted keypoints that match the reference, recall measures
+    the share of reference keypoints recovered, and F1 balances both. Higher explanation ratings indicate more logically
+    sound reasoning, closer alignment with the reference's reasoning and intent, and references to the same visual
+    components.
+  annotation_process: Four annotators with undergraduate or master's degrees in science or engineering checked and
+    refined GPT-4o's draft keypoints against formatting guidelines. After AI translation, two human annotators checked
+    and refined the English content.
+  results: In the original MATHEXPLAIN evaluation, Gemini 2.0 Flash led keypoint identification with an F1 of 0.279.
+    It also led GPT-4o's explanation ratings, scoring 3.814 for correctness, 3.471 for fidelity and 3.946 for visual
+    referencing out of 5.
+  limitations: The authors state that open-ended, structured explanations are difficult to evaluate directly and
+    that current matching techniques do not capture their full semantic scope.
+  sources:
+  - https://arxiv.org/abs/2504.03197
+  - https://huggingface.co/datasets/jungypark/ME2
+  - https://github.com/jungyangpark/ME2
+  - https://me2-benchmark.github.io
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: 17
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f1e5955183

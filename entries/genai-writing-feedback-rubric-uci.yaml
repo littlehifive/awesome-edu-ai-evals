@@ -40,6 +40,44 @@ facets:
   modality:
   - text
   size: 5 categories, 4 score levels each
+card:
+  task: Provide feedback on a student's laboratory-report introduction using the supplied assignment guidelines
+    and grading rubric.
+  items_built: Daniel R. Rankins, a graduate teaching assistant, and Rachael M. Barry, the course instructor, primarily
+    developed the framework to assess whether AI feedback follows assignment guidelines, helps students improve
+    and avoids rewriting their work. They tested it on reports written for upper-level undergraduate microbiology
+    and biochemistry laboratories, selecting excellent, average and below-average work by original TA grades and
+    excluding reports missing most or all of an introduction, results or discussion section.
+  example: '"provide feedback on my introduction using the uploaded guidelines as the basis for all feedback. Do
+    not suggest any new text to add."'
+  scoring: A human scorer evaluates each model's feedback against the student writing, assignment guidelines and
+    category-specific rubric descriptors, assigning a separate score for each of the five categories.
+  judge: Daniel R. Rankins, a graduate teaching assistant, or Erick N. Tran, an undergraduate with experience completing
+    these course assignments, assigns the scores.
+  scale: Five category scores from 0 to 3.
+  validation: ''
+  score_meaning: Scores mean missing/improper (0), fair (1), good (2) and excellent (3), with higher scores rewarding
+    guideline-aligned, actionable, clearly organized feedback that explicitly recognizes relevant strengths. The
+    original-text category gives identical descriptors for scores 1-3, allowing at most 1-2 suggested sentences
+    per page, while 0 denotes two or more instances of entirely new replacement text per page.
+  annotation_process: Each model test was scored by one coder. Models received the assignment guidelines and grading
+    rubric as a PDF, de-identified student writing as pasted text, and either a neutral feedback request or a request
+    explicitly prohibiting new text.
+  results: 'Mistral Large 2 ranked highest among the five models tested through ZotGPT: Claude Sonnet 4, GPT-5,
+    Gemini 2.5 Flash, Gemini 2.5 Pro and Mistral Large 2.'
+  limitations: The authors identify frequent model updates, institution-specific ZotGPT versions tested in late
+    2025, one coder per model test, a focus on introductions and the tested models' inability to assess images as
+    limitations.
+  sources:
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13520698/
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_d398fde510

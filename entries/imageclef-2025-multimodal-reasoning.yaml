@@ -55,6 +55,39 @@ facets:
   - image
   size: 3,565 test questions
   rated_responses: false
+card:
+  task: Select the single correct answer from three to five options in an image of a school exam question, interpreting
+    any included diagrams, tables or graphs.
+  items_built: The organizers collected questions for grades 9 to 12 from online PDFs, mostly annual school exams,
+    using more recent exam editions for some existing languages and scanned textbooks for Kazakh. They marked question
+    boundaries and cropped complete questions with all answer choices and visual material, excluding questions that
+    continued across pages.
+  example: ''
+  scoring: The selected option is compared with the gold answer, and accuracy is calculated as the percentage of
+    questions answered correctly. Results are reported on one multilingual leaderboard and 13 language-specific
+    leaderboards.
+  judge: Exact match with the answer key.
+  scale: Each answer is correct or incorrect; final accuracy is reported as a proportion or percentage.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of questions answered correctly; an accuracy of 0.8140 means
+    81.40% of answers matched the gold options.
+  annotation_process: One annotator handled each record, taking the correct answer from the source PDF and recording
+    the question ID, image path and visual-element types. Model answers are compared automatically with these gold
+    labels.
+  results: Team MSA's Gemini pipeline, using Gemini 2.5 Flash, Gemini 1.5 Pro and Gemini 2.5 Pro, led the multilingual
+    leaderboard with 81.40% accuracy.
+  limitations: ''
+  sources:
+  - https://ceur-ws.org/Vol-4038/paper_174.pdf
+  - https://huggingface.co/datasets/MBZUAI/EXAMS-V
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 953
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_9edefe63e2

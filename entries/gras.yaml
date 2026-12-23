@@ -46,6 +46,37 @@ facets:
   modality:
   - text
   size: 2,178 answers to 243 questions (1,296 train, 441 validation, 441 test)
+card:
+  task: Classify each short student answer as incorrect, partially correct or correct using the question and reference
+    answer.
+  items_built: AI questions came from lecture exam-preparation materials, while GPT-4o generated neuroscience and
+    psychology questions from a course script and a textbook. GPT-4o then generated synthetic student answers to
+    the questions.
+  example: ''
+  scoring: Predicted labels are compared with the dataset labels using macro-F1 and Cohen's quadratic weighted kappa.
+  judge: Automatic comparison with the dataset labels assigns the scores.
+  scale: 'Three labels: incorrect (0), partial (1) and correct (2); aggregate metrics are macro-F1 and quadratic
+    weighted kappa.'
+  validation: ''
+  score_meaning: Higher macro-F1 means better classification across the three answer categories. Higher quadratic
+    weighted kappa means closer agreement with the reference labels, with larger label disagreements penalized more
+    heavily.
+  annotation_process: One author checked a 5-10% sample of the synthetic answers.
+  results: Fine-tuned small language models reached an overall macro-F1 of 0.96, compared with 0.90 for zero-shot
+    GPT-4o; in the AI domain, the scores were 0.96 and 0.75, respectively.
+  limitations: The authors identify limited cross-domain generalisation in the fine-tuned small language models,
+    with GPT-4o remaining stronger in cross-domain transfer.
+  sources:
+  - https://github.com/saurluca/grading-at-scale
+  - https://doi.org/10.3389/fcomp.2026.1829089
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: 486
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b8502f50b6

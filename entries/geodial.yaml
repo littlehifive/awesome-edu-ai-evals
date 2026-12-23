@@ -26,6 +26,50 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,341 dialogues (800 train, 141 validation, 400 test)
+card:
+  task: Generate the next geometry tutor turn, including its act, subact, diagram highlights and feedback type,
+    given the problem, diagram, correct solution, student's incorrect solution and conversation so far.
+  items_built: Problems came from the Geometry3k training set and 1,700 additional PGPS9k problems; automated filtering
+    retained 1,422 with usable point labels, at least two incorrect answers among 10 generated solutions, and a
+    generated correct solution matching the official answer. Teachers collected 237 dialogue batches, from which
+    1,341 dialogues remained after filtering, split into 800 training, 141 validation and 400 test dialogues.
+  example: ''
+  scoring: Automatic comparisons with the recorded teacher turns use macro-F1 for acts, subacts and feedback, BLEU
+    and BERTScore for utterances, and highlight-category Prediction accuracy/F1 plus mean Decision F1 over turns
+    with nonempty reference highlights, ignoring highlight colors. Combined F1 weights each true-positive highlight-presence
+    prediction by its Decision F1; unparseable outputs receive zero for categorical and utterance scores and empty
+    highlight sets.
+  judge: Automatic metrics compare outputs with teacher turns and highlight references standardized by the first
+    author.
+  scale: Macro-F1, BLEU and BERTScore; highlight Prediction accuracy/F1, Decision F1 and Combined F1, with highlight
+    results reported as percentages.
+  validation: ''
+  score_meaning: Higher scores indicate closer agreement with the recorded teacher choices, wording or highlighted
+    elements. Prediction scores measure whether a highlight category is needed rather than whether the correct element
+    is selected, while Decision F1 measures element selection only when reference highlights exist and does not
+    penalize highlighting on reference-empty turns.
+  annotation_process: Prolific recruits with math teaching experience and English fluency watched a 12-minute onboarding
+    video and passed a quiz; the authors reviewed their first annotation round before inviting high-quality contributors
+    back, and 11 teachers produced most dialogues while 10 others contributed 89. At each turn, teachers selected
+    an act, subact and feedback type, optionally drew highlights, and chose or edited utterance suggestions from
+    Gemini-Flash-2.5, GPT4o and Claude-Sonnet-4, or wrote their own. The first author converted 5,168 highlighted
+    diagrams into named-point representations of lines, angles, arcs and labels.
+  results: 'Qwen3-VL-32B achieved the strongest overall test results. In focused validation experiments, weighted
+    Qwen3-VL-8B highlight models achieved the best viable Combined F1 scores: 40.9% for lines and 27.1% for angles.'
+  limitations: VLM-simulated students and model-suggested teacher utterances weaken ecological validity, automated
+    diagram filtering can introduce noise, and highlight standardization removes some visual nuance.
+  sources:
+  - https://arxiv.org/abs/2606.12419
+  - https://neurips.cc/virtual/2026/poster/139470
+  - https://kaggle.com/datasets/75a1dd70c8fc33d5bd862c7cd056cb38275521b018dec4aa5fde538fc25d5817
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_16c329aedd]
   extracted: 2026-12-23

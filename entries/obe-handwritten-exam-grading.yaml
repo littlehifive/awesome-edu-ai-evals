@@ -24,6 +24,48 @@ facets:
   rated_responses: false
   modality: [image, text]
   size: '485 answers from 415 students, 1,982 criterion-level records (test: 72 answers, 291 criteria)'
+card:
+  task: Award a mark and give a rationale for one rubric criterion in a scanned handwritten examination answer,
+    using the question, reference answer, criterion descriptors and maximum mark.
+  items_built: Scanned undergraduate examination scripts were rendered and stitched into one image per answer, then
+    expanded using an expert-authored rubric containing 47 criteria to produce 1,982 criterion records. The answer-level
+    split contains 363 training, 50 validation and 72 test answers, with a leakage check confirming that no script
+    appeared in multiple splits.
+  example: ''
+  scoring: Predicted marks are parsed, bounded by the criterion maximum and compared automatically with examiner
+    marks, using quadratic weighted kappa as the primary measure across the 291 test criteria. Additional measures
+    report absolute and squared error, signed bias, normalized error, exact and within-one-mark agreement, correlations
+    and the proportion of outputs yielding a usable mark.
+  judge: Automatic comparison with the course examiner's reference marks.
+  scale: Marks from 0 to each criterion's maximum of 0.5-4, evaluated on a 0.05-mark grid; pooled quadratic weighted
+    kappa and supplementary error and agreement metrics.
+  validation: The three human-source pairs had quadratic weighted kappas of 0.564, 0.497 and 0.592, averaging 0.551,
+    with pairwise mean absolute errors of 0.687-0.746 marks. The two independent faculty markers agreed exactly
+    on 19.6% of criteria; 2,000 criterion-level bootstrap resamples supplied 95% intervals for pairwise kappa.
+  score_meaning: Marks represent credit under the criterion's rubric descriptors, and higher kappa means closer
+    agreement with the examiner after accounting for chance and the size of mark differences. Lower error is better;
+    exact match requires identical marks, while adjacent match allows a difference of at most one mark.
+  annotation_process: Two additional faculty markers independently regraded every test criterion in a browser booklet
+    showing the answer image, question, reference answer, rubric descriptors and maxima. They could not see examiner
+    marks, model outputs or each other's scores, and entered marks on the same bounded 0.05-mark grid.
+  results: The LoRA cascade achieved the highest quadratic weighted kappa, 0.732, with mean absolute error of 0.442
+    marks. The authors selected Qwen2.5-VL with LoRA as the reference system because it combined kappa of 0.727
+    with lower mean absolute error of 0.435 marks and higher exact agreement of 60.8%.
+  limitations: The evaluation covers held-out answers rather than unseen templates or institutions, uses training
+    labels from one examiner and one training seed, does not account for within-answer dependence in human confidence
+    intervals, limits explanation testing to one attribution configuration, 30 deletion-test items and four reviewers,
+    and does not measure teacher workload or student learning.
+  sources:
+  - https://arxiv.org/abs/2609.14284
+  - https://github.com/Khalidsyfullah/Vision-Language-Models-for-Outcome-Based-Assessment
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5b42080299]
   extracted: 2026-12-23

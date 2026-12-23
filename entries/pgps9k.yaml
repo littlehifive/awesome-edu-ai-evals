@@ -32,6 +32,46 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 9,022 problems, 4,000 diagrams (test split of 589 or 1,000)
+card:
+  task: Solve each plane geometry problem using its text and diagram, producing a theorem-based solution program
+    and a numerical answer.
+  items_built: Researchers at CASIA's State Key Laboratory of Multimodal Artificial Intelligence Systems selected
+    2,891 problems with 1,738 diagrams from Geometry3K and collected the remaining problems from five mathematics
+    textbooks on curriculum websites. The items cover 30 problem types, with diagram labels translated into structural
+    and semantic clauses and solution steps represented as applications of geometric theorems or axioms.
+  example: '"In \triangle RST, Z is the centroid and RZ = 18. Find SZ."'
+  scoring: Predicted numerical answers and solution programs are compared automatically with the reference answers
+    and programs, and accuracy is reported across test items. Completion uses the symbolic solver's searched result
+    or the neural solver's first executable program; Choice selects among four options, choosing randomly if the
+    computed answer is absent; Top-3 checks whether a correct answer occurs among three candidates.
+  judge: Automatic comparison with reference answers and solution programs uses a SymPy-based program executor to
+    calculate numerical results.
+  scale: Correct or incorrect per item; percentage accuracy for numerical answers and solution programs under Completion,
+    Choice and Top-3.
+  validation: ''
+  score_meaning: Higher accuracy means a larger share of problems meet the selected correctness criterion; 62.7%
+    numerical-answer Completion accuracy means the selected output gives the correct numerical answer on 62.7% of
+    test problems.
+  annotation_process: Outputs are compared automatically with reference answers and programs, using a beam size
+    of 10 for all evaluation modes.
+  results: PGPSNet led the reported PGPS9K results with numerical-answer accuracies of 62.7% for Completion, 70.4%
+    for Choice and 79.5% for Top-3. On the separate Geometry3K test split, its Choice accuracy was 77.9%, compared
+    with the reported human-expert baseline of 90.9%.
+  limitations: The authors note that equivalent operation orders and different valid solution strategies can make
+    solution-program accuracy understate actual correctness.
+  sources:
+  - https://arxiv.org/abs/2302.11097
+  - https://huggingface.co/datasets/PeijieWang/PGPS9K
+  - https://github.com/mingliangzhang2018/PGPS
+  - https://nlpr.ia.ac.cn/databases/CASIA-PGPS9K/index.html
+  extracted: '2026-12-23'
+signals:
+  citations: 116
+  citations_source: OpenAlex
+  hf_downloads: 1232
+  github_stars: 30
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_78ddf43c25]
   extracted: 2026-12-23

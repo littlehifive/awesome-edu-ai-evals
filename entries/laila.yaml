@@ -38,6 +38,45 @@ facets:
   modality:
   - text
   size: 7,859 essays, 8 prompts
+card:
+  task: Score an Arabic student essay for relevance, organization, vocabulary, style, development, mechanics and
+    grammar, and assign a holistic score.
+  items_built: Researchers collected essays from 4,372 students during supervised, 65-minute digital writing sessions
+    without external materials over one academic year. They manually corrected submission identifiers, removed submissions
+    without meaningful content and excluded essays of 10 words or fewer.
+  example: ''
+  scoring: Model predictions are compared with the final human reference scores using quadratic weighted kappa (QWK),
+    with results averaged across prompts for each scoring dimension. Evaluation uses five-fold cross-validation
+    within each prompt or eight-fold leave-one-prompt-out cross-validation for testing on unseen prompts.
+  judge: The reference scores come from six Arabic language teachers or lecturers, with three supervisors handling
+    training, quality assurance and adjudication.
+  scale: 'Relevance: 0-2; six other traits: 0-5 each; holistic: their sum, 0-32; agreement measured by QWK.'
+  validation: Before adjudication, average QWK between the two primary raters ranged from 0.66 for Prompt 5 to 0.75
+    for Prompt 1. Prompt 5 also had the highest share of essays requiring a third rater, at 23.3%.
+  score_meaning: Relevance scores mean not relevant (0), partially relevant (1) or fully relevant (2); a relevance
+    score of 0 forces all other traits to 0, while the other trait scales run from lowest (0) to highest (5) quality.
+    Higher QWK means closer agreement with the human reference scores.
+  annotation_process: Annotators reviewed a guidebook prepared by two supervisors, completed training and discussed
+    discrepancies in moderation sessions before scoring anonymized, randomly assigned essays on the Assessment Gourmet
+    Platform. Two annotators independently scored each essay using the Qatar University Testing Center's Core Academic
+    Skills Test rubric; when their holistic scores differed by less than 6 points, each final trait score was their
+    mean rounded down to an integer. Differences of 6 points or more triggered supervisor adjudication and feedback
+    to the annotators.
+  results: AraBERT achieved the best prompt-specific result, with average QWK of 0.74. MOOSE performed best in the
+    cross-prompt setting.
+  limitations: The authors identify restricted coverage of countries, grades and writing genres, fewer essays for
+    Prompts 3 and 4, a coarse relevance scale, short essays averaging 171 words and baseline experiments that do
+    not exhaustively cover current essay-scoring models.
+  sources:
+  - https://arxiv.org/abs/2512.24235
+  extracted: '2026-12-23'
+signals:
+  citations: 15
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1e652a7683

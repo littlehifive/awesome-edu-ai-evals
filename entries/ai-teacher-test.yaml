@@ -46,6 +46,48 @@ facets:
   modality:
   - text
   size: 52 items in the paper (49 in the released comparison file); 4,782 pairwise comparisons from 113 evaluators
+card:
+  task: Write the next teacher reply to a student in an English language lesson, using the preceding dialogue as
+    context.
+  items_built: The authors merged consecutive turns by the same speaker in 102 anonymized Teacher-Student Chatroom
+    Corpus lessons, producing 4,439 student-teacher pairs. They screened these for informative context and teacher
+    eliciting or scaffolding, excluding short teacher fragments and noninstructional exchanges, to select 52 evaluation
+    items.
+  example: 'Teacher: People are looking forward to it = there is a lot of ... ? Student: excitement'
+  scoring: Raters compared two replies to the same student on speaking like a teacher, understanding the student
+    and helping the student. A Bayesian Bradley-Terry model converted preferences into per-response ability estimates
+    and rankings using 4,000 posterior simulations, with mean ability differences between agents reported across
+    items.
+  judge: Human judges were 120 Prolific participants, including 86 UK residents and 34 US residents; 113 remained
+    after exclusions.
+  scale: Pairwise preference or "I cannot tell" on three dimensions; continuous ability estimates, rankings and
+    mean between-agent differences.
+  validation: On the shared introductory example, 95% preferred the real teacher for speaking like a teacher, 83%
+    for understanding and 86% for helpfulness. Ability estimates correlated with predicted conversational uptake
+    at Pearson r = .35, .38 and .33, respectively.
+  score_meaning: Higher ability estimates mean a reply is more likely to be preferred on that dimension; the difference
+    between two estimates is the log odds of preferring one reply over the other. These are relative preference
+    scores, not measures of student learning.
+  annotation_process: Participants received an introduction and a shared example, then each evaluated 15 randomly
+    selected items with dialogue context limited to 100 tokens and randomized reply order. Seven participants were
+    excluded for systematic preference for the first or second option, leaving 4,782 comparisons and an average
+    of 10.9 evaluations per reply pair. "I cannot tell" judgments were assigned a preference uniformly at random.
+  results: Blender 9B had the higher model estimates, but its differences from GPT-3 Davinci were not statistically
+    significant. Its mean ability deficits relative to real teachers were 0.60 for speaking like a teacher, 0.55
+    for understanding and 0.75 for helpfulness; all three deficits were statistically significant.
+  limitations: The authors note that excluding short human teacher replies but retaining short generated replies
+    could favor human teachers and restricts the test to more expressive teacher language.
+  sources:
+  - https://arxiv.org/abs/2205.07540
+  - https://github.com/anaistack/ai-teacher-test
+  extracted: '2026-12-23'
+signals:
+  citations: 225
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 12
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_8614d0dcfd

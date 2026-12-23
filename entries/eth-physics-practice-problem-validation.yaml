@@ -41,6 +41,41 @@ facets:
   modality:
   - text
   size: 543 generated problems from 34 students
+card:
+  task: Assign quality labels to an AI-generated physics practice problem, using the preceding dialogue when required
+    by the criterion.
+  items_built: Thirty-four introductory-physics students generated and attempted 543 exercises through a chatbot
+    during exam preparation, with one prompt sometimes producing multiple candidates. The chatbot used course materials
+    and generated numerical and single-choice multiple-choice problems, with only basic sanity checks during collection.
+  example: ''
+  scoring: Predicted quality labels are compared with expert reference labels separately for each criterion. F1,
+    precision, recall and accuracy are macro-averaged across classes, and the results report the highest-F1 model
+    for each criterion.
+  judge: The reference labels come from coauthor Gerd Kortemeyer, who taught introductory physics for over two decades.
+  scale: Criterion-specific binary and multiclass labels; macro F1, precision, recall and accuracy.
+  validation: ''
+  score_meaning: For the binary criteria shown, 1 means the stated condition is met and 0 means it is not. Higher
+    macro F1 means closer agreement with the expert across classes; the authors use 0.80 as their reliability threshold
+    and describe values below 0.60 as poor agreement.
+  annotation_process: One expert evaluated the questions and dialogues against the quality rubric to establish every
+    reference label. Criteria covered the preceding dialogue, the generated problem, and additional checks specific
+    to numerical or multiple-choice items.
+  results: 'Across GPT-4o, GPT-4o-mini and o3-mini, the best per-criterion scores exceeded 0.80 for three checks
+    with sufficient examples in every class: presence of a solution strategy, explicit answer units and solution
+    correctness. Bloom-level labeling reached F1 0.40, while exercise-difficulty labeling reached 0.23.'
+  limitations: The authors identify a small, skewed dataset, single-expert labeling without inter-rater checks,
+    one volunteer cohort under laboratory conditions, text-only evaluation, and preference analyses that establish
+    neither causation nor learning gains.
+  sources:
+  - https://arxiv.org/abs/2508.03085
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_32ee54e089

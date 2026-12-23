@@ -26,6 +26,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,008 essays, 10 prompts, holistic plus 10 trait scores
+card:
+  task: Assign a persuasive student essay an overall quality score and scores for 10 writing traits, each from 1
+    to 4 in half-point increments.
+  items_built: The authors selected essays from ICLE, prioritizing topics answered by students from many language
+    backgrounds to reduce links between topic-specific vocabulary and native language. The selected essays represent
+    16 native languages, and the scoring rubrics were developed in consultation with a writing instructor, with
+    the overall quality rubric based on the GRE argument task.
+  example: '"But the question keeps being open and it is up to the mankind to solve it."'
+  scoring: Model predictions are rounded to the nearest permitted score and compared with human scores using Quadratic
+    Weighted Kappa (QWK), separately for overall quality and each trait. Results are macro-averaged across five
+    folds for within-prompt scoring and 10 leave-one-prompt-out folds for cross-prompt scoring.
+  judge: QWK measures agreement with reference scores assigned by six US-based undergraduate native English speakers.
+  scale: Seven scores from 1 to 4 in half-point increments; QWK macro-averaged across evaluation folds.
+  validation: Human agreement on overall quality was Krippendorff's α = 0.755 and QWK = 0.805, with identical scores
+    on 58.8% of essays. All 10 traits had α above 0.6.
+  score_meaning: An overall score of 1 means the essay is off topic, while 4 indicates ample support for claims,
+    effective vocabulary and sentence variety, and logically organized ideas; higher trait scores indicate better
+    quality on that dimension. Higher QWK means closer agreement with human scores, with larger scoring errors penalized
+    more heavily than smaller ones.
+  annotation_process: More than 30 applicants attended rubric training and scored practice essays outside the dataset;
+    the six most consistent with expected scores were hired and attended another session. Two annotators graded
+    each essay, scoring the traits before overall quality, and resolved disagreements through discussion. Calibration
+    discussions established that borderline cases should receive the nearest score and that a clear implicit thesis
+    could receive a high thesis-clarity score.
+  results: ''
+  limitations: The findings are limited to persuasive essays by university learners of English and do not establish
+    generalization to essays by native-English-speaking high school students.
+  sources:
+  - https://aclanthology.org/2024.naacl-long.468/
+  - https://github.com/samlee946/ICLE-PlusPlus
+  extracted: '2026-12-23'
+signals:
+  citations: 23
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c1b6e15f36]
   extracted: 2026-12-23

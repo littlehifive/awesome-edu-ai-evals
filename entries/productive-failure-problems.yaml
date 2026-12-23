@@ -42,6 +42,46 @@ facets:
   modality:
   - text
   size: 15 problems
+card:
+  task: Tutor a student through an open-ended math problem, encouraging them to develop their own reasoning and
+    solution attempts without revealing key steps.
+  items_built: The authors compiled problems with multiple suboptimal solutions and one optimal solution. The two
+    tested ninth-grade problems were Consistency, adapted from Kapur and Toh (2015), and Country, taken from Kerrigan
+    (2018).
+  example: ''
+  scoring: Human annotators award one PF Score point for each critical reasoning step the student reaches independently,
+    withholding it if the tutor reveals or directly hints at the step, and count student-generated Representation
+    and Solution Methods for Consistency. Results are reported as averages across conversations; students also rate
+    coherence, empathy and helpfulness after tutoring.
+  judge: The authors manually annotate tutoring conversations, and participating students rate their tutor's conversational
+    qualities.
+  scale: PF Score from 0 to 4 per conversation; mean student-generated solution-method count for Consistency; student
+    feedback on a 3-point Likert scale.
+  validation: ''
+  score_meaning: A higher PF Score means the student independently reached more of the rubric's critical reasoning
+    steps, with 4 indicating all four steps. A higher solution-method count means the student explored more distinct
+    representations or solution attempts.
+  annotation_process: The preliminary study used three simulated-student conversations for each of two problems
+    and four tutor versions. In the field study, 17 ninth-grade students in Singapore were randomly assigned a tutor
+    condition and problem, interacted for 15 minutes, and then completed a feedback questionnaire; their conversations
+    were manually annotated using the rubric.
+  results: In the field study, the GPT-4o-based StratL tutor elicited an average of 2.6 solution methods on Consistency
+    and achieved higher PF Scores than the unsteered baseline on both problems. The PF Score difference on Consistency
+    was statistically significant at p = .046, and the solution-method difference at p = .05.
+  limitations: The authors note that evaluation needs additional measures, including ratings by multiple teachers,
+    and greater ecological validity because students might have taken the exercises less seriously outside their
+    official curriculum.
+  sources:
+  - https://arxiv.org/abs/2410.03781
+  - https://github.com/RomainPuech/StratL-Pedagogical-Steering-of-LLMs-for-Tutoring
+  extracted: '2026-12-23'
+signals:
+  citations: 67
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 9
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_711c08a9d9

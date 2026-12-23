@@ -43,6 +43,35 @@ facets:
   modality:
   - text
   size: 1,524 labeled inputs (1,245 train, 279 validation)
+card:
+  task: Assign one of seven intent labels to a student's input using the accompanying lesson context.
+  items_built: The dataset was built using retrieval-augmented generation with educational resources from Sri Lankan
+    curricula and high school physics texts. Few-shot prompting and manual validation were used in its preparation.
+  example: ''
+  scoring: Predicted intent labels are compared with the evaluation records' reference labels using precision, recall
+    and F1 score.
+  judge: The labeled evaluation records provide the reference intents.
+  scale: Seven intent classes; precision, recall and F1 score.
+  validation: ''
+  score_meaning: The labels distinguish valid answers, valid questions, irrelevant inputs, boredom, insults, greetings
+    and clarification requests. Higher precision, recall and F1 indicate better agreement with the reference intent
+    labels.
+  annotation_process: The dataset underwent manual validation.
+  results: The fine-tuned LAAI-intent-classifier outperformed the GPT-based methods overall, with recall of 0.86,
+    precision of 0.85 and F1 of 0.83. Chain-of-thought and few-shot prompting improved GPT models' recall but reduced
+    their F1 scores.
+  limitations: ''
+  sources:
+  - https://huggingface.co/datasets/malshanCS/LAAIIntentD
+  - https://doi.org/10.1109/icitr64794.2024.10857758
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: 31
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a00ac9c2ab

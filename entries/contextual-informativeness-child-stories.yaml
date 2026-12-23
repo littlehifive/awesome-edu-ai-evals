@@ -40,6 +40,43 @@ facets:
   modality:
   - text
   size: 765 target words across 153 stories
+card:
+  task: Predict how well a children's story conveys the meaning of a target vocabulary word across all its occurrences,
+    treating the story's other target words as unknown.
+  items_built: The stories came from 180 LLM-generated children's stories in Valentini et al. (2023), each containing
+    five target words selected by age of acquisition. Manual review excluded stories with insufficient or unsatisfactory
+    annotations, leaving 765 target-word items across 153 stories.
+  example: ''
+  scoring: Predicted informativeness scores are compared with human reference scores using Spearman's ρ as the primary
+    metric, alongside Pearson's r and root-mean-square error (RMSE), across all target-word items. Each reference
+    score is the mean cosine similarity between three annotators' guesses and the target word, calculated with ConceptNet
+    Numberbatch 19.08 English embeddings.
+  judge: The reference judgments come from six university-level, fluent English speakers who were undergraduate
+    or graduate student volunteers.
+  scale: Continuous cosine-similarity reference scores; overall Spearman's ρ, Pearson's r and RMSE.
+  validation: ''
+  score_meaning: A higher reference score means annotators guessed words closer in meaning to the target, indicating
+    that the story provides more semantic clues. Higher correlations indicate closer agreement with the human reference
+    scores, while lower RMSE indicates smaller numerical prediction errors.
+  annotation_process: All five target words were replaced with numbered blanks, with repeated occurrences of the
+    same word sharing a number, and annotators guessed a word for each number. Each volunteer annotated 60 to 180
+    stories, with three annotators assigned to each story.
+  results: Gemini performed best, with Spearman's ρ of 0.4983, Pearson's r of 0.5297 and RMSE of 0.2870. The strongest
+    baseline, Number of Related Words, reached Spearman's ρ of 0.3534.
+  limitations: The authors identify the need for more annotators and broader model and evaluation-method coverage,
+    and caution that contextual informativeness does not necessarily correlate with children's ability to learn
+    the target words.
+  sources:
+  - https://arxiv.org/abs/2412.17427
+  - https://github.com/mariavale/contextual_inform
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_7675d9af9e

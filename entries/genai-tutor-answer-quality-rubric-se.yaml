@@ -25,6 +25,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 5 dimensions, 4 score levels (0-3)
+card:
+  task: Answer a university student's question with an explanation that supports their learning.
+  items_built: The rubric was informed by Cognitive Load Theory, ICAP and self-efficacy, and was applied to classroom
+    tutoring answers. The evaluation sampled 30 two-prompt conversation units, 10 per session, from 174 prescribed
+    prompt-answer pairs produced by 29 master's students; the prompts addressed recurring misconceptions from prior
+    course offerings.
+  example: ''
+  scoring: Each prompt-answer pair receives a separate rating on each rubric dimension, and dimension averages are
+    reported as percentages of the maximum score. Scores are also aggregated by session.
+  judge: The course instructor assigned the main ratings, with two trained teaching assistants who had previously
+    taken the course rating an overlap set.
+  scale: Five ratings from 0 to 3 per answer; dimension means reported as percentages of the maximum.
+  validation: Weighted Cohen's kappa against the instructor was 0.76 for TA1 and 0.78 for TA2 across 150 paired
+    ordinal ratings per comparison, with 72-74% exact agreement and 99.3% within-one agreement. Omitting any single
+    session left the qualitative conclusions unchanged.
+  score_meaning: Scores of 0, 1, 2 and 3 mean Unsatisfactory, Developing, Proficient and Exemplary, respectively.
+    Higher percentages indicate more correct and relevant answers, greater explanatory depth, clearer and more manageable
+    presentation, or stronger encouragement, depending on the dimension.
+  annotation_process: The instructor scored all 60 sampled prompt-answer pairs. After a 90-minute calibration using
+    five anonymized transcripts, the two teaching assistants independently rated the same subset of 15 transcripts,
+    five per session.
+  results: The customized GPT-3.5 tutor scored 98.9% for accuracy, 92.2% for relevance, 89.4% for pedagogical value,
+    82.78% for cognitive load and 37.78% for supportiveness.
+  limitations: The authors identify context-bound findings, instructor-dominated scoring with insufficient overlap
+    for full-sample reliability estimates, ceiling effects, possible sampling bias from not stratifying by prompt
+    type, and an author-defined supportiveness measure that is not a validated affect scale.
+  sources:
+  - https://arxiv.org/abs/2604.00120
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5058076398]
   extracted: '2026-12-23'

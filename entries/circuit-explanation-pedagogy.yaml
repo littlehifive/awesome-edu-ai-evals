@@ -36,6 +36,33 @@ facets:
   modality:
   - text
   size: 6 criteria; applied to 2,000+ explanations of 700 problems
+card:
+  task: Write a step-by-step explanation for an undergraduate circuit problem.
+  items_built: The framework was developed from engineering education research, cognitive load theory, and documented
+    misconceptions in circuit analysis. It was applied to over 2,000 explanations from three LLMs for 700 introductory
+    circuits, digital VLSI, and analog VLSI problems distributed by Bloom's taxonomy level, difficulty, and problem
+    type.
+  example: ''
+  scoring: An LLM judge scores each explanation against the six-criterion rubric and provides rubric-based justification.
+  judge: The LLM judge is gpt-oss-120b.
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: Mistral-large-latest achieved the highest overall pedagogical scores among the three evaluated models.
+    All models performed worst on Create-level tasks, with scaffolding and error-prevention guidance their most
+    consistent weakness.
+  limitations: ''
+  sources:
+  - https://doi.org/10.1109/fie68827.2026.11807294
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_98c7a1e4ff

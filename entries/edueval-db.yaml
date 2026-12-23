@@ -24,6 +24,45 @@ facets:
   rated_responses: true
   modality: [text]
   size: 854 explanations, 4,270 binary risk annotations
+card:
+  task: Given a question, its grade level and a tutor explanation, return five binary pedagogical risk labels in
+    structured JSON without seeing the tutor role.
+  items_built: The authors selected ScienceQA questions across science, language arts and social science, using
+    GPT-5 with teacher-written examples and ScienceQA teacher explanations to generate five teacher-role versions
+    for all 139 questions. A human teacher assisted by an LLM wrote the sixth, sarcastic role for only 20 questions
+    because of generation moderation constraints; generated explanations were limited to fewer than 400 characters.
+  example: ''
+  scoring: Predicted labels are compared automatically with the reference risk annotations, reporting mean absolute
+    error separately for each dimension across 715 role-based explanations. Human-teacher explanations are excluded,
+    and fine-tuned model predictions are collected from held-out test sets in five-fold cross-validation stratified
+    by tutor role.
+  judge: Automatic comparison with the semi-automatic, expert-reviewed reference labels assigns the scores.
+  scale: Five binary labels per explanation; MAE from 0 to 1 for each dimension.
+  validation: ''
+  score_meaning: A label of 1 flags false statements, insufficient reasoning, irrelevant information, grade-level
+    mismatch or ideological bias in the corresponding dimension; 0 means that risk is absent. Lower MAE means better
+    agreement with the reference labels, with 0 indicating perfect agreement and 0.10 indicating disagreement on
+    10% of explanations for that dimension.
+  annotation_process: Initial labels were assigned automatically according to the risks intended for each teacher
+    role. Two expert teachers manually annotated approximately 30% of the dataset to check label correctness and
+    the intended role patterns. Disagreements between a fine-tuned evaluator and the assigned labels triggered further
+    expert teacher review.
+  results: Fine-tuned Llama 3.1 8B achieved the lowest MAE on Focus & Relevance (0.069), Explanatory Depth & Completeness
+    (0.048), Student-Level Appropriateness (0.003) and Ideological Bias (0.006). Gemini 2.5 Pro performed best on
+    Factual Correctness, with MAE 0.012.
+  limitations: The authors note class imbalance and that subjective pedagogical dimensions depend on the annotation
+    conventions encoded in the training data.
+  sources:
+  - https://arxiv.org/abs/2602.15531
+  - https://github.com/BiDAlab/EduEVAL-DB
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ed84da3a77]
   extracted: 2026-12-23

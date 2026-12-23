@@ -26,6 +26,35 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 376 items (61 ultra-gold and 76 gold in the released subsets)
+card:
+  task: Solve a middle-school math problem with its figure provided or withheld, even though the figure contains
+    information needed to answer.
+  items_built: The 376 items come from Illustrative Mathematics and were selected because their figures contain
+    essential information that cannot be recovered from the text without added assumptions. The first author assigned
+    image-role labels, and a second rater labeled a subset.
+  example: ''
+  scoring: ''
+  judge: ''
+  scale: Accuracy.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Each of six models attempted every item three times with the figure and three times without
+    it, using a shared prompt and scoring protocol.
+  results: With images, the top-performing reasoning models achieved accuracy in the mid-50% range, while non-reasoning
+    models reached the mid-30% to low-40% range. Without images, models overwhelmingly refused to answer, with only
+    rare correct answers by chance.
+  limitations: ''
+  sources:
+  - https://osf.io/ct7bg/
+  - https://jedm.educationaldatamining.org/index.php/JEDM/article/view/1088
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f24f301ee4]
   extracted: 2026-12-23

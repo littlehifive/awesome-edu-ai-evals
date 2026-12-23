@@ -38,6 +38,36 @@ facets:
   modality:
   - text
   size: 4 criteria
+card:
+  task: Generate a rationale explaining why a student essay received a particular trait score.
+  items_built: The authors defined four criteria for evaluating explanations of essay trait scores and applied them
+    to 100 randomly selected samples from ASAP/ASAP++, which contains English student essays across eight writing
+    prompts with human-annotated trait scores.
+  example: 'Style score 3: The essay lacks a variety of sentence structures and vocabulary, with the writer relying
+    on simple sentences and basic words, which detracts from the overall style and tone of the essay.'
+  scoring: G-Eval generates a chain-of-thought assessment using the criteria for each dimension, then assigns the
+    rationale a separate score for coherence, accuracy, completeness and specificity.
+  judge: GPT-4 assigns the rationale-quality scores through G-Eval.
+  scale: Four separate dimension scores, each from 1 to 5.
+  validation: ''
+  score_meaning: Higher scores indicate clearer and more logically organized reasoning, more correct justification
+    of the assigned score, fuller coverage of relevant aspects of the essay trait, and more precise detail.
+  annotation_process: The authors applied criterion-specific G-Eval prompts to rationales for the randomly selected
+    samples, generating a chain-of-thought assessment before assigning scores.
+  results: RaDME's score-first variant produced higher rationale-quality scores than its rationale-first variant
+    on all four dimensions.
+  limitations: The authors identify evaluation of real-world educational effects, including how teachers and students
+    perceive, interpret and use rationale-based feedback, as future work.
+  sources:
+  - https://arxiv.org/abs/2502.20748
+  extracted: '2026-12-23'
+signals:
+  citations: 22
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_78d89c8dce

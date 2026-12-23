@@ -29,6 +29,46 @@ facets:
   rated_responses: false
   modality: [voice, text]
   size: 431 instances (241 train, 34 development, 156 test) from 7 sessions with 12 producers
+card:
+  task: Generate the next expert mixing response from a session summary, recent dialogue ending with an amateur
+    producer's turn, and the associated music-only audio segment.
+  items_built: Amateurs mixed multitrack recordings from The Mix Evaluation Dataset while thinking aloud and receiving
+    expert guidance in their preferred audio software. One author manually cleaned the Whisper transcripts, aligned
+    dialogue with music segments, and retained expert targets manually tagged as substantive, actionable guidance;
+    gpt-4o-mini-2024-07-18 generated summaries of earlier session context.
+  example: ''
+  scoring: LLM judges rank three candidate responses for technical accuracy, helpfulness and conversational fluency,
+    with results reported as average rank, average score out of 10 and percentage ranked first. Human preferences
+    between Qwen and the original expert response are reported as percentages, alongside automated text metrics
+    comparing generated and reference responses.
+  judge: The LLM judges are gemma3:4b, qwen3:8b, llama3.1:8b and o3-mini-2025-01-31; human judges are 10 music producers
+    with varying expertise.
+  scale: Ranks from 1 to 3 and scores out of 10; human labels are Generated Better, Human Better, Both Good or Both
+    Bad.
+  validation: ''
+  score_meaning: Lower average rank and a higher first-place percentage indicate stronger relative performance among
+    the three candidates. Human preference labels distinguish a better model response, a better expert response,
+    two acceptable responses or two unacceptable responses.
+  annotation_process: Each LLM judge receives three outputs for an input and must give a strict preference ordering.
+    Each of the 10 human evaluators compares model and expert responses for 10 randomly selected test prompts using
+    the dialogue and audio context, producing 100 judgments.
+  results: Fine-tuned Qwen-Audio-Instruct-7B performed best across all LLM judges; o3-mini gave it an average rank
+    of 1.59, an average score of 7.06/10 and first place in 50.4% of 250 evaluations. Human evaluators preferred
+    Qwen in 40% of comparisons and the original expert in 33%, labeling both good in 12% and both bad in 15%.
+  limitations: The authors identify limited audio understanding and creative suggestions, a small human-preference
+    sample, and restricted generalizability because diverse, high-quality open-source multitrack recordings are
+    difficult to obtain.
+  sources:
+  - https://arxiv.org/abs/2507.06329
+  - https://huggingface.co/datasets/mclemcrew/MixAssist
+  extracted: '2026-12-23'
+signals:
+  citations: 7
+  citations_source: OpenAlex
+  hf_downloads: 148
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4f39981943]
   extracted: 2026-12-23

@@ -37,6 +37,38 @@ facets:
   modality:
   - text
   size: 17 binary features
+card:
+  task: Label whether each of 17 defined prompting features is present or absent in a learner's prompt.
+  items_built: The researchers used 20 high-quality sample prompts from a previous experiment and 40 learner prompts
+    sampled from an experiment with 63 UK and US participants recruited through Prolific. They reduced 42 candidate
+    features drawn from literature, their own exploration and ChatGPT suggestions to 17 using annotation agreement
+    and odds ratios.
+  example: Hello! Please try to act like my teacher teaching me disadvantages of social media ...
+  scoring: Predicted feature labels are compared with human annotations to calculate accuracy for each feature,
+    then averaged across features and repeated runs. Macro F1, macro precision and macro recall are also reported
+    at feature level.
+  judge: Human feature annotations provide the reference labels for scoring model predictions.
+  scale: Present or absent per feature; mean accuracy across 17 features, with macro F1, macro precision and macro
+    recall also reported.
+  validation: Fleiss' kappa for annotations of the sample prompts using the final feature set was 0.992.
+  score_meaning: Present means the prompt contains the defined feature, and absent means it does not. Higher accuracy
+    means closer agreement with human feature labels, rather than a higher overall prompting-skill score.
+  annotation_process: Three annotators labeled the 20 sample prompts with candidate features, and the 40 learner
+    prompts were annotated with the same feature set. An alignment process included tightening the definition of
+    simple sentence structure after initial disagreement.
+  results: GPT-4 performed best, reaching mean accuracy of 0.76 in training-set cross-validation and 0.69 on the
+    learner test set, each averaged over three runs.
+  limitations: The authors state that few-shot feature detection can be unstable and should not replace expert annotations.
+  sources:
+  - https://arxiv.org/abs/2503.02532
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_771a737eaa

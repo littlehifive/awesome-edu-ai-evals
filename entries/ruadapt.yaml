@@ -27,6 +27,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: About 11,000 aligned paragraph pairs (7,614 literature, 3,517 encyclopedic, 134 fairytale)
+card:
+  task: Rewrite a Russian passage in simpler Russian for learners of Russian as a foreign language.
+  items_built: The repository contains 7,614 paragraph pairs from 93 literary texts adapted by professional writers
+    and supplied by Zlatoust, 3,517 pairs from 355 encyclopedic texts written and adapted by Pushkin State Russian
+    Language Institute researchers, and 134 pairs from nine fairytales adapted by Moscow State University researchers.
+    The authors aligned originals and adaptations automatically with Bleualign and CATS, and checked alignment against
+    302 manually aligned segments from grade 1-4 textbook exercises.
+  example: ''
+  scoring: Outputs are evaluated against the expert adaptations using BLEU and SARI from the EASSE library, and
+    their readability is measured with Flesch-Kincaid Grade Level using constants adapted for Russian. The paper
+    reports these metrics separately for held-out literary paragraphs and the manually aligned textbook set.
+  judge: Automatic BLEU and SARI metrics from EASSE and a Russian-adapted Flesch-Kincaid Grade Level formula assign
+    the scores.
+  scale: BLEU, SARI and Russian-adapted Flesch-Kincaid Grade Level, reported separately for each test set.
+  validation: ''
+  score_meaning: Flesch-Kincaid Grade Level measures readability, with lower values indicating easier text.
+  annotation_process: Outputs are compared automatically with expert-adapted reference passages for BLEU and SARI,
+    while Flesch-Kincaid Grade Level is calculated from the generated text.
+  results: 'The neural simplification model trained on Bleualign-aligned data achieved the highest reported BLEU
+    and SARI scores on the larger test sets: 21.68 BLEU and 42.97 SARI, with an FKGL of 2.82. On the manually aligned
+    textbook test set, it scored 10.86 BLEU, 35.53 SARI and 3.33 FKGL.'
+  limitations: The authors state that the models performed poorly on unseen domains and that one dataset cannot
+    meet the needs of all users of simplified language.
+  sources:
+  - https://aclanthology.org/2021.bsnlp-1.8/
+  - https://github.com/Digital-Pushkin-Lab/RuAdapt
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 19
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_b50726ecf4]
   extracted: 2026-12-23

@@ -43,6 +43,41 @@ facets:
   - image
   - voice
   size: 1,322 four-option MCQs over 1,005 clips of 15-60 s (OEG 497, ICR 529, SRM 296; eight subtasks)
+card:
+  task: Choose one of four answers about observable actions, teacher-learner interaction, or the fit between support
+    and learner response in a tutoring video clip with an ASR transcript.
+  items_built: Researchers extracted 1,005 clips from online English tutoring sessions recorded in 2018-2021 involving
+    72 learners and 22 teachers; GPT-5 generated questions from GPT-4o evidence descriptions audited against the
+    videos. Filtering by GLM-5V-Turbo and Claude-Haiku-4.5 and expert review produced 1,322 questions, with three
+    experts independently checking a stratified 360-question sample.
+  example: ''
+  scoring: Parsed answer labels are compared with the gold answers, and accuracy is the proportion of matching answers
+    across all items, with separate results by layer and subtask. Results include 95% Wilson confidence intervals.
+  judge: Automatic matching against the gold answer key assigns correctness.
+  scale: Binary correctness per question; percentage accuracy overall, by layer and by subtask.
+  validation: In the expert item audit, 340 of 360 questions were accepted unchanged (94.4%), 16 required minor
+    revision and four were removed (1.1%). On the human reference subset, pairwise agreement on correct versus incorrect
+    answers exceeded 90% for every expert pair.
+  score_meaning: Higher accuracy means more questions answered correctly, with no partial credit and a random-choice
+    baseline of 25%. Unparseable responses count as incorrect.
+  annotation_process: Outputs are parsed first for a JSON answer label and then, if needed, by matching option text;
+    option order is randomized for each model-item pair and the gold label is remapped. For the human reference,
+    three domain experts with graduate training in applied linguistics independently answered the same 200 questions,
+    sampled as 25 per subtask, and their answers were combined by majority vote.
+  results: Gemini 3 Pro led the 11 evaluated models with 61.3% accuracy on all 1,322 questions. The human majority-vote
+    reference reached 91.0% on the stratified 200-question subset, with a 95% confidence interval of 86.2%-94.2%.
+  limitations: The benchmark focuses on short, 15-60-second tutoring excerpts rather than generation, action or
+    multi-turn adaptation.
+  sources:
+  - https://aclanthology.org/2026.emnlp-main.1245/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_387cdcd103

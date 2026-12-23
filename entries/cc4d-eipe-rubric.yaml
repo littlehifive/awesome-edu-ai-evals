@@ -26,6 +26,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4 dimensions; sample sizes not seen
+card:
+  task: Rate a student's plain-English explanation of code for correctness, completeness, ambiguity and abstraction.
+  items_built: CC4D was developed for assessing student explain-in-plain-English answers about code and guiding
+    formative feedback. It was evaluated iteratively across four phases with progressively larger samples, following
+    tests of a rubric based on the augmented SOLO taxonomy.
+  example: ''
+  scoring: LLM ratings are compared with human ratings through inter-rater agreement, and consistency is assessed
+    across three repeated LLM calls.
+  judge: Human raters provide reference ratings for comparison with GPT-5.4 and GPT-5.4-mini.
+  scale: ''
+  validation: Human-LLM agreement was stronger for correctness and completeness than for ambiguity and abstraction.
+    Inconsistency across repeated LLM calls was associated with more differences from a human rater.
+  score_meaning: ''
+  annotation_process: Human raters and both LLMs applied the rubrics to student answers, with three repeated calls
+    used to assess LLM consistency. Disagreement cases were examined across the four evaluation phases.
+  results: ''
+  limitations: Both models struggled to recognize direct code recitations, GPT-5.4-mini was less consistent and
+    more likely to give high abstraction ratings to low-level explanations, and the authors judged performance insufficient
+    for summative auto-grading.
+  sources:
+  - https://doi.org/10.1145/3856208.3856244
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1bdfc45276]
   extracted: '2026-12-23'

@@ -38,6 +38,43 @@ facets:
   modality:
   - text
   size: 600 queries
+card:
+  task: Write a tutoring response to a programming-support query that follows the item's expected response mode,
+    supporting evidence and allowed assistance level.
+  items_built: Two instructors and three graduate teaching assistants created and validated 600 queries from common
+    difficulties in introductory programming and data-structures courses, rather than collecting student logs. Each
+    item includes a topic, expected response mode, supporting evidence, allowed assistance level, leakage policy
+    and, where applicable, misconception type.
+  example: '"My while loop never stops. Is Python broken?"'
+  scoring: Correctness is the percentage of responses judged conceptually and programmatically valid, and grounding
+    is the fraction of claims supported by retrieved evidence. Leakage is the number of violations divided by the
+    number of restricted prompts, checked against instructor assistance labels and rules for complete runnable code,
+    final-answer disclosure or step-by-step assignment completion; reported percentages have 95% bootstrap confidence
+    intervals from 10,000 resamples.
+  judge: Three graduate teaching assistants rated correctness, rubric alignment, pedagogical usefulness and hint-level
+    appropriateness.
+  scale: Percentages for correctness, grounding, hallucination, rubric alignment and direct-answer leakage.
+  validation: Krippendorff's alpha was 0.81 for correctness, 0.79 for rubric alignment, 0.76 for pedagogical usefulness
+    and 0.74 for hint-level appropriateness.
+  score_meaning: Higher correctness, grounding and rubric alignment are better; lower hallucination and leakage
+    are better. Leakage counts assistance that violates the item's policy, so a 9.8% leakage score means violations
+    occurred on 9.8% of restricted prompts.
+  annotation_process: Each method generated one response for each of the 600 queries. Three graduate teaching assistants
+    rated anonymized, shuffled outputs after a calibration round.
+  results: EduGuard achieved the best reported correctness at 90.1%, grounding at 89.4% and rubric alignment at
+    90.8%, with the lowest hallucination at 4.9% and direct-answer leakage at 9.8%.
+  limitations: The authors identify a tautology risk in leakage scores because they depend on instructor assistance
+    labels, and note that acceptable assistance varies between courses.
+  sources:
+  - https://arxiv.org/abs/2607.15738
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_ba1c312c3d

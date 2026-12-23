@@ -42,6 +42,35 @@ facets:
   - text
   size: 3 dimensions, 1-5 scale
   rated_responses: false
+card:
+  task: Generate student responses throughout a multi-turn Socratic STEM tutoring dialogue that remain faithful
+    to an assigned K-12 learner profile and show realistic behavior and learning over time.
+  items_built: The rubric is intended for evaluating simulated student dialogue trajectories. The authors checked
+    it on 40 randomly sampled long-horizon trajectories containing 240 dialogue turns.
+  example: ''
+  scoring: Human experts and GPT-4-Turbo assign trajectory scores on Persona Fit, Consistency and Learning Dynamics
+    using a five-point rubric. Results are reported as average scores for each dimension.
+  judge: Five educational experts and GPT-4-Turbo assign the scores.
+  scale: Scores from 1 to 5 per dimension; average scores across trajectories.
+  validation: GPT-4-Turbo scores correlated with human scores at Pearson r = 0.88 (p < 0.001), with Cohen's kappa
+    = 0.75. Differences between the reported dimension averages ranged from 0.1 to 0.3 points.
+  score_meaning: Higher scores indicate closer fit to the student persona, greater cognitive and behavioral consistency,
+    and more plausible learning dynamics.
+  annotation_process: Five educational experts evaluated the sampled trajectories on the three dimensions. GPT-4-Turbo
+    scored the same trajectories in parallel for comparison with the human ratings.
+  results: Human experts gave the simulator average scores of 3.7 for Persona Fit, 3.8 for Consistency and 3.6 for
+    Learning Dynamics. GPT-4-Turbo gave corresponding averages of 3.8, 4.1 and 3.7.
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2512.11930
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c2b31e9502

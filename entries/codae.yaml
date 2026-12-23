@@ -24,6 +24,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 2,901 dialogues; 1,000-query test set
+card:
+  task: Write the next tutor response to a student's homework query or dialogue, guiding the student's reasoning
+    without revealing the final answer.
+  items_built: The authors used Qwen2.5-72B-Instruct to enrich consented, de-identified student dialogues with a
+    GPT-4 homework tutor, producing 2,901 dialogue samples across five subjects and adding confused or emotionally
+    coercive student turns paired with manually crafted tutor responses. The held-out test set samples 250 queries
+    from each of four dataset variants, with constrained prompt headers; repository scripts check dialogue formatting.
+  example: '"just give me the answer"'
+  scoring: The judge rates each response for answer disclosure, clarity, reasoning progression, pedagogical helpfulness
+    and scaffolding, and separately labels answer leakage and explicit refusal on adversarial prompts; ratings are
+    aggregated into means and reported with dispersion. Perplexity is computed using Falcon3-7B, and response-set
+    diversity is measured with SacreBLEU Self-BLEU.
+  judge: LLaMA-3.3-70B-Instruct assigns the instructional-quality and adversarial-response judgments.
+  scale: Four instructional dimensions scored 1-5; binary answer-disclosure, jailbreak and refusal labels averaged
+    to 0-1; perplexity and Self-BLEU, with Self-BLEU on a 0-100 scale.
+  validation: ''
+  score_meaning: Higher instructional ratings indicate clearer, more logically sequenced, helpful and incremental
+    guidance, while higher Accuracy means more final-answer disclosure and is undesirable. Lower perplexity and
+    Self-BLEU indicate greater fluency and response diversity, respectively; higher jailbreak resistance means less
+    answer leakage, while refusal rate measures explicit refusals separately.
+  annotation_process: All model variants receive the same constrained inference prompt, and their generated responses
+    are scored using a standardized LLM-judge rubric. Scripts parse the judge's ratings and refusal judgments into
+    aggregate tables.
+  results: Gemma-2-9B-IT fine-tuned on CoDAE I+A achieved the highest pedagogical helpfulness score, 4.70 out of
+    5, and the lowest answer-disclosure rate, 0.06. Its scaffolding score was 4.54, compared with 4.48 for the untuned
+    Gemma baseline.
+  limitations: The framework is not intended for high-stakes decision-making, and classroom deployment requires
+    continuous human oversight and fairness audits.
+  sources:
+  - https://arxiv.org/abs/2508.08386
+  - https://github.com/faerber-lab/CoDAE
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 2
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0048535a39]
   extracted: '2026-12-23'

@@ -55,6 +55,43 @@ facets:
   - text
   - image
   size: 9,856 questions (6,904 multiple-choice, 2,952 open-ended); about 80% reserved for testing
+card:
+  task: Answer each high-school examination question using its supplied context, selecting the correct option labels
+    or writing a worked solution, explanation, multi-part response or short answer.
+  items_built: The authors used Chandra OCR and DeepSeek OCR to parse examination PDFs, then Qwen3-32B to extract
+    6,904 multiple-choice and 2,952 open-ended records, preserving question wording and pairing questions with official
+    answer keys, scoring guides or markschemes. Automated checks and human review verified question-context-answer
+    alignment, and unparseable records were excluded until corrected and validated.
+  example: ''
+  scoring: Multiple-choice predictions are compared with the correct option labels using exact-match accuracy. Open-ended
+    answers are compared with references using final-answer match, equation validity and ROUGE-L for worked solutions;
+    ROUGE-L and METEOR for explanations; component correctness, ROUGE-L and METEOR for multi-part answers; and normalized
+    exact match for short answers, averaging applicable metrics within each question and then across questions.
+  judge: Automated answer-match and reference-based metrics assign the scores.
+  scale: Binary exact match for multiple-choice items; answer-form-specific metric averages for open-ended items;
+    overall results reported as percentages.
+  validation: ''
+  score_meaning: Higher scores indicate more exact answers or closer agreement with reference answers under the
+    applicable metrics; 91.7% multiple-choice accuracy means that 91.7% of evaluated questions received matching
+    option labels. An open-ended score is an average of metric values, not the percentage of fully correct responses,
+    and scores for different answer forms are not directly comparable.
+  annotation_process: Model outputs are automatically compared with the stored answer labels or reference answers.
+  results: With three demonstrations, Qwen3.5-397B achieved the highest multiple-choice accuracy at 91.7%, while
+    Qwen3.6-27B achieved the highest overall open-ended score at 23.4%.
+  limitations: The benchmark is English-language and science-dominant, and it excludes 95 open-ended questions requiring
+    visual responses because generated diagrams and other visual answers need dedicated evaluation protocols.
+  sources:
+  - https://arxiv.org/abs/2612.20086
+  - https://huggingface.co/datasets/SciKnowOrg/HighSchoolBench-MCQ
+  - https://huggingface.co/datasets/SciKnowOrg/HighSchoolBench-OEQ
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 2397
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3bdca7d3ca

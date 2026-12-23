@@ -25,6 +25,38 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 4,110 questions on 1,981 scenarios
+card:
+  task: Choose the single correct answer from four options for a Chinese high-school geography question using its
+    scenario text and diagram or diagram description.
+  items_built: The authors crawled over 6,000 scenarios and 13,000 questions from online Gaokao and mock exams,
+    then removed duplicates using an extended MatchPyramid classifier and manually checked samples. Thirty undergraduates
+    with excellent high-school geography records wrote diagram descriptions, and three senior annotators audited
+    them, excluding scenarios rated below 3 out of 5 for sufficiency, fairness or objectiveness.
+  example: '"Location M in the diagram is suitable for A. Waterworks B. Incineration plant C. Sewage treatment plant
+    (the correct answer) D. Thermal power plant"'
+  scoring: The selected option is compared with the question's correct answer, and accuracy is the percentage of
+    questions answered correctly.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; overall percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly. Random guessing has an expected accuracy
+    of 25% because each question has four options and exactly one correct answer.
+  annotation_process: Outputs are compared automatically with the answer key.
+  results: PMI using the textbook corpus achieved the highest accuracy, 26.22%. Almost all tested methods performed
+    close to random guessing.
+  limitations: The authors identify difficulty retrieving relevant domain and commonsense knowledge and applying
+    general knowledge to the specific scenario as challenges for the tested methods.
+  sources:
+  - https://aclanthology.org/D19-1597/
+  - http://ws.nju.edu.cn/gaokao/geosqa/1.0/
+  extracted: '2026-12-23'
+signals:
+  citations: 41
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_db175284ce]
   extracted: 2026-12-23

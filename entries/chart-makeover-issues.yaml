@@ -27,6 +27,42 @@ facets:
   rated_responses: false
   modality: [image]
   size: "72 chart images (12 error types; 30 with more than one error)"
+card:
+  task: Identify which of 12 visualization design errors are present in each chart image and count the total number
+    of issues.
+  items_built: The authors generated 72 synthetic chart images, with six examples for each of 12 error types across
+    chart types including bar, line and pie charts. They designed 30 images with multiple errors and 42 with a single
+    error, then manually annotated the error types and total issue count in each image.
+  example: ''
+  scoring: Predicted error labels are compared with the manual reference labels to calculate precision, recall and
+    F1 for each error type across the images. Mean Absolute Error (MAE) averages the absolute difference between
+    predicted and reference issue counts across images.
+  judge: Scores are calculated against manually annotated reference labels.
+  scale: Per-error precision, recall and F1 from 0 to 1; MAE in issues per image.
+  validation: ''
+  score_meaning: 'Higher precision means fewer false detections, higher recall means fewer missed errors, and F1
+    balances the two, with 1 indicating perfect detection for an error type. Lower MAE is better: 0 means every
+    issue count is correct, while 0.44 means an average absolute discrepancy of 0.44 issues per image.'
+  annotation_process: Each image was manually labeled for the presence of specific error types and its total number
+    of issues. Each image was processed once during evaluation, and the predictions were compared with these reference
+    annotations.
+  results: The GPT-4o-based system achieved F1 scores of 1.00 for Non-Zero Baselines and Dual Axis Issues, compared
+    with 0.46 for Inappropriate Colour Choices. Its overall issue-count MAE was 0.44, with an average undercount
+    of 0.11 issues per image.
+  limitations: The authors identify limited generalizability from the curated, semi-synthetic dataset, dependence
+    on prompt quality and image resolution, an assumption that charts are self-contained without underlying data,
+    and no user-facing evaluation of feedback or correction effectiveness.
+  sources:
+  - https://arxiv.org/abs/2508.05637
+  - https://osf.io/4tb87
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4a0ec69c56]
   extracted: 2026-12-23

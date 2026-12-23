@@ -24,6 +24,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 criteria; applied to surveys on 99 topics
+card:
+  task: 'Write a survey article about a given NLP concept with five subsections: Introduction, History, Key Ideas,
+    Variations and Applications.'
+  items_built: The evaluation uses topics and reference articles from Surfer100, whose human writers relied on web
+    material collected in 2021. Word2Vec was reserved as a one-shot example, leaving 99 topics for survey generation
+    under each setting.
+  example: '"Generate a survey about <Topic>. There should be five sub-sections: Introduction, History, Key Ideas,
+    Variations and Applications."'
+  scoring: Generated surveys are evaluated against reference articles using ROUGE, BERTScore, MoverScore, UniEval
+    and BARTScore. Human and GPT-based ratings are reported separately as means and standard deviations for each
+    of the six aspects.
+  judge: Two NLP experts, GPT-4 and G-Eval assign survey-quality ratings.
+  scale: Per-aspect ratings from 1 to 5, reported as means and standard deviations; automatic reference-based metrics
+    are reported separately.
+  validation: Human inter-rater Krippendorff's α ranges from 0.35 for redundancy to 0.59 for factuality, with identical-score
+    agreement from 66.66% for completeness to 96.96% for readability. In the separate blind comparison of reference
+    and generated articles, the two experts achieved Cohen's κ of 0.68.
+  score_meaning: 'Higher ratings indicate better quality: 1 means bad and 5 means good. The stated endpoint anchors
+    contrast irrelevant with directly relevant content, false or misleading information with accurate contextual
+    information, missing key details with comprehensive coverage, and factual errors with evidence-supported accuracy.'
+  annotation_process: Four human experts first evaluated 20 handpicked topics across four model configurations;
+    the two whose scores aligned more closely were selected to assess the full set. In a separate blind side-by-side
+    comparison, two experts labeled generated articles as preferred, dispreferred or equally good relative to the
+    reference articles, with disagreements resolved by randomly selecting one rating.
+  results: GPT-4 consistently outperformed the other baselines on automatic evaluation. Human mean ratings for GPT-4
+    surveys were 4.95 for readability, 4.88 for relevancy, 4.77 for redundancy, 4.84 for hallucination, 4.29 for
+    completeness and 4.80 for factuality.
+  limitations: The authors identify factual errors and missing details in generated surveys, systematic GPT-4 judging
+    bias toward its own outputs, and reference articles based on 2021 web material that make ROUGE comparisons imperfect.
+  sources:
+  - https://aclanthology.org/2024.findings-acl.321/
+  - https://github.com/astridesa/EDULLM
+  extracted: '2026-12-23'
+signals:
+  citations: 24
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_1dbe6cb773]
   extracted: 2026-12-23

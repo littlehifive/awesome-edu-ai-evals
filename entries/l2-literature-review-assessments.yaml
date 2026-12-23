@@ -24,6 +24,49 @@ facets:
   rated_responses: false
   modality: [text]
   size: 141 essays, mostly 3 human assessments each on 9 criteria
+card:
+  task: Assign a score and optionally provide a feedback comment for each of nine analytic writing criteria for
+    an English literature review written by L2 graduate students.
+  items_built: The corpus contains 141 literature reviews written by 51 L2 graduate students during a University
+    of Saskatchewan online writing tutorial project in 2021, averaging 1,321 words including references. The five
+    assigned topics covered humanities and social sciences; three tasks were written individually and two collaboratively
+    by groups of two to four students.
+  example: ''
+  scoring: Model scores are compared with individual human assessors and average human scores using Quadratic Weighted
+    Kappa (QWK) and Adjacent Agreement Rate within one point (AAR1), reported overall and by criterion. ProEval
+    extracts writing problems from feedback and reports the percentages that identify a specific essay part, offer
+    a suggestion or provide a concrete correction, with separate checks of correction relevance.
+  judge: Human scores from three faculty members and three graduate research assistants are the scoring reference;
+    ProEval uses gpt-4o-2024-11-20 for problem extraction and classification and gpt-4-turbo-2024-04-09 for correction
+    relevance checks.
+  scale: Ten-point scores per criterion; QWK and AAR1 for score agreement, and percentages of identified problems
+    with each feedback characteristic.
+  validation: ProEval was checked against two annotators' labels using Cohen's kappa and exact match, and against
+    their resolved labels for model performance. Correction relevance checks were tested with matching and randomly
+    paired essays and assessment questions; feedback characteristics were also compared with o1-mini ratings of
+    specificity and helpfulness.
+  score_meaning: Lower writing scores indicate more perceived writing problems; higher QWK and AAR1 indicate closer
+    agreement with human scoring, with AAR1 counting scores as matching when they differ by at most one point. Feedback
+    percentages describe specificity and potential helpfulness rather than a single overall quality score.
+  annotation_process: Independent human experts assessed 94.3% of essays in groups of three and 5.0% in pairs, with
+    scores required. For ProEval validation, the first author and a paid graduate student in Linguistics who was
+    a native speaker trained on held-out samples, then each independently annotated at least 200 additional samples
+    and met to resolve disagreements.
+  results: The best agreement with an individual human assessor ranged from 0.59 to 0.88 AAR1 across the three tested
+    LLMs. Human-human agreement was almost always higher than human-LLM agreement.
+  limitations: The authors identify indirect feedback-quality measurement that omits politeness and logical coherence,
+    limited validation and one-factor-at-a-time reliability testing, and potential biases in LLM assessments.
+  sources:
+  - https://arxiv.org/abs/2502.11368
+  - https://github.com/jaaack-wang/multi-dimensional-analytic-writing-assessments
+  extracted: '2026-12-23'
+signals:
+  citations: 24
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bc66478fe4]
   extracted: '2026-12-23'

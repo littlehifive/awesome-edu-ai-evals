@@ -25,6 +25,40 @@ facets:
   rated_responses: false
   modality: [text]
   size: 21 questions, 3,498 responses, 196 analytic criteria
+card:
+  task: Assign a score to a learner's English translation of a Japanese sentence for each specified rubric criterion.
+  items_built: English learning material specialists wrote questions and rubrics covering major grammar topics in
+    Japanese high school textbooks, then refined the rubrics after reviewing responses. High school students supplied
+    pilot responses, crowdworkers were selected to match their English ability, and collected responses were manually
+    screened to exclude those that significantly deviated from expected answers.
+  example: Translate this Japanese (L1) sentence into English. 私は / 一昨年 / オーストラリアで / 見るまで /コアラを / 見た / ことがなかった
+  scoring: Predicted criterion scores are compared with professional graders' reference labels using F1 for each
+    score label, averaged across analytic criteria. Evaluation uses five-fold cross-validation with a 3:1:1 training,
+    development and evaluation split for each question, retaining only criteria with at least 10% incorrect responses.
+  judge: Automatic comparison with reference labels assigned by professional English educators.
+  scale: Criterion scores of 0, 1 or 2; mean F1 reported separately for each score label.
+  validation: A second annotator scored 20 responses for each of 10 randomly selected questions, yielding average
+    Cohen's kappa of 0.74 for analytic scores and F1 of 0.92 for justification cues.
+  score_meaning: A score of 2 means correct, 1 partially correct and 0 incorrect according to the criterion's rubric;
+    only questions Q1-Q7 allow partial credit. Higher F1 means closer agreement with human labels for the corresponding
+    score class, rather than higher learner proficiency.
+  annotation_process: Professional English educators were hired through a company that conducts trial annotation.
+    They assigned scores for each analytic criterion and marked the response phrases that justified those scores.
+  results: Fine-tuned BERT led on correct and incorrect labels, with F1 scores of 0.93 and 0.83, compared with GPT-4's
+    0.89 and 0.73 using two-shot prompting. GPT-4 led on partially correct labels with F1 of 0.76, compared with
+    BERT's 0.68.
+  limitations: The dataset covers only Japanese-to-English translation, and crowdsourced responses may differ from
+    classroom responses despite controlled recruitment, leaving classroom performance uncertain.
+  sources:
+  - https://arxiv.org/abs/2403.03396
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_6cf9d6b02b, r_a1c7901114]
   extracted: 2026-12-23

@@ -40,6 +40,42 @@ facets:
   - text
   - image
   size: 3 weighted sub-scores (spatial 0.5, layout 0.2, educational 0.3); demonstrated on the 117 MMMC-Code topics
+card:
+  task: Generate Manim code for an educational animation on a given instructional topic.
+  items_built: The framework applies to generated Manim animation scripts and was developed alongside the Symbolic
+    Geometric Agent for checking spatial conflicts before rendering. It was evaluated using MMMC-Code's 117 instructional
+    topics across calculus, linear algebra and physics.
+  example: ''
+  scoring: Partial execution extracts a scene graph, from which deterministic geometric checks produce component
+    scores combined by weighted averaging. The final score weights spatial correctness at 0.5, layout quality at
+    0.2 and educational utility at 0.3.
+  judge: A deterministic scoring engine assigns MVQS from the extracted scene graph.
+  scale: Components normalized to 0-1; final MVQS reported on a 0-100 scale.
+  validation: Across 24 configurations, MVQS correlated with VLM aesthetic scores at ρ = 0.24 (p = 0.27), while
+    its educational sub-score correlated with VLM Educational Logic at ρ = 0.58 (p = 0.003). In a separate blind
+    study with 25 participants, SGA outputs were preferred over raw outputs in 84.4% of frame comparisons and over
+    VLM-critic outputs in 65.0%.
+  score_meaning: Higher scores indicate better geometric layout and readability, including fewer problematic overlaps,
+    more objects inside the canvas and more objects above the minimum size threshold of 0.15 Manim units. MVQS is
+    an engineering proxy for spatial integrity, not a measure of factual accuracy or teaching effectiveness.
+  annotation_process: The engine automatically measures object bounding boxes, viewport containment, object scale
+    and distances between object centers without rendering video or using human labels.
+  results: Code2Video with GPT-5.1 and SGA achieved the highest MVQS, 73.11, compared with 62.97 for its raw baseline,
+    a 16.1% relative improvement. SGA improved scores in seven of eight backbone-and-pipeline configurations.
+  limitations: The implementation is limited to 2D Manim geometry, does not address temporal synchronization, was
+    evaluated on English-language mathematical content, and was not validated through item-level correlations between
+    MVQS and human ratings.
+  sources:
+  - https://arxiv.org/abs/2607.18116
+  - https://jhedlp.github.io/projects/sga/
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_64eaf19863

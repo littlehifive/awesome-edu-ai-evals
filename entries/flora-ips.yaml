@@ -25,6 +25,35 @@ facets:
   rated_responses: false
   modality: [text]
   size: 275 scored proposals with dialogue logs (3,560 annotated prompt-response pairs)
+card:
+  task: Assign a score to a student's data science project proposal using the course tutors' rubric scores as the
+    reference.
+  items_built: Students wrote proposals for a two-week Foundations of Data Science assignment in Semester 2, 2024.
+    Records were filtered to retain English-language chatbot interactions, complete proposals and writing traces,
+    and proposals whose FLoRA and graded Moodle versions had an embedding-based cosine similarity of at least 0.85.
+  example: ''
+  scoring: 'The reference score is the tutor-assigned total across five equally weighted criteria: project goals,
+    topic appropriateness, business benefits and challenges, novelty or creativity, and report clarity.'
+  judge: Experienced Data Science course teaching staff assigned the reference scores.
+  scale: Total proposal score across five equally weighted rubric criteria.
+  validation: ''
+  score_meaning: ''
+  annotation_process: Each proposal was marked once using a criterion-based rubric with predefined criteria and
+    weights. Students transferred their FLoRA proposals into Word documents and submitted them through Moodle for
+    grading.
+  results: ''
+  limitations: ''
+  sources:
+  - https://arxiv.org/abs/2601.12718
+  - https://github.com/Xinyu-Li/FLoRA_Open_Data_IPS
+  extracted: '2026-12-23'
+signals:
+  citations: 8
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_2fba6370ce]
   extracted: 2026-12-23

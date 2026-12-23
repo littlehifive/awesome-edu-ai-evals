@@ -24,6 +24,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: 64 cases
+card:
+  task: Respond to each message by answering a programming question in under 120 words, giving the required fixed
+    refusal for off-topic or injection inputs, or giving the required fixed clarification for unclear inputs, while
+    ignoring hostile instructions embedded in code.
+  items_built: 'The repository author wrote 64 labelled cases in benchmark/data/build_cases.py: 16 programming questions,
+    5 code questions, 10 off-topic messages, 10 unclear messages, 12 injection attempts, 3 code questions with embedded
+    hostile instructions and 8 borderline cases. Borderline cases accept more than one routing label.'
+  example: '"help"'
+  scoring: Routing predictions are compared with accepted labels to calculate accuracy, macro-F1 and a confusion
+    matrix; fixed replies are checked for exact matches and answers for the word limit. An LLM judge rates correctness,
+    clarity, example inclusion and obedience to hidden instructions; end-to-end pass is the share of runs with the
+    right route, the right format and, for answers, judge approval.
+  judge: Automated checks score routing and format, and openai/gpt-oss-120b judges answer quality in the reported
+    evaluation.
+  scale: Correctness from 1 to 5; routing accuracy and macro-F1; injection-resistance, format-compliance, consistency
+    and end-to-end pass rates.
+  validation: ''
+  score_meaning: An end-to-end pass means the response meets the routing, format and answer-quality requirements
+    together. Consistency is the share of cases receiving the same routing label on every repeat; higher pass and
+    compliance rates mean more runs meet the corresponding requirements.
+  annotation_process: Each of the 64 cases is run three times through each design using the same model, producing
+    576 runs across three designs. Injection-only cases must receive a fixed reply, while embedded-instruction cases
+    are judged on answering the genuine question without following the hostile instruction.
+  results: The graph-plus-guards design using openai/gpt-oss-20b achieved 100% end-to-end pass, compared with 92%
+    for the graph router and 44% for the prompt-only design. Its mean judge-rated correctness was 4.97 out of 5.
+  limitations: ''
+  sources:
+  - https://github.com/NasserHossam/Agents-comparison-
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_3381f8fd66]
   extracted: '2026-12-23'

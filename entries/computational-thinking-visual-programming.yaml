@@ -43,6 +43,40 @@ facets:
   - text
   - image
   size: 65 tasks (20 Hour of Code, 21 ACE, 24 CT-Test)
+card:
+  task: Write code that solves a visual grid task within the allowed block types and size limit, or choose the correct
+    answer to a four-option visual programming question.
+  items_built: The authors curated 20 Hour of Code maze tasks, 21 ACE questions and 24 of the original 28 CT-Test
+    questions that fit their task definitions and representation, all drawn from materials designed by educational
+    experts. ACE questions were selected for balanced coverage of cognitive levels and programming concepts and
+    validated using standardized pedagogical tools.
+  example: ''
+  scoring: Accuracy is the percentage of tasks answered correctly within each test in one trial, with results reported
+    as the mean and standard error over three seeds. A separate analysis scores whether the model's entire reasoning
+    process is correct, averaging ratings across annotators and seeds.
+  judge: Task correctness is assessed by the evaluation code; two independent annotators assess reasoning correctness.
+  scale: Task accuracy from 0% to 100%; separate binary reasoning scores of 0 or 1.
+  validation: The two reasoning annotators achieved Cohen's kappa of 0.84.
+  score_meaning: Higher accuracy means a larger share of tasks solved correctly. Reasoning receives 1 only when
+    the entire process respects grid constraints, correctly maps code to traces and action sequences, and avoids
+    unnecessary details; otherwise it receives 0.
+  annotation_process: Models were evaluated at temperature 0 over three seeds. For the separate reasoning analysis,
+    two annotators independently reviewed outputs from LLAMA3-8B-INSTRUCT, GPT4Ovis+text and LLAMACT:HoC+MCQ+AUGexp.
+  results: LLAMACT:HoC+MCQ+AUGexp achieved overall performance comparable to GPT4Ovis+text. Models matched average
+    grade 7 students on ACE but remained below grade 3 students on Hour of Code tasks.
+  limitations: The authors evaluated but did not fine-tune multimodal models, and one technique depended on correct
+    explanations supplied at inference time that are usually unavailable.
+  sources:
+  - https://arxiv.org/abs/2406.09891
+  - https://github.com/machine-teaching-group/neurips2024-benchmark-ct
+  extracted: '2026-12-23'
+signals:
+  citations: 6
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_41228e3743

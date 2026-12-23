@@ -26,6 +26,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 150 tasks (50 judgment, 40 tutoring, 60 workflow)
+card:
+  task: Respond to an educational scenario, tutor a simulated learner over multiple turns, or complete a teaching
+    workflow using tools, course data and communication.
+  items_built: The 50 judgment scenarios, 40 tutoring tasks and 60 workflow tasks combine project-authored designs,
+    transformed educational material and synthetic course records, including MATH problems, 10 diagnosis or remediation
+    items based on teacher-labeled math dialogues, and adapted open-response exam items. Quality checks included
+    model-assisted review, checks of required actions and expected state changes, review of natural-language assertions,
+    and audits of interaction trajectories.
+  example: ''
+  scoring: Judgment responses undergo string and number checks and checks against task-specific natural-language
+    requirements, while workflow outputs are checked against expected environment states. Tutoring evaluation combines
+    tutor-side process quality with student-side learning proxies using learner context and post-quiz metadata.
+  judge: ''
+  scale: ''
+  validation: ''
+  score_meaning: ''
+  annotation_process: ''
+  results: ''
+  limitations: The benchmark emphasizes university-level STEM and learning-management-system workflows, underrepresents
+    multilingual tutoring, long-term curriculum planning, classroom orchestration and non-STEM domains, and does
+    not establish safety or effectiveness for real learners.
+  sources:
+  - https://huggingface.co/datasets/eduagentbench/eduagentbench
+  - https://huggingface.co/datasets/Anna3112/eduagentbench
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 196
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_20793df4a1, r_70f8d7ca55]
   extracted: 2026-12-23

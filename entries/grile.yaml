@@ -43,6 +43,45 @@ facets:
   modality:
   - text
   size: 1,151 questions
+card:
+  task: Select the single correct answer to a Romanian grammar multiple-choice question and provide a linguistically
+    accurate explanation.
+  items_built: Alexandra-Mihaela Danila collected 1,151 questions from public exam PDFs and scans dated 2010-2024,
+    including National Evaluation, Baccalaureate, Law School and Police Academy entrance exams. Tesseract OCR converted
+    the documents, rule-based scripts parsed them, and manual spot-checks checked the extraction, with Angela-Liliana
+    Dumitran credited as data curator.
+  example: 'Din campul lexical al cuvantului "electorat" fac parte: a) electron, neutron, proton b) electric, energetic,
+    curent c) senator, primar, magistrat d) alegeri, vot, candidat'
+  scoring: The selected option is compared with the answer key, and accuracy is the percentage of questions answered
+    correctly. Explanations receive a separate qualitative review for correctness, precision and pedagogical suitability,
+    reported as counts and percentages of problematic explanations.
+  judge: Answer accuracy uses the answer key; one linguistic expert reviews explanation quality.
+  scale: Percentage of answers correct; percentage of reviewed explanations judged problematic, with error-category
+    counts.
+  validation: ''
+  score_meaning: Higher answer accuracy means more questions answered correctly, but does not establish that the
+    explanations are sound. Problematic explanations are incomplete, incorrect, misleading or otherwise flawed,
+    with errors grouped as Incorrect Justifications or Imprecision and Irrelevance.
+  annotation_process: The linguistic expert reviewed 200 Gemini 2.5 Pro Experimental explanations in detail using
+    structured outputs containing answers, reasoning and linguistic categories. The expert also reviewed the model's
+    category assignments across all 1,151 questions.
+  results: 'Gemini 2.5 Pro Experimental achieved the highest answer accuracy, 82.8%, with chain-of-thought prompting.
+    Of its 200 reviewed explanations, 96 (48%) were problematic: 67 had incorrect justifications and 29 had imprecision
+    or irrelevance.'
+  limitations: The authors identify the small, exam-focused and multiple-choice-only scope, possible OCR and annotation
+    noise, model-assisted categorization errors, and ambiguous or outdated items that conflict with current DOOM3
+    norms.
+  sources:
+  - https://arxiv.org/abs/2508.14279
+  - https://zenodo.org/records/15504323
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_a9ac7da7b1

@@ -27,6 +27,42 @@ facets:
   rated_responses: false
   modality: [text]
   size: "53 homework tasks in 10 assignments, 150 buggy programs, 50 conceptual questions"
+card:
+  task: Write OCaml solutions for a multi-task homework assignment, repair a buggy student program using an error
+    message or task description, or answer a conceptual programming question without a compiler.
+  items_built: λCodeGen contains 10 homework assignments, and λRepair contains 150 problems sampled from buggy student
+    code collected through Learn-OCaml in Fall 2022, with consent from 169 of 320 students. λExplain contains 50
+    exam-preparation and actual exam questions used in Fall 2021 and Fall 2024, manually labeled Basic or Advanced.
+  example: ''
+  scoring: Generated and repaired code is checked with the OCaml compiler and an autograder, then manually assessed
+    for correctness, algorithm design and readability; conceptual answers are assessed for understanding, strategy
+    and communication. Each answer's final grade averages its three criterion scores, and results report the percentage
+    of problems at each performance level and an overall letter grade.
+  judge: The OCaml compiler, an autograder and manual graders assign scores.
+  scale: Mastery, Proficient, Developing, Beginning or Non-gradable; percentages at each level and an overall letter
+    grade.
+  validation: ''
+  score_meaning: Mastery requires a correct answer that follows the problem requirements, including passing all
+    autograder tests for code; code that fails to compile receives zero. A higher Mastery rate means more problems
+    meet both correctness and quality requirements, while even correct but unnecessarily verbose explanations can
+    be rated Proficient.
+  annotation_process: 'Each benchmark problem is submitted to each model five times, and the resulting responses
+    receive automated and manual assessment as applicable. Grading is hierarchical: correctness precedes algorithm
+    design and readability for code, while understanding precedes strategy and communication for conceptual answers.'
+  results: On λCodeGen, GPT-4o achieves 69.8% Mastery, while the specialized OCaml synthesis tool BURST produces
+    correct solutions for 11.3% of problems. Across the evaluation, the best LLMs receive overall grades of B+/B.
+  limitations: The authors identify subjective manual grading, possible overlap with model training data, evaluation
+    costs and incomplete model coverage as limitations.
+  sources:
+  - https://arxiv.org/abs/2603.05646
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5313eee7bb]
   extracted: 2026-12-23

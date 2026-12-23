@@ -24,6 +24,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6,846 tutoring dialogues covering 513 knowledge points; 150 test samples in the human and GPT-4 evaluation
+card:
+  task: Write the next tutor response in a primary school math dialogue, guiding the student through questions rather
+    than giving the answer directly.
+  items_built: GPT-4 drafted dialogues for 8,935 questions, mainly from Chinese primary school exams, using a manually
+    written example and varied student personalities. Three experts skilled in teaching and math revised each dialogue
+    sequentially, deleting more than 23% and modifying more than 18%, leaving 5,476 training, 685 development and
+    685 test conversations covering 513 knowledge points.
+  example: 'Student: "Two coprime composite numbers have LCM 90. What are they?"'
+  scoring: Generated responses are compared turn by turn with reference responses using BLEU-1/2/3/4, ROUGE-1/2/L,
+    METEOR and BARTScore. Human experts and GPT-4 also rate reliability and Socratic strategy, with mean ratings
+    reported separately for each dimension and judge type.
+  judge: Automatic reference-based metrics, three experts skilled in teaching and math, and GPT-4 assign scores.
+  scale: Ratings from 1 to 10 on two dimensions, reported as means; separate BLEU, ROUGE, METEOR and BARTScore results.
+  validation: ''
+  score_meaning: Reliability measures whether the tutor precisely corrects students' errors, while Socratic strategy
+    measures its ability to guide students and prompt their thinking. Higher ratings indicate better performance
+    on the respective dimension.
+  annotation_process: For human and GPT-4 evaluation, 150 samples were randomly selected from the test set. The
+    three experts and GPT-4 rated generated responses using guidelines and a predetermined scoring rubric.
+  results: SocraticLLM achieved the highest human ratings, with 7.119 for reliability and 7.190 for Socratic strategy,
+    and the highest GPT-4 ratings, with 8.40 and 7.14 respectively. It led on all automatic metrics except METEOR,
+    where GPT-4 scored 0.410.
+  limitations: The authors state that reference-based automatic metrics miss logical and factual errors and cannot
+    measure the quality of Socratic mathematical teaching.
+  sources:
+  - https://arxiv.org/abs/2407.17349
+  - https://github.com/ECNU-ICALK/SocraticMath
+  extracted: '2026-12-23'
+signals:
+  citations: 56
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 18
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_59371257cb]
   extracted: '2026-12-23'

@@ -40,6 +40,41 @@ facets:
   modality:
   - text
   size: 5,959 passages, 29,731 blanks (4,790 train, 511 validation, 658 test passages)
+card:
+  task: Fill each sentence-level blank in a passage by selecting from a shared set of candidate sentences, leaving
+    distractors unused.
+  items_built: English teachers wrote the exam problems, including the blank positions and distractors, and the
+    researchers crawled 14,062 passages from websites collecting middle and high school examinations. They removed
+    duplicates, items whose image-based answer keys produced conflicting results from two OCR tools, and incomplete
+    or invalid items, then split the cleaned data into 4,790 training, 511 validation and 658 test passages.
+  example: May is a great month. _____ You can have a good time with your family.
+  scoring: Predicted candidates are compared with the official answer keys. Blank accuracy averages the fraction
+    of correctly answered blanks over passages, while passage accuracy is the percentage of passages with every
+    blank answered correctly.
+  judge: Scoring uses exact match with the official answer key.
+  scale: Blank accuracy and passage accuracy, both reported as percentages.
+  validation: ''
+  score_meaning: Higher scores mean more correct answers; a passage counts as correct only if every blank is correct.
+    A passage accuracy of 100% means every passage was completed without an error.
+  annotation_process: Model outputs are checked automatically against the official answer keys.
+  results: The best release result was BERT-Large fine-tuned on SCDE combined with 16,706 automatically generated
+    RACE examples, reaching 74.5% blank accuracy and 34.3% passage accuracy. US and UK Amazon Mechanical Turk workers
+    with Master designation and over 90% HIT approval achieved 87.1% blank accuracy and 56.3% passage accuracy on
+    144 randomly selected test passages.
+  limitations: The authors note that passage-level difficulty labels can conceal differences between individual
+    blanks, and unequal numbers of examples across difficulty levels can make performance comparisons less stable.
+  sources:
+  - https://arxiv.org/abs/2004.12934
+  - https://github.com/shawnkx/SCDE
+  - https://vgtomahawk.github.io/sced.html
+  extracted: '2026-12-23'
+signals:
+  citations: 13
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 12
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_f45f7052a4

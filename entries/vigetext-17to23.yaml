@@ -30,6 +30,39 @@ facets:
   rated_responses: false
   modality: [text]
   size: 4,522 questions (35 train, 765 validation, 3,722 test)
+card:
+  task: Select the correct answer letter, A, B, C or D, for a Vietnamese general education multiple-choice question.
+  items_built: The authors crawled public internet sources to assemble 4,522 questions from actual and sample examinations
+    covering mathematics, physics, chemistry, biology, history, geography and civic education. Formula-entry guidelines
+    required rendered LaTeX to match the original exam images, and geography statements containing time-dependent
+    information were removed.
+  example: Cho hàm số y = \frac{x-2}{x+1}. Mệnh đề nào dưới đây đúng? A. Hàm số nghịch biến trên khoảng (-\infty;
+    -1) B. Hàm số đồng biến trên khoảng (-\infty; -1) C. Hàm số đồng biến trên khoảng (-\infty; +\infty) D. Hàm
+    số nghịch biến trên khoảng (-1; +\infty)
+  scoring: The highest-probability answer-letter token is compared with the Vietnamese Ministry of Education answer
+    key, and accuracy is the proportion of predictions that match. Results are reported by subject and as an unweighted
+    average across the seven subjects.
+  judge: Scores are assigned by exact match with the official answer key.
+  scale: Each prediction is correct or incorrect; final scores are percentage accuracy.
+  validation: ''
+  score_meaning: Higher accuracy means that the model selects the correct answer letter more often, rather than
+    demonstrating a correct step-by-step solution.
+  annotation_process: Predicted answer letters are checked automatically against the reference answers.
+  results: 'GPT-4 achieved the highest average accuracy: 55.81% with no examples, 67.87% with one example and 71.24%
+    with five examples.'
+  limitations: The authors state that the evaluation lacks detailed analysis or explanation and that limited open-source
+    access makes GPT-series results difficult to reproduce.
+  sources:
+  - https://arxiv.org/abs/2310.12059
+  - https://huggingface.co/datasets/uitnlp/ViGEText_17to23
+  extracted: '2026-12-23'
+signals:
+  citations: 12
+  citations_source: OpenAlex
+  hf_downloads: 58
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ae513d6a48]
   extracted: 2026-12-23

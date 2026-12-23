@@ -41,6 +41,48 @@ facets:
   modality:
   - text
   size: 10,861 problems (7,758 train, 1,035 validation, 2,068 test)
+card:
+  task: Translate each Chinese conic-section problem into a formal representation for semantic parsing, or generate
+    its answer for mathematical question answering.
+  items_built: The authors collected about 20,000 problem images with answers and rationales from two Chinese high-school
+    education websites, converted them with Mathpix, and removed duplicates and problems requiring other topics.
+    Fourteen hired annotators produced formal representations and linked text spans for the final 10,861 problems,
+    with validator checks, random audits and model-assisted error correction.
+  example: 已知双曲线$\frac{x^{2}}{4}-\frac{y^{2}}{m^{2}}=1(m>0)$的一条渐近线方程是$5 x-2 y=0$，则$m$=?
+  scoring: Semantic parsing compares predicted sentences with reference sentences after choosing the type-compatible
+    individual-name mapping that maximizes matches, reporting pooled micro-F1, mean per-problem macro-F1, whole-problem
+    accuracy and syntax-error counts. For mathematical question answering, human evaluators determine answer correctness,
+    and accuracy is the proportion judged correct.
+  judge: An automatic reference-matching script scores semantic parsing, and human evaluators judge mathematical
+    answers.
+  scale: Semantic parsing uses micro-F1, macro-F1, exact whole-problem accuracy and syntax-error counts; mathematical
+    question answering uses correct/incorrect judgments and percentage accuracy.
+  validation: ''
+  score_meaning: Semantic-parsing accuracy requires every predicted sentence to match the reference one-to-one,
+    while F1 gives credit for partial sentence matches regardless of individual names. Higher F1 and accuracy mean
+    better performance, while fewer syntax errors mean better adherence to the formal language.
+  annotation_process: Annotation candidates were selected using a small trial dataset and received guidelines and
+    hundreds of examples; each problem was annotated by two annotators and checked by another validator using an
+    automated comparison tool. The team randomly checked 3% of annotations, then manually reviewed disagreements
+    between annotations and a model trained through five-fold cross-validation, correcting another 2% of the data.
+  results: Fine-tuned mT0-xl led semantic parsing with 97.4% micro-F1, 97.5% macro-F1 and 84.6% accuracy. For mathematical
+    question answering, fine-tuned ChatGLM-6b reached 22.5% accuracy, zero-shot GPT-4 reached 15.5% in Chinese and
+    26.0% on English translations, and two graduate students averaged 57.5% with a three-minute limit per problem.
+  limitations: The custom formal representation does not fit existing symbolic reasoners and findings may not transfer
+    to other representations, while the restriction to conic sections excludes some reasoning strategies, such as
+    mathematical induction.
+  sources:
+  - https://arxiv.org/abs/2311.05113
+  - https://huggingface.co/datasets/WenyangHui/Conic10K
+  - https://github.com/whyNLP/Conic10K
+  extracted: '2026-12-23'
+signals:
+  citations: 18
+  citations_source: OpenAlex
+  hf_downloads: 318
+  github_stars: 34
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_306a7802e6

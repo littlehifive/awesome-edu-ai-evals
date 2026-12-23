@@ -30,6 +30,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: "3,331 Gaokao questions in 8 subjects (in-scope part) out of 11,900 (11,845 test, 55 few-shot development)"
+card:
+  task: Select the correct answer option or options for a Chinese Gaokao question and return the option letters
+    without an explanation.
+  items_built: Professionals manually collected 3,331 education questions from freely available online Gaokao resources
+    for Besteasy (Beijing) Language Technology Co., Ltd. The questions cover Chinese language, mathematics, physics,
+    chemistry, political science, history, geography and biology.
+  example: 若圆锥的侧面积等于其底面积的 3 倍，则该圆锥侧面展开图所对应扇形圆心角的度数为 ( ) A. 60^\circ B. 90^\circ C. 120^\circ D. 180^\circ
+  scoring: Extracted answer letters are compared with the answer key, with multiple-answer questions marked correct
+    only when the complete selection matches. Accuracy is calculated on the test set for each subject, and the education
+    score is the mean of the eight subject accuracies.
+  judge: Exact match with the answer key.
+  scale: Correct or incorrect per question; subject accuracy and mean accuracy across eight subjects, from 0 to
+    1.
+  validation: ''
+  score_meaning: Higher accuracy means more answers match the key, with no partial credit for an incomplete multiple-answer
+    selection. An accuracy of 0.5 means half the questions were answered correctly within the subject.
+  annotation_process: Model answers are extracted and checked automatically against reference answers, with each
+    result recording the prediction, reference answer and whether they match.
+  results: GPT-3.5-turbo had the highest zero-shot education score at 0.455, with subject accuracies ranging from
+    0.310 in Chinese language to 0.599 in biology.
+  limitations: The authors state that MMCU tests semantic understanding rather than models' overall capabilities.
+  sources:
+  - https://arxiv.org/abs/2304.12986
+  - https://github.com/Felixgithub2017/MMCU
+  extracted: '2026-12-23'
+signals:
+  citations: 83
+  citations_source: OpenAlex
+  hf_downloads: 441
+  github_stars: 89
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_5605d7bc2a]
   extracted: "2026-12-23"

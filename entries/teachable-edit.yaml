@@ -41,6 +41,44 @@ facets:
   - image
   - voice
   size: record of feedback fields with a measure for each
+card:
+  task: Produce localized corrections to a learner's multimodal work, each with an error type, a proficiency-appropriate
+    explanation or abstention, and edits restricted to a declared feedback budget.
+  items_built: The framework is intended for existing learner-production benchmarks, especially VisCGEC handwriting
+    pages with correction texts, bounding boxes and error types. It draws on written corrective feedback research
+    and existing correction and explanation evaluation methods, with constructed Chinese and Arabic illustrations.
+  example: 我有一个老师
+  scoring: The proposed protocol compares corrections with reference repairs using M2/ERRANT F0.5 and pointers with
+    annotated spans or boxes using span F1 or intersection over union. It reports separate measures for edit validity,
+    unnecessary edits, budget compliance, explanation grounding and factuality, proficiency alignment and selective
+    prediction rather than a combined score.
+  judge: The proposed evaluators are automatic reference and localization comparisons, an edit-validity judge, and
+    trained instructors.
+  scale: Separate F0.5, span F1, intersection over union, type accuracy, rates and proportions; three-way factuality
+    labels; coverage-risk curves, area under the curve and calibration error.
+  validation: ''
+  score_meaning: Higher correction and localization scores indicate closer agreement with reference repairs and
+    annotated locations; a lower unnecessary-edit rate means fewer edits fail both reference matching and validity
+    checking. Factuality labels distinguish a correct rule, an invented rule and abstention, while abstention appropriateness
+    is the share of withheld cases that a teacher agrees should have been withheld.
+  annotation_process: The proposed feasibility study uses a few dozen VisCGEC-style pages, each double-annotated
+    by trained instructors for factuality, level appropriateness and abstention appropriateness. It would measure
+    agreement using kappa for error types, Krippendorff's alpha for ordinal faithfulness ratings and mean pairwise
+    intersection over union for pointers, with faithfulness alpha below 0.67 triggering rubric revision.
+  results: ''
+  limitations: The proposal has no new experiments or evidence of improved learner uptake, does not empirically
+    establish transfer to speech, slides or other scripts, and leaves Arabic handwriting recognition and localization
+    unevaluated.
+  sources:
+  - https://aclanthology.org/2026.multilll-1.7/
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_b296eba840

@@ -60,6 +60,43 @@ facets:
   modality:
   - text
   size: 5,627 test and 300 trial instances across 10 languages
+card:
+  task: Predict the complexity of a marked word in a sentence and produce a ranked list of simpler substitutes that
+    fit its context.
+  items_built: Language-specific organisers selected sentences and target words from sources including books, news,
+    Wikipedia, religious texts and biomedical literature, producing 300 trial instances and 5,627 test instances.
+    A cleaned release removes repetitions, missing targets and other problematic instances.
+  example: intense 0.5 strong, forceful
+  scoring: Evaluation scripts compare predicted complexity values with human labels using Pearson's correlation,
+    Spearman's rank correlation and R2. Generated substitutes are matched against human suggestions using Accuracy@k@top1
+    and mean average precision at K, with results reported by language and across all languages.
+  judge: Automatic evaluation scripts use human complexity ratings and substitute suggestions as the reference.
+  scale: Human complexity ratings run from 1 to 5; final metrics are Pearson's correlation, Spearman's rank correlation,
+    R2, Accuracy@1@top1, Accuracy@3@top1, MAP@3 and MAP@5.
+  validation: ''
+  score_meaning: Higher scores indicate closer agreement with human complexity judgments or better matches to human
+    substitute suggestions. Some targets have no simplification, limiting the maximum achievable overall Accuracy@k@top1
+    to 0.9763.
+  annotation_process: 'Each instance received annotations from at least 10 people, who rated complexity and supplied
+    simpler substitutes. Recruitment and rater backgrounds varied by language: English used 21 Manchester Metropolitan
+    University students, while French used 10 foreign-language learners for complexity and 10 native speakers for
+    substitution.'
+  results: Across all languages, TMU-HIT run 2 led complexity prediction with Pearson's correlation of 0.6241. TMU-HIT
+    run 1 led lexical simplification with Accuracy@1@top1 of 0.3772, Accuracy@3@top1 of 0.5498, MAP@3 of 0.4652
+    and MAP@5 of 0.3421.
+  limitations: The authors identify an imbalance favouring English and limited language coverage, including a concentration
+    of Romance languages.
+  sources:
+  - https://aclanthology.org/2024.bea-1.51/
+  - https://github.com/MLSP2024/MLSP_Data
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: 4538
+  github_stars: 9
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: []
   extracted: '2026-12-23'

@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 15 criteria; applied to 240 questions (120 recalled, 120 generated)
+card:
+  task: Generate a structured interview question for China's National Teacher Certification Exams in a specified
+    question category.
+  items_built: The framework evaluates structured teacher certification interview questions and was developed by
+    retaining proposed criteria supported by at least three of five senior experts. Its application used 240 questions
+    across six categories, with 20 recalled past exam questions and 20 ChatGLM-generated questions per category;
+    generation used the official examination syllabus and recalled questions as references.
+  example: ''
+  scoring: Experts rate each question against the questionnaire criteria, and ratings are summarized as means and
+    standard deviations for each criterion by question category and source. Welch's one-way ANOVA compares ratings
+    of generated questions with those of recalled exam questions.
+  judge: Five seasoned experts in education assign the ratings.
+  scale: Ratings from 1 to 5 per criterion; means and standard deviations by criterion, category and question source.
+  validation: ''
+  score_meaning: The criteria assess alignment with exam requirements, practical teaching assessment, open-ended
+    thinking, appropriate difficulty, differentiation, clarity, logic, ability and knowledge coverage, scenario
+    diversity, novelty, challenge, fairness and overall quality.
+  annotation_process: Experts evaluated the structured questions using the finalized questionnaire. During questionnaire
+    development, the research team explained the purpose and procedures of criterion voting to the senior experts,
+    calculated support rates and revised the questionnaire to retain majority-supported criteria.
+  results: 'ChatGLM''s overall-quality rating averaged 3.54 ± 0.81, compared with 3.50 ± 0.80 for recalled exam
+    questions. Practicality was the only criterion with a statistically significant difference: ChatGLM scored 3.40
+    ± 0.74 versus 3.51 ± 0.77 for recalled questions (p = 0.016).'
+  limitations: The authors state that ChatGLM needs improvement on some criteria, including practicality, and that
+    question quality is constrained by training-data quality and quantity and by prompt design.
+  sources:
+  - https://arxiv.org/abs/2408.09982
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   extracted: '2026-12-23'
   records: [r_653e51cf6d]

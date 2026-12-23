@@ -43,6 +43,43 @@ facets:
   - text
   - image
   size: 30 problems, 90 solutions
+card:
+  task: Assign marks and give feedback on each supplied undergraduate physics solution, either with or without a
+    mark scheme.
+  items_built: The researchers adapted 30 problems from University College London exam papers, problem sheets and
+    coursework in Classical Mechanics, Electromagnetic Theory and Quantum Mechanics, and developed a points-based
+    mark scheme with a sample solution for each. GPT-4 generated three LaTeX solutions per problem, producing 90
+    solutions between 15 February and 1 March 2024.
+  example: ''
+  scoring: For each solution, the mean of five AI grading trials is compared with the mean human mark after both
+    are converted to percentages of the available marks. Across solutions, a linear least-squares fit measures departures
+    from human grading, and Pearson's r measures grading consistency.
+  judge: The reference scores are the mean marks assigned by four UCL graduate students.
+  scale: Problem-specific points converted to 0-100%; regression slope and intercept, and Pearson's r across solutions.
+  validation: ''
+  score_meaning: Points represent credit for solution steps specified in the mark scheme; AI percentages above the
+    human percentages indicate more lenient grading, and those below indicate harsher grading. A fitted line closer
+    to y = x indicates closer agreement with human marks, while a higher r indicates greater grading consistency
+    rather than necessarily closer agreement.
+  annotation_process: Each human grader independently marked all 90 solutions using the mark scheme, checking alternative
+    methods and equivalent expressions and deciding whether units and precision were appropriate. Their four marks
+    were averaged for each solution, and the standard error of the mean was calculated.
+  results: GPT-4 with a mark scheme had the highest reported grading consistency, with Pearson's r = 0.8. Adding
+    a mark scheme increased r by an average of 0.085 across the four models.
+  limitations: The authors state that prompting choices are difficult to control and optimise, mathematical hallucinations
+    persist, and comparison with human marks establishes relative agreement rather than proving which grades are
+    correct.
+  sources:
+  - https://arxiv.org/abs/2411.13685
+  - https://github.com/R-y-a-n-M-o-k/AI-Chatbot-Grading-Results
+  extracted: '2026-12-23'
+signals:
+  citations: 44
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_c66c6a7395

@@ -25,6 +25,47 @@ facets:
   rated_responses: true
   modality: [text]
   size: 72 multiple-choice questions and 1 writing task
+card:
+  task: Choose the correct option for each Latvian exam question, or write a 500-600-word analysis comparing two
+    supplied texts on their themes, cultural context, composition, genre and language.
+  items_built: The researchers selected questions from 2023 centralized graduation exams designed and administered
+    by Latvia's National Centre for Education, excluding questions with pictures or complex formulas. The writing
+    task uses two texts of about 600 words each from the Latvian language and literature exam.
+  example: ''
+  scoring: Multiple-choice outputs are checked for the required answer format, consistency across repeated attempts
+    and correctness, with results reported as proportions. A linguistics expert scores each text analysis using
+    15 official exam criteria grouped into knowledge and understanding, argumentation, language quality and creativity,
+    then sums the points.
+  judge: Multiple-choice scoring uses format checks and correct answers; one linguistics expert grades the text
+    analyses.
+  scale: Multiple-choice validity, consistency and correctness range from 0 to 1; writing criteria receive 1-4 points,
+    or 0-4 for language quality, totaling 11-60.
+  validation: In a separate grading experiment, each model assessed every other model's text analysis ten times;
+    scores varied widely between runs, and average model scores did not correlate with the human evaluation.
+  score_meaning: A multiple-choice question counts as correct only if all ten responses are valid, select the same
+    option and are correct, so 0.82 means 82% of questions met all three conditions. Higher writing totals indicate
+    stronger performance under the exam rubric, with top scores requiring authorial individuality for originality
+    and comparison with the present day for knowledge.
+  annotation_process: Each multiple-choice prompt was run ten times with different seeds, and responses were checked
+    for "Atbilde ir" followed by a letter, allowing differences in case, whitespace and markdown asterisks. The
+    expert assessed the generated text analyses using the same guidelines and scoring method used for students in
+    the official exam.
+  results: GPT-4o led multiple-choice correctness at 0.82, while Llama 3.1 405B and Qwen2 72B tied for the best
+    open-weights result at 0.72. GPT-4o scored 46/60 on writing and Gemma2 27B scored 42/60; the paper cites an
+    average human graduation-exam score of 56%.
+  limitations: The authors note that absolute error counts can penalize longer analyses, fact counts disadvantage
+    shorter analyses, and human writing evaluation requires substantial resources.
+  sources:
+  - https://aclanthology.org/2024.nlp4dh-1.28/
+  - https://github.com/LUMII-AILab/VTI-Data
+  extracted: '2026-12-23'
+signals:
+  citations: 26
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_941a201ad0]
   extracted: '2026-12-23'

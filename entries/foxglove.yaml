@@ -31,6 +31,50 @@ facets:
   rated_responses: true
   modality: [text]
   size: 69 essays, 2,340 feedback comments (696 instructor, 1,644 LLM), 1,430 quality ratings on 105 comments
+card:
+  task: Write sentence-anchored feedback on an argumentative essay, label each comment with an argumentative goal,
+    rank the three most urgent comments, and write one global comment.
+  items_built: The researchers excluded the longest and shortest 5% of grade 12 essays in PERSUADE 2.0, then randomly
+    sampled 69 essays; two instructors independently commented on each essay after schema training, and comments
+    that violated the schema were returned for revision. GPT-5.2, Claude Sonnet 4.5, Llama 3.3 70B and Qwen3-Next
+    80B used the same schema, with automatic JSON and sentence-span checks, resampling of failures and manual correction
+    of a few persistent span mismatches.
+  example: ''
+  scoring: Expert ratings are reported as mean scores and standard deviations for instructor and model comments
+    on each quality dimension, alongside length-adjusted means estimated using ordinary least squares regression
+    at approximately 64 words. Separate analyses compare highlighted sentence spans and urgency rankings between
+    feedback givers and measure readability, pronouns and questions.
+  judge: Two additional college-level English instructors at a U.S.-based university assigned the quality ratings.
+  scale: Each comment receives 1-5 Likert ratings on seven dimensions, or six for global comments; results are reported
+    separately by dimension.
+  validation: Weighted Cohen's kappa between the two quality raters was 0.36 for sentence-level feedback and 0.35
+    for global feedback.
+  score_meaning: Higher quality ratings indicate more favorable judgments of relevance, content accuracy, positional
+    accuracy, specificity, clarity, actionability or tone. Exact span agreement means identical sentence sets, inclusive
+    agreement means one set contains the other, partial agreement means intersecting sets without containment, and
+    urgency rank 1 identifies the most urgent comment.
+  annotation_process: Both raters independently evaluated 105 comments across five essays, blind to feedback source,
+    producing 1,430 ratings; each essay's rating set included feedback from two instructors and two randomly selected
+    models. Before rating, they practiced on four feedback sets for one essay and calibrated their judgments with
+    two researchers, who revised the guidelines; practice ratings were excluded.
+  results: Pooled model feedback exceeded instructor feedback on six of seven sentence-level quality dimensions,
+    including specificity at 3.80 versus 1.96 and actionability at 3.61 versus 2.21, but scored lower on tone at
+    3.17 versus 3.35. After adjustment for comment length, the model advantage fell to 0.45 points for specificity
+    and 0.42 for actionability.
+  limitations: The authors note that the predefined schema can underrepresent feedback such as encouragement, collection
+    lacked authentic teacher-student relationships, the model and rater samples were limited, and expert ratings
+    do not directly measure students' revision outcomes.
+  sources:
+  - https://arxiv.org/abs/2606.06271
+  - https://github.com/yijunliu23/foxglove_data_release
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0c2aa684f3]
   extracted: 2026-12-23

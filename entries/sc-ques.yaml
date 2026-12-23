@@ -43,6 +43,37 @@ facets:
   modality:
   - text
   size: 289,148 questions (241,195 train, 47,953 test)
+card:
+  task: Choose the correct option from three or four choices to fill one or more blanks in an English sentence.
+  items_built: Teaching content professionals at a Chinese education technology company developed the questions
+    for K-12 English assignments. Cleaning removed duplicates with the same options, items missing a stem, options
+    or answer, and items without three or four options, leaving 289,148 questions randomly split into 241,195 training
+    and 47,953 test questions.
+  example: Jack is five years old now. He can dress _____. (A) herself (B) himself (C) yourself
+  scoring: The selected option is compared with the supplied correct answer, and accuracy is the proportion of test
+    questions answered correctly.
+  judge: Scores are assigned by exact match with the answer key.
+  scale: Each answer is correct or incorrect; overall accuracy ranges from 0 to 1.
+  validation: ''
+  score_meaning: Higher accuracy means more questions answered correctly; an accuracy of 0.95 means the model selected
+    the keyed answer for 95% of questions.
+  annotation_process: Predicted choices are checked automatically against the answer key supplied with each question.
+  results: DeBERTaV3 performed best on the full test set. In the confidence-threshold analysis, its precision stayed
+    above 95.0% and its recall, defined as the share of test questions it accepted to answer, never fell below 87.0%.
+  limitations: The authors note that models struggle with very short contexts and with questions longer than 10
+    words, and that wrong answers can give students bad guidance.
+  sources:
+  - https://arxiv.org/abs/2206.12036
+  - https://github.com/ai4ed/SC-Ques
+  - https://www.dropbox.com/s/lzznin2hxt6rmft/SC-Ques.tar.gz?dl=0
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 3
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2a6b5be16d

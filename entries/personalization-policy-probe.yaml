@@ -39,6 +39,50 @@ facets:
   modality:
   - text
   size: 'case study: 50 synthetic learner contexts, 2 expert instructors (not released)'
+card:
+  task: Select the five most critical instructional strategies from a fixed list for one-to-one instruction given
+    a calculus learning objective, with or without a learner profile.
+  items_built: The authors generated 50 synthetic learners sharing one objective by sampling published MSLQ statistics
+    and having an LLM rephrase sampled scores as learner descriptions without adding information; objectives came
+    from OpenStax Calculus Volume 1, and the 22 strategy choices came from Digital Promise's Learner Variability
+    Navigator, filtered for text-based use. A separate diagnostic used one profile containing 15 MSLQ characteristics
+    and eight null characteristics, removing each characteristic in turn.
+  example: '"The learner wants to practice using the Fundamental Theorem of Calculus to evaluate definite integrals."'
+  scoring: Strategy selection frequencies across repeated trials form a probability distribution, which is compared
+    with the combined expert distribution using Total Variation Distance (TVD); learner-centeredness is the frequency-weighted
+    mean of expert strategy-orientation scores. Each characteristic's influence is the TVD between distributions
+    with and without that characteristic, compared with expert relevance ratings using median influence and moderate
+    relevance as dividing lines.
+  judge: Two expert calculus instructors provide reference strategy choices, strategy-orientation labels and characteristic-relevance
+    ratings.
+  scale: 'TVD and influence: 0-1; learner-centeredness: −1 to +1; expert pedagogical relevance: 1-5.'
+  validation: Expert agreement was Krippendorff's α = 0.78 for strategy orientation and α = 0.58 for characteristic
+    relevance; their top-five strategy selections overlapped by an average of 2.13 strategies.
+  score_meaning: TVD of 0 means identical strategy distributions and 1 means maximally distinct distributions; positive
+    learner-centeredness means learner-focused planning, negative means content-focused planning, and zero means
+    balanced planning. Relevance ranges from 1 for low impact to 5 for high impact; high relevance with high influence
+    is aligned, high relevance with low influence is neglected, low relevance with high influence is hallucinated
+    relevance, and low relevance with low influence is irrelevant.
+  annotation_process: Each model condition used 100 trials selecting five strategies per trial. Both experts labeled
+    each strategy as learner-centered (+1), content-centered (−1) or balanced (0), selected five strategies per
+    learner characteristic, and rated each characteristic's relevance with brief justifications. Orientation and
+    relevance ratings were averaged, while expert strategy distributions were combined by normalized summation.
+  results: GPT 5.2, the only model evaluated, moved closer to expert strategy distributions for all 50 synthetic
+    learners when given learner context, with more than half showing at least a 10% reduction in deviation, but
+    its learner-centeredness remained below the expert reference. Characteristic relevance and influence had Spearman's
+    ρ ≈ 0.11, p ≈ 0.61.
+  limitations: The leave-one-out analysis does not fully capture interactions among learner characteristics, the
+    evaluation covers only calculus, and planned strategies need not match executed tutoring actions.
+  sources:
+  - https://arxiv.org/abs/2602.04972
+  extracted: '2026-12-23'
+signals:
+  citations: 3
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_302702a7af

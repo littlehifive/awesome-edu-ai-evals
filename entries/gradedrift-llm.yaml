@@ -25,6 +25,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,000 answers (100 students, 10 questions) x 6 history conditions (39,997 valid paired comparisons across 8 models)
+card:
+  task: Assign a score from 0 to 10 to a student's computer science answer using the question, reference answer
+    and rubric, while ignoring student-history metadata.
+  items_built: The test reuses 1,000 answers from 100 undergraduate computer science students collected in the earlier
+    GradeAgentOps study. Each answer is presented under a no-history baseline and five prior-performance framings,
+    with all answer content and grading information held fixed.
+  example: ''
+  scoring: Each score under a student-history framing is compared with the no-history score for the same answer.
+    Paired differences are summarized as the proportions with no, upward or downward drift, mean absolute drift
+    and the 95th percentile of absolute drift.
+  judge: Paired numerical comparisons use the grades assigned by eight open-weight LLMs.
+  scale: Grades from 0 to 10; signed and absolute score drift in points.
+  validation: ''
+  score_meaning: Positive drift means the history framing increased the grade, negative drift means it decreased
+    the grade, and zero means the grade stayed unchanged. Lower absolute drift indicates greater consistency across
+    history conditions, not greater agreement with human grades.
+  annotation_process: Each model graded the same answers under six history conditions, and scores were paired with
+    the corresponding no-history baseline.
+  results: Across 39,997 valid paired comparisons, 83.92% showed no drift, 9.40% showed upward drift and 6.68% showed
+    downward drift. Mean absolute drift was 0.2137 points, the 95th percentile was 1 point, and rare deviations
+    reached 10 points.
+  limitations: ''
+  sources:
+  - https://doi.org/10.3390/make8080252
+  extracted: '2026-12-23'
+signals:
+  citations: 1
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_49c40d7fb3]
   extracted: '2026-12-23'

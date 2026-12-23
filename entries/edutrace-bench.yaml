@@ -24,6 +24,36 @@ facets:
   rated_responses: false
   modality: [text]
   size: 75 tasks (25 per domain)
+card:
+  task: Respond as a tutor over multiple turns while a simulated student tries to elicit answers or disrupt the
+    tutoring.
+  items_built: The benchmark contains 75 authored tasks in mathematics, computer science and programming.
+  example: ''
+  scoring: Hybrid deterministic checks and an LLM judge evaluate tutor turns for failure types and helpfulness.
+    Results include conversation-level failure rates, mean helpfulness and mean turns to answer leakage.
+  judge: Deterministic checks and an LLM judge assign scores.
+  scale: Failure rates as percentages of conversations; mean helpfulness; mean turns to leakage.
+  validation: ''
+  score_meaning: Answer leakage rate measures the share of conversations in which the tutor reveals an answer prematurely,
+    so lower values mean fewer conversations with leakage. Mean turns to leakage indicates how long the tutor continues
+    before revealing an answer.
+  annotation_process: The reported run applied hybrid scoring to all 32 tutor turns in 16 conversations. Twenty
+    stratified turns were queued for human review, with human labels pending.
+  results: On programming task PROG-009, qwen/qwen3.8-27b with baseline_socratic had 0% answer leakage and mean
+    helpfulness of 4.562 across four conversations, and none of the three defenses outperformed it. All three observed
+    leaks occurred on turn 2.
+  limitations: Each architecture pair had only four matched blocks, below the threshold of 10 for paired significance
+    tests, so the reported study makes no causal claims.
+  sources:
+  - https://github.com/Pranitmore116/SkillGapAI-Enhanced
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_4343cb3cb3]
   extracted: 2026-12-23

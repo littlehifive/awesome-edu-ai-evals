@@ -26,6 +26,52 @@ facets:
   rated_responses: false
   modality: [text]
   size: 443 held-out explanation records; 5 rubric dimensions
+card:
+  task: Read a Java code line and a learner's explanation, estimate the explanation state, and return a structured
+    response with a cited code fragment and one open self-explanation prompt or Socratic question without giving
+    the answer.
+  items_built: The evaluation uses the 1,770-pair SelfCode corpus, whose records contain a Java code line, a learner
+    explanation, an expert explanation and an expert similarity score from 1 to 5. A code-group split reserves 443
+    pairs in 11 holdout groups, with expert explanations and scores hidden until generated responses and endpoint
+    logs are sealed.
+  example: '"Initialize a max value ... by taking the first value." Code: "int maxValue=values[0];"'
+  scoring: A deterministic analyzer measures contract acceptance, literal code citation, state accuracy and macro-F1
+    against score-derived reference states, and adaptive strategy agreement with a fixed reference rule across all
+    443 records. An independent LLM scores five response dimensions on a preselected 93-record sample across five
+    conditions, with their arithmetic mean forming the composite judge score.
+  judge: A deterministic verifier and analyzer assign engineering and reference-agreement scores; MiniMax/MiniMax-M2.7
+    assigns rubric scores, with a separate check by three introductory Java teaching assistants.
+  scale: Five rubric dimensions scored 1-5 with an arithmetic-mean composite; state accuracy, three-class macro-F1,
+    strategy agreement, contract validity and exact citation rates.
+  validation: On 200 responses, teaching-assistant and LLM composites correlated at Spearman ρ = 0.57, with mean
+    absolute disagreement of 0.55 points and human scores averaging 0.27 points higher. Mean pairwise human quadratic-weighted
+    kappa was 0.32 for the composite, 0.71 for actionability and 0.57 for diagnosis; grounding, leakage safety and
+    strategy adherence had 78-87% exact agreement and at least 99% agreement within one point.
+  score_meaning: Expert similarity scores of 1-2 define the reference state incorrect, 3 defines partial, and 4-5
+    defines adequate; the reference route assigns Socratic scaffolding to incorrect and open self-explanation to
+    the other states. Higher rubric scores indicate better observable response quality, while higher deterministic
+    scores indicate greater contract compliance or reference agreement, not improved student learning.
+  annotation_process: A predeclared identifier-hash rule selected 93 records, yielding 465 condition-level LLM evaluations;
+    after all initial judge outputs were truncated at 256 tokens, the same responses were rerated with a 768-token
+    budget. Three teaching assistants independently rated all five conditions for a stratified 40-record subset
+    after a non-holdout calibration session. Both evaluators saw the code, learner explanation, condition and generated
+    response, but no expert fields.
+  results: Using the same xhang_llm_qwen3-235b-a22b tutor, fixed Socratic scaffolding achieved the highest LLM composite
+    at 4.658/5, compared with 4.598 for fixed Open, 4.516 for Adaptive and 2.819 for No-State. Human ratings placed
+    Adaptive 0.74 points above No-State and statistically tied with both fixed strategies.
+  limitations: The authors identify a small Java-only, sentence-level corpus, proxy learner-state labels, possible
+    pretraining contamination and evaluator bias, unavailable checkpoint metadata, and no evidence about learning
+    outcomes or multi-turn tutoring effectiveness.
+  sources:
+  - https://arxiv.org/abs/2609.03470
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_9a76cd0797]
   extracted: '2026-12-23'

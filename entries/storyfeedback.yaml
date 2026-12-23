@@ -40,6 +40,53 @@ facets:
   modality:
   - text
   size: 1,304 stories; 83,456 story-feedback pairs; 1,920 pairs rated by three annotators each
+card:
+  task: Give writing feedback on an English short story, identifying its main problems and suggesting improvements,
+    or state that it is perfect as-is.
+  items_built: The researchers collected 326 seed stories from publicly available datasets, including three BIG-bench
+    story datasets, and created altered versions using backtranslation, sentence swapping and sentence deletion.
+    They collected 83,456 story-feedback pairs from eight models.
+  example: '"Thankfully, we solved it in the end. I was stuck for hours with this problem, but Sarah came by, and
+    we could brainstorm together."'
+  scoring: Human raters answer applicable multiple-choice questions about each story-feedback pair; their numerical
+    ratings are averaged within each item and then reported as means with standard errors by model, prompt and corruption
+    type. Automatic metrics measure the frequency of "perfect as-is," the proportion of those responses given to
+    original stories, and repeated trigrams across feedback outputs, both including and excluding "perfect as-is"
+    responses.
+  judge: Human scores come from 64 fluent English-speaking annotators; automatic scores use phrase matching and
+    trigram counts.
+  scale: Human ratings range from 0 to 1 on seven dimensions, reported as separate means; automatic metrics include
+    PAI frequency, PAI precision and trigram repetition.
+  validation: Average pairwise similarity and Krippendorff's alpha were 0.80 and 0.40 for correctness, 0.68 and
+    0.33 for error-detection, and 0.79 and 0.40 for relevance. Automatic "perfect as-is" detection correlated with
+    human feedback-type labels at approximately Pearson r = 0.90, while non-unique trigrams correlated with human
+    specificity ratings at r = −0.55.
+  score_meaning: For binary human judgments, 1 means yes and 0 means no; partial correctness or relevance receives
+    0.5, and higher quality ratings indicate more valid, accurate, story-specific feedback that addresses the main
+    or introduced problem. Feedback-type records whether the model declares the story perfect rather than measuring
+    quality; higher PAI precision means more such declarations concern original stories, while lower trigram repetition
+    means more diverse feedback.
+  annotation_process: Three annotators rated each feedback item, with 240 items per model, and wrote their own feedback
+    before seeing the model output. Annotators completed a tutorial and passed a qualifying quiz on three randomly
+    selected expert-annotated stories. Batch-level agreement and timing checks triggered manual review of outliers,
+    and about 360 responses were re-annotated by different annotators after failed quality checks.
+  results: Gemini Pro and GPT-4 performed similarly within the margins of error, and proprietary models generally
+    outperformed open-source models. Most models received correctness scores between 0.7 and 0.8, but identifying
+    the biggest problem remained harder than giving correct suggestions.
+  limitations: The study covers eight models and four prompts on short stories with controlled writing problems,
+    and broader evaluation requires longer, more complex stories with naturally occurring issues and iterative writing
+    sessions.
+  sources:
+  - https://aclanthology.org/2025.acl-long.1254/
+  - https://github.com/google-deepmind/igen
+  extracted: '2026-12-23'
+signals:
+  citations: 27
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 5
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_fe6c22ac3a

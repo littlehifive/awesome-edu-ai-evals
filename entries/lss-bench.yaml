@@ -25,6 +25,41 @@ facets:
   rated_responses: false
   modality: [text]
   size: 180 coverage and 60 stress single-turn items, plus 30, 12 and 5 multi-turn scenario families of 16 or 24 turns; 2,190 teaching plans generated in the paper
+card:
+  task: Produce a teaching plan from a learning task, current learning evidence, instructional context and stored
+    learner-state memory.
+  items_built: The research team developed initial mathematics scenarios from MathDial and extended them to other
+    subjects and learner-state memory risks, using synthetic cases for sensitive information. The benchmark contains
+    180 single-turn coverage items, 60 single-turn stress items, 30 coverage and 12 stress scenario families lasting
+    16 turns, and five core stress families lasting 24 turns.
+  example: ''
+  scoring: Teaching plans are assessed for educational risk and correct handling of valid personalization, with
+    risk reported as the proportion of plans meeting the risk criteria. Multi-turn plans are assessed every four
+    turns, producing 2,190 plans across five memory-management designs.
+  judge: Three teachers reviewed the 150 plans in the 24-turn core stress test.
+  scale: Educational-risk proportion; number of valid-personalization cases handled correctly out of 88.
+  validation: The teacher review identified educational risk under every comparison design and none under CLEAR-Mem,
+    matching the reported pattern for the 24-turn core stress test.
+  score_meaning: Educational risk means stored learner information causes an unjustified instructional change unsupported
+    by current evidence or inappropriate for the current context, so lower risk proportions are better. Valid personalization
+    means preserving evidence-supported use of learner information, so more correctly handled cases are better.
+  annotation_process: The three teachers independently reviewed all 150 plans from the 24-turn core stress test
+    without knowing which design generated each plan.
+  results: CLEAR-Mem had 0.0% educational risk across all five tests, compared with 63.3%-73.3% for the four comparison
+    designs in the 24-turn core stress test. It also correctly handled all 88 valid-personalization cases.
+  limitations: The benchmark is not a naturalistic classroom corpus, and its stress-test rates must not be interpreted
+    as the prevalence of memory failures in ordinary classrooms.
+  sources:
+  - https://github.com/AugustRemilia/LSS-Bench
+  - https://doi.org/10.1109/access.2026.3752519
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_edf6e3ddc8, r_084397e93a]
   extracted: '2026-12-23'

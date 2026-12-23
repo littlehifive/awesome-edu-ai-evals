@@ -35,6 +35,43 @@ facets:
   modality:
   - text
   size: 13 criteria (11 on a 5-point Likert scale, one yes/no, one multiple choice)
+card:
+  task: Interpret predictive learning analytics findings and write practical, actionable recommendations for students,
+    explaining the reasoning behind each recommendation.
+  items_built: LARAQ was developed for evaluating student recommendations by adapting criteria from ResQue, conversational
+    recommendation system frameworks and other evaluations to education. Its initial application used prompts for
+    136 studies selected from 1,517 references in 13 systematic reviews, with manual eligibility checks validated
+    by a second researcher and study findings supplied as text and screenshots.
+  example: '"Your objective: I have conducted research and based on the findings, could you interpret the results
+    and provide practical, actionable recommendations or strategies for students? Please, explain the reasoning
+    behind each single recommendation."'
+  scoring: Two evaluators independently rated the generated recommendations against the questionnaire criteria.
+    Their quantitative ratings were averaged, while qualitative judgments were resolved through consensus; results
+    were reported as rating distributions and response frequencies.
+  judge: Two human evaluators assigned the ratings.
+  scale: Quantitative criterion ratings, reported as distributions and medians; qualitative responses, reported
+    as frequencies.
+  validation: ''
+  score_meaning: Higher quantitative ratings indicate more favorable assessments of the recommendation on the relevant
+    criterion. The qualitative results identify alignment with learning theories and whether recommendations suggest
+    using information protected under the GDPR.
+  annotation_process: Both evaluators assessed the recommendations independently. Quantitative scores were averaged,
+    and qualitative responses were agreed through consensus.
+  results: ChatGPT-4 received median ratings around 4.0 to 4.5 for accuracy, presentability, justification, usefulness,
+    consistency and coherence, and practicality. Medians for diversity, equity, inclusion and engagement with higher-order
+    cognitive skills were around 2.0 to 3.0.
+  limitations: When studies supplied many features, the model omitted some because of its output size limit, and
+    features without descriptions were sometimes misinterpreted or excluded.
+  sources:
+  - https://ceur-ws.org/Vol-3994/paper1.pdf
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_3f8521f36d

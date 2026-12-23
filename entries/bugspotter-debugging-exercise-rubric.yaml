@@ -28,6 +28,46 @@ facets:
   rated_responses: false
   modality: [text]
   size: 6 attributes; applied to 10 generated exercises per problem for 3 problems over 3 runs
+card:
+  task: Generate buggy implementations of a function from a programming problem specification, together with corrected
+    versions and explanations of the bugs.
+  items_built: The rubric was developed from two earlier works and adapted to assess generated debugging exercises.
+    It was applied to GPT3.5 and GPT4o outputs for three introductory C programming problems, with 10 candidate
+    exercises per problem in each of three independent runs.
+  example: '"Define a function called PrintAverageRainfall() which is passed an array of integers representing daily
+    rainfall amounts. The function should calculate and print the average rainfall."'
+  scoring: Candidate exercises are checked for compilation, a corrected version that passes the test suite, a buggy
+    version that fails at least one test, and execution within a time limit; scripts and experts then calculate
+    the six attributes. Results are averaged across the two experts' annotations and three independent runs, and
+    reported as means with standard errors rather than a single combined score.
+  judge: Scripts score three attributes, and two programming experts, one with introductory programming tutoring
+    experience, score the other three.
+  scale: 'SuccOf10 and DiverseCodes: 0-10; BugProbRelated: binary; NbBugs: positive count; EditTokens: non-negative
+    token edit distance; BugType: three-category one-hot vector.'
+  validation: Cohen's kappa exceeded 0.7 for each of the three expert-rated attributes.
+  score_meaning: Higher SuccOf10 means more candidates pass validation, higher DiverseCodes means more validated
+    exercises have unique bugs, BugProbRelated is 1 for code attempting the specified problem and 0 otherwise, and
+    NbBugs and EditTokens measure distinct bugs and token edits needed for correction. BugType 1 passes some tests
+    without runtime errors or division by zero, Type 2 passes none without those errors, and Type 3 produces a runtime
+    error or division by zero on at least one test.
+  annotation_process: Both experts independently rated DiverseCodes, BugProbRelated and NbBugs, and their ratings
+    were averaged. Scripts computed SuccOf10, EditTokens and BugType, using Pygments tokenization for edit distance;
+    attributes other than SuccOf10 were assessed only on exercises passing validation.
+  results: GPT3.5 had the higher validation success count, averaging 6.11 out of 10 compared with GPT4o's 5.33.
+    GPT4o averaged 4.89 distinct validated bugs compared with GPT3.5's 4.67, with problem-relatedness scores of
+    1.00 and 0.98 respectively.
+  limitations: The classroom study used pre-selected rather than real-time generated exercises, did not relate debugging
+    success to long-term course performance, and did not measure reductions in educator workload.
+  sources:
+  - https://arxiv.org/abs/2411.14303
+  extracted: '2026-12-23'
+signals:
+  citations: 37
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_195d88bd62]
   extracted: '2026-12-23'

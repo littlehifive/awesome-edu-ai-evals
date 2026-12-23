@@ -27,6 +27,44 @@ facets:
   rated_responses: false
   modality: [text]
   size: 82 sentences
+card:
+  task: Judge whether a learner's German sentence is correct, provide a corrected sentence and explain the error
+    briefly in English.
+  items_built: A rule tuned on the development split and then frozen selected 94 test sentences containing a Perfekt
+    construction; a pre-test review removed 12 that were not Perfekt sentences. The resulting set contains 20 A2
+    and 62 B1 sentences, including 33 with Perfekt errors, 35 with other errors only and 14 with no errors.
+  example: ''
+  scoring: Verdicts are compared with whether the corpus's human correction contains an edit, ignoring case-only
+    and punctuation-only edits; failed checks count as wrong, and results are pooled across runs. Perfekt detection
+    requires an incorrect verdict and a correction containing the gold auxiliary and participle, while false alarms
+    are counted separately and sampled explanations receive correctness ratings.
+  judge: Automatic comparisons use the corpus correction, while Claude assigns explanation ratings and Claude Code
+    reviews flagged cases.
+  scale: Verdict accuracy and Perfekt recall; separate false-alarm counts; explanation labels correct, partly or
+    wrong and the percentage fully correct.
+  validation: ''
+  score_meaning: A fully correct explanation makes only true grammar claims, names the main mistake and preserves
+    the learner's meaning. Higher accuracy, recall and fully correct explanation percentages are better; false alarms
+    count error-free sentences called incorrect or correct Perfekt forms changed wrongly or needlessly.
+  annotation_process: The reference is one corpus annotator's minimal correction per sentence; Claude Code reviewed
+    every automatic Perfekt miss, Perfekt change and false alarm against it. Claude rated 30 sampled explanations
+    from the first gemma4:12b run, adding a short note per item; one could not be checked, and the planned learner-clarity
+    rating was not done. Each model had three runs over the same sentences, except Opus, which had one.
+  results: The local gemma4:12b model achieved about 93% verdict accuracy, compared with 93-95% for the three cloud
+    models. Of its 29 checkable sampled explanations, 21 (72%) were fully correct, seven partly correct and one
+    wrong; all eight flawed explanations accompanied correct verdicts.
+  limitations: This is a small, single-author study, repeated runs measure consistency rather than independent replication,
+    and the explanation findings concern learner-facing explanations rather than internal thinking traces.
+  sources:
+  - https://github.com/MoizFaroq/llm-german-tutor-benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_ccc55d6cd4]
   extracted: 2026-12-23

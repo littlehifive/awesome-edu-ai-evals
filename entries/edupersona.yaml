@@ -50,6 +50,47 @@ facets:
   modality:
   - text
   size: 1,308 dialogue rounds (12,814 turns), about 10x with persona variants
+card:
+  task: Generate a student response and behavior, emotion, facial-expression and voice labels for a teacher's input,
+    dialogue history, subject and assigned persona, while maintaining that persona across extended classroom interactions.
+  items_built: The authors cleaned classroom videos and subtitles for Chinese lessons and drew mathematics dialogues
+    from NCTE and English dialogues from TSCC v2, then rewrote each dialogue into ten high- or low-trait Big Five
+    versions while preserving meaning and teacher feedback. Teacher-student roles were verified through manual sampling
+    and iterative correction; Chinese dialogues were checked against videos, and mathematics and English dialogues
+    underwent repeated sampling and manual screening.
+  example: 'Teacher: 接下来我们来看一下这篇文章，它的标题是什么？ (Next, let''s take a look at this article. What is its title?)'
+  scoring: Coherence scores compare generated labels with reference labels, macro-averaging response availability,
+    vocabulary validity and three accuracy measures across four dimensions. Realism decisions are macro-averaged
+    across subjects and personas, while persona-alignment scores are averaged across held-out responses or the turns
+    of a fixed 10-turn session.
+  judge: Automatic reference-label matching scores coherence, GPT applies expert-derived realism criteria, and a
+    standardized confidence function scores persona alignment.
+  scale: Coherence rates and accuracies from 0 to 1; binary overall and dimension-level realism decisions; persona
+    consistency from 0 to 1.
+  validation: ''
+  score_meaning: RawAcc measures correctness among emitted labels, ValAcc among valid labels, and OverallAcc across
+    all evaluated instances, so missing or invalid labels reduce end-to-end performance. Realism records whether
+    a response resembles a real student; persona consistency ranges from complete mismatch at 0 to perfect alignment
+    at 1, with higher averages indicating stronger alignment.
+  annotation_process: GPT-4o assigned reference behavior-expression labels from context, response and persona, with
+    low-confidence or inconsistent predictions flagged for human review; generated labels are compared with these
+    references automatically. Ten education and AI experts reviewed sampled responses to establish the realism criteria,
+    which were encoded into prompts for large-scale GPT evaluation.
+  results: Fine-tuned Qwen achieved the highest reported coherence OverallAcc at 0.6277, compared with 0.2775 before
+    fine-tuning. Fine-tuned InternLM3 achieved the highest reported student-realism score at 0.8265, compared with
+    0.6478 before fine-tuning.
+  limitations: The authors identify remaining challenges in response coverage, idealized personas and long-term
+    persona stability.
+  sources:
+  - https://arxiv.org/abs/2510.04648
+  extracted: '2026-12-23'
+signals:
+  citations: 2
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_1de954f381

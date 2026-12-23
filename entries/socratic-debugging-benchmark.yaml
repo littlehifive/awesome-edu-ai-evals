@@ -29,6 +29,52 @@ facets:
   rated_responses: false
   modality: [text]
   size: 151 dialogues, 3,495 utterances (38 problems, 57 bugs)
+card:
+  task: Generate all semantically distinct Socratic instructor responses for the next dialogue turn, using the conversation
+    history, programming problem, tests, buggy Python code, bug description and fixes to guide a novice without
+    giving away the solution.
+  items_built: Ten experienced CS instructors, teaching assistants and tutors wrote fictional student-instructor
+    conversations with main and alternative utterances covering 38 problems and 57 bugs. The authors selected 25
+    problems and adapted another 8 from Auckland, 2 from Refactory and 3 from FalconCode; each main conversation
+    ended with the student correcting the code and passing all tests.
+  example: '[1] STUDENT: Hi! I implemented the factorial but it doesn''t work and I do not know why. Can you help?
+    [1] INSTRUCTOR: Sure. Can you tell me for what values of n it fails and what values it returns in those cases?
+    [2] STUDENT: For n = 1 or larger it returns the same value, 0. [2] INSTRUCTOR: <Socratic guidance>'
+  scoring: Manual evaluation counts semantic matches to reference alternatives as true positives, inappropriate
+    generated responses as false positives and uncovered reference alternatives as false negatives, then reports
+    precision, recall and their harmonic mean, F1. Automatic evaluation compares generated responses with reference
+    utterances using BLEU-4, DeBERTa-based BERT F1 and ROUGE-L.
+  judge: Three contributors with extensive CS education experience performed manual judging; automatic metrics compare
+    outputs with reference utterances.
+  scale: Manual precision, recall and F1, plus automatic BLEU-4, BERT F1 and ROUGE-L, all reported as percentages.
+  validation: The three evaluators achieved 84.6% agreement on 10 dialogues containing over 35 turns and 77 utterances.
+    Reference coverage measured against good model-generated utterances was 75.5%.
+  score_meaning: Higher precision means fewer inappropriate responses, while higher recall means covering more of
+    the reference guidance options; F1 balances both. Inappropriate guidance includes irrelevant questions, questions
+    already asked or answered, overly direct disclosure of the bug and premature requests for code changes.
+  annotation_process: Manual evaluation used 149 reference instructor utterances across 43 instructor turns in 11
+    dialogues, while automatic evaluation covered all problems. Evaluators examined each generated response in its
+    dialogue context, counted paraphrases of the same guidance once and marked good responses absent from the references
+    as missing alternatives.
+  results: GPT-4 outperformed GPT-3.5 but remained below the human contributor baseline. On five dialogues with
+    24 turns, a contributor writing responses independently of the reference authors achieved 77.4% precision, 46.1%
+    recall and 57.8% F1.
+  limitations: Automatic similarity metrics can score useful guidance poorly and did not track manual evaluation
+    in GPT-4's chain-of-thought experiment, while the evaluation excludes analogies because their possible alternatives
+    are open-ended.
+  sources:
+  - https://arxiv.org/abs/2310.03210
+  - https://huggingface.co/datasets/taisazero/socratic-debugging-benchmark
+  - https://huggingface.co/datasets/koutch/socratic_benchmark
+  - https://github.com/taisazero/socratic-debugging-benchmark
+  extracted: '2026-12-23'
+signals:
+  citations: 65
+  citations_source: OpenAlex
+  hf_downloads: 302
+  github_stars: 20
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_bbbd02690d, r_71f852adb2, r_14386eed10, r_a1c09b9dba]
   extracted: '2026-12-23'

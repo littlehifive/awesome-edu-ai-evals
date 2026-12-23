@@ -41,6 +41,36 @@ facets:
   modality:
   - text
   size: 4 lenses; applied to 11,993 essays
+card:
+  task: Score a student essay against a rubric and provide formative feedback identifying its weaknesses.
+  items_built: 'The framework was applied to two public corpora: PERSUADE 2.0, with 5,531 argumentative essays,
+    55,068 expert-rated discourse elements and student demographics, and ELLIPSE, with 6,462 essays double-scored
+    by 27 trained raters on seven rubric traits.'
+  example: ''
+  scoring: AI scores are compared with human scores using quadratic weighted kappa (QWK), and a teacher-substitution
+    test compares AI-teacher agreement with teacher-teacher agreement. Further tests examine score changes after
+    rubric-guided essay edits, feedback against expert-flagged weaknesses, and subgroup differences conditional
+    on the teacher's score.
+  judge: Human reference judgments include expert-rated discourse elements and scores from 27 trained ELLIPSE raters.
+  scale: QWK for score agreement; ΔQWK for the teacher-substitution comparison.
+  validation: ''
+  score_meaning: Higher QWK indicates closer agreement with human scores. A ΔQWK near zero indicates that AI-teacher
+    agreement is close to agreement between two teachers.
+  annotation_process: Each ELLIPSE essay was scored by two trained raters on seven rubric traits.
+  results: The strongest of five scoring engines reached QWK 0.870, with teacher-substitution ΔQWK of −0.016 relative
+    to agreement between two teachers. Routing 20% of essays to teachers raised QWK to 0.907, reduced the worst
+    subgroup bias by 31% and nearly halved the English-learner agreement gap.
+  limitations: ''
+  sources:
+  - https://drpress.org/ojs/index.php/ajmss/article/download/36517/35615
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_2f7fd8480f

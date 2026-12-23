@@ -30,6 +30,41 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 1,540 questions (454 closed-ended, 1,086 open-ended); 1,318 public test, 222 from 2026 withheld
+card:
+  task: Answer a Greek university entrance exam question by selecting an option, supplying a constrained short answer,
+    or writing a full response with reasoning.
+  items_built: The authors converted exam materials from Greek Ministry of Education portals into structured question
+    records, with reference solutions published by OEFE, the Federation of Private Education Tutors of Greece. Gemini
+    3.1 Pro generated image descriptions and transcriptions, which the authors manually checked for accuracy.
+  example: ''
+  scoring: Closed answers are compared with the answer key by exact match, while structured answers are normalized
+    and checked against the reference using format-specific matching rules. Open responses receive BERTScore against
+    reference answers and subject-specific rubric scores from an LLM judge, with aggregate results reported as percentages.
+  judge: Automatic matching scores closed and structured answers, BERTScore measures reference similarity, and Gemma-3-27b-it
+    grades open responses.
+  scale: Exact Match accuracy and structured accuracy; BERTScore; LLM-judge scores from 0.0 to 1.0, reported as
+    aggregate percentages.
+  validation: ''
+  score_meaning: Higher accuracy means more answers match the reference under the required format, while higher
+    BERTScore means greater semantic similarity to reference answers. Higher LLM-judge scores indicate greater correctness
+    under subject-specific grading rules, with partial credit available.
+  annotation_process: Closed and structured outputs are checked automatically against reference answers; structured
+    outputs first have Markdown, newlines and explanatory text removed. Open responses are evaluated through Inspect
+    AI using subject-specific examiner personas and granular grading rules.
+  results: Qwen3-32B achieved the highest zero-shot aggregate open-ended LLM-judge score at 75.49%.
+  limitations: The authors identify possible contamination from public exam materials, occasional judge leniency
+    toward incorrect answers, and BERTScore's failure to capture factual correctness and logical reasoning.
+  sources:
+  - https://arxiv.org/abs/2609.34800
+  - https://huggingface.co/datasets/ilsp/panellinies-exams-dataset
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 190
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_392d46d06a]
   extracted: 2026-12-23

@@ -28,6 +28,45 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,492 case studies (expert comparison on 310)
+card:
+  task: Predict whether a teacher's intervention led to failure, partial or short-term success, or long-term success
+    from the classroom situation, student background and intervention description.
+  items_built: Between 2023 and 2026, 241 trainee teachers wrote 1,492 structured case studies during teaching practice
+    at Czech elementary and high schools for subsequent collective reflection sessions. The Czech narratives were
+    machine-translated into English and anonymized through automatic replacement of identifying details followed
+    by manual review.
+  example: ''
+  scoring: Predicted outcome categories are compared with reference labels derived from teachers' accounts of the
+    observed outcomes. Accuracy is the proportion of matching predictions, reported on 310 case studies selected
+    to cover the range of student ages for comparison with educational experts.
+  judge: The reference labels were assigned and peer-reviewed by two education experts.
+  scale: Three outcome categories per case; overall prediction accuracy.
+  validation: The five educational experts' outcome predictions agreed in 82.56% of cases, with average inter-annotator
+    kappa of 0.7356.
+  score_meaning: The labels distinguish failure, partial or short-term success, and long-term success. Higher accuracy
+    means more predictions match the recorded outcome category; 58% accuracy means 58% of evaluated cases were classified
+    correctly.
+  annotation_process: Each of the two education experts annotated half the cases and reviewed the other half, resolving
+    disputed cases through discussion. For the human comparison, five independent educational experts assessed humanistic
+    orientation, reactivity, systematicity and overall intervention appropriateness on a −2 to +2 scale. Overall
+    appropriateness was mapped to failure for −2, partial or short-term success for −1 or 0, and long-term success
+    for +1 or +2.
+  results: The results narrative reports Qwen3-30B as the strongest model at 58.0% accuracy, compared with 64.2%
+    for the best human expert, although Figure 2 lists Qwen3-30B at 53.6%.
+  limitations: The authors identify outcome prediction as narrower than real-world teacher assistance, restrict
+    the teacher sample to late-stage university trainees, estimate translationese in 5-10% of English stories, and
+    exclude models above 100 billion parameters and proprietary API models from evaluation.
+  sources:
+  - https://arxiv.org/abs/2609.20484
+  - https://huggingface.co/datasets/MU-NLPC/Edustories-en
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 166
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_f490e1fede]
   extracted: 2026-12-23

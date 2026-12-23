@@ -68,6 +68,45 @@ facets:
   modality:
   - text
   size: 14 datasets
+card:
+  task: Assign a score or correctness label to each student essay or short answer using the dataset's original grading
+    scale and available question, rubric and reference materials.
+  items_built: Seuti and Ray Choudhury assembled over 37,000 previously graded student responses from 14 existing
+    datasets covering writing, language proficiency, science, engineering and computer science. They standardized
+    the tables and created stratified train, validation and test splits while retaining original scores, available
+    prompts, rubrics, reference materials and metadata.
+  example: ''
+  scoring: The platform matches submitted predictions to withheld human scores by response ID and computes dataset-level
+    QWK, Pearson's r, MAE, RMSE, accuracy, F1, precision and recall where applicable. For classification metrics
+    on numeric grading tasks, predicted and human scores are rounded to the nearest integer class; the leaderboard
+    also displays aggregate performance across datasets.
+  judge: Automated metric calculations compare predictions with the original datasets' human scores.
+  scale: Original dataset scales, including binary and three-class labels, IELTS bands from 1 to 9 and numeric scores
+    up to 60; QWK is the primary metric.
+  validation: ''
+  score_meaning: Essay scores assess writing quality, while short-answer grades assess factual correctness and conceptual
+    understanding; classification labels distinguish correct, incorrect and, in three-way tasks, contradictory answers.
+    Higher QWK indicates closer agreement with human grading and penalizes larger score differences more heavily,
+    while lower MAE and RMSE indicate smaller grading errors on the original scale.
+  annotation_process: Human scores were inherited from the source datasets rather than newly assigned for the benchmark.
+  results: GPT-4o-mini reached the highest reported essay-scoring QWK, 0.96 on ASAP-AES. Gemini 2.5 Flash led short-answer
+    classification with F1 of 0.72 and achieved mean QWK of 0.433 in both essay scoring and short-answer regression.
+  limitations: The authors identify evaluation of only three models, sensitivity to randomly selected exemplars,
+    English-only text tasks and weak transfer across short-answer domains as limitations.
+  sources:
+  - https://arxiv.org/abs/2603.10233
+  - https://huggingface.co/datasets/nlpatunt/D_ASAP2
+  - https://huggingface.co/datasets/nlpatunt/D_ASAP-SAS
+  - https://github.com/nlpatunt/sgrades
+  - https://sgrades.eng.unt.edu
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: 1471
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_354573f9a4

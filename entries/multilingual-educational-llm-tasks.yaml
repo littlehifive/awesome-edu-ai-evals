@@ -26,6 +26,48 @@ facets:
   rated_responses: false
   modality: [text]
   size: 1,000 sampled examples per task per language (200 for tutoring)
+card:
+  task: Select the misconception or feedback matching a student's incorrect math answer, tutor a simulated student
+    toward the correct answer without revealing it, or grade an original and a perturbed translation from 1 to 5.
+  items_built: The authors built misconception and feedback items from Eedi questions and expert misconception annotations,
+    used MathDial for tutoring, and created translation pairs from Duolingo sentences by replacing one translated
+    word with a random word from another sentence. They used Azure Translate for multilingual versions, manually
+    reviewed some translations, and randomly sampled 1,000 examples per task except tutoring, which used 200.
+  example: 'Question: What is the lowest common multiple of 8 and 4? Student answer: 4 A: Subtracts instead of adds
+    when answering worded problems, B (correct): Confuses factors and multiples, C: Rounds up instead of down, D:
+    Adds instead of multiplying when expanding bracket'
+  scoring: Misconception and feedback selections are compared with their reference choices and reported as accuracy;
+    translation grading accuracy is the share of pairs where the perturbed translation receives a strictly lower
+    grade. The tutoring score is the harmonic mean of the student success rate and the rate of success without the
+    tutor first revealing the answer.
+  judge: Automatic evaluation uses reference choices, translation-grade ordering, and tutoring success and telling
+    outcomes.
+  scale: Selection and translation-pair accuracy from 0% to 100%; translation grades from 1 to 5; tutoring harmonic-mean
+    score from 0% to 100%.
+  validation: ''
+  score_meaning: Translation grades run from 1, completely incorrect, to 5, perfect, and tied grades count as failures
+    in the pairwise test. Higher scores mean more correct selections, more correctly ordered translation pairs,
+    or more students reaching the answer without being told; random selection gives 25% accuracy on either four-option
+    task, and random translation grades give about 40%.
+  annotation_process: Selection outputs are automatically compared with reference choices, and translation grades
+    are automatically checked for the required ordering. In tutoring, a weaker LLM plays a student instructed to
+    retain its incorrect solution unless given strong justification; both participants receive the question, but
+    only the tutor receives the correct answer.
+  results: GPT-4o had the highest reported average score at 76.9%, followed by Gemini 2.0 Flash at 74.3%.
+  limitations: The authors identify machine-translation noise as a confound in cross-language comparisons, student-model
+    capabilities as a constraint on tutoring evaluation, and limited coverage of languages, models and educational
+    tasks.
+  sources:
+  - https://arxiv.org/abs/2504.17720
+  - https://github.com/eth-lre/multilingual-educational-llm-bias
+  extracted: '2026-12-23'
+signals:
+  citations: 27
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 1
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_474a18abe3, r_29b0fbb084]
   extracted: '2026-12-23'

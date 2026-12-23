@@ -27,6 +27,38 @@ facets:
   rated_responses: false
   modality: [text]
   size: "103 questions (88 textbook, 15 off-syllabus)"
+card:
+  task: Answer a student's question using the relevant NCERT textbooks for their class, with textbook citations
+    and a badge indicating how well the answer is supported.
+  items_built: qwen3.8-27b generated 88 questions with reference answers and key points from Class 8 to 10 Science,
+    Social Science and Geography passages. The set also includes 15 off-syllabus questions tagged Class 10.
+  example: ''
+  scoring: An automated grader labels answers correct, partially correct or incorrect, with results reported as
+    percentages. Retrieval is evaluated by whether the right chapter appears among the top results, and badge precision
+    measures whether answers marked NCERT verified are backed by the right chapter.
+  judge: qwen3.8-27b grades answer correctness.
+  scale: Three correctness labels, reported as percentages; chapter retrieval at top-1 and top-3; badge precision.
+  validation: An AI assistant re-graded 20 responses and marked approximately 75% fully correct.
+  score_meaning: Higher correctness and retrieval percentages indicate more fully correct answers and more questions
+    with the right chapter retrieved. Badge precision of 100% means every answer marked NCERT verified was backed
+    by the right chapter, not that every answer was fully correct.
+  annotation_process: The same model used to generate the textbook questions also graded the answers. The 20-response
+    spot-check was performed by an AI assistant rather than a human rater.
+  results: RAGNOUS reported 92.3% fully correct answers and 97.4% correct or partially correct answers under automated
+    grading. Top-1 and top-3 chapter retrieval were 96.6% and 98.9%, and all 67 answers marked NCERT verified were
+    backed by the right chapter.
+  limitations: ''
+  sources:
+  - https://github.com/jatinbhalla2324/ragnous
+  - https://github.com/jatinbhalla2324/Ragnous
+  extracted: '2026-12-23'
+signals:
+  citations: null
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_0a1b62c492]
   extracted: 2026-12-23

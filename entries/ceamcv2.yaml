@@ -41,6 +41,47 @@ facets:
   modality:
   - text
   size: 226 essays, 4,726 sentences, 3,458 argument units, 3,923 relations
+card:
+  task: Identify and label argument components in a Chinese student essay, predict all relation types for a given
+    pair of argument components, or assign the essay one of four overall writing-quality grades.
+  items_built: The authors extended CEAMC's 226 high-school examination essays, retaining its sentence-level component
+    labels and essay scores and adding relation annotations that combine argumentation, discourse theory and Chinese
+    teaching practice. The resulting corpus contains 4,726 sentences, 3,458 argument units and 4,837 relations across
+    3,923 argument pairs; unrelated pairs were constructed within a forward-backward distance of 15 argument units.
+  example: ''
+  scoring: 'Predictions are compared with reference annotations: component detection uses precision, recall and
+    F1, counting a match only when both boundaries and category labels match exactly, while relation prediction
+    uses Micro-F1, Macro-F1 and Pos.-F1. Essay grades are compared with the original essay scores using precision,
+    recall, F1, accuracy and quadratic weighted kappa.'
+  judge: Automatic comparison with reference component labels, relation annotations and original essay grades assigns
+    the scores.
+  scale: Component precision, recall and F1; relation Micro-F1, Macro-F1 and Pos.-F1; four-class essay grading with
+    accuracy, F1 and quadratic weighted kappa.
+  validation: Cohen's kappa between annotators was 0.95 for argument-unit boundaries and 0.68 for relation annotations.
+  score_meaning: Higher scores indicate closer agreement with the reference annotations or essay grades. Pos.-F1
+    measures whether a relation exists without distinguishing its type, while quadratic weighted kappa measures
+    grade agreement with larger penalties for more distant disagreements.
+  annotation_process: The relation annotation team comprised three undergraduates, three postgraduates specializing
+    in linguistics and education, and two experienced Chinese-teaching experts; training and practice annotations
+    led to discussion and revisions of the guidelines. Before relation annotation, the two experts established argument-unit
+    boundaries from the sentence-level component labels. Two annotators independently annotated each essay, and
+    domain experts coordinated and resolved disagreements.
+  results: Fine-tuned ChatGLM-4-9b-Base led component detection with 58.50% F1 and relation Macro-F1 and Pos.-F1
+    with 32.68% and 43.01%, while BERT led relation Micro-F1 with 67.67%. Longformer with argument annotations achieved
+    the highest essay-grading QWK, 0.8303, with 82.61% accuracy.
+  limitations: The authors identify limited corpus size as a constraint on coverage and model generalization, and
+    labor-intensive, subjective manual annotation as a source of limited data volume, inconsistencies and bias.
+  sources:
+  - https://arxiv.org/abs/2505.12028
+  - https://github.com/cubenlp/CEAMCv2
+  extracted: '2026-12-23'
+signals:
+  citations: 5
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 0
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_16b28a9aa1

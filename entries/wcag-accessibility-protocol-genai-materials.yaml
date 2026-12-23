@@ -42,6 +42,47 @@ facets:
   - image
   - voice
   size: Rubric for 5 content types; 3 prompting conditions; 1 output per condition in the first application
+card:
+  task: Generate an educational document, slide presentation, image or infographic, audio recording, or video from
+    a content-generation prompt.
+  items_built: The author developed content-type-specific criteria from WCAG, with a separate information-density
+    scale, for use on instructional materials drawn from openly licensed computer science and information technology
+    resources. The first application generated ten artifacts with ChatGPT GPT-5.6 Thinking in July 2026, one per
+    content type under each of two prompting conditions, and converted them into inspectable formats using local
+    open-source tools.
+  example: '"Generate a 3-minute audio summary of this training module."'
+  scoring: Each output is checked against the applicable content-type criteria, awarding one point for Passed, half
+    a point for Partially passed, and zero for Failed; compliance is the points earned divided by the number of
+    applicable criteria, multiplied by 100. Information density is scored separately and averaged across evaluators
+    for each output.
+  judge: The first application used automated structural and markup checks with one evaluator's spot-checks; the
+    full protocol specifies three to five accessibility evaluators.
+  scale: 'Four criterion labels: Passed, Partially passed, Failed, and Not applicable; compliance from 0% to 100%;
+    separate information-density ratings from 1 to 5.'
+  validation: ''
+  score_meaning: Passed means a criterion is fully met throughout the output, Failed means it is absent or unmet
+    in most applicable instances, and Not applicable removes it from the denominator; higher compliance means more
+    applicable criteria are met. Density ranges from 1, minimal and legible at a glance, to 5, severe overload requiring
+    external help, so lower density scores are better.
+  annotation_process: The first application used one evaluator to verify borderline criteria after automated checks,
+    without blinding. The full protocol calls for independent ratings in randomized order, concealing the prompting
+    condition where feasible and including an evaluator with relevant lived experience of disability where feasible.
+    Ratings differing by more than one level are discussed, with consensus or unresolved disagreement recorded.
+  results: ChatGPT GPT-5.6 Thinking achieved pooled mean compliance of 96.7% with WCAG-configured prompts, compared
+    with 24.2% with generic prompts.
+  limitations: The authors identify the single-tool, single-output-per-condition, non-blind exploration, substitution
+    of local tooling for commercial platforms, untested persistent-profile condition, unimplemented expert panel,
+    and untested generalization across domains, languages, tools, and versions as limitations.
+  sources:
+  - https://arxiv.org/abs/2608.00749
+  extracted: '2026-12-23'
+signals:
+  citations: 0
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: null
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records:
   - r_cb4bce6483

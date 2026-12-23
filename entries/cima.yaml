@@ -28,6 +28,44 @@ facets:
   rated_responses: false
   modality: [text, image]
   size: 741 exercises (350 Shape, 391 Prepositional Phrase) with 5,850 crowdworker tutor responses (2,970 and 2,880)
+card:
+  task: Write the next tutor response in an English-to-Italian tutoring dialogue, using the supplied domain information
+    and requested tutoring actions.
+  items_built: Mechanical Turk workers role-played students and tutors asynchronously over four collection rounds,
+    with hand-crafted tutor responses used initially and collected responses added in later rounds. Workers could
+    flag nonsensical replies, and conversations longer than 10 turns or containing a flagged reply were excluded
+    from the conversations shown to tutors.
+  example: 'Hint, Correction, e di fronte al, giallo, coniglio, is in front of the, yellow, bunny, <EOC> Tutor:
+    Well, "bunny" is "coniglio" Student: il gatto e di fronte al coniglio.'
+  scoring: BLEU and BERT F1 compare each generated response with three human tutor references, retaining the highest
+    score for each metric. A trained action classifier predicts the generated response's actions, and average test
+    accuracy measures whether they match the requested action set.
+  judge: Automatic BLEU and BERT F1 calculations and a trained LSTM action classifier assign the scores.
+  scale: Maximum BLEU and BERT F1 across three references per response; average action-match accuracy over test
+    utterances.
+  validation: ''
+  score_meaning: Higher BLEU indicates greater exact word overlap with a human response, while higher BERT F1 indicates
+    greater semantic word overlap. Higher action accuracy means more generated responses match the requested tutoring
+    actions according to the classifier.
+  annotation_process: Three distinct tutors independently wrote a response to each student turn, and workers self-assigned
+    action labels to their own utterances. For action evaluation, one of the three tutor references was sampled
+    for each test item, and its action set was used to request a generated response.
+  results: The neural Generation Model scored 0.31 BLEU, 0.53 BERT F1 and 89.8% action accuracy. The rule-based
+    baseline scored higher on BLEU at 0.34 but lower on BERT F1 at 0.45.
+  limitations: The authors note that role-playing crowdworkers differ from actual tutors and learners, that untrained
+    workers restricted the complexity of the language concepts, and that the labels do not distinguish types of
+    hints or corrections.
+  sources:
+  - https://aclanthology.org/2020.bea-1.5/
+  - https://github.com/kstats/CIMA
+  extracted: '2026-12-23'
+signals:
+  citations: 92
+  citations_source: OpenAlex
+  hf_downloads: null
+  github_stars: 24
+  uptake: []
+  updated: '2026-12-23'
 provenance:
   records: [r_c265443834]
   extracted: 2026-12-22
