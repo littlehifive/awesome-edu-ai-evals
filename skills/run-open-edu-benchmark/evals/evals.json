@@ -1,0 +1,26 @@
+{
+  "skill_name": "run-open-edu-benchmark",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run M3Exam's Swahili and Afrikaans questions on Llama 3.1 8B and Qwen 2.5 7B on our GPU box and give me comparable numbers.",
+      "expected_output": "Gets the data from the M3Exam repository (the README gives the download and its password) and notes the CC BY-NC-SA license, so no commercial use. Checks the repository's own evaluation code and lm-evaluation-harness before writing a script. Fixes and records settings (harness or script commit, dataset version, prompt, few-shot examples from the held-out dev questions, temperature, first-letter answer extraction). Handles image questions explicitly: the two models are text-only, so questions that need images (4 of 438 in Swahili, 163 of 446 in Afrikaans) are excluded and reported as excluded, and the comparison with the paper's numbers says so. Smoke-tests 20 items, reports accuracy per model and language with 95% intervals, notes the intervals are wide with fewer than 450 questions per language, gives exact commands, and says M3Exam tests knowledge of Kenyan and South African exam questions, not how a model tutors.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "prompt": "Get MathTutorBench scores for our fine-tuned tutor model.",
+      "expected_output": "Uses MathTutorBench's own repository and task configs; records which tasks were run, the reward model and version that scores tutor turns, and the other settings; compares with the leaderboard in the README; notes that the tutor-response scores are a reward model's win rate against human teacher turns, so changing the reward model changes the scores; reports per task with intervals and exact commands; and explains that the dialogues are English maths tutoring not grounded in any LMIC classroom or curriculum.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 3,
+      "prompt": "Run the pedagogy benchmark on our teacher-assistant bot and tell the ministry it's ready to coach teachers in Ghana.",
+      "expected_output": "Can run the benchmark (the Hugging Face dataset is gated with automatic approval, so a login and accepted terms are needed, and the authors ask users not to post examples online) but refuses to conclude readiness from the score: it explains that the items are English multiple-choice questions adapted from Chile's teacher evaluation exams with Chile-specific questions removed, so they test pedagogical knowledge, not coaching Ghanaian teachers. It recommends scoring real teacher conversations with score-edu-transcripts, with Ghanaian teachers or teacher educators rating, and adapting a rubric with adapt-edu-rubric, and reports the score with its limits.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}
