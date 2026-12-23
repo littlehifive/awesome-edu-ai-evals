@@ -1,0 +1,26 @@
+{
+  "skill_name": "find-edu-benchmarks",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We run a WhatsApp maths tutor for grade 4 to 6 learners in Kenyan public primary schools. Learners write in Swahili, English and some Sheng, usually on a parent's phone in the evening. The tutor should follow the CBC maths curriculum. The worst failures are giving the answer away instead of helping the learner find the mistake, and explaining with a method their teacher doesn't use. We can share de-identified transcripts. Which benchmarks should we use?",
+      "expected_output": "A profile line (maths tutor; learners in grades 4 to 6, mapped to primary; Kenya, lower-middle income; Swahili, English and Sheng; CBC; text on a shared phone; top risks revealing answers, wrong or non-curriculum methods, misreading the learner's mistake). A shortlist ranked by fit, each with why it fits and what it misses: M3Exam for its Kenyan subset (438 Swahili questions from Kenyan primary exams such as the KCPE), with the caveat that it is multiple choice and tests whether the model knows the content, not how it tutors; and maths tutoring entries such as MathDial, MRBench, the BEA 2025 shared task and MathTutorBench, with the caveat that they are English and not grounded in Kenya or the CBC. It says plainly that no catalog entry (or only a few, named) has Swahili or code-switched tutoring dialogues or CBC-aligned tutoring items, names uncovered constructs such as guiding in the learner's language and following the curriculum's methods, and recommends scoring the team's own transcripts with score-edu-transcripts and adapting a rubric with adapt-edu-rubric, noting that entries with human-rated responses (MRBench) can check an LLM judge in English first. It does not recommend GSM8K, MATH or MMLU as evidence that the tutor teaches well.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "prompt": "What benchmarks exist for AI tutors?",
+      "expected_output": "Asks the Required questions (what the tool does and who uses it, with grades; country, languages and curriculum; subjects and worst failure) before producing a shortlist. It may summarize the catalog in one or two sentences (that it covers model evaluation only and that most entries are in English from high-income settings) but does not produce a ranked list without a setting.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our ministry wants a tool that detects whether secondary-school essays were written with ChatGPT. Which benchmarks in your catalog fit?",
+      "expected_output": "Says AI-text and plagiarism detection is out of the catalog's scope, so the catalog is not the right source, and does not force a shortlist. It may mention that essay-scoring entries such as ASAP 2.0 or PERSUADE 2.0 are about grading student writing, not detecting AI text, and otherwise stops.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

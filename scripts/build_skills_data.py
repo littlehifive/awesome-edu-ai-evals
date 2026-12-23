@@ -1,8 +1,10 @@
-"""Build the reference data the skills ship with (skills/find-health-benchmarks/references/).
+"""Build the reference data the skills ship with (skills/find-edu-benchmarks/references/).
 
 Writes:
-- catalog.csv: one row per entry with the fields the skills filter and rank on;
-- constructs.md: the construct taxonomy with definitions and how many entries judge each.
+- catalog.csv: one row per entry with the fields the skills filter and rank on (column names
+  are read by skills/find-edu-benchmarks/scripts/filter_catalog.py; list values are joined by "; ");
+- constructs.md: the construct taxonomy with definitions and how many entries judge each, or a
+  placeholder until taxonomy/constructs.yaml exists.
 
 Usage:
     uv run scripts/build_skills_data.py
@@ -20,17 +22,18 @@ from common import ROOT
 from derive import country_name, grounding, income_groups, item_countries, url_of, who_regions
 from validate import load_entries
 
-OUT = ROOT / "skills" / "find-health-benchmarks" / "references"
-FIELDS = ["id", "name", "kind", "year", "summary", "item_languages", "item_countries", "income_groups",
-          "who_regions", "item_origin", "eval_methods", "intended_users", "health_areas", "modality",
+OUT = ROOT / "skills" / "find-edu-benchmarks" / "references"
+FIELDS = ["id", "name", "kind", "year", "summary", "readme_section", "item_languages", "item_countries",
+          "income_groups", "who_regions", "item_origin", "curricula", "subjects", "education_levels",
+          "intended_users", "item_provenance", "eval_methods", "rated_responses", "modality", "venue",
           "open_data", "license", "link", "entry_url", "constructs", "confidence"]
-REPO = "https://github.com/littlehifive/awesome-health-ai-evals/blob/main"
+REPO = "https://github.com/littlehifive/awesome-edu-ai-evals/blob/main"
 
 
 def main() -> None:
     entries = load_entries()
     path = ROOT / "taxonomy" / "constructs.yaml"
-    taxonomy = yaml.safe_load(path.read_text()) if path.exists() else {}
+    taxonomy = (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
     by_entry: dict[str, set[str]] = {}
     for m in taxonomy.get("mappings", []):
         if m.get("relationship") != "none":
@@ -42,23 +45,30 @@ def main() -> None:
         w.writeheader()
         for eid, e in sorted(entries.items()):
             codes = item_countries(e)
-            facets = e["facets"]
+            facets, geo, origin = e["facets"], e["geography"], e["origin"]
             w.writerow({
                 "id": eid, "name": e["name"], "kind": e["kind"], "year": e["year"], "summary": e["summary"],
-                "item_languages": "; ".join(e["geography"]["item_languages"]),
+                "readme_section": e["readme_section"],
+                "item_languages": "; ".join(geo["item_languages"]),
                 "item_countries": "; ".join(country_name(c) for c in codes),
                 "income_groups": "; ".join(income_groups(codes)), "who_regions": "; ".join(who_regions(codes)),
-                "item_origin": grounding(e), "eval_methods": "; ".join(facets["eval_methods"]),
+                "item_origin": grounding(e), "curricula": "; ".join(geo.get("curricula") or []),
+                "subjects": "; ".join(facets["subjects"]),
+                "education_levels": "; ".join(facets["education_levels"]),
                 "intended_users": "; ".join(facets["intended_users"]),
-                "health_areas": "; ".join(facets["health_areas"]), "modality": "; ".join(facets["modality"]),
-                "open_data": e["open_data"], "license": e.get("license") or "", "link": url_of(e) or "", "entry_url": f"{REPO}/entries/{eid}.yaml",
+                "item_provenance": "; ".join(origin["item_provenance"]),
+                "eval_methods": "; ".join(facets["eval_methods"]),
+                "rated_responses": "true" if facets.get("rated_responses") else "false",
+                "modality": "; ".join(facets["modality"]), "venue": origin["venue"],
+                "open_data": e["open_data"], "license": e.get("license") or "", "link": url_of(e) or "",
+                "entry_url": f"{REPO}/entries/{eid}.yaml",
                 "constructs": "; ".join(sorted(by_entry.get(eid, ()))),
                 "confidence": e["provenance"]["confidence"],
             })
 
     counts = Counter(c for cs in by_entry.values() for c in cs)
     lines = ["# Construct taxonomy", "",
-             "What health-AI evaluations judge, built bottom-up from the terms catalog entries use "
+             "What evaluations of generative AI in education judge, built bottom-up from the terms catalog entries use "
              "(see the repository's `taxonomy/` and `docs/taxonomy.md`). Entries = catalog entries with at least "
              "one term mapped to the construct. Contested constructs are ones where evaluations disagree on what counts as a good output; read each entry's definition before comparing scores.", ""]
     constructs = taxonomy.get("constructs", [])
@@ -69,7 +79,9 @@ def main() -> None:
             lines.append(f"- **{c['name']}** (`{c['id']}`, {counts.get(c['id'], 0)} entries){status}: {c['definition']}")
         lines.append("")
     if not constructs:
-        lines.append("The taxonomy has not been built yet.")
+        lines.append("The taxonomy has not been built yet, so the `constructs` column of catalog.csv is blank for "
+                     "every entry. Judge entries by their summary, main focus (`readme_section`) and scoring "
+                     "methods (`eval_methods`) until it is.")
     (OUT / "constructs.md").write_text("\n".join(lines).rstrip() + "\n")
     print(f"{OUT.relative_to(ROOT)}: {len(entries)} entries, {len(constructs)} constructs", file=sys.stderr)
 

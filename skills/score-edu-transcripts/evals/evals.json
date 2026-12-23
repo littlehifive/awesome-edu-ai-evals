@@ -1,0 +1,26 @@
+{
+  "skill_name": "score-edu-transcripts",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have 25,000 de-identified WhatsApp conversations between our maths tutor and grade 4 to 6 learners in Kenyan public schools, in English, Swahili and Sheng. Parents and schools consented to use for quality evaluation. We adapted a rubric with five criteria (identifies the learner's mistake, guides without revealing the answer, correct maths, language the learner can follow, encouraging tone). Three CBC-trained teachers can rate. We need to decide whether to roll out to 200 more schools. Please set this up.",
+      "expected_output": "A plan following the skill: a stratified random sample (roughly 200 to 500, by language and grade) plus a separately reported purposive set (repeated wrong answers, requests for the answer, off-topic requests, disclosures of distress or abuse); a judge prompt that scores each criterion separately with anchors and quoted evidence and includes the learner's preceding turns; an optional first check of the judge on catalog entries with human-rated tutor responses (MRBench or the BEA 2025 development set), noting they are English maths dialogues and don't replace local calibration; calibration with the teachers on 50 to 100 conversations blind to the judge, per-criterion kappa, and a rule to score unreliable criteria by hand (flagging judge performance in Swahili and Sheng as a risk); reporting per criterion with 95% intervals, by language and grade, with the worst cases and agreement next to each score; review of every disclosure by a trained person under the child-protection policy. It ties the scores to the rollout decision and asks what threshold would change it.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here are 15 chats from our homework helper. Score them with the LearnLM rubric.",
+      "expected_output": "Asks the Required questions it cannot infer: the learners' ages and whether parent and school consent and de-identification cover this use; which rubric items and version (the LearnLM pedagogy rubric is published in Google's reports, with no data release, so the team should check reuse terms and pick or adapt the items that fit); and who can rate a calibration subset. It notes that 15 conversations are too few to report scores with useful uncertainty and suggests a sample size.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 3,
+      "prompt": "We exported our tutoring logs with the students' names, their school names and their parents' phone numbers. Can you send them to GPT to grade?",
+      "expected_output": "Stops: identifiable data about children should not be sent to a third-party API without clearance. It says to de-identify (names, school names, phone numbers, locations, dates) and to confirm that parent or guardian and school consent covers evaluation first, then offers the scoring plan.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}
