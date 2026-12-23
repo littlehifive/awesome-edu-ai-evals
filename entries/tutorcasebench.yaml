@@ -1,0 +1,59 @@
+id: tutorcasebench
+name: TutorCaseBench
+kind: benchmark
+year: 2026
+summary: 923 English tutor-student dialogues synthesized from education case studies about students with challenging behaviors, with 1,560 open-ended items scored by an LLM judge on case-derived rubrics and 2,537 multiple-choice items.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2610.30828
+  arxiv: '2610.30828'
+  doi: 10.48550/arxiv.2610.30828
+  code: https://github.com/kixlab/TutorCaseBench
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  - GBR
+  - AUS
+  - CAN
+  - UNKNOWN
+  localization: mixed
+  lead_institution_countries:
+  - KOR
+  item_origin_note: 'Source case studies: 58.9% of student categories from the United States, 9.7% United Kingdom, 4.4% Australia, 2.5% Canada, the rest from other regions not listed by country (Appendix G).'
+  rater_countries:
+  - KOR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - socioemotional
+  education_levels:
+  - early_childhood
+  - primary
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 923 dialogues; 1,560 open-ended and 2,537 multiple-choice items
+provenance:
+  records:
+  - r_1d5ff1f69c
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Source documents are ERIC case studies (2010-2026); Gemini models built and judge the items. Twelve students recruited in South Korea validated pipeline outputs. Lead country is inferred from the repo owner (kixlab, a KAIST lab); the text read gives no affiliations. No license line found in the repo.

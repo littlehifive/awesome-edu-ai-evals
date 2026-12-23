@@ -1,0 +1,37 @@
+id: saf-short-answer-feedback
+name: SAF (Short Answer Feedback)
+kind: benchmark
+year: 2022
+summary: 4,519 learner answers to 22 English college communication-network questions and 8 German crowd-work training questions, each with a score, a label and written feedback, scored on grading accuracy, F1, RMSE and feedback-generation metrics.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2022.acl-long.587/
+  doi: 10.18653/v1/2022.acl-long.587
+  huggingface: [Short-Answer-Feedback/saf_communication_networks_english, Short-Answer-Feedback/saf_micro_job_german]
+  code: https://github.com/SebOchs/SAF
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English, German]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [DEU]
+  item_origin_note: English answers come from voluntary quizzes in a university communication networks course; German answers from pre-job training on the appJobber crowd-work platform. The paper states no country for either.
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science, other_subject]
+  education_levels: [higher_education, adult_vocational]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 4,519 answers to 30 questions
+provenance:
+  records: [r_4a83158385]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Paper says the data and code are under MIT (repo license MIT); the Hugging Face datasets are tagged CC BY 4.0, recorded here. The repo README points to a version 3.0 on Hugging Face. A German legal-domain SAF set in the same HF organization is not part of this paper.

@@ -1,0 +1,50 @@
+id: llm-teaching-diversity-codebooks
+name: Domain Codebooks for Diversity of LLM-generated Educational Content
+kind: eval_framework
+year: 2026
+summary: Codebooks for math task type, feedback revision type and feedback rhetorical strategy, applied by an LLM judge together with quality screens and lexical and embedding similarity, to measure how narrow LLM-generated math problems and essay feedback are compared with human-authored ones.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2611.14828
+  arxiv: '2611.14828'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: Human reference distributions are Illustrative Mathematics problems (via MathFish) and feedback by U.S. teachers on PERSUADE and ASAP-AES essays; the paper releases no items.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - writing
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3 codebooks; demonstrated on 1,477 human math problems and 3,021 teacher feedback comments
+provenance:
+  records:
+  - r_cc081ada64
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: An earlier version appeared at COLM 2026 as "Can LLMs Match Human Diversity in Educational Content Generation?"; this entry follows the arXiv version. Codebooks and judge prompts are printed in Appendix E. No release link for data or code was found. Manual labels agreed with the judge on 88% to 96% of 100-output samples.

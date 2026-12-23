@@ -1,0 +1,49 @@
+id: deeptutor-tutorbench
+name: TutorBench (DeepTutor)
+kind: benchmark
+year: 2026
+summary: 270 interactive tutoring tasks built from university textbooks and papers in five disciplines, each with a learner profile and knowledge gaps, run with an LLM student simulator and scored by an LLM judge on ten tutoring and practice-question metrics.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2604.26962
+  arxiv: '2604.26962'
+  doi: 10.48550/arxiv.2604.26962
+  code: https://github.com/HKUDS/DeepTutor
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - UNKNOWN
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - HKG
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - curriculum_textbook
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 270 tasks from 90 student profiles over 30 knowledge bases
+provenance:
+  records:
+  - r_4e0e967107
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper speaks of the full release, but no benchmark files were found in the HKUDS/DeepTutor repo tree or on Hugging Face. Item language is not stated. Humans (ten student annotators) compared system outputs on 45 sessions to check the judge. Not the Scale AI TutorBench.

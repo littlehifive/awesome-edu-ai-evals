@@ -1,0 +1,49 @@
+id: its-adaptivity-benchmark
+name: LLM-ITS Adaptivity Benchmarking
+kind: benchmark
+year: 2025
+summary: 75 middle-school equation-solving tutoring scenarios from the Lynnette tutoring system with parent-child chat, each varied by removing context, on which LLM instructional moves are scored for adaptivity (embedding randomization tests) and pedagogical soundness (a tutor-training classifier).
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2504.05570
+  arxiv: '2504.05570'
+  doi: 10.1007/978-3-031-98417-4_29
+  code: https://github.com/conradborchers/llm-instruction-benchmarking
+license: null
+open_data: closed
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  - parent_caregiver
+  eval_methods:
+  - automatic_metric
+  - trained_scorer
+  rated_responses: false
+  modality:
+  - text
+  size: 75 scenarios (450 context variants)
+provenance:
+  records:
+  - r_5e4bd62ee8
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repository holds code and prompts; the 75 scenarios come from earlier research data and are not in it. Sample described as American and encoded in English. Screening labelled it eval_framework; recorded as a benchmark because it has test items and scoring.

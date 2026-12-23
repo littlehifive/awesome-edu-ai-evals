@@ -1,0 +1,37 @@
+id: yksuniform
+name: YKS Uniform
+kind: benchmark
+year: 2025
+summary: "1,854 multiple-choice Turkish high-school exam-preparation questions with images, six for each of 309 TYT and AYT curriculum topics, taken from a publisher's e-books and scored by accuracy against the answer key."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2512.00042
+  arxiv: "2512.00042"
+  huggingface: [esrt/yksuniform]
+  website: https://yks-uniform.github.io/
+license: MIT
+open_data: open
+geography:
+  item_languages: [Turkish]
+  item_origin_countries: [TUR]
+  localization: native
+  lead_institution_countries: [TUR]
+  curricula: [Turkish high school curriculum, TYT, AYT]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: "1,854 questions across 309 topics"
+provenance:
+  records: [r_cfb9418e98]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The dataset card says the questions are the first six of each topic test in a publisher's publicly available e-books and that use is for academic benchmarking only, while tagging the dataset MIT. The card lists Turkish and English as languages; the exam questions are Turkish."

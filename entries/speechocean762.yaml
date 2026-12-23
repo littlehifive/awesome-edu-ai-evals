@@ -1,0 +1,38 @@
+id: speechocean762
+name: speechocean762
+kind: benchmark
+year: 2021
+summary: 5,000 English sentences read aloud by 250 Mandarin-speaking learners, half of them children, scored independently by five experts at sentence, word and phoneme level for pronunciation assessment.
+readme_section: voice
+links:
+  paper: https://arxiv.org/abs/2104.01378
+  arxiv: '2104.01378'
+  doi: 10.21437/interspeech.2021-1259
+  website: https://www.openslr.org/101/
+  huggingface: [mispeech/speechocean762]
+  code: https://github.com/jimbozhang/speechocean762
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [industry_lab]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [voice, text]
+  size: 5,000 utterances (2,500 train, 2,500 test) from 250 speakers
+provenance:
+  records: [r_7a3c73f7cd]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: No generative model was tested; the baseline is a Kaldi goodness-of-pronunciation regressor scored by MSE and correlation with expert scores. Speakers' mother tongue is Mandarin; their country and the raters' location are not stated. OpenSLR gives CC BY 4.0, while the Hugging Face card says Apache-2.0. Ages span children and adults, so no single level is given.

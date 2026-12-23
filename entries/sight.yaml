@@ -1,0 +1,38 @@
+id: sight
+name: SIGHT
+kind: benchmark
+year: 2023
+summary: 15,784 YouTube comments on 288 MIT OpenCourseWare math lectures with a nine-category feedback rubric, 280 of them labeled by two annotators, used to score LLM classification of student feedback by Cohen's kappa.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2023.bea-1.27/
+  arxiv: '2306.09343'
+  doi: 10.18653/v1/2023.bea-1.27
+  huggingface: [rose-e-wang/sight]
+  code: https://github.com/rosewang2008/sight
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [USA]
+  item_origin_note: Lectures are MIT courses (USA); the location of the YouTube commenters is unknown.
+origin:
+  builder_types: [academic]
+  item_provenance: [web_forum]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 15,784 comments (280 human-annotated), 288 lecture transcripts
+provenance:
+  records: [r_cddc2dbdbc]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper says the data follows MIT's Creative Commons license and must not be used commercially; the repo LICENSE is MIT and the HF card is tagged cc, so custom is recorded. Annotators were two co-authors. Labels on the full set are from ChatGPT.

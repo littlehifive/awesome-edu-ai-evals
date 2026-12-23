@@ -1,0 +1,56 @@
+id: me2
+name: ME2 (MATHEXPLAIN)
+kind: benchmark
+year: 2025
+summary: 1,000 Korean middle and high school geometry and graph problems, translated into English, where a model picks the visual additions (keypoints) a solution needs and writes an explanation that refers to them, scored by multiple choice, text-similarity metrics, and human and GPT-4o ratings.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2504.03197
+  arxiv: '2504.03197'
+  doi: 10.1609/aaai.v40i38.40544
+  huggingface:
+  - jungypark/ME2
+  code: https://github.com/jungyangpark/ME2
+  website: https://me2-benchmark.github.io
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - KOR
+  localization: translated
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - academic
+  - implementer
+  item_provenance:
+  - educator_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 1,000 problem-solution pairs (763 geometry, 237 graph)
+provenance:
+  records:
+  - r_f1e5955183
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The first arXiv version calls it MATHEXPLAIN with 997 instances; the released ME2 has 1,000. Problems come from Mathpresso's in-house education platform and were written by math experts in Korean. Item origin KOR is inferred from the Korean platform. No license stated.

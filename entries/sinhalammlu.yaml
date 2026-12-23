@@ -1,0 +1,38 @@
+id: sinhalammlu
+name: SinhalaMMLU
+kind: benchmark
+year: 2025
+summary: 7,044 Sinhala multiple-choice questions in 30 subjects from Sri Lankan national and provincial school exam papers (grades 6 to 13), scored by accuracy against the answer keys.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2025.emnlp-main.1673/
+  arxiv: '2509.03162'
+  doi: 10.18653/v1/2025.emnlp-main.1673
+  huggingface: [naist-nlp/SinhalaMMLU]
+  code: https://github.com/naist-nlp/SinhalaMMLU
+license: null
+open_data: gated
+geography:
+  item_languages: [Sinhala]
+  item_origin_countries: [LKA]
+  localization: native
+  lead_institution_countries: [JPN]
+  curricula: [Sri Lankan national curriculum, GCE O-Level, GCE A-Level]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 7,044 questions, 30 subjects, 6 domains
+provenance:
+  records: [r_e8a4f6a30b]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Read paper excerpts (arXiv), the GitHub README and the Hugging Face API record. The dataset is auto-gated on Hugging Face and its card says it is for academic and non-commercial research only; no license is named (the paper says one will be applied). Four annotators extracted questions from government exam PDFs and e-learning sites; 44 three-option geography questions got a fourth option from Claude 3.7 Sonnet. Math questions and items with images are excluded. No rater_countries: the paper does not say where annotators were based.'

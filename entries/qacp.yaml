@@ -1,0 +1,36 @@
+id: qacp
+name: QACP
+kind: benchmark
+year: 2024
+summary: Chinese single-turn questions from Python learners with instructor-written answers, explanations and code examples, on which LLMs are scored by teachers on correctness, expression, usefulness and fit to the learner, and on judging answer correctness, consistency and helpfulness.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2402.07913
+  arxiv: '2402.07913'
+  doi: 10.48550/arxiv.2402.07913
+  code: https://github.com/NTAIX/Chinese-Python-QA-Dataset
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [learner_written, real_user_queries, educator_written]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [educator_rating, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 534 questions in the released repository; the paper reports 10,960 annotated
+provenance:
+  records: [r_efa2379e0e]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The repository README says 534 questions, far fewer than the paper's 10,960. Questions came from offline and online collections of learners' questions, so learner_written and real_user_queries are approximations. Sixteen Python instructors wrote and checked answers. No license in the repository. Lead institution country and implementer type are read from the author emails (pku.edu.cn, bdqn.cn).

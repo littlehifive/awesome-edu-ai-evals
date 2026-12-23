@@ -1,0 +1,38 @@
+id: mathscape
+name: MathScape
+kind: benchmark
+year: 2024
+summary: 1,325 photographed primary-to-high-school math exam and homework questions, mainly in Chinese, with solutions and answers; multimodal models answer them and an LLM splits and scores each sub-answer.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2408.07543
+  arxiv: '2408.07543'
+  doi: 10.1145/3746027.3758240
+  huggingface: [lhpku20010120/MathScape]
+  code: https://github.com/PKU-Baichuan-MLSystemLab/MathScape
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Exams and homework; country not stated.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 1,325 questions
+provenance:
+  records: [r_455591b481]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The Hugging Face repository holds MathScape_data.zip (not opened) and has no card or license; the GitHub README links it. DOI is the published ACM version, facts from the arXiv text.

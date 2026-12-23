@@ -1,0 +1,33 @@
+id: malrulelib
+name: MalruleLib
+kind: benchmark
+year: 2026
+summary: Programmatically generated school math problems with step traces from 101 documented student misconceptions over 498 templates, where models infer the misconception from one worked mistake and predict the student's next wrong answer, scored by answer match.
+readme_section: tutoring
+links: {paper: 'https://aclanthology.org/2026.acl-long.690/', arxiv: '2601.03217', doi: 10.18653/v1/2026.acl-long.690, code: 'https://github.com/sonkar-lab/malrulelib'}
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+  curricula: [NCTM content strands]
+origin:
+  builder_types: [academic]
+  item_provenance: [programmatic, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 101 malrules, 498 templates; 12,706 misconception-prediction pairs and 4,991 problem instances sampled for evaluation
+provenance:
+  records: [r_8c14ba66db]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The repository ships data/raw_data.csv and data/experiment_pairs.csv. License is the 'MalruleLib Non-Commercial License', which bars commercial use and lists evaluating commercial or closed-source LLMs as commercial; open-weight evaluation and academic research are permitted. Malrules are drawn from 67 learning-science sources. The older luffycodes/malrulelib repository only redirects to sonkar-lab.

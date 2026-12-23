@@ -1,0 +1,49 @@
+id: kinematics-graph-grading-stress-test
+name: Kinematics Graph Grading Stress Test
+kind: eval_framework
+year: 2026
+summary: A reusable protocol that stress-tests a multimodal LLM grader with synthetic images of four kinematics graph exercises, distorted from reference graphs or morphed from other exercises' graphs, and inspects the criterion-level rubric points and explanations to find unsupported credit.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2611.22726
+  arxiv: '2611.22726'
+  code: https://github.com/zammelRocks/kinematics-graph-grading-StressTesting
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - PRT
+  - CHE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - programmatic
+  - researcher_written
+  venue: preprint
+facets:
+  subjects:
+  - science
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - image
+  - text
+  size: 4 exercises with rubrics and reference graphs; 6,000 images graded in the reverse direction
+provenance:
+  records:
+  - r_98088075fb
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Scope edge case. No independent human reference scores, so there is no accuracy measure; the authors inspect selected cases (annotator_rating inferred). The reverse-direction repository has the exercises, rubrics, reference graphs and code that regenerates the images; the paper says graded data is at a permanent location still to be decided. A second repository (zammelRocks/AnotherBrickInTheWall) covers the forward direction. No license file. Exercise authorship is based on earlier work by the authors' group, so researcher_written is an inference.

@@ -1,0 +1,37 @@
+id: r1-onevision-bench
+name: R1-Onevision-Bench
+kind: benchmark
+year: 2025
+summary: 942 newly collected multimodal questions in math, physics, chemistry, biology and logical deduction, graded from junior high school through university plus a social test, scored by a GPT-4o-mini judge that extracts and checks the answer.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2503.10615
+  arxiv: '2503.10615'
+  doi: 10.1109/iccv51701.2025.00229
+  huggingface: [Fancy-MLLM/R1-Onevision-Bench]
+  code: https://github.com/Fancy-MLLM/R1-Onevision
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science]
+  education_levels: [lower_secondary, upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 942 questions (783 multiple-choice, 159 free-form), 938 unique images
+provenance:
+  records: [r_7362e07f68]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'The paper calls the items real-world reasoning tests at middle school, high school and university level plus a social test (described elsewhere as including professional certification exams); it does not say which exams, textbooks or country they come from, so exam_questions is inferred. Languages from the released TSV: mostly English, 14 questions contain Chinese characters. Level counts in the TSV: 98 are social test items. intended_users is inferred. Counted in scope as a school exam item set.'

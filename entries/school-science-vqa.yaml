@@ -1,0 +1,52 @@
+id: school-science-vqa
+name: SchoolScienceVQA
+kind: benchmark
+year: 2025
+summary: Russian multiple-choice science, history and economics questions with images and context, built for the Russian school curriculum following ScienceQA, scored by exact match.
+readme_section: multilingual_regional
+adapted_from:
+- scienceqa
+links:
+  huggingface:
+  - MERA-evaluation/SchoolScienceVQA
+  website: https://huggingface.co/datasets/MERA-evaluation/SchoolScienceVQA
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Russian
+  item_origin_countries:
+  - RUS
+  localization: native
+  lead_institution_countries:
+  - RUS
+  curricula:
+  - Russian school curriculum
+origin:
+  builder_types:
+  - research_or_funder
+  item_provenance:
+  - researcher_written
+  venue: grey_literature
+facets:
+  subjects:
+  - science
+  - social_studies
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 4,227 test questions and 70 few-shot examples across 7 configurations
+provenance:
+  records:
+  - r_7d2e48b2f6
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: Source is the Hugging Face card (no paper found). Counts are summed from the card's split sizes; the history_all and history_ru configurations may overlap. Domain experts annotated the items; images were made for the dataset, some with neural networks. No grade level or license stated. The card names authors but no institution; RUS and builder_types follow the MERA benchmark organization and are not stated on the card. Human baseline exact match 0.48 (untrained) and 0.82 (experts).

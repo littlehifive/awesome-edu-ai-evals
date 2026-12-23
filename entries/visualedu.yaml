@@ -1,0 +1,49 @@
+id: visualedu
+name: VisualEDU
+kind: benchmark
+year: 2025
+summary: 200 math problems (six types, three difficulty levels) for which vision-language models must write Manim code that renders a step-by-step explanatory video, scored with step-execution, hallucination-resistance, feedback-effectiveness and aesthetic metrics.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2025.findings-emnlp.889/
+  doi: 10.18653/v1/2025.findings-emnlp.889
+  code: https://github.com/UchihaIchigo/VisualEDU
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: The paper says the data were collected directly by the authors and gives no source or country.
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 200 problems (function 34, plane geometry 34, analytic geometry 33, solid geometry 33, probability 33, calculus 33; 68 easy, 66 medium, 66 hard)
+provenance:
+  records:
+  - r_ff796128ec
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read the Findings of EMNLP 2025 paper and the GitHub README and file list (data.zip, code, saved libraries; the repo has no license file, so license is omitted, and data.zip was not opened). Output is a video, which the schema cannot list, so modality is text and image. The example problem in the paper is in English, but the paper does not state the item language, source or grade level; education level is unspecified because functions, calculus and solid geometry suggest but do not state a school stage. Scoring combines computed metrics (Step Execution Rate with retry penalties, Internal Hallucination Resistance, Logical Pass Rate, Feedback Effectiveness) with human annotator and VLM ratings of clarity and aesthetics. Whether the per-sample quality scores are in data.zip was not checked, so rated_responses is false. Nine VLMs are evaluated; Claude-3.7-Sonnet and GPT-4o score under 56% on hard tasks.

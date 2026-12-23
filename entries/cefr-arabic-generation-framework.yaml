@@ -1,0 +1,54 @@
+id: cefr-arabic-generation-framework
+name: CEFR-Controlled Arabic Generation Evaluation
+kind: benchmark
+year: 2026
+summary: Arabic essay topics at CEFR target levels, with level-matched vocabulary lists, on which LLM-generated essays are scored by a readability model and by similarity of linguistic features to learner-essay reference profiles.
+readme_section: teaching_materials
+adapted_from:
+- zaebuc
+links:
+  paper: https://arxiv.org/abs/2606.21981
+  arxiv: '2606.21981'
+  doi: 10.63317/48v7mxywgfja
+  code: https://github.com/noorrabih/CEFR-Controlled-Arabic-Generation-Data
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Arabic
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - ARE
+  item_origin_note: Topics come from ARWI (country not stated in the paper) and ZAEBUC (university students in the United Arab Emirates).
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - writing
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - trained_scorer
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 442 topic-level prompts (161 three-level, 272 five-level, 9 ZAEBUC-derived); 594 generated essays released
+provenance:
+  records:
+  - r_ced93d6f9d
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Only GPT-4o was tested. education_levels follows the ZAEBUC reference essays (first-year university students); the paper does not state a level for ARWI. Venue inferred from the LREC-style DOI prefix 10.63317. No license seen.

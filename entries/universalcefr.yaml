@@ -1,0 +1,92 @@
+id: universalcefr
+name: UniversalCEFR
+kind: benchmark
+year: 2025
+summary: 505,807 learner-written and reference texts in 13 languages with human CEFR level labels, compiled from 26 open corpora, on which models including prompted LLMs predict the level, scored by weighted F1.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2506.01419
+  arxiv: '2506.01419'
+  doi: 10.48448/d4f4-p385
+  huggingface:
+  - UniversalCEFR/cambridge_exams_en
+  - UniversalCEFR/elg_cefr_en
+  - UniversalCEFR/elg_cefr_de
+  - UniversalCEFR/elg_cefr_nl
+  - UniversalCEFR/cefr_sp_en
+  - UniversalCEFR/icle500_en
+  - UniversalCEFR/cefr_asag_en
+  - UniversalCEFR/merlin_cs
+  - UniversalCEFR/merlin_it
+  - UniversalCEFR/merlin_de
+  - UniversalCEFR/hablacultura_es
+  - UniversalCEFR/kwiqiz_es
+  - UniversalCEFR/kwiqiz_fr
+  - UniversalCEFR/caes_es
+  - UniversalCEFR/elle_et
+  - UniversalCEFR/peapl2_pt
+  - UniversalCEFR/cople2_pt
+  - UniversalCEFR/zaebuc_ar
+  - UniversalCEFR/readme_ar
+  - UniversalCEFR/readme_en
+  - UniversalCEFR/readme_fr
+  - UniversalCEFR/readme_hi
+  - UniversalCEFR/readme_ru
+  - UniversalCEFR/learn_welsh_cy
+  - UniversalCEFR/ComplexityMT
+  website: https://universalcefr.github.io/
+license: custom
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Spanish
+  - German
+  - Dutch
+  - Czech
+  - Italian
+  - French
+  - Estonian
+  - Portuguese
+  - Arabic
+  - Hindi
+  - Russian
+  - Welsh
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - GBR
+  curricula:
+  - CEFR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - reading_literacy
+  - writing
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 505,807 CEFR-labeled texts (test split 4,465)
+provenance:
+  records:
+  - r_a3bf20cadb
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Each component corpus keeps its own license (non-commercial research use); the paper says three (APA-LHA, DEplain, EFCAMDAT) need a short form. Peer-reviewed venue is inferred from the Underline conference-presentation DOI (10.48448); the proceedings record was not checked. Huggingface list is the organization's datasets as listed by the API. Country origins of the component corpora are not collected here.

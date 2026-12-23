@@ -1,0 +1,32 @@
+id: socraticmath
+name: SocraticMATH
+kind: benchmark
+year: 2024
+summary: 6,846 Chinese Socratic-style tutoring dialogues on primary school math problems drawn mainly from Chinese school exams, drafted by GPT-4 and revised by experts, on which tutor response generation is scored with BLEU, ROUGE, METEOR, BARTScore, and expert and GPT-4 ratings of reliability and Socratic strategy.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2407.17349', arxiv: '2407.17349', doi: 10.1145/3627673.3679881, code: 'https://github.com/ECNU-ICALK/SocraticMath'}
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, llm_generated, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, educator_rating, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 6,846 tutoring dialogues covering 513 knowledge points; 150 test samples in the human and GPT-4 evaluation
+provenance:
+  records: [r_59371257cb]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Questions are 'mainly derived from the real primary school exams in China'; GPT-4 pre-annotated dialogues for 8,935 questions and three experts 'good at teaching and math' revised them, deleting more than 23% (Section 3.1). Items language from Table 1 (CH). License from the repository README (dataset CC BY-NC 4.0, code MIT). The repository files are named SocratesMATH and include train, validation and test splits. Rater location is not stated; the human and GPT-4 ratings of model outputs are not released as far as the repository file list shows.

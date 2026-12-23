@@ -1,0 +1,39 @@
+id: solidgeo
+name: SolidGeo
+kind: benchmark
+year: 2025
+summary: 3,113 English and Chinese solid geometry problems with diagrams, from K-12 and competition sources (1,737 taken from earlier benchmarks and 1,376 newly collected), on which multimodal models' answers are scored by an LLM judge.
+readme_section: knowledge_exam
+adapted_from: [cmmath]
+links:
+  paper: https://arxiv.org/abs/2505.21177
+  arxiv: '2505.21177'
+  doi: 10.52202/085713-2128
+  huggingface: [SolidGeo/SolidGeo]
+  code: https://github.com/HarryYancy/SolidGeo
+  website: https://solidgeo.github.io/
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [exam_questions, curriculum_textbook, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 3,113 problems (969 multiple-choice, 2,144 open-ended)
+provenance:
+  records: [r_d160af1ef6]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: New problems come from the Zujuan K-12 question platform; the paper does not state the country of item origin. Existing-dataset problems come from MathVerse, MathVision, GeoEval, DynaMath, OlympiadBench and CMMaTH (Appendix A.4), so some are competition problems. Scoring uses the DeepSeek API with type-specific prompts. TAL (an education company) co-authors, hence implementer. License and size from the Hugging Face card.

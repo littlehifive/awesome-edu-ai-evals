@@ -1,0 +1,54 @@
+id: scratchmath
+name: ScratchMath
+kind: benchmark
+year: 2026
+summary: 1,720 handwritten math scratchwork images with wrong answers from Chinese primary and middle school students on an online platform, where a model explains and classifies the error into seven types.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2603.24961
+  arxiv: '2603.24961'
+  doi: 10.1007/978-3-032-29744-0_8
+  huggingface:
+  - songdj/ScratchMath
+  code: https://github.com/ai-for-edu/ScratchMath
+  website: https://bbsngg.github.io/ScratchMath/
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  - implementer
+  item_provenance:
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 1,720 samples (1,479 primary, 241 middle school)
+provenance:
+  records:
+  - r_3bd0d75a21
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Explanations are judged by an LLM (o3-mini, 88.6% agreement with humans per the repo README); classification is scored by accuracy. Labels were drafted by a multimodal LLM and then reviewed and verified by experts. Split sizes from the Hugging Face card.

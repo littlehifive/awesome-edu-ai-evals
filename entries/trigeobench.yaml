@@ -1,0 +1,35 @@
+id: trigeobench
+name: TriGeoBench
+kind: benchmark
+year: 2026
+summary: 7,000 geometry question-answer pairs with 12,235 figures and TikZ code from Chinese middle- and high-school math exams, scoring multimodal models on answer accuracy (LLM grader) and image-to-TikZ generation (compile rate, image similarity and human judgment).
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2610.27626
+  arxiv: '2610.27626'
+  huggingface: [Fighting-Bob/TriGeoBench]
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text, image]
+  size: 7,000 question-answer pairs, 12,235 figures
+provenance:
+  records: [r_743ae93733]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Counts from the abstract; evaluation from the experiments section (sampled evaluation set of 1,000 instances). The HF repository Fighting-Bob/TriGeoBench cites the paper and carries its authors in the citation; the paper text searched has no release link. An anonymized review copy (Anonymous723/TriGeoBench) also exists. The card says reuse terms of the source exam materials vary. Card tags list Chinese and English; problems are Chinese.

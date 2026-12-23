@@ -1,0 +1,32 @@
+id: deep-grader-programs
+name: Deep Grader program grading dataset
+kind: benchmark
+year: 2023
+summary: C++ and Python solutions to Codeforces programming problems labeled correct or incorrect by test cases, plus 200 submissions given 1-5 partial-credit marks by two experts, for scoring automatic program graders by accuracy, F1, correlation and mean squared error.
+readme_section: assessment_feedback
+links: {paper: 'https://doi.org/10.1109/dsaa60987.2023.10302571', doi: 10.1109/dsaa60987.2023.10302571, code: 'https://github.com/peter-nagy1/Deep-Grader', report: 'https://ontariotechu.scholaris.ca/bitstreams/aa93e9c7-ca75-4635-8a38-404959751aa0/download'}
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CAN]
+origin:
+  builder_types: [academic]
+  item_provenance: [web_forum]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: about 190,000 Python and 168,000 C++ submissions; 200 expert-graded submissions
+provenance:
+  records: [r_fa444d706b]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Details come from the first author's thesis (Ontario Tech repository; Sections 5.1 and 5.3.3); the DSAA paper itself is paywalled and was not read. Counts are the thesis's collection figures; the released pickle splits were not loaded, so they were not verified. The thesis says 200 random submissions from 10 problems were graded by two experts; it is unclear whether that is per language. The programs are competitive-programming submissions, not coursework (item_provenance web_forum is the closest code). No generative model was tested (CodeBERT and UniXcoder fine-tuned graders). The language of problem statements and comments isn't stated. License is the repository's.

@@ -1,0 +1,32 @@
+id: omniedubench
+name: OmniEduBench
+kind: benchmark
+year: 2025
+summary: 24,602 Chinese question-answer pairs, 18,121 subject-knowledge exam questions from primary school to professional level and 6,481 mostly LLM-generated scenario questions on teaching and learner development, scored by exact match and an LLM judge.
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/2510.26422', arxiv: '2510.26422', code: 'https://github.com/ECNU-RAIL/OmniEduBench-Toolkit', website: 'https://mind-lab-ecnu.github.io/OmniEduBench/'}
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, llm_generated]
+  venue: preprint
+facets:
+  subjects: [multi_subject, pedagogy, socioemotional]
+  education_levels: [primary, lower_secondary, upper_secondary, higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 24,602 questions (18,121 knowledge, 6,481 cultivation)
+provenance:
+  records: [r_143b2a9c70, r_1a9684d38b]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The repository''s data files (line counts checked 2026-12-23: 11,796 K-12, 6,340 higher education, 6,481 cultivation; 24,617 lines against 24,602 in the paper) are downloadable. Apache-2.0 is stated for the code only and the data may have separate terms. The exam questions come from public Chinese education sites and private school papers.'

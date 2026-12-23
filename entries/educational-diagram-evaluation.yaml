@@ -1,0 +1,32 @@
+id: educational-diagram-evaluation
+name: Educational Diagram Evaluation Dataset (Logacheva et al.)
+kind: benchmark
+year: 2026
+summary: 150 LLM-generated flowchart diagrams from 25 educational source texts, rated by computing education and linguistics experts on five-point scales for logical organization, connectivity and layout, against which automated LLM graders are compared by agreement.
+readme_section: teaching_materials
+links: {paper: 'https://arxiv.org/abs/2601.20476', arxiv: '2601.20476', code: 'https://github.com/evalog-a/diagram-evaluation'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [FIN]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher, learner]
+  eval_methods: [educator_rating, automatic_metric, rubric_llm_judge]
+  rated_responses: true
+  modality: [text, image]
+  size: 150 rated diagrams from 25 source texts
+provenance:
+  records: [r_be3bd25eaf]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Source texts, diagrams, expert ratings and automated scores are in evalog-a/diagram-evaluation; generator code is in evalog-a/llm-diagram-generator. The repo README gives CC BY 4.0 except diagrams from one CC BY-SA 3.0 text (ID 25). Two raters per diagram. Subject and level are read from the computing source texts and the higher-education framing.

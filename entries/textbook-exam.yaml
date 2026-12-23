@@ -1,0 +1,51 @@
+id: textbook-exam
+name: TEXTBOOK-EXAM
+kind: benchmark
+year: 2025
+summary: 150 chapters from college-level OpenStax textbooks in six subjects with their end-of-chapter review questions, used to score a question generator by how much its question-answer pairs raise an LLM-simulated learner's exam score.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2502.17383
+  arxiv: '2502.17383'
+  code: https://github.com/usc-isi-i2/quest
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - science
+  - social_studies
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - simulated_learner
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 150 chapters (25 per subject), 1,640 questions
+provenance:
+  records:
+  - r_a8159e1fdd
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Counts taken from data/data.jsonl in the repo: chemistry, economics, microbiology, psychology, sociology and US history, 25 chapters each (the paper speaks of five subjects in places). Textbooks come via github.com/philschatz/textbooks (OpenStax). No license file in the repo. The learner and evaluator are gpt-4o-mini; saliency is an LLM 1-5 rating. The repo also has a human_survey.md, not read; human ratings are not in the released files listed.'

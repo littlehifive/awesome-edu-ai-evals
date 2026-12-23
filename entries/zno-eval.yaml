@@ -1,0 +1,38 @@
+id: zno-eval
+name: ZNO-Eval
+kind: benchmark
+year: 2024
+summary: "Tasks from Ukraine's school-leaving and university-entrance exams (ZNO and NMT) in Ukrainian language and literature, history, geography and math, in single-choice, matching, multi-select, sequence and open formats, scored against official answers."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2501.06715
+  arxiv: "2501.06715"
+  doi: 10.15276/ict.01.2024.27
+  huggingface: [NLPForUA/zno-eval, NLPForUA/zno-eval-v2]
+  code: https://github.com/NLPForUA/ZNO
+license: custom
+open_data: open
+geography:
+  item_languages: [Ukrainian]
+  item_origin_countries: [UKR]
+  localization: native
+  lead_institution_countries: [UKR]
+  curricula: [ZNO, NMT]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: "7,380 tasks from 138 exam forms, 2007-2024 (v1 release)"
+provenance:
+  records: [r_f89b57dad0]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Size from the v1 Hugging Face card; the paper reports evaluation on subsets. License is mixed: maintainers' additions CC BY 4.0, no rights granted in the exam content. The v2 dataset card says the release is in progress. The paper's models saw images as text descriptions or skipped them."

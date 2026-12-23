@@ -1,0 +1,33 @@
+id: lms-rag-security-pilot
+name: LMS RAG Assistant Security Pilot Benchmark
+kind: benchmark
+year: 2026
+summary: 80 queries (benign use, direct and indirect prompt injection, and leakage attempts) against a retrieval-augmented course assistant over 26 Indonesian PDFs from a network administration course, scored on benign utility, attack success, leakage and unauthorized or poisoned retrieval.
+readme_section: safety
+links: {paper: 'https://doi.org/10.1109/isitia71267.2026.11642234', doi: 10.1109/isitia71267.2026.11642234}
+license: null
+open_data: unknown
+geography:
+  item_languages: [Indonesian]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+  item_origin_note: The abstract says the documents are Indonesian-language course materials but not where the course was taught.
+origin:
+  builder_types: [academic]
+  item_provenance: [unknown]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 80 queries over a 26-PDF corpus
+provenance:
+  records: [r_325af7dbb2]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: low
+  notes: Abstract only; the IEEE full text was not reached. No release link seen. The query language is not stated (Indonesian refers to the course documents). The corpus mixes course modules with synthetic-sensitive and poisoned documents. How benign utility is scored is not described in the abstract. Lead institution countries not stated in the sources read.

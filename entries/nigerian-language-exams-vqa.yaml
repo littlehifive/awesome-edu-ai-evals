@@ -1,0 +1,36 @@
+id: nigerian-language-exams-vqa
+name: Nigerian Language Exams VQA
+kind: benchmark
+year: 2025
+summary: 837 cropped images of multiple-choice questions from Nigeria's WAEC and NECO secondary school exams (2008-2024) in Yoruba, Igbo, Hausa and English, scored by accuracy against the answer key, with a student baseline.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2025.africanlp-1.22/
+  doi: 10.18653/v1/2025.africanlp-1.22
+  huggingface: [LyngualLabs/Nigerian-Language-Exams-VQA]
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Yoruba, Igbo, Hausa, English]
+  item_origin_countries: [NGA]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+  curricula: [WAEC, NECO]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [image, text]
+  size: 837 questions (378 Yoruba, 269 English, 114 Igbo, 76 Hausa)
+provenance:
+  records: [r_658331e0b0]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: All authors list LyngualLabs; the paper gives no location for it, so lead_institution_countries is UNKNOWN and builder_types is a judgment. The paper describes the questions as from language subjects; reading_literacy is inferred from that. Answers come from official keys or, where missing, language and subject experts.

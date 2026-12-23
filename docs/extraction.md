@@ -37,7 +37,13 @@ its GitHub repo, a blog post or report about it.
    paper about a system or method that also releases a test set others can reuse makes an entry for
    that test set; if it releases only training data or the system, it is `model_or_method`. Attacks
    and robustness tests on educational AI (adversarial essays against an AI grader, jailbreaks of a
-   tutor) count when they release the attack items or a reusable protocol.
+   tutor) count when they release the attack items or a reusable protocol; so do bias and fairness
+   audits that release their prompt sets (paired student profiles, name swaps). A suite that bundles
+   existing datasets under one protocol or leaderboard is its own entry, with the parts listed in
+   `adapted_from`; the parts keep their own entries. A competition dataset released only to
+   participants or under competition-use terms is `open_data: gated`. A set where only a
+   part is in scope (teacher-exam items inside a civil-service bank) is an entry when that part is
+   separable and sizeable; describe the in-scope part in `summary` and `size`.
 
    Otherwise exclude it, with one of these reasons:
    - `study_no_release`: a one-off evaluation that releases no reusable set or rubric.
@@ -51,7 +57,9 @@ its GitHub repo, a blog post or report about it.
    - `pre_2019`: released before 2019 and not used to evaluate generative models.
    - `too_thin`: a dataset-only upload with no paper and fewer than 50 items, **counted from the
      card or files**; or a web page that only says an evaluation happened, with no items, criteria
-     or scoring described.
+     or scoring described. A rubric published without a paper (by a ministry, NGO or company) is not
+     too thin when its criteria and levels are spelled out: it is an `eval_framework` entry with a
+     grey-literature venue.
    - `not_found`: the sources can't be reached **and** the abstract is too thin to fill the entry.
      When arXiv versions differ, describe the latest. A gated Hugging Face dataset's public card and
      file list may be read (the files themselves need approval): set `open_data: gated`.
@@ -64,7 +72,8 @@ its GitHub repo, a blog post or report about it.
 
    A dataset mirror or a paper's companion repo or blog post is not a separate entry: add its links
    and record IDs to the main entry, and log it `merged`; if the original has no entry yet, exclude it
-   as `mirror`, naming the original. A translation or adaptation by a different team is its own
+   as `mirror`, naming the original. A reformatting or subset with no new items, labels or scoring is
+   a mirror, whoever made it; new items, labels, languages or scoring make it an adaptation. A translation or adaptation by a different team is its own
    entry, with `adapted_from`. When a page and a paper describe the same evaluation, the paper is the
    entry and the page goes in `links.report`.
 
@@ -74,9 +83,14 @@ its GitHub repo, a blog post or report about it.
 
    A one-off study that rates model outputs on a few named criteria is an `eval_framework` entry
    only when it defines them for reuse: each criterion has a definition or score levels, and the
-   paper presents the rubric as a contribution or prints it in full (a table or appendix). Criteria
+   paper presents the rubric as a contribution or prints it in full (a table or appendix), even if
+   the paper applies it only to its own system or method. A rubric borrowed from earlier work belongs
+   to that work: merge into its entry, or exclude as `study_no_release` naming the source if it has
+   none. Criteria
    that are only named ("rated for accuracy, clarity and relevance on a 1-5 scale") make it
-   `study_no_release`; flag it when the line is close.
+   `study_no_release`; flag it when the line is close. When only the abstract can be read, keep a
+   framework the abstract presents as the paper's main contribution (`confidence: low`, flagged), and
+   exclude one that is incidental to a study.
 
    Be careful with datasets in languages other than English and from low- and middle-income
    countries: a public question, dialogue or student-work dataset with a test split, or one the

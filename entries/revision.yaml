@@ -1,0 +1,51 @@
+id: revision
+name: reVISION
+kind: benchmark
+year: 2025
+summary: 39,346 image-based multiple-choice questions from Polish national exams (eighth-grade, middle school, high school and vocational exams), scored by vision-language models' choice of the correct letter.
+readme_section: knowledge_exam
+links:
+  paper: https://annals-csis.org/Volume_43/drp/pdf/2608.pdf
+  doi: 10.15439/2025F2608
+  huggingface:
+  - amu-cai/reVISION-dataset
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Polish
+  item_origin_countries:
+  - POL
+  localization: native
+  lead_institution_countries:
+  - POL
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  - other_subject
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  - adult_vocational
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 39,346 questions
+provenance:
+  records:
+  - r_6647ba78cc
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Most items (38,509) are from vocational (professional) qualification exams in arts, mechanical/mining and agriculture/forestry; the eighth-grade, middle school and high school exams contribute the rest (dataset card table). The paper says the data will be on Hugging Face; amu-cai/reVISION-dataset links the paper and was checked via the API (ungated). No license on the card. Intended user is inferred; the paper frames it as a model benchmark.

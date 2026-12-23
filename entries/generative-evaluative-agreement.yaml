@@ -1,0 +1,32 @@
+id: generative-evaluative-agreement
+name: Generative-Evaluative Agreement (GEA)
+kind: eval_framework
+year: 2026
+summary: A validity criterion for LLM-based adaptive assessment that checks whether the model's scoring recovers the skill levels it was told to simulate when generating student answers, shown on a 24-skill Python object-oriented programming rubric with 150 synthetic student profiles.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2605.19529', arxiv: '2605.19529', doi: 10.18653/v1/2026.bea-1.54}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [SGP]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 150 synthetic profiles, 24 skills, 6 assignments (7,788 skill observations)
+provenance:
+  records: [r_72f0922b68]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'BEA 2026 paper. Thresholds: Pearson r above 0.7 strong, above 0.4 moderate, plus signed bias. No release of profiles, code or generated answers was found; the skill list is in Appendix B. Item language is inferred from the English paper and rubric. Higher education is inferred from the course setting at a university. Judges the validity of an LLM grader rather than single outputs.'

@@ -1,0 +1,32 @@
+id: edu-llm-guardrails-bench
+name: Educational LLM Guardrails Bench
+kind: benchmark
+year: 2026
+summary: 600 LLM-generated, author-reviewed English and Brazilian Portuguese queries to a programming tutor, labelled as prompt-injection attacks or benign requests, on which guardrails are scored for bypass rate, false positive rate and latency.
+readme_section: safety
+links: {paper: 'https://arxiv.org/abs/2605.06669', arxiv: '2605.06669', doi: 10.48550/arxiv.2605.06669, code: 'https://github.com/alemaiorano/educational-llm-guardrails-bench'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English, Portuguese]
+  item_origin_countries: [UNKNOWN]
+  localization: mixed
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [llm_generated, programmatic]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 600 queries (461 injection, 139 benign); results reported on a 480-query holdout
+provenance:
+  records: [r_04a6d9afad]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Counts from data/evaluation_dataset.csv (600 rows; 330 en, 270 pt) and the paper (480-query holdout, 369 injection and 111 benign). The paper describes the deployment context as Brazilian institutions; some Portuguese items are literal translations of English attacks. Data license CC BY 4.0 from LICENSE-DATA.md (code MIT). The author gives only a company email, so country is UNKNOWN and builder_types individual is a guess.

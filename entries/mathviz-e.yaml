@@ -1,0 +1,34 @@
+id: mathviz-e
+name: MathViz-E datasets
+kind: benchmark
+year: 2024
+summary: 312 teacher-style graphing requests and Common Core problems (single-step, textbook-style and multi-turn) with target graph expressions; a system turns each into Desmos expressions that are checked against the ground truth.
+readme_section: teaching_materials
+links: {paper: 'https://arxiv.org/abs/2407.17544', arxiv: '2407.17544', code: 'https://github.com/EmergenceAI/MathViz-E'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Written for US Common Core learning objectives.
+  localization: native
+  lead_institution_countries: [USA]
+  curricula: [Common Core State Standards]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [researcher_written, curriculum_textbook, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 312 queries (70 utterance-focused, 147 textbook-focused, 95 multi-turn)
+provenance:
+  records: [r_b75f4987cc]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Voice use is the target, but the items are text transcriptions of spoken commands (generated with GPT-4 and hand-checked), so modality is text. The repository has test/single_turn and test/multi_turn CSVs. The reported results were validated by hand although an auto-evaluator is released. License MIT from the repository.

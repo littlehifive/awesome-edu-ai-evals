@@ -1,0 +1,33 @@
+id: debugta-student-simulator-evaluation
+name: DebugTA student simulator-teacher evaluation
+kind: eval_framework
+year: 2025
+summary: A protocol that judges LLM debugging suggestions for student programs by letting an LLM student simulator revise the code for up to three rounds and measuring acceptance rate and answer copying, run on real submissions from CodeApex, ACMOJ and Codeforces.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2510.11076', arxiv: '2510.11076'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Submissions come from three existing sources; the paper gives no country.
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner, teacher]
+  eval_methods: [simulated_learner, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: Simulator protocol with AC rate, AC@all and plagiarism rate; 109, 100 and 87 questions in the study
+provenance:
+  records: [r_3691b70b5e]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper is mainly about the DebugTA agent; the protocol is listed as a contribution and checked against two human annotators. The anonymous code link (anonymous.4open.science/r/DebugTA) answered HTTP 403, so no release was confirmed.

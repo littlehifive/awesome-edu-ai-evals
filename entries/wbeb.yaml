@@ -1,0 +1,64 @@
+id: wbeb
+name: Well-balanced Educational Benchmark (WBEB)
+kind: benchmark
+year: 2025
+summary: A suite of existing and derived datasets (Chinese junior high exam questions and Korean teacher certification items translated to English, knowledge-tracing logs, essay scoring and classroom-transcript decision questions) that tests models across five educational dimensions.
+readme_section: knowledge_exam
+adapted_from:
+- cjeval
+- asap-2
+links:
+  paper: https://arxiv.org/abs/2505.18467
+  arxiv: '2505.18467'
+  doi: 10.1145/3746252.3761133
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  - KOR
+  - USA
+  - AUS
+  - UNKNOWN
+  localization: translated
+  lead_institution_countries:
+  - USA
+  - KOR
+origin:
+  builder_types:
+  - implementer
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - exam_questions
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  - pedagogy
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 805 subject-knowledge and 292 pedagogy multiple-choice items, 3,462 essays, five sets of 471 teacher decision items, and three knowledge-tracing sets (3,146 to 5,000 sequences)
+provenance:
+  records:
+  - r_b472562490
+  - r_4d047a14df
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'No release of the suite was found. The paper says the KICE pedagogy items are not released (copyright) and the NCTE-derived sets are private. The knowledge-tracing part is outside the catalog''s scope by itself. Sources: CJ-Eval, KICE exams 2001-2013, DBE-KT22, XES3G5M, CSEDM 2019, Learning Agency Lab AES 2.0, NCTE transcripts. localization is ''translated'' for the translated exam parts; the English-native parts are reused as they are. Enuma''s headquarters country (USA) is assumed; the paper gives no location.'

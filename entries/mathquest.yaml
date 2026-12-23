@@ -1,0 +1,34 @@
+id: mathquest
+name: MathQuest
+kind: benchmark
+year: 2024
+summary: Math problems with worked solutions from the Indian NCERT grade 11 and 12 textbooks (223 in the paper, 655 rows in the released file); language models solve them and are scored by exact-match answer accuracy.
+readme_section: knowledge_exam
+links: {paper: 'https://arxiv.org/abs/2404.13099', arxiv: '2404.13099', code: 'https://github.com/midas-research/mathify'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [IND]
+  item_origin_note: NCERT textbooks.
+  localization: native
+  lead_institution_countries: [IND]
+  curricula: [NCERT]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 223 problems (paper); 655 entries in data/MathQuest.json
+provenance:
+  records: [r_e75102988e]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper (Mathify) reports 223 samples over 14 domains, the released data/MathQuest.json has 655 entries; the difference is unexplained. Reported accuracy is on samples of 100. The other JSON files in data/ are the programmatically augmented Math-401 training data. No license file.

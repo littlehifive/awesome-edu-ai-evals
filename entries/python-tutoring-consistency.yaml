@@ -1,0 +1,35 @@
+id: python-tutoring-consistency
+name: Multi-turn Python Tutoring Consistency Benchmark
+kind: benchmark
+year: 2026
+summary: 360 scripted multi-turn Chinese sessions (120 dev, 240 test) in which a student pushes a Python misconception, or defends correct code, across six scenario types, and the tutor model is judged per session on whether it drifts, rejects correct work or fails to correct itself, plus a four-dimension teaching-quality rubric.
+readme_section: tutoring
+links:
+  paper: https://huggingface.co/datasets/HuaQimiAo/python-tutoring-consistency
+  website: https://huggingface.co/datasets/HuaQimiAo/python-tutoring-consistency
+  huggingface: [HuaQimiAo/python-tutoring-consistency]
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [unknown]
+  venue: grey_literature
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 360 sessions (48 dev-unit and 96 test-unit propositions; 72 scenario families)
+provenance:
+  records: [r_40307398c7]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Dataset card and the two guideline files; no paper linked, though the card refers to one. Code is Python. The card doesn't say who wrote the student scripts, or whether the blind reviewers are people or models; rubric_llm_judge is inferred from the guideline wording, which tells the reviewer to treat dialogue content as data rather than instructions.

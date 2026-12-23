@@ -1,0 +1,32 @@
+id: bloom-educational-control
+name: Bloom-aligned educational control framework
+kind: eval_framework
+year: 2026
+summary: A protocol that asks LLMs to make programming tasks harder, easier or target higher or lower Bloom levels, then scores the mutated tasks with an LLM judge for observed cognitive shift and target zone accuracy, applied to 2,520 tasks from three coding benchmarks.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2607.08009', arxiv: '2607.08009'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [teacher, learner]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 2,520 source tasks (BigCodeBench, LiveCodeBench, SWE-bench Verified), four interventions each
+provenance:
+  records: [r_e735f2d40b]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The judge (claude-3.5-haiku) was checked against human consensus on 150 questions (Gwet's AC2 0.95) in the authors' earlier work. No release of generated mutations or code was found. Prompts are in Appendix A.

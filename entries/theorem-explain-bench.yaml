@@ -1,0 +1,56 @@
+id: theorem-explain-bench
+name: TheoremExplainBench
+kind: benchmark
+year: 2025
+summary: 240 STEM theorems with short descriptions drawn from OpenStax and LibreTexts, for which a model produces a long narrated animation explaining the theorem, scored by five automatic and LLM-judged metrics.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2502.19400
+  arxiv: '2502.19400'
+  doi: 10.18653/v1/2025.acl-long.332
+  huggingface:
+  - TIGER-Lab/TheoremExplainBench
+  code: https://github.com/TIGER-AI-Lab/TheoremExplainAgent
+  website: https://tiger-ai-lab.github.io/TheoremExplainAgent/
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - CAN
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  - computer_science
+  education_levels:
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 240 theorems (80 easy, 80 medium, 80 hard)
+provenance:
+  records:
+  - r_8d69b6bc2c
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Easy items are high-school level, medium undergraduate and hard graduate. Scope edge: the model''s output is an explanation video (generated teaching material), not video-lecture understanding. The metrics were compared with 12 STEM student raters on 40 videos; those ratings are not stated as released. Affiliations: University of Waterloo, Vector Institute and Votee AI.'

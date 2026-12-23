@@ -1,0 +1,59 @@
+id: scratch-gender-stereotype-smells
+name: Scratch Tutorial Gender Stereotype Framework and Dataset
+kind: benchmark
+year: 2025
+summary: 73 Scratch programming tutorials from two educational platforms plus 16 LLM-generated ones, rated on a gender bias framework (characters, content, instructions, programming concepts, on 5-point scales, plus an overall verdict) by human raters, against which LLM detection and generation of stereotypes are compared.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2510.11064
+  arxiv: '2510.11064'
+  doi: 10.1145/3769994.3770019
+  website: https://doi.org/10.5281/zenodo.17207521
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Tutorials come from the official Scratch site and the Raspberry Pi Foundation project site; the paper does not state a country of origin.
+  rater_countries:
+  - DEU
+  - GBR
+  - CAN
+  localization: native
+  lead_institution_countries:
+  - DEU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - educator_rating
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  - image
+  size: 73 existing tutorials and 16 LLM-generated tutorial descriptions
+provenance:
+  records:
+  - r_5874fecea8
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The Zenodo replication package contains the projects, human ratings for the existing and generated tutorials, LLM ratings and scripts. The Zenodo record is CC BY 4.0; the description puts the Scratch projects themselves under CC BY-SA 2.0. Raters of the existing tutorials were computing education researchers and students in Germany; raters of the generated ones were six people from Germany, the UK and Canada described as educators. Item language is inferred from the English project material. Levels follow the paper's K-12 framing. The paper presents the framework as its contribution; it is logged as a benchmark because rated items are released and LLMs are scored against them.

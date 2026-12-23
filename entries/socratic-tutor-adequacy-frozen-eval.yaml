@@ -1,0 +1,35 @@
+id: socratic-tutor-adequacy-frozen-eval
+name: Socratic Tutor Adequacy Judge frozen evaluation set
+kind: benchmark
+year: 2026
+summary: 298 English math tutor messages (288 derived from MRBench) with a problem and conversation, each labeled with one of five adequacy verdicts, including two kinds of answer leakage, to test judges that detect when a tutor gives away the answer.
+readme_section: tutoring
+adapted_from: [mrbench]
+links:
+  huggingface: [atakle/socratic-tutor-data]
+  website: https://huggingface.co/datasets/atakle/socratic-tutor-data
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 298 frozen evaluation items (plus training files)
+provenance:
+  records: [r_8823d72bad]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: 'From the dataset card, frozen_eval.jsonl and the card of the companion judge model, which reports 5-way accuracy, safety-binary accuracy, leak recall and leak F1. Only frozen_eval.jsonl is a test set; the other files are training data. The card says labels were relabeled by LLM juries with human review, without saying how much of the frozen set a person checked, so rated_responses is false. License: research use for the author''s content; MRBench/MathDial-derived rows keep the source licenses. Education levels are taken from the MRBench source.'

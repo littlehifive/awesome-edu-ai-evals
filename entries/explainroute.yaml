@@ -1,0 +1,33 @@
+id: explainroute
+name: ExplainRoute
+kind: eval_framework
+year: 2026
+summary: An audit protocol for programming tutors that must not give answers, testing a machine-checkable response contract and a five-dimension 1-5 LLM and teaching-assistant rubric on 443 held-out SelfCode pairs of Java line explanations.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2609.03470', arxiv: '2609.03470'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: SelfCode corpus; the paper doesn't state where its learners were.
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 443 held-out explanation records; 5 rubric dimensions
+provenance:
+  records: [r_9a76cd0797]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper mentions a release bundle (protocol, scripts, metrics) but no link was found. SelfCode (github.com/jeevanchaps/SelfCode) is referenced, not redistributed. Three teaching assistants rated 40 records; composite weighted kappa 0.32. Education level is inferred from an introductory Java course; lead countries from the Beihang University and Chinese funding statements.

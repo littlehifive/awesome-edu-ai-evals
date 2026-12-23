@@ -1,0 +1,33 @@
+id: mathtrace
+name: MathTrace (PRECDU)
+kind: benchmark
+year: 2026
+summary: 1,419 real Chinese K-12 students' handwritten math mistakes with problem figures and 37 error categories; models write a diagnosis addressed to the student, graded by two LLM judges on the 18-criterion PRECDU rubric (0-4).
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2612.28730', arxiv: '2612.28730', doi: 10.48550/arxiv.2612.28730, website: 'https://ai-for-edu.github.io/LAM-MathDiag/', code: 'https://github.com/ai-for-edu/LAM-MathDiag'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Real student submissions; country and collection platform not stated.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [implementer]
+  item_provenance: [student_work, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 1,419 student submissions
+provenance:
+  records: [r_b8f66ee361]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The report says MathTrace is released, but no download link was found in the paper, the GitHub repository or the project page text (zhengyiyang2023/MathTrace on Hugging Face was not linked and not treated as this dataset). Reference annotations were model-assisted and human-checked. A 1,230-item human audit of the judges used other public benchmarks. Squirrel Ai Learning; country from headquarters. The paper also evaluates on five existing benchmarks.

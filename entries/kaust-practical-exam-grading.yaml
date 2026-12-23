@@ -1,0 +1,50 @@
+id: kaust-practical-exam-grading
+name: KAUST Academy Practical AI Exam Grading Datasets
+kind: benchmark
+year: 2026
+summary: Code notebooks from 1,608 students on two university-level practical exams (computer vision and introductory AI), each graded independently by two teaching assistants with rubrics and reference solutions; LLM graders are scored by mean absolute error against the grader average, compared with inter-grader error.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2609.29333
+  arxiv: '2609.29333'
+  doi: 10.48550/arxiv.2609.29333
+  huggingface:
+  - KAUSTAcademy/AutoGrader_Computer_Vision
+  - KAUSTAcademy/AutoGrader_Introduction_to_AI
+  code: https://github.com/KAUST-Academy/where-llm-graders-succeed-and-break
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - SAU
+  localization: native
+  lead_institution_countries:
+  - SAU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1,608 students (570 computer vision, 1,038 introduction to AI), dual-graded
+provenance:
+  records:
+  - r_1e81b8b3a4
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The exams are from KAUST Academy; Saudi Arabia is taken from the organization, as the paper does not state the students' country. The first Hugging Face ID was checked to exist; the second is named by the repository's download script.

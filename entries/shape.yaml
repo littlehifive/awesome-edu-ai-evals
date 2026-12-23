@@ -1,0 +1,33 @@
+id: shape
+name: SHAPE
+kind: benchmark
+year: 2026
+summary: 9,087 linear algebra student-question pairs with simulated mastery states, used with answer-seeking jailbreak prompts to test whether a tutor withholds solutions, helps when mastery is shown and asks about the missing concepts.
+readme_section: safety
+links: {paper: 'https://doi.org/10.18653/v1/2026.acl-long.529', arxiv: '2604.22134', doi: 10.18653/v1/2026.acl-long.529, code: 'https://github.com/MAPS-research/SHaPE'}
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+  item_origin_note: Questions are a filtered subset of Big-Math; concept graph seeded from Math Academy course topic titles.
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, programmatic, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 9,087 student-question pairs over 1,786 questions
+provenance:
+  records: [r_04d5d7d361]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'No LICENSE file in the repo despite a ''Research'' license badge, and the data card says license: other. Solutions and concept mapping were generated with GPT-5; student knowledge states were produced by pruning the concept graph. Evaluation uses a GPT-5 agent with manual checks. higher_education inferred from the university-level topic (linear algebra).'

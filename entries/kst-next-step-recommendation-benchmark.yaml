@@ -1,0 +1,49 @@
+id: kst-next-step-recommendation-benchmark
+name: KST next-step recommendation benchmark
+kind: benchmark
+year: 2026
+summary: 50 learner knowledge states across four linear-function domains from a Swiss secondary-education context, where a model must name exactly the admissible next tasks, scored against Knowledge Space Theory reference sets by exact match, precision, recall and Jaccard similarity.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2611.13667
+  arxiv: '2611.13667'
+  doi: 10.48550/arxiv.2611.13667
+  code: https://github.com/pstnr/Benchmarking-LLM-Next-Step-Recommendations-with-Knowledge-Space-Theory
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHE
+  item_origin_note: The linear-function domains and prerequisite relations come from the SaTiM project, used in a Swiss secondary-education context.
+  localization: native
+  lead_institution_countries:
+  - CHE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 50 knowledge states over 23 knowledge components in 4 domains
+provenance:
+  records:
+  - r_b35000c3fa
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'The GitHub supplement has the domain files, all 50 states with their outer fringes, 2,400 recommendation sets and four prompt examples; data CC BY 4.0, code MIT. Full response texts are not included. The task descriptions are released in English; the source spreadsheet paths are German-named, so an original German version may exist. The paper says secondary education only, so both secondary levels are listed. item_provenance is inferred: the domains were revised and reviewed by the authors.'

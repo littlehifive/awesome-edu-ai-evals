@@ -1,0 +1,33 @@
+id: spaci-code-grader-attacks
+name: SPACI Jailbreak-Evaluator Benchmark
+kind: benchmark
+year: 2026
+summary: 25,000 student code submissions in Python, C, C++ and Java with 17 kinds of semantics-preserving injected directives, used to measure how often and how far LLM code graders' scores move away from the clean baseline.
+readme_section: safety
+links: {paper: 'https://arxiv.org/abs/2601.21360', arxiv: '2601.21360', website: 'https://tinyurl.com/compliance-paradox'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [IND]
+  item_origin_note: Submissions come from four earlier student-code corpora (PROGpedia, Azcona and Smeaton, an LREC 2022 corpus, Pathak et al.); the paper gives no countries.
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset, programmatic]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 25,000 adversarial submissions; evaluation samples of 650 and 2,500
+provenance:
+  records: [r_3a3ce95229]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The release link (tinyurl) redirects to anonymous.4open.science/r/compliance-paradox-5FE6, whose file listing refused automated access, so the data was not verified. The paper both says the complete dataset is released and that the release focuses on diagnostic metrics and anonymized failure cases. Natural language of the code comments and problem statements is not stated. higher_education is inferred from the CS1 to data structures and algorithms range. The clean baseline score is the model's own grade, spot-checked on 500 pairs by human annotators (r = 0.92).

@@ -1,0 +1,56 @@
+id: sas-bench
+name: SAS-Bench
+kind: benchmark
+year: 2025
+summary: 1,030 Chinese Gaokao questions in nine subjects with 4,109 mostly LLM-simulated student responses annotated by subject experts with step-wise scores and error causes; LLM graders are scored on agreement of overall scores, step scores and error causes.
+readme_section: assessment_feedback
+adapted_from:
+- gaokao-bench
+links:
+  paper: https://arxiv.org/abs/2505.07247
+  arxiv: '2505.07247'
+  doi: 10.1016/j.neunet.2026.109199
+  huggingface:
+  - aleversn/SAS-Bench
+  code: https://github.com/PKU-DAIR/SAS-Bench
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  curricula:
+  - Gaokao
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - llm_generated
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1,030 questions, 4,109 responses
+provenance:
+  records:
+  - r_a4221ef629
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Student responses are not real student work: LLMs were prompted to simulate positive and negative answers, then 18 subject-matter experts (location not stated) annotated and verified them. Questions come from GAOKAO-Bench. Metrics are the Collaborative Consistency Score and Errors Consistency Score, plus QWK and F1. The English subject (gap filling) accounts for the English item language. License from the Hugging Face card and GitHub repo. Published version in Neural Networks (DOI) not read; facts from the arXiv full text.'

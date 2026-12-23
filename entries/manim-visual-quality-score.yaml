@@ -1,0 +1,49 @@
+id: manim-visual-quality-score
+name: Manim Visual Quality Score (MVQS)
+kind: eval_framework
+year: 2026
+summary: A deterministic, rendering-free score of spatial layout quality (overlaps, layout and educational sub-scores) for LLM-generated Manim code of educational animations in math and physics.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2026.findings-emnlp.454.pdf
+  arxiv: '2607.18116'
+  website: https://jhedlp.github.io/projects/sga/
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - COL
+  - SAU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - unspecified
+  intended_users:
+  - unspecified
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 3 weighted sub-scores (spatial 0.5, layout 0.2, educational 0.3); demonstrated on the 117 MMMC-Code topics
+provenance:
+  records:
+  - r_64eaf19863
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Introduced alongside a layout-repair agent (SGA). The metric is defined in Section 3.4; full implementation details are said to be in the supplement, which was not read. The project page links no code. The paper notes MVQS is an engineering proxy for geometry, not for educational quality, and was not correlated item-by-item with human ratings. ACL Anthology link taken from the project page.

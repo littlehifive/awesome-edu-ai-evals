@@ -1,0 +1,35 @@
+id: slovak-school-exams-test
+name: Slovak School Exams Test
+kind: benchmark
+year: 2026
+summary: 2,004 Slovak language and literature questions, mostly four-option multiple choice, from Slovak school-leaving, entrance, grade 9 national and higher-education exams, scored against official answer keys.
+readme_section: multilingual_regional
+links:
+  huggingface: [slovak-nlp/slovak-school-exams-test, slovak-nlp/slovak-school-exams-test-preprocessed]
+  website: https://huggingface.co/datasets/slovak-nlp/slovak-school-exams-test
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Slovak]
+  item_origin_countries: [SVK]
+  localization: native
+  lead_institution_countries: [SVK]
+  curricula: [Maturita, Testovanie 9]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [exam_questions]
+  venue: grey_literature
+facets:
+  subjects: [reading_literacy]
+  education_levels: [lower_secondary, upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 2,004 questions (680 dev, 1,324 test; 342 open-ended)
+provenance:
+  records: [r_4950294b50, r_1dee653037]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: From the two dataset cards; no paper is linked. The -preprocessed repo is the same data with option labels removed. Created on Hugging Face 2026-04-14 (exam years 2009-2023). The publisher is the Slovak NLP Community organization; builder_types and the SVK lead country are inferred from that. The card suggests exact match or an LLM judge for the 342 open-ended questions.

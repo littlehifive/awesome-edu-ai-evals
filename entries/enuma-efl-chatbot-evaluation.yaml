@@ -1,0 +1,49 @@
+id: enuma-efl-chatbot-evaluation
+name: EFL Conversation Chatbot Evaluation Prompts (Enuma)
+kind: benchmark
+year: 2024
+summary: 19 test prompts for an English conversation practice chatbot for Korean elementary pupils, covering conversation initiation, exit commands, off-topic input, conversation flow, name recognition and toxic input, each scored on a 1-5 scale.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2409.04987
+  arxiv: '2409.04987'
+  doi: 10.13140/rg.2.2.13490.82883
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - KOR
+  item_origin_note: Written for a Korean elementary English chatbot in the AI Digital Textbook project.
+  localization: native
+  lead_institution_countries:
+  - USA
+  - KOR
+origin:
+  builder_types:
+  - implementer
+  - academic
+  item_provenance:
+  - researcher_written
+  venue: preprint
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - primary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 19 test prompts in 6 criterion groups
+provenance:
+  records:
+  - r_cbb2ee89b8
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Prompts and expected behaviors are printed in Appendix 2 of the arXiv PDF; no separate dataset release or license. The count of 19 is read from the appendix rows. The paper says GPT-4 was used to measure performance but does not give score-level anchors for the Phase 4 prompts. It also lists five GPT-4-scored metrics (Table 3) and relevance, coherence and adherence ratings (Phase 5). USA reflects the headquarters of Enuma, the first author's organization, which the paper does not state.

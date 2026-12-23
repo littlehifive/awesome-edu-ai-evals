@@ -1,0 +1,33 @@
+id: slef-reference-evaluation
+name: SLEF Reference Evaluation Dataset
+kind: benchmark
+year: 2026
+summary: 1,100 Italian tutoring sessions on fractions between synthetic middle-school learners with assigned hidden states and five tutor configurations, used to score how well knowledge, misconception, metacognition and transfer states can be recovered from the dialogue by a fixed LLM extractor.
+readme_section: tutoring
+links: {code: 'https://github.com/SLEF-Project/SLEF-Reference-Evaluation-Dataset', website: 'https://doi.org/10.5281/zenodo.23068043'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Italian]
+  item_origin_countries: [ITA]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+  item_origin_note: Fully synthetic sessions written for Italian middle-school mathematics.
+origin:
+  builder_types: [individual]
+  item_provenance: [llm_generated, researcher_written]
+  venue: grey_literature
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,100 sessions (44 learner profiles x 5 sessions x 5 tutor conditions)
+provenance:
+  records: [r_dc90e59039]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: 'From the repository README and file list; the accompanying paper is described as forthcoming. The release evaluates learner-state recoverability and says it does not establish tutor quality or learning gain. item_provenance is partly inferred: the profile design appears to be the author''s. No affiliation was found for the author (Marco Iannacone).'

@@ -4,8 +4,13 @@ kind: benchmark
 year: 2023
 summary: 151 multi-turn English dialogues written by CS instructors, teaching assistants and tutors, in which an instructor guides a novice to fix buggy Python programs through Socratic questions; LLM instructor turns are scored by precision and recall against the reference utterances and by BLEU, ROUGE-L and BERTScore.
 readme_section: tutoring
-links: {paper: 'https://arxiv.org/abs/2310.03210', arxiv: '2310.03210', doi: 10.1145/3626252.3630799, code: 'https://github.com/taisazero/socratic-debugging-benchmark'}
-license: null
+links:
+  paper: https://arxiv.org/abs/2310.03210
+  arxiv: '2310.03210'
+  doi: 10.1145/3626252.3630799
+  code: https://github.com/taisazero/socratic-debugging-benchmark
+  huggingface: [taisazero/socratic-debugging-benchmark, koutch/socratic_benchmark]
+license: MIT
 open_data: open
 geography:
   item_languages: [English]
@@ -25,8 +30,8 @@ facets:
   modality: [text]
   size: 151 dialogues, 3,495 utterances (38 problems, 57 bugs)
 provenance:
-  records: [r_bbbd02690d]
+  records: [r_bbbd02690d, r_71f852adb2, r_14386eed10, r_a1c09b9dba]
   extracted: '2026-12-23'
   read_full_text: true
   confidence: high
-  notes: Counts from Table 1 of the SIGCSE 2024 version (arXiv 2310.03210). An earlier, smaller version appeared at BEA 2023 (aclanthology.org/2023.bea-1.57). No repo license. Higher education is inferred from the CS1 (introductory programming) framing. Manual judging of model utterances was done by the authors.
+  notes: Counts from Table 1 of the SIGCSE 2024 version (arXiv 2310.03210). An earlier, smaller version appeared at BEA 2023 (aclanthology.org/2023.bea-1.57). MIT license is from the authors' Hugging Face card (taisazero); an earlier check found no license file in the GitHub repo. koutch/socratic_benchmark is a third-party re-upload. Higher education is inferred from the CS1 (introductory programming) framing. Manual judging of model utterances was done by the authors.

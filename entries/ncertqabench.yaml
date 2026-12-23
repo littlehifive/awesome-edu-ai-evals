@@ -1,0 +1,33 @@
+id: ncertqabench
+name: NCERTQABench
+kind: benchmark
+year: 2026
+summary: 222,880 English and Hindi question-answer pairs drawn from NCERT grade 6-12 textbooks across seven subjects, with a held-out set of 6,042 pairs on which answers are scored by ROUGE-L and exact match.
+readme_section: multilingual_regional
+links: {paper: 'https://doi.org/10.1145/3874842', doi: 10.1145/3874842, code: 'https://github.com/abhi7251/ncertqabench2026'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English, Hindi]
+  item_origin_countries: [IND]
+  localization: native
+  lead_institution_countries: [IND]
+  curricula: [NCERT]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 222,880 question-answer pairs (78.7% English, 21.3% Hindi); 6,042 held out for evaluation
+provenance:
+  records: [r_15b5c9a558]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: low
+  notes: Abstract only. The abstract says the dataset is released, but the repository found by name (checked 2026-12-23) holds training and evaluation code and a link to adapter weights, not the data, and has no license. How the pairs were built from the textbooks is not stated in what was read, so item_provenance is inferred. Country of the institution from Crossref.

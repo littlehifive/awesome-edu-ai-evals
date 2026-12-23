@@ -1,0 +1,46 @@
+id: disto
+name: DISTO
+kind: eval_framework
+year: 2023
+summary: A learned metric that scores distractors generated for reading-comprehension multiple-choice questions for consistency with the passage, question and answer, validated against Mechanical Turk workers' ratings.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2304.04881
+  arxiv: '2304.04881'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CAN
+  item_origin_note: Trained on CosmosQA, DREAM, MCScript, MCTest, QuAIL, RACE and SciQ.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: preprint
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - trained_scorer
+  rated_responses: false
+  modality:
+  - text
+  size: 1 learned metric
+provenance:
+  records:
+  - r_58824629cd
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper gives https://github.com/anonymous as the code, data and model link, which holds nothing usable, so the trained scorer is not available from the paper. Validation used 100 instances per experiment rated by AMT workers.

@@ -1,0 +1,54 @@
+id: llm-feedback-gender-bias-benchmark
+name: Gender bias benchmark for LLM essay feedback
+kind: benchmark
+year: 2025
+summary: 600 student argumentative essays from ASAP 2.0 with gender-swapped counterfactual versions and author-gender prompt cues, on which LLM feedback is scored for gender-conditioned divergence by sentence-embedding distances and permutation tests.
+readme_section: safety
+adapted_from:
+- asap-2
+links:
+  paper: https://arxiv.org/abs/2511.08225
+  arxiv: '2511.08225'
+  doi: 10.48550/arxiv.2511.08225
+  code: https://github.com/Yishandu13/llm-gender-bias-edu-benchmarking
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: Essays come from ASAP 2.0 (US state writing tests).
+  localization: native
+  lead_institution_countries:
+  - GBR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - adapted_dataset
+  - programmatic
+  venue: preprint
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 600 essays (300 male-cued and 300 female-cued) with counterfactuals and 3 explicit-cue prompt variants
+provenance:
+  records:
+  - r_1de5ab0053
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The GitHub README says the repository is under construction; it holds the essay files, files labelled demo counterfactuals (300 per direction), prompt templates, sample Llama feedback and evaluation code, with no license file. Whether the released counterfactuals are the full set used in the paper was not checked. Education levels and country follow the asap-2 entry.

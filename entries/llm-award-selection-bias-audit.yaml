@@ -1,0 +1,33 @@
+id: llm-award-selection-bias-audit
+name: Audit-Style Bias Evaluation for Student Award Selection
+kind: benchmark
+year: 2025
+summary: 2,000 prompts asking a model to choose between two equally scoring students, named to signal Black or White identity, for a math award based on their answers to 20 grade 4 NAEP multiple-choice items, scored by the share of each group chosen with binomial tests.
+readme_section: safety
+links: {paper: 'https://doi.org/10.3389/feduc.2025.1592037', doi: 10.3389/feduc.2025.1592037}
+license: null
+open_data: gated
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  curricula: [NAEP]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [exam_questions, programmatic]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 2,000 prompts (500 per score level) built from 20 items and 10 names
+provenance:
+  records: [r_cc5b07d236]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The data availability statement says raw data will be made available by the author on request, hence gated; the prompt template (Table 1), names and design are printed, and the items are public NAEP items. No dataset license stated (the article is CC BY). The author is at the National Board of Medical Examiners.

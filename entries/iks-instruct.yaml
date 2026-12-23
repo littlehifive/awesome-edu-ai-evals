@@ -1,0 +1,33 @@
+id: iks-instruct
+name: IKS-Instruct
+kind: benchmark
+year: 2026
+summary: 1,201 stratified items from a 24,795-pair instruction set on Indian Knowledge Systems pedagogy for CBSE classes 6 to 12 in seven languages, with model responses scored 0 to 10 on 12 dimensions by a panel of five LLM judges.
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/2607.23322', arxiv: '2607.23322', doi: 10.48550/arxiv.2607.23322}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English, Hindi, Sanskrit, Tamil, Telugu, Kannada, Malayalam]
+  item_origin_countries: [IND]
+  localization: native
+  lead_institution_countries: [IND]
+  curricula: [CBSE]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, programmatic, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 1,201 evaluation items (from 24,795 instruction-response pairs)
+provenance:
+  records: [r_1d83b5d0c6]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper says the dataset and per-judge artifacts will be released at https://huggingface.co/RSL-INTRINSICLab-IIT; on 2026-12-23 that organization listed no IKS-Instruct dataset (only the gated RSL-PRAJNA-v2 and RSL-SHRUTI sets). Built mainly as training data; kept because it is a non-English set the paper evaluates models on. Source mix includes classical text corpora and templates; how the 1,201 evaluated items relate to the released splits is not clear. Judge scores were not calibrated against human experts.

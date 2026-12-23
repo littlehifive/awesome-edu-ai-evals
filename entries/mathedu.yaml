@@ -1,0 +1,33 @@
+id: mathedu
+name: MathEDU
+kind: benchmark
+year: 2025
+summary: 4,048 handwritten-then-transcribed solutions by six university students to MathQA problems, with error steps, error types and written advice from three math-education experts; LLMs are scored on correctness, error-step location and feedback (ROUGE, BERTScore, LLM and expert ratings).
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2026.eacl-long.132/', arxiv: '2505.18056', doi: 10.18653/v1/2026.eacl-long.132, code: 'https://github.com/NYCU-NLP-Lab/MathEDU'}
+license: null
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Questions come from MathQA; the students are from university departments, country not stated. Teacher advice is given in Chinese and English.
+  localization: native
+  lead_institution_countries: [TWN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric, rubric_llm_judge, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 4,048 annotated student answers (3,050 correct, 998 incorrect)
+provenance:
+  records: [r_0113b5efa9]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: MathQA items are GRE/GMAT-style; the entry is in scope as scored student work (feedback and grading), not as a knowledge test. The paper notes GRE difficulty. Expert ratings of model feedback are not in the repository, so rated_responses is false. No dataset license stated (the CC BY 4.0 on the arXiv page covers the paper).

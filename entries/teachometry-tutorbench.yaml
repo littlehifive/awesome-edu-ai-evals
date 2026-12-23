@@ -1,0 +1,52 @@
+id: teachometry-tutorbench
+name: TutorBench (Teachometry)
+kind: benchmark
+year: 2026
+summary: 48 authored tutoring cases (24 English and 24 Simplified Chinese counterparts, five subjects) plus a 13-scenario Tutor Health suite, scored by deterministic checks and an optional LLM judge on rubrics for correctness, diagnosis, guidance, adaptation and actionability.
+readme_section: tutoring
+links:
+  code: https://github.com/shuangyan123/tutorbench
+  website: https://teachometry.com
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Mandarin Chinese
+  item_origin_countries:
+  - GLOBAL
+  localization: mixed
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - implementer
+  item_provenance:
+  - researcher_written
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  - computer_science
+  - science
+  - language_learning
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 48 canonical cases and a 13-scenario suite
+provenance:
+  records:
+  - r_fc7473afa1
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Read the README, license map and part of the dataset design doc. The canonical cases alone are under 50; with the Tutor Health scenarios the total passes it. A fifth subject, history or social studies, is also covered (3 of 24 cases). Cases are described as curated and synthetic; authorship is not stated. The maintainer says no independent expert labels exist. Levels follow the case metadata. Location of the developer is not stated. Not the Scale AI TutorBench.

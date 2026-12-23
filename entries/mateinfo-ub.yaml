@@ -1,0 +1,37 @@
+id: mateinfo-ub
+name: MateInfoUB
+kind: benchmark
+year: 2025
+summary: 100 multiple-choice questions, in Romanian with English translations and some with diagrams, from the University of Bucharest MateInfoUB computer science contest for 12th graders, which also serves as an admission exam, scored by answer accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2025.bea-1.3/
+  arxiv: '2507.03162'
+  doi: 10.18653/v1/2025.bea-1.3
+  huggingface: [EHollower/MateInfoUB]
+  website: https://mateinfo-ub.github.io/
+license: null
+open_data: gated
+geography:
+  item_languages: [Romanian, English]
+  item_origin_countries: [ROU]
+  localization: mixed
+  lead_institution_countries: [ROU]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: 100 multiple-choice questions
+provenance:
+  records: [r_199eefca0a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The Hugging Face API reports restricted access for the linked dataset (redirected to mihnea-vicentiu/MateInfoUB), hence gated; no license seen. English statements are Gemini 2.0 Flash translations checked by hand. The release also has programming problems that the paper does not evaluate.

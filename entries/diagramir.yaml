@@ -1,0 +1,55 @@
+id: diagramir
+name: DiagramIR
+kind: benchmark
+year: 2025
+summary: 398 teacher requests for geometric diagrams, taken from conversations with the Coteach math assistant, with model-generated TikZ code and human yes/no labels on a mathematical and spatial correctness rubric, used to score diagram generation and automatic diagram evaluators by agreement with the labels.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2511.08283
+  arxiv: '2511.08283'
+  code: https://github.com/EduNLP/DiagramIR
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Requests come from teachers using Coteach, built around the Illustrative Mathematics curriculum; the paper does not state where the users are.
+  localization: native
+  lead_institution_countries:
+  - USA
+  curricula:
+  - Illustrative Mathematics K-12 Math
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - real_user_queries
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  - image
+  size: 398 request-diagram pairs (12 for calibration, 386 test; 208 2D and 190 3D shapes)
+provenance:
+  records:
+  - r_a512dac7bb
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The repository (MIT) holds data/geometric_shapes_test_set.csv (398 rows) and per-rater label CSVs plus a consensus file. The rater files are named for what appear to be the authors, so ratings are recorded as annotator_rating; their location is not stated.

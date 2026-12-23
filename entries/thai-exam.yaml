@@ -1,0 +1,53 @@
+id: thai-exam
+name: ThaiExam
+kind: benchmark
+year: 2023
+summary: Multiple-choice questions from Thai examinations (grade-12 O-NET, TGAT, TPAT-1, A-Level and the Investment Consultant licensing test), in Thai, scored by accuracy against answer keys.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2312.13951
+  arxiv: '2312.13951'
+  doi: 10.48550/arxiv.2312.13951
+  huggingface:
+  - typhoon-ai/thai_exam
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Thai
+  item_origin_countries:
+  - THA
+  localization: native
+  lead_institution_countries:
+  - THA
+  curricula:
+  - O-NET
+  - TGAT
+  - TPAT-1
+  - A-Level
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 590 questions in v1.0 (ONET 167, IC 100, TGAT 70, TPAT-1 121, A-Level 132)
+provenance:
+  records:
+  - r_2dad34a0e4
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Sizes are from the dataset card (v1.0); the technical report gives 170, 95, 90, 116 and 175. Scope edge: the IC subset (95-100 questions) is a professional licensing exam for investment advisers, and TPAT-1 tests aptitude for medical school admission; the other subsets are school-leaving or university-entrance exams. Each exam''s train split is five few-shot examples.'

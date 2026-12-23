@@ -1,0 +1,33 @@
+id: okayama-japanese-essay
+name: Okayama University Japanese Essay Data
+kind: benchmark
+year: 2021
+summary: Japanese university students' handwritten and transcribed essays answering 12 prompts on four themes, each scored 1-5 on comprehensiveness, logical consistency, validity and grammar.
+readme_section: assessment_feedback
+links:
+  huggingface: [cl-okayama/jp-univ-essay]
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Japanese]
+  item_origin_countries: [JPN]
+  localization: native
+  lead_institution_countries: [JPN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [writing, social_studies, science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 3,705 records from 618 students (4 themes, 3 questions each)
+provenance:
+  records: [r_4ef1d9afd8]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: Counts from essay_texts.jsonl (read 2026-12-23); the file listing shows fewer image files than records. The card cites Takeuchi et al., IPSJ Journal 62(9), 2021, in Japanese, which was not read; year and venue follow that citation. Scoring by agreement with the human scores is inferred. Subjects inferred from the theme names (global, science, easia, criticize).

@@ -1,0 +1,33 @@
+id: credittrace-llm
+name: CreditTrace-LLM
+kind: benchmark
+year: 2026
+summary: 500 response families (an original undergraduate answer plus evidence-added, evidence-removed and paraphrased variants, on ten rubric-scored questions) for auditing whether LLM graders move credit to the right rubric point, with expert scores as a reference.
+readme_section: assessment_feedback
+links: {paper: 'https://www.mdpi.com/2073-431X/15/9/571', doi: 10.3390/computers15090571, code: 'https://github.com/anghelcata/CreditTrace-LLM'}
+license: null
+open_data: closed
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Student answers come from an earlier university assessment corpus (GradeAgentOps); the paper gives no course, institution or country.
+  localization: unknown
+  lead_institution_countries: [ROU]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, researcher_written, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [unspecified]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 500 response families (2,000 texts) over 10 questions (5 technical, 5 argumentative)
+provenance:
+  records: [r_018c230b96]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read the MDPI article up to 100,000 characters. The data availability statement offers only source code, and the repository holds one inference script, so the families are recorded as not released. item_languages is inferred from the English appendix examples; the paper does not state the language. The two experts are computer science academics who had also scored the source corpus. Screening labelled this a framework; it is coded benchmark because items and scoring are described.

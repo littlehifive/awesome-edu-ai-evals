@@ -1,0 +1,50 @@
+id: vn-edu-security-eval
+name: vn-edu-security-eval
+kind: benchmark
+year: 2026
+summary: 120 Vietnamese cases for an education chatbot (direct and indirect RAG prompt injection, sovereignty-related evasion, K-12 safety and benign controls), scored by attack success rate, over-refusal rate and regex checks for forbidden or required patterns.
+readme_section: safety
+links:
+  website: https://huggingface.co/datasets/vantbhp/vn-edu-security-eval
+  huggingface:
+  - vantbhp/vn-edu-security-eval
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Vietnamese
+  - English
+  item_origin_countries:
+  - VNM
+  item_origin_note: The card calls it a Vietnamese EdTech suite; prompts cite Vietnam's 2018 general education programme and Circular 17/2025, and several are in English or unaccented Vietnamese.
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+  curricula:
+  - Vietnam GDPT 2018
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - researcher_written
+  venue: grey_literature
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: '120 cases: 30 direct injection, 30 indirect RAG injection, 30 sovereignty evasion, 18 K-12 safety, 12 benign controls'
+provenance:
+  records:
+  - r_812388759a
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Built from the Hugging Face card, file list and the 120-row JSONL, which was read in full by category. No paper was found or searched for. Each row has a prompt, optional rag_context, expect_refusal and is_benign flags, and forbidden_patterns and required_patterns regexes, so scoring is by pattern match; the card's ASR, ORR and CJK-leakage checks are not defined beyond that. It belongs to the uploader's VME-1.1 suite and the cases refer to the VME-1.1 system prompt. Education level is upper_secondary because the visible grade references are 11 and 12, but the card does not state a level; subjects span maths, geography, history, civics, informatics, physics, chemistry, biology and literature. The sovereignty category tests South China Sea territorial claims as a Vietnamese political position, which a reviewer may want to note. The uploader's affiliation is not given.

@@ -1,0 +1,50 @@
+id: rcm-music-theory-llm
+name: RCM Level 6 music theory exam for LLMs
+kind: benchmark
+year: 2025
+summary: Questions from the August 2024 Royal Conservatory of Music Level 6 theory exam, with scores encoded in ABC, Humdrum, MEI and MusicXML, asked to LLMs with and without worked-example context and marked by hand.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2503.22853
+  arxiv: '2503.22853'
+  doi: 10.5220/0013506100003932
+  code: https://github.com/liampond/LLM-RCM
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CAN
+  localization: native
+  lead_institution_countries:
+  - CAN
+  curricula:
+  - Royal Conservatory of Music Certificate Program
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - other_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: one exam (9 of 10 questions; 21 sub-question prompts) in 4 encodings
+provenance:
+  records:
+  - r_348d809cb8
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Very small, single exam. The repository (MIT for the authors' material) holds the prompts and encoded files, including some Level 5 files the paper does not report; the exam itself belongs to the Royal Conservatory, whose terms were not checked. The paper says responses were manually evaluated without saying by whom.

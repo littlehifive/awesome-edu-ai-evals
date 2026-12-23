@@ -1,0 +1,34 @@
+id: turkish-socratic-tutoring-dialogues
+name: Turkish Socratic Tutoring Dialogues
+kind: benchmark
+year: 2026
+summary: 488 LLM-generated Turkish Socratic tutoring dialogues on grade 9-10 math and physics problems, with a 46-dialogue test split on which tutor replies are scored by LLM judges on a rubric, pairwise comparison and rule checks such as answer leakage.
+readme_section: tutoring
+links:
+  huggingface: [momererkoc/turkish-socratic-tutoring-dialogues]
+  website: https://huggingface.co/datasets/momererkoc/turkish-socratic-tutoring-dialogues
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Turkish]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [math, science]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 488 dialogues (425 train, 17 validation, 46 test); 562 verified problems
+provenance:
+  records: [r_1bd6e18ddf]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: From the dataset card and repository code notes. Entirely LLM-generated with no human review; built mainly to fine-tune Qwen3-4B, and the test split serves as the evaluation set. The card mentions an accompanying paper 'to be added'. The judge rubric criteria are guidance, fit to the student, correctness and Turkish quality (from code/human_agreement.py). A human evaluation sheet exists but no filled human scores are listed. Uploader's affiliation and country aren't stated.

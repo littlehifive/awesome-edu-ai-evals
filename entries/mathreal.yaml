@@ -1,0 +1,38 @@
+id: mathreal
+name: MathReal
+kind: benchmark
+year: 2025
+summary: 2,000 K-12 math questions photographed with handheld devices (blur, tilt, handwriting), in Chinese with English versions; multimodal models solve them and are scored by strict and loose accuracy against reference answers.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2508.06009
+  arxiv: '2508.06009'
+  doi: 10.48550/arxiv.2508.06009
+  huggingface: [junfeng0288/MathReal]
+  code: https://github.com/junfeng0288/MathReal
+license: MIT
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Photos sampled from a large user-uploaded question repository; the paper does not name its country.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [exam_questions, curriculum_textbook, real_user_queries]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 2,000 questions (480 testmini released; 1,520 test)
+provenance:
+  records: [r_324eb660e1]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Only the 480-question testmini split is on Hugging Face (the README lists the full test set as still to be released). Item provenance real_user_queries reflects the user-uploaded photo repository. Answers are extracted and judged by prompted models (two-stage pipeline in the paper). License MIT from the dataset card.

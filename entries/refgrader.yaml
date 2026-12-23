@@ -1,0 +1,33 @@
+id: refgrader
+name: RefGrader proof-grading corpus
+kind: benchmark
+year: 2025
+summary: 90 Gemini 2.5 Pro solutions to IMO Shortlist problems, graded by people on a 1-4 scale with error annotations, plus 385 MathArena-graded IMO and USAMO 2025 solutions, used to score LLM proof graders by agreement with the human grades.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2510.09021', arxiv: '2510.09021', doi: 10.48550/arxiv.2510.09021, code: 'https://github.com/ref-grader/ref-grader'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: IMO Shortlist and USAMO competition problems.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, llm_generated, adapted_dataset]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 90 graded IMO Shortlist solutions; 385 MathArena solutions reused
+provenance:
+  records: [r_64606a9b41]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The graded solutions are model-written, not student work; counted as a math proof-grading benchmark. License from the repo README (no LICENSE file detected); data/annotation_data.xlsx holds the annotations. Upper secondary is inferred from the olympiad source. Lead country from the first and last authors (Pennsylvania State University).

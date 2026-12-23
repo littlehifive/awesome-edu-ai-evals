@@ -1,0 +1,33 @@
+id: synthetic-learner-physics-tutor-harness
+name: Synthetic-learner harness for Newtonian misconception tutoring
+kind: eval_framework
+year: 2026
+summary: A simulation harness in which five LLM-played learner profiles holding Newtonian misconceptions are tutored under four tutoring conditions (600 sessions), scored by misconception revision rate under a keyword rule and two LLM judges.
+readme_section: frameworks
+links: {paper: 'https://www.mdpi.com/2076-3417/16/19/9938', doi: 10.3390/app16199938, code: 'https://doi.org/10.5281/zenodo.22713409'}
+license: CC-BY-4.0
+open_data: unknown
+geography:
+  item_languages: &id001 [UNKNOWN]
+  item_origin_countries: *id001
+  item_origin_note: Profiles and knowledge base written for the study, parameterized from Conceptual Change Theory and Force Concept Inventory literature.
+  localization: unknown
+  lead_institution_countries: [TUR]
+origin:
+  builder_types: [academic]
+  item_provenance: [researcher_written, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 5 learner profiles, 5 misconceptions, 600 sessions (plus 58 sensitivity runs)
+provenance:
+  records: [r_e8caaef4db]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read the first 100,000 characters of the MDPI page. The paper says the pipeline, session logs, judge verdicts and code are on Zenodo, but record 22713410 listed only a 5 kB README.md (checked 2026-12-23), so open_data is unknown. License is the data license stated in the paper and README (code MIT). Education level isn't stated for the simulated learners (the paper mentions introductory physics students). Dialogue language isn't stated. The two LLM judges did not reproduce the keyword rule's gradient (kappa 0.12 and 0.07).

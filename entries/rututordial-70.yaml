@@ -1,0 +1,53 @@
+id: rututordial-70
+name: RuTutorDial-70
+kind: benchmark
+year: 2026
+summary: 70 synthetic Russian math tutoring dialogues (35 with injected defects) plus 50 English MathDial dialogues and their Russian translations, labelled by two annotators on a five-criterion pedagogical rubric, for testing how reliably LLM judges reproduce the labels.
+readme_section: tutoring
+adapted_from:
+- mathdial
+links:
+  paper: https://doi.org/10.5281/zenodo.23138677
+  doi: 10.5281/zenodo.23138677
+  code: https://github.com/toastmanger/RuTutorDial-70
+  website: https://zenodo.org/records/23138678
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - Russian
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: mixed
+  lead_institution_countries:
+  - RUS
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - adapted_dataset
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 70 Russian dialogues; 50 English MathDial dialogues and their Russian translation
+provenance:
+  records:
+  - r_b360ce7a16
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Read the release README and rubric; the paper is listed there as in preparation. Problems in the native Russian dialogues come from the Russian part of mGSM. The two annotators are not described. Code is MIT; data CC BY-SA 4.0.

@@ -1,0 +1,40 @@
+id: mathfish
+name: MathFish
+kind: benchmark
+year: 2024
+summary: K-12 math problems from Illustrative Mathematics and Fishtank Learning (21,776; 9,923 labeled with Common Core standards); models verify or tag which standards a problem aligns with (F1, accuracy), and teachers judge the alignment of model-generated problems.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2024.findings-emnlp.323/
+  arxiv: '2408.04226'
+  doi: 10.18653/v1/2024.findings-emnlp.323
+  huggingface: [allenai/mathfish, allenai/mathfish_tasks, allenai/achieve-the-core]
+  code: https://github.com/allenai/mathfish
+license: ODC-By-1.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  item_origin_note: US open curricula aligned to the Common Core.
+  rater_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+  curricula: [Common Core State Standards]
+origin:
+  builder_types: [research_or_funder, academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, educator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 21,776 problems (9,923 labeled; 4,356 dev, 4,355 test) and 385 standards; 300 teacher-annotated generated problems
+provenance:
+  records: [r_f01a99e3f9]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The dataset card gives ODC-By 1.0 and notes the source licenses (Illustrative Mathematics CC BY 4.0, Fishtank Learning CC BY-NC-SA 4.0). Teacher judgments of LLM-generated problems are in data/generated_problems_teacher_annotations.csv in the GitHub repository (checked, 300 rows). Images are replaced by a placeholder in the paper evaluations.

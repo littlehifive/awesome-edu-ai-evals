@@ -1,0 +1,38 @@
+id: qdat-bench
+name: qdat_bench
+kind: benchmark
+year: 2025
+summary: 159 recordings of one Quran verse by 159 reciters, annotated with phonetic transcriptions, articulation attributes and tajweed rule correctness, for scoring speech models that detect learners' recitation errors by phoneme error rate, F1 and RMSE.
+readme_section: voice
+links:
+  paper: https://arxiv.org/abs/2509.00094
+  arxiv: '2509.00094'
+  doi: 10.48550/arxiv.2509.00094
+  huggingface: [obadx/qdat_bench]
+  website: https://obadx.github.io/quran-muaalem/en/
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Arabic]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Re-annotation of the earlier qdat recordings; reciters' countries not stated.
+  localization: native
+  lead_institution_countries: [EGY]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, student_work]
+  venue: preprint
+facets:
+  subjects: [other_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [voice]
+  size: 159 recordings (120 female, 39 male reciters), one verse
+provenance:
+  records: [r_52d9aca166]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Latest arXiv version (v2) read; the screening excerpt was from an earlier version without qdat_bench. Annotated by a single hafiz with tajweed knowledge. The model evaluated is a multi-level CTC speech model, not a generative language model. License from the HF dataset tags. The subject is Quran recitation.

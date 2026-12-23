@@ -1,0 +1,37 @@
+id: qaes
+name: QAES
+kind: benchmark
+year: 2024
+summary: Holistic and seven trait scores (relevance, organization, vocabulary, style, development, mechanics, grammar) from trained language specialists on 195 Arabic argumentative essays by first-year university students, for scoring automated essay scorers by agreement with the raters.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2024.arabicnlp-1.28/
+  doi: 10.18653/v1/2024.arabicnlp-1.28
+  code: https://gitlab.com/bigirqu/qaes
+license: null
+open_data: open
+geography:
+  item_languages: [Arabic]
+  item_origin_countries: [QAT]
+  item_origin_note: Essays are from the Qatari Corpus of Argumentative Writing (first-year university course).
+  localization: native
+  lead_institution_countries: [QAT]
+  curricula: [CAST (Qatar University Testing Center)]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 195 essays over 2 prompts, 8 scores each
+provenance:
+  records: [r_613d2b552f]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The GitLab repository holds trait scores and splits keyed by essay ID; the essay texts come from the QCAW corpus, whose access terms were not checked. No license in the repository. No generative model was tested: baselines are feature-based and BERT-style scorers. Two specialists scored, a third resolved disagreements; their location isn''t stated.'

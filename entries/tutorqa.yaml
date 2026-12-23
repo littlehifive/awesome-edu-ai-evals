@@ -1,0 +1,52 @@
+id: tutorqa
+name: TutorQA
+kind: benchmark
+year: 2024
+summary: 1,200 expert-validated questions on NLP concepts in six tasks (prerequisites, learning paths, related concepts, project ideas), for college-level learners, scored by accuracy, embedding similarity, hit rate and expert ratings.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2407.10794
+  arxiv: '2407.10794'
+  huggingface:
+  - li-lab/tutorqa
+  code: https://github.com/IreneZihuiLi/Graphusion
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - SGP
+  - JPN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 1,200 QA pairs in six tasks (500 in five tasks in the first version)
+provenance:
+  records:
+  - r_52d3dd3c44
+  - r_58f72edd5a
+  - r_f44aec13ec
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: First version (arXiv 2402.14293, code at https://github.com/IreneZihuiLi/CGPrompt) had 500 pairs in five tasks. How questions were written is not detailed in the parts read (item_provenance is a guess); concepts relate to LectureBankCD. Two NLP experts rated the open-ended task (kappa 0.67). The Graphusion README says it was accepted at the NLP4KGC workshop at WWW 2025. Lead countries are from the first paper's affiliations (Duke-NUS, University of Tokyo).

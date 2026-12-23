@@ -1,0 +1,60 @@
+id: idealign
+name: IDEAlign
+kind: eval_framework
+year: 2025
+summary: A pick-the-odd-one-out protocol that collects expert similarity judgments over open-ended annotations (teacher-style comments on middle-school math transcripts and feedback on student essays) and uses them to validate how well automated measures and LLM judges capture alignment of LLM ideas with experts.
+readme_section: frameworks
+adapted_from:
+- asap-aes
+links:
+  paper: https://arxiv.org/abs/2509.02855
+  arxiv: '2509.02855'
+  doi: 10.18653/v1/2026.eacl-long.182
+  code: https://github.com/EduNLP/IDEAlign
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: Math transcripts from middle schools in a large California district; 18 essays from the open ASAP data.
+  rater_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  - student_work
+  - llm_generated
+  - educator_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - writing
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 640 math triplet judgments and a feedback set from 4 transcripts and 18 essays
+provenance:
+  records:
+  - r_e4be4ac757
+  - r_e6f63aa00d
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repository holds code only; the annotations and triplet judgments were not found released. No license file. Facts are from the arXiv version. rater_countries reflects the raters' US teaching experience. Record r_e4be4ac757 is the EACL 2026 version and r_e6f63aa00d the arXiv preprint.

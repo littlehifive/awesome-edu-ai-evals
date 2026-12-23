@@ -1,0 +1,33 @@
+id: make-mwp-generation
+name: MaKE MWP generation set
+kind: benchmark
+year: 2021
+summary: Chinese two-unknown linear-equation math word problems (5,447, with a 546-problem test set) paired with equations and topic knowledge graphs; generated problems are scored by BLEU, METEOR, ROUGE-L, Self-BLEU and three raters on equation relevance, topic relevance and coherence.
+readme_section: teaching_materials
+links: {paper: 'https://aclanthology.org/2021.emnlp-main.348/', doi: 10.18653/v1/2021.emnlp-main.348, code: 'https://github.com/tal-ai/MaKE_EMNLP2021'}
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Problems crawled from an unnamed third-party website; country not stated.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [implementer]
+  item_provenance: [web_forum]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [unspecified]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 5,447 word problems (validation 544, test 546)
+provenance:
+  records: [r_a007b219b8]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: TAL Education Group. The release has train, dev and test spreadsheets in data/; language checked in the test file (the paper shows English translations). Item provenance web_forum is the closest code for "crawled from a third-party website". The three raters are not described. No license file. The models evaluated are neural generators, not LLMs.

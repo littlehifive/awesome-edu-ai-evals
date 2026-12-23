@@ -1,0 +1,49 @@
+id: student-project-report-feedback-rubric
+name: Five-dimension rubric for feedback on student project reports
+kind: eval_framework
+year: 2022
+summary: A human-evaluation rubric for automatically generated feedback on student project reports with five dimensions (readability, suggestions, problems, positive tone, factuality), applied with ROUGE and BERTScore to feedback on reports from a US graduate software development course.
+readme_section: frameworks
+links:
+  paper: https://jedm.educationaldatamining.org/index.php/JEDM/article/view/612
+  doi: 10.5281/zenodo.7304954
+  code: https://github.com/qinjinjia/JEDM22_Automated_Feedback_Generation
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: Group reports and instructor reviews from a graduate object-oriented development course at a US public university.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 5 dimensions (demonstrated on a 50-report test set from 484 reports)
+provenance:
+  records:
+  - r_9a6e535f72
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Dimension definitions and score levels are in Section 5.1.3 of the JEDM article (vol. 14, no. 3). Who did the manual scoring is not described as educators, so annotator_rating. The GitHub repo (MIT, code license) holds summarizer code and one example input; the report and review corpus is not released. The JEDM article is CC BY-NC-ND 4.0. An earlier version of the system appeared at EDM 2022. English is inferred from the sample reviews.

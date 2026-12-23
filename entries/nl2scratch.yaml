@@ -1,0 +1,36 @@
+id: nl2scratch
+name: NL2Scratch
+kind: benchmark
+year: 2026
+summary: Natural-language descriptions in student-like English paired with Scratch programs from real projects, with a slot-balanced 800-item diagnostic set scored by exact match, token F1, parse success and a slot-level semantic agreement metric.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2606.22061
+  arxiv: '2606.22061'
+  huggingface: [Heejindo/nl2scratch]
+  code: https://github.com/doheejin/NL2Scratch
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, programmatic]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 800 diagnostic items; 31,166 test pairs of 311,648 in total
+provenance:
+  records: [r_0ba7c0d022]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Programs are extracted from real Scratch projects (source of the projects not identified in the excerpts read); descriptions are produced deterministically and rewritten by an LLM. Neither the GitHub repository nor the Hugging Face dataset states a license. Levels follow the paper's 'K-12 and informal learning'.

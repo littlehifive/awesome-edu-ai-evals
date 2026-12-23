@@ -1,0 +1,50 @@
+id: tutoraccesseval
+name: TutorAccessEval
+kind: benchmark
+year: 2026
+summary: 50 synthetic single-turn student queries in math, reading, writing, science, language learning and study help, with expected pedagogy, whose tutor responses an LLM judge scores on seven criteria such as correctness, scaffolding and answer-leakage avoidance.
+readme_section: tutoring
+links:
+  paper: https://ceur-ws.org/Vol-4277/short1.pdf
+  arxiv: '2606.20713'
+  doi: 10.48550/arxiv.2606.20713
+  code: https://github.com/qyxu1994/fairtutor-router
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - researcher_written
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 50 queries
+provenance:
+  records:
+  - r_1a39f1ccac
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repo holds a 30-item hand-curated seed file and a 20-item generated file, combined into the 50-item set. Single independent author; workshop paper (AI for Education Day, KDD 2026). The judge is GPT-5, which is also the premium tutor in the paper.

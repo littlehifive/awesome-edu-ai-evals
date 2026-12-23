@@ -1,0 +1,54 @@
+id: visual-reasoning-benchmark
+name: Visual Reasoning Benchmark (VRB)
+kind: benchmark
+year: 2026
+summary: 701 minimal-text visual multiple-choice questions taken unedited from Zambia's end-of-primary Non-Verbal Reasoning paper and India's Navodaya Class 6 entrance test, annotated by task and skill, scored by item accuracy for 45 multimodal models.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2602.12196
+  arxiv: '2602.12196'
+  doi: 10.48550/arxiv.2602.12196
+  report: https://benchmarks.ai-for-education.org/leaderboards/visual-reasoning
+  website: https://benchmarks.ai-for-education.org/leaderboards/visual-reasoning
+open_data: closed
+geography:
+  item_languages:
+  - UNKNOWN
+  item_origin_countries:
+  - ZMB
+  - IND
+  item_origin_note: Questions are mostly figures with minimal text; the paper does not name the exam language.
+  localization: native
+  lead_institution_countries:
+  - GBR
+  curricula:
+  - Zambia End of Primary Exams Special Paper 2 (Non-Verbal Reasoning)
+  - JNVST Class 6 (India)
+origin:
+  builder_types:
+  - research_or_funder
+  item_provenance:
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - image
+  size: 701 questions (658 with unanimous marker consensus, 43 with 2-of-3), 6 task types and 10 skill tags
+provenance:
+  records:
+  - r_85522eb787
+  - r_51836fa0b1
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Read the arXiv paper and the leaderboard page (the AI for Education leaderboard page and the paper describe the same benchmark, so the page is a link). Items were cropped from exam PDFs (Zambia 2018, 2019, 2021, 2022; JNVST 2014-2020, 2022, 2024) and each was answered and categorised by three markers (two education experts, one non-expert); 34 items were dropped for no consensus and 10 for faults. The authors state they do not publicly distribute question images or answer keys to prevent leakage, but release prompts and code and work with model developers to evaluate new models, so open_data is closed; the code link was not in the text read. Fab AI's country is not given in the sources; GBR is the organization's headquarters as known to the extractor and should be checked. Raters' locations are not stated. Subject is math because the paper frames the tasks as foundational numeracy; the Zambian paper is an aptitude test beyond curriculum subjects. Best model 78% (Gemini 3 Flash); chance 25%.

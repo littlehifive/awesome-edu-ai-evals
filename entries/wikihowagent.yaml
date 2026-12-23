@@ -1,0 +1,54 @@
+id: wikihowagent
+name: WikiHowAgent
+kind: benchmark
+year: 2025
+summary: 114,296 LLM teacher-learner conversations teaching 14,287 WikiHow how-to tutorials in 17 domains, with a protocol that scores the teaching by automatic metrics and seven LLM-judged rubric criteria checked against two human raters.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2507.05528
+  arxiv: '2507.05528'
+  doi: 10.18653/v1/2025.findings-emnlp.161
+  huggingface:
+  - Jiahuan/WikihowAgentDataset
+  code: https://github.com/Jiahuan-Pei/WikiHowAgent
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - NLD
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 14,287 tutorials; 114,296 conversations
+provenance:
+  records:
+  - r_9e247e235e
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Apache-2.0 is the GitHub repository license; the Hugging Face dataset has no card. Tutorials are from wikiHow, whose content terms were not checked. The human ratings (175 conversations) were not seen in the release.

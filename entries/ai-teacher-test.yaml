@@ -1,0 +1,55 @@
+id: ai-teacher-test
+name: AI Teacher Test
+kind: benchmark
+year: 2022
+summary: Student turns in context from the Teacher-Student Chatroom Corpus of one-to-one English lessons, where Blender and GPT-3 replies are compared pairwise with the real teacher's on speaking like a teacher, understanding the student and helping the student, with Bradley-Terry ability estimates.
+readme_section: tutoring
+adapted_from:
+- tscc-v2
+links:
+  paper: https://arxiv.org/abs/2205.07540
+  arxiv: '2205.07540'
+  doi: 10.48550/arxiv.2205.07540
+  code: https://github.com/anaistack/ai-teacher-test
+license: CC-BY-NC-SA-4.0
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+  rater_countries:
+  - GBR
+  - USA
+  item_origin_note: Items come from TSCC online English lessons; this paper does not say where the students were.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 52 items in the paper (49 in the released comparison file); 4,782 pairwise comparisons from 113 evaluators
+provenance:
+  records:
+  - r_8614d0dcfd
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repository releases model generations and comparison judgments, but TSCC text is replaced by a placeholder and the corpus must be obtained separately, hence gated. Raters were 120 Prolific participants (UK 86, USA 34), not described as teachers. License from the repository README badge. Venue is EDM 2022. Uses TSCC version 1, which TSCC v2 includes.

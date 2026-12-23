@@ -1,0 +1,32 @@
+id: biomarking
+name: BioMarking
+kind: benchmark
+year: 2024
+summary: 318 college students' short answers to 11 OpenStax biology questions, marked by subject experts for correct, incorrect, irrelevant and missing spans, scored by word-level precision, recall and F1.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2404.14301', arxiv: '2404.14301', doi: 10.1007/978-3-031-64302-6_22, code: 'https://github.com/luffycodes/marking'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 11 questions, 318 student responses, each double-annotated
+provenance:
+  records: [r_bccf325232]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The paper''s code and data link (github.com/luffycodes/marking) returned 404 on 2026-12-23. No generative model was tested: baselines are BERT and RoBERTa token classifiers. Responses also get a 0, 0.5 or 1 grade.'

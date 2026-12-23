@@ -1,0 +1,33 @@
+id: reco
+name: RECO
+kind: benchmark
+year: 2025
+summary: 776 reading-comprehension true/false items from the RACE school English exams, labeled by three experienced tutors or item writers for evidence scope and transformation level, with LLM classifications of these scored by F1.
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/2510.25064', arxiv: '2510.25064', code: 'https://github.com/SeonjeongHwang/ReCo'}
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [CHN]
+  item_origin_note: Reconstructed from RACE, whose items are English exams for Chinese middle and high school students; the RECO sources read here do not restate the country.
+  localization: native
+  lead_institution_countries: [KOR]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, exam_questions]
+  venue: preprint
+facets:
+  subjects: [language_learning, reading_literacy]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 776 items (498 test, 278 demonstration)
+provenance:
+  records: [r_3df385a411]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: data/LICENSE.txt and the README restrict use to non-commercial research. Annotators were recruited on Upwork; their location is not stated. Country of origin and school levels come from the RACE source (file names such as middle6854.txt), not from this paper.
