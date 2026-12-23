@@ -1,0 +1,25 @@
+entry: situational-dialogue-l2-evaluation
+sources:
+- https://arxiv.org/abs/2403.20005
+extracted: '2026-12-23'
+terms:
+- term: response success rate
+  level: metric
+  definition: the proportion of correct agent responses to total agent responses
+  definition_verbatim: true
+  location: Section 5.1
+  scale: proportion; each response judged binary
+- term: suggestion success rate
+  level: metric
+  definition: the proportion of correct suggestions to total suggestions
+  definition_verbatim: true
+  location: Section 5.1
+  scale: proportion; each suggestion judged binary
+- term: session success rate
+  level: metric
+  definition: the proportion of successful sessions to the total number of sessions conducted
+  definition_verbatim: true
+  location: Section 5.1
+  scale: proportion; a session succeeds if it has no response or suggestion errors
+notes: The judge decides whether each utterance is sensible, coherent and consistent with context (Section
+  5.2.1).

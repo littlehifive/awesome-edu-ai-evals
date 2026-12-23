@@ -1,0 +1,87 @@
+entry: capra-architecture-feedback-taxonomy
+sources:
+- https://arxiv.org/abs/2606.18976
+extracted: '2026-12-23'
+terms:
+- term: Extraction Completeness
+  level: dimension
+  definition: Dimension A, extraction completeness of the generated feedback.
+  definition_verbatim: false
+  location: Table 2
+  scale: mean of pass rates
+- term: Feature Validation
+  level: dimension
+  definition: Dimension B, validity of the software engineering feature checklist.
+  definition_verbatim: false
+  location: Table 2
+  scale: mean of pass rates
+- term: Issues & Recomm.
+  level: dimension
+  definition: Dimension C, quality of reported issues and recommendations.
+  definition_verbatim: false
+  location: Table 2
+  scale: mean of pass rates
+- term: Template & Tone
+  level: dimension
+  definition: Dimension D, template compliance and tone.
+  definition_verbatim: false
+  location: Table 2
+  scale: mean of pass rates
+- term: Req. Extraction Completeness
+  level: criterion
+  parent: Extraction Completeness
+  definition: Were all functional & non-functional requirements correctly identified and extracted?
+  definition_verbatim: true
+  location: Table 2; names from Table 3
+  scale: binary (Pass = 1, Fail = 0)
+- term: Use Case Completeness
+  level: criterion
+  parent: Extraction Completeness
+  definition: Were all use cases extracted with actors, pre/post-conditions, and alternative flows?
+  definition_verbatim: true
+  location: Table 2; names from Table 3
+  scale: binary (Pass = 1, Fail = 0)
+- term: Architecture & Design Patterns
+  level: criterion
+  parent: Extraction Completeness
+  definition: Were all architectural components, layers, and design patterns correctly identified?
+  definition_verbatim: true
+  location: Table 2; names from Table 3
+  scale: binary (Pass = 1, Fail = 0)
+- term: Test Types & Coverage Metrics
+  level: criterion
+  parent: Extraction Completeness
+  definition: Were all test types (unit/integration) and coverage metrics correctly extracted?
+  definition_verbatim: true
+  location: Table 2; names from Table 3
+  scale: binary (Pass = 1, Fail = 0)
+- term: Feature Validation
+  level: criterion
+  parent: Feature Validation
+  definition: Are the identified Software Engineering (SWE) features real and present, and is each checklist
+    status (Present/Partial/Absent) correctly assigned?
+  definition_verbatim: true
+  location: Table 2; names from Table 3
+  scale: binary (Pass = 1, Fail = 0)
+- term: Grounded Issues
+  level: criterion
+  parent: Issues & Recomm.
+  definition: Are reported issues real, grounded in source evidence, with no false positives and no missed
+    HIGH-severity problems?
+  definition_verbatim: true
+  location: Table 2; names from Table 3
+  scale: binary (Pass = 1, Fail = 0)
+- term: Actionable Recommendations
+  level: criterion
+  parent: Issues & Recomm.
+  definition: Are recommendations specific and directly tied to each identified issue?
+  definition_verbatim: true
+  location: Table 2; names from Table 3
+  scale: binary (Pass = 1, Fail = 0)
+- term: Formal Tone & Template
+  level: criterion
+  parent: Template & Tone
+  definition: Are all expected sections present and written in formal, objective tone?
+  definition_verbatim: true
+  location: Table 2; names from Table 3
+  scale: binary (Pass = 1, Fail = 0)

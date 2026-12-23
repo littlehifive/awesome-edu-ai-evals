@@ -1,0 +1,26 @@
+entry: airc-lecture-question-generation
+sources:
+- https://arxiv.org/abs/2504.19406
+extracted: '2026-12-23'
+terms:
+- term: NLI score
+  level: metric
+  definition: NLI score evaluates the logical entailment between the candidate and the reference, thereby
+    capturing deeper semantic relationships.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: reported as NLI@5
+- term: ROUGE-L
+  level: metric
+  definition: Traditional reference-based lexical overlap between generated and reference question (F1).
+  definition_verbatim: false
+  location: Section on evaluation metrics
+  scale: reported as RougeL@5
+- term: RQUGE
+  level: metric
+  definition: RQUGE scores a question candidate from 1 to 5, based on its answerability given the context
+    and target answer.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: 1-5, reported as RQUGE@5
+notes: Each metric is taken over up to 5 generated questions.

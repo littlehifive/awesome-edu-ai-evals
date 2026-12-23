@@ -1,0 +1,36 @@
+entry: circuit-analysis-homework-assessment-protocol
+sources:
+- https://arxiv.org/abs/2506.06390
+extracted: '2026-12-23'
+terms:
+- term: Completeness
+  level: dimension
+  definition: This metric evaluates whether the student has completely answered all questions in the problems.
+  definition_verbatim: true
+  location: Section 3, prompt design
+  scale: correct / partially correct / incorrect (rating of the LLM assessment on this metric)
+- term: Method
+  level: dimension
+  definition: This metric evaluates whether the student uses the correct method, regardless of arithmetic errors or typos.
+  definition_verbatim: true
+  location: Section 3, prompt design
+  scale: correct / partially correct / incorrect (rating of the LLM assessment on this metric)
+- term: Final Answer
+  level: dimension
+  definition: Correctness of the final answers in the student’s solution.
+  definition_verbatim: false
+  location: Section 3, prompt design
+  scale: correct / partially correct / incorrect (rating of the LLM assessment on this metric)
+- term: Arithmetic
+  level: dimension
+  definition: Whether there are arithmetic errors in the student’s solution.
+  definition_verbatim: false
+  location: Section 3, prompt design
+  scale: correct / partially correct / incorrect (rating of the LLM assessment on this metric)
+- term: Unit
+  level: dimension
+  definition: This metric evaluates whether the students use appropriate units for the circuit variables in their solutions.
+  definition_verbatim: true
+  location: Section 3, prompt design
+  scale: correct / partially correct / incorrect (rating of the LLM assessment on this metric)
+notes: The LLM assesses a student solution on each metric, and a human rater judges how accurate that assessment is. Partially correct counts as incorrect in the summary percentages.

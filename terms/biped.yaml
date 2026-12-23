@@ -1,0 +1,34 @@
+entry: biped
+sources:
+- https://aclanthology.org/2024.acl-long.186.pdf
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: the rate at which the model's predicted tutor act aligned with the actual act selected by
+    the tutor in the test set
+  definition_verbatim: false
+  location: Section 6.2
+- term: Invariability
+  level: metric
+  definition: Mean absolute difference between the frequency of each predicted tutor act and the target
+    count of 10.
+  definition_verbatim: false
+  location: Section 6.2, Table 3
+- term: sBLEU
+  level: metric
+  definition: Sacrebleu BLEU between the generated and target tutor utterances.
+  definition_verbatim: false
+  location: Section 6.2
+- term: BERTScore
+  level: metric
+  definition: BERTScore between generated and target tutor utterances using bert-base-multilingual-cased.
+  definition_verbatim: false
+  location: Section 6.2
+- term: Embedding sim.
+  level: metric
+  definition: Coherence of the generated utterance with previous dialogue turns, by embedding similarity
+    (text-embedding-3-large).
+  definition_verbatim: false
+  location: Section 6.2
+notes: Mean utterance length is also reported.

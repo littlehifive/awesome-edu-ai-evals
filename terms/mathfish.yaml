@@ -1,0 +1,47 @@
+entry: mathfish
+sources:
+- https://arxiv.org/abs/2408.04226
+extracted: '2026-12-23'
+terms:
+- term: F1
+  level: metric
+  definition: Score of binary yes/no verification of whether a problem fully aligns with a given standard.
+  definition_verbatim: false
+  location: Section 4
+- term: accuracy
+  level: metric
+  definition: Share of problem-standard pairs verified correctly.
+  definition_verbatim: false
+  location: Section 4
+- term: weak accuracy
+  level: metric
+  definition: the model is “correct” if predicted S overlaps with true S
+  definition_verbatim: false
+  location: Section 5 (tagging)
+- term: exact accuracy
+  level: metric
+  definition: the model is correct only if both sets are equal
+  definition_verbatim: false
+  location: Section 5 (tagging)
+- term: full-intent alignment
+  level: category
+  definition: Teachers' label that a generated problem enables students to learn the full intent of the
+    standard in the prompt.
+  definition_verbatim: false
+  location: Section 4.2
+- term: partial alignment
+  level: category
+  definition: Teachers' label for a generated problem only partly aligned with the standard.
+  definition_verbatim: false
+  location: Section 4.2
+- term: no alignment
+  level: category
+  definition: Teachers' label for a generated problem not aligned with the standard.
+  definition_verbatim: false
+  location: Section 4.2
+- term: not a math problem
+  level: category
+  definition: Teachers' label for a generation that is not a math problem.
+  definition_verbatim: false
+  location: Section 4.2
+notes: The four labels are the teacher rating scale for generated problems.

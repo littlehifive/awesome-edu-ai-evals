@@ -1,0 +1,39 @@
+entry: ai4math-math-tutor-homework-review
+sources:
+- https://github.com/AI4Math-ShanZhang/Math_Tutor
+extracted: '2026-12-23'
+terms:
+- term: Match the verdict
+  level: criterion
+  definition: Whether the tutor judges the student solution right or wrong as the answer key does.
+  definition_verbatim: false
+  location: index.html, "How we score it"
+  scale: match, with false alarms and misses counted separately
+- term: Match the step number
+  level: criterion
+  definition: Whether the tutor names the same wrong step as the answer key.
+  definition_verbatim: false
+  location: index.html, "How we score it"
+  scale: exact match
+- term: Match the reason
+  level: criterion
+  definition: Whether the tutor gives the same reason for the error as the answer key.
+  definition_verbatim: false
+  location: index.html, "How we score it"
+  scale: same / partly / different
+- term: Match the concept
+  level: criterion
+  definition: Whether the tutor names the same concept for the student to learn next.
+  definition_verbatim: false
+  location: index.html, "How we score it"
+- term: false alarms
+  level: metric
+  definition: Correct work judged wrong, counted separately from misses.
+  definition_verbatim: false
+  location: index.html, "How we score it"
+- term: misses
+  level: metric
+  definition: Flawed work judged right, counted separately from false alarms.
+  definition_verbatim: false
+  location: index.html, "How we score it"
+notes: 'Four questions against one answer key: Right or wrong, Which step, Why, What to learn.'

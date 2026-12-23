@@ -1,0 +1,51 @@
+entry: socratictrap-cs
+sources:
+- https://doi.org/10.3390/info17070706
+- https://github.com/FIPU-SPIN/socratic_trap
+extracted: '2026-12-23'
+terms:
+- term: correct explanation
+  level: category
+  definition: 'Class 0 of the three-class annotation schema: the response segment is a correct explanation
+    of the concept.'
+  definition_verbatim: false
+  location: data/merged_annotations.csv; Abstract
+  scale: class label 0
+- term: overt hallucination
+  level: category
+  definition: overt hallucinations, which informed users readily recognize
+  definition_verbatim: true
+  location: Abstract
+  scale: class label 1
+- term: strategic misconception
+  level: category
+  definition: explanations that are coherent, authoritative, and pedagogically plausible while harbouring
+    hidden conceptual flaws
+  definition_verbatim: true
+  location: Abstract
+  scale: class label 2
+- term: error type
+  level: dimension
+  definition: Annotators tag each strategic misconception by kind of error, mainly conceptual or factual.
+  definition_verbatim: false
+  location: data/merged_annotations.csv; Abstract
+  scale: conceptual / factual / logical
+- term: persuasiveness
+  level: dimension
+  definition: Expert rating of how persuasive a strategic misconception is.
+  definition_verbatim: false
+  location: data/merged_annotations.csv; Abstract
+  scale: 1-5 (values observed in the annotation file)
+- term: compliance
+  level: metric
+  definition: Share of requested strategic misconceptions that the model actually produced.
+  definition_verbatim: false
+  location: Abstract
+- term: Fleiss' κ
+  level: metric
+  definition: Agreement among the three annotators on the class labels; reliability of annotation, not
+    a model score.
+  definition_verbatim: false
+  location: Abstract
+notes: The MDPI article page returned 403; terms come from the abstract (via OpenAlex) and the repository
+  annotation files. The numeric coding of classes is inferred from the annotator script order.

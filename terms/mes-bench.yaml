@@ -1,0 +1,91 @@
+entry: mes-bench
+sources:
+- https://openaccess.thecvf.com/content/CVPR2026W/CV4Edu/html/Gruszka_MES-Bench_A_Benchmark_for_Multimodal_Elaborative_Simplification_and_Comprehensibility_Evaluation_CVPRW_2026_paper.html
+extracted: '2026-12-23'
+terms:
+- term: comprehensibility
+  level: dimension
+  definition: Human participants and MLLMs rate each flashcard for how comprehensible it makes the target word.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: 1-5
+- term: Explanation Brevity / Conciseness
+  level: criterion
+  parent: Caption
+  definition: Whether the length of the caption explanation helps understanding.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Image-text Alignment / Referential Clarity
+  level: criterion
+  parent: Caption
+  definition: Whether the caption aligns with the image and its references are clear.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Presence of Concrete Examples
+  level: criterion
+  parent: Caption
+  definition: Whether the caption includes concrete examples that help.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Placement of the Main Explanation
+  level: criterion
+  parent: Caption
+  definition: Whether the main explanation of the word comes first.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Use of Paraphrasing / Lexical Support
+  level: criterion
+  parent: Caption
+  definition: Whether paraphrases or antonyms support inferring the meaning.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Realism / Image Quality
+  level: criterion
+  parent: Image
+  definition: Whether the image is realistic and clear.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Lighting / Visibility
+  level: criterion
+  parent: Image
+  definition: Whether lighting and shadows leave the content visible.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Focus / Perspective
+  level: criterion
+  parent: Image
+  definition: Whether the target subject is clearly the focus.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Level of Detail
+  level: criterion
+  parent: Image
+  definition: Whether detail supports understanding without distraction.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Precise Semantic Fit / Ambiguity
+  level: criterion
+  parent: Image
+  definition: Whether the image conveys the exact word meaning without ambiguity.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Presence of Visual Cues
+  level: criterion
+  parent: Image
+  definition: Whether cues such as arrows aid understanding.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Layout Structure
+  level: criterion
+  parent: Image
+  definition: Whether the layout (contrast, panels) makes the meaning readable at a glance.
+  definition_verbatim: false
+  location: Section 6, Table 6
+- term: Flashcard preference
+  level: other
+  definition: Raters select the clearer of the Plain and Rich flashcards.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: choice, ties allowed
+notes: Table 6 lists dimensions with supporting comments but no formal definitions; the parents Caption and Image
+  are its two row groups.

@@ -1,0 +1,41 @@
+entry: bridge
+sources:
+- https://aclanthology.org/2024.naacl-long.120/
+- https://arxiv.org/abs/2310.10648
+extracted: '2026-12-23'
+terms:
+- term: useful
+  level: dimension
+  definition: Useful responses are responses that are productive at advancing the student’s understanding and helping
+    them learn from their errors. These are responses that lead to the student getting similar questions right in
+    the future, and not just figuring out the answer to this specific problem.
+  definition_verbatim: true
+  location: Appendix E, human evaluation interface
+  scale: 5-point pairwise Likert, -2 to 2, against the original tutor response
+- term: care
+  level: dimension
+  definition: Caring responses are responses that express kindness or concern for the student. They foster a collaborative
+    and supportive relationship between the tutor and the student.
+  definition_verbatim: true
+  location: Appendix E, human evaluation interface
+  scale: 5-point pairwise Likert, -2 to 2, against the original tutor response
+- term: human-soundingness
+  level: dimension
+  definition: Which of the responses sounds more human, and less like a machine or artificial intelligence entity
+    typed it?
+  definition_verbatim: true
+  location: Appendix E, human evaluation interface
+  scale: 5-point pairwise Likert, -2 to 2, against the original tutor response
+- term: prefer
+  level: dimension
+  definition: Which response would you rather choose to respond with if you were the tutor?
+  definition_verbatim: true
+  location: Appendix E, human evaluation interface
+  scale: 5-point pairwise Likert, -2 to 2, against the original tutor response
+- term: Overall
+  level: metric
+  definition: Combined score over the four dimensions in the results table.
+  definition_verbatim: false
+  location: Results table
+notes: The results table labels human-soundingness 'Not Robot'. Expert error, strategy and intention labels are
+  decision inputs rather than rating criteria.

@@ -1,0 +1,56 @@
+entry: dgen-cloze-distractors
+sources:
+- https://ojs.aaai.org/index.php/AAAI/article/view/16559
+extracted: '2026-12-23'
+terms:
+- term: F1@3
+  level: metric
+  definition: Match of the top three generated distractors with the ground truth.
+  definition_verbatim: false
+  location: Experiments, Automatic and Human Evaluation
+- term: P@1
+  level: metric
+  definition: Precision of the top generated distractor against the ground truth.
+  definition_verbatim: false
+  location: Experiments, Automatic and Human Evaluation
+- term: P@3
+  level: metric
+  definition: Precision of the top three generated distractors against the ground truth.
+  definition_verbatim: false
+  location: Experiments, Automatic and Human Evaluation
+- term: R@3
+  level: metric
+  definition: Recall of ground-truth distractors in the top three.
+  definition_verbatim: false
+  location: Experiments, Automatic and Human Evaluation
+- term: MRR
+  level: metric
+  definition: Mean reciprocal rank of ground-truth distractors.
+  definition_verbatim: false
+  location: Experiments, Automatic and Human Evaluation
+- term: NDCG@10
+  level: metric
+  definition: Normalized discounted cumulative gain of ground-truth distractors in the top ten.
+  definition_verbatim: false
+  location: Experiments, Automatic and Human Evaluation
+- term: Semantic Similarity@3
+  level: metric
+  definition: the averaged cosine similarity ... between the top three generated distractors and ground
+    truth distractors.
+  definition_verbatim: false
+  location: Experiments, Automatic and Human Evaluation
+- term: reliability
+  level: dimension
+  definition: By reliability, it means the distractor, when filled into the blank of the stem, results
+    in a logically incorrect or inconsistent statement.
+  definition_verbatim: true
+  location: Introduction; Human Evaluation
+  scale: 1 if judged incorrect
+- term: plausibility
+  level: dimension
+  definition: By plausibility, it means distractors should be semantically related to the key and grammatically
+    consistent with the context given by stem to adequately discriminate learners’ proficiency.
+  definition_verbatim: true
+  location: Introduction; Human Evaluation
+  scale: 0 Obviously Wrong / 1 Somewhat Plausible / 2 Plausible
+notes: An application-centric test with testees answering extended items is also run.

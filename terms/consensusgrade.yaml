@@ -1,0 +1,116 @@
+entry: consensusgrade
+sources:
+- https://doi.org/10.3390/asi9090174
+extracted: '2026-12-23'
+terms:
+- term: Inside-envelope rate
+  level: metric
+  definition: Share of automated scores within the human envelope, the closed interval bounded by the
+    lowest and highest human scores for an answer.
+  definition_verbatim: false
+  location: Section 2.4, Table 11
+- term: Below/above rates
+  level: metric
+  definition: Share of automated scores under the human minimum or over the human maximum.
+  definition_verbatim: false
+  location: Sections 2.4, 3.4
+- term: Outside-envelope distance
+  level: metric
+  definition: Zero if the score is inside the envelope; otherwise the distance to the nearest boundary.
+  definition_verbatim: false
+  location: Section 2.4, Table 11
+- term: Chance-adjusted inside score
+  level: metric
+  definition: (p_observed - p_chance) / (1 - p_chance), where p_chance is the expected inside rate under
+    within-question random reassignment of scores.
+  definition_verbatim: false
+  location: Section 2.6, Equation (1), Table 12
+- term: Excess above chance
+  level: metric
+  definition: Observed inside rate minus p_chance, in percentage points.
+  definition_verbatim: false
+  location: Section 3.4, Table 12
+- term: Central-trimmed envelope
+  level: metric
+  definition: Envelope from the second to the third ordered human score, excluding the lowest and highest.
+  definition_verbatim: false
+  location: Sections 2.6, 3.4
+- term: Severity-adjusted envelope
+  level: metric
+  definition: Envelope rebuilt after removing each evaluator's systematic offset.
+  definition_verbatim: false
+  location: Sections 2.6, 3.4
+- term: Leave-one-evaluator-out envelope
+  level: metric
+  definition: Envelope recomputed with each evaluator omitted in turn.
+  definition_verbatim: false
+  location: Sections 2.6, 3.4
+- term: Mean |Δmedian|
+  level: metric
+  definition: Mean absolute distance between the automated score and the human median.
+  definition_verbatim: false
+  location: Section 2.4, Table 11
+- term: Bias
+  level: metric
+  definition: Average signed difference between automated and human scores.
+  definition_verbatim: false
+  location: Section 2.6, Tables 9-10
+- term: MAE
+  level: metric
+  definition: Mean absolute error against individual evaluators and the human median.
+  definition_verbatim: false
+  location: Section 2.6, Tables 9-10
+- term: RMSE
+  level: metric
+  definition: Root mean squared error against the human median.
+  definition_verbatim: false
+  location: Section 2.6, Table 10
+- term: QWK
+  level: metric
+  definition: Quadratic weighted kappa between automated and human scores.
+  definition_verbatim: false
+  location: Section 2.6, Tables 9-10
+- term: accuracy
+  level: criterion
+  definition: Criterion the grader scores for technical questions; the name is listed without a fuller
+    definition here.
+  definition_verbatim: false
+  location: Methods (grading rubric)
+- term: completeness
+  level: criterion
+  definition: Criterion the grader scores for technical questions; the name is listed without a fuller
+    definition here.
+  definition_verbatim: false
+  location: Methods (grading rubric)
+- term: terminology
+  level: criterion
+  definition: Criterion the grader scores for technical questions; the name is listed without a fuller
+    definition here.
+  definition_verbatim: false
+  location: Methods (grading rubric)
+- term: clarity
+  level: criterion
+  definition: Criterion the grader scores for technical and argumentative questions; the name is listed
+    without a fuller definition here.
+  definition_verbatim: false
+  location: Methods (grading rubric)
+- term: coherence
+  level: criterion
+  definition: Criterion the grader scores for argumentative questions; the name is listed without a fuller
+    definition here.
+  definition_verbatim: false
+  location: Methods (grading rubric)
+- term: originality
+  level: criterion
+  definition: Criterion the grader scores for argumentative questions; the name is listed without a fuller
+    definition here.
+  definition_verbatim: false
+  location: Methods (grading rubric)
+- term: dialecticality
+  level: criterion
+  definition: Criterion the grader scores for argumentative questions; the name is listed without a fuller
+    definition here.
+  definition_verbatim: false
+  location: Methods (grading rubric)
+notes: Final score is an integer 0-10, built with per-question gold points (weights sum to 10) and banned
+  misconceptions. Read the first 100,000 characters of the article.

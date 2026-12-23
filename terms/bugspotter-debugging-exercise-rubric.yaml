@@ -1,0 +1,46 @@
+entry: bugspotter-debugging-exercise-rubric
+sources:
+- https://arxiv.org/abs/2411.14303
+extracted: '2026-12-23'
+terms:
+- term: SuccOf10
+  level: criterion
+  definition: reports how many of the 10 generated exercises successfully pass validation.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 0 to 10
+- term: DiverseCodes
+  level: criterion
+  definition: reports how many of the generated exercises that pass the validation stage contain unique
+    bugs.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 0 to 10
+- term: BugProbRelated
+  level: criterion
+  definition: is 1 when the buggy code C_B is an attempt at solving problem P, and 0 when it is not related
+    to P (i.e., trying to solve a different problem)
+  definition_verbatim: true
+  location: Section 4.1
+  scale: binary
+- term: NbBugs
+  level: criterion
+  definition: reports the number of conceptually different bugs present in C_B
+  definition_verbatim: true
+  location: Section 4.1
+  scale: positive number
+- term: EditTokens
+  level: metric
+  definition: captures the edit distance between strings obtained by tokenizing C_B and C_F using the
+    Pygments library
+  definition_verbatim: true
+  location: Section 4.1
+  scale: non-negative number
+- term: BugType
+  level: criterion
+  definition: characterizes the kind of behavior C_B exhibits when executed on problem P’s test suite
+  definition_verbatim: true
+  location: Section 4.1
+  scale: one-hot vector over three types
+notes: SuccOf10, EditTokens and BugType are computed by script; the other three are rated by two programming
+  experts.

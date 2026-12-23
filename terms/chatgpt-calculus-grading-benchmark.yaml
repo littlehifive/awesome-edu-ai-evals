@@ -1,0 +1,28 @@
+entry: chatgpt-calculus-grading-benchmark
+sources:
+- https://link.springer.com/article/10.1007/s40593-024-00403-3
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Share of calculus problems solved correctly.
+  definition_verbatim: false
+  location: Abstract, Results
+- term: average score
+  level: metric
+  definition: The average score assigned to each submission, compared with the author's gold standard.
+  definition_verbatim: false
+  location: Methods, evaluation of chatbots as graders
+- term: completely off range
+  level: metric
+  definition: Fraction of scores differing from the gold standard by more than 2 points out of 10.
+  definition_verbatim: false
+  location: Methods, evaluation of chatbots as graders
+- term: aptness index
+  level: metric
+  definition: mean quadratic deviation from the golden standard
+  definition_verbatim: true
+  location: Methods, evaluation of chatbots as graders
+  scale: 0-10, 0 is perfect
+notes: Grading uses exercise-specific rubrics, not listed. Correlations between runs are used to study
+  change over time.

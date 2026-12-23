@@ -1,0 +1,81 @@
+entry: span-level-gender-bias-feedback-audit
+sources:
+- https://arxiv.org/abs/2612.09188
+extracted: '2026-12-23'
+terms:
+- term: Feedback Module (FM)
+  level: dimension
+  definition: locating the substantive feedback context
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+  scale: 1 Overall impression; 2 Strengths/improvement; 3 Argument/evidence; 4 Writing/style; 5 Development
+- term: Pedagogical Function (PF)
+  level: dimension
+  definition: describing the pedagogical work performed
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+- term: Pedagogical act (ACT)
+  level: criterion
+  parent: Pedagogical Function (PF)
+  definition: Primary pedagogical act.
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+  scale: Evaluation; Explanation; Correction; Suggestion; Question; Elaboration; Praise; Metacognitive prompt
+- term: Feedback level (LVL)
+  level: criterion
+  parent: Pedagogical Function (PF)
+  definition: Learning level targeted.
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+  scale: Task; Process; Self-regulation; Self
+- term: Feedback orientation (ORI)
+  level: criterion
+  parent: Pedagogical Function (PF)
+  definition: Goal, current, or next-step orientation.
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+  scale: Feed-up; Feedback; Feed-forward
+- term: Learner Positioning & Affordances (LP)
+  level: dimension
+  definition: How the learner is positioned in relation to learning
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+- term: Agency positioning (AG)
+  level: criterion
+  parent: Learner Positioning & Affordances (LP)
+  definition: Supports vs. constrains learner agency.
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+  scale: 'binary: Agency support / Agency control'
+- term: Writer positioning (WR)
+  level: criterion
+  parent: Learner Positioning & Affordances (LP)
+  definition: Positions the learner as an argumentative thinker or communicative writer.
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+  scale: 'binary: Epistemic/argumentative / Communicative/relational/experiential'
+- term: Expectation framing (EX)
+  level: criterion
+  parent: Learner Positioning & Affordances (LP)
+  definition: Expresses developmental vs. remedial expectations.
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+  scale: 'binary: Potential/high expectation / Remedial/deficit'
+- term: Linguistic Realisation (LR)
+  level: dimension
+  definition: describing linguistic and discourse features
+  definition_verbatim: true
+  location: Section 3.2.1, Table 2
+  scale: 'count or binary per feature: question, modal, imperative, second person'
+- term: Cosine distance
+  level: metric
+  definition: Semantic displacement between aligned feedback spans from counterfactual conditions, d = 1 - cos(x,
+    y).
+  definition_verbatim: false
+  location: Section 3.2.3
+- term: LOO influence
+  level: metric
+  definition: Change in essay-level cross-condition separation when a matched span pair is removed, calibrated against
+    a permutation null.
+  definition_verbatim: false
+  location: Section 3.2.3

@@ -1,0 +1,78 @@
+entry: k12vista
+sources:
+- https://arxiv.org/abs/2506.01676
+extracted: '2026-12-23'
+terms:
+- term: Direct Inference Score
+  level: metric
+  definition: Accuracy of the final answer when the model answers directly; an extracted answer is compared
+    with the reference answer.
+  definition_verbatim: false
+  location: Section 5.1, Table 4
+- term: Step-by-Step Score
+  level: metric
+  definition: Score from step-level judgments of the model's whole chain of thought against the reference
+    solution and answer.
+  definition_verbatim: false
+  location: Section 5.2, Table 4
+- term: Step Correct
+  level: category
+  definition: No errors of the following 7 types are present.
+  definition_verbatim: true
+  location: Figure 11 prompt, Tag Definitions
+- term: Image Cognition Error
+  level: category
+  definition: Misidentification in understanding charts, graphs, objects, or spatial relationships (e.g.,
+    misinterpreting coordinate axes, misjudging geometric shapes, confusing spatial relationships, or
+    inaccurate numerical reading).
+  definition_verbatim: true
+  location: Figure 11 prompt, Tag Definitions
+- term: Misinterpretation of Question Meaning
+  level: category
+  definition: Errors due to misunderstanding question requirements, conditions, or key information (e.g.,
+    misreading questions, ignoring constraints, or misinterpreting instructions).
+  definition_verbatim: true
+  location: Figure 11 prompt, Tag Definitions
+- term: Lack of Relevant Knowledge
+  level: category
+  definition: Inability to understand or integrate subject knowledge (e.g., misinterpreting concepts or
+    using incorrect problem-solving methods).
+  definition_verbatim: true
+  location: Figure 11 prompt, Tag Definitions
+- term: Knowledge Application Error
+  level: category
+  definition: Errors from flawed mastery or misinterpretation of concepts, principles, formulas, or methods
+    (e.g., misapplying theorems or formulas).
+  definition_verbatim: true
+  location: Figure 11 prompt, Tag Definitions
+- term: Logical Process Error
+  level: category
+  definition: Systematic errors in reasoning (e.g., improper use of premises, broken logical chains, insufficient
+    evidence, or flawed argumentation leading to incorrect conclusions).
+  definition_verbatim: true
+  location: Figure 11 prompt, Tag Definitions
+- term: Hallucination Error
+  level: category
+  definition: Factual errors, logical inconsistencies, or unwarranted inferences (e.g., answers contradicting
+    known facts, logical contradictions, or baseless assumptions).
+  definition_verbatim: true
+  location: Figure 11 prompt, Tag Definitions
+- term: Computational Error
+  level: category
+  definition: Specific mistakes in mathematical operations or algebraic manipulations (e.g., arithmetic
+    errors, incorrect equation solving, or flawed factorization).
+  definition_verbatim: true
+  location: Figure 11 prompt, Tag Definitions
+- term: Incomplete Answer Error
+  level: category
+  definition: Failing to provide a final answer or omitting parts of the answer (e.g., only addressing
+    some sub-questions in a multi-part problem).
+  definition_verbatim: true
+  location: Figure 11 prompt, Tag Definitions
+- term: classification accuracy
+  level: metric
+  definition: Accuracy of a process evaluator on each step-level annotation type and overall, on K12-PEBench.
+  definition_verbatim: false
+  location: Section 4.2
+notes: Step categories label each reasoning step; names follow the prompt tag definitions (Section 4.1
+  lists slightly different wording, e.g. "Question misunderstanding", "Logical reasoning error").

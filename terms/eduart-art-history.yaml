@@ -1,0 +1,37 @@
+entry: eduart-art-history
+sources:
+- https://arxiv.org/abs/2607.02007
+extracted: '2026-12-23'
+terms:
+- term: exact match
+  level: metric
+  definition: It is 1 if the predicted option key matches the ground truth and 0 otherwise.
+  definition_verbatim: true
+  location: Section 2.2.2 (Evaluation Metrics)
+  scale: binary
+- term: F1 score
+  level: metric
+  definition: For multiple_choice_check items, the F1 score is computed over the set of selected options.
+  definition_verbatim: true
+  location: Section 2.2.2 (Evaluation Metrics)
+- term: statement accuracy
+  level: metric
+  definition: the proportion of individual statements correctly classified
+  definition_verbatim: true
+  location: Section 2.2.2 (Evaluation Metrics)
+- term: element accuracy
+  level: metric
+  definition: the proportion of elements correctly placed
+  definition_verbatim: true
+  location: Section 2.2.2 (Evaluation Metrics)
+- term: blank accuracy
+  level: metric
+  definition: the proportion of white spaces (the blanks) correctly filled
+  definition_verbatim: true
+  location: Section 2.2.2 (Evaluation Metrics)
+- term: macro-average
+  level: metric
+  definition: the macro-average across all seven question types serves as the primary aggregate, assigning
+    equal weight to each format regardless of its frequency.
+  definition_verbatim: true
+  location: Section 2.2.2 (Evaluation Metrics)

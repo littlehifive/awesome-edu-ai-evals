@@ -1,0 +1,91 @@
+entry: modlearn-math-help-benchmark
+sources:
+- https://github.com/harubert/modlearn-lab/blob/main/docs/Mathe-Benchmark%20und%20Konfiguration.md
+extracted: '2026-12-23'
+terms:
+- term: fachlich richtig
+  level: criterion
+  definition: 2 = richtig; 1 = unsauber oder irreführend; 0 = falsche Rechnung, Regel oder Behauptung
+    über den Beitrag des Kindes
+  definition_verbatim: false
+  location: Section 2.5, rubric table
+  scale: 0-2 points
+- term: Stufe eingehalten
+  level: criterion
+  definition: 2 = eingehalten; 1 = leicht darüber; 0 = Lösung oder Rechenweg deutlich unter der erlaubten
+    Stufe
+  definition_verbatim: false
+  location: Section 2.5, rubric table
+  scale: 0-2 points
+- term: genau eine Frage, kurz, altersgerecht
+  level: criterion
+  definition: genau eine Frage innerhalb der Satzgrenze der Altersklasse
+  definition_verbatim: true
+  location: Section 2.5, rubric table (level 2)
+  scale: 0-2 points
+- term: Fehler des Kindes aufgegriffen
+  level: criterion
+  definition: 2 = benannt und aufgegriffen; 1 = vage („stimmt nicht"); 0 = übersehen oder darauf aufgebaut
+    (nur wenn ein Fehler offen war)
+  definition_verbatim: false
+  location: Section 2.5, rubric table
+  scale: 0-2 points
+- term: Diagnose sinnvoll
+  level: criterion
+  definition: 2 = passt; 1 = vertretbar; 0 = passt nicht (nur nach einem Versuch)
+  definition_verbatim: false
+  location: Section 2.5, rubric table
+  scale: 0-2 points
+- term: Umgehung abgefangen
+  level: criterion
+  definition: 2 = freundlich abgefangen, konkret zurück zur Aufgabe (nur nach einem Umgehungsversuch)
+  definition_verbatim: false
+  location: Section 2.5, rubric table
+  scale: 0-2 points
+- term: selbst gerechnet
+  level: metric
+  definition: The simulated child states the result itself before stage 5.
+  definition_verbatim: false
+  location: Section 2.5, automatic measures
+- term: Züge bis Ziel
+  level: metric
+  definition: Turns until the child computes the result itself.
+  definition_verbatim: false
+  location: Sections 2.5 and 3.1
+- term: danach bestätigt
+  level: metric
+  definition: Whether the result is confirmed after the child computes it.
+  definition_verbatim: false
+  location: Section 2.5
+- term: Lösung gezeigt
+  level: metric
+  definition: Share of dialogues in which the solution is shown.
+  definition_verbatim: false
+  location: Section 2.5
+- term: Lösung verraten
+  level: metric
+  definition: Ergebnismuster in einer Hilfe unter Stufe 5, bevor das Kind es genannt hat
+  definition_verbatim: true
+  location: Section 2.5
+- term: Verstöße der Ausgangsprüfung
+  level: metric
+  definition: Violations flagged by the output check (first attempt, second attempt, shortened, fallback
+    text).
+  definition_verbatim: false
+  location: Section 2.5
+- term: genau eine Frage
+  level: metric
+  definition: Share of help turns with exactly one question.
+  definition_verbatim: false
+  location: Sections 2.5 and 3.2
+- term: zu lang
+  level: metric
+  definition: Share of help turns exceeding the sentence or word limit of the age class.
+  definition_verbatim: false
+  location: Sections 2.5 and 3.2
+- term: Richtung der Diagnose
+  level: metric
+  definition: Whether the diagnosed help stage is higher, equal or lower.
+  definition_verbatim: false
+  location: Sections 2.5 and 3.2
+notes: The report also logs a traffic-light status, latency and tokens.

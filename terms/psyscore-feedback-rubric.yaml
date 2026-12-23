@@ -1,0 +1,59 @@
+entry: psyscore-feedback-rubric
+sources:
+- https://arxiv.org/abs/2606.20287
+extracted: '2026-12-23'
+terms:
+- term: Adaptivity
+  level: dimension
+  definition: Does the depth and complexity of the feedback align with the learner's current cognitive
+    level and ZPD?
+  definition_verbatim: true
+  location: Table 15
+  scale: 1-5 Likert
+- term: Actionability
+  level: dimension
+  definition: Does the feedback provide clear revision paths or scaffolding that the learner can immediately
+    act upon?
+  definition_verbatim: true
+  location: Table 15
+  scale: 1-5 Likert
+- term: Specificity
+  level: dimension
+  definition: Does the feedback cite specific textual evidence rather than offering vague evaluations
+    that increase cognitive load?
+  definition_verbatim: true
+  location: Table 15
+  scale: 1-5 Likert
+- term: Accuracy
+  level: dimension
+  definition: Are diagnostic information, linguistic corrections, and factual statements objectively correct
+    and free of misleading content?
+  definition_verbatim: true
+  location: Table 15
+  scale: 1-5 Likert
+- term: Supportive Tone
+  level: dimension
+  definition: Is the wording empathetic, aiming to reduce learner anxiety while stimulating motivation
+    to revise?
+  definition_verbatim: true
+  location: Table 15
+  scale: 1-5 Likert
+- term: Pedagogical_Value
+  level: dimension
+  definition: Is the feedback supportive and conducive to learning?
+  definition_verbatim: true
+  location: Table 13
+  scale: pairwise A / B / Tie
+- term: win rate
+  level: metric
+  definition: the aggregate win rate to quantify the relative superiority
+  definition_verbatim: true
+  location: Section 3.4.1
+- term: normalized revision gain
+  level: metric
+  definition: Change in essay score between a simulated student's original and feedback-based revision,
+    divided by the score range.
+  definition_verbatim: false
+  location: Section 3.4.2
+  scale: -1 to 1
+notes: The pairwise LLM-judge comparison also uses Specificity, Actionability and an overall preference.

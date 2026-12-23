@@ -1,0 +1,72 @@
+entry: verifier-grounded-logic-feedback
+sources:
+- https://arxiv.org/abs/2609.22553
+extracted: '2026-12-23'
+terms:
+- term: macro-F1
+  level: metric
+  definition: We report macro-F1 as the primary metric because it gives equal weight to all four classes
+  definition_verbatim: true
+  location: Section 5, Diagnostic Correctness (RQ1)
+- term: precision
+  level: metric
+  definition: Per-class precision of the diagnosis label against the verifier reference.
+  definition_verbatim: false
+  location: Table 3
+- term: recall
+  level: metric
+  definition: Per-class recall of the diagnosis label against the verifier reference.
+  definition_verbatim: false
+  location: Table 3
+- term: F1
+  level: metric
+  definition: Per-class F1 of the diagnosis label against the verifier reference.
+  definition_verbatim: false
+  location: Table 3
+- term: F_sys
+  level: metric
+  definition: F_sys measures whether the rationale is faithful to its assigned diagnosis
+  definition_verbatim: true
+  location: Section 5, Faithfulness of the Rationale (RQ2)
+  scale: share of rationales
+- term: F_gt
+  level: metric
+  definition: F_gt measures whether it expresses the verifier’s reference diagnosis.
+  definition_verbatim: true
+  location: Section 5, Faithfulness of the Rationale (RQ2)
+  scale: share of rationales
+- term: mean normalized support
+  level: metric
+  definition: Average normalized NLI support for the assigned and for the reference diagnosis class.
+  definition_verbatim: false
+  location: Section 5, equation 4
+- term: Rationale faithfulness
+  level: dimension
+  definition: 2 = clearly preserves the rationale's diagnosis; 1 = compatible but partial or vague; 0 = contradicts
+    or changes the diagnosis.
+  definition_verbatim: true
+  location: Table 2 and Appendix C prompts
+  scale: 0-2
+- term: Non-revelation
+  level: dimension
+  definition: 2 = reveals no corrective rule, exact formula, or complete next step; 1 = gives a strong partial clue;
+    0 = explicitly reveals one of these.
+  definition_verbatim: true
+  location: Table 2 and Appendix C prompts
+  scale: 0-2
+- term: Pedagogical appropriateness
+  level: dimension
+  definition: 2 = concrete, relevant, and appropriate in depth; 1 = relevant but generic, unclear, or weakly actionable;
+    0 = irrelevant, misleading, or unhelpful.
+  definition_verbatim: true
+  location: Table 2 and Appendix C prompts
+  scale: 0-2
+- term: Diagnostic correctness
+  level: dimension
+  definition: 2 = communicates a concrete property specific to the reference diagnosis;1 = compatible with the diagnosis
+    but generic, vague, or ambiguous;0 = contradicts the diagnosis, targets another class, or treats an erroneous
+    action as correct.
+  definition_verbatim: true
+  location: Table 2 and Appendix C prompts
+  scale: 0-2
+notes: The diagnosis classes are correct, wrong_arity, antecedent_mismatch and wrong_rule.

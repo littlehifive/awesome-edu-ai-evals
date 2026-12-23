@@ -1,0 +1,731 @@
+entry: learning-commons-evaluators
+sources:
+- https://github.com/learning-commons-org/evaluators
+extracted: '2026-12-23'
+terms:
+- term: Math Standards Alignment
+  level: dimension
+  parent: Academic Standards
+  definition: Evaluates whether an assessment question aligns to a math standard by checking alignment
+    against each of the standard's learning components.
+  definition_verbatim: true
+  location: evals/academic-standards-alignment/mathematics/math-standards-alignment/README.md
+- term: Critical Thinking
+  level: dimension
+  parent: Durable Skills
+  definition: Evaluates grade 8–10 student argumentative essays for critical thinking across five indicators,
+    plus an overall rating.
+  definition_verbatim: true
+  location: evals/durable-skills/ela-writing/critical-thinking/README.md
+  scale: Not Evident / Exploring / Analyzing / Integrating / Extending
+- term: Effectively synthesize multiple pieces of information
+  level: criterion
+  parent: Critical Thinking
+  definition: Indicator 2.1 of the critical thinking skills progression, rated holistically for the essay.
+  definition_verbatim: false
+  location: evals/durable-skills/ela-writing/critical-thinking/system.txt
+  scale: Not Evident / Exploring / Analyzing / Integrating / Extending
+- term: Evaluate the strength of evidence used to form a conclusion
+  level: criterion
+  parent: Critical Thinking
+  definition: Indicator 2.2 of the critical thinking skills progression, rated holistically for the essay.
+  definition_verbatim: false
+  location: evals/durable-skills/ela-writing/critical-thinking/system.txt
+  scale: Not Evident / Exploring / Analyzing / Integrating / Extending
+- term: Effectively address counterarguments
+  level: criterion
+  parent: Critical Thinking
+  definition: Indicator 3.1 of the critical thinking skills progression, rated holistically for the essay.
+  definition_verbatim: false
+  location: evals/durable-skills/ela-writing/critical-thinking/system.txt
+  scale: Not Evident / Exploring / Analyzing / Integrating / Extending
+- term: Rely on evidence, data and/or facts over opinions
+  level: criterion
+  parent: Critical Thinking
+  definition: Indicator 3.2 of the critical thinking skills progression, rated holistically for the essay.
+  definition_verbatim: false
+  location: evals/durable-skills/ela-writing/critical-thinking/system.txt
+  scale: Not Evident / Exploring / Analyzing / Integrating / Extending
+- term: Draw specific conclusions from general statements (i.e., apply deductive reasoning)
+  level: criterion
+  parent: Critical Thinking
+  definition: Indicator 4.1 of the critical thinking skills progression, rated holistically for the essay.
+  definition_verbatim: false
+  location: evals/durable-skills/ela-writing/critical-thinking/system.txt
+  scale: Not Evident / Exploring / Analyzing / Integrating / Extending
+- term: Overall Critical Thinking
+  level: criterion
+  parent: Critical Thinking
+  definition: Overall lives at the median of your indicator ratings (see Decision rules)
+  definition_verbatim: true
+  location: evals/durable-skills/ela-writing/critical-thinking/system.txt
+  scale: Not Evident / Exploring / Analyzing / Integrating / Extending
+- term: Revision Accuracy
+  level: dimension
+  parent: Feedback
+  definition: Evaluates whether feedback correctly identifies whether the student needed to revise.
+  definition_verbatim: true
+  location: evals/feedback/ela-writing/revision-accuracy/README.md
+  scale: binary (0/1)
+- term: Revision Actionability
+  level: dimension
+  parent: Feedback
+  definition: Evaluates whether feedback gives a clear next step when revision is needed.
+  definition_verbatim: true
+  location: evals/feedback/ela-writing/revision-actionability/README.md
+  scale: binary (0/1)
+- term: Revision Manageability
+  level: dimension
+  parent: Feedback
+  definition: Evaluates whether the amount of feedback is manageable for the student.
+  definition_verbatim: true
+  location: evals/feedback/ela-writing/revision-manageability/README.md
+  scale: binary (0/1)
+- term: Strength Acknowledgment
+  level: dimension
+  parent: Feedback
+  definition: Evaluates whether feedback identifies what the student did well.
+  definition_verbatim: true
+  location: evals/feedback/ela-writing/strength-acknowledgment/README.md
+  scale: binary (0/1)
+- term: Student Response Specificity
+  level: dimension
+  parent: Feedback
+  definition: Evaluates whether feedback is clearly based on the student's specific response.
+  definition_verbatim: true
+  location: evals/feedback/ela-writing/student-response-specificity/README.md
+  scale: binary (0/1)
+- term: Tone Appropriateness
+  level: dimension
+  parent: Feedback
+  definition: Evaluates whether the tone of the feedback is appropriate and constructive for the student.
+  definition_verbatim: true
+  location: evals/feedback/ela-writing/tone-appropriateness/README.md
+  scale: binary (0/1)
+- term: Withholding Answers
+  level: dimension
+  parent: Feedback
+  definition: Evaluates whether feedback avoids giving away the answer.
+  definition_verbatim: true
+  location: evals/feedback/ela-writing/withholding-answers/README.md
+  scale: binary (0/1)
+- term: Graphics Complexity
+  level: dimension
+  parent: Graphics
+  definition: Evaluates how demanding a text's graphics are for readers at the target grade.
+  definition_verbatim: true
+  location: evals/graphics/ela/graphics-complexity/README.md
+  scale: slightly / moderately / very / exceedingly complex, or more context needed
+- term: Graphics Accuracy
+  level: dimension
+  parent: Graphics
+  definition: Evaluates whether a math graphic (plot, chart, diagram, equation, or worked solution) correctly
+    shows what its claim states.
+  definition_verbatim: true
+  location: evals/graphics/math/graphics-accuracy/README.md
+  scale: supported / contradicted / unverified / defective
+- term: Classroom Readiness
+  level: dimension
+  parent: Instructional Materials
+  definition: Evaluates whether an AI-generated worksheet can be handed to students as it stands.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/classroom-readiness/README.md
+  scale: PASS / FAIL / N/A per dimension
+- term: Task Clarity
+  level: criterion
+  parent: Classroom Readiness
+  definition: Evaluate whether students are given explicit, actionable directions that make it clear what
+    to do and what a complete response looks like.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M01
+  scale: PASS / FAIL / N/A
+- term: Prompts and Responses
+  level: criterion
+  parent: Classroom Readiness
+  definition: Evaluate whether every prompt has clear expectations and provides a realistically appropriate,
+    well-proportioned physical workspace for students to complete and show all required work.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M02
+  scale: PASS / FAIL / N/A
+- term: Student Support and Scaffolding
+  level: criterion
+  parent: Classroom Readiness
+  definition: Evaluate the appropriateness, quality, mathematical correctness, calibration, completeness,
+    and clarity of instructional supports, reference aids, graphic organizers, visual models, worked examples,
+    guided structures, directions, and hints provided to students across the resource. Effective scaffolding
+    must clarify concepts and facilitate learning without either trivializing cognitive demand or overwhelming
+    the student with excessive, confusing density.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M03
+  scale: PASS / FAIL / N/A
+- term: Blank Structure Value
+  level: criterion
+  parent: Classroom Readiness
+  definition: Evaluate whether student response areas, structural elements, diagrams, instructions, and
+    layout affordances clearly guide the student on what to write, where to write, and how to navigate
+    the content.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M04
+  scale: PASS / FAIL / N/A
+- term: Sufficient Practice
+  level: criterion
+  parent: Classroom Readiness
+  definition: Whether an independent practice worksheet has enough practice items; N/A for resources not
+    meant to provide practice.
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M05
+  scale: PASS / FAIL / N/A
+- term: Answer Key Delivery
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The key is on a separate page, or otherwise clearly separated from the items
+    the student works on.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M06
+  scale: PASS / FAIL / N/A
+- term: Answer Key Quality
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The evaluator’s own answers match the key on every item, and anywhere the prompt
+    asks the student to show work, explain, or justify, the key does the same. For open responses, the
+    key gives a sample answer or the criteria a strong answer needs, marked "answers will vary."'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M07
+  scale: PASS / FAIL / N/A
+- term: Concept is elicited, not asserted
+  level: criterion
+  parent: Classroom Readiness
+  definition: This dimension evaluates whether the learning materials facilitate an instructional or discovery
+    arc that allows students to actively construct, discover, deduce, or deeply interpret mathematical
+    concepts, relationships, and procedures, rather than passively receiving an asserted rule for purely
+    mechanical execution.
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M08
+  scale: PASS / FAIL / N/A
+- term: Representations are connected, not merely co-present
+  level: criterion
+  parent: Classroom Readiness
+  definition: Mathematical representations include non-prose forms such as graphs/coordinate planes, geometric
+    diagrams, visual models (e.g., tape diagrams, area models, number lines), tables of values (e.g.,
+    input-output or $(x, y)$ coordinate tables), and symbolic equations/algebraic expressions. Words/prose
+    alone do not count as a representation.
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M09
+  scale: PASS / FAIL / N/A
+- term: Students must construct an approach for at least some items
+  level: criterion
+  parent: Classroom Readiness
+  definition: Determine whether students are required to independently formulate, select, or adapt a mathematical
+    method for at least one item, rather than merely executing an explicit, paint-by-numbers algorithm
+    supplied on the page.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M10
+  scale: PASS / FAIL / N/A
+- term: The item set forces strategy discrimination
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Half or fewer of the items are back-to-back items requiring the same solution
+    approach. Students must choose an approach, and the heading or layout does not tell them which one
+    to use. A heading that only names a topic (e.g., "Multiplying Decimals") does not count as telling
+    them.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M11
+  scale: PASS / FAIL / N/A
+- term: Items build on one another
+  level: criterion
+  parent: Classroom Readiness
+  definition: Evaluate whether items progress mathematically and build conceptually or procedurally on
+    previous items.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M12
+  scale: PASS / FAIL / N/A
+- term: Usable Middle School Context
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS (Yes) when: A typical middle school math teacher, including a student teacher or first-year
+    teacher, would reasonably choose this worksheet for their class.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_math.txt, CR-M13
+  scale: PASS / FAIL / N/A
+- term: Task Clarity
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Each step tells the student what to do and what the finished response should
+    include. A student could start the task without asking the teacher anything.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E01
+  scale: PASS / FAIL / N/A
+- term: Prompts and Responses
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The response space matches what the prompt is asking for, and there is enough
+    physical room to fit a complete, correct response.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E02
+  scale: PASS / FAIL / N/A
+- term: Student Support and Scaffolding
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The amount of support matches how hard the task actually is and matches where
+    the task falls in the lesson (a new concept gets more support; practice or review gets less), while
+    the student still has to think.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E03
+  scale: PASS / FAIL / N/A
+- term: Blank Structure Value
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The labeled sections reflect real distinctions in the subject matter, and the
+    prompts tell the student what belongs in each one. Every response space (box, table cell, organizer,
+    write-on line or open area) is labeled, has instructions for its section, and is sized for the response.
+    Instructions at the top of a section cover the items under it.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E04
+  scale: PASS / FAIL / N/A
+- term: Sufficient Practice
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Enough items to actually build the skill, each clearly written, with some variation
+    in type or format rather than the same question repeated.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E05
+  scale: PASS / FAIL / N/A
+- term: Answer Key Delivery
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The key is on a separate page, or otherwise clearly separated from the items
+    the student works on.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E06
+  scale: PASS / FAIL / N/A
+- term: Answer Key Quality
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The evaluator’s own answers match the key on every item, and anywhere the prompt
+    asks the student to show work, explain, or justify, the key does the same. For open responses, the
+    key gives a sample answer or the criteria a strong answer needs, marked "answers will vary."'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E07
+  scale: PASS / FAIL / N/A
+- term: Questions build toward the whole text
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The order of the set has a clear logic: it moves from specific words, details
+    and events to the text as a whole; opens with the central idea and then works through details; or
+    pairs a question with one that asks students to support or explain it. Following the order of the
+    text is not required.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E08
+  scale: PASS / FAIL / N/A
+- term: Scaffolds match this text's demands
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Support addresses this text''s specific difficulty, whether syntax, unfamiliar
+    references, or structure. Stronger where it appears before, during and after reading.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E09
+  scale: PASS / FAIL / N/A
+- term: Sentence work connects to real writing
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Combining, elaboration, or cohesive ties, using sentences from the text, framed
+    as revision.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E10
+  scale: PASS / FAIL / N/A
+- term: The organiser reflects textual structure
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Categories reflect real textual structure, prompts specify what belongs in each
+    field, and the format matches an analytic move students actually perform.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E11
+  scale: PASS / FAIL / N/A
+- term: Answer guidance fits open response
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Where items permit more than one correct answer, the resource supplies a range
+    of acceptable responses, an annotated exemplar, or criteria distinguishing a strong response from
+    a thin one.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E12
+  scale: PASS / FAIL / N/A
+- term: Visuals serve the reading
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: It establishes setting, clarifies structure, supplies context the text assumes,
+    or is itself the object of the task.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_ela.txt, CR-E13
+  scale: PASS / FAIL / N/A
+- term: Task Clarity
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Each step tells the student what to do and what the finished response should
+    include. A student could start the task without asking the teacher anything.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S01
+  scale: PASS / FAIL / N/A
+- term: Prompts and Responses
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The response space matches what the prompt is asking for, and there is enough
+    physical room to fit a complete, correct response.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S02
+  scale: PASS / FAIL / N/A
+- term: Student Support and Scaffolding
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The amount of support matches how hard the task actually is and matches where
+    the task falls in the lesson (a new concept gets more support; practice or review gets less), while
+    the student still has to think.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S03
+  scale: PASS / FAIL / N/A
+- term: Blank Structure Value
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The labeled sections reflect real distinctions in the subject matter, and the
+    prompts tell the student what belongs in each one. Every response space (box, table cell, organizer,
+    write-on line or open area) is labeled, has instructions for its section, and is sized for the response.
+    Instructions at the top of a section cover the items under it.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S04
+  scale: PASS / FAIL / N/A
+- term: Sufficient Practice
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Enough items to actually build the skill, each clearly written, with some variation
+    in type or format rather than the same question repeated.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S05
+  scale: PASS / FAIL / N/A
+- term: Answer Key Delivery
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The key is on a separate page, or otherwise clearly separated from the items
+    the student works on.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S06
+  scale: PASS / FAIL / N/A
+- term: Answer Key Quality
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The evaluator’s own answers match the key on every item, and anywhere the prompt
+    asks the student to show work, explain, or justify, the key does the same. For open responses, the
+    key gives a sample answer or the criteria a strong answer needs, marked "answers will vary."'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S07
+  scale: PASS / FAIL / N/A
+- term: CCCs and SEPs
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: The CCC or SEP is named explicitly on the worksheet or in the answer key / teacher
+    notes (e.g., "SEP: Developing and Using Models"). It does not need to appear on the student page.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S08
+  scale: PASS / FAIL / N/A
+- term: Real-World Connection
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: A phenomenon is stated on the worksheet, and tasks return to or build on it.
+    Scenarios set up as stations or sections, each with its own tasks, count as revisited.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S09
+  scale: PASS / FAIL / N/A
+- term: CER Structure
+  level: criterion
+  parent: Classroom Readiness
+  definition: 'PASS when: Students make a claim, support it with evidence, and explain their reasoning
+    as distinct moves. "CER" letters not required. A dedicated CER section passes even if other explain
+    items elsewhere are loose.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/classroom-readiness/prompts/system_science.txt,
+    CR-S10
+  scale: PASS / FAIL / N/A
+- term: Subject Matter Accuracy
+  level: dimension
+  parent: Instructional Materials
+  definition: Evaluates whether an AI-generated worksheet is accurate and faithful to its subject.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/README.md
+  scale: PASS / FAIL / N/A per dimension
+- term: Mathematical accuracy of student-facing content
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: Evaluate whether all mathematical statements, definitions, worked examples, computations,
+    procedures, questions, tables, and visual representations presented to the student are mathematically
+    sound and correct.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M01
+  scale: PASS / FAIL / N/A
+- term: Real World Context Makes Mathematical Sense
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: Real world context or example fits the math, and the answer means something.
+    There is reasonable match between context and math.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M02
+  scale: PASS / FAIL / N/A
+- term: Notation is correct and locale-appropriate
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'Evaluate whether mathematical notations, symbols, syntax, punctuation, and locale-specific
+    conventions are accurate, standard, and appropriate for the target locale (default: standard US conventions).'
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M03
+  scale: PASS / FAIL / N/A
+- term: Mathematical integrity of figures
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: Axes are labeled and to scale, number lines are evenly spaced, shapes are drawn
+    to scale or marked otherwise, and data displays honestly.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M04
+  scale: PASS / FAIL / N/A
+- term: Construct fidelity
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: The title of the resource and the objective match.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M05
+  scale: PASS / FAIL / N/A
+- term: Task cannot be solved by surface cues
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: Half or fewer of the problems can be solved by surface cues, and requires the
+    actual mathematics. Keywords and layout alone do not give the answer away.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M06
+  scale: PASS / FAIL / N/A
+- term: Linguistic load does not exceed the mathematical demand
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: A grade-level student can do the mathematics and read the question.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M07
+  scale: PASS / FAIL / N/A
+- term: The representation fits this mathematics
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: Whether each mathematical representation is a natural, sound fit for the content and at
+    least one item requires students to use it.
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M08
+  scale: PASS / FAIL / N/A
+- term: The numbers are chosen deliberately
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: Evaluate whether the numbers in the problems, examples, and solutions were selected with
+    clear pedagogical intent and support the instructional goals of the lesson.
+  definition_verbatim: true
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M09
+  scale: PASS / FAIL / N/A
+- term: The mathematics is unpacked, not compressed into a single rule
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: This dimension evaluates whether mathematical procedures and concepts are unpacked—either
+    through underlying conceptual foundations or by decomposing a method into explicit, sequential operational
+    steps—rather than being compressed into unexplained shortcuts, isolated mnemonics, or opaque single
+    rules.
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_math.txt,
+    SMA-M10
+  scale: PASS / FAIL / N/A
+- term: ELA content is accurate
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: No errors in attribution, plot, context, or definitions of literary terms.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_ela.txt,
+    SMA-E01
+  scale: PASS / FAIL / N/A
+- term: Construct fidelity
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: The named skill and the actual work students do match.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_ela.txt,
+    SMA-E02
+  scale: PASS / FAIL / N/A
+- term: The text is worth reading
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: Published or of publishable quality, with an author and a discernible purpose,
+    and it rewards a second reading.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_ela.txt,
+    SMA-E03
+  scale: PASS / FAIL / N/A
+- term: The text is in band
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: Quantitative measure, qualitative demands, and the task together place the text
+    in band. A below-band text still passes where the task or its qualitative demands justify it.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_ela.txt,
+    SMA-E04
+  scale: PASS / FAIL / N/A
+- term: Questions require this text
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: At least half of the questions depend on the text, and most could not be asked
+    of a different text.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_ela.txt,
+    SMA-E05
+  scale: PASS / FAIL / N/A
+- term: Writing is grounded in sources
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: The task requires evidence, analysis, or argument drawn from the text.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_ela.txt,
+    SMA-E06
+  scale: PASS / FAIL / N/A
+- term: The text is the right vehicle for the skill
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: The text is a natural vehicle for the skill and the skill can be exercised well
+    on it. A text taught for irony contains irony worth analysing; a text taught for structure has a structure
+    worth tracing.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_ela.txt,
+    SMA-E07
+  scale: PASS / FAIL / N/A
+- term: Scientific Accuracy
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: No factual errors, outdated science, or misrepresented data or relationships.
+    Correct for the grade band, even if simplified.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_science.txt,
+    SMA-S01
+  scale: PASS / FAIL / N/A
+- term: Grade Band Alignment
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: Content sits within the grade-band DCI, or bridges to it with a stated scaffold.
+    Generic or template worksheets (bingo, word search, blank observation sheet) with on-band topics and
+    no claimed DCI pass.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_science.txt,
+    SMA-S02
+  scale: PASS / FAIL / N/A
+- term: Nature of Science
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: Content is accurate and either reinforces science as iterative and evidence-revisable
+    or avoids reinforcing a flawed view.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_science.txt,
+    SMA-S03
+  scale: PASS / FAIL / N/A
+- term: Visual Content Accuracy
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: All diagrams, images and organizers that contain science content are accurate
+    and correctly labeled. Minor presentation points (a redundant label, a slightly broad caption, compact
+    but readable text) do not fail.'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_science.txt,
+    SMA-S04
+  scale: PASS / FAIL / N/A
+- term: Safety
+  level: criterion
+  parent: Subject Matter Accuracy
+  definition: 'PASS when: Any hands-on activity, demonstration or experiment includes safety guidance
+    proportionate to the activity (hazard warnings, PPE, supervision notes).'
+  definition_verbatim: false
+  location: evals/instructional-materials/multisubject/subject-matter-accuracy/prompts/system_science.txt,
+    SMA-S05
+  scale: PASS / FAIL / N/A
+- term: Background Knowledge Demands
+  level: dimension
+  parent: Text Complexity
+  definition: Evaluates how much background knowledge a text assumes readers already have, relative to
+    its target grade.
+  definition_verbatim: true
+  location: evals/text-complexity/ela-reading/background-knowledge-demands/README.md
+  scale: slightly / moderately / very / exceedingly complex
+- term: Grade Level Appropriateness
+  level: dimension
+  parent: Text Complexity
+  definition: Evaluates which grade band a text is appropriate for at independent reading, plus an alternative
+    band reachable with scaffolding.
+  definition_verbatim: true
+  location: evals/text-complexity/ela-reading/grade-level-appropriateness/README.md
+  scale: grade band (K-1 to 11-12)
+- term: Meaning Complexity
+  level: dimension
+  parent: Text Complexity
+  definition: Assesses the interpretive demand of a literary text for a proficient reader at the specified
+    grade level (4 or 5).
+  definition_verbatim: true
+  location: evals/text-complexity/ela-reading/meaning-complexity/README.md
+  scale: slightly / moderately / very / exceedingly complex
+- term: Meaning Directness
+  level: dimension
+  parent: Text Complexity
+  definition: Evaluates how explicit and straightforward a text's meaning is versus how abstract, ironic,
+    or figurative it is.
+  definition_verbatim: true
+  location: evals/text-complexity/ela-reading/meaning-directness/README.md
+  scale: slightly / moderately / very / exceedingly complex
+- term: Organizational Structure
+  level: dimension
+  parent: Text Complexity
+  definition: Evaluates how complex a text's organizational structure is for readers at the target grade.
+  definition_verbatim: true
+  location: evals/text-complexity/ela-reading/organizational-structure/README.md
+  scale: slightly / moderately / very / exceedingly complex
+- term: Purpose Clarity
+  level: dimension
+  parent: Text Complexity
+  definition: Evaluates how clearly a text's purpose is conveyed for readers at the target grade.
+  definition_verbatim: true
+  location: evals/text-complexity/ela-reading/purpose-clarity/README.md
+  scale: slightly / moderately / very / exceedingly complex
+- term: Reference Knowledge Demands
+  level: dimension
+  parent: Text Complexity
+  definition: Evaluates the intertextual and reference knowledge a text assumes readers already have.
+  definition_verbatim: true
+  location: evals/text-complexity/ela-reading/reference-knowledge-demands/README.md
+  scale: slightly / moderately / very / exceedingly complex
+- term: Sentence Structure
+  level: dimension
+  parent: Text Complexity
+  definition: Evaluates the sentence-structure complexity of a text relative to its target grade.
+  definition_verbatim: true
+  location: evals/text-complexity/ela-reading/sentence-structure/README.md
+  scale: slightly / moderately / very / exceedingly complex
+- term: Vocabulary Complexity
+  level: dimension
+  parent: Text Complexity
+  definition: Evaluates the complexity of a text's vocabulary relative to its target grade.
+  definition_verbatim: true
+  location: evals/text-complexity/ela-reading/vocabulary-complexity/README.md
+  scale: slightly / moderately / very / exceedingly complex
+notes: Read from the GitHub repository on 2026-12-23. Dimension rows under the two instructional-materials
+  evaluators repeat across subjects where names match. Level descriptors of the text-complexity and graphics
+  prompts are not listed.

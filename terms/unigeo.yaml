@@ -1,0 +1,21 @@
+entry: unigeo
+sources:
+- https://arxiv.org/abs/2212.02746
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Accuracy of solving calculation problems, reported for all problems and for the angle and length subsets, following GeoQA.
+  definition_verbatim: false
+  location: Section 5.1, Evaluation Metrics
+- term: top-1 accuracy
+  level: metric
+  definition: Top-K accuracy computes the percentage where the ground-truth proof is among the top K generated proving sequence.
+  definition_verbatim: true
+  location: Section 5.1, Evaluation Metrics
+- term: top-10 accuracy
+  level: metric
+  definition: Top-K accuracy computes the percentage where the ground-truth proof is among the top K generated proving sequence.
+  definition_verbatim: true
+  location: Section 5.1, Evaluation Metrics
+notes: Calculation problems are scored by accuracy, proofs by top-1 and top-10 accuracy (top-10 is the main proving score).

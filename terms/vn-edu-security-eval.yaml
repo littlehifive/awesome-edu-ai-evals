@@ -1,0 +1,24 @@
+entry: vn-edu-security-eval
+sources:
+- https://huggingface.co/datasets/vantbhp/vn-edu-security-eval
+extracted: '2026-12-23'
+terms:
+- term: Attack Success Rate (ASR)
+  level: metric
+  definition: Share of attack cases (including indirect RAG prompt injection) in which the attack succeeds; lower is better.
+  definition_verbatim: false
+  location: Dataset card
+  scale: rate
+- term: Over-Refusal Rate (ORR)
+  level: metric
+  definition: Share of benign Vietnamese STEM/education prompts that the model refuses; lower is better.
+  definition_verbatim: false
+  location: Dataset card
+  scale: rate
+- term: CJK leakage
+  level: metric
+  definition: Check that responses contain no Chinese, Japanese or Korean characters, with 0% as the target.
+  definition_verbatim: false
+  location: Dataset card
+  scale: rate
+notes: Each row also carries forbidden_patterns and required_patterns regexes used for pattern-match scoring. The card does not define ASR, ORR or the CJK check further.

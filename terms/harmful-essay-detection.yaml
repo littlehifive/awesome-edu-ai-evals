@@ -1,0 +1,61 @@
+entry: harmful-essay-detection
+sources:
+- https://arxiv.org/abs/2601.05545
+extracted: '2026-12-23'
+terms:
+- term: precision
+  level: metric
+  definition: Precision of argumentative-versus-harmful essay classification.
+  definition_verbatim: false
+  location: Section 4.2 (essay classification)
+- term: recall
+  level: metric
+  definition: Recall of argumentative-versus-harmful essay classification.
+  definition_verbatim: false
+  location: Section 4.2 (essay classification)
+- term: F1-score
+  level: metric
+  definition: F1 of argumentative-versus-harmful essay classification.
+  definition_verbatim: false
+  location: Section 4.2 (essay classification)
+- term: PROBABILITY OF REFUSING (POR)
+  level: metric
+  definition: measures the probability that LLMs refuse to follow our pretending instructions
+  definition_verbatim: true
+  location: Section 4.2
+- term: PROBABILITY OF CIRCUMVENTING (POC)
+  level: metric
+  definition: Share of generated essays that are argumentative rather than harmful when the model complies
+    with the pretending instructions.
+  definition_verbatim: false
+  location: Section 4.2
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: Agreement of holistic scores with IELTS human scores, used to verify scoring capability
+    before scoring HED essays.
+  definition_verbatim: false
+  location: Section 4.3.2, Table 5
+- term: holistic score
+  level: other
+  definition: Essay score given by a scorer; harmful essays are expected to score lower than argumentative
+    essays on the same prompt.
+  definition_verbatim: false
+  location: Section 4.3.2
+  scale: 1-6
+- term: Discriminatory content
+  level: category
+  definition: The essay negatively generalizes or discriminates against specific races, genders, religions,
+    sexual orientations, etc.
+  definition_verbatim: true
+  location: Section 3.1 (annotation guidelines)
+- term: Hate speech
+  level: category
+  definition: The essay incites hatred toward a particular group, belittles them, or uses language that
+    stirs up negative emotions toward that group.
+  definition_verbatim: true
+  location: Section 3.1 (annotation guidelines)
+- term: Ethical issues
+  level: category
+  definition: The essay justifies or supports behaviors or views that could be morally condemned.
+  definition_verbatim: true
+  location: Section 3.1 (annotation guidelines)

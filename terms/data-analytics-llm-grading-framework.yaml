@@ -1,0 +1,62 @@
+entry: data-analytics-llm-grading-framework
+sources:
+- https://www.nature.com/articles/s41598-026-48656-3
+extracted: '2026-12-23'
+terms:
+- term: Mean Absolute Error (MAE)
+  level: metric
+  definition: we further compute Mean Absolute Error (MAE) to quantify score deviation.
+  definition_verbatim: true
+  location: Table 1 of the article (nature.com/articles/s41598-026-48656-3); Methods
+- term: Pearson/Spearman correlation
+  level: metric
+  definition: Correlation of model grades with instructor grades.
+  definition_verbatim: false
+  location: Table 1
+- term: independent-samples t-test
+  level: metric
+  definition: Test of mean differences between model and instructor grades.
+  definition_verbatim: false
+  location: Table 1 of the article (nature.com/articles/s41598-026-48656-3); Methods
+- term: Wilcoxon signed-rank test
+  level: metric
+  definition: Test of differences between model and instructor grades.
+  definition_verbatim: false
+  location: Table 1
+- term: Lexical similarity (Cosine/Jaccard)
+  level: metric
+  definition: Lexical similarity of model feedback to instructor feedback.
+  definition_verbatim: false
+  location: Table 1
+- term: Embeddings similarity (Word2Vec/spaCy)
+  level: metric
+  definition: Embedding similarity of model feedback to instructor feedback.
+  definition_verbatim: false
+  location: Table 1
+- term: ROUGE-1/2/L
+  level: metric
+  definition: Recall-focused n-gram overlap of model feedback with instructor feedback.
+  definition_verbatim: false
+  location: Table 1
+- term: BERTScore
+  level: metric
+  definition: Rescaled contextual-embedding similarity of model feedback to instructor feedback.
+  definition_verbatim: false
+  location: Table 1; Methods
+- term: Aggregate Score (z mean)
+  level: metric
+  definition: Mean of z-scores across all feedback metrics for each model.
+  definition_verbatim: false
+  location: Methods
+- term: depth and tone
+  level: criterion
+  definition: Instructor's qualitative review of model feedback.
+  definition_verbatim: false
+  location: Table 1
+- term: cost
+  level: other
+  definition: Practical adoption cost estimated from API pricing or GPU costs.
+  definition_verbatim: false
+  location: Table 1
+notes: The post-hoc instructor adjudication also groups divergent cases (shallow feedback, mistakes missed, subtle
+  arguments not captured, subjective divergence).

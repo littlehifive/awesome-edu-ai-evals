@@ -1,0 +1,50 @@
+entry: leaf-plus-plus
+sources:
+- https://github.com/misgna/leaf-plusplus
+- https://doi.org/10.1109/access.2025.3646052
+extracted: '2026-12-23'
+terms:
+- term: alignment_with_topic
+  level: criterion
+  definition: Score regarding alignment with the topic (response to the topic).
+  definition_verbatim: true
+  location: Repository README
+  scale: integer trait score (values 2-4 seen in dev.csv; range not stated)
+- term: spelling_grammar_style
+  level: criterion
+  definition: Score on spelling, grammar, and writing style issues.
+  definition_verbatim: true
+  location: Repository README
+  scale: integer trait score (values 2-4 seen in dev.csv; range not stated)
+- term: clarity_of_view_point
+  level: criterion
+  definition: Score on the clarity of the author's point of view.
+  definition_verbatim: true
+  location: Repository README
+  scale: integer trait score (values 2-4 seen in dev.csv; range not stated)
+- term: arguments_supporting_details
+  level: criterion
+  definition: Score on arguments and supporting details in the essay.
+  definition_verbatim: true
+  location: Repository README
+  scale: integer trait score (values 2-4 seen in dev.csv; range not stated)
+- term: overall
+  level: other
+  definition: Overall essay score column in the released CSV files.
+  definition_verbatim: false
+  location: dev.csv
+- term: similarity to the reference feedback
+  level: metric
+  definition: Score2Feedback examines whether trait scores guide LLMs to generate feedback similar to
+    the reference feedback.
+  definition_verbatim: true
+  location: Abstract (Score2Feedback)
+- term: improved trait scores after revision
+  level: metric
+  definition: Feedback2Score evaluates whether using reference feedback to revise an essay improves trait
+    scores.
+  definition_verbatim: true
+  location: Abstract (Feedback2Score)
+notes: The IEEE Access full text was not read (IEEE Xplore refused automated access), so the similarity
+  metrics are not named and the trait scale is not confirmed. The last two terms are named descriptively
+  from the abstract.

@@ -1,0 +1,257 @@
+entry: qua-rc
+sources:
+- https://nejlt.ep.liu.se/article/view/4939
+- https://github.com/dkalpakchi/QUA-RC
+extracted: '2026-12-23'
+terms:
+- term: Formatting errors
+  level: category
+  definition: the stem or the alternatives do not follow the formatting requested in the prompt. Such
+    errors can be easily edited.
+  definition_verbatim: true
+  location: Section 4.1 Problem categorisation; Appendix A
+- term: Language errors
+  level: category
+  definition: problems related to inaccurate use of language in terms of its syntax, punctuation, grammatical
+    or lexical norms, while the meaning of the stem and the alternatives is clear.
+  definition_verbatim: true
+  location: Section 4.1 Problem categorisation; Appendix A
+- term: Semantic errors
+  level: category
+  definition: problems which (might) lead to misinterpretation of the stem or the alternatives, or completely
+    prevent a reader from understanding the meaning of these.
+  definition_verbatim: true
+  location: Section 4.1 Problem categorisation; Appendix A
+- term: Content-related errors
+  level: category
+  definition: problems which keep MCQs incomplete (e.g., abruptly cut stem, lack of alternatives) or affect
+    the stem or the alternative(s) so that their meaning does not correspond to that conveyed by the related
+    text.
+  definition_verbatim: true
+  location: Section 4.1 Problem categorisation; Appendix A
+- term: Not a formatted list
+  level: criterion
+  parent: Formatting errors
+  definition: the generated alternatives are arranged in a line, which does not comply with the prompt
+    and thus is considered to be an error made by the model.
+  definition_verbatim: true
+  location: Appendix A, Formatting errors
+- term: Wrong letters
+  level: criterion
+  parent: Formatting errors
+  definition: the generated alternatives are marked with symbols other than prompted (а, б, в, г), which
+    also includes upper case or a different script (e.g., latin) used by the model.
+  definition_verbatim: true
+  location: Appendix A, Formatting errors
+- term: Fixable grammatical errors
+  level: criterion
+  parent: Language errors
+  definition: a phrase/sentence contains a faulty, uncommon, or controversial usage of the Ukrainian language
+    (e.g., misuse of grammar cases, verb tenses or voices, breaking grammatical alternation rules, etc.),
+    which can be clearly identified and fixed by applying corresponding rules.
+  definition_verbatim: true
+  location: Appendix A, Language errors
+- term: Lexical errors
+  level: criterion
+  parent: Language errors
+  definition: a word/phrase is used in an inappropriate meaning, repeats another root word or phrase from
+    the same sentence, is missing or redundant to express the intended idea.
+  definition_verbatim: true
+  location: Appendix A, Language errors
+- term: Punctuation errors
+  level: criterion
+  parent: Language errors
+  definition: punctuation marks are missing, redundant, or incorrectly used in the sentence, according
+    to the Ukrainian grammar.
+  definition_verbatim: true
+  location: Appendix A, Language errors
+- term: Spelling errors
+  level: criterion
+  parent: Language errors
+  definition: a word/phrase is formed incorrectly in terms of choice of letters, order of letters, capitalisation
+    or usage of special characters/symbols according to the rules of Ukrainian.
+  definition_verbatim: true
+  location: Appendix A, Language errors
+- term: Syntax errors
+  level: criterion
+  parent: Language errors
+  definition: a phrase/sentence is incorrectly built in terms of agreement between its parts or choice
+    of the parts of speech (mainly function words), which might partially or completely prevent the reader
+    from understanding the meaning.
+  definition_verbatim: true
+  location: Appendix A, Language errors
+- term: Word order problems
+  level: criterion
+  parent: Language errors
+  definition: an incorrect or awkward placing of the words in a sentence which makes it more difficult
+    to understand the meaning or breaks sentence structure rules fixed in the grammar.
+  definition_verbatim: true
+  location: Appendix A, Language errors
+- term: Ambiguous formulation
+  level: criterion
+  parent: Semantic errors
+  definition: a phrase/sentence is formulated in an unclear way which allows several possible interpretations
+    in the given context.
+  definition_verbatim: true
+  location: Appendix A, Semantic errors
+- term: Misleading grammatical errors
+  level: criterion
+  parent: Semantic errors
+  definition: a faulty, uncommon, or controversial usage of the Ukrainian language (e.g., misuse of grammar
+    cases, verb tenses or voices, breaking grammatical alternation rules, etc.) or a combination of these
+    which prevents from understanding the meaning. The only possible fix to the problem is re-writing
+    the major part(s) of the stem or alternative(s).
+  definition_verbatim: true
+  location: Appendix A, Semantic errors
+- term: Too literal text interpretation
+  level: criterion
+  parent: Semantic errors
+  definition: a phrase or sentence is taken verbatim from the text to the stem or alternative so that
+    a corresponding part of the MCQ sounds incomplete, unclear, or weird.
+  definition_verbatim: true
+  location: Appendix A, Semantic errors
+- term: Too general text interpretation
+  level: criterion
+  parent: Semantic errors
+  definition: a phrase or sentence in the stem is extracted from the text without all necessary details
+    for the stem to be evident, context-related, and answerable with one of the given alternatives.
+  definition_verbatim: true
+  location: Appendix A, Semantic errors
+- term: Not in the interrogative form
+  level: criterion
+  parent: Semantic errors
+  definition: the stem is given in the form of a fill-in-the-gap or continue-thesentence tasks which does
+    not comply with the prompt and thus is considered as an error made by the model.
+  definition_verbatim: true
+  location: Appendix A, Semantic errors
+- term: Present-day reference
+  level: criterion
+  parent: Semantic errors
+  definition: the requested information is related to the period of time defined by the words “currently”,
+    “recently”, “today” (or similar) in the text, while the same formulation in the stem tends to become
+    irrelevant with the pass of time and might then confuse a reader. Moreover, sometimes the key changes
+    as time passes by, for instance, if the stem inquires about the number of months between “today” and
+    some event, which means that the key will require adjustment with the pass of time.
+  definition_verbatim: true
+  location: Appendix A, Semantic errors
+- term: Subjective formulation
+  level: criterion
+  parent: Semantic errors
+  definition: the stem or alternative requires evaluation of an object or phenomenon based on a reader’s
+    personal opinion, feelings or experience, where the reader’s answer will likely lack grounds for support
+    or disapproval, and consequently, for objective evaluation.
+  definition_verbatim: true
+  location: Appendix A, Semantic errors
+- term: Answerable without reading the text
+  level: criterion
+  parent: Content-related errors
+  definition: it is possible to answer the question by analysing the stem and alternatives, without reading
+    the given passage.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Incomplete alternatives
+  level: criterion
+  parent: Content-related errors
+  definition: the process of generating alternatives was started but then stopped for some reason, so
+    the alternatives are cut.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Incomplete question
+  level: criterion
+  parent: Content-related errors
+  definition: the process of generating the stem was started but then stopped for some reason, so both
+    the stem and the set of alternatives are cut.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Inconsistency A-A
+  level: criterion
+  parent: Content-related errors
+  definition: alternatives within one and the same MCQ do not correspond in represented type of content.
+    For instance, the stem asks about the kind of the objects, while the alternatives are “long and round”
+    (naming the form), “white and blue” (naming the colour).
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Inconsistency S-A
+  level: criterion
+  parent: Content-related errors
+  definition: information requested by the stem does not match with the type of information provided by
+    one or more of the alternatives within one and the same MCQ. For instance, the stem asks about the
+    shape of the objects, whereas at least one of the alternatives provides colors.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Inconsistency S-T
+  level: criterion
+  parent: Content-related errors
+  definition: information requested by the stem is not provided or cannot be inferred from the text.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Inconsistency T-A
+  level: criterion
+  parent: Content-related errors
+  definition: information provided in the text does not correspond semantically to that in the alternative.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Makes no sense
+  level: criterion
+  parent: Content-related errors
+  definition: the combination of words/phrases in the stem makes its meaning either incomprehensible or
+    hardly plausible for a real life context-related situation.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Makes no sense for RC
+  level: criterion
+  parent: Content-related errors
+  definition: the stem is grammatically and semantically correct (or can be easily edited to be correct)
+    but focuses on the details from the given text which are not strictly important to make relevant inferences
+    and understand the meaning.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: No alternatives
+  level: criterion
+  parent: Content-related errors
+  definition: not a single alternative was generated by the model; it is, though, possible, that the model
+    still presented the correct answer for the corresponding stem.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: No correct answer
+  level: criterion
+  parent: Content-related errors
+  definition: among the generated alternatives, not a single one can be considered as a key to the stem.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Not answerable with the text
+  level: criterion
+  parent: Content-related errors
+  definition: the given text provides no information for a reader to be able to answer the generated stem.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Prompt-based
+  level: criterion
+  parent: Content-related errors
+  definition: the generated MCQ or its part is based on information from the prompt rather than that from
+    the given text.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: One alternative
+  level: criterion
+  parent: Content-related errors
+  definition: from the requested number of alternatives (two, three, or four), only one alternative was
+    generated by the model, which does not comply with the prompt and thus is considered as an error made
+    by the model.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: Overlapping alternatives
+  level: criterion
+  parent: Content-related errors
+  definition: more than one alternative satisfy the conditions stated in the stem and thus result in more
+    than one key for the MCQ, not complying with the prompt.
+  definition_verbatim: true
+  location: Appendix A, Content-related errors
+- term: accuracy
+  level: metric
+  definition: Agreement of an answer with the released answer key; implied by the multiple-choice format,
+    the paper does not report it as a model score.
+  definition_verbatim: false
+  location: Dataset (quarc.json answer keys)
+notes: The named terms are the error typology used to judge GPT-3 generated questions (problems are what
+  make an item kept, revised or discarded). Definitions copied from the PDF with line-break hyphens joined.

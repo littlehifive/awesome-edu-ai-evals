@@ -1,0 +1,23 @@
+entry: ncertqabench
+sources:
+- https://www.researchsquare.com/article/rs-9334872/v1.pdf
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-L
+  level: metric
+  definition: ROUGE-L [12] measures the longest common subsequence between a generated answer and the
+    reference.
+  definition_verbatim: true
+  location: Section 4.5 (preprint); character-level for Hindi
+- term: BERTScore
+  level: metric
+  definition: Semantic similarity between prediction and reference using bert-base-multilingual-cased
+    embeddings.
+  definition_verbatim: false
+  location: Section 4.5
+- term: Exact Match (EM)
+  level: metric
+  definition: a prediction is correct only if it matches the reference character-for-character after lowercasing
+    and whitespace normalisation.
+  definition_verbatim: true
+  location: Section 4.5

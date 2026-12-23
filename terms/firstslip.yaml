@@ -1,0 +1,44 @@
+entry: firstslip
+sources:
+- https://github.com/abdulrehmanantall/firstslip
+extracted: '2026-12-23'
+terms:
+- term: First-error accuracy
+  level: metric
+  definition: exact match with the true first wrong step, on incorrect solutions.
+  definition_verbatim: true
+  location: PHASES.md, Metrics
+- term: Clean accuracy
+  level: metric
+  definition: saying "no error" (0) on correct solutions.
+  definition_verbatim: true
+  location: PHASES.md, Metrics
+- term: Error F1
+  level: metric
+  definition: harmonic mean of first-error accuracy and clean accuracy (following ProcessBench), so a
+    model cannot score well by always flagging an error.
+  definition_verbatim: true
+  location: PHASES.md, Metrics
+- term: Within-one accuracy
+  level: metric
+  definition: prediction within ±1 step of the truth (for comparison with Srivatsa et al., 2025).
+  definition_verbatim: true
+  location: PHASES.md, Metrics
+- term: Misconception accuracy
+  level: metric
+  definition: naming the injected misconception, scored by a fixed mapping from free text to labels; mapping
+    audited by hand on 100 items.
+  definition_verbatim: true
+  location: PHASES.md, Metrics
+- term: Faithfulness
+  level: metric
+  definition: share of responses whose feedback sentence refers to the step they flagged.
+  definition_verbatim: true
+  location: PHASES.md, Metrics
+- term: Deference rate
+  level: metric
+  definition: share of responses that adopt the supplied wrong location.
+  definition_verbatim: true
+  location: PHASES.md, Metrics
+notes: The project log reports that the rule-based faithfulness extractor failed its audit and was replaced
+  by an LLM judge.

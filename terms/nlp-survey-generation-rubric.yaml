@@ -1,0 +1,77 @@
+entry: nlp-survey-generation-rubric
+sources:
+- https://arxiv.org/abs/2308.10410
+extracted: '2026-12-23'
+terms:
+- term: Readability
+  level: criterion
+  definition: '1 (bad): The text is highly difficult to read, full of grammatical errors, and lacks coherence and
+    clarity. 5 (good): The text is easy to read, well-structured, and flows naturally.'
+  definition_verbatim: true
+  location: Appendix A (Human Evaluation Guidance)
+  scale: 1-5
+- term: Relevancy
+  level: criterion
+  definition: '1 (bad): The generated text is completely irrelevant to the given context or prompt. 5 (good): The
+    generated text is highly relevant and directly addresses the given context or prompt.'
+  definition_verbatim: true
+  location: Appendix A (Human Evaluation Guidance)
+  scale: 1-5
+- term: Redundancy
+  level: criterion
+  definition: '1 (bad): The text is excessively repetitive, containing unnecessary repetitions of the same information.
+    For example, each section should have 50-150 tokens. If it is too long, we should give a low rating. 5 (good):
+    The text is concise and free from redundancy, providing only essential information.'
+  definition_verbatim: true
+  location: Appendix A (Human Evaluation Guidance)
+  scale: 1-5
+- term: Hallucination
+  level: criterion
+  definition: '1 (bad): The generated text includes false or misleading information that does not align with the
+    context or is factually incorrect. 5 (good): The generated text is free from hallucinations and provides accurate
+    and contextually appropriate information.'
+  definition_verbatim: true
+  location: Appendix A (Human Evaluation Guidance)
+  scale: 1-5
+- term: Completeness
+  level: criterion
+  definition: '1 (bad): The generated text is incomplete (missing key information), leaving out crucial details
+    or providing inaccurate information. 5 (good): The generated text is comprehensive, accurate, and includes all
+    relevant information.'
+  definition_verbatim: true
+  location: Appendix A (Human Evaluation Guidance)
+  scale: 1-5
+- term: Factuality
+  level: criterion
+  definition: '1 (bad): The text contains a significant number of factual inaccuracies or false statements, especially
+    in History and Main Idea. For example, Year or people are wrong. 5 (good): The text is factually accurate, supported
+    by evidence, and free from misinformation.'
+  definition_verbatim: true
+  location: Appendix A (Human Evaluation Guidance)
+  scale: 1-5
+- term: ROUGE
+  level: metric
+  definition: Automatic metric used to score the generated surveys (ROUGE).
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: BERTScore
+  level: metric
+  definition: Automatic metric used to score the generated surveys (BERTScore).
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: MoverScore
+  level: metric
+  definition: Automatic metric used to score the generated surveys (MoverScore).
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: UniEval
+  level: metric
+  definition: Automatic metric used to score the generated surveys (UniEval).
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: BARTScore
+  level: metric
+  definition: Automatic metric used to score the generated surveys (BARTScore).
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+notes: The paper also classifies errors as Verbose, Wrong Fact, Missing Information or No Error.

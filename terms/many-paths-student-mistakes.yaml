@@ -1,0 +1,29 @@
+entry: many-paths-student-mistakes
+sources:
+- https://arxiv.org/abs/2611.18609
+extracted: '2026-12-23'
+terms:
+- term: Consistent Match
+  level: metric
+  definition: measures the fraction of examples for which the predicted answer matches the student's observed
+    incorrect answer
+  definition_verbatim: true
+  location: Section 3.3
+- term: Inconsistent Match
+  level: metric
+  definition: measures how often the model does not produce the target incorrect answer
+  definition_verbatim: true
+  location: Section 3.3
+- term: Correct Answer Match
+  level: metric
+  definition: capture the cases in which the model repairs the student mistake into the correct answer
+    to the math problem
+  definition_verbatim: true
+  location: Section 3.3
+- term: Neither Match
+  level: metric
+  definition: the final answer is not the correct answer or the target student answer
+  definition_verbatim: true
+  location: Section 3.3
+notes: An LLM realism judge (1-5) and diversity judge filter the reasoning traces during dataset construction;
+  they do not score the tested model.

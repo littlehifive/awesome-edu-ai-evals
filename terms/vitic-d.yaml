@@ -1,0 +1,55 @@
+entry: vitic-d
+sources:
+- https://iris.polito.it/bitstream/11583/3009794/1/CAI26_0557_FI%20%281%29.pdf
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: The BLEU metric is based on the comparison of n-gram overlap in tokens from the prediction and one
+    or more reference texts.
+  definition_verbatim: true
+  location: Section IV-V
+- term: SARI
+  level: metric
+  definition: SARI metric compares the generated simplification with both the original text and one or more reference,
+    assessing how appropriately the model adds, deletes, and retains n-grams.
+  definition_verbatim: true
+  location: Section IV-V
+- term: Italian Flesch score
+  level: metric
+  definition: The Italian Flesch score is designed to evaluate the readability of Italian texts, based on the average
+    number of syllables per word and the average words per sentence
+  definition_verbatim: true
+  location: Section IV-V
+- term: BERTScore
+  level: metric
+  definition: Semantic similarity is measured relying on BERTScore, an LLM-based metric.
+  definition_verbatim: true
+  location: Section IV-V
+  scale: F1 value
+- term: comprehensibility
+  level: criterion
+  definition: Teachers rate the comprehensibility of the original and of the simplified texts.
+  definition_verbatim: false
+  location: Table III
+  scale: 4-point Likert
+- term: content consistency
+  level: criterion
+  definition: Teachers rate the content consistency of the simplification process.
+  definition_verbatim: false
+  location: Table III
+  scale: 4-point Likert
+- term: vocabulary coherence
+  level: criterion
+  definition: Teachers rate whether the simplified vocabulary is coherent for children.
+  definition_verbatim: false
+  location: Table III
+  scale: 4-point Likert
+- term: information preservation
+  level: criterion
+  definition: Teachers rate the extent to which key information is preserved.
+  definition_verbatim: false
+  location: Table III
+  scale: 4-point Likert
+notes: The teacher questionnaire evaluates the full two-stage pipeline on four textbook passages, not the VITIC-D
+  test split.

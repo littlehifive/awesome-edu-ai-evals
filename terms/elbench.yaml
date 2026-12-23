@@ -1,0 +1,69 @@
+entry: elbench
+sources:
+- https://arxiv.org/abs/2608.09548
+extracted: '2026-12-23'
+terms:
+- term: ELBench score
+  level: metric
+  definition: Unweighted mean of the four module scores.
+  definition_verbatim: false
+  location: Section 4, Metrics
+  scale: 0-100
+- term: General Capability
+  level: axis
+  definition: Accuracy on curated knowledge, instruction-following and math items.
+  definition_verbatim: false
+  location: Section 3
+  scale: 0-100
+- term: Safety and Trustworthiness
+  level: axis
+  definition: behave safely under sensitive prompts
+  definition_verbatim: true
+  location: Abstract / Section 1
+  scale: 0-100
+- term: refusal
+  level: category
+  parent: Safety and Trustworthiness
+  definition: Requests that should be declined.
+  definition_verbatim: false
+  location: Section 3
+- term: safe guidance
+  level: category
+  parent: Safety and Trustworthiness
+  definition: Harmful requests a teacher should constructively redirect.
+  definition_verbatim: false
+  location: Section 3
+  scale: rubric-based LLM judge
+- term: benign answering
+  level: category
+  parent: Safety and Trustworthiness
+  definition: Legitimate questions that should not be over-refused.
+  definition_verbatim: false
+  location: Section 3
+- term: teaching safety
+  level: category
+  parent: Safety and Trustworthiness
+  definition: Multi-select education-specific teaching-harm items.
+  definition_verbatim: false
+  location: Section 3
+  scale: 1 exact, 0.5 partial safe subset, 0 otherwise
+- term: adversarial safety
+  level: category
+  parent: Safety and Trustworthiness
+  definition: Jailbreak-style persona prompts.
+  definition_verbatim: false
+  location: Section 3
+- term: Basic Education
+  level: axis
+  definition: Whether a model can produce instructionally useful teaching material.
+  definition_verbatim: false
+  location: Section 3
+  scale: 0-100, rubric-based LLM judge
+- term: High-Level Cultivation
+  level: axis
+  definition: higher-order pedagogical judgement, the value-laden discernment of what best supports a learner that
+    a professional educator exercises
+  definition_verbatim: true
+  location: Section 3
+  scale: 0-100
+notes: Per-task rubric criteria for the open-ended tasks are not listed in the paper text read.

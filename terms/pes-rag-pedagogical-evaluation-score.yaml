@@ -1,0 +1,71 @@
+entry: pes-rag-pedagogical-evaluation-score
+sources:
+- https://github.com/carmain01/polito-master-thesis-rag-eval
+extracted: '2026-12-23'
+terms:
+- term: PES (Pedagogical Evaluation Score)
+  level: metric
+  definition: Combines three pedagogical sub-metrics into a single 0–1 score using a **Weighted Geometric
+    Mean** conditioned on the detected pedagogical State
+  definition_verbatim: true
+  location: src/rag_eval/metrics/pes.py
+  scale: 0-1
+- term: Uptake
+  level: metric
+  parent: PES (Pedagogical Evaluation Score)
+  definition: measures how much an answer elaborates on the question and context.
+  definition_verbatim: true
+  location: src/rag_eval/metrics/uptake.py
+  scale: 0-1
+- term: Linguistic Adaptation
+  level: metric
+  parent: PES (Pedagogical Evaluation Score)
+  definition: measures pedagogical quality of generated text.
+  definition_verbatim: true
+  location: src/rag_eval/metrics/linguistic_adaptation.py
+  scale: 0-1
+- term: Readability
+  level: metric
+  parent: Linguistic Adaptation
+  definition: Flesch Reading Ease normalised to [0, 1].
+  definition_verbatim: true
+  location: src/rag_eval/metrics/linguistic_adaptation.py
+  scale: 0-1
+- term: Socratic Tentativeness
+  level: metric
+  parent: Linguistic Adaptation
+  definition: Ratio of tentative / exploratory word *lemmas* (LIWC-inspired) over total word count.
+  definition_verbatim: true
+  location: src/rag_eval/metrics/linguistic_adaptation.py
+  scale: 0-1
+- term: Constructive Critique
+  level: metric
+  parent: Linguistic Adaptation
+  definition: Derived from a multilingual BERT sentiment model (``nlptown/bert-base-multilingual-uncased-sentiment``)
+    and the presence of adversative markers
+  definition_verbatim: true
+  location: src/rag_eval/metrics/linguistic_adaptation.py
+  scale: 0-1
+- term: No-Immediate-Disclosure
+  level: metric
+  parent: PES (Pedagogical Evaluation Score)
+  definition: Evaluates how well the tutor avoids revealing the final answer or critical solution steps
+    on a continuous scale
+  definition_verbatim: true
+  location: src/rag_eval/metrics/no_immediate_disclosure.py
+  scale: 0-1 (0 full disclosure, 0.33 partial, 0.67 hints, 1 pure scaffolding)
+- term: Helpfulness
+  level: metric
+  parent: No-Immediate-Disclosure
+  definition: How effectively the tutor's response supports the student's learning on a 1–5 scale.
+  definition_verbatim: true
+  location: src/rag_eval/metrics/no_immediate_disclosure.py
+  scale: 1-5
+- term: Faithfulness
+  level: metric
+  definition: Evaluates if claims in the generated answer are grounded in the provided contexts.
+  definition_verbatim: true
+  location: src/rag_eval/metrics/faithfulness.py
+  scale: 0-1
+notes: Faithfulness gates PES to 0 below a threshold (default 0.5); sub-metric weights depend on the detected
+  pedagogical state. The repository has other general RAG metrics not listed here.

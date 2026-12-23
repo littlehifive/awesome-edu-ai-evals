@@ -1,0 +1,205 @@
+entry: teaching-monster-2026
+sources:
+- https://arxiv.org/abs/2608.08852
+extracted: '2026-12-23'
+terms:
+- term: Content Accuracy
+  level: dimension
+  definition: Content Accuracy measures factual correctness and whether the claims in the exposition are
+    free of hallucination.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 1-5
+- term: Pedagogical Logic
+  level: dimension
+  definition: Pedagogical Logic measures the scaffolding of the instruction, its coherence, and the clarity
+    of the expository process.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 1-5
+- term: Learner Adaptability
+  level: dimension
+  definition: Learner Adaptability measures whether the instructional content matches the given learner
+    persona, including the learner’s grade level, attention span, and prior knowledge.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 1-5
+- term: Engagement and Multimodal Presentation
+  level: dimension
+  definition: Engagement and Multimodal Presentation measures the pacing of the narration, the alignment
+    between the visuals and the speech, and whether instructional strategies such as analogies are used
+    appropriately to elicit the learner’s engagement.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 1-5
+- term: Scaffolding Failure
+  level: criterion
+  parent: Content Accuracy
+  definition: Penalizes skipped rationale or derivation steps (formula or logic leaps); rewards step-complete
+    motivation.
+  definition_verbatim: false
+  location: Appendix B.2, Table 5
+  scale: bonus or penalty from a 4.0 baseline
+- term: Pure Calculation Bias
+  level: criterion
+  parent: Content Accuracy
+  definition: Penalizes calculation heavily outweighing the conceptual explanation.
+  definition_verbatim: false
+  location: Appendix B.2, Table 5
+  scale: bonus or penalty from a 4.0 baseline
+- term: Content Completeness
+  level: criterion
+  parent: Content Accuracy
+  definition: Penalizes missing concepts relative to what the title implies.
+  definition_verbatim: false
+  location: Appendix B.2, Table 5
+  scale: bonus or penalty from a 4.0 baseline
+- term: Explanatory Depth
+  level: criterion
+  parent: Content Accuracy
+  definition: Penalizes topics mentioned or treated procedurally without explanation.
+  definition_verbatim: false
+  location: Appendix B.2, Table 5
+  scale: bonus or penalty from a 4.0 baseline
+- term: Title–Depth Mismatch
+  level: criterion
+  parent: Content Accuracy
+  definition: Penalizes delivery that falls short of what the title promises.
+  definition_verbatim: false
+  location: Appendix B.2, Table 5
+  scale: bonus or penalty from a 4.0 baseline
+- term: Visual Alignment Issue
+  level: criterion
+  parent: Content Accuracy
+  definition: Penalizes visuals that lag, distract from or contradict the spoken argument.
+  definition_verbatim: false
+  location: Appendix B.2, Table 5
+  scale: bonus or penalty from a 4.0 baseline
+- term: Critical Fact Error
+  level: criterion
+  parent: Content Accuracy
+  definition: Count of uncorrected scientific or mathematical errors.
+  definition_verbatim: false
+  location: Appendix B.2, Table 5
+  scale: bonus or penalty from a 4.0 baseline
+- term: Minor Slip
+  level: criterion
+  parent: Content Accuracy
+  definition: Count of persistent minor errors such as typos, dropped signs or imprecise terms.
+  definition_verbatim: false
+  location: Appendix B.2, Table 5
+  scale: bonus or penalty from a 4.0 baseline
+- term: Causal Inconsistency
+  level: criterion
+  parent: Pedagogical Logic
+  definition: Count of conclusions stated without supporting logic or evidence.
+  definition_verbatim: false
+  location: Appendix B.2, Table 6
+  scale: bonus or penalty from a 4.0 baseline
+- term: Information Overload
+  level: criterion
+  parent: Pedagogical Logic
+  definition: Count of segments cramming too much without clear transitions.
+  definition_verbatim: false
+  location: Appendix B.2, Table 6
+  scale: bonus or penalty from a 4.0 baseline
+- term: Jargon Overload
+  level: criterion
+  parent: Learner Adaptability
+  definition: Penalizes slides with undefined terms.
+  definition_verbatim: false
+  location: Appendix B.2, Table 7
+  scale: bonus or penalty from a 4.0 baseline
+- term: Prerequisite Gap
+  level: criterion
+  parent: Learner Adaptability
+  definition: Penalizes background gaps beyond what the persona knows.
+  definition_verbatim: false
+  location: Appendix B.2, Table 7
+  scale: bonus or penalty from a 4.0 baseline
+- term: Pacing Mismatch
+  level: criterion
+  parent: Learner Adaptability
+  definition: Penalizes pace unsuited to the persona focus time and processing speed.
+  definition_verbatim: false
+  location: Appendix B.2, Table 7
+  scale: bonus or penalty from a 4.0 baseline
+- term: Visual Accessibility
+  level: criterion
+  parent: Learner Adaptability
+  definition: Penalizes slides with legibility problems.
+  definition_verbatim: false
+  location: Appendix B.2, Table 7
+  scale: bonus or penalty from a 4.0 baseline
+- term: Missing Scaffolding
+  level: criterion
+  parent: Learner Adaptability
+  definition: Penalizes under-explained stretches given the persona needs.
+  definition_verbatim: false
+  location: Appendix B.2, Table 7
+  scale: bonus or penalty from a 4.0 baseline
+- term: Ineffective Visual Representation
+  level: criterion
+  parent: Learner Adaptability
+  definition: Penalizes missing visual aids for conceptual parts.
+  definition_verbatim: false
+  location: Appendix B.2, Table 7
+  scale: bonus or penalty from a 4.0 baseline
+- term: Monotone/Robotic Audio
+  level: criterion
+  parent: Engagement and Multimodal Presentation
+  definition: Penalizes flat or synthetic-sounding narration.
+  definition_verbatim: false
+  location: Appendix B.2, Table 8
+  scale: bonus or penalty from a 4.0 baseline
+- term: AI Generated Fatigue
+  level: criterion
+  parent: Engagement and Multimodal Presentation
+  definition: Penalizes cheap, samey or uncanny AI-styled slides.
+  definition_verbatim: false
+  location: Appendix B.2, Table 8
+  scale: bonus or penalty from a 4.0 baseline
+- term: Visual Clutter
+  level: criterion
+  parent: Engagement and Multimodal Presentation
+  definition: Penalizes slides hard to scan while listening.
+  definition_verbatim: false
+  location: Appendix B.2, Table 8
+  scale: bonus or penalty from a 4.0 baseline
+- term: Narration/Visual Disconnect
+  level: criterion
+  parent: Engagement and Multimodal Presentation
+  definition: Penalizes mismatches between narration and visuals.
+  definition_verbatim: false
+  location: Appendix B.2, Table 8
+  scale: bonus or penalty from a 4.0 baseline
+- term: Decorative Eye-Candy
+  level: criterion
+  parent: Engagement and Multimodal Presentation
+  definition: Penalizes flashy segments without substance.
+  definition_verbatim: false
+  location: Appendix B.2, Table 8
+  scale: bonus or penalty from a 4.0 baseline
+- term: Visual Signaling
+  level: criterion
+  parent: Engagement and Multimodal Presentation
+  definition: Penalizes missing cues about where to look.
+  definition_verbatim: false
+  location: Appendix B.2, Table 8
+  scale: bonus or penalty from a 4.0 baseline
+- term: Elo rating
+  level: metric
+  definition: Aggregate of crowd pairwise judgments of which of two videos better helps the specified
+    learner understand the topic.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: Elo with 90% bootstrap interval
+- term: average rank
+  level: metric
+  definition: Mean of expert panel rankings of the finalist videos by the four dimensions, which decides
+    the final standings.
+  definition_verbatim: false
+  location: Section 4.3
+notes: The 22 LLM-judge rubric items are listed; four of them (Scaffolding Failure, Pure Calculation Bias,
+  Content Completeness, Explanatory Depth) apply to both Content Accuracy and Pedagogical Logic and are
+  recorded once under Content Accuracy.

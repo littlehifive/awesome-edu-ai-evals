@@ -1,0 +1,22 @@
+entry: physicsmate
+sources:
+- https://arxiv.org/abs/2610.00664
+extracted: '2026-12-23'
+terms:
+- term: Token F1
+  level: metric
+  definition: a lexical overlap measure using a Bengali Unicode regex tokenizer
+  definition_verbatim: true
+  location: Section IV-B
+- term: BERTScore
+  level: metric
+  definition: Multilingual BERTScore between the answer and the gold reference.
+  definition_verbatim: false
+  location: Section IV-B
+- term: LLM-as-a-Judge accuracy
+  level: metric
+  definition: marking a prediction correct only if it conveys the gold reference’s key fact
+  definition_verbatim: true
+  location: Section IV-B
+  scale: binary
+notes: Judge is Gemini-2.5-Flash-Lite; not validated against humans.

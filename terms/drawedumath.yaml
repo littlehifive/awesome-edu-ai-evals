@@ -1,0 +1,30 @@
+entry: drawedumath
+sources:
+- https://aclanthology.org/2025.naacl-long.352/
+- https://arxiv.org/abs/2501.14877
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-L
+  level: metric
+  definition: ngram matching between model and gold answers
+  definition_verbatim: true
+  location: Automatic Evaluation
+- term: BERTScore
+  level: metric
+  definition: answer embedding similarity
+  definition_verbatim: true
+  location: Automatic Evaluation
+- term: LLM-based similarity judgement
+  level: metric
+  definition: rate the level of similarity between two answers given a question
+  definition_verbatim: true
+  location: Automatic Evaluation
+  scale: 1-4, binarized (3-4 correct)
+- term: Human correctness judgement
+  level: metric
+  definition: Annotators judge whether the provided answer is correct.
+  definition_verbatim: false
+  location: Human Evaluation
+  scale: yes/no
+notes: The paper also reports Spearman correlation, accuracy and F1 to validate the automatic metrics
+  against human judgments.

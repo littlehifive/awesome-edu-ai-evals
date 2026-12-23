@@ -1,0 +1,69 @@
+entry: das2-disengaged-student-simulators
+sources:
+- https://arxiv.org/abs/2609.12331
+- https://github.com/GEMLabHKU/DAS---supplement
+extracted: '2026-12-23'
+terms:
+- term: relevance
+  level: dimension
+  definition: Judge rating of the tutor response, one of three combined into the tutor performance score.
+  definition_verbatim: false
+  location: Section 4.3; supplement appendix E.2
+  scale: 1-5
+- term: scaffolding
+  level: dimension
+  definition: Judge rating of the tutor response, one of three combined into the tutor performance score.
+  definition_verbatim: false
+  location: Section 4.3; supplement appendix E.2
+  scale: 1-5
+- term: engagement recovery
+  level: dimension
+  definition: Judge rating of the tutor response, one of three combined into the tutor performance score.
+  definition_verbatim: false
+  location: Section 4.3; supplement appendix E.2
+  scale: 1-5
+- term: composite performance score
+  level: metric
+  definition: (R + S + E) / 15, combining the three ratings.
+  definition_verbatim: false
+  location: Supplement appendix E.2
+  scale: 0-1
+- term: optimism gap
+  level: metric
+  definition: Engaged-state mean score minus the equal-weighted mean over gaming, wheel-spinning, off-task and mixed
+    states; at least 0.10 is treated as meaningful.
+  definition_verbatim: false
+  location: Supplement appendix E.3
+- term: Wasserstein-1
+  level: metric
+  definition: Behavioral alignment between simulated and authentic sessions.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Kolmogorov-Smirnov D
+  level: metric
+  definition: Behavioral alignment between simulated and authentic sessions.
+  definition_verbatim: false
+  location: Section 4.1
+- term: MMD
+  level: metric
+  definition: Behavioral alignment between simulated and authentic sessions.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Jensen-Shannon divergence
+  level: metric
+  definition: Behavioral alignment between simulated and authentic sessions.
+  definition_verbatim: false
+  location: Section 4.1
+- term: silhouette score
+  level: metric
+  definition: How clearly sessions from different student states separate in behavioral feature space.
+  definition_verbatim: false
+  location: Section 4.2
+- term: five-state classification accuracy
+  level: metric
+  definition: How accurately the intended student state can be predicted from the generated behavior.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: chance 20%
+notes: The distribution and separability metrics judge the student simulators; the three dimensions judge the tutors.
+  The sources read give the dimension names without definitions.

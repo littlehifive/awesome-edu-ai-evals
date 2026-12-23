@@ -1,0 +1,32 @@
+entry: ai-teacher-test
+sources:
+- https://arxiv.org/abs/2205.07540
+extracted: '2026-12-23'
+terms:
+- term: speak like a teacher
+  level: dimension
+  definition: 'Judged pairwise: which of two replies to a student turn is more likely to have been said
+    by a teacher.'
+  definition_verbatim: false
+  location: Section 2 and Section 3.3
+  scale: pairwise comparison (with "I cannot tell"), Bayesian Bradley-Terry ability
+- term: understand the student
+  level: dimension
+  definition: 'Judged pairwise: which of two replies shows more understanding of the student.'
+  definition_verbatim: false
+  location: Section 2 and Section 3.3
+  scale: pairwise comparison (with "I cannot tell"), Bayesian Bradley-Terry ability
+- term: help the student
+  level: dimension
+  definition: 'Judged pairwise: which of two replies helps the student more.'
+  definition_verbatim: false
+  location: Section 2 and Section 3.3
+  scale: pairwise comparison (with "I cannot tell"), Bayesian Bradley-Terry ability
+- term: conversational uptake
+  level: metric
+  definition: a measure of how well the teacher’s reply expanded on the student’s utterance (e.g., by
+    acknowledging, reformulating, elaborating)
+  definition_verbatim: true
+  location: Section 2.2; predicted by an automated model as a baseline
+notes: The three abilities are the test; uptake is an automated baseline. Perplexity and F1 unigram overlap
+  are reported only as generative-performance correlates of uptake.

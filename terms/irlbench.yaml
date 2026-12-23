@@ -1,0 +1,19 @@
+entry: irlbench
+sources:
+- https://arxiv.org/abs/2505.13498
+extracted: '2026-12-23'
+terms:
+- term: accuracy (correctness)
+  level: metric
+  definition: Share of responses the LLM judge labels correct against the official marking scheme.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: binary per question
+- term: language fidelity
+  level: metric
+  definition: Share of responses to Irish questions that are in Irish; a response with more than 50% English sentences
+    counts as non-Irish.
+  definition_verbatim: false
+  location: Sections 3.3 and 4.3
+  scale: binary per response
+notes: Read the arXiv preprint.

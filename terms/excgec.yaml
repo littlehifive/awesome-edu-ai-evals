@@ -1,0 +1,81 @@
+entry: excgec
+sources:
+- https://arxiv.org/abs/2407.00924
+extracted: '2026-12-23'
+terms:
+- term: CLEME (P / R / F0.5)
+  level: metric
+  parent: Correction
+  definition: Edit-based precision, recall and F0.5 of corrections.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: ChERRANT (P / R / F0.5)
+  level: metric
+  parent: Correction
+  definition: Edit-based precision, recall and F0.5 of Chinese corrections.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: Hit
+  level: metric
+  parent: Explanation
+  definition: Share of reference edits for which the model's explanation is matched.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: Miss
+  level: metric
+  parent: Explanation
+  definition: Count or rate of reference edits without a matching explanation.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: Accuracy
+  level: metric
+  parent: Explanation
+  definition: Error type classification accuracy.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: F1
+  level: metric
+  parent: Explanation
+  definition: Macro-F1 of error type classification.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: MAE
+  level: metric
+  parent: Explanation
+  definition: Mean absolute error of predicted error severity levels.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: BLEU
+  level: metric
+  parent: Explanation
+  definition: N-gram overlap of free-text error descriptions with references.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: METEOR
+  level: metric
+  parent: Explanation
+  definition: Unigram alignment score of error descriptions.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: ROUGE
+  level: metric
+  parent: Explanation
+  definition: ROUGE-1, -2 and -L overlap of error descriptions.
+  definition_verbatim: false
+  location: Automatic Metrics; Tables 3-4
+- term: fluency
+  level: principle
+  definition: Error descriptions should be fluent.
+  definition_verbatim: false
+  location: Annotation principles for error descriptions
+- term: reasonability
+  level: principle
+  definition: Error descriptions should make sense to humans.
+  definition_verbatim: false
+  location: Annotation principles for error descriptions
+- term: faithfulness
+  level: principle
+  definition: Error descriptions should be targeted to a specific edit.
+  definition_verbatim: false
+  location: Annotation principles for error descriptions
+notes: Hit and Miss definitions are inferred from the table header. The three principles govern reference explanations.

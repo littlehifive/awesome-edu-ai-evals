@@ -1,0 +1,46 @@
+entry: omniphys
+sources:
+- https://arxiv.org/abs/2608.25398
+extracted: '2026-12-23'
+terms:
+- term: Result Score (S_res)
+  level: metric
+  definition: Designed for Objective Tasks, this metric quantifies the accuracy of the final answer.
+  definition_verbatim: true
+  location: Section 4 (DTRE framework)
+  scale: 0-1; denoted S1
+- term: Process Score (S_proc)
+  level: metric
+  definition: To quantitatively assess the quality of the Chain-of-Thought (CoT) in Open-Ended Tasks,
+    we define a metric based on the completeness of the logical derivation.
+  definition_verbatim: true
+  location: Section 4 (DTRE framework)
+  scale: 0-1, recall of key reasoning steps; denoted S2 (objective) and S3 (open-ended)
+- term: P_obj
+  level: metric
+  definition: the rate of instances achieving perfect alignment in both result and reasoning (i.e., S_1
+    = S_2 = 1.0)
+  definition_verbatim: true
+  location: Section 4 (strict mastery)
+  scale: rate
+- term: P_open
+  level: metric
+  definition: the rate of flawless derivation in open-ended tasks (i.e., S_3 = 1.0)
+  definition_verbatim: true
+  location: Section 4 (strict mastery)
+  scale: rate
+- term: physical correctness
+  level: criterion
+  definition: Based on physical principles, comprehensively evaluate whether the student's image accurately
+    and completely fulfills the problem requirements.
+  definition_verbatim: true
+  location: Appendix, prompt for diagram editing evaluation
+  scale: 0 / 0.5 / 1
+- term: instruction adherence
+  level: criterion
+  definition: Scored by an automated judge (GPT-5.1) on generated diagrams.
+  definition_verbatim: false
+  location: Multimodal output evaluation section
+  scale: '{0, 0.5, 1}'
+notes: Diagram editing is graded by three physics graduate students on correctness, completeness and visual
+  faithfulness in one quality score, and by a model judge with the same 0/0.5/1 scale.

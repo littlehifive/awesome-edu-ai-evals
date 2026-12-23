@@ -1,0 +1,46 @@
+entry: formulaspeech
+sources:
+- https://www.ijcai.org/proceedings/2026/0812.pdf
+extracted: '2026-12-23'
+terms:
+- term: WER
+  level: metric
+  definition: It measures the transcription accuracy of the generated speech via ASR.
+  definition_verbatim: true
+  location: Evaluation metrics; Table 1
+  scale: error rate (lower is better)
+- term: BLEU
+  level: metric
+  definition: It captures the n-gram overlap between ASR-transcribed outputs and reference transcripts,
+    reflecting lexical similarity.
+  definition_verbatim: true
+  location: Evaluation metrics; Table 1
+- term: NMOS
+  level: metric
+  definition: A normalized variant of the standard MOS that automatically estimates speech naturalness
+    from acoustic features, with a maximum score of 5.
+  definition_verbatim: true
+  location: Evaluation metrics; Table 1
+  scale: up to 5
+- term: LLMS
+  level: metric
+  definition: It evaluates the correctness and relevance of verbalized formulas using Claude Sonnet 4,
+    which scores each output from 0 to 3 based on the original formula, reference transcript and ASR-transcribed
+    result.
+  definition_verbatim: true
+  location: Evaluation metrics; Table 1
+  scale: 0-3
+- term: HumanS
+  level: metric
+  definition: It measures verbalization accuracy through human annotation using the same rubric as LLMS
+    , with final scores averaged across three raters.
+  definition_verbatim: true
+  location: Evaluation metrics; Table 1
+  scale: 0-3
+- term: HumanF
+  level: metric
+  definition: It assesses speech fluency and naturalness based on predefined criteria in Table 1, with
+    ratings averaged from three raters.
+  definition_verbatim: true
+  location: Evaluation metrics; Table 1
+  scale: 0-3

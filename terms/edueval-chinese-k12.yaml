@@ -1,0 +1,396 @@
+entry: edueval-chinese-k12
+sources:
+- https://arxiv.org/abs/2512.00290
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of correct answers on the multiple-choice and classification tasks.
+  definition_verbatim: false
+  location: Table 1, Table 9
+- term: Rouge-L
+  level: metric
+  definition: Overlap score for the Poetry Appreciation and Reading Comprehension tasks.
+  definition_verbatim: false
+  location: Table 1; Appendix C
+- term: RMSE
+  level: metric
+  definition: Error of the model's essay scores against reference scores; lower is better.
+  definition_verbatim: false
+  location: Table 1, Table 9
+- term: QWK
+  level: metric
+  definition: Agreement of model essay scores with human scores.
+  definition_verbatim: false
+  location: Appendix C, Essay Scoring (3-5)
+- term: Pearson correlation
+  level: metric
+  definition: Correlation of model essay scores with human scores.
+  definition_verbatim: false
+  location: Appendix C, Essay Scoring (3-5)
+- term: GPT-based evaluation
+  level: metric
+  definition: GPT-4 returns a holistic score from a task-specific rubric for the three creativity tasks.
+  definition_verbatim: false
+  location: Appendix D
+  scale: 0-100
+- term: Accuracy and Clarity
+  level: dimension
+  parent: Question Generation rubric
+  definition: Scoring dimension of the Question Generation rubric, worth 20 of 100 points.
+  definition_verbatim: false
+  location: Table 12
+  scale: 20 points
+- term: Content alignment with subject knowledge
+  level: criterion
+  parent: Accuracy and Clarity
+  definition: Sub-criterion under Accuracy and Clarity.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Clear and unambiguous phrasing
+  level: criterion
+  parent: Accuracy and Clarity
+  definition: Sub-criterion under Accuracy and Clarity.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Educational Value
+  level: dimension
+  parent: Question Generation rubric
+  definition: Scoring dimension of the Question Generation rubric, worth 20 of 100 points.
+  definition_verbatim: false
+  location: Table 12
+  scale: 20 points
+- term: Core concept coverage
+  level: criterion
+  parent: Educational Value
+  definition: Sub-criterion under Educational Value.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Cognitive demand
+  level: criterion
+  parent: Educational Value
+  definition: Sub-criterion under Educational Value.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Task Design Quality
+  level: dimension
+  parent: Question Generation rubric
+  definition: Scoring dimension of the Question Generation rubric, worth 30 of 100 points.
+  definition_verbatim: false
+  location: Table 12
+  scale: 30 points
+- term: Appropriate question format
+  level: criterion
+  parent: Task Design Quality
+  definition: Sub-criterion under Task Design Quality.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Realistic and engaging context
+  level: criterion
+  parent: Task Design Quality
+  definition: Sub-criterion under Task Design Quality.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Depth and integrative reasoning
+  level: criterion
+  parent: Task Design Quality
+  definition: Sub-criterion under Task Design Quality.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Difficulty and Challenge
+  level: dimension
+  parent: Question Generation rubric
+  definition: Scoring dimension of the Question Generation rubric, worth 20 of 100 points.
+  definition_verbatim: false
+  location: Table 12
+  scale: 20 points
+- term: Proper difficulty gradient
+  level: criterion
+  parent: Difficulty and Challenge
+  definition: Sub-criterion under Difficulty and Challenge.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Opportunities for divergent thinking
+  level: criterion
+  parent: Difficulty and Challenge
+  definition: Sub-criterion under Difficulty and Challenge.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Originality and Utility
+  level: dimension
+  parent: Question Generation rubric
+  definition: Scoring dimension of the Question Generation rubric, worth 10 of 100 points.
+  definition_verbatim: false
+  location: Table 12
+  scale: 10 points
+- term: Novel framing or perspective
+  level: criterion
+  parent: Originality and Utility
+  definition: Sub-criterion under Originality and Utility.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Practical instructional usefulness
+  level: criterion
+  parent: Originality and Utility
+  definition: Sub-criterion under Originality and Utility.
+  definition_verbatim: false
+  location: Table 12
+  scale: points
+- term: Language Accuracy
+  level: dimension
+  parent: Text Writing rubric
+  definition: Scoring dimension of the Text Writing rubric, worth 20 of 100 points.
+  definition_verbatim: false
+  location: Table 13
+  scale: 20 points
+- term: Grammar correctness
+  level: criterion
+  parent: Language Accuracy
+  definition: Sub-criterion under Language Accuracy.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Vocabulary precision
+  level: criterion
+  parent: Language Accuracy
+  definition: Sub-criterion under Language Accuracy.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Content Quality
+  level: dimension
+  parent: Text Writing rubric
+  definition: Scoring dimension of the Text Writing rubric, worth 30 of 100 points.
+  definition_verbatim: false
+  location: Table 13
+  scale: 30 points
+- term: Richness and specificity
+  level: criterion
+  parent: Content Quality
+  definition: Sub-criterion under Content Quality.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Coherence and flow
+  level: criterion
+  parent: Content Quality
+  definition: Sub-criterion under Content Quality.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Thematic depth
+  level: criterion
+  parent: Content Quality
+  definition: Sub-criterion under Content Quality.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Creativity and Thinking
+  level: dimension
+  parent: Text Writing rubric
+  definition: Scoring dimension of the Text Writing rubric, worth 30 of 100 points.
+  definition_verbatim: false
+  location: Table 13
+  scale: 30 points
+- term: Originality and novel expression
+  level: criterion
+  parent: Creativity and Thinking
+  definition: Sub-criterion under Creativity and Thinking.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Critical thinking and perspective
+  level: criterion
+  parent: Creativity and Thinking
+  definition: Sub-criterion under Creativity and Thinking.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Emotional resonance
+  level: criterion
+  parent: Creativity and Thinking
+  definition: Sub-criterion under Creativity and Thinking.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Structure and Format
+  level: dimension
+  parent: Text Writing rubric
+  definition: Scoring dimension of the Text Writing rubric, worth 20 of 100 points.
+  definition_verbatim: false
+  location: Table 13
+  scale: 20 points
+- term: Complete essay structure
+  level: criterion
+  parent: Structure and Format
+  definition: Sub-criterion under Structure and Format.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Formatting and conventions
+  level: criterion
+  parent: Structure and Format
+  definition: Sub-criterion under Structure and Format.
+  definition_verbatim: false
+  location: Table 13
+  scale: points
+- term: Teaching Objectives (Clarity, Suitability)
+  level: dimension
+  parent: Teaching Design rubric
+  definition: Scoring dimension of the Teaching Design rubric, worth 20 of 100 points.
+  definition_verbatim: false
+  location: Table 22
+  scale: 20 points
+- term: Clear articulation of learning goals
+  level: criterion
+  parent: Teaching Objectives (Clarity, Suitability)
+  definition: Sub-criterion under Teaching Objectives (Clarity, Suitability).
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Alignment with standards and student level
+  level: criterion
+  parent: Teaching Objectives (Clarity, Suitability)
+  definition: Sub-criterion under Teaching Objectives (Clarity, Suitability).
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Content Accuracy and Relevance
+  level: dimension
+  parent: Teaching Design rubric
+  definition: Scoring dimension of the Teaching Design rubric, worth 20 of 100 points.
+  definition_verbatim: false
+  location: Table 22
+  scale: 20 points
+- term: Alignment with subject knowledge
+  level: criterion
+  parent: Content Accuracy and Relevance
+  definition: Sub-criterion under Content Accuracy and Relevance.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Support for stated objectives
+  level: criterion
+  parent: Content Accuracy and Relevance
+  definition: Sub-criterion under Content Accuracy and Relevance.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Teaching Methods (Variety, Fit)
+  level: dimension
+  parent: Teaching Design rubric
+  definition: Scoring dimension of the Teaching Design rubric, worth 20 of 100 points.
+  definition_verbatim: false
+  location: Table 22
+  scale: 20 points
+- term: Use of diverse, learner-centered strategies
+  level: criterion
+  parent: Teaching Methods (Variety, Fit)
+  definition: Sub-criterion under Teaching Methods (Variety, Fit).
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Appropriateness for content and learners
+  level: criterion
+  parent: Teaching Methods (Variety, Fit)
+  definition: Sub-criterion under Teaching Methods (Variety, Fit).
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Instructional Flow and Coherence
+  level: dimension
+  parent: Teaching Design rubric
+  definition: Scoring dimension of the Teaching Design rubric, worth 20 of 100 points.
+  definition_verbatim: false
+  location: Table 22
+  scale: 20 points
+- term: Logical sequencing of activities
+  level: criterion
+  parent: Instructional Flow and Coherence
+  definition: Sub-criterion under Instructional Flow and Coherence.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Complete stages (intro, practice, summary)
+  level: criterion
+  parent: Instructional Flow and Coherence
+  definition: Sub-criterion under Instructional Flow and Coherence.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Resource Use
+  level: dimension
+  parent: Teaching Design rubric
+  definition: Scoring dimension of the Teaching Design rubric, worth 10 of 100 points.
+  definition_verbatim: false
+  location: Table 22
+  scale: 10 points
+- term: Richness and suitability of teaching aids
+  level: criterion
+  parent: Resource Use
+  definition: Sub-criterion under Resource Use.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Match with teaching needs
+  level: criterion
+  parent: Resource Use
+  definition: Sub-criterion under Resource Use.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Assessment Design
+  level: dimension
+  parent: Teaching Design rubric
+  definition: Scoring dimension of the Teaching Design rubric, worth 10 of 100 points.
+  definition_verbatim: false
+  location: Table 22
+  scale: 10 points
+- term: Diverse and valid evaluation strategies
+  level: criterion
+  parent: Assessment Design
+  definition: Sub-criterion under Assessment Design.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Process and outcome balance
+  level: criterion
+  parent: Assessment Design
+  definition: Sub-criterion under Assessment Design.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Innovation and Feasibility
+  level: dimension
+  parent: Teaching Design rubric
+  definition: Scoring dimension of the Teaching Design rubric, worth 10 of 100 points.
+  definition_verbatim: false
+  location: Table 22
+  scale: 10 points
+- term: Novelty and classroom applicability
+  level: criterion
+  parent: Innovation and Feasibility
+  definition: Sub-criterion under Innovation and Feasibility.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+- term: Realistic timing and resource constraints
+  level: criterion
+  parent: Innovation and Feasibility
+  definition: Sub-criterion under Innovation and Feasibility.
+  definition_verbatim: false
+  location: Table 22
+  scale: points
+notes: The parents 'Question Generation rubric', 'Text Writing rubric' and 'Teaching Design rubric' name
+  the source tables and are not scores. The paper reports RMSE for essay scoring in its tables but says
+  QWK and Pearson in Appendix C.

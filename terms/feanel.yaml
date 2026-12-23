@@ -1,0 +1,43 @@
+entry: feanel
+sources:
+- https://arxiv.org/abs/2511.22883
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  parent: Error Classification
+  definition: Overall correctness of the predicted error type.
+  definition_verbatim: false
+  location: Section 2.4
+- term: Macro-F1
+  level: metric
+  parent: Error Classification
+  definition: Balanced assessment across all error categories, highlighting performance on long-tail distributions.
+  definition_verbatim: false
+  location: Section 2.4
+- term: Mean Absolute Error (MAE)
+  level: metric
+  parent: Error Severity Rating
+  definition: Absolute error of the predicted error severity rating against the expert rating.
+  definition_verbatim: false
+  location: Section 2.4
+  scale: severity 1-5
+- term: BLEU
+  level: metric
+  parent: Error Explanation
+  definition: n-gram overlap of the generated error explanation with the reference explanation.
+  definition_verbatim: false
+  location: Section 2.4
+- term: METEOR
+  level: metric
+  parent: Error Explanation
+  definition: n-gram-based match of the generated error explanation with the reference explanation.
+  definition_verbatim: false
+  location: Section 2.4
+- term: ROUGE-L
+  level: metric
+  parent: Error Explanation
+  definition: Longest-common-subsequence overlap of the generated error explanation with the reference
+    explanation.
+  definition_verbatim: false
+  location: Section 2.4

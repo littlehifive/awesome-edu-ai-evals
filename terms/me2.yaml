@@ -1,0 +1,69 @@
+entry: me2
+sources:
+- https://arxiv.org/abs/2504.03197
+extracted: '2026-12-23'
+terms:
+- term: EM_P
+  level: metric
+  definition: Set-level precision of predicted visual keypoints semantically matched to ground truth.
+  definition_verbatim: false
+  location: Section 5.1, Metric
+  scale: 0-1
+- term: EM_R
+  level: metric
+  definition: Set-level recall of ground-truth visual keypoints.
+  definition_verbatim: false
+  location: Section 5.1, Metric
+  scale: 0-1
+- term: EM_F1
+  level: metric
+  definition: Set-level F1 of visual keypoint matching.
+  definition_verbatim: false
+  location: Section 5.1, Metric
+  scale: 0-1
+- term: Correctness
+  level: criterion
+  definition: whether the model’s reasoning is logically sound and leads to a valid solution
+  definition_verbatim: true
+  location: Section 5.2, Metric
+  scale: 1-5 Likert
+- term: Fidelity
+  level: criterion
+  definition: whether the explanation aligns with the reasoning and intent of the reference, regardless of surface
+    form
+  definition_verbatim: true
+  location: Section 5.2, Metric
+  scale: 1-5 Likert
+- term: Visual Referencing
+  level: criterion
+  definition: whether the explanation refers to the same key visual components (e.g. points, lines, angles, shapes)
+    as the reference
+  definition_verbatim: true
+  location: Section 5.2, Metric
+  scale: 1-5 Likert
+- term: BLEU
+  level: metric
+  definition: Conventional text-similarity metric reported as a complementary result for explanations against the
+    reference.
+  definition_verbatim: false
+  location: Section 5.2; Appendix A
+- term: ROUGE
+  level: metric
+  definition: Conventional text-similarity metric reported as a complementary result for explanations against the
+    reference.
+  definition_verbatim: false
+  location: Section 5.2; Appendix A
+- term: METEOR
+  level: metric
+  definition: Conventional text-similarity metric reported as a complementary result for explanations against the
+    reference.
+  definition_verbatim: false
+  location: Section 5.2; Appendix A
+- term: BERTScore
+  level: metric
+  definition: Conventional text-similarity metric reported as a complementary result for explanations against the
+    reference.
+  definition_verbatim: false
+  location: Section 5.2; Appendix A
+notes: The paper names the four text-similarity metrics by citation; the appendix tables were not available in the
+  text read, so exact variants are not recorded.

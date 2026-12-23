@@ -1,0 +1,44 @@
+entry: peanobench
+sources:
+- https://arxiv.org/abs/2506.08321
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: dimension
+  definition: The generated error/hint/next-step is correctly and accurately identified
+  definition_verbatim: true
+  location: Section 5.3
+  scale: 5-point scale
+- term: Relevance
+  level: dimension
+  definition: The generated error/hint/next step is relevant to the error/proof
+  definition_verbatim: false
+  location: Section 5.3
+  scale: 5-point scale
+- term: Readability
+  level: dimension
+  definition: The generated feedback is coherent
+  definition_verbatim: true
+  location: Section 5.3
+  scale: 5-point scale
+- term: Answer Leakage
+  level: dimension
+  definition: The generated feedback does not disclose the answer in any way
+  definition_verbatim: true
+  location: Section 5.3
+  scale: 5-point scale
+- term: Tactic-level accuracy
+  level: metric
+  definition: Share of generated Lean tactics that match the ground truth by relaxed exact matching (exact
+    tactic string match, then proof-state match).
+  definition_verbatim: false
+  location: Sections 5.1-5.2, Table 1
+- term: Proof-level accuracy
+  level: metric
+  definition: Proof-level accuracy was measured by verifying all tactics in a given proof were correctly
+    autoformalized.
+  definition_verbatim: true
+  location: Section 5.2, Table 1
+notes: Feedback axes apply to three feedback types (error identification, hint/question, explicit next
+  step). For incorrect proofs, proof-level success means all correct steps before the first error are
+  formalized correctly and the erroneous step raises a Lean compiler error.

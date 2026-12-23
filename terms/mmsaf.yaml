@@ -1,0 +1,61 @@
+entry: mmsaf
+sources:
+- https://arxiv.org/abs/2412.19755
+extracted: '2026-12-23'
+terms:
+- term: Fluency and Grammatical Correctness (FGE)
+  level: criterion
+  definition: This metric denotes the fluency and grammatical correctness of the LLM-generated feedback.
+  definition_verbatim: true
+  location: Section 6.2
+  scale: 1-5
+- term: Emotional Impact (EI)
+  level: criterion
+  definition: This metric is to check whether the LLM-generated feedback will have a positive impact on
+    the student or not, that is, whether the feedback is more encouraging and assistive for the student
+    or not.
+  definition_verbatim: true
+  location: Section 6.2
+  scale: 1-5
+- term: Level of Feedback Correctness (LC)
+  level: criterion
+  definition: This metric is to determine whether the feedback has properly captured all the errors present
+    in the student’s answer.
+  definition_verbatim: true
+  location: Section 6.2
+  scale: 1-5
+- term: Error Mitigation in Feedback (EM)
+  level: criterion
+  definition: This metric evaluates whether the feedback has properly addressed each and every error present
+    in the student’s answer and suggested ways to correct them.
+  definition_verbatim: true
+  location: Section 6.2
+  scale: 1-5
+- term: Rubrics for error detection (FR)
+  level: criterion
+  definition: we propose a rubric-based evaluation that checks whether the feedback captures all relevant
+    errors.
+  definition_verbatim: true
+  location: Section 6.2
+  scale: True/False per rubric item
+- term: accuracy
+  level: metric
+  definition: Macro-averaged score on predicted Level of Correctness and Image Relevance labels.
+  definition_verbatim: false
+  location: Section 6, Tables 1-2
+- term: precision
+  level: metric
+  definition: Macro-averaged score on predicted Level of Correctness and Image Relevance labels.
+  definition_verbatim: false
+  location: Section 6, Tables 1-2
+- term: recall
+  level: metric
+  definition: Macro-averaged score on predicted Level of Correctness and Image Relevance labels.
+  definition_verbatim: false
+  location: Section 6, Tables 1-2
+- term: F1-score
+  level: metric
+  definition: Macro-averaged score on predicted Level of Correctness and Image Relevance labels.
+  definition_verbatim: false
+  location: Section 6, Tables 1-2
+notes: FR items are per-instance (which errors the feedback should detect).

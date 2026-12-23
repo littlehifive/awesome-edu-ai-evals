@@ -1,0 +1,25 @@
+entry: gef-grammatical-lineup
+sources:
+- https://arxiv.org/abs/2408.09565
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of feedback lineups in which the discriminator LLM matches correctly (correct matches
+    divided by responses or essays tested).
+  definition_verbatim: false
+  location: GEF discrimination, evaluation metric
+  scale: percentage
+- term: ERRANT F0.5
+  level: metric
+  definition: F0.5 over grammatical error correction edits against the reference, used to evaluate the
+    correction step.
+  definition_verbatim: false
+  location: Evaluation of GEC
+- term: GLEU
+  level: metric
+  definition: rewards the overlap of n-grams between the correction and the reference
+  definition_verbatim: true
+  location: Evaluation of GEC
+notes: Accuracy is reported for essay-type-based and feedback-based lineups; it is the measure of feedback
+  quality. ERRANT F0.5 and GLEU judge only the intermediate correction step.

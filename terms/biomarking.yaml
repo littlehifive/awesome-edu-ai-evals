@@ -1,0 +1,27 @@
+entry: biomarking
+sources:
+- https://arxiv.org/abs/2404.14301
+extracted: '2026-12-23'
+terms:
+- term: Precision
+  level: metric
+  definition: Word-level precision of predicted span labels per category.
+  definition_verbatim: false
+  location: Section 3, results tables
+- term: Recall
+  level: metric
+  definition: Word-level recall of predicted span labels per category.
+  definition_verbatim: false
+  location: Section 3, results tables
+- term: F1
+  level: metric
+  definition: Harmonic mean of word-level precision and recall, averaged across categories weighted by
+    frequency.
+  definition_verbatim: false
+  location: Section 3, results tables
+- term: Accuracy
+  level: metric
+  definition: Word-level accuracy, included only for comparison because class sizes vary.
+  definition_verbatim: false
+  location: Results tables
+notes: Span categories are the labels being predicted (correct, incorrect, irrelevant, missing).

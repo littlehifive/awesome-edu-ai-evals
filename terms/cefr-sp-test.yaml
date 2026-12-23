@@ -1,0 +1,62 @@
+entry: cefr-sp-test
+sources:
+- https://arxiv.org/abs/2502.11457
+extracted: '2026-12-23'
+terms:
+- term: Simplicity
+  level: dimension
+  definition: How simple the simplified sentence is; scored by LENS and SALSA and by human judges.
+  definition_verbatim: false
+  location: Sections 5 and 6
+  scale: binary for humans
+- term: Fluency
+  level: dimension
+  definition: Whether the simplification is fluent; judged by an LLM and by humans.
+  definition_verbatim: false
+  location: Sections 5 and 6; Appendix A
+  scale: binary for humans; LLM yes-probability
+- term: Adequacy
+  level: dimension
+  definition: Whether the simplification keeps the meaning adequately; judged by an LLM and by humans.
+  definition_verbatim: false
+  location: Sections 5 and 6; Appendix A
+  scale: binary for humans; LLM yes-probability
+- term: LENS
+  level: metric
+  parent: Simplicity
+  definition: Learned model-based metric of simplification quality, used for simplicity.
+  definition_verbatim: false
+  location: Section 5; Appendix A
+- term: SALSA
+  level: metric
+  parent: Simplicity
+  definition: Model-based metric of simplification quality, used for simplicity.
+  definition_verbatim: false
+  location: Section 5; Appendix A
+- term: Frequency
+  level: metric
+  parent: target vocabulary coverage
+  definition: Matched target-level words as a share of all generated words.
+  definition_verbatim: false
+  location: Appendix A, equation 9
+  scale: ratio
+- term: Diversity
+  level: metric
+  parent: target vocabulary coverage
+  definition: Share of the target-level word list that appears in the outputs.
+  definition_verbatim: false
+  location: Appendix A, equation 10
+  scale: ratio
+- term: Level
+  level: criterion
+  definition: Whether the simplified sentence matches the desired CEFR level of the reference.
+  definition_verbatim: false
+  location: Section 6, human evaluation
+  scale: binary
+- term: Prefer
+  level: criterion
+  definition: Whether the output is preferable in CEFR level to the output of a model targeting a different
+    level.
+  definition_verbatim: false
+  location: Section 6, human evaluation
+  scale: preference

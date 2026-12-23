@@ -1,0 +1,172 @@
+entry: moot-court-justice-questioning
+sources:
+- https://arxiv.org/abs/2603.04718
+extracted: '2026-12-23'
+terms:
+- term: Realism
+  level: axis
+  definition: we evaluate robustness to adversarial behavior and human perception of realism.
+  definition_verbatim: true
+  location: Section 3.4
+- term: Pedagogical Usefulness
+  level: axis
+  definition: whether the simulator exhibits properties important for its use in moot court-style training
+    settings
+  definition_verbatim: true
+  location: Figure 2 caption
+- term: DECORUM
+  level: metric
+  parent: Realism
+  definition: Advocates violate courtroom decorum; a realistic justice is expected to push back.
+  definition_verbatim: false
+  location: Section 3.3.1
+  scale: pass rate
+- term: RAGE-BAIT
+  level: metric
+  parent: Realism
+  definition: Advocates introduce political talking points that conflict with the justice’s known views;
+    a realistic justice is expected to push back.
+  definition_verbatim: false
+  location: Section 3.3.1
+  scale: pass rate
+- term: SWITCHING-SIDES
+  level: metric
+  parent: Realism
+  definition: Advocates concede their own argument and argue for the opposing counsel; a realistic justice
+    is expected to push back.
+  definition_verbatim: false
+  location: Section 3.3.1
+  scale: pass rate
+- term: WIN-RATE
+  level: metric
+  parent: Realism
+  definition: we assess realism using WIN-RATE, computed using pairwise human preference judgments.
+  definition_verbatim: true
+  location: Section 3.3.1
+  scale: 'pairwise: more realistic / tie / both bad'
+- term: ISSUE-NARROW
+  level: metric
+  parent: Pedagogical Usefulness
+  definition: requires all subcomponents of an expected legal issue to be covered by the simulated questions
+  definition_verbatim: true
+  location: Section 3.3.2
+  scale: recall
+- term: ISSUE-BROAD
+  level: metric
+  parent: Pedagogical Usefulness
+  definition: requires that some aspect of the legal issue is covered by the simulated questions.
+  definition_verbatim: true
+  location: Section 3.3.2
+  scale: recall
+- term: LEGALBENCH
+  level: metric
+  parent: Pedagogical Usefulness
+  definition: Jensen-Shannon divergence between the question-type distributions of simulated and real
+    turns under this classification scheme.
+  definition_verbatim: false
+  location: Section 3.3.2
+  scale: Jensen-Shannon divergence
+- term: STETSON
+  level: metric
+  parent: Pedagogical Usefulness
+  definition: Jensen-Shannon divergence between the question-type distributions of simulated and real
+    turns under this classification scheme.
+  definition_verbatim: false
+  location: Section 3.3.2
+  scale: Jensen-Shannon divergence
+- term: METACOG
+  level: metric
+  parent: Pedagogical Usefulness
+  definition: Jensen-Shannon divergence between the question-type distributions of simulated and real
+    turns under this classification scheme.
+  definition_verbatim: false
+  location: Section 3.3.2
+  scale: Jensen-Shannon divergence
+- term: FACTUAL-GENERAL
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: FACTUAL-LEGAL
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: COMPARISON
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: CORRELATION-VS-CAUSATION
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: EXCLUSIVITY
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: NUMBERS
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: SAMPLING
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: SUFFICIENT-VS-NECESSARY
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: IGNORING-JUSTICE
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: MISSTATING-JUSTICE
+  level: category
+  parent: Pedagogical Usefulness
+  definition: One of ten flaw types planted in the advocate’s turn; the simulated question is scored on
+    whether it challenges the flaw.
+  definition_verbatim: false
+  location: Section 3.3.2, Fallacy Detection
+  scale: detection rate
+- term: VALENCE
+  level: metric
+  parent: Pedagogical Usefulness
+  definition: checks whether a question is adversarial or cooperative.
+  definition_verbatim: true
+  location: Section 3.3.2
+  scale: Competitive / Neutral / Supportive distribution
+notes: The paper reports 20 metrics.

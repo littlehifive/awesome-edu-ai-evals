@@ -1,0 +1,55 @@
+entry: korean-student-writing-eval
+sources:
+- https://arxiv.org/abs/2407.17022
+- https://github.com/seungyoon1/llm-as-a-judge-human-eval
+extracted: '2026-12-23'
+terms:
+- term: Grammaticality
+  level: criterion
+  definition: Does the text demonstrate proper grammatical usage, considering it is written by a Korean
+    student?
+  definition_verbatim: true
+  location: run.py, rubric "criteria" field
+  scale: 1-5 with level descriptions
+- term: Fluency
+  level: criterion
+  definition: Is the text fluent and easy to read, considering it is written by a Korean student?
+  definition_verbatim: true
+  location: run.py, rubric "criteria" field
+  scale: 1-5 with level descriptions
+- term: Coherence
+  level: criterion
+  definition: Is the text coherent and logically organized, considering it is written by a Korean student?
+  definition_verbatim: true
+  location: run.py, rubric "criteria" field
+  scale: 1-5 with level descriptions
+- term: Consistency
+  level: criterion
+  definition: Is the text consistent in terms of style, tone, and tense, considering it is written by
+    a Korean student?
+  definition_verbatim: true
+  location: run.py, rubric "criteria" field
+  scale: 1-5 with level descriptions
+- term: Relevance
+  level: criterion
+  definition: Is the text relevant to the given instruction or topic, considering it is written by a Korean
+    student?
+  definition_verbatim: true
+  location: run.py, rubric "criteria" field
+  scale: 1-5 with level descriptions
+- term: Valid
+  level: other
+  definition: Student judgment of whether the LLM score and feedback were reasonable.
+  definition_verbatim: false
+  location: Section 3.3, Table 4
+- term: Overly Critical
+  level: other
+  definition: Student judgment of whether the LLM score and feedback were reasonable.
+  definition_verbatim: false
+  location: Section 3.3, Table 4
+- term: Overly Optimistic
+  level: other
+  definition: Student judgment of whether the LLM score and feedback were reasonable.
+  definition_verbatim: false
+  location: Section 3.3, Table 4
+notes: The last three terms rate the judge output (meta-evaluation), not the student text.

@@ -1,0 +1,158 @@
+entry: scalefeedback
+sources:
+- https://arxiv.org/abs/2508.05953
+- https://www.nature.com/articles/s41597-026-08569-2_reference.pdf
+extracted: '2026-12-23'
+terms:
+- term: Alignment with goals
+  level: dimension
+  definition: 'Feedback content feature: whether the feedback relates to the goals of the assignment.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: 3-point Likert
+- term: Specificity
+  level: dimension
+  definition: 'Feedback content feature: how specific the feedback is.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: 3-point Likert
+- term: Motivational Tone
+  level: dimension
+  definition: 'Feedback content feature: the motivational tone of the feedback.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: 3-point Likert
+- term: Strength and Weakness
+  level: dimension
+  definition: 'Feedback content feature: whether the feedback addresses strengths and weaknesses.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: 3-point Likert
+- term: Feed forward
+  level: dimension
+  definition: 'Effectiveness component: whether the feedback includes feed-forward.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Feed up
+  level: dimension
+  definition: 'Effectiveness component: whether the feedback includes feed-up.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Feed back
+  level: dimension
+  definition: 'Effectiveness component: whether the feedback includes feed-back.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Feedback on task
+  level: dimension
+  definition: 'Effectiveness component: feedback at the task level.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Feedback on process
+  level: dimension
+  definition: 'Effectiveness component: feedback at the process level.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Feedback on self-regulation
+  level: dimension
+  definition: 'Effectiveness component: feedback at the self-regulation level.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Feedback on self
+  level: dimension
+  definition: 'Effectiveness component: feedback at the self level.'
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Context-conflicting Hallucinations
+  level: dimension
+  definition: Hallucination type labelled as present or absent in the feedback.
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Input-conflicting Hallucinations
+  level: dimension
+  definition: Hallucination type labelled as present or absent in the feedback.
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Fact-conflicting Hallucinations
+  level: dimension
+  definition: Hallucination type labelled as present or absent in the feedback.
+  definition_verbatim: false
+  location: arXiv version, Utility Evaluation
+  scale: binary
+- term: Upcoming Similar Tasks
+  level: dimension
+  definition: One of seven learner-centred feedback attributes scored with the automated framework of
+    Ahmad et al.; no definition given.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: Strengths and Weaknesses
+  level: dimension
+  definition: One of seven learner-centred feedback attributes scored with the automated framework of
+    Ahmad et al.; no definition given.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: Performance Summary
+  level: dimension
+  definition: One of seven learner-centred feedback attributes scored with the automated framework of
+    Ahmad et al.; no definition given.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: Meeting Learning Objective
+  level: dimension
+  definition: One of seven learner-centred feedback attributes scored with the automated framework of
+    Ahmad et al.; no definition given.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: Active Role
+  level: dimension
+  definition: One of seven learner-centred feedback attributes scored with the automated framework of
+    Ahmad et al.; no definition given.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: Affirmation and Encouragement
+  level: dimension
+  definition: One of seven learner-centred feedback attributes scored with the automated framework of
+    Ahmad et al.; no definition given.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: Student Teacher Relationship
+  level: dimension
+  definition: One of seven learner-centred feedback attributes scored with the automated framework of
+    Ahmad et al.; no definition given.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: Alignment
+  level: metric
+  definition: attribute agreement between feedback on synthetic submissions and real submissions.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: Sensitivity
+  level: metric
+  definition: Sensitivity of attributes in feedback on synthetic submissions, taking feedback on real
+    submissions as reference.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: Specificity
+  level: metric
+  definition: Specificity of attributes in feedback on synthetic submissions, taking feedback on real
+    submissions as reference.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+- term: F1 Score
+  level: metric
+  definition: F1 of attributes in feedback on synthetic submissions, taking feedback on real submissions
+    as reference.
+  definition_verbatim: false
+  location: Journal version (article in press), Utility Evaluation, Table 5
+notes: The arXiv version says 16 dimensions but names 14. Dataset resemblance metrics (BERTScore, length
+  and mark correlation, LIWC and Coh-Metrix similarity) judge the synthetic data, not feedback, and are
+  not listed. The journal metric Specificity is distinct from the arXiv dimension of the same name.

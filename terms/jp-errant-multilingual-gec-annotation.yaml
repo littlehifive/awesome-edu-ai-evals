@@ -1,0 +1,55 @@
+entry: jp-errant-multilingual-gec-annotation
+sources:
+- https://aclanthology.org/2025.bea-1.15/
+extracted: '2026-12-23'
+terms:
+- term: Missing (M)
+  level: category
+  definition: An essential linguistic element is omitted from a sentence, leading to incomplete or ungrammatical
+    structures.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Replacement (R)
+  level: category
+  definition: An incorrect linguistic element is used in place of the correct one.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Unnecessary (U)
+  level: category
+  definition: A superfluous linguistic element is present in a sentence, resulting in redundancy or ungrammaticality.
+  definition_verbatim: true
+  location: Section 3.1
+- term: spelling errors (R:SPELL)
+  level: category
+  parent: Replacement (R)
+  definition: Replacement errors classified as phonetic, shape or phonographic misspellings.
+  definition_verbatim: false
+  location: Section 3.2
+- term: word order errors (R:WO)
+  level: category
+  parent: Replacement (R)
+  definition: Source and target contain the same words in a different order.
+  definition_verbatim: false
+  location: Section 3.2
+- term: word boundary errors (R:WB)
+  level: category
+  parent: Replacement (R)
+  definition: Source and target match once word parts are merged, so only spacing differs.
+  definition_verbatim: false
+  location: Section 3.2
+- term: precision
+  level: metric
+  definition: Share of system edits that match gold-standard edits.
+  definition_verbatim: false
+  location: Section 2.1
+- term: recall
+  level: metric
+  definition: Share of gold-standard edits the system produced.
+  definition_verbatim: false
+  location: Section 2.1
+- term: F0.5
+  level: metric
+  definition: harmonic mean F0.5 score, which weights precision twice as much as recall
+  definition_verbatim: true
+  location: Section 2.1
+notes: Errors are further subtyped by POS and language-specific labels (for example NOUN:POSS), not listed.

@@ -1,0 +1,24 @@
+entry: mc-distractor-assessment-framework
+sources:
+- https://aclanthology.org/2023.eval4nlp-1.2/
+extracted: '2026-12-23'
+terms:
+- term: Incorrectness
+  level: metric
+  definition: distractors must by definition be incorrect, and the answer option must be the only valid answer in
+    the set of options
+  definition_verbatim: true
+  location: Section 4
+  scale: binary (binary MRC probability below a threshold)
+- term: Plausibility
+  level: metric
+  definition: good quality distractors should be both incorrect yet also plausible and not obviously invalid
+  definition_verbatim: true
+  location: Section 4
+  scale: continuous; 1 minus MRC confidence in the answer
+- term: Diversity
+  level: metric
+  definition: The overall diversity is quoted as the 1 minus the average pairwise BEM scores between the distractors
+  definition_verbatim: true
+  location: Section 4, Equation 3
+  scale: 0-1

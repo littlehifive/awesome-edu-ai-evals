@@ -1,0 +1,25 @@
+entry: naep-simulated-classroom-difficulty
+sources:
+- https://arxiv.org/abs/2601.09953
+extracted: '2026-12-23'
+terms:
+- term: Pearson correlation
+  level: metric
+  definition: Linear relationship between simulated and real-world accuracy rates per item.
+  definition_verbatim: false
+  location: Section 3 (evaluation)
+  scale: -1 to 1
+- term: Spearman correlation
+  level: metric
+  definition: Rank-order agreement between simulated and real-world accuracy rates per item.
+  definition_verbatim: false
+  location: Section 3 (evaluation)
+  scale: -1 to 1
+- term: AUC
+  level: metric
+  definition: evaluating with AUC to measure how well difficulties discriminate between easy and hard items
+  definition_verbatim: true
+  location: Section 3 (evaluation)
+  scale: 0-1
+notes: The judged output is the item difficulty estimated from LLM-simulated student answers; AUC is applied to
+  the IRT-estimated difficulties.

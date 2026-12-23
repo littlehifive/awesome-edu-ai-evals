@@ -1,0 +1,31 @@
+entry: qdat-bench
+sources:
+- https://arxiv.org/abs/2509.00094
+extracted: '2026-12-23'
+terms:
+- term: phoneme error rate (PER)
+  level: metric
+  definition: Error rate of predicted phoneme and articulation-attribute (sifat) sequences; reported for
+    the phoneme level, each of ten attributes and their average.
+  definition_verbatim: false
+  location: Section 6.2; Appendix A.5.3
+- term: Tajweed F1
+  level: metric
+  definition: 'The aggregate Tajweed F1 score of 0.758 represents the mean across three key rules: Noon
+    Moshaddadah (0.869), Ikhfaa (0.453), and Qalqalah (0.953).'
+  definition_verbatim: true
+  location: Section 6.2; Appendix A.5.3
+- term: Tajweed accuracy
+  level: metric
+  definition: Average accuracy over the Tajweed rule classifications.
+  definition_verbatim: false
+  location: Section 6.2; Appendix A.5.3
+- term: Madd RMSE
+  level: metric
+  definition: Root mean square error of predicted madd (prolongation) lengths, averaged over normal, separated
+    and aared madd.
+  definition_verbatim: false
+  location: Section 6.2; Appendix A.5.3
+notes: Per-rule F1 (Noon Moshaddadah, Ikhfaa, Qalqalah) and per-type Madd RMSE are reported; the ten sifat
+  PERs are per_hams_or_jahr, per_shidda_or_rakhawa, per_tafkheem_or_taqeeq, per_itbaq, per_safeer, per_qalqla,
+  per_tikraar, per_tafashie, per_istitala and per_ghonna.

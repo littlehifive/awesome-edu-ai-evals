@@ -1,0 +1,39 @@
+entry: mecgec
+sources:
+- https://www.nature.com/articles/s41597-026-08469-5
+extracted: '2026-12-23'
+terms:
+- term: F0.5
+  level: metric
+  definition: Computed from true positives, false positives and false negatives of model edits against
+    the references, at sentence (macro) and corpus (micro) level.
+  definition_verbatim: false
+  location: Technical Validation, Table 9
+- term: P
+  level: metric
+  definition: Precision of model edits against the references, at sentence and corpus level.
+  definition_verbatim: false
+  location: Technical Validation, Table 9
+- term: R
+  level: metric
+  definition: Recall of model edits against the references, at sentence and corpus level.
+  definition_verbatim: false
+  location: Technical Validation, Table 9
+- term: Acc
+  level: metric
+  definition: Accuracy of the corrections against the references, at sentence and corpus level.
+  definition_verbatim: false
+  location: Technical Validation, Table 9
+- term: FPun
+  level: metric
+  definition: the number of over-corrections
+  definition_verbatim: true
+  location: Technical Validation, Table 9
+  scale: count, lower is better
+- term: BERTScore
+  level: metric
+  definition: This metric measures the semantic similarity between outputs of LLMs and labels from the
+    perspective of contextual word embeddings.
+  definition_verbatim: true
+  location: Technical Validation, Table 10
+  scale: F1, P, R

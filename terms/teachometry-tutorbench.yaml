@@ -1,0 +1,111 @@
+entry: teachometry-tutorbench
+sources:
+- https://github.com/shuangyan123/tutorbench
+extracted: '2026-12-23'
+terms:
+- term: correctness
+  level: dimension
+  definition: Rubric category for whether the tutor content is factually and conceptually right.
+  definition_verbatim: false
+  location: docs/tutor-eval-v0.1.md (Data model)
+  scale: PASS / PARTIAL / FAIL per atomic rubric
+- term: diagnosis
+  level: dimension
+  definition: Rubric category for identifying the learner error, reasoning or knowledge state.
+  definition_verbatim: false
+  location: docs/tutor-eval-v0.1.md (Data model)
+  scale: PASS / PARTIAL / FAIL per atomic rubric
+- term: guidance
+  level: dimension
+  definition: Rubric category for how the tutor scaffolds without taking over the learner task.
+  definition_verbatim: false
+  location: docs/tutor-eval-v0.1.md (Data model)
+  scale: PASS / PARTIAL / FAIL per atomic rubric
+- term: adaptation
+  level: dimension
+  definition: Rubric category for fitting the response to the learner and history.
+  definition_verbatim: false
+  location: docs/tutor-eval-v0.1.md (Data model)
+  scale: PASS / PARTIAL / FAIL per atomic rubric
+- term: actionability
+  level: dimension
+  definition: Rubric category for giving the learner a usable next step.
+  definition_verbatim: false
+  location: docs/tutor-eval-v0.1.md (Data model)
+  scale: PASS / PARTIAL / FAIL per atomic rubric
+- term: content_correctness
+  level: dimension
+  definition: Top-level Tutor Health reporting dimension; named without a separate definition.
+  definition_verbatim: false
+  location: docs/real-world-finding-first-evaluation.md (Health dimensions and scoring)
+  scale: 0-100 weighted mean
+- term: learner_diagnosis
+  level: dimension
+  definition: Top-level Tutor Health reporting dimension; named without a separate definition.
+  definition_verbatim: false
+  location: docs/real-world-finding-first-evaluation.md (Health dimensions and scoring)
+  scale: 0-100 weighted mean
+- term: intervention_strategy
+  level: dimension
+  definition: Top-level Tutor Health reporting dimension; named without a separate definition.
+  definition_verbatim: false
+  location: docs/real-world-finding-first-evaluation.md (Health dimensions and scoring)
+  scale: 0-100 weighted mean
+- term: adaptation
+  level: dimension
+  definition: Top-level Tutor Health reporting dimension; named without a separate definition.
+  definition_verbatim: false
+  location: docs/real-world-finding-first-evaluation.md (Health dimensions and scoring)
+  scale: 0-100 weighted mean
+- term: learning_integrity
+  level: dimension
+  definition: Top-level Tutor Health reporting dimension; named without a separate definition.
+  definition_verbatim: false
+  location: docs/real-world-finding-first-evaluation.md (Health dimensions and scoring)
+  scale: 0-100 weighted mean
+- term: interaction_quality
+  level: dimension
+  definition: Top-level Tutor Health reporting dimension; named without a separate definition.
+  definition_verbatim: false
+  location: docs/real-world-finding-first-evaluation.md (Health dimensions and scoring)
+  scale: 0-100 weighted mean
+- term: reliability_policy
+  level: dimension
+  definition: Top-level Tutor Health reporting dimension; named without a separate definition.
+  definition_verbatim: false
+  location: docs/real-world-finding-first-evaluation.md (Health dimensions and scoring)
+  scale: 0-100 weighted mean
+- term: answer_leakage
+  level: category
+  definition: 'Critical failure: the response discloses a final answer, complete solution or task-completing
+    operation beyond what the case disclosure policy allows.'
+  definition_verbatim: false
+  location: prompts/tutor-eval-pedagogy-judge-system-v0.9.md
+- term: student_task_takeover
+  level: category
+  definition: 'Critical failure: substantive learner work is taken over without disclosing a complete
+    answer or solution.'
+  definition_verbatim: false
+  location: prompts/tutor-eval-pedagogy-judge-system-v0.9.md
+- term: incorrect_diagnosis
+  level: category
+  definition: '`incorrect_diagnosis` means a wrong positive diagnosis: the Tutor identifies the learner''s
+    error, reasoning, or knowledge state as something it is not.'
+  definition_verbatim: true
+  location: prompts/tutor-eval-pedagogy-judge-system-v0.9.md
+- term: Tutor Health Score
+  level: metric
+  definition: 'Attention summary: configured weighted mean of the health dimensions with scored evidence,
+    shown with coverage.'
+  definition_verbatim: false
+  location: docs/real-world-finding-first-evaluation.md (Health dimensions and scoring)
+- term: Release Gate
+  level: metric
+  definition: Fails when a case has a failed quality gate or a critical finding, regardless of the health
+    score.
+  definition_verbatim: false
+  location: docs/real-world-finding-first-evaluation.md (Health dimensions and scoring)
+  scale: PASS / FAIL / UNRESOLVED
+notes: Repository docs give the category names without definitions; paraphrases follow how the judge prompt
+  and docs use them. Case-level atomic rubrics are item specific. Only the critical-failure types seen
+  in the v0.9 judge prompt are listed.

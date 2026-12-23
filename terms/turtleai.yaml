@@ -1,0 +1,35 @@
+entry: turtleai
+sources:
+- https://arxiv.org/abs/2606.03626
+extracted: '2026-12-23'
+terms:
+- term: success rate
+  level: metric
+  definition: The success rate is the number of successful predictions divided by the total number of
+    samples.
+  definition_verbatim: true
+  location: Section 5.1
+- term: symbolic success rate
+  level: metric
+  parent: success rate
+  definition: Success rate where the drawing from the generated code is judged against the reference by
+    symbolic comparison.
+  definition_verbatim: false
+  location: Sections 4.2 and 5
+- term: embedding-based success rate
+  level: metric
+  parent: success rate
+  definition: Success rate where standardized images are compared by similarity of image-encoder embeddings.
+  definition_verbatim: false
+  location: Section 4.2 and appendix
+- term: Pass@K
+  level: metric
+  definition: Success within K sampled generations (N = 5 samples per Pass@K).
+  definition_verbatim: false
+  location: Appendix D.6
+- term: length ratio
+  level: metric
+  definition: length ratio is computed as the number of lines in the model-generated code divided by the
+    number of lines in the corresponding reference solution, after removing comments and blank lines.
+  definition_verbatim: true
+  location: Section 5.5

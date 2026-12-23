@@ -1,0 +1,37 @@
+entry: ste-japanese-english
+sources:
+- https://arxiv.org/abs/2403.03396
+extracted: '2026-12-23'
+terms:
+- term: F1-score
+  level: metric
+  definition: Used to evaluate the performance of analytic score prediction for each score label.
+  definition_verbatim: false
+  location: Section 4
+- term: analytic criteria
+  level: criterion
+  definition: Each STE question targets several learning objectives and evaluates other fundamental grammatical
+    items (e.g., number, tense, etc.); therefore, a scoring rubric contains multiple independent analytical
+    criteria to evaluate specific items.
+  definition_verbatim: true
+  location: Section 2
+  scale: 2 (correct), 1 (partially correct), 0 (incorrect)
+- term: grammar
+  level: category
+  parent: analytic criteria
+  definition: Group of analytic criteria on grammatical items (labelled "G" in the example rubric).
+  definition_verbatim: false
+  location: Section 3, Table 1
+- term: vocabulary and expression
+  level: category
+  parent: analytic criteria
+  definition: Group of analytic criteria on vocabulary and expressions (labelled "E" in the example rubric).
+  definition_verbatim: false
+  location: Section 3, Table 1
+- term: word order
+  level: category
+  parent: analytic criteria
+  definition: Group of analytic criteria on word order (labelled "O" in the example rubric).
+  definition_verbatim: false
+  location: Section 3, Table 1
+notes: 196 question-specific analytic criteria over 21 questions; they are not listed individually.

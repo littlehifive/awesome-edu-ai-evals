@@ -1,0 +1,25 @@
+entry: imitation-game-distractor-test
+sources:
+- https://arxiv.org/abs/2502.15127
+extracted: '2026-12-23'
+terms:
+- term: Prediction quality
+  level: metric
+  definition: The prediction quality for each source (AI or Human) is the probability their predicted wrong answer
+    matches the student’s actual mistake
+  definition_verbatim: true
+  location: Section 4, Definition 2 and Theorem 4
+  scale: proportion of Phase 2 choices
+- term: Difference in prediction rates
+  level: criterion
+  definition: Absolute difference between the AI and human-expert prediction rates must not exceed a margin epsilon.
+  definition_verbatim: false
+  location: Section 4, Definition 2 and Theorem 4
+  scale: pass if |p_AI - p_Human| <= epsilon
+- term: Outperform random guessing
+  level: criterion
+  definition: Both AI and human-expert prediction rates must exceed the random-choice rate (1/4) by at least delta.
+  definition_verbatim: false
+  location: Section 4, Definition 2 and Theorem 4
+  scale: pass if p > p_Random + delta
+notes: The AI passes when both conditions hold at the chosen confidence level.

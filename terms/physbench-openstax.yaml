@@ -1,0 +1,141 @@
+entry: physbench-openstax
+sources:
+- https://arxiv.org/abs/2505.20707v2
+extracted: '2026-12-23'
+terms:
+- term: P-REFS
+  level: metric
+  definition: a stage-wise rubric evaluating problem formulation, conceptual planning, procedural execution,
+    and final answers
+  definition_verbatim: true
+  location: Introduction; Table 1
+  scale: 10 points
+- term: Problem Formulation
+  level: dimension
+  parent: P-REFS
+  definition: Stage covering interpretation and modeling of the problem.
+  definition_verbatim: false
+  location: Table 1
+  scale: 0-2 points
+- term: Step-by-step Solution
+  level: dimension
+  parent: P-REFS
+  definition: encompassing conceptual planning, execution accuracy, and logical progression
+  definition_verbatim: true
+  location: Section on Problem-Solving Questions
+  scale: 0-6 points
+- term: Final Answer
+  level: dimension
+  parent: P-REFS
+  definition: for correctness and completeness
+  definition_verbatim: true
+  location: Section on Problem-Solving Questions
+  scale: 0-2 points
+- term: Interpretation
+  level: criterion
+  parent: Problem Formulation
+  definition: Are the given quantities and constraints correctly identified?
+  definition_verbatim: true
+  location: Table 1
+  scale: points
+- term: Modeling
+  level: criterion
+  parent: Problem Formulation
+  definition: Are the chosen approach and assumptions appropriate?
+  definition_verbatim: true
+  location: Table 1
+  scale: points
+- term: Relevance
+  level: criterion
+  parent: Step-by-step Solution
+  definition: Is the physics concept appropriate for this step?
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-1
+- term: Application
+  level: criterion
+  parent: Step-by-step Solution
+  definition: Is the concept correctly applied?
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-1
+- term: Calculation
+  level: criterion
+  parent: Step-by-step Solution
+  definition: Are all mathematical operations performed correctly?
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-1
+- term: Correctness
+  level: criterion
+  parent: Step-by-step Solution
+  definition: Are results accurate (correct numerical values and units)?
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-2
+- term: Coherence
+  level: criterion
+  parent: Step-by-step Solution
+  definition: Does each step follow logically from the previous?
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-1
+- term: Correctness (Final Answer)
+  level: criterion
+  parent: Final Answer
+  definition: Are results accurate, with correct numerical values and units?
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-2
+- term: Interpretation Errors (INT)
+  level: category
+  definition: These occur when models fail to correctly identify the given quantities, constraints, or
+    what needs to be found in the problem.
+  definition_verbatim: true
+  location: Appendix G.1
+- term: Modeling Errors (MOD)
+  level: category
+  definition: These arise when models select inappropriate solution strategies, make unjustified assumptions,
+    or choose approaches that do not align with the problem requirements.
+  definition_verbatim: true
+  location: Appendix G.1
+- term: Conceptual Errors (CON)
+  level: category
+  definition: These occur when models invoke incorrect physics principles or fail to identify the relevant
+    physical concepts needed for the problem.
+  definition_verbatim: true
+  location: Appendix G.1
+- term: Concept Application Errors (APP)
+  level: category
+  definition: These arise when models correctly identify the relevant physics concept but misuse it or
+    apply the formula incorrectly.
+  definition_verbatim: true
+  location: Appendix G.1
+- term: Calculation Errors (CAL)
+  level: category
+  definition: These are local arithmetic or algebraic manipulation errors (e.g., incorrect multiplication,
+    sign errors, or incorrect rearrangement of an equation) assuming the underlying quantities and units
+    are correctly specified.
+  definition_verbatim: true
+  location: Appendix G.1
+- term: Correctness Errors (COR)
+  level: category
+  definition: These occur when intermediate or final quantities are physically inconsistent, including
+    unit/dimensional mismatches, incorrect unit conversions, or carrying forward an inconsistent intermediate
+    value to later steps.
+  definition_verbatim: true
+  location: Appendix G.1
+- term: Coherence Errors (COH)
+  level: category
+  definition: These occur when logical flow is disrupted through illogical step transitions, skipped reasoning,
+    circular logic, or contradictory statements within the solution.
+  definition_verbatim: true
+  location: Appendix G.1
+- term: Final Answer Errors (ANS)
+  level: category
+  definition: These represent incorrect numerical results, missing or wrong units in the final answer,
+    or (for multiple-choice questions) selecting an incorrect option.
+  definition_verbatim: true
+  location: Appendix G.1
+notes: 'Conceptual questions use a streamlined 5-point version (Table 5): Setup, Conceptual, Execution,
+  Coherence, Correctness. The paperclip copy is v1, so v2 was read from arXiv HTML.'

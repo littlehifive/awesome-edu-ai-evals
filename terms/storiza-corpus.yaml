@@ -1,0 +1,47 @@
+entry: storiza-corpus
+sources:
+- https://aclanthology.org/2026.conll-main.35/
+extracted: '2026-12-23'
+terms:
+- term: agreement with human error labels
+  level: metric
+  definition: System outputs can be checked against the human word-level reading-error annotations.
+  definition_verbatim: false
+  location: Entry description
+- term: Disfluency
+  level: category
+  definition: Disruptions in reading fluency; sub-labels include interjection, word repetition and self-correction.
+  definition_verbatim: false
+  location: Table 2 (annotation taxonomy)
+- term: Phonological
+  level: category
+  definition: Sound-level errors such as consonant or vowel substitution, omission or insertion.
+  definition_verbatim: false
+  location: Table 2 (annotation taxonomy)
+- term: Grammatical
+  level: category
+  definition: Errors on grammatical morphemes or function words, such as substituting the wrong one.
+  definition_verbatim: false
+  location: Table 2 (annotation taxonomy)
+- term: Structural
+  level: category
+  definition: Errors in how text is traversed, such as skipped lines, backtracking or wrong word order.
+  definition_verbatim: false
+  location: Table 2 (annotation taxonomy)
+- term: Word Substitutions
+  level: category
+  definition: A word is replaced by another (for example phonological, contextual or unrelated substitution).
+  definition_verbatim: false
+  location: Table 2 (annotation taxonomy)
+- term: Word Insertion
+  level: category
+  definition: Adds word not in text.
+  definition_verbatim: false
+  location: Table 2 (annotation taxonomy)
+- term: Other
+  level: category
+  definition: Other types of errors not captured by the categories above
+  definition_verbatim: true
+  location: Table 2 (annotation taxonomy)
+notes: The paper names no model evaluation metric and evaluates no model. It defines 10 word-level error
+  categories with 26 sub-labels (Table 2); only those identified in the text read are listed.

@@ -1,0 +1,55 @@
+entry: cstutorbench-forum
+sources:
+- https://github.com/Yunfeng-Wan/CSTutorBench
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: dimension
+  definition: The response correctly and comprehensively addresses the student's question, aligning with the key
+    points and intent of the human Tutor's answer.
+  definition_verbatim: true
+  location: Evaluation.py, evaluation_prompt
+  scale: 1-5, alignment with the human tutor response
+- term: Clarity
+  level: dimension
+  definition: The response is well-structured, easy to understand, and logically presented, ensuring smooth communication
+    of ideas.
+  definition_verbatim: true
+  location: Evaluation.py, evaluation_prompt
+  scale: 1-5, alignment with the human tutor response
+- term: Conciseness
+  level: dimension
+  definition: The response is concise and appropriately brief, avoiding unnecessary elaboration.(If it is significantly
+    longer than the human Tutor’s response without added value, points should be deducted)
+  definition_verbatim: true
+  location: Evaluation.py, evaluation_prompt
+  scale: 1-5, alignment with the human tutor response
+- term: Personalization
+  level: dimension
+  definition: The response demonstrates an appropriate level of personalization based on the student's situation:。For
+    factual or administrative queries, it acknowledges the student’s context briefly if relevant (e.g., referring
+    to the student’s course, background, or previously mentioned constraints).For learning-oriented or problem-solving
+    tasks, it adapts the explanation or scaffolding to the student's level, prior attempts, or stated preferences,
+    avoiding generic or one-size-fits-all answers.
+  definition_verbatim: true
+  location: Evaluation.py, evaluation_prompt
+  scale: 1-5, alignment with the human tutor response
+- term: Engagement
+  level: dimension
+  definition: 'The response demonstrates an appropriate level of student engagement: it gives direct answers when
+    clarity is required (e.g., administrative or factual questions), and encourages student thinking or problem-solving
+    when the situation allows (e.g., learning or debugging tasks), avoiding over-reliance on spoon-feeding.(If the
+    AI Tutor provides a complete solution (e.g., corrected code) directly for a learning-oriented question, points
+    should be deducted)'
+  definition_verbatim: true
+  location: Evaluation.py, evaluation_prompt
+  scale: 1-5, alignment with the human tutor response
+- term: Sum_score
+  level: metric
+  definition: 'Weighted sum of the five scores: 9 x Accuracy + 3 x Clarity + 4 x Conciseness + 2 x Personalization
+    + 2 x Engagement.'
+  definition_verbatim: false
+  location: Evaluation.py, process_single_temp
+  scale: 20-100
+notes: The repository also mentions automated metrics and expert human evaluation; the metrics are not named in
+  the repository or abstract, and the paper was not accessible.

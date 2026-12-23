@@ -1,0 +1,39 @@
+entry: mcq-hallucination-typology
+sources:
+- https://arxiv.org/abs/2601.14280
+extracted: '2026-12-23'
+terms:
+- term: Hallucination (H)
+  level: metric
+  definition: compromised by the weighted sums, denoted by ω_i · H_i
+  definition_verbatim: true
+  location: Section II, Equation 2
+  scale: weighted sum of four binary indicators, weights sum to 1
+- term: Inconsistency between answer and explanation
+  level: category
+  parent: Hallucination (H)
+  definition: where the justification provided contradicts the correct answer
+  definition_verbatim: true
+  location: Section I and Section II (Equations 2-6)
+  scale: binary
+- term: Impossible Question
+  level: category
+  parent: Hallucination (H)
+  definition: where the question contains unsolvable or undefined elements
+  definition_verbatim: true
+  location: Section I and Section II (Equations 2-6)
+  scale: binary
+- term: Factual Error
+  level: category
+  parent: Hallucination (H)
+  definition: where external information or domain-specific facts are misrepresented
+  definition_verbatim: true
+  location: Section I and Section II (Equations 2-6)
+  scale: binary
+- term: Mathematical Error
+  level: category
+  parent: Hallucination (H)
+  definition: where logical or computational steps are flawed.
+  definition_verbatim: true
+  location: Section I and Section II (Equations 2-6)
+  scale: binary

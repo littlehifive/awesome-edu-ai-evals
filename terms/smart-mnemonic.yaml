@@ -1,0 +1,56 @@
+entry: smart-mnemonic
+sources:
+- https://arxiv.org/abs/2406.15352
+extracted: '2026-12-23'
+terms:
+- term: pairwise comparison
+  level: metric
+  definition: Judge (GPT-4, or students in the preference data) picks which of two mnemonics for a term
+    is better; a model wins only if picked in both orders, else a tie.
+  definition_verbatim: false
+  location: Section 6; App. A
+  scale: A wins / tie / B wins
+- term: Likert ratings
+  level: metric
+  definition: Student rating of a mnemonic’s quality.
+  definition_verbatim: false
+  location: Table 6; Section 4
+  scale: 1-5
+- term: learning
+  level: metric
+  definition: Number of turns the student needed to learn the term with the mnemonic.
+  definition_verbatim: false
+  location: Table 6; Section 4
+  scale: turns
+- term: Phonetic Similarity
+  level: criterion
+  definition: Does the keyword sound like the term?
+  definition_verbatim: true
+  location: Section 6.3
+  scale: binary
+- term: Simplicity
+  level: criterion
+  definition: Is the keyword simpler than the term?
+  definition_verbatim: true
+  location: Section 6.3
+  scale: binary
+- term: Clarity
+  level: criterion
+  definition: Ease of understanding
+  definition_verbatim: true
+  location: Section 6.3
+  scale: 1-5
+- term: Strength
+  level: criterion
+  definition: The obviousness of the explanation’s association of the keyword and the term
+  definition_verbatim: true
+  location: Section 6.3
+  scale: 1-5
+- term: Imageability
+  level: criterion
+  definition: The ability to evoke mental imagery
+  definition_verbatim: true
+  location: Section 6.3
+  scale: 1-5
+notes: Keyword quality covers Phonetic Similarity and Simplicity; explanation quality covers Clarity,
+  Strength and Imageability (two mnemonic researchers, 50 terms).

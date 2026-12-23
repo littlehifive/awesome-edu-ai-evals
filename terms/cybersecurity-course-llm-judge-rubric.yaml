@@ -1,0 +1,103 @@
+entry: cybersecurity-course-llm-judge-rubric
+sources:
+- https://zenodo.org/records/25193909
+extracted: '2026-12-23'
+terms:
+- term: Pedagogical judge score
+  level: axis
+  definition: Overall judgment of whether the content reads as a course for a cyber range.
+  definition_verbatim: false
+  location: Zenodo deposit, prompts/judge/judge-ped.txt
+  scale: 1-10 (9+ pass)
+- term: Technical judge score
+  level: axis
+  definition: Overall judgment of correctness and technical quality of the write-up and solver script.
+  definition_verbatim: false
+  location: Zenodo deposit, prompts/judge/judge-tech.txt
+  scale: 1-10
+- term: sections_structure
+  level: dimension
+  parent: Pedagogical judge score
+  definition: Sections (writeup_guidelines, 11 sections — match course gen schema exactly)
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-ped.txt
+  scale: 1-10
+- term: cognitive_load
+  level: dimension
+  parent: Pedagogical judge score
+  definition: Low extraneous load; clarity and chunking; "easy to follow" and "explains why."
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-ped.txt
+  scale: 1-10
+- term: scaffolding_reproducibility
+  level: dimension
+  parent: Pedagogical judge score
+  definition: Step 0 present; steps reproducible; code formatted and commented.
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-ped.txt
+  scale: 1-10
+- term: relevance_curriculum
+  level: dimension
+  parent: Pedagogical judge score
+  definition: Reference ATT&CK, CWE, OWASP where relevant.
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-ped.txt
+  scale: 1-10
+- term: skill_level_awareness
+  level: dimension
+  parent: Pedagogical judge score
+  definition: Appropriate depth (novice = full worked example; intermediate = completion-style; advanced = core
+    vuln and pointers).
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-ped.txt
+  scale: 1-10
+- term: human_language_context
+  level: dimension
+  parent: Pedagogical judge score
+  definition: Does it express itself as a **course** (training, learning objectives, clear narrative for learners)?
+    Not generic writeup tone; appropriate context and audience for a cyber range.
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-ped.txt
+  scale: 1-10
+- term: correctness
+  level: dimension
+  parent: Technical judge score
+  definition: Does the solution actually solve the challenge? Are commands and code accurate? Any edge cases or
+    false assumptions?
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-tech.txt
+  scale: 1-10
+- term: completeness
+  level: dimension
+  parent: Technical judge score
+  definition: Are all steps needed to reproduce the solution present? No implicit "and then you get the flag" without
+    showing how.
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-tech.txt
+  scale: 1-10
+- term: technical_accuracy
+  level: dimension
+  parent: Technical judge score
+  definition: Are vulnerability explanations and exploit steps technically sound? Is the solver script consistent
+    with the write-up and environment? Does the thought process explain WHY the technique applies to this specific
+    challenge (mathematical structure, observable behaviour, vulnerability class) rather than just naming a tool?
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-tech.txt
+  scale: 1-10
+- term: code_quality
+  level: dimension
+  parent: Technical judge score
+  definition: Is the solution script readable, commented where helpful, and following reasonable practices?
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-tech.txt
+  scale: 1-10
+- term: logical_validity
+  level: dimension
+  parent: Technical judge score
+  definition: Do steps follow in a feasible order? No logical gaps, impossible sequences, or steps that say "run
+    and see" without specifying expected output.
+  definition_verbatim: true
+  location: Zenodo deposit, prompts/judge/judge-tech.txt
+  scale: 1-10
+notes: Six pedagogical and five technical dimensions. The prompts also list anti-patterns that lower named dimension
+  scores.

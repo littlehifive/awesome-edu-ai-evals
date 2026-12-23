@@ -1,0 +1,110 @@
+entry: gpt35-programming-feedback-characteristics-azaiz
+sources:
+- https://arxiv.org/abs/2311.10737
+extracted: '2026-12-23'
+terms:
+- term: Feedback without code
+  level: criterion
+  definition: Feedback lacking Java programming language keywords or variable/method names.
+  definition_verbatim: false
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: Feedback text with code
+  level: criterion
+  definition: Feedback that contains text together with code.
+  definition_verbatim: false
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: Feedback containing just code
+  level: criterion
+  definition: Feedback containing only code.
+  definition_verbatim: false
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: Personalized feedback
+  level: criterion
+  definition: The feedback is identified as personalized if it references parts or (variable) names from the student’s
+    submission.
+  definition_verbatim: true
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: Code style suggestion
+  level: criterion
+  definition: Feedback that suggests improvements to code style.
+  definition_verbatim: false
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: Only correct correction/suggestion
+  level: criterion
+  definition: If the feedback contains suggestions/corrections and nothing wrong was stated, which means that fixing
+    all errors mentioned and implementing the suggestions results in working code or at least does not break the
+    code further, it is categorized as only correct corrections/suggestions.
+  definition_verbatim: true
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: Partially correct correction/suggestion
+  level: criterion
+  definition: Partially correct is assigned when only some feedback parts are correct, while others introduce new
+    issues.
+  definition_verbatim: true
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: Only false correction/suggestion
+  level: criterion
+  definition: false correction indicates that the feedback only contains non-existent errors or suggestions resulting
+    in broken code.
+  definition_verbatim: true
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: Compliance with assignment
+  level: criterion
+  definition: Feedback was deemed compliant with the assignment if the suggestions align with the given instructions.
+  definition_verbatim: true
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: Completely correct correction
+  level: criterion
+  definition: Completely correct correction signifies that applying the feedback results in a fully correct submission.
+  definition_verbatim: true
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: (Fault) localization
+  level: criterion
+  definition: Whether the feedback identified and localized mentioned bugs.
+  definition_verbatim: false
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: (Fault) localization correct
+  level: criterion
+  definition: Whether the bugs the feedback localized were present in those locations.
+  definition_verbatim: false
+  location: Section 4.3, Tables 3-4
+  scale: binary (present/absent) per feedback
+- term: accuracy
+  level: metric
+  definition: the proportion of correct classifications made by GPT-3.5
+  definition_verbatim: true
+  location: Section 4.2, Table 2
+- term: precision
+  level: metric
+  definition: GPT-3.5’s ability to correctly identify correct submissions and minimize false positives
+  definition_verbatim: true
+  location: Section 4.2, Table 2
+- term: recall
+  level: metric
+  definition: GPT-3.5’s ability to correctly identify correct submissions from the total number of actual correct
+    submissions
+  definition_verbatim: true
+  location: Section 4.2, Table 2
+- term: specificity
+  level: metric
+  definition: GPT-3.5’s ability to correctly identify incorrect submissions and minimize false negatives
+  definition_verbatim: true
+  location: Section 4.2, Table 2
+- term: F1 score
+  level: metric
+  definition: the harmonic mean of precision and recall
+  definition_verbatim: true
+  location: Section 4.2, Table 2
+notes: The metrics score the correct/incorrect classification of submissions implied by the feedback. Word counts
+  were also reported.

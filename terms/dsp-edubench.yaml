@@ -1,0 +1,69 @@
+entry: dsp-edubench
+sources:
+- https://arxiv.org/abs/2512.00331
+extracted: '2026-12-23'
+terms:
+- term: Knowledge Precision
+  level: axis
+  definition: Dimension testing knowledge retrieval and denoising.
+  definition_verbatim: false
+  location: Section on the evaluation pipeline (LLM-as-a-Judge dimensions)
+- term: Cognitive Coherence
+  level: axis
+  definition: Dimension testing resistance to forgetting across long dialogues.
+  definition_verbatim: false
+  location: Section on the evaluation pipeline (LLM-as-a-Judge dimensions)
+- term: Pedagogical Strategy
+  level: axis
+  definition: Dimension testing multi-agent orchestration and control of teaching strategy.
+  definition_verbatim: false
+  location: Section on the evaluation pipeline (LLM-as-a-Judge dimensions)
+- term: Factual Correctness
+  level: criterion
+  parent: Knowledge Precision
+  definition: rigorously detects whether mathematical derivation errors or factual hallucinations exist
+    in the model’s responses
+  definition_verbatim: true
+  location: Section on the evaluation pipeline (LLM-as-a-Judge dimensions)
+  scale: 1-10, three-LLM jury average
+- term: Contextual Relevance
+  level: criterion
+  parent: Knowledge Precision
+  definition: examining whether retrieved content precisely addresses the student’s current confusion
+    and whether the system successfully filters out redundant information irrelevant to the current context
+  definition_verbatim: true
+  location: Section on the evaluation pipeline (LLM-as-a-Judge dimensions)
+  scale: 1-10, three-LLM jury average
+- term: Long-term Memory Consistency
+  level: criterion
+  parent: Cognitive Coherence
+  definition: whether the system can still accurately recall a student’s initial weaknesses and preferences
+    during the later stages of long dialogues
+  definition_verbatim: true
+  location: Section on the evaluation pipeline (LLM-as-a-Judge dimensions)
+  scale: 1-10, three-LLM jury average
+- term: Personalization Alignment
+  level: criterion
+  parent: Cognitive Coherence
+  definition: whether instructional content dynamically adapts to the student’s cognitive level
+  definition_verbatim: true
+  location: Section on the evaluation pipeline (LLM-as-a-Judge dimensions)
+  scale: 1-10, three-LLM jury average
+- term: Knowledge-driven Capability
+  level: criterion
+  parent: Pedagogical Strategy
+  definition: evaluates whether the system mechanically provides direct answers or guides students toward
+    self-correction through step-by-step decomposition and Socratic questioning
+  definition_verbatim: true
+  location: Section on the evaluation pipeline (LLM-as-a-Judge dimensions)
+  scale: 1-10, three-LLM jury average
+- term: Strategy Switching Flexibility
+  level: criterion
+  parent: Pedagogical Strategy
+  definition: whether the system, when facing instructional deadlocks, can break away from the current
+    path and leverage the macro-regulation mechanism of the meta-control layer to flexibly switch from
+    conceptual explanation to analogical demonstration or diagnostic testing
+  definition_verbatim: true
+  location: Section on the evaluation pipeline (LLM-as-a-Judge dimensions)
+  scale: 1-10, three-LLM jury average
+notes: The source calls the three groups dimensions and the six items indicators.

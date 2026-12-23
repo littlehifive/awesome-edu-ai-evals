@@ -1,0 +1,47 @@
+entry: generative-interpretation-qag
+sources:
+- https://aclanthology.org/2024.findings-eacl.145/
+extracted: '2026-12-23'
+terms:
+- term: GI
+  level: metric
+  definition: Mean teacher-forced token probability that a trained question-answer model assigns to
+    a candidate QA pair given the passage.
+  definition_verbatim: false
+  location: Section 4.1
+  scale: probability
+- term: GI_SS
+  level: metric
+  parent: GI
+  definition: Baseline that scores a candidate by its textual similarity to the output the question-answer
+    model generates itself.
+  definition_verbatim: false
+  location: Section 4.2
+- term: Relevancy P-QA
+  level: dimension
+  definition: This evaluates the relevance between a passage and a QA pair. If either question or answer
+    is not relevant, it is irrelevant.
+  definition_verbatim: true
+  location: Section 5 (human evaluation)
+  scale: 5-point Likert per QA pair; 0-3 per passage; rescaled to 0-1
+- term: Relevancy Q-A
+  level: dimension
+  definition: This evaluates whether a question and its corresponding answer are correctly generated.
+    If either of them is awkward, it is considered.
+  definition_verbatim: true
+  location: Section 5 (human evaluation)
+  scale: 5-point Likert per QA pair; 0-3 per passage; rescaled to 0-1
+- term: Usability
+  level: dimension
+  definition: This evaluates whether the generated QA pairs can be used for education purposes.
+  definition_verbatim: true
+  location: Section 5 (human evaluation)
+  scale: 5-point Likert per QA pair; 0-3 per passage; rescaled to 0-1
+- term: Readability
+  level: dimension
+  definition: This evaluates whether the generated QA pairs are grammatically right.
+  definition_verbatim: true
+  location: Section 5 (human evaluation)
+  scale: 5-point Likert per QA pair; 0-3 per passage; rescaled to 0-1
+notes: ROUGE-L, BERTScore and other metrics appear only as baselines compared with GI. Metric agreement
+  with human ratings is reported as Pearson r.

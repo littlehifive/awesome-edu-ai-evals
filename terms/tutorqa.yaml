@@ -1,0 +1,50 @@
+entry: tutorqa
+sources:
+- https://arxiv.org/abs/2407.10794
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: We report accuracy score for Task 1 and Task 4, as they are binary classification tasks.
+  definition_verbatim: true
+  location: Section 5 (Evaluation Metrics)
+- term: Similarity score
+  level: metric
+  definition: This metric calculates the semantic similarity between the concepts in the predicted list
+    C_{pred} and the ground truth list C_{gold}.
+  definition_verbatim: true
+  location: Section 5 (Evaluation Metrics)
+- term: Hit Rate
+  level: metric
+  definition: This measure exemplifies the efficiency of LLM at retrieving and presenting relevant concepts
+    in its output as compared to a provided list of target concepts.
+  definition_verbatim: true
+  location: Section 5 (Evaluation Metrics)
+  scale: percentage
+- term: Concept Relevancy
+  level: criterion
+  definition: Rate how well the project description aligns with the provided query concepts.
+  definition_verbatim: true
+  location: Section 6, Table 5; Appendix E.4
+  scale: 1-5
+- term: Concept Coverage
+  level: criterion
+  definition: Evaluate how comprehensively the project description covers the query concepts.
+  definition_verbatim: true
+  location: Section 6, Table 5; Appendix E.4
+  scale: 1-5
+- term: Project Convincity
+  level: criterion
+  definition: Assess the overall persuasiveness and viability of the project described.
+  definition_verbatim: true
+  location: Section 6, Table 5; Appendix E.4
+  scale: 1-5
+- term: Scientific Factuality
+  level: criterion
+  definition: Determine the accuracy and correctness of the scientific details presented in the project
+    description.
+  definition_verbatim: true
+  location: Section 6, Table 5; Appendix E.4
+  scale: 1-5
+notes: The four expert criteria apply to the open-ended Task 6 only. Entity and relation ratings in the
+  paper evaluate knowledge-graph construction, not TutorQA answers.

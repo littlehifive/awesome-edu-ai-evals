@@ -1,0 +1,45 @@
+entry: nlpcc-2025-eotgc
+sources:
+- https://github.com/cubenlp/EOTGC-2025NLPCC
+- https://github.com/cubenlp/EOTGC-2025NLPCC/blob/main/Task%20Guideline.md
+extracted: '2026-12-23'
+terms:
+- term: Relevance to the topic
+  level: dimension
+  definition: Relevance assesses whether students accurately understand the topic and can develop their
+    writing around the requirements of the prompt.
+  definition_verbatim: true
+  location: Task Guideline.md, Task content and Track 1
+  scale: Excellent / Good / Average / Qualified / Unqualified
+- term: Approximate Accuracy
+  level: metric
+  definition: This metric measures the prediction accuracy of the model by considering the magnitude of
+    the error between the predicted results and the true labels.
+  definition_verbatim: true
+  location: Task Guideline.md, Track 1 Evaluation Criteria
+- term: Pearson Correlation Coefficient
+  level: metric
+  definition: This metric measures the linear relationship between the predicted results and the true
+    labels.
+  definition_verbatim: true
+  location: Task Guideline.md, Track 1 Evaluation Criteria
+- term: PPLscore
+  level: metric
+  definition: PPLscore is used to measure the model's predictive ability for a given text sequence.
+  definition_verbatim: true
+  location: Task Guideline.md, Track 2 Evaluation Criteria
+  scale: perplexity (baichuan-7b-chat)
+- term: Bertscore
+  level: metric
+  definition: BERTScore of generated relevance comments, weighted 0.4 in the Track 2 final score.
+  definition_verbatim: false
+  location: Task Guideline.md, Track 2 Evaluation Criteria
+- term: human
+  level: metric
+  definition: experts in primary and secondary school essay writing to manually score a fixed selection
+    of essays from each grade at a 1:10 ratio, with the average score serving as the human score.
+  definition_verbatim: true
+  location: Task Guideline.md, Track 2 Evaluation Criteria
+  scale: 0-100
+notes: 'Final scores are weighted composites: Track 1 = 0.5 approximate accuracy + 0.5 normalised Pearson;
+  Track 2 = 0.1 normalised inverse PPL + 0.4 BERTScore + 0.5 human; total = 0.4 Track 1 + 0.6 Track 2.'

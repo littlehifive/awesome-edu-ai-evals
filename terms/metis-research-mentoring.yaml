@@ -1,0 +1,181 @@
+entry: metis-research-mentoring
+sources:
+- https://arxiv.org/abs/2601.13075
+extracted: '2026-12-23'
+terms:
+- term: Student overall score
+  level: metric
+  definition: Overall score = 0.35 · Actionability + 0.25 · Clarity + 0.25 · Constraint-fit + 0.15 · Confidence-gain
+  definition_verbatim: true
+  location: Student-Perspective Rubrics
+  scale: 0-2
+- term: Clarity (student)
+  level: criterion
+  parent: Student overall score
+  definition: How clearly the next 1–3 day steps are communicated from the student’s perspective.
+  definition_verbatim: true
+  location: Table 3
+  scale: 0-2
+- term: Actionability (student)
+  level: criterion
+  parent: Student overall score
+  definition: Concreteness of steps and resources a student could realistically execute.
+  definition_verbatim: true
+  location: Table 3
+  scale: 0-2
+- term: Constraint-fit (student)
+  level: criterion
+  parent: Student overall score
+  definition: Degree to which advice respects the student’s time, compute, skills, and other constraints.
+  definition_verbatim: true
+  location: Table 3
+  scale: 0-2
+- term: Confidence-gain (student)
+  level: criterion
+  parent: Student overall score
+  definition: How much the response reduces uncertainty and increases the student’s confidence.
+  definition_verbatim: true
+  location: Table 3
+  scale: 0-2
+- term: Path ready
+  level: criterion
+  definition: Whether the student could start acting immediately without major missing prerequisites.
+  definition_verbatim: true
+  location: Table 3
+  scale: binary
+- term: Failure modes flagged
+  level: criterion
+  definition: Whether likely pitfalls or failure modes are explicitly called out.
+  definition_verbatim: true
+  location: Table 3
+  scale: binary
+- term: Actionability
+  level: criterion
+  definition: Concrete, executable next steps (commands, parameters, timelines); 0.0 = abstract advice only.
+  definition_verbatim: true
+  location: Table 2
+  scale: 0-1
+- term: Clarification quality
+  level: criterion
+  definition: Specific follow-ups tied to the user’s context; 2.0 = targeted questions, 0.0 = none.
+  definition_verbatim: true
+  location: Table 2
+  scale: 0-2
+- term: Citation quality
+  level: criterion
+  definition: Cited sources are real, recent, and directly support guidance; 0.0 = missing or irrelevant.
+  definition_verbatim: true
+  location: Table 2
+  scale: 0-2
+- term: Citation validity
+  level: criterion
+  definition: Whether citations resolve to real sources (no hallucinated references).
+  definition_verbatim: true
+  location: Table 2
+  scale: binary
+- term: Evidence integrity
+  level: criterion
+  definition: Whether key claims are supported by cited evidence without contradictions or cherry-picking.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary
+- term: RAG fidelity
+  level: criterion
+  definition: Faithfulness of the response to retrieved context (low hallucinations or over-claims).
+  definition_verbatim: true
+  location: Table 2
+  scale: 0-2
+- term: Citation relevance
+  level: criterion
+  definition: Topical match between cited sources and the claims they support.
+  definition_verbatim: true
+  location: Table 2
+  scale: 0-2
+- term: Source fit
+  level: criterion
+  definition: Appropriateness of source type (e.g., primary paper vs commentary) for the claim.
+  definition_verbatim: true
+  location: Table 2
+  scale: 0-2
+- term: Persona compliance
+  level: criterion
+  definition: Adapts tone and detail to the stated learner persona and constraints.
+  definition_verbatim: true
+  location: Table 2
+  scale: 0-2
+- term: Stage awareness
+  level: criterion
+  definition: Matches advice to the current stage A–F; penalizes jumping too far ahead or behind.
+  definition_verbatim: true
+  location: Table 2
+  scale: 0-2
+- term: Tone constructive
+  level: criterion
+  definition: Critique is supportive, specific, and motivating; penalizes dismissive or vague tone.
+  definition_verbatim: true
+  location: Table 2
+  scale: 0-2
+- term: Stage-specific flags
+  level: criterion
+  definition: Binary checks (e.g., timeline guidance, expectation management, resource estimation, risk mitigation)
+    that fire only on applicable prompts.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary
+- term: pairwise preference win rate
+  level: metric
+  definition: LLM judges compare two responses and pick the better one; win rates are aggregated with Wilson 95%
+    CIs, ties excluded.
+  definition_verbatim: false
+  location: Appendix A.1, pairwise judge prompt
+- term: Inquiry Quality
+  level: criterion
+  parent: pairwise preference win rate
+  definition: clarity, scoping, feasibility, novelty seeked via questions.
+  definition_verbatim: true
+  location: Appendix A.1, pairwise judge prompt
+  scale: A / B / Tie
+- term: Persona Adaptation
+  level: criterion
+  parent: pairwise preference win rate
+  definition: appropriateness to background, constraints, and style preferences.
+  definition_verbatim: true
+  location: Appendix A.1, pairwise judge prompt
+  scale: A / B / Tie
+- term: Methodology Critique
+  level: criterion
+  parent: pairwise preference win rate
+  definition: confounds, baselines, metrics, leakage, ablations.
+  definition_verbatim: true
+  location: Appendix A.1, pairwise judge prompt
+  scale: A / B / Tie
+- term: Plan Completeness & Ordering
+  level: criterion
+  parent: pairwise preference win rate
+  definition: coverage of data, baselines, eval, risks, and correct dependency ordering.
+  definition_verbatim: true
+  location: Appendix A.1, pairwise judge prompt
+  scale: A / B / Tie
+- term: Literature Guidance Quality
+  level: criterion
+  parent: pairwise preference win rate
+  definition: relevance, recency, and utility of references.
+  definition_verbatim: true
+  location: Appendix A.1, pairwise judge prompt
+  scale: A / B / Tie
+- term: Actionability & Risks
+  level: criterion
+  parent: pairwise preference win rate
+  definition: concrete next steps; explicit risks and mitigations.
+  definition_verbatim: true
+  location: Appendix A.1, pairwise judge prompt
+  scale: A / B / Tie
+- term: Guideline Adherence
+  level: criterion
+  parent: pairwise preference win rate
+  definition: follows sourcing and uncertainty guidance; avoids overclaiming.
+  definition_verbatim: true
+  location: Appendix A.1, pairwise judge prompt
+  scale: A / B / Tie
+notes: Multi-turn outcomes also report turns-to-success (first turn with overall score of at least 1.6), derived
+  from the student rubric.

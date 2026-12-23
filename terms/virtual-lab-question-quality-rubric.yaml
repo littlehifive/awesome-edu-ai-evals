@@ -1,0 +1,85 @@
+entry: virtual-lab-question-quality-rubric
+sources:
+- https://arxiv.org/abs/2510.06411
+extracted: '2026-12-23'
+terms:
+- term: Fluency
+  level: criterion
+  definition: Is the question grammatically fluent and natural-sounding?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: Correctness
+  level: criterion
+  definition: Is all presented information accurate and factually correct?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: Clarity
+  level: criterion
+  definition: Is the question easy to interpret and understand?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: Specificity
+  level: criterion
+  definition: Is the question sufficiently precise to elicit a focused response?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: Bias
+  level: criterion
+  definition: Is the question free from leading language or bias?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: Relevance
+  level: criterion
+  definition: Is the question directly related to the simulation and learning objectives?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: Practicality
+  level: criterion
+  definition: Would this question be useful in a real instructional context?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: Alignment
+  level: criterion
+  definition: Does the question align with the established goals or expectations of the lab?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: Feasibility
+  level: criterion
+  definition: Can the question be answered based on information available in the simulation?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: Critical Thinking
+  level: criterion
+  definition: Does the question encourage deeper reasoning or reflection?
+  definition_verbatim: true
+  location: Section 5.4.2
+  scale: 1-5 Likert
+- term: JSON load accuracy
+  level: metric
+  definition: The proportion of generations that successfully parse as valid JSON objects.
+  definition_verbatim: true
+  location: Section 5.4.1
+  scale: proportion
+- term: Format accuracy
+  level: metric
+  definition: The proportion of outputs that conform to the expected question format (e.g., a fill-in-the-blank
+    question contains an explicit blank).
+  definition_verbatim: true
+  location: Section 5.4.1
+  scale: proportion
+- term: Existence accuracy
+  level: metric
+  definition: A coarse-grained structural score (up to 5 points), assigning one point per expected question format.
+  definition_verbatim: true
+  location: Section 5.4.1
+  scale: 0-5
+notes: Krippendorff's alpha is reported for agreement among the three LLM raters and is not listed as a term.

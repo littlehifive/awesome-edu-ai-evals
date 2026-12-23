@@ -1,0 +1,56 @@
+entry: mathedu
+sources:
+- https://arxiv.org/abs/2505.18056
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of student answers correctly judged right or wrong.
+  definition_verbatim: false
+  location: Answer Accuracy Assessment
+  scale: binary per item
+- term: exact match (EM) ratio
+  level: metric
+  definition: measures the correspondence between model-detected step and manually annotated step
+  definition_verbatim: true
+  location: Problem-Solving Error Identification
+- term: distance
+  level: metric
+  definition: the textual distance between the model-detected errors and the manually labeled errors
+  definition_verbatim: true
+  location: Problem-Solving Error Identification
+- term: ROUGE-1
+  level: metric
+  definition: Unigram overlap of generated feedback with teacher feedback.
+  definition_verbatim: false
+  location: Feedback Generation
+- term: ROUGE-2
+  level: metric
+  definition: Bigram overlap of generated feedback with teacher feedback.
+  definition_verbatim: false
+  location: Feedback Generation
+- term: ROUGE-L
+  level: metric
+  definition: Longest-common-subsequence overlap of generated feedback with teacher feedback.
+  definition_verbatim: false
+  location: Feedback Generation
+- term: BERTScore
+  level: metric
+  definition: Embedding similarity of generated feedback to teacher feedback.
+  definition_verbatim: false
+  location: Feedback Generation
+- term: LLM Rating
+  level: metric
+  definition: using GPT-4 as the evaluator, compares the model generated feedback to the ground truth
+    and assigns a score ranging from 0 to 5
+  definition_verbatim: false
+  location: Feedback Generation; Appendix G
+  scale: 0-5
+- term: expert quality rating
+  level: criterion
+  definition: Three mathematics experts rate how helpful and clear the generated feedback is for correcting
+    the mistake.
+  definition_verbatim: false
+  location: Section 7.2; Appendix K
+  scale: 0-3
+notes: Student error types are used to break down results and are not listed.

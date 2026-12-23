@@ -1,0 +1,124 @@
+entry: artmentor
+sources:
+- https://arxiv.org/abs/2502.13832
+extracted: '2026-12-23'
+terms:
+- term: Realism
+  level: dimension
+  definition: Evaluates the artwork’s ability to realistically reproduce subjects, capturing the precision and accuracy
+    of representation
+  definition_verbatim: true
+  location: Section 4, nine dimensions
+  scale: 1-5
+- term: Deformation
+  level: dimension
+  definition: Assesses the artwork’s capacity to transform and recreate reality, reflecting artistic innovation
+    and reinterpretation
+  definition_verbatim: true
+  location: Section 4, nine dimensions
+  scale: 1-5
+- term: Imagination
+  level: dimension
+  definition: Examines the creativity and originality within the artwork, highlighting the artist’s ability to introduce
+    new and novel perspectives
+  definition_verbatim: true
+  location: Section 4, nine dimensions
+  scale: 1-5
+- term: Color Richness
+  level: dimension
+  definition: Evaluates the diversity and aesthetic harmony of the color palette used in the artwork
+  definition_verbatim: true
+  location: Section 4, nine dimensions
+  scale: 1-5
+- term: Color Contrast
+  level: dimension
+  definition: Assesses the visual impact and vibrancy of colors, focusing on how contrasting hues interact within
+    the composition
+  definition_verbatim: true
+  location: Section 4, nine dimensions
+  scale: 1-5
+- term: Line Combination
+  level: dimension
+  definition: Evaluates the arrangement and structural coherence of lines, examining how line elements contribute
+    to the overall form
+  definition_verbatim: true
+  location: Section 4, nine dimensions
+  scale: 1-5
+- term: Line Texture
+  level: dimension
+  definition: Examines the expressiveness and tactile quality of line work, exploring the textural effects achieved
+    through line variations
+  definition_verbatim: true
+  location: Section 4, nine dimensions
+  scale: 1-5
+- term: Picture Organization
+  level: dimension
+  definition: Evaluates the overall layout and arrangement of elements within the artwork, assessing compositional
+    balance and spatial logic
+  definition_verbatim: true
+  location: Section 4, nine dimensions
+  scale: 1-5
+- term: Transformation
+  level: dimension
+  definition: Assesses the artist’s ability to transform abstract concepts into tangible artistic expressions, exploring
+    the depth of conceptual execution
+  definition_verbatim: true
+  location: Section 4, nine dimensions
+  scale: 1-5
+- term: accuracy
+  level: metric
+  definition: Entity recognition accuracy from the teacher's additions and deletions of entities.
+  definition_verbatim: false
+  location: Section 4.2.1
+- term: precision
+  level: metric
+  definition: Entity recognition precision from the teacher's corrections.
+  definition_verbatim: false
+  location: Section 4.2.1
+- term: recall
+  level: metric
+  definition: Entity recognition recall from the teacher's corrections.
+  definition_verbatim: false
+  location: Section 4.2.1
+- term: F1-score
+  level: metric
+  definition: Entity recognition F1 from the teacher's corrections.
+  definition_verbatim: false
+  location: Section 4.2.1
+- term: Art Style Sensitivity (ASS)
+  level: metric
+  definition: One minus the share of identified art styles the teacher flags and corrects.
+  definition_verbatim: false
+  location: Section 4.2.2
+- term: Score Difference (SD)
+  level: metric
+  definition: This metric quantifies the deviation between the initial MLLM-generated scores and the modified scores
+    assigned by art teachers in subsequent rounds
+  definition_verbatim: true
+  location: Section 4.2.3
+- term: Score Consistency (SC)
+  level: metric
+  definition: This metric evaluates the alignment between art teachers' scores and those of MLLMs by measuring the
+    Spearman correlation coefficient (ρ) between the scores given by MLLMs and the scores modified by art teachers.
+  definition_verbatim: true
+  location: Section 4.2.3
+- term: Score Volatility (SV)
+  level: metric
+  definition: This metric quantifies the stability of scoring by either art teachers or MLLMs across all rounds,
+    reflecting the consistency of the scoring process.
+  definition_verbatim: true
+  location: Section 4.2.3
+- term: Text Modification Rate (TMR)
+  level: metric
+  definition: This metric quantifies the acceptance of MLLM-generated text (e.g., reviews, suggestions) by calculating
+    the ratio of characters modified by the art teacher to the original text.
+  definition_verbatim: true
+  location: Section 4.2.4
+- term: Text Similarity (TS)
+  level: metric
+  definition: We assess the similarity between the original MLLM-generated text and the modified text using cosine
+    similarity metrics.
+  definition_verbatim: true
+  location: Section 4.2.4
+notes: The nine dimensions structure the model's scores, reviews and suggestions; the metrics measure how far teachers
+  accept them.

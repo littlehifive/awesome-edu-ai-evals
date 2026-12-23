@@ -1,0 +1,35 @@
+entry: scsmt-mother-tongue-response-rubric
+sources:
+- http://www.apsipa.org/proceedings/2025/papers/APSIPA2025_P102.pdf
+- https://github.com/zbowen0225/SG-children-dataset
+extracted: '2026-12-23'
+terms:
+- term: Content Relevance
+  level: criterion
+  definition: Evaluate whether the student's answer is relevant to the sample answer. If the student's
+    answer is the subset of the sample answer, it's considered as relevant.
+  definition_verbatim: true
+  location: Section III (LLM-based scoring); repository prompt_content.txt
+  scale: 1 (poor) to 5 (excellent)
+- term: Answer Completeness
+  level: criterion
+  definition: Compare the main ideas in student's response and sample answer to determine the amount of
+    covered key points of student's response against sample answer.
+  definition_verbatim: true
+  location: Section III (LLM-based scoring); repository prompt_content.txt
+  scale: 1 (poor) to 5 (excellent)
+- term: Vocabulary Richness
+  level: criterion
+  definition: Examine the variety and appropriateness of vocabulary used in the student's answer.
+  definition_verbatim: true
+  location: Section III (LLM-based scoring); repository prompt_content.txt
+  scale: 1 (poor) to 5 (excellent)
+- term: Grammatical Accuracy
+  level: criterion
+  definition: Evaluate the frequency and impact of grammatical errors. If it's not a complete sentence,
+    give a lower score. Consider young age-appropriate expectations for grammar in the specified language.
+  definition_verbatim: true
+  location: Section III (LLM-based scoring); repository prompt_content.txt
+  scale: 1 (poor) to 5 (excellent)
+notes: Definitions are from the LLM grading prompt. The fluency score given by annotators to speech segments
+  is a data label, not part of the rubric.

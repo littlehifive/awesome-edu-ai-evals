@@ -1,0 +1,29 @@
+entry: pheb
+sources:
+- http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.367.pdf
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Unweighted share of multiple-choice questions answered correctly, the primary metric.
+  definition_verbatim: false
+  location: Section 4
+- term: grading rubric score
+  level: other
+  definition: Portuguese national exams include comprehensive grading rubrics that enumerate specific
+    content points required for credit, along with their point values.
+  definition_verbatim: true
+  location: Section 3.1; Figure 3
+  scale: points per rubric item (question maximum 5-30), normalized to %
+- term: Pearson’s correlation
+  level: metric
+  definition: Correlation between human and LLM-judge scores on open-ended responses.
+  definition_verbatim: false
+  location: Section 5.1
+- term: RMSE
+  level: metric
+  definition: Root mean square error between human and LLM-judge scores.
+  definition_verbatim: false
+  location: Section 5.1
+notes: Open-ended rubrics are item-specific official IAVE grading criteria (content points and performance
+  levels) and are not listed individually.

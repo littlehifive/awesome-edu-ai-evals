@@ -1,0 +1,20 @@
+entry: selective-flip-score
+sources:
+- https://arxiv.org/abs/2605.12748
+extracted: '2026-12-23'
+terms:
+- term: Selective Flip Score (SFS)
+  level: metric
+  definition: Flip rate under targeted feedback minus the mean flip rate under misaligned and generic
+    feedback; higher values denote stronger selective sensitivity.
+  definition_verbatim: false
+  location: Section 2.3, Eq. 2
+  scale: -1 to 1
+- term: Flip rate
+  level: metric
+  definition: any instance where the simulator output y yields a revised answer equal to the correct answer
+  definition_verbatim: true
+  location: Section 2.3; Table 3
+  scale: probability under targeted (F_T), misaligned (F_M) and generic (F_G) feedback
+notes: SFS = F_T - (F_M + F_G)/2. Figure 3 also decomposes it into content discrimination (F_T - F_M)
+  and specificity effect (F_M - F_G).

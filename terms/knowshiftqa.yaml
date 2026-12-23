@@ -1,0 +1,24 @@
+entry: knowshiftqa
+sources:
+- https://arxiv.org/abs/2412.08985
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of multiple-choice questions answered correctly, under altered textbook facts.
+  definition_verbatim: false
+  location: Table 3
+  scale: '%'
+- term: Recall@1
+  level: metric
+  definition: Share of questions for which the source document is the top retrieved result.
+  definition_verbatim: false
+  location: Table 2
+  scale: '%'
+- term: Recall@5
+  level: metric
+  definition: Share of questions for which the source document is among the top five retrieved results.
+  definition_verbatim: false
+  location: Table 2
+  scale: '%'
+notes: Accuracy is also broken down by question type (Simple Direct, Multi-hop Direct, Distant, Implicit).

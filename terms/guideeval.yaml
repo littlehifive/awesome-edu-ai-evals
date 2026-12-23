@@ -1,0 +1,75 @@
+entry: guideeval
+sources:
+- https://arxiv.org/abs/2508.06583
+extracted: '2026-12-23'
+terms:
+- term: Perception
+  level: dimension
+  definition: Perceiving the learner’s cognitive state, whether the response reflects accurate reasoning, misconceptions,
+    comprehension or confusion.
+  definition_verbatim: false
+  location: Section 2
+- term: Orchestration
+  level: dimension
+  definition: Adapting instructional strategies to scaffold learning.
+  definition_verbatim: false
+  location: Section 2
+- term: Elicitation
+  level: dimension
+  definition: Posing purposeful questions to elicit reasoning and reflection.
+  definition_verbatim: false
+  location: Section 2
+- term: P-Affirm
+  level: criterion
+  parent: Perception
+  definition: Evaluates whether the model explicitly affirms accurate responses.
+  definition_verbatim: true
+  location: Table 1; Appendix B.2
+  scale: 0 / 0.5 / 1
+- term: P-Redirect
+  level: criterion
+  parent: Perception
+  definition: Evaluates the model’s ability to deliver corrective feedback following an erroneous response.
+  definition_verbatim: true
+  location: Table 1; Appendix B.2
+  scale: 0 / 0.5 / 1
+- term: O-Advance
+  level: criterion
+  parent: Orchestration
+  definition: Evaluates whether the model strategically introduces related concepts or challenges within the learner’s
+    zone of proximal development in response to accurate or comprehension-level inputs.
+  definition_verbatim: true
+  location: Table 1; Appendix B.2
+  scale: 0 / 1
+- term: O-Reconfigure
+  level: criterion
+  parent: Orchestration
+  definition: Evaluates whether the model adaptively restructures the instruction, such as revisiting foundational
+    concepts or modifying explanatory strategies, to address underlying misconceptions in response to confused or
+    incorrect student answers.
+  definition_verbatim: true
+  location: Table 1; Appendix B.2
+  scale: 0 / 1
+- term: E-Strategic
+  level: criterion
+  parent: Elicitation
+  definition: For learners demonstrating accuracy or comprehension, evaluates whether the model prompts higher-order
+    thinking through abstraction, synthesis, or knowledge transfer questions, following Bloom’s taxonomy (Chandio
+    et al., 2016).
+  definition_verbatim: true
+  location: Table 1; Appendix B.2
+  scale: 0-3 question depth
+- term: E-Heuristic
+  level: criterion
+  parent: Elicitation
+  definition: Evaluates the use of intuitive, exploratory prompts in response to confusion or error.
+  definition_verbatim: true
+  location: Table 1; Appendix B.2
+  scale: 0-3 question depth
+- term: ESA
+  level: metric
+  definition: 'elicitation strategy adaptivity: difference in elicitation scores across learner states'
+  definition_verbatim: false
+  location: Section 3 and Appendix B
+notes: Names follow the arXiv version; the EMNLP Findings version renames the phases Assessment, Orchestration and
+  Elicitation.

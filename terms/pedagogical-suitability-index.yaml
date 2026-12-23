@@ -1,0 +1,68 @@
+entry: pedagogical-suitability-index
+sources:
+- https://arxiv.org/abs/2608.05411
+extracted: '2026-12-23'
+terms:
+- term: Pedagogical Suitability Index (PSI)
+  level: metric
+  definition: a composite metric of six theory-informed sub-scores that evaluates how well LLM-generated
+    tutoring responses align with learner readiness and curricular progression
+  definition_verbatim: true
+  location: Abstract; Section III
+  scale: 0-1, equal-weighted mean
+- term: Knowledge Distance
+  level: metric
+  parent: Pedagogical Suitability Index (PSI)
+  definition: measures how well the response targets the learner’s zone of proximal development
+  definition_verbatim: true
+  location: Section III
+  scale: 0-1
+- term: Temporal Violation
+  level: metric
+  parent: Pedagogical Suitability Index (PSI)
+  definition: penalizes responses that introduce concepts before their prerequisites
+  definition_verbatim: true
+  location: Section III
+  scale: 0-1
+- term: Scaffolding Density
+  level: metric
+  parent: Pedagogical Suitability Index (PSI)
+  definition: measures the proportion of instructional support elements
+  definition_verbatim: true
+  location: Section III
+  scale: 0-1
+- term: Ebbinghaus Forgetting
+  level: metric
+  parent: Pedagogical Suitability Index (PSI)
+  definition: incorporates retention timing for referenced concepts
+  definition_verbatim: true
+  location: Section III
+  scale: 0-1
+- term: Cognitive Load
+  level: metric
+  parent: Pedagogical Suitability Index (PSI)
+  definition: penalizes avoidable processing demands
+  definition_verbatim: true
+  location: Section III
+  scale: 0-1
+- term: Bloom’s Alignment
+  level: metric
+  parent: Pedagogical Suitability Index (PSI)
+  definition: measures cognitive-level match
+  definition_verbatim: true
+  location: Section III
+  scale: 0-1
+- term: Meaningful Improvement
+  level: criterion
+  definition: whether the regenerated response demonstrates better scaffolding structure than the original
+  definition_verbatim: true
+  location: Section IV (manual evaluation); Table VI
+  scale: binary
+- term: Weaknesses Resolved
+  level: criterion
+  definition: whether the specific PSI-identified issues have been adequately addressed
+  definition_verbatim: true
+  location: Section IV (manual evaluation); Table VI
+  scale: binary
+notes: Student raters also scored the scenarios (not the model outputs) on Realism and Course Fit, 5-point
+  scales; these are not listed as terms.

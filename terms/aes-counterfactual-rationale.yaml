@@ -1,0 +1,43 @@
+entry: aes-counterfactual-rationale
+sources:
+- https://aclanthology.org/2024.findings-emnlp.520/
+- https://arxiv.org/abs/2405.19433
+extracted: '2026-12-23'
+terms:
+- term: Conventions and Accuracy
+  level: dimension
+  definition: An essay is considered to adhere to conventions and demonstrate accuracy when it is free
+    from mechanical (spelling, capitalization, and punctuation) mistakes and grammatical inaccuracies.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Language Complexity
+  level: dimension
+  definition: An essay demonstrates lexical and syntactic complexity through the use of a broad vocabulary,
+    sophisticated lexical control, and varied sentence structures.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Organization and Development
+  level: dimension
+  definition: An essay exhibits effective organization and development by presenting a logical structure
+    with skillful paragraphing and the use of cohesive devices to ensure unity, progression, and seamless
+    connection of thoughts.
+  definition_verbatim: true
+  location: Section 3.1
+- term: quadratic weighted kappa (QWK)
+  level: metric
+  definition: Chance-corrected ordinal agreement between model and human essay scores, penalising larger
+    disagreements more.
+  definition_verbatim: false
+  location: Section 4.1, Table 5
+- term: weighted F1
+  level: metric
+  definition: Class-weighted F1 of predicted proficiency levels on TOEFL11.
+  definition_verbatim: false
+  location: Section 4.1, Table 5
+- term: Root Mean Square Error (RMSE)
+  level: metric
+  definition: Error between predicted and human scores on ELLIPSE.
+  definition_verbatim: false
+  location: Section 4.1, Table 5
+notes: The three concepts are what the counterfactual interventions target; rationale alignment is measured
+  as the change in the score after each intervention (Table 6).

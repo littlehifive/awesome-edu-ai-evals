@@ -1,0 +1,63 @@
+entry: scratchmath
+sources:
+- https://arxiv.org/abs/2603.24961
+- https://github.com/ai-for-edu/ScratchMath
+extracted: '2026-12-23'
+terms:
+- term: LLM-as-a-Judge
+  level: metric
+  definition: assesses the semantic alignment of model-generated explanations with ground truth
+  definition_verbatim: true
+  location: Section 3 (Evaluation Metrics), Error Cause Explanation
+  scale: correct / incorrect, reported as accuracy
+- term: accuracy (Acc)
+  level: metric
+  definition: strictly considering correct only those cases where the predicted class exactly matches
+    the annotated class
+  definition_verbatim: true
+  location: Section 3 (Evaluation Metrics), Error Cause Classification; Table 3
+  scale: weighted-average accuracy
+- term: Procedural Error
+  level: category
+  parent: accuracy (Acc)
+  definition: One of the seven student error types a model assigns; accuracy is also reported per type.
+  definition_verbatim: false
+  location: Section 3 (Error Cause Taxonomy); Figure 6
+- term: Calculation Error
+  level: category
+  parent: accuracy (Acc)
+  definition: One of the seven student error types a model assigns; accuracy is also reported per type.
+  definition_verbatim: false
+  location: Section 3 (Error Cause Taxonomy); Figure 6
+- term: Logical Reasoning Error
+  level: category
+  parent: accuracy (Acc)
+  definition: One of the seven student error types a model assigns; accuracy is also reported per type.
+  definition_verbatim: false
+  location: Section 3 (Error Cause Taxonomy); Figure 6
+- term: Transcription Error
+  level: category
+  parent: accuracy (Acc)
+  definition: One of the seven student error types a model assigns; accuracy is also reported per type.
+  definition_verbatim: false
+  location: Section 3 (Error Cause Taxonomy); Figure 6
+- term: Problem Comprehension Error
+  level: category
+  parent: accuracy (Acc)
+  definition: One of the seven student error types a model assigns; accuracy is also reported per type.
+  definition_verbatim: false
+  location: Section 3 (Error Cause Taxonomy); Figure 6
+- term: Conceptual Knowledge Error
+  level: category
+  parent: accuracy (Acc)
+  definition: One of the seven student error types a model assigns; accuracy is also reported per type.
+  definition_verbatim: false
+  location: Section 3 (Error Cause Taxonomy); Figure 6
+- term: Attention and Detail Error
+  level: category
+  parent: accuracy (Acc)
+  definition: One of the seven student error types a model assigns; accuracy is also reported per type.
+  definition_verbatim: false
+  location: Section 3 (Error Cause Taxonomy); Figure 6
+notes: Error type names follow the paper; the repository uses slightly different English labels (e.g.
+  Knowledge Gap Error, Problem-Solving Strategy Error) and gives no definitions.

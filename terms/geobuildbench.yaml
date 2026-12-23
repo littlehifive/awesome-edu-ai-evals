@@ -1,0 +1,50 @@
+entry: geobuildbench
+sources:
+- https://arxiv.org/abs/2605.13167
+extracted: '2026-12-23'
+terms:
+- term: success rate
+  level: metric
+  definition: A task is considered successful if the generated construction (1) executes without runtime
+    errors, (2) contains all required geometric objects in the final state, and (3) satisfies all verification
+    conditions.
+  definition_verbatim: true
+  location: Task definition and verification
+- term: Executability
+  level: metric
+  definition: Executability checks whether the program runs to completion without errors.
+  definition_verbatim: true
+  location: Task definition and verification
+- term: Required Object Coverage
+  level: metric
+  definition: Required Object Coverage verifies that all geometric objects specified in the task definition
+    are present in the final construction, regardless of any auxiliary objects introduced.
+  definition_verbatim: true
+  location: Task definition and verification
+- term: Constraint Satisfaction
+  level: metric
+  definition: Constraint Satisfaction checks if all verifiable conditions like incidence, parallelism,
+    metric constraints, and angular requirements are met.
+  definition_verbatim: true
+  location: Task definition and verification
+- term: steps
+  level: metric
+  definition: Number of interaction steps the agent uses (maximum 5); lower is better.
+  definition_verbatim: false
+  location: Table 1
+- term: hallucinations
+  level: metric
+  definition: 'Count per problem of structural hallucinations: errors that introduce undefined geometric
+    references, syntactically invalid DSL programs, or mismatches between declared and produced objects.'
+  definition_verbatim: false
+  location: Tables 1-2
+- term: missing objects
+  level: metric
+  definition: Number of required objects absent from the final construction.
+  definition_verbatim: false
+  location: Table 1
+- term: failed constraints
+  level: metric
+  definition: Number of verification conditions not satisfied.
+  definition_verbatim: false
+  location: Table 1

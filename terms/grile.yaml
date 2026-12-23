@@ -1,0 +1,32 @@
+entry: grile
+sources:
+- https://arxiv.org/abs/2508.14279
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Share of multiple-choice questions answered correctly.
+  definition_verbatim: false
+  location: Table 1
+- term: explanation quality
+  level: criterion
+  definition: whether explanations are problematic (incomplete, incorrect, misleading, or containing flaws)
+  definition_verbatim: false
+  location: Section 5.1
+  scale: problematic or not
+- term: Incorrect Justifications
+  level: category
+  parent: explanation quality
+  definition: Explanations frequently provided factually incorrect grammatical reasoning, even when the selected
+    MCQ answer was correct.
+  definition_verbatim: true
+  location: Section 5.1
+- term: Imprecision and Irrelevance
+  level: category
+  parent: explanation quality
+  definition: Explanations often suffered from redundancy, imprecise terminology, irrelevant points, or incoherent
+    concluding statements that undermined the reasoning
+  definition_verbatim: true
+  location: Section 5.1
+notes: The explanation review covers 200 explanations. The model was also checked on assigning questions to four
+  linguistic domains (agreement with expert classification).

@@ -1,0 +1,37 @@
+entry: ck12
+sources:
+- https://ojs.aaai.org/index.php/AAAI/article/download/29914/31598
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Share of questions answered correctly against the answer key.
+  definition_verbatim: false
+  location: Experiments, evaluation setup
+- term: Faithfulness-Step
+  level: metric
+  definition: measures if the model misinterpreted the problem statement.
+  definition_verbatim: true
+  location: CoT evaluation, 'Scoring Step-By-Step Reasoning'
+- term: Source-Consistency
+  level: metric
+  definition: evaluates whether the reasoning steps are consistent with the content of the question.
+  definition_verbatim: true
+  location: CoT evaluation, 'Scoring Step-By-Step Reasoning'
+- term: Reasoning Alignment
+  level: metric
+  definition: is to evaluate whether the reasoning steps match the parsing.
+  definition_verbatim: true
+  location: CoT evaluation, 'Scoring Step-By-Step Reasoning'
+- term: Hallucination
+  level: metric
+  definition: was performed to assess whether the responses contained irrelevant reasoning steps.
+  definition_verbatim: true
+  location: CoT evaluation, 'Scoring Step-By-Step Reasoning'
+- term: Redundancy
+  level: metric
+  definition: Scores redundancy among the reasoning steps of a response.
+  definition_verbatim: false
+  location: Scoring Step-By-Step Reasoning
+notes: The five reasoning-step metrics follow ROSCOE (Golovneva et al. 2022) and are applied to 7,334
+  math problems.

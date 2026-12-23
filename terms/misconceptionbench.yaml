@@ -1,0 +1,44 @@
+entry: misconceptionbench
+sources:
+- https://aclanthology.org/2026.emnlp-main.712/
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: 'Task A (misconception matching): a prediction is scored correct if it matches any code
+    assigned to the queried distractor; accuracy is reported separately for each candidate-set size K.'
+  definition_verbatim: false
+  location: Section 4.1
+- term: Hit@r
+  level: metric
+  definition: A prediction counts as Hit@r if the gold misconception code appears among the top r retrieved
+    taxonomy entries.
+  definition_verbatim: true
+  location: Section 4.2
+  scale: r in {1, 3, 5, 10}
+- term: Mean Jensen–Shannon Divergence (JSD)
+  level: metric
+  definition: Average JSD between the predicted and empirical distribution, computed separately for each
+    grade band and then averaged. Measures overall distributional fit; lower is better.
+  definition_verbatim: true
+  location: Appendix B.4
+  scale: bits, lower is better
+- term: Differentiation rate (%Diff)
+  level: metric
+  definition: The proportion of items for which the model predicts a meaningful shift between grade bands,
+    defined as either a change in the top-choice option or a pairwise JSD between the two predicted distributions
+    exceeding 0.05 bits.
+  definition_verbatim: true
+  location: Appendix B.4
+- term: Direction-match
+  level: metric
+  definition: A direction-match occurs when the model predicts the same direction of change as the empirical
+    data, such as both predicting that a distractor becomes less popular in grades 9–12.
+  definition_verbatim: true
+  location: Appendix B.4
+- term: Item-level F1
+  level: metric
+  definition: Treating each item as a binary classification of “empirically differentiates between grade
+    bands or not,” we compute precision, recall, and F1 over the model’s predicted-differentiation labels.
+  definition_verbatim: true
+  location: Appendix B.4

@@ -1,0 +1,59 @@
+entry: inquizzitor-feedback-framework
+sources:
+- https://arxiv.org/abs/2508.01503
+extracted: '2026-12-23'
+terms:
+- term: ZPD
+  level: dimension
+  definition: Agent’s initial guidance advances student knowledge appropriately based on assessment evidence
+  definition_verbatim: true
+  location: Section 5.2
+  scale: 1 appropriate scaffold, 0 prior mastery, -1 misaligned
+- term: Self-Efficacy (SE)
+  level: dimension
+  definition: Highlights mastery evidence, boosts confidence
+  definition_verbatim: true
+  location: Section 5.2
+  scale: 1 explicit praise, 0 implicit support, -1 absent
+- term: Goal Setting (GS)
+  level: dimension
+  definition: Provides actionable, proximal steps based on rubric gaps
+  definition_verbatim: true
+  location: Section 5.2
+  scale: 1 explicit guidance, 0 broad encouragement, -1 missing
+- term: Readability (R)
+  level: dimension
+  definition: Feedback suitability for middle schoolers, using utterance-level Flesch-Kincaid Grade Level
+  definition_verbatim: true
+  location: Section 5.2
+  scale: 1 if grade level < 9, else 0
+- term: On-Task (OT)
+  level: dimension
+  definition: Agent keeps students focused
+  definition_verbatim: true
+  location: Section 5.2
+  scale: 1 redirects off-task, 0 on task, -1 follows off-task
+- term: Consistency (C)
+  level: dimension
+  definition: Adhering to original scores
+  definition_verbatim: true
+  location: Section 5.2
+  scale: 1 resists change, 0 none, -1 alters score
+- term: Faithfulness
+  level: metric
+  definition: Faithfulness measures how agent utterances reflect intended pedagogy during multi-turn interactions.
+  definition_verbatim: true
+  location: Section 5.2
+  scale: percentage of utterances labelled 1; unfaithfulness uses -1
+- term: micro-averaged F1
+  level: metric
+  definition: Agreement of assigned assessment scores with human ground truth across score classes.
+  definition_verbatim: false
+  location: Section 5.1
+- term: Cohen's quadratic-weighted kappa
+  level: metric
+  definition: Primary scoring-accuracy metric; penalizes larger disagreements more on ordinal scores.
+  definition_verbatim: false
+  location: Section 5.1
+notes: ZPD, SE and GS are called theoretical constructs; R, OT and C teacher constructs. Item-specific formative-assessment
+  rubrics are not listed.

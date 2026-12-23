@@ -1,0 +1,46 @@
+entry: swedish-gec-human-evaluation
+sources:
+- https://arxiv.org/abs/2308.08982
+extracted: '2026-12-23'
+terms:
+- term: grammaticality
+  level: dimension
+  definition: Human rating of how grammatical the corrected sentence is; scale definition follows Yoshimura
+    et al. (2020).
+  definition_verbatim: false
+  location: Section 5
+  scale: 1-4 Likert (or other)
+- term: fluency
+  level: dimension
+  definition: Human rating of how fluent the corrected sentence is; scale definition follows Yoshimura
+    et al. (2020).
+  definition_verbatim: false
+  location: Section 5
+  scale: 1-4 Likert (or other)
+- term: meaning preservation
+  level: dimension
+  definition: Human rating of how far the correction keeps the meaning of the original sentence.
+  definition_verbatim: false
+  location: Section 5
+  scale: 1-4 Likert (or other)
+- term: Normalized Levenshtein distance (NLD)
+  level: metric
+  definition: Normalized character-level edit distance between the system output and its minimally post-edited
+    version; lower is better.
+  definition_verbatim: false
+  location: Section 6.2, Table 4; Section 7.1
+  scale: 0-1
+- term: GLEU
+  level: metric
+  definition: Reference-based GEC metric against the SweLL normalized sentences.
+  definition_verbatim: false
+  location: Section 6.1, Table 2
+  scale: 0-1
+- term: Scribendi score
+  level: metric
+  definition: Reference-free metric based mainly on whether a language model scores the output higher
+    than the original sentence.
+  definition_verbatim: false
+  location: Section 6.1, Table 3
+  scale: normalized
+notes: Annotators also post-edit each output to reach maximum scores on the three rated dimensions.

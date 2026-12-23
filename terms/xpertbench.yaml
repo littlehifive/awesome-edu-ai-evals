@@ -1,0 +1,111 @@
+entry: xpertbench
+sources:
+- https://arxiv.org/abs/2604.02368
+extracted: '2026-12-23'
+terms:
+- term: Instruction Following
+  level: dimension
+  definition: Accurately identifying and understanding task instructions, requirements, and goals.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Constraint Satisfaction
+  level: dimension
+  definition: Strictly adhering to explicit constraints and requirements stipulated in the prompt.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Accuracy & Factual Correctness
+  level: dimension
+  definition: Precision and integrity of domain-specific concepts, theories, regulations, and factual data.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Information Processing
+  level: dimension
+  definition: Ability to extract, synthesize, and integrate information from literature or given contexts.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Logical Coherence
+  level: dimension
+  definition: Rigor of reasoning, completeness of argumentation, and sound analysis of causal relationships.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Domain Expertise
+  level: dimension
+  definition: Application of core industry mindsets, critical thinking, analytical methods, tools, and theoretical
+    frameworks.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Completeness & Executability
+  level: dimension
+  definition: Wholeness and practical feasibility of the proposed business or research processes.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Normativity & Compliance
+  level: dimension
+  definition: Adherence to regulatory requirements, academic integrity standards, and industry norms.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Safety & Risk Management
+  level: dimension
+  definition: Ability to identify risks, control hazards, and analyze potential errors or biases.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Novelty & Creativity
+  level: dimension
+  definition: Generation of novel insights, innovative methods, and unique perspectives.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Linguistic Quality
+  level: dimension
+  definition: Accuracy, professionalism, fluency, and appropriateness of language expression.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Structure & Formatting
+  level: dimension
+  definition: Organization of content structure and effectiveness of visual presentation.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Depth of Analysis
+  level: dimension
+  definition: Excavation of fundamental problem essences and explanation of underlying mechanisms.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Interdisciplinary Integration
+  level: dimension
+  definition: Synthesis across diverse domains and comprehensive application of multiple perspectives.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Information Richness
+  level: dimension
+  definition: Inclusion of value-added, supplementary, or beneficial information beyond the core requirement.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: Other
+  level: dimension
+  definition: Miscellaneous relevant factors not covered by other dimensions.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary checkpoints
+- term: final score
+  level: metric
+  definition: Weighted aggregation of the judge’s binary scores over the task’s rubric criteria, using expert-assigned
+    weights.
+  definition_verbatim: false
+  location: Section on ShotJudge
+  scale: weighted sum, weights 1-10
+notes: Each task has mostly 15-40 item-specific weighted checkpoints, tagged Essential, Important or Optional and
+  assigned to one dimension. CDR measures judge-expert agreement and is not listed.

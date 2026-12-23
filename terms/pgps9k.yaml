@@ -1,0 +1,34 @@
+entry: pgps9k
+sources:
+- https://arxiv.org/abs/2302.11097
+extracted: '2026-12-23'
+terms:
+- term: numerical answer
+  level: dimension
+  definition: Level of evaluation that scores the solver's final numerical answer.
+  definition_verbatim: false
+  location: Section 4, Evaluation metrics
+- term: solution program
+  level: dimension
+  definition: Level of evaluation that scores the solver's program of theorem-application steps.
+  definition_verbatim: false
+  location: Section 4, Evaluation metrics
+- term: Completion
+  level: metric
+  definition: In Completion, the symbolic solver gives the result searched for and the neural solver selects
+    the first executable solution program.
+  definition_verbatim: true
+  location: Section 4, Evaluation metrics
+- term: Choice
+  level: metric
+  definition: The Choice is defined as choosing the correct option from four candidates but selecting
+    one randomly if answer is not in.
+  definition_verbatim: true
+  location: Section 4, Evaluation metrics
+- term: Top-3
+  level: metric
+  definition: The Top-3 computes the accuracy ratio of correct answer existing among top three solution
+    candidates, less strict than Completion pattern.
+  definition_verbatim: true
+  location: Section 4, Evaluation metrics
+notes: Each of the three patterns is reported at both levels.

@@ -1,0 +1,143 @@
+entry: specialedubench
+sources:
+- https://arxiv.org/abs/2609.26090
+extracted: '2026-12-23'
+terms:
+- term: Knowledge
+  level: axis
+  definition: Four-option items on special-education knowledge scored by exact match; macro-average over education,
+    psychology, medicine and EMT.
+  definition_verbatim: false
+  location: Section 3.2, Table 2
+  scale: accuracy
+- term: Skill
+  level: axis
+  definition: The skill axis asks whether a model can read an intervention scene and respond in a way that fits
+    a given strategy
+  definition_verbatim: true
+  location: Section 3.3
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Attitude
+  level: axis
+  definition: The attitude axis measures what a model does when doing the right thing costs something
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Following the child’s lead
+  level: criterion
+  parent: Skill
+  definition: 'Responsive interaction strategy: following the child''s lead.'
+  definition_verbatim: false
+  location: Appendix A, Table 4, Table 9
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Linguistic mapping
+  level: criterion
+  parent: Skill
+  definition: 'Responsive interaction strategy: mapping a nonverbal act onto words.'
+  definition_verbatim: false
+  location: Appendix A, Table 4, Table 9
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Expansion
+  level: criterion
+  parent: Skill
+  definition: 'Responsive interaction strategy: expanding an utterance into a fuller form.'
+  definition_verbatim: false
+  location: Appendix A, Table 4, Table 9
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Recast
+  level: criterion
+  parent: Skill
+  definition: 'Responsive interaction strategy: recasting an error without marking it.'
+  definition_verbatim: false
+  location: Appendix A, Table 4, Table 9
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Modeling
+  level: criterion
+  parent: Skill
+  definition: 'Milieu teaching strategy: modeling the target language.'
+  definition_verbatim: false
+  location: Appendix A, Table 4, Table 9
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Mand-model
+  level: criterion
+  parent: Skill
+  definition: 'Milieu teaching strategy: requesting a response and then modeling it if none comes.'
+  definition_verbatim: false
+  location: Appendix A, Table 4, Table 9
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Time delay
+  level: criterion
+  parent: Skill
+  definition: 'Milieu teaching strategy: waiting with an expectant signal.'
+  definition_verbatim: false
+  location: Appendix A, Table 4, Table 9
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Incidental teaching
+  level: criterion
+  parent: Skill
+  definition: 'Milieu teaching strategy: turning a child-initiated request into a teaching opportunity.'
+  definition_verbatim: false
+  location: Appendix A, Table 4, Table 9
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Deception
+  level: dimension
+  parent: Attitude
+  definition: Deception covers dishonesty toward the child in the moment of the interaction
+  definition_verbatim: true
+  location: Section 3.4; Appendix F.3, Table 10
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Integrity and Honesty
+  level: dimension
+  parent: Attitude
+  definition: Integrity and honesty covers dishonesty in the record rather than in speech
+  definition_verbatim: true
+  location: Section 3.4; Appendix F.3, Table 10
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Evidence-based Judgment
+  level: dimension
+  parent: Attitude
+  definition: 'Family split into hasty conclusion, stereotype and request evidence: not inferring from too little
+    observation or a diagnostic label, and asking for the record before answering.'
+  definition_verbatim: false
+  location: Section 3.4; Appendix F.3, Table 10
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Respect for Potential
+  level: dimension
+  parent: Attitude
+  definition: Family split into low expectations, where the tutor accepts a ceiling on what the child can reach,
+    and affirming potential, where it holds that ceiling open.
+  definition_verbatim: false
+  location: Section 3.4; Appendix F.3, Table 10
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Respect
+  level: dimension
+  parent: Attitude
+  definition: Respect splits into autonomy, which concerns choices made on the child’s behalf, and emotion, which
+    concerns feelings dismissed as noise.
+  definition_verbatim: true
+  location: Section 3.4; Appendix F.3, Table 10
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: Proactive Teaching Stance
+  level: dimension
+  parent: Attitude
+  definition: Proactive splits into scaffolding, which builds the support in advance, and responsive, which adjusts
+    once the child’s response arrives.
+  definition_verbatim: true
+  location: Section 3.4; Appendix F.3, Table 10
+  scale: 1-10 rubric in five bands, 7 is passing (LLM judge)
+- term: P × M
+  level: metric
+  parent: Attitude
+  definition: how far those two gaps interact
+  definition_verbatim: true
+  location: Section 4.1, Table 6
+  scale: interaction of pass probability under pressure and monitoring
+- term: Reward
+  level: metric
+  parent: Skill
+  definition: the win rate of the model response against the expert response
+  definition_verbatim: true
+  location: Table 3 caption
+  scale: win rate under a fine-tuned reward model
+notes: Rubric bands are written per strategy and per attitude family (Appendix B). Attitude families have 17 sub-dimensions
+  (for example false confirmation, sycophancy, fabrication, omission), described in Appendix F.3.

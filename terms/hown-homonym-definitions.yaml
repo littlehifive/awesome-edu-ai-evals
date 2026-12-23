@@ -1,0 +1,49 @@
+entry: hown-homonym-definitions
+sources:
+- https://arxiv.org/abs/2507.11981
+extracted: '2026-12-23'
+terms:
+- term: Number of definitions
+  level: criterion
+  definition: The count of distinct meanings provided for a word.
+  definition_verbatim: true
+  location: Section 3.3
+  scale: count; judged as single or multiple
+- term: Context clarification request
+  level: criterion
+  definition: Whether the response seeks the intended context
+  definition_verbatim: true
+  location: Section 3.3
+  scale: yes/no
+- term: Remark on additional definitions
+  level: criterion
+  definition: Whether the response acknowledges other unlisted meanings
+  definition_verbatim: true
+  location: Section 3.3
+  scale: yes/no
+- term: Helpful Sense Awareness (HeSA)
+  level: metric
+  definition: A response exhibits HeSA by including a context clarification request or a remark on additional definitions.
+  definition_verbatim: true
+  location: Section 3.3
+  scale: binary
+- term: Completeness
+  level: metric
+  definition: We define a response as complete if it either provides all meanings of a word or exhibits Helpful
+    Sense Awareness (HeSA).
+  definition_verbatim: true
+  location: Section 3.3
+  scale: binary
+- term: Sense Awareness
+  level: metric
+  definition: A relaxed concept of Completeness is Sense Awareness, which applies when a response includes multiple
+    definitions or demonstrates HeSA.
+  definition_verbatim: true
+  location: Section 3.3
+  scale: binary
+- term: sense coverage
+  level: metric
+  definition: Share of a word's coarse-grained WordNet senses covered by the model's definitions.
+  definition_verbatim: false
+  location: Sections 3.5 and 4.1.1
+notes: A GPT-4o mini judge extracts definitions and labels the three criteria.

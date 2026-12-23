@@ -1,0 +1,42 @@
+entry: varia
+sources:
+- https://doi.org/10.35542/osf.io/u6xef_v3
+extracted: '2026-12-23'
+terms:
+- term: surface diversity
+  level: metric
+  definition: Surface diversity is quantified by mean pairwise cosine similarity over TF-IDF vectors (unigrams and
+    bigrams, English stop words removed) and complementary 4-gram Jaccard overlap, which capture lexical paraphrase
+    at two granularities
+  definition_verbatim: true
+  location: Section 3.4
+  scale: mean pairwise similarity
+- term: construct equivalence
+  level: metric
+  definition: Construct equivalence is computed by an LLM judge that receives the blueprint and the first six variants
+    of a set and returns one set-level score on a [0, 1] scale
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-1, anchored at 1.0, 0.7, 0.4, 0.0
+- term: difficulty parity
+  level: metric
+  definition: Difficulty parity uses the standard deviation of Flesch reading-ease across V as the primary ϕ component,
+    supplemented by word-count dispersion.
+  definition_verbatim: true
+  location: Section 3.4
+  scale: standard deviation of Flesch reading ease
+- term: rubric applicability
+  level: dimension
+  definition: Whether one rubric remains valid when applied to surface-varied instances (rubric stability, property
+    P3).
+  definition_verbatim: false
+  location: Sections 1 and 3.1
+- term: joint integrity score
+  level: metric
+  definition: Equally weighted sum of one minus mean TF-IDF cosine, the set-level judge score, one minus 4-gram
+    overlap and a capped Flesch-dispersion term.
+  definition_verbatim: false
+  location: Section 3.1
+  scale: 0-1
+notes: Rubric applicability (P3) is defined but not measured in the pilot and is not part of the joint score. The
+  blueprint rubrics (four criteria, four levels each) score examinee solutions and are not model-output terms.

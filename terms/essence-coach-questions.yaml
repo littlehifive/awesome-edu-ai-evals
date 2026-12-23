@@ -1,0 +1,58 @@
+entry: essence-coach-questions
+sources:
+- https://arxiv.org/abs/2508.16445
+extracted: '2026-12-23'
+terms:
+- term: relevance
+  level: criterion
+  definition: Relevance measures whether the response directly addresses the question as expected.
+  definition_verbatim: true
+  location: Evaluation method, human evaluation
+  scale: 1-3
+- term: factual accuracy
+  level: criterion
+  definition: Factual accuracy ensures that the response contains correct information.
+  definition_verbatim: true
+  location: Evaluation method, human evaluation
+  scale: 1-3
+- term: completeness
+  level: criterion
+  definition: Completeness assesses whether the response provides sufficient detail and includes references
+    to Essence, even when the question did not explicitly mention it.
+  definition_verbatim: true
+  location: Evaluation method, human evaluation
+  scale: 1-3
+- term: BERTScore Precision
+  level: metric
+  definition: Precision measures how much of the generated response consists of words that correctly match
+    the meaning of words in the reference answer.
+  definition_verbatim: true
+  location: Evaluation method, human evaluation
+- term: BERTScore Recall
+  level: metric
+  definition: Recall, on the other hand, evaluates how much of the reference answer's meaning is present
+    in the generated response.
+  definition_verbatim: true
+  location: Evaluation method, human evaluation
+- term: BERTScore F1-score
+  level: metric
+  definition: F1 combination of BERTScore precision and recall.
+  definition_verbatim: false
+  location: Evaluation method, human evaluation
+- term: Precision@K
+  level: metric
+  definition: Precision@K measures the proportion of relevant documents among the top-K retrieved results
+  definition_verbatim: true
+  location: Evaluation method, retrieval
+- term: Mean Reciprocal Rank (MRR)
+  level: metric
+  definition: considers the position of the first relevant document in the ranked list.
+  definition_verbatim: true
+  location: Evaluation method, retrieval
+- term: Mean Average Precision (MAP)
+  level: metric
+  definition: evaluates ranking quality across multiple queries by computing the mean of precision values
+    at each relevant document's rank position.
+  definition_verbatim: true
+  location: Evaluation method, retrieval
+notes: The last three metrics score the chatbot's retrieval, not its generated answers.

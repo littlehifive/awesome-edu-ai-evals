@@ -1,0 +1,38 @@
+entry: kgaicqa-k12-ai-curriculum
+sources:
+- https://doi.org/10.3390/app16073552
+- https://github.com/ZhangShuranscnu/KGAICQA
+extracted: '2026-12-23'
+terms:
+- term: Fluency
+  level: criterion
+  definition: How fluent is the answer?
+  definition_verbatim: true
+  location: Codes/ScoreStructureGeneration-en.py
+  scale: 1-5
+- term: Coherence
+  level: criterion
+  definition: How coherent is the answer?
+  definition_verbatim: true
+  location: Codes/ScoreStructureGeneration-en.py
+  scale: 1-5
+- term: Topicality
+  level: criterion
+  definition: How relevant is the answer to the topic?
+  definition_verbatim: true
+  location: Codes/ScoreStructureGeneration-en.py
+  scale: 1-5
+- term: General Quality
+  level: criterion
+  definition: How is the overall quality of the answer?
+  definition_verbatim: true
+  location: Codes/ScoreStructureGeneration-en.py
+  scale: 1-5
+- term: Attribute Relevance
+  level: criterion
+  definition: How relevant is the answer to AI attributes?
+  definition_verbatim: true
+  location: Codes/ScoreStructureGeneration-en.py
+  scale: 1-5
+notes: Definitions taken from the released G-Eval prompts. The fifth criterion is called domain relevance
+  in the entry; each prompt has level descriptions for 1-5.

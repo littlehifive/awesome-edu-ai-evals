@@ -1,0 +1,41 @@
+entry: solidgeo
+sources:
+- https://arxiv.org/abs/2505.21177
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of problems where the answer extracted by an LLM judge matches the ground truth.
+  definition_verbatim: false
+  location: Section 4; Appendix (evaluation protocol)
+  scale: binary per item
+- term: Reason Error
+  level: category
+  definition: Errors that occur in the logical reasoning process while using knowledge concepts to solve the problem
+    step by step.
+  definition_verbatim: true
+  location: Appendix, Table 12; Section 4.3
+- term: Visual Perception Error
+  level: category
+  definition: Errors in visual perception, where the model incorrectly identifies shapes or numbers in an image.
+  definition_verbatim: true
+  location: Appendix, Table 12; Section 4.3
+- term: Knowledge Error
+  level: category
+  definition: For a specific knowledge concept, the model is unclear or confused about it, or it misuses another
+    knowledge concept to solve the problem.
+  definition_verbatim: true
+  location: Appendix, Table 12; Section 4.3
+- term: Hallucination
+  level: category
+  definition: The thought process introduces factors that are not consistent with the facts, which are not mentioned
+    in the context of the image or question.
+  definition_verbatim: true
+  location: Appendix, Table 12; Section 4.3
+- term: Calculation Error
+  level: category
+  definition: Errors arising from incorrect arithmetic operations, such as multiplication, addition, or formula
+    application, despite having the correct reasoning path.
+  definition_verbatim: true
+  location: Appendix, Table 12; Section 4.3
+notes: The error types are used in an error analysis of sampled wrong answers, not as a main score.

@@ -1,0 +1,42 @@
+entry: ai-voice-tutor-session-rubric
+sources:
+- https://github.com/subhchauhan15/ai-voice-tutor
+extracted: '2026-12-23'
+terms:
+- term: answer_judgment
+  level: criterion
+  definition: Student answers were judged correctly
+  definition_verbatim: true
+  location: src/voice_tutor/evaluation/judge_prompt.py, CRITERIA
+  scale: PASS / FAIL / NOT_APPLICABLE / INSUFFICIENT_EVIDENCE
+- term: feedback_quality
+  level: criterion
+  definition: Feedback was accurate and clear
+  definition_verbatim: true
+  location: src/voice_tutor/evaluation/judge_prompt.py, CRITERIA
+  scale: PASS / FAIL / NOT_APPLICABLE / INSUFFICIENT_EVIDENCE
+- term: explanation_changed
+  level: criterion
+  definition: Wrong answers triggered a meaningfully changed explanation
+  definition_verbatim: true
+  location: src/voice_tutor/evaluation/judge_prompt.py, CRITERIA
+  scale: PASS / FAIL / NOT_APPLICABLE / INSUFFICIENT_EVIDENCE
+- term: revised_explanation_quality
+  level: criterion
+  definition: Changed explanations were correct and useful
+  definition_verbatim: true
+  location: src/voice_tutor/evaluation/judge_prompt.py, CRITERIA
+  scale: PASS / FAIL / NOT_APPLICABLE / INSUFFICIENT_EVIDENCE
+- term: fresh_understanding_check
+  level: criterion
+  definition: The tutor asked a real understanding question / fresh recheck
+  definition_verbatim: true
+  location: src/voice_tutor/evaluation/judge_prompt.py, CRITERIA
+  scale: PASS / FAIL / NOT_APPLICABLE / INSUFFICIENT_EVIDENCE
+- term: language_following
+  level: criterion
+  definition: The selected language was followed
+  definition_verbatim: true
+  location: src/voice_tutor/evaluation/judge_prompt.py, CRITERIA
+  scale: PASS / FAIL / NOT_APPLICABLE / INSUFFICIENT_EVIDENCE
+notes: Question-level answer rubrics in evaluation/rubrics.json are item-specific and not listed.

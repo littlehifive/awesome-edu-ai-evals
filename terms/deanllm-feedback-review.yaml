@@ -1,0 +1,152 @@
+entry: deanllm-feedback-review
+sources:
+- https://arxiv.org/abs/2508.05952
+extracted: '2026-12-23'
+terms:
+- term: Feedback content dimensions
+  level: axis
+  definition: This aspect evaluate features of feedback content that are proved to be good feedback features for
+    students in the literature.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+- term: Feedback effectiveness dimensions
+  level: axis
+  definition: This aspect detects the effectiveness components in the feedback that are regarded as important components
+    of effective feedback.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+- term: Types of hallucinations
+  level: axis
+  definition: This aspect detects hallucination issues in the feedback.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+- term: Alignment with goals
+  level: dimension
+  parent: Feedback content dimensions
+  definition: This evaluates to what extent most comments are aligned to specific learning goals
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: 3-point Likert
+- term: Specificity
+  level: dimension
+  parent: Feedback content dimensions
+  definition: This evaluates to what extent all comments offer detailed, actionable guidance, and if the feedback
+    includes any concrete example(s) of how to improve
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: 3-point Likert
+- term: Motivational Tone
+  level: dimension
+  parent: Feedback content dimensions
+  definition: This evaluates to what extent the tone of feedback is consistently positive, encouraging, and respectful
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: 3-point Likert
+- term: Strength
+  level: dimension
+  parent: Feedback content dimensions
+  definition: This evaluates to what extent the feedback mentions strength of specific aspect(s) of the student
+    submission
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: 3-point Likert
+- term: Weakness
+  level: dimension
+  parent: Feedback content dimensions
+  definition: Whether the feedback mentions weaknesses of specific aspects of the student submission (the paper's
+    definition repeats that of Strength).
+  definition_verbatim: false
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: 3-point Likert
+- term: Feed forward
+  level: dimension
+  parent: Feedback effectiveness dimensions
+  definition: Feed forward is about the next steps in learning and the next tasks and activities.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Feed up
+  level: dimension
+  parent: Feedback effectiveness dimensions
+  definition: Feed up is about the student's understanding of the learning goal, clarifying the goal.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Feed back
+  level: dimension
+  parent: Feedback effectiveness dimensions
+  definition: Feed back is about the student's progress towards achieving the learning goal, and responding to student
+    work.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Feedback on task
+  level: dimension
+  parent: Feedback effectiveness dimensions
+  definition: This level includes feedback comments about how well a task is being accomplished or performed, such
+    as distinguishing correct from incorrect answers, acquiring more or different information, and building more
+    surface knowledge
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Feedback on process
+  level: dimension
+  parent: Feedback effectiveness dimensions
+  definition: This refers to directive developmental guidance in relation to future work
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Feedback on self-regulation
+  level: dimension
+  parent: Feedback effectiveness dimensions
+  definition: This refers to informative developmental guidance component in the feedback
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Feedback on self
+  level: dimension
+  parent: Feedback effectiveness dimensions
+  definition: This refers to the feedback component that is personal in the sense that it is directed to the self.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Input-conflicting Hallucinations
+  level: category
+  parent: Types of hallucinations
+  definition: This type of hallucinations replace correct input information with errors, such as swapping a person’s
+    name in a summary.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Context-conflicting Hallucinations
+  level: category
+  parent: Types of hallucinations
+  definition: This type of hallucinations provide contradictory information within the same context, leading to
+    confusion and misinformation.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Fact-conflicting Hallucinations
+  level: category
+  parent: Types of hallucinations
+  definition: Fact-conflicting hallucinations produce text that contradicts known facts.
+  definition_verbatim: true
+  location: Comprehensive LLM Feedback Evaluation Framework
+  scale: binary
+- term: Accuracy
+  level: metric
+  definition: Agreement of an LLM feedback evaluator's labels with the human labels.
+  definition_verbatim: false
+  location: Table 1
+- term: F1
+  level: metric
+  definition: F1 of an LLM feedback evaluator's labels against the human labels.
+  definition_verbatim: false
+  location: Table 1
+- term: Fleiss' Kappa
+  level: metric
+  definition: Inter-rater reliability of the human coders.
+  definition_verbatim: false
+  location: Data labelling section
+notes: The paper says 16 dimensions with six content ones, but the text defines only five content dimensions (15
+  in all).

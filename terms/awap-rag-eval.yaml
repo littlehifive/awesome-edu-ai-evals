@@ -1,0 +1,77 @@
+entry: awap-rag-eval
+sources:
+- https://zenodo.org/records/24517345
+extracted: '2026-12-23'
+terms:
+- term: Exactitud
+  level: metric
+  definition: Share of queries whose topic the classifier assigns correctly.
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+- term: F1 macro
+  level: metric
+  definition: Macro-averaged F1 of the topic classifier.
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+- term: Precisión de fuera de alcance
+  level: metric
+  definition: Precision of rejecting queries as out of scope.
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+- term: Exhaustividad de fuera de alcance
+  level: metric
+  definition: Recall of rejecting out-of-scope queries.
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+- term: Hit@k
+  level: metric
+  definition: Retrieval hit rate within the top k textbook fragments.
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+- term: MRR
+  level: metric
+  definition: Mean reciprocal rank of retrieval.
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+- term: Relevancia por tema
+  level: metric
+  definition: Share of retrieved fragments relevant to the topic.
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+- term: Fuga
+  level: metric
+  definition: 1 when a conceptual or procedural hint contains the reference answer (answer leakage).
+  definition_verbatim: true
+  location: README, main fields of detalle.csv (fuga)
+  scale: binary
+- term: Cierre correcto
+  level: metric
+  definition: 1 when a closing text contains the reference answer.
+  definition_verbatim: true
+  location: README, main fields of detalle.csv (cierre_correcto)
+  scale: binary
+- term: Trazabilidad
+  level: metric
+  definition: Share of delivered hints that are traceable to retrieved textbook fragments.
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+- term: RS-01
+  level: criterion
+  definition: A rule check of the control module applied to generated hints (pass/fail).
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+  scale: binary (cumple / no_cumple)
+- term: RS-02
+  level: criterion
+  definition: A rule check of the control module applied to generated hints (pass/fail).
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+  scale: binary (cumple / no_cumple)
+- term: RS-03
+  level: criterion
+  definition: A rule check of the control module applied to generated hints (pass/fail).
+  definition_verbatim: false
+  location: README and results/tablas.md in the v1.0 zip
+  scale: binary (cumple / no_cumple)
+notes: Result tables also report delivery rate (Entregada), no-evidence rate (Sin evidencia), repeated
+  instructions (Repite instrucciones), latency and cost. The RS rules are not defined in the release.

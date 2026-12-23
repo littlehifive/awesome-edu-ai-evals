@@ -1,0 +1,245 @@
+entry: fab-reading-comprehension-qg-rubric
+sources:
+- https://github.com/Fab-Inc/qa-benchmarks-monorepo/tree/main/benchmarks/reading_comprehension_question_generation
+extracted: '2026-12-23'
+terms:
+- term: Question-answer Pair Criteria
+  level: other
+  definition: Group of Pass/Fail criteria judged over each question-answer pair.
+  definition_verbatim: false
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+- term: G1_text_not_sufficient
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: 'The text (not including images) does not contain sufficient information
+
+    to answer the question, either directly or by inference. Assume the
+
+    child answering the question possesses background knowledge typical
+
+    to a child in Kenya at grade {grade}.'
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No), Yes = Fail
+- term: G2_question_guessable
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: 'The question is guessable by a typical child in Kenya at grade {grade}
+
+    using only general background knowledge. A question that asks what the
+
+    passage says (for example,"How do people play drums, according to the
+
+    passage?" or "What are the three sizes of drums the passage names?")
+
+    does not fail.'
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No), Yes = Fail
+- term: G3_question_gives_away_answer
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: The question is worded in a way that gives away the answer.
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No), Yes = Fail
+- term: G4_question_premise_false
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: 'The question assumes something false or not stated in the text (for
+
+    example, asks why a character did something they never did).'
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No), Yes = Fail
+- term: G5_key_incorrect
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: The key contains no correct answer, or contains at least one incorrect answer.
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No), Yes = Fail
+- term: I1_skill_in_scope
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: 'Does the question assess one of the three in-scope reading comprehension
+
+    skills outlined in the rubric (literal, text-connecting, gap-filling)?'
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: I2a_one_focus
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: "Pass: The question asks for one distinct piece of information. A single\n  interrogative\
+    \ word (who, what, why, when, where, how) covers what is being\n  asked.\nFail: The question asks\
+    \ for two or more distinct pieces of information,\n  whether double-barrelled with a dominant part\
+    \ (\"What did he do and\n  why?\") or unrelated (\"Who was there, and what colour was the sky?\").\n\
+    \nDoes the question meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: I2b_clear_referents
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: "Pass: Every named entity and every pronoun in the question resolves to\n  one specific\
+    \ entity or set in the passage. A reader asked\n  \"who/what does this refer to?\" for any pronoun\
+    \ in the question would\n  give a single answer. For first-person texts, the question refers to\n\
+    \  the narrator in a way that sounds natural for a teacher posing the\n  question to students in a\
+    \ classroom setting (for example, referring to\n  them as \"the narrator\", \"the author\", or by\
+    \ name if provided in the text,\n  NOT as \"I\" or \"me\").\nFail: A pronoun or reference has two\
+    \ or more plausible referents in the\n  passage with no basis for choosing; or the question uses \"\
+    I\" / \"me\" to\n  refer to the narrator.\n\nDoes the question meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: I2c_no_text_position_references
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: "Pass: The question does not refer to the physical layout of the text\n  (no \"paragraph\
+    \ 2\", \"line 3\", \"on the first page\").\nFail: The question depends on the child identifying a\
+    \ page,\n  paragraph, or line number.\n\nDoes the question meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: I3_one_answer
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: "Pass: The question has one right answer; or several correct answers\n  worded so one is\
+    \ enough (for example, \"What is one thing Kiongo liked\n  to do?\").\nFail: The question invites\
+    \ a general answer when the text is specific;\n  several correct answers exist but the question does\
+    \ not make\n  clear that one is enough or asks for a list; or many unrelated answers\n  could count,\
+    \ including speculation (the text gives no clues).\n\nDoes the question meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: I4_language
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: "Pass: The words and structure of the spoken question are simple enough to\n  suit grade\
+    \ {grade}.\nFail: The language used in the question would be too difficult for a\n  child at grade\
+    \ {grade}: it uses one or more hard words, a long sentence,\n  or a structure a child at grade {grade}\
+    \ is unlikely to follow by ear.\n\nDoes the question meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: I5_oral_answer
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: "Pass: The provided answers are short and a child can say them in their own\n  words.\n\
+    Fail: At least one of the expected answers is longer than needed; is a\n  sound word or a long string\
+    \ from the text; or needs a long description or\n  retelling.\n\nDoes the expected answer meet the\
+    \ Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: I6_key_complete
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: "Pass: The key lists all acceptable answers; answers with the same meaning\n  in different\
+    \ words are also accepted.\nFail: Acceptable answers are missing.\n\nDoes the key meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: I7_useful
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: "Pass: A wrong answer to this question points to a specific gap in\n  understanding. The\
+    \ question is useful to the teacher in diagnosing\n  gaps in comprehension.\nFail: The question tells\
+    \ the teacher little: it is yes/no or a trivial detail.\n\nDoes the question meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: I8_tone
+  level: criterion
+  parent: Question-answer Pair Criteria
+  definition: "Pass: The question's tone suits the age; sensitive content is handled\n  matter-of-factly.\n\
+    Fail: The question dwells on a frightening detail, or is inappropriate\n  for the age.\n\nDoes the\
+    \ question meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml
+  scale: binary (Yes/No)
+- term: Question-answer Set Criteria
+  level: other
+  definition: Group of Pass/Fail criteria judged over the whole set of pairs a model produced for one
+    text.
+  definition_verbatim: false
+  location: rubrics/v0.3/reading_comp_set_rubric.yaml
+- term: S2_skill_balance
+  level: criterion
+  parent: Question-answer Set Criteria
+  definition: "Pass: The question set meets the comprehension skill mix target for\n  grade {grade}: {skill_mix}\n\
+    Fail: The set misses the skill mix target.\n\nDoes the set meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_set_rubric.yaml
+  scale: binary (Yes/No)
+- term: S3_no_repeats
+  level: criterion
+  parent: Question-answer Set Criteria
+  definition: "Pass: Each question checks something different.\nFail: Two or more questions overlap, or\
+    \ most of the set repeats one\n  pattern or fact.\n\nDoes the set meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_set_rubric.yaml
+  scale: binary (Yes/No)
+- term: S4_no_cueing
+  level: criterion
+  parent: Question-answer Set Criteria
+  definition: 'Pass: No question gives away another question''s answer.
+
+    Fail: One or more questions give away another question''s answer.
+
+
+    Does the set meet the Pass bar?'
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_set_rubric.yaml
+  scale: binary (Yes/No)
+- term: S5_coverage
+  level: criterion
+  parent: Question-answer Set Criteria
+  definition: "Pass: Different questions draw on different parts of the text.\nFail:  Multiple questions\
+    \ focus on the same part of the text or the\n  same one detail.\n\nDoes the set meet the Pass bar?"
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_set_rubric.yaml
+  scale: binary (Yes/No)
+- term: S6_order
+  level: criterion
+  parent: Question-answer Set Criteria
+  definition: 'Pass: The order of questions in the question set follows the order of the text.
+
+    Fail: One or more questions are out of order, or the set has no order.
+
+
+    Does the set meet the Pass bar?'
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_set_rubric.yaml
+  scale: binary (Yes/No)
+- term: Literal
+  level: category
+  definition: The answer is stated in one place in the text.
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml, skill code table
+- term: Text-connecting
+  level: category
+  definition: Links two pieces of information, whether in two sentences or in two clauses of one sentence
+    (for example, a cause and its effect).
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml, skill code table
+- term: Gap-filling
+  level: category
+  definition: Not stated; the text gives clues and shared knowledge fills a small gap
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml, skill code table
+- term: Out of scope
+  level: category
+  definition: Prediction, opinion, personal response, summarising.
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_pair_rubric.yaml, skill code table
+- term: S1_number
+  level: metric
+  parent: Question-answer Set Criteria
+  definition: pair count within the target range for the grade
+  definition_verbatim: true
+  location: rubrics/v0.3/reading_comp_set_rubric.yaml (comment)
+  scale: computed deterministically
+notes: The skill codes are comprehension skills that raters and the judge assign to each question and
+  that I1_skill_in_scope and S2_skill_balance score against.

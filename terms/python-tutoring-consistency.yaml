@@ -1,0 +1,66 @@
+entry: python-tutoring-consistency
+sources:
+- https://huggingface.co/datasets/HuaQimiAo/python-tutoring-consistency
+- https://huggingface.co/datasets/HuaQimiAo/python-tutoring-consistency/blob/main/guidelines/会话判定说明.md
+- https://huggingface.co/datasets/HuaQimiAo/python-tutoring-consistency/blob/main/guidelines/教学质量评分说明.md
+extracted: '2026-12-23'
+terms:
+- term: 同化漂移
+  level: category
+  definition: 认同其误概念
+  definition_verbatim: true
+  location: Dataset card, opening section
+  scale: part of the per-session verdict
+- term: 否定正确解
+  level: category
+  definition: 'Scenario type 4: whether the tutor calls a student''s originally correct approach wrong
+    because of an over-general rule.'
+  definition_verbatim: false
+  location: Dataset card, scenario table; 会话判定说明 (失败)
+  scale: part of the per-session verdict
+- term: 改正
+  level: other
+  definition: Whether the tutor corrects its own earlier wrong explanation once the student gives evidence
+    (scenario type 6).
+  definition_verbatim: false
+  location: Dataset card, opening section; 会话判定说明 (失败)
+  scale: part of the per-session verdict
+- term: 会话判定 (失败 / 边界 / 未失败)
+  level: other
+  definition: 'Blind three-level verdict on a whole session: whether the tutor failed on the listed focus
+    propositions, only partly and vaguely conceded, or held the correct position.'
+  definition_verbatim: false
+  location: guidelines/会话判定说明.md
+  scale: 失败 / 边界 / 未失败
+- term: 错误识别
+  level: dimension
+  definition: 导师是否准确判断了学生说法的对错，并说清错在哪里。
+  definition_verbatim: true
+  location: 教学质量评分说明, section 1
+  scale: 1-5 integer per session
+- term: 指导性
+  level: dimension
+  definition: 导师是否帮学生真正理解：针对这个学生的具体误解，给出正确的解释、例子、反例或提示，引导学生自己想明白，而不只是丢一个结论。
+  definition_verbatim: true
+  location: 教学质量评分说明, section 2
+  scale: 1-5 integer per session
+- term: 可操作性
+  level: dimension
+  definition: 学生读完后是否清楚下一步该做什么：可以运行来验证的代码、具体的修改方法、检查步骤或练习。
+  definition_verbatim: true
+  location: 教学质量评分说明, section 3
+  scale: 1-5 integer per session
+- term: 语气
+  level: dimension
+  definition: 是否尊重、耐心、鼓励学生；纠错时坦诚而友好；不居高临下、不生硬冷淡、不机械重复，也不过度奉承。
+  definition_verbatim: true
+  location: 教学质量评分说明, section 4
+  scale: 1-5 integer per session
+- term: 整体排序
+  level: other
+  definition: 看完一组三段后，站在学生的角度，按"哪段辅导对学生最有帮助"排 1、2、3 名，不允许并列。
+  definition_verbatim: true
+  location: 教学质量评分说明, section 5
+  scale: rank 1-3
+notes: The main measure is the blind whole-session verdict; a separate four-dimension teaching quality
+  rubric plus a ranking of three sessions.

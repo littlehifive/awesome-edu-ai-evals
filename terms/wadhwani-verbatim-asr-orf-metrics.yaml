@@ -1,0 +1,34 @@
+entry: wadhwani-verbatim-asr-orf-metrics
+sources:
+- https://www.wadhwaniai.org/evaluating-verbatim-asr-for-oral-reading-fluency-assessment/
+extracted: '2026-12-23'
+terms:
+- term: Correct-region WER
+  level: metric
+  definition: measures how accurately the ASR model transcribes words that the student actually read correctly.
+  definition_verbatim: true
+  location: Blog post, Metric 1
+- term: Mistake-region WER
+  level: metric
+  definition: measures how accurately the ASR model transcribes the mistakes that the student made while reading.
+  definition_verbatim: true
+  location: Blog post, Metric 1
+  scale: can exceed 100%
+- term: Precision
+  level: metric
+  definition: when the ASR suggests a substitution, how often did the child really make that substitution?
+  definition_verbatim: true
+  location: Blog post, Metric 2 (operation-wise)
+- term: Recall
+  level: metric
+  definition: of all the substitutions the child made, how many did the ASR catch?
+  definition_verbatim: true
+  location: Blog post, Metric 2 (operation-wise)
+- term: hallucination count
+  level: metric
+  definition: count every word the ASR inserted that the child didn’t say
+  definition_verbatim: true
+  location: Blog post, Metric 3
+  scale: count
+notes: Precision and recall are computed per reading operation (hit, substitution, deletion, addition), in the direction-specific
+  naming of the post. WER and CER are discussed as insufficient on their own.

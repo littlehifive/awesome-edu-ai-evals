@@ -1,0 +1,49 @@
+entry: chatbot-scaffolding-student-uptake
+sources:
+- https://arxiv.org/abs/2606.15766
+extracted: '2026-12-23'
+terms:
+- term: Chatbot Scaffolding
+  level: dimension
+  definition: How effectively does the chatbot scaffold the student’s learning in this exchange?
+  definition_verbatim: true
+  location: Appendix A.1
+  scale: 1-5
+- term: Student Uptake
+  level: dimension
+  definition: How much does the student shape the direction of this exchange? To what degree does the
+    student engage with the chatbot’s scaffolding?
+  definition_verbatim: true
+  location: Appendix A.2
+  scale: 1-5, mapped to -1 to +1
+- term: Answer revelation
+  level: criterion
+  parent: Chatbot Scaffolding
+  definition: Does the chatbot reveal the answer or next concrete result?
+  definition_verbatim: true
+  location: Appendix A.1
+- term: Targeting
+  level: criterion
+  parent: Chatbot Scaffolding
+  definition: Does the chatbot target the student’s specific mistake or current state?
+  definition_verbatim: true
+  location: Appendix A.1
+- term: Guiding question
+  level: criterion
+  parent: Chatbot Scaffolding
+  definition: Does the chatbot ask a guiding question instead of stating?
+  definition_verbatim: true
+  location: Appendix A.1
+- term: Minimal hint
+  level: criterion
+  parent: Chatbot Scaffolding
+  definition: Does the chatbot give a minimal or graduated hint rather than a full solution?
+  definition_verbatim: true
+  location: Appendix A.1
+- term: Generic filler
+  level: criterion
+  parent: Chatbot Scaffolding
+  definition: Is the response generic or off-task with no pedagogical content?
+  definition_verbatim: true
+  location: Appendix A.1
+notes: Student Uptake rates the student turn, not the model output.

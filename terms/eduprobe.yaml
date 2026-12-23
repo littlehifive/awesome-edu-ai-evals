@@ -1,0 +1,75 @@
+entry: eduprobe
+sources:
+- https://arxiv.org/abs/2312.01032
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-2
+  level: metric
+  definition: we compute Rouge-2 precision, Rouge-2 recall, and Rouge-2 F1 score to evaluate the bigram overlap
+    between the QG model-generated questions and the reference gold standard questions.
+  definition_verbatim: true
+  location: Section 8 (automatic metrics)
+  scale: precision, recall, F1
+- term: ROUGE-L
+  level: metric
+  definition: Rouge-L precision, Rouge-L recall, and Rouge-L F1 scores are calculated to measure the longest common
+    subsequence-based match between the generated questions and the gold standard questions.
+  definition_verbatim: true
+  location: Section 8 (automatic metrics)
+  scale: precision, recall, F1
+- term: METEOR
+  level: metric
+  definition: Unigram overlap between a generated question and the reference question (harmonic mean of unigram
+    precision and recall).
+  definition_verbatim: false
+  location: Section 8 (automatic metrics)
+- term: ChrF
+  level: metric
+  definition: Character-level overlap score between generated and reference questions.
+  definition_verbatim: false
+  location: Section 8 (automatic metrics), Table 4
+  scale: '%'
+- term: BLEU
+  level: metric
+  definition: N-gram overlap score between generated and reference questions.
+  definition_verbatim: false
+  location: Section 8 (automatic metrics), Table 4
+  scale: '%'
+- term: BERTScore
+  level: metric
+  definition: a metric that we utilize to measure the similarity between the generated question and the reference
+    gold question using contextual embeddings from a pre-trained BERT model.
+  definition_verbatim: true
+  location: Section 8 (automatic metrics)
+- term: Grammaticality
+  level: criterion
+  definition: measures the grammatical correctness of the generated question, regardless of the context or prompt
+  definition_verbatim: true
+  location: Section 9 (human evaluation)
+  scale: 1-5 (1 worst, 5 best)
+- term: Appropriateness
+  level: criterion
+  definition: examines the semantic correctness of the question irrespective of the context or prompt
+  definition_verbatim: true
+  location: Section 9 (human evaluation)
+  scale: 1-5 (1 worst, 5 best)
+- term: Relevance
+  level: criterion
+  definition: measures the degree to which the generated question is pertinent and aligned with the given context
+    or prompt
+  definition_verbatim: true
+  location: Section 9 (human evaluation)
+  scale: 1-5 (1 worst, 5 best)
+- term: Complexity
+  level: criterion
+  definition: estimates the level of reasoning or cognitive effort required to answer the generated question
+  definition_verbatim: true
+  location: Section 9 (human evaluation)
+  scale: 1-5 (1 worst, 5 best)
+- term: Novelty
+  level: criterion
+  definition: measures the originality and distinctiveness of the generated question in comparison to the gold standard
+    question for the given context.
+  definition_verbatim: true
+  location: Section 9 (human evaluation)
+  scale: 1-5 (1 worst, 5 best)

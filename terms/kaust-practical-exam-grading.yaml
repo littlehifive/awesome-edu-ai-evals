@@ -1,0 +1,27 @@
+entry: kaust-practical-exam-grading
+sources:
+- https://arxiv.org/abs/2609.29333
+extracted: '2026-12-23'
+terms:
+- term: MAE
+  level: metric
+  definition: MAE of the AI total against the grader-average total
+  definition_verbatim: true
+  location: Metrics
+  scale: exam points
+- term: bias
+  level: metric
+  definition: Mean signed error of the AI total against the grader-average total.
+  definition_verbatim: false
+  location: Metrics
+- term: Spearman ρ
+  level: metric
+  definition: Item-level rank correlation between AI and grader scores, per question.
+  definition_verbatim: false
+  location: Metrics; Appendix A, Table 2
+- term: behaviour class
+  level: category
+  definition: 'Label for each run: refusal, near-refusal, collapse or graded, set from the share of zero scores, score spread and MAE relative to the inter-grader floor.'
+  definition_verbatim: false
+  location: Section 5 (strict persona results)
+notes: The inter-grader MAE is the human floor. Per-question rubrics from the exams are not listed. A paired third-grader test compares models with single human graders.

@@ -1,0 +1,26 @@
+entry: adapt-adaptive-teaching
+sources:
+- https://arxiv.org/abs/2405.04495
+extracted: '2026-12-23'
+terms:
+- term: probability of the target concept
+  level: metric
+  definition: We evaluate teacher effectiveness by measuring the student’s probability of the target concept,
+    h^*.
+  definition_verbatim: true
+  location: Section 5.2
+  scale: area under simulated students' learning curves
+- term: correctness of wug guesses
+  level: metric
+  definition: We evaluate the effectiveness of teachers by measuring the correctness of wug guesses made
+    by human participants, computing an AUC-like metric.
+  definition_verbatim: true
+  location: Section 6 (human students)
+  scale: partial correctness (f correct) + 0.5(a correct) + 0.5(b correct), mean across timestamps
+- term: accuracy of predictions of student type
+  level: metric
+  definition: How often the teacher's inferred student type matches the actual one after each minute of
+    teaching.
+  definition_verbatim: false
+  location: Section 6.3
+  scale: percentage

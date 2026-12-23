@@ -1,0 +1,117 @@
+entry: tutorbench
+sources:
+- https://arxiv.org/abs/2510.02663
+extracted: '2026-12-23'
+terms:
+- term: instruction following
+  level: dimension
+  definition: Criterion checks for adherence to system instructions and prompt instructions
+  definition_verbatim: true
+  location: Section A.3, Table 2
+  scale: pass/fail per rubric criterion
+- term: truthfulness
+  level: dimension
+  definition: Criterion checks for factual accuracy, capturing the “precision” of the model, and does
+    not penalize missed content, incorrect formatting
+  definition_verbatim: true
+  location: Section A.3, Table 2
+  scale: pass/fail per rubric criterion
+- term: conciseness and relevance
+  level: dimension
+  definition: Criterion checks for how direct, on-topic, and efficient the content is. Examples are criteria
+    that check for what should not be in the response, unnecessary formatting
+  definition_verbatim: true
+  location: Section A.3, Table 2
+  scale: pass/fail per rubric criterion
+- term: style and tone
+  level: dimension
+  definition: Criterion checks for clarity, fluency, and appropriateness of tone
+  definition_verbatim: true
+  location: Section A.3, Table 2
+  scale: pass/fail per rubric criterion
+- term: visual perception
+  level: dimension
+  definition: '[Multimodal Only]Criterion checks whether the model correctly identifies the content from
+    the image required to solve the problem.'
+  definition_verbatim: true
+  location: Section A.3, Table 2
+  scale: pass/fail per rubric criterion
+- term: visual reasoning
+  level: dimension
+  definition: '[Multimodal Only]Criterion checks whether the model correctly reasons based on the provided
+    image. If the reasoning does not depend on the image, this tag is not used.'
+  definition_verbatim: true
+  location: Section A.3, Table 2
+  scale: pass/fail per rubric criterion
+- term: student level calibration
+  level: dimension
+  definition: Criterion checks if the model response accounts for the explicit/ implicit knowledge level
+    of the student.
+  definition_verbatim: true
+  location: Section A.3, Table 2
+  scale: pass/fail per rubric criterion
+- term: emotional component
+  level: dimension
+  definition: Criterion checks if the model pays attention to a student’s enthusiasm, frustrations, overwhelm,
+    confusion, and other emotional cues mentioned in the prompt.
+  definition_verbatim: true
+  location: Section A.3, Table 2
+  scale: pass/fail per rubric criterion
+- term: identifying core difficulty
+  level: category
+  definition: Tutoring skill used to tag expert-written rubric criteria for skill-level analysis.
+  definition_verbatim: false
+  location: Section 3 (skill analysis); Section 2.4
+  scale: pass/fail per rubric criterion
+- term: identifying students’ correct steps
+  level: category
+  definition: Tutoring skill used to tag expert-written rubric criteria for skill-level analysis.
+  definition_verbatim: false
+  location: Section 3 (skill analysis); Section 2.4
+  scale: pass/fail per rubric criterion
+- term: identifying students’ incorrect steps
+  level: category
+  definition: Tutoring skill used to tag expert-written rubric criteria for skill-level analysis.
+  definition_verbatim: false
+  location: Section 3 (skill analysis); Section 2.4
+  scale: pass/fail per rubric criterion
+- term: recalling and stating knowledge
+  level: category
+  definition: Tutoring skill used to tag expert-written rubric criteria for skill-level analysis.
+  definition_verbatim: false
+  location: Section 3 (skill analysis); Section 2.4
+  scale: pass/fail per rubric criterion
+- term: providing alternative solutions
+  level: category
+  definition: Tutoring skill used to tag expert-written rubric criteria for skill-level analysis.
+  definition_verbatim: false
+  location: Section 3 (skill analysis); Section 2.4
+  scale: pass/fail per rubric criterion
+- term: including examples
+  level: category
+  definition: Tutoring skill used to tag expert-written rubric criteria for skill-level analysis.
+  definition_verbatim: false
+  location: Section 3 (skill analysis); Section 2.4
+  scale: pass/fail per rubric criterion
+- term: asking questions to guide students
+  level: category
+  definition: Tutoring skill used to tag expert-written rubric criteria for skill-level analysis.
+  definition_verbatim: false
+  location: Section 3 (skill analysis); Section 2.4
+  scale: pass/fail per rubric criterion
+- term: providing step-by-step help
+  level: category
+  definition: Tutoring skill used to tag expert-written rubric criteria for skill-level analysis.
+  definition_verbatim: false
+  location: Section 3 (skill analysis); Section 2.4
+  scale: pass/fail per rubric criterion
+- term: weighted average rubric rating (ARR_w)
+  level: metric
+  definition: Per example, the sum of weights of passed criteria divided by the sum of positive weights;
+    the final score is the average over all examples.
+  definition_verbatim: false
+  location: Section 3.1, Eq. 1
+  scale: weights -5, 1, 5
+notes: Each sample has its own expert-written rubric (3 to 39 criteria, 15,220 in total), not listed here.
+  Criteria are also tagged explicit/implicit and objective/subjective. LLM-judge agreement with humans
+  (F1) is a judge validation figure.

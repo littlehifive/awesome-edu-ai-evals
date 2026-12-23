@@ -1,0 +1,37 @@
+entry: uzhistqa
+sources:
+- https://doi.org/10.21203/rs.3.rs-11114152/v1
+- https://doi.org/10.5281/zenodo.22868457
+extracted: '2026-12-23'
+terms:
+- term: hallucination rate
+  level: metric
+  definition: the proportion of generated answers containing at least one assertion not supported by the
+    retrieved context
+  definition_verbatim: true
+  location: Section 4.4
+- term: Answer correctness
+  level: metric
+  definition: Answer correctness, annotated manually alongside the hallucination label.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: binary
+- term: Retrieval recall at k = 5
+  level: metric
+  definition: Retrieval recall at k = 5 against gold passages, scored under a lenient rule (any gold segment
+    retrieved) and a strict rule (all gold segments retrieved).
+  definition_verbatim: true
+  location: Section 4.4
+- term: Abstention accuracy
+  level: metric
+  definition: Abstention accuracy on the unanswerable subset, paired with coverage on the answerable subset
+    so that the trade-off in H3 is visible.
+  definition_verbatim: true
+  location: Section 4.4
+- term: coverage
+  level: metric
+  definition: Coverage on the answerable subset, reported with abstention accuracy.
+  definition_verbatim: false
+  location: Section 4.4
+notes: For the no-retrieval system, hallucination means asserting specific factual content the textbook
+  does not contain.

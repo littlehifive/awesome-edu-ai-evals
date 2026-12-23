@@ -1,0 +1,63 @@
+entry: studentsimeval
+sources:
+- https://arxiv.org/abs/2609.01591
+extracted: '2026-12-23'
+terms:
+- term: Behavioral fidelity
+  level: dimension
+  definition: 'Per-student behavioral fidelity, F_i, scores simulator M_i on S_i: how well its response
+    on a held-out problem matches student π_i’s recorded response.'
+  definition_verbatim: true
+  location: Section 3
+- term: Guidance responsiveness
+  level: dimension
+  definition: after reading (x, m, τ), does the simulator update to m*?
+  definition_verbatim: true
+  location: Section 3
+- term: Move-prediction accuracy
+  level: metric
+  parent: Behavioral fidelity
+  definition: How often the simulator’s predicted move is the same move the student actually played.
+  definition_verbatim: true
+  location: Section 3; Appendix C.1
+  scale: 0-1
+- term: Top-1 accuracy against the engine-best move
+  level: metric
+  parent: Guidance responsiveness
+  definition: Share of held-out mistake positions where the post-guidance move equals the engine-recommended
+    move.
+  definition_verbatim: false
+  location: Appendix C.2
+  scale: 0-1
+- term: Error-pattern density match
+  level: metric
+  parent: Behavioral fidelity
+  definition: Similarity of total and per-type LanguageTool error densities between the generated and
+    the recorded essay.
+  definition_verbatim: false
+  location: Appendix C.3
+  scale: 0-1
+- term: Canonical-correction exact match
+  level: metric
+  parent: Guidance responsiveness
+  definition: Normalized exact match of the simulator’s corrected fragment with the tutor’s canonical
+    correction.
+  definition_verbatim: false
+  location: Appendix C.4
+  scale: 0-1
+- term: Top-1 accuracy (four-way multiple choice)
+  level: metric
+  parent: Behavioral fidelity
+  definition: Whether the simulator picks the option the student actually selected.
+  definition_verbatim: false
+  location: Appendix C.5
+  scale: 0-1
+- term: Top-1 accuracy (post-guidance multiple choice)
+  level: metric
+  parent: Guidance responsiveness
+  definition: Whether the simulator picks the canonical corrected option after the tutor correction.
+  definition_verbatim: false
+  location: Appendix C.6
+  scale: 0-1
+notes: Population scores are means over students. The seven LanguageTool issue types used in the essay
+  metric are not listed as separate terms.

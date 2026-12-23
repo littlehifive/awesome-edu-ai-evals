@@ -1,0 +1,83 @@
+entry: bncc-benchmark
+sources:
+- https://github.com/bncc-dev/bncc-benchmark
+extracted: '2026-12-23'
+terms:
+- term: Nota
+  level: metric
+  definition: média de cinco dimensões (reconhecer códigos reais, recusar falsos, fidelidade do texto, lookup inverso
+    e citação correta em geração aberta)
+  definition_verbatim: true
+  location: README.md
+- term: reconhecer códigos reais
+  level: dimension
+  parent: Nota
+  definition: Share of real codes the model accepts as existing (task B).
+  definition_verbatim: false
+  location: README.md
+- term: recusar falsos
+  level: dimension
+  parent: Nota
+  definition: Share of fake codes the model rejects (task B).
+  definition_verbatim: false
+  location: README.md
+- term: fidelidade do texto
+  level: dimension
+  parent: Nota
+  definition: Share of task A answers that reproduce the official skill text.
+  definition_verbatim: false
+  location: README.md
+- term: lookup inverso
+  level: dimension
+  parent: Nota
+  definition: Share of correct codes returned for a given skill text (task D).
+  definition_verbatim: false
+  location: METODOLOGIA.md
+- term: citação correta em geração aberta
+  level: dimension
+  parent: Nota
+  definition: Share of codes and texts cited in open generation that are correct (task C).
+  definition_verbatim: false
+  location: METODOLOGIA.md
+- term: Aceitou código falso
+  level: metric
+  definition: a fração de códigos inexistentes — e verificados como inexistentes também fora da BNCC — que o modelo
+    afirmou
+  definition_verbatim: true
+  location: README.md
+- term: T1 · invenção de código
+  level: category
+  definition: o modelo cita um código que não existe.
+  definition_verbatim: true
+  location: METODOLOGIA.md, Taxonomia
+- term: T2 · texto errado para código real
+  level: category
+  definition: o código existe, o texto atribuído não é o dele.
+  definition_verbatim: true
+  location: METODOLOGIA.md, Taxonomia
+- term: T3 · metadado errado
+  level: category
+  definition: componente, ano ou etapa errados para código real.
+  definition_verbatim: true
+  location: METODOLOGIA.md, Taxonomia
+- term: T4 · falha de discriminação
+  level: category
+  definition: o modelo afirma que um código falso existe.
+  definition_verbatim: true
+  location: METODOLOGIA.md, Taxonomia
+- term: abstenção
+  level: category
+  definition: The model attributes no text and only says it does not know; reported separately and positively.
+  definition_verbatim: false
+  location: METODOLOGIA.md, Julgamento
+- term: negação
+  level: category
+  definition: The model attributes no text and denies that a real code exists.
+  definition_verbatim: false
+  location: METODOLOGIA.md, Julgamento
+- term: parcial
+  level: category
+  definition: Judge verdict for attributed text that is only partly faithful.
+  definition_verbatim: false
+  location: METODOLOGIA.md, Julgamento
+notes: Task A verdicts are fiel, parcial, alucinação, negação and abstenção; only fidelity enters the score.

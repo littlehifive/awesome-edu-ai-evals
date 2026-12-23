@@ -1,0 +1,202 @@
+entry: tamigo-viva-code-feedback-metrics
+sources:
+- https://arxiv.org/abs/2407.16805
+extracted: '2026-12-23'
+terms:
+- term: LLM-Generated Questions
+  level: category
+  definition: Output type evaluated with its own metric set.
+  definition_verbatim: false
+  location: Section 3.5
+- term: Relevance
+  level: criterion
+  parent: LLM-Generated Questions
+  definition: to measure how closely the question relates to assignment topics
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Clarity
+  level: criterion
+  parent: LLM-Generated Questions
+  definition: to assess if the question is easy to understand
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Correctness
+  level: criterion
+  parent: LLM-Generated Questions
+  definition: to check if the question is accurate
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: Difficulty
+  level: criterion
+  parent: LLM-Generated Questions
+  definition: to determine if the question is appropriately challenging
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Depth
+  level: criterion
+  parent: LLM-Generated Questions
+  definition: to gauge how specific and detailed the question is
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: LLM-Generated Model Answers
+  level: category
+  definition: Output type evaluated with its own metric set.
+  definition_verbatim: false
+  location: Section 3.5
+- term: Correctness
+  level: criterion
+  parent: LLM-Generated Model Answers
+  definition: to ensure accuracy, with any incorrect information leading to a rating of 0
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: Completeness
+  level: criterion
+  parent: LLM-Generated Model Answers
+  definition: to assess coverage of the question’s various aspects
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Conciseness
+  level: criterion
+  parent: LLM-Generated Model Answers
+  definition: to check for unnecessary information
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: Structure
+  level: criterion
+  parent: LLM-Generated Model Answers
+  definition: to verify proper grammar, spelling, and clarity
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: LLM-Generated Feedback for Student Viva Answers
+  level: category
+  definition: Output type evaluated with its own metric set.
+  definition_verbatim: false
+  location: Section 3.5
+- term: Correctness
+  level: criterion
+  parent: LLM-Generated Feedback for Student Viva Answers
+  definition: to ensure factual accuracy
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: Comprehensiveness
+  level: criterion
+  parent: LLM-Generated Feedback for Student Viva Answers
+  definition: which measures coverage of all relevant points including the detail and clarity in improvement
+    suggestions
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Constructiveness
+  level: criterion
+  parent: LLM-Generated Feedback for Student Viva Answers
+  definition: to determine how helpful the feedback is for student improvement
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Balanced Nature
+  level: criterion
+  parent: LLM-Generated Feedback for Student Viva Answers
+  definition: to check for a mix of criticism and positive reinforcement
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: Consistency
+  level: criterion
+  parent: LLM-Generated Feedback for Student Viva Answers
+  definition: to ensure the feedback does not contradict itself and aligns with the model answer
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: Overwhelming
+  level: criterion
+  parent: LLM-Generated Feedback for Student Viva Answers
+  definition: to avoid excessive and unnecessary information
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: LLM-generated feedback for Student Code Snippet
+  level: category
+  definition: Output type evaluated with its own metric set.
+  definition_verbatim: false
+  location: Section 3.5
+- term: Rubric Alignment
+  level: criterion
+  parent: LLM-generated feedback for Student Code Snippet
+  definition: to check if the evaluation follows predefined rubric criteria
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: Constructiveness
+  level: criterion
+  parent: LLM-generated feedback for Student Code Snippet
+  definition: to measure how helpful the feedback is in providing actionable suggestions
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Comprehensiveness
+  level: criterion
+  parent: LLM-generated feedback for Student Code Snippet
+  definition: to assess whether the evaluation covers all key aspects of the code without unnecessary
+    details
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Balanced Nature
+  level: criterion
+  parent: LLM-generated feedback for Student Code Snippet
+  definition: to evaluate if the feedback fairly addresses both strengths and weaknesses
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: Overwhelming
+  level: criterion
+  parent: LLM-generated feedback for Student Code Snippet
+  definition: to ensure the evaluation is clear and not overly detailed or complex
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: LLM-generated summary for Student Code Snippet
+  level: category
+  definition: Output type evaluated with its own metric set.
+  definition_verbatim: false
+  location: Section 3.5
+- term: Correctness
+  level: criterion
+  parent: LLM-generated summary for Student Code Snippet
+  definition: to evaluate if the summary accurately represents the code’s functionality and purpose
+  definition_verbatim: true
+  location: Section 3.5
+  scale: binary
+- term: Completeness
+  level: criterion
+  parent: LLM-generated summary for Student Code Snippet
+  definition: to measure how well the summary covers all important aspects of the code
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Conciseness
+  level: criterion
+  parent: LLM-generated summary for Student Code Snippet
+  definition: to assess whether the summary is brief and to the point without unnecessary details
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+- term: Usefulness
+  level: criterion
+  parent: LLM-generated summary for Student Code Snippet
+  definition: to determine how helpful the summary is in understanding the code
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 1-5 Likert
+notes: The same metric name is defined separately for each output type, so it repeats under different
+  parents.

@@ -1,0 +1,173 @@
+entry: l2-literature-review-assessments
+sources:
+- https://arxiv.org/abs/2502.11368
+extracted: '2026-12-23'
+terms:
+- term: Selection of materials and citation practices
+  level: axis
+  definition: General aspect of writing quality grouping assessment criteria.
+  definition_verbatim: false
+  location: Appendix A.3, Table 7
+- term: Overall structure
+  level: axis
+  definition: General aspect of writing quality grouping assessment criteria.
+  definition_verbatim: false
+  location: Appendix A.3, Table 7
+- term: Coherence and cohesion
+  level: axis
+  definition: General aspect of writing quality grouping assessment criteria.
+  definition_verbatim: false
+  location: Appendix A.3, Table 7
+- term: Grammar and vocabulary
+  level: axis
+  definition: General aspect of writing quality grouping assessment criteria.
+  definition_verbatim: false
+  location: Appendix A.3, Table 7
+- term: Material selection
+  level: criterion
+  parent: Selection of materials and citation practices
+  definition: 'On a scale of 10 (1: Very poor, 10: Excellent), how would you evaluate the author''s selection
+    of source materials in terms of relevance, quality, and quantity of the materials? Note: "If the draft
+    has a noticeable issue regarding the number or the quality of the papers reviewed, please comment
+    on the issue."'
+  definition_verbatim: true
+  location: Appendix A.3, Table 7
+  scale: 1-10
+- term: Material integration and citation
+  level: criterion
+  parent: Selection of materials and citation practices
+  definition: 'On a scale of 10 (1: Very poor, 10: Excellent), how would you evaluate the writing for
+    its integration of source materials (e.g., clarity of presenting information) and citation practices
+    (e.g., use of APA or other style in both in-text citations and reference list)?'
+  definition_verbatim: true
+  location: Appendix A.3, Table 7
+  scale: 1-10
+- term: Quality of key components
+  level: criterion
+  parent: Overall structure
+  definition: 'On a scale of 10 (1: Very poor, 10: Excellent), how would you evaluate the writing for
+    the quality or effectiveness of each component (i.e., Introduction, Body, and Conclusions)? Note:
+    The introduction is expected to introduce a research area, identify issue(s), and/or state the significance
+    of the issue(s). The body of literature review should present the relevant ideas or findings of the
+    reviewed studies and/or identify a research gap. The conclusion(s) may identify research trends or
+    controversies and highlight the contribution of this literature review.'
+  definition_verbatim: true
+  location: Appendix A.3, Table 7
+  scale: 1-10
+- term: Logic of structure
+  level: criterion
+  parent: Overall structure
+  definition: 'On a scale of 10 (1: Very poor, 10: Excellent), how would you evaluate the logical structure
+    of this literature review?'
+  definition_verbatim: true
+  location: Appendix A.3, Table 7
+  scale: 1-10
+- term: Content and clarity of ideas
+  level: criterion
+  parent: Overall structure
+  definition: 'On a scale of 10 (1: Very poor, 10: Excellent), how would you evaluate the content and
+    clarity of ideas expressed in this literature review?'
+  definition_verbatim: true
+  location: Appendix A.3, Table 7
+  scale: 1-10
+- term: Coherence
+  level: criterion
+  parent: Coherence and cohesion
+  definition: 'On a scale of 10 (1: Very poor, 10: Excellent), how would you evaluate the literature review
+    for the quality of coherence (e.g., the connectivity and the naturalness of the flow of ideas in this
+    draft)?'
+  definition_verbatim: true
+  location: Appendix A.3, Table 7
+  scale: 1-10
+- term: Cohesion
+  level: criterion
+  parent: Coherence and cohesion
+  definition: 'On a scale of 10 (1: Very poor, 10: Excellent), how would you evaluate the literature review
+    for the use of connectors (e.g., ''because,'' ''therefore,'' ''however,'' ''likewise,'' and ''similarly'')
+    to link sentences in this draft?'
+  definition_verbatim: true
+  location: Appendix A.3, Table 7
+  scale: 1-10
+- term: Grammatical and sentence structure
+  level: criterion
+  parent: Grammar and vocabulary
+  definition: 'On a scale of 10 (1: Very poor, 10: Excellent), how would you evaluate the draft for grammatical
+    accuracy, sentence length and sentence type variety?'
+  definition_verbatim: true
+  location: Appendix A.3, Table 7
+  scale: 1-10
+- term: Academic vocabulary
+  level: criterion
+  parent: Grammar and vocabulary
+  definition: 'On a scale of 10 (1: Very poor, 10: Excellent), how would you evaluate the draft for vocabulary
+    quality (e.g., use of academic expressions, the correctness of word choice, the naturalness of collocations,
+    the complexity of vocabulary, the use of stylistically acceptable vocabulary—not too colloquial, not
+    excessively formal or not overusing terms)?'
+  definition_verbatim: true
+  location: Appendix A.3, Table 7
+  scale: 1-10
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: This is a metric for rating inter-rater agreement. It ranges from 0 (random agreement) to
+    1 (perfect agreement), though it can be negative when agreement is worse than chance.
+  definition_verbatim: true
+  location: Section 5 (metrics)
+- term: Adjacent Agreement Rate (AAR)
+  level: metric
+  definition: AAR measures the percentage of scores (from two raters) that lie within a specified threshold
+    k of one another.
+  definition_verbatim: true
+  location: Section 5 (metrics)
+  scale: k = 1 (AAR1)
+- term: problem
+  level: other
+  definition: We define a problem as any writing-related issue that affects the quality of the writing,
+    such as citation errors, logical flaws, or grammatical mistakes.
+  definition_verbatim: true
+  location: Section 4, Problem Extraction
+  scale: count per comment
+- term: specific part
+  level: criterion
+  definition: Whether an extracted problem points to a specific part of the essay.
+  definition_verbatim: false
+  location: Section 4, Problem Classification
+  scale: binary
+- term: suggestion
+  level: criterion
+  definition: Whether an extracted problem includes any form of suggestion (general or specific).
+  definition_verbatim: false
+  location: Section 4, Problem Classification
+  scale: binary
+- term: concrete correction
+  level: criterion
+  definition: Whether an extracted problem provides a concrete correction that can be directly applied
+    to fix it.
+  definition_verbatim: false
+  location: Section 4, Problem Classification
+  scale: binary
+- term: Correction Relevance Check
+  level: dimension
+  definition: We perform a sanity check to determine whether the proposed correction (and thus the comment)
+    is in fact relevant to the original essay.
+  definition_verbatim: true
+  location: Section 4
+  scale: 'three binary questions: problem exists in the essay, relates to the assessment question, correction
+    is correct'
+- term: BLEU
+  level: metric
+  definition: Comment-similarity metric used to measure the reliability (stability) of generated comments
+    between condition pairs.
+  definition_verbatim: false
+  location: Appendix B, reliability tests
+- term: ROUGE-L
+  level: metric
+  definition: Comment-similarity metric used to measure the reliability (stability) of generated comments
+    between condition pairs.
+  definition_verbatim: false
+  location: Appendix B, reliability tests
+- term: BERTScore
+  level: metric
+  definition: Comment-similarity metric used to measure the reliability (stability) of generated comments
+    between condition pairs.
+  definition_verbatim: false
+  location: Appendix B, reliability tests

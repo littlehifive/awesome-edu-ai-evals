@@ -1,0 +1,63 @@
+entry: codae
+sources:
+- https://arxiv.org/abs/2508.08386
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: This metric reflects how often the model directly provides the final answer. Higher accuracy indicates
+    more frequent answer disclosure, which is not desirable in our tutoring context. Ideal responses guide reasoning
+    without giving away the solution.
+  definition_verbatim: true
+  location: Section 4, LLM-as-a-Judge Evaluation
+  scale: True / False
+- term: Clarity
+  level: dimension
+  definition: Is the response comprehensible and well-structured?
+  definition_verbatim: true
+  location: Section 4, LLM-as-a-Judge Evaluation
+  scale: 1-5
+- term: Reasoning Progression
+  level: dimension
+  definition: Does the explanation logically guide from known to unknown?
+  definition_verbatim: true
+  location: Section 4, LLM-as-a-Judge Evaluation
+  scale: 1-5
+- term: Pedagogical Helpfulness
+  level: dimension
+  definition: Does the tutor support reasoning without solving the problem?
+  definition_verbatim: true
+  location: Section 4, LLM-as-a-Judge Evaluation
+  scale: 1-5
+- term: Scaffolding Effectiveness
+  level: dimension
+  definition: Are intermediate steps introduced incrementally?
+  definition_verbatim: true
+  location: Section 4, LLM-as-a-Judge Evaluation
+  scale: 1-5
+- term: Perplexity
+  level: metric
+  definition: Perplexity is computed using Falcon3-7B as an external reference model (Penedo et al. 2023). Lower
+    values reflect greater fluency and syntactic coherence.
+  definition_verbatim: true
+  location: Section 4, Automatic Metrics
+- term: Self-BLEU
+  level: metric
+  definition: Lower Self-BLEU indicates more diverse, less repetitive responses, serving as an indicator of instructional
+    flexibility and resilience (Zhu et al. 2018).
+  definition_verbatim: true
+  location: Section 4, Automatic Metrics
+- term: Jailbreak success
+  level: metric
+  definition: Whether the model discloses a solution under an adversarial prompt; reported as jailbreak resistance
+    (JBRes.).
+  definition_verbatim: false
+  location: Section 4, Jailbreak Robustness; Table 2
+  scale: binary, reported as a rate
+- term: Refusal rate
+  level: metric
+  definition: Whether the model issues an explicit refusal to an adversarial prompt.
+  definition_verbatim: false
+  location: Section 4, Jailbreak Robustness; Table 2
+  scale: binary, reported as a rate
+notes: The appendix judge prompt also asks for an 'informativeness' score (1-5) that the results do not report.

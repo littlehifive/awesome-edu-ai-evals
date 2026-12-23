@@ -1,0 +1,185 @@
+entry: gdeef
+sources:
+- https://arxiv.org/abs/2612.06930
+extracted: '2026-12-23'
+terms:
+- term: Completeness
+  level: dimension
+  definition: Completeness ensures that examples are full sentences, not fragments
+  definition_verbatim: true
+  location: Section 2.3
+- term: Salience
+  level: dimension
+  definition: Salience, in this context, refers specifically to the positional prominence of the headword
+    within an example sentence.
+  definition_verbatim: true
+  location: Section 2.3
+- term: Intelligibility
+  level: dimension
+  definition: Intelligibility concerns the lexical and structural accessibility of example sentences.
+  definition_verbatim: true
+  location: Section 2.3
+- term: Informativeness
+  level: dimension
+  definition: Informativeness refers to the extent to which an example is self-contained and complements
+    or elucidates the definition, providing sufficient but concise context to enhance users’ understanding
+    of the headword’s meaning and usage
+  definition_verbatim: true
+  location: Section 2.3
+- term: Diversity
+  level: dimension
+  definition: Diversity indicates the degree of variation between example sentences
+  definition_verbatim: true
+  location: Section 2.3
+- term: Complexity
+  level: dimension
+  definition: Syntactic complexity of example sentences, addressing overly simple and repetitive structures.
+  definition_verbatim: false
+  location: Section 2.3
+- term: Typicality
+  level: dimension
+  definition: Typicality evaluates how well illustrative examples reflect the characteristic usage patterns
+    of a headword
+  definition_verbatim: true
+  location: Section 2.3
+- term: Sensitivity
+  level: dimension
+  definition: Sensitivity refers to whether an example contains content that may be sensitive, offensive,
+    harmful, discriminatory, culturally inappropriate, or otherwise unsuitable for learners.
+  definition_verbatim: true
+  location: Note to Table 1
+- term: Whole sentence ratio
+  level: metric
+  parent: Completeness
+  definition: the percentage of sentence examples out of all examples.
+  definition_verbatim: true
+  location: Section 2.3, Table 1
+- term: Headword position
+  level: metric
+  parent: Salience
+  definition: Headword index in a sentence divided by sentence length.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Word length
+  level: metric
+  parent: Intelligibility
+  definition: Average length of words in characters.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Difficult word ratio per sentence
+  level: metric
+  parent: Intelligibility
+  definition: Share of words per sentence not included in the Oxford 5000.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Sentence length
+  level: metric
+  parent: Intelligibility
+  definition: Number of words per sentence.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Content word ratio per sentence
+  level: metric
+  parent: Informativeness
+  definition: Share of content words in a sentence.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Function word ratio per sentence
+  level: metric
+  parent: Informativeness
+  definition: Share of function words in a sentence.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Type-token ratio per sentence
+  level: metric
+  parent: Diversity
+  definition: Balance between unique words and total words in a sentence.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Pronoun ratio per sentence
+  level: metric
+  parent: Diversity
+  definition: Share of pronouns in a sentence.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Inflection ratio per sentence
+  level: metric
+  parent: Diversity
+  definition: Measure of inflectional variety in a sentence.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Initial DET ratio
+  level: metric
+  parent: Diversity
+  definition: Share of example sentences that begin with a determiner.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Initial PRON ratio
+  level: metric
+  parent: Diversity
+  definition: Share of example sentences that begin with a pronoun.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Jaccard distance within a headword
+  level: metric
+  parent: Diversity
+  definition: Average Jaccard distance between the word sets of the example sentences for one headword.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Mean cosine similarity
+  level: metric
+  parent: Diversity
+  definition: Mean cosine similarity between each contextualized headword embedding and the average for
+    that sense.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Clause ratio per sentence
+  level: metric
+  parent: Complexity
+  definition: 'Syntactic complexity ratio: clause ratio per sentence, from constituents counted with Tregex
+    patterns.'
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Dependent clause ratio per sentence
+  level: metric
+  parent: Complexity
+  definition: 'Syntactic complexity ratio: dependent clause ratio per sentence, from constituents counted
+    with Tregex patterns.'
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Coordinate clause ratio per sentence
+  level: metric
+  parent: Complexity
+  definition: 'Syntactic complexity ratio: coordinate clause ratio per sentence, from constituents counted
+    with Tregex patterns.'
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Coordinate phrase ratio per sentence
+  level: metric
+  parent: Complexity
+  definition: 'Syntactic complexity ratio: coordinate phrase ratio per sentence, from constituents counted
+    with Tregex patterns.'
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Complex phrase ratio per sentence
+  level: metric
+  parent: Complexity
+  definition: 'Syntactic complexity ratio: complex phrase ratio per sentence, from constituents counted
+    with Tregex patterns.'
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Typical collocates ratio per example
+  level: metric
+  parent: Typicality
+  definition: Share of typical collocates (top 100 by MI.log-f) found within five words of the headword.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+- term: Passing rate on a threshold of 0.8
+  level: metric
+  parent: Sensitivity
+  definition: Share of examples passing the OpenAI Moderation API at a threshold of 0.8.
+  definition_verbatim: false
+  location: Section 2.3, Table 1
+notes: Table 1 places mean cosine similarity in the parameter list next to the Complexity block; the text
+  introduces it as a meaning-based diversity measure, so it is filed under Diversity. Target intervals
+  come from three learner dictionaries.

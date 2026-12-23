@@ -1,0 +1,53 @@
+entry: edumath
+sources:
+- https://arxiv.org/abs/2510.06965
+extracted: '2026-12-23'
+terms:
+- term: Solvability
+  level: criterion
+  definition: Solvability evaluates if questions are possible to solve and have one correct answer.
+  definition_verbatim: true
+  location: Section 3.2, Evaluation Criteria
+  scale: binary
+- term: Accuracy
+  level: criterion
+  definition: Accuracy assesses if generated CoT solutions are accurate.
+  definition_verbatim: true
+  location: Section 3.2, Evaluation Criteria
+  scale: binary
+- term: Educational Appropriateness
+  level: criterion
+  definition: Educational Appropriateness evaluates if teachers would feel comfortable giving the MWP
+    to one of their students.
+  definition_verbatim: true
+  location: Section 3.2, Evaluation Criteria
+  scale: binary
+- term: Standards Alignment
+  level: criterion
+  definition: Whether the word problem is aligned with and effectively incorporates the target math standard.
+  definition_verbatim: false
+  location: Section 3.2, Evaluation Criteria
+  scale: binary
+- term: meeting all criteria (MaC)
+  level: metric
+  definition: We labeled a question as meeting all criteria (MaC) if it was labeled as solvable, accurate,
+    educationally appropriate, and standards-aligned.
+  definition_verbatim: true
+  location: Section 3.2
+  scale: binary
+- term: Readability
+  level: metric
+  definition: Composite of eight readability metrics from the ARTE tool, for questions and solutions.
+  definition_verbatim: false
+  location: Section 3.2, Evaluation Criteria; Table 2
+- term: perplexity
+  level: metric
+  definition: Perplexity of the generated text; lower is better.
+  definition_verbatim: false
+  location: Table 2
+- term: BERTScore F1
+  level: metric
+  definition: BERTScore F1 of generated problems, also computed against the ASDiv grade 3-5 subset.
+  definition_verbatim: false
+  location: Table 2
+notes: Table 2 also reports question and solution length.

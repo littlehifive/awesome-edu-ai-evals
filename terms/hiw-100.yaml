@@ -1,0 +1,68 @@
+entry: hiw-100
+sources:
+- https://arxiv.org/abs/2612.13392
+extracted: '2026-12-23'
+terms:
+- term: problem-level accuracy
+  level: metric
+  definition: Share of problem groups in which every scoring unit passes its image-specific rubric with no refusal.
+  definition_verbatim: false
+  location: Section 3.1
+  scale: percent
+- term: unit-level accuracy
+  level: metric
+  definition: Share of sub-question scoring units that pass their rubric, weighting each sub-question equally.
+  definition_verbatim: false
+  location: Section 3.1
+  scale: percent
+- term: clean–wild gap
+  level: metric
+  definition: Difference in accuracy between the digital question-bank version and the photographed version.
+  definition_verbatim: false
+  location: Section 3.1
+  scale: percentage points
+- term: retention
+  level: metric
+  definition: Fraction of clean accuracy retained on photographs.
+  definition_verbatim: false
+  location: Section 3.1
+  scale: percent
+- term: Glyph Recognition
+  level: category
+  definition: Failure to read characters or symbols in the photograph.
+  definition_verbatim: false
+  location: Section 4, Table 3
+  scale: label on failed responses
+- term: Spatial Relation Binding
+  level: category
+  definition: Failure to bind spatial relations among elements in the image.
+  definition_verbatim: false
+  location: Section 4, Table 3
+  scale: label on failed responses
+- term: Printed/Handwritten Separation
+  level: category
+  definition: Failure to distinguish printed problem content from student annotations.
+  definition_verbatim: false
+  location: Section 4, Table 3
+  scale: label on failed responses
+- term: Legibility-Related Refusal
+  level: category
+  definition: Refusal attributed to the model finding the photograph illegible.
+  definition_verbatim: false
+  location: Section 4, Table 3
+  scale: label on failed responses
+- term: Mathematical Reasoning
+  level: category
+  definition: Error in mathematical reasoning rather than perception.
+  definition_verbatim: false
+  location: Section 4, Table 3
+  scale: label on failed responses
+- term: Output Format / Token Budget
+  level: category
+  definition: Failure from output formatting or running out of token budget.
+  definition_verbatim: false
+  location: Section 4, Table 3
+  scale: label on failed responses
+notes: Grading uses item-specific rubrics per sub-question, applied by a GPT-5.4 judge; rubric points are not listed.
+  Error categories come from an expert audit of clean-correct, photograph-wrong responses; their definitions here
+  are paraphrases from the names.

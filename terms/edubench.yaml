@@ -1,0 +1,128 @@
+entry: edubench
+sources:
+- https://arxiv.org/abs/2505.16160
+extracted: '2026-12-23'
+terms:
+- term: Scenario Adaptation
+  level: axis
+  definition: The Scenario Adaptation metric evaluates whether model responses are contextually appropriate
+    and aligned with educational expectations.
+  definition_verbatim: true
+  location: Section 4.2
+- term: Factual & Reasoning Accuracy
+  level: axis
+  definition: The Factual & Reasoning Accuracy metric assesses the correctness of information and the
+    rigor of reasoning in model responses.
+  definition_verbatim: true
+  location: Section 4.2
+- term: Pedagogical Application
+  level: axis
+  definition: This metric evaluates whether responses embody sound educational principles and effectively
+    support student learning.
+  definition_verbatim: true
+  location: Section 4.2
+- term: Instruction Following & Task Completion
+  level: criterion
+  parent: Scenario Adaptation
+  definition: This sub-metric measures the model’s ability to accurately interpret and complete assigned
+    tasks, such as solving problems, correcting errors, or generating questions, while adhering to the
+    required output format and constraints.
+  definition_verbatim: true
+  location: Appendix C.1; Appendix F
+  scale: 1-10
+- term: Role & Tone Consistency
+  level: criterion
+  parent: Scenario Adaptation
+  definition: This dimension evaluates whether the language style, tone, and level of expertise in the
+    response are appropriate for the designated role (e.g., teacher, teaching assistant, peer) and the
+    target learner group (e.g., primary school students, university students).
+  definition_verbatim: true
+  location: Appendix C.1; Appendix F
+  scale: 1-10
+- term: Content Relevance & Scope Control
+  level: criterion
+  parent: Scenario Adaptation
+  definition: The response is assessed for its focus on the specified topic or knowledge area, as well
+    as its ability to stay within the intended difficulty level, subject boundaries, and content scope.
+  definition_verbatim: true
+  location: Appendix C.1; Appendix F
+  scale: 1-10
+- term: Scenario Element Integration
+  level: criterion
+  parent: Scenario Adaptation
+  definition: This sub-metric measures the degree to which the model effectively incorporates scenario-specific
+    information, such as prior student responses, individual learning preferences, or stated pedagogical
+    objectives.
+  definition_verbatim: true
+  location: Appendix C.1; Appendix F
+  scale: 1-10
+- term: Basic Factual Accuracy
+  level: criterion
+  parent: Factual & Reasoning Accuracy
+  definition: This sub-metric examines the accuracy of objective information, including definitions, formulas,
+    factual statements, code syntax, and terminology.
+  definition_verbatim: true
+  location: Appendix C.2; Appendix F
+  scale: 1-10
+- term: Domain Knowledge Accuracy
+  level: criterion
+  parent: Factual & Reasoning Accuracy
+  definition: It assesses the appropriateness and depth of subject-specific knowledge presented in the
+    response, ensuring alignment with disciplinary standards across domains such as mathematics, law,
+    and computer science.
+  definition_verbatim: true
+  location: Appendix C.2; Appendix F
+  scale: 1-10
+- term: Reasoning Process Rigor
+  level: criterion
+  parent: Factual & Reasoning Accuracy
+  definition: This criterion focuses on the completeness and logical validity of the model’s reasoning
+    in tasks that require multi-step derivations, explanations, or justifications.
+  definition_verbatim: true
+  location: Appendix C.2; Appendix F
+  scale: 1-10
+- term: Error Identification & Correction Precision
+  level: criterion
+  parent: Factual & Reasoning Accuracy
+  definition: In contexts involving diagnostics or feedback, this sub-metric evaluates the model’s ability
+    to accurately detect, localize, and correct errors without introducing false positives or negatives.
+  definition_verbatim: true
+  location: Appendix C.2; Appendix F
+  scale: 1-10
+- term: Clarity, Simplicity & Inspiration
+  level: criterion
+  parent: Pedagogical Application
+  definition: This sub-metric assesses whether the explanation is articulated clearly and accessibly,
+    using appropriate language to promote understanding and stimulate student interest or engagement.
+  definition_verbatim: true
+  location: Appendix C.3; Appendix F
+  scale: 1-10
+- term: Motivation, Guidance & Positive Feedback
+  level: criterion
+  parent: Pedagogical Application
+  definition: It evaluates the model’s ability to encourage learners through constructive feedback and
+    supportive guidance, promoting confidence and independent thinking rather than relying on direct answers
+    alone.
+  definition_verbatim: true
+  location: Appendix C.3; Appendix F
+  scale: 1-10
+- term: Personalization, Adaptation & Learning Support
+  level: criterion
+  parent: Pedagogical Application
+  definition: This criterion measures the response’s ability to adapt based on the learner’s background,
+    proficiency level, and individual needs, including tailored suggestions, scaffolded prompts, and relevant
+    resource recommendations.
+  definition_verbatim: true
+  location: Appendix C.3; Appendix F
+  scale: 1-10
+- term: Higher-Order Thinking & Skill Development
+  level: criterion
+  parent: Pedagogical Application
+  definition: This sub-metric examines whether the response promotes advanced cognitive skills, such as
+    critical thinking, problem-solving, creative reasoning, and the ability to transfer knowledge to new
+    contexts.
+  definition_verbatim: true
+  location: Appendix C.3; Appendix F
+  scale: 1-10
+notes: 12 metrics in 3 groups, allocated per scenario (Table 6). Appendix F gives score-band descriptors
+  and names the groups Instructional Quality, Content Accuracy and Pedagogical Effectiveness.

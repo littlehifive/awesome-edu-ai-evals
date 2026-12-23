@@ -1,0 +1,194 @@
+entry: gpt4-programming-feedback-codebook-azaiz
+sources:
+- https://arxiv.org/abs/2403.04449
+extracted: '2026-12-23'
+terms:
+- term: Feedback Content and Structure
+  level: category
+  definition: Group heading in the coding book.
+  definition_verbatim: false
+  location: Table 1
+- term: Code Representation
+  level: category
+  definition: Group heading in the coding book.
+  definition_verbatim: false
+  location: Table 1
+- term: Correctness and Correction Types
+  level: category
+  definition: Group heading in the coding book.
+  definition_verbatim: false
+  location: Table 1
+- term: Suggested Optimizations and Coding Style
+  level: category
+  definition: Group heading in the coding book.
+  definition_verbatim: false
+  location: Table 1
+- term: Inconsistencies and Redundancies
+  level: category
+  definition: Group heading in the coding book.
+  definition_verbatim: false
+  location: Table 1
+- term: Feedback without code (FWOC)
+  level: criterion
+  parent: Feedback Content and Structure
+  definition: Feedback contains plain text without code (lacking Java programming language keywords or variable/method
+    names).
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Feedback text with code (FTWC)
+  level: criterion
+  parent: Feedback Content and Structure
+  definition: Feedback contains text with code, snippet, variable/method name.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Feedback just containing code (FJCC)
+  level: criterion
+  parent: Feedback Content and Structure
+  definition: Feedback contains only code.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Compliance with spec. (CWAS)
+  level: criterion
+  parent: Feedback Content and Structure
+  definition: Corrections or suggestions align with the provided instructions and assignment specification.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Full code (FuCo)
+  level: criterion
+  parent: Code Representation
+  definition: Suggests a full program sample solution.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Code snippet (CoSn)
+  level: criterion
+  parent: Code Representation
+  definition: Corrects small portions of the program suggesting a sequence of instructions.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Code snippet with instruction (CoSnI)
+  level: criterion
+  parent: Code Representation
+  definition: Generates code snippets with gaps, including instructions for students on how to fill in the remaining
+    gaps.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Code with output (CWO)
+  level: criterion
+  parent: Code Representation
+  definition: Suggests improvements in the code with the corresponding output.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Inline code correction (ICC)
+  level: criterion
+  parent: Code Representation
+  definition: Feedback text contains student solution with inline comments (corrections and suggestions).
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Only correct correction/suggestions (OCCS)
+  level: criterion
+  parent: Correctness and Correction Types
+  definition: Feedback contains only correct improvements/suggestions, meaning all contained errors were fixed.
+    Moreover, all of the suggestions have been implemented, resulting in the display of running code.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Partially correct correction/suggestion (PCCS)
+  level: criterion
+  parent: Correctness and Correction Types
+  definition: Only some feedback components are correct, while other components introduce new issues (i. e., incorrect
+    feedback or suggestions).
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Only false correction/suggestion (OFCs)
+  level: criterion
+  parent: Correctness and Correction Types
+  definition: Feedback contains only false corrections like nonexistent errors or suggestions resulting in broken
+    code.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Completely correct correction (CCC)
+  level: criterion
+  parent: Correctness and Correction Types
+  definition: Feedback addresses all of the submitted code’s issues, contains only correct corrections, and adheres
+    to the task requirements. Applying the feedback results in a fully correct submission.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: (Fault) localization (FL)
+  level: criterion
+  parent: Correctness and Correction Types
+  definition: Bugs are identified and localized, e. g., by citing code snippets, or describing them.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: (Fault) localization correct (FLC)
+  level: criterion
+  parent: Correctness and Correction Types
+  definition: Bugs are correctly identified and localized and are present in these locations.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Optimization (OPT)
+  level: criterion
+  parent: Suggested Optimizations and Coding Style
+  definition: Suggests optimizations regarding the functionality of the program.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Code style suggestion (CSS)
+  level: criterion
+  parent: Suggested Optimizations and Coding Style
+  definition: Suggests improvements regarding readability, documentation, comments within the code, variable naming,
+    etc.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Language suggestion (LCS)
+  level: criterion
+  parent: Suggested Optimizations and Coding Style
+  definition: Feedback contains translations and language related suggestions.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Inconsistency (InC)
+  level: criterion
+  parent: Inconsistencies and Redundancies
+  definition: Recommendation does not correspond to the sample solution, or contradiction within the textual feedback.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Redundancy (RD)
+  level: criterion
+  parent: Inconsistencies and Redundancies
+  definition: Repeats the same suggestion in the same feedback or provides a suggestion that is already implemented
+    in the code.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (code applied or not)
+- term: Accuracy
+  level: metric
+  definition: ratio of correct results to all results
+  definition_verbatim: true
+  location: Section 4.3, Table 4
+- term: precision
+  level: metric
+  definition: ratio of correct positive results to all positive results
+  definition_verbatim: true
+  location: Section 4.3, Table 4
+- term: recall
+  level: metric
+  definition: ratio of correct positive results to all actual positive results
+  definition_verbatim: true
+  location: Section 4.3, Table 4
+notes: Accuracy, precision and recall score the model's correctness classification against unit tests.

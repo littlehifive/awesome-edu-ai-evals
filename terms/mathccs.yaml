@@ -1,0 +1,27 @@
+entry: mathccs
+sources:
+- https://arxiv.org/abs/2502.13789
+extracted: '2026-12-23'
+terms:
+- term: Accuracy of Error Classification
+  level: metric
+  definition: Share of correct classifications of major error category and subcategory.
+  definition_verbatim: false
+  location: Section on evaluation metrics
+  scale: percentage
+- term: Relevance of Error Reasons
+  level: criterion
+  definition: For error reasons and suggestions, we re-query GPT-4o to compare the model’s outputs with
+    those provided by human experts.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: 0-10
+- term: Actionability of Suggestions
+  level: criterion
+  definition: Compare the model’s suggestions with those provided by experts, focusing on their practicality
+    and specificity.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: 0-10
+notes: Results tables call the two judged scores Reasoning Score and Suggestion Score. Error categories
+  are labels to predict, and the draft-quality criteria filter student drafts, so neither is listed.

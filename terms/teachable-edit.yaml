@@ -1,0 +1,100 @@
+entry: teachable-edit
+sources:
+- https://aclanthology.org/2026.multilll-1.7/
+extracted: '2026-12-23'
+terms:
+- term: Correction correctness
+  level: dimension
+  definition: Whether the proposed edit matches a reference repair; M2/ERRANT F0.5 is named as appropriate
+    for it.
+  definition_verbatim: false
+  location: Section 7 (four evaluation targets)
+- term: Feedback quality
+  level: dimension
+  definition: Are the pointer, type, conservatism, explanation, and abstention appropriate for the stated
+    learner and goal?
+  definition_verbatim: true
+  location: Section 7 (four evaluation targets)
+- term: Immediate uptake
+  level: dimension
+  definition: Does the learner use the information on a later attempt in the same session
+  definition_verbatim: true
+  location: Section 7 (four evaluation targets)
+- term: Learning outcomes
+  level: dimension
+  definition: Does the learner retain or transfer the form to new contexts?
+  definition_verbatim: true
+  location: Section 7 (four evaluation targets)
+- term: Localization
+  level: criterion
+  parent: Feedback quality
+  definition: Whether the pointer marks the right span or image region, scored as span F1 where a transcript
+    is aligned and as intersection over union for regions.
+  definition_verbatim: false
+  location: Section 6.2
+  scale: span F1; IoU at several thresholds
+- term: Error type
+  level: criterion
+  parent: Feedback quality
+  definition: Whether the assigned error type, a language-specific surface label plus a small functional
+    layer, agrees with annotators.
+  definition_verbatim: false
+  location: Section 6.1
+  scale: κ agreement
+- term: Conservatism
+  level: criterion
+  parent: Feedback quality
+  definition: 'Whether the edit changes only what is needed, reported as three quantities: edit rate,
+    unnecessary-edit rate and budget compliance.'
+  definition_verbatim: false
+  location: Section 6
+- term: Unnecessary-edit rate
+  level: metric
+  parent: Conservatism
+  definition: the share of edits that neither match a reference nor survive validity checking
+  definition_verbatim: true
+  location: Section 6
+- term: Budget compliance
+  level: metric
+  parent: Conservatism
+  definition: 'the share of records respecting a declared feedback budget: the number of edits the system
+    will surface for this learner at this level.'
+  definition_verbatim: true
+  location: Section 6
+- term: Edit rate
+  level: metric
+  parent: Conservatism
+  definition: Descriptive rate of edits made; a high rate on a heavily erroneous page is not counted as
+    overcorrection.
+  definition_verbatim: false
+  location: Section 6
+- term: Explanation faithfulness
+  level: criterion
+  parent: Feedback quality
+  definition: Whether the explanation describes the edit actually proposed, checked by span grounding,
+    entailment and counterfactual sensitivity.
+  definition_verbatim: false
+  location: Section 6
+  scale: 3-way rating
+- term: Level
+  level: criterion
+  parent: Feedback quality
+  definition: Whether the explanation matches the intended proficiency level, measured by the share of
+    explanation tokens inside the level vocabulary and the count of grammatical terms outside the declared
+    metalanguage.
+  definition_verbatim: false
+  location: Section 6
+- term: Calibrated abstention
+  level: criterion
+  parent: Feedback quality
+  definition: Whether the system withholds an edit or rule when uncertain, scored as selective prediction
+    with a coverage-risk curve, the area under it and calibration error.
+  definition_verbatim: false
+  location: Section 6
+- term: Abstention appropriateness
+  level: metric
+  parent: Calibrated abstention
+  definition: the share of withheld cases a teacher agrees should have been withheld.
+  definition_verbatim: true
+  location: Section 6
+notes: Position paper; the explanation, level and abstention measures are specified but not run.

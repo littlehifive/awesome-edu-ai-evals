@@ -1,0 +1,51 @@
+entry: saqr-stem-analogies
+sources:
+- https://github.com/Sriharsha-Meduri/Automatic-Analogy-Generation-STEM
+extracted: '2026-12-23'
+terms:
+- term: Conceptual accuracy
+  level: dimension
+  definition: Does the analogy map correctly onto the target concept, so that the important relationships in the
+    concept correspond to matching relationships in the analogy?
+  definition_verbatim: true
+  location: data/rubric.json (SAQR v1.1)
+  scale: 1-5 with anchors at 1, 3 and 5
+- term: Clarity
+  level: dimension
+  definition: Would a school student find the analogy easy to follow, and does it actually make the concept easier
+    to grasp than the bare explanation?
+  definition_verbatim: true
+  location: data/rubric.json (SAQR v1.1)
+  scale: 1-5 with anchors at 1, 3 and 5
+- term: Memorability
+  level: dimension
+  definition: Is the analogy vivid, concrete, and relatable enough that a student is likely to remember it and,
+    through it, the concept?
+  definition_verbatim: true
+  location: data/rubric.json (SAQR v1.1)
+  scale: 1-5 with anchors at 1, 3 and 5
+- term: Absence of misleading simplification
+  level: dimension
+  definition: Does the analogy avoid introducing misconceptions? A good analogy either does not break down in a
+    harmful way, or its limits are not likely to mislead a student.
+  definition_verbatim: true
+  location: data/rubric.json (SAQR v1.1)
+  scale: 1-5 with anchors at 1, 3 and 5
+- term: Overall usefulness
+  level: dimension
+  definition: All things considered, how useful is this analogy for teaching this concept to a school student?
+  definition_verbatim: true
+  location: data/rubric.json (SAQR v1.1)
+  scale: 1-5 with anchors at 1, 3 and 5
+- term: Comprehension accuracy
+  level: metric
+  definition: Share of comprehension questions that LLM student models answer correctly with and without the analogy.
+  definition_verbatim: false
+  location: Repository README; data/concepts_all.json
+- term: Probe discrimination
+  level: metric
+  definition: Whether the judges rank deliberately planted good, decent, vague and wrong analogies accordingly.
+  definition_verbatim: false
+  location: data/probe_discrimination.json
+notes: The preprint returned 403; terms come from the repository. The last two term names are descriptive labels
+  for checks in the study.

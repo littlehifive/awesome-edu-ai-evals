@@ -1,0 +1,74 @@
+entry: trigeobench
+sources:
+- https://arxiv.org/abs/2610.27626
+extracted: '2026-12-23'
+terms:
+- term: Gen Acc
+  level: metric
+  definition: measures whether the predicted TikZ / L a T e X code can be successfully compiled into a
+    valid image
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: percentage
+- term: SSIM
+  level: metric
+  definition: The Structural Similarity Index Measure (SSIM) measures local structural consistency between
+    the predicted image x and the ground-truth image y
+  definition_verbatim: true
+  location: Appendix C.2
+- term: KID
+  level: metric
+  definition: Kernel Inception Distance (KID) measures dataset-level distributional similarity between
+    generated and reference images.
+  definition_verbatim: true
+  location: Appendix C.2
+  scale: lower is better
+- term: CLIP similarity
+  level: metric
+  definition: CLIP similarity reflects high-level semantic alignment
+  definition_verbatim: true
+  location: Appendix C.2
+- term: DINO similarity
+  level: metric
+  definition: DINO similarity is more sensitive to visual layout and geometric structure
+  definition_verbatim: true
+  location: Appendix C.2
+- term: cBLEU
+  level: metric
+  definition: cBLEU measures lexical and local syntactic overlap between generated and reference code.
+  definition_verbatim: true
+  location: Appendix C.3
+- term: Token F1 (MTE)
+  level: metric
+  definition: Token F1 measures token-level agreement after normalizing and tokenizing the generated and
+    reference code
+  definition_verbatim: true
+  location: Appendix C.3
+- term: TED
+  level: metric
+  definition: Tree Edit Distance (TED) measures structural discrepancy between generated and reference
+    TikZ code.
+  definition_verbatim: true
+  location: Appendix C.3
+  scale: lower is better
+- term: Human Acc
+  level: metric
+  definition: Human annotators inspect the rendered prediction and judge whether it is visually and semantically
+    consistent with the ground-truth figure.
+  definition_verbatim: true
+  location: Appendix C.4
+  scale: binary per figure, reported as percentage
+- term: Average score
+  level: metric
+  definition: an aggregated average score by normalizing all metrics into a common higher-is-better scale
+  definition_verbatim: true
+  location: Appendix C.6
+- term: Accuracy
+  level: metric
+  definition: For the mathematical reasoning task, we evaluate model answers using an LLM-based grader
+    with a fixed grading prompt.
+  definition_verbatim: true
+  location: Appendix C.5
+  scale: percentage of sub-questions correct
+notes: The result tables label a column MTE; it is read here as the token-level metric that Appendix C.3
+  calls Token F1, an inference that the source does not state in the passages read.

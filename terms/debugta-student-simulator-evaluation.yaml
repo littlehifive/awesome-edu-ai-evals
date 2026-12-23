@@ -1,0 +1,27 @@
+entry: debugta-student-simulator-evaluation
+sources:
+- https://arxiv.org/abs/2510.11076
+extracted: '2026-12-23'
+terms:
+- term: AC Rate
+  level: metric
+  definition: AC Rate represents the percentage of test cases passed, following the Olympiad in Informatics (OI)
+    scoring mechanism.
+  definition_verbatim: true
+  location: Evaluation metrics section
+  scale: percentage
+- term: AC@all
+  level: metric
+  definition: AC@all follows a stricter evaluation criterion similar to the ACM-ICPC contest rules, where a solution
+    is considered correct only if it passes all test cases.
+  definition_verbatim: true
+  location: Evaluation metrics section
+  scale: percentage
+- term: plagiarism rate
+  level: metric
+  definition: Share of final programs judged too similar to the standard code, relative to the original erroneous
+    code, by SequenceMatcher; such answers score 0.
+  definition_verbatim: false
+  location: Plagiarism Analysis; Appendix E
+  scale: percentage
+notes: All three are computed on the student simulator's revised code after the tutor's suggestions.

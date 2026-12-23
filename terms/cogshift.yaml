@@ -1,0 +1,72 @@
+entry: cogshift
+sources:
+- https://arxiv.org/abs/2606.18257
+extracted: '2026-12-23'
+terms:
+- term: Usability
+  level: dimension
+  definition: Evaluates whether a generated question is pedagogically valid, based on three binary sub-criteria
+  definition_verbatim: true
+  location: Section 3, Evaluation Criteria (Table 3)
+- term: Unique
+  level: criterion
+  parent: Usability
+  definition: Checks for substantial semantic variation from the exemplar. Superficial edits (e.g., rewording or
+    reordering) are deemed repetitive.
+  definition_verbatim: true
+  location: Section 3, Evaluation Criteria (Table 3)
+  scale: yes/no
+- term: Readable
+  level: criterion
+  parent: Usability
+  definition: Assesses grammaticality and clarity. Ambiguous, convoluted, or poorly structured questions are marked
+    as unreadable.
+  definition_verbatim: true
+  location: Section 3, Evaluation Criteria (Table 3)
+  scale: yes/no
+- term: Answerable
+  level: criterion
+  parent: Usability
+  definition: Determines whether a question can be reasonably answered based on provided information.
+  definition_verbatim: true
+  location: Section 3, Evaluation Criteria (Table 3)
+  scale: yes/no
+- term: Category Consistency
+  level: dimension
+  definition: Measures alignment between the generated question’s cognitive level and the annotated Bloom’s category.
+    A mismatch indicates a failure to meet the intended cognitive target.
+  definition_verbatim: true
+  location: Section 3, Evaluation Criteria (Table 3)
+  scale: share matching (CatCons)
+- term: Knowledge Coverage
+  level: dimension
+  definition: Evaluates whether the question reflects all key concepts within the annotated knowledge unit(s). Coverage
+    is granted only when core curricular content is accurately represented.
+  definition_verbatim: true
+  location: Section 3, Evaluation Criteria (Table 3)
+  scale: KnowCov, share of original units preserved
+- term: Cognitive Shift Score (CogShift)
+  level: metric
+  definition: To measure the overall extent of misalignment across the dataset, we define the Cognitive Shift Score
+    (CogShift)
+  definition_verbatim: true
+  location: Section 3, Equation 4
+  scale: mean absolute Bloom-level difference over mismatches
+- term: Cognitive Leap
+  level: category
+  definition: indicating a significant increase in cognitive depth
+  definition_verbatim: true
+  location: Section 3
+  scale: level difference >= 2
+- term: Cognitive Regression
+  level: category
+  definition: indicating a substantial decrease in complexity
+  definition_verbatim: true
+  location: Section 3
+  scale: level difference <= -2
+- term: Cognitive Drift
+  level: category
+  definition: representing a small deviation to adjacent levels
+  definition_verbatim: true
+  location: Section 3
+  scale: level difference of 1

@@ -1,0 +1,153 @@
+entry: kmp-bench
+sources:
+- https://arxiv.org/abs/2603.02775
+extracted: '2026-12-23'
+terms:
+- term: Overall Judgement Acc.
+  level: metric
+  definition: from the evaluator’s holistic Win/Tie/Lose decision
+  definition_verbatim: true
+  location: Section 4.1, Metrics
+  scale: win rate
+- term: General-Level Acc.
+  level: metric
+  definition: average win rate across 4 general criteria
+  definition_verbatim: true
+  location: Section 4.1, Metrics
+- term: Principle-Level Acc.
+  level: metric
+  definition: average win rate of 3 specific criteria for each of the 6 pedagogical principles
+  definition_verbatim: true
+  location: Section 4.1, Metrics
+- term: Overall Acc.
+  level: metric
+  definition: an average of General-Level Acc. and the mean of the six Principle-Level Accs.
+  definition_verbatim: true
+  location: Section 4.1, Metrics
+- term: Challenge
+  level: principle
+  definition: Involves presenting tasks, problems, or questions that are appropriately difficult for the
+    student, aiming to stimulate cognitive effort, encourage deeper thinking, and promote learning progression.
+  definition_verbatim: true
+  location: Appendix (grading prompt, principle definitions)
+  scale: Win/Tie/Lose per criterion
+- term: Explanation
+  level: principle
+  definition: Refers to the tutor's act of clearly articulating concepts, definitions, procedures, reasoning,
+    or connections between ideas to enhance student comprehension and build foundational knowledge.
+  definition_verbatim: true
+  location: Appendix (grading prompt, principle definitions)
+  scale: Win/Tie/Lose per criterion
+- term: Modelling
+  level: principle
+  definition: Consists of the tutor demonstrating a skill, strategy, problem-solving approach, or thought
+    process for the student to observe, learn from, and potentially emulate.
+  definition_verbatim: true
+  location: Appendix (grading prompt, principle definitions)
+  scale: Win/Tie/Lose per criterion
+- term: Practice
+  level: principle
+  definition: One of the six core pedagogical principles, with three specific criteria each.
+  definition_verbatim: false
+  location: Appendix (grading prompt, principle definitions)
+  scale: Win/Tie/Lose per criterion
+- term: Questioning
+  level: principle
+  definition: Involves the strategic use of questions by the tutor to stimulate student thought, check
+    for understanding, guide the learning process, prompt reflection, or encourage elaboration.
+  definition_verbatim: true
+  location: Appendix (grading prompt, principle definitions)
+  scale: Win/Tie/Lose per criterion
+- term: Feedback
+  level: principle
+  definition: Refers to providing students with specific, constructive, and actionable information about
+    their performance, understanding, or engagement, with the goal of guiding their learning and helping
+    them improve.
+  definition_verbatim: true
+  location: Appendix (grading prompt, principle definitions)
+  scale: Win/Tie/Lose per criterion
+- term: Contextual Coherence and Relevance
+  level: criterion
+  definition: This criterion assesses and compares how well the Tutor Response and the Reference Response
+    logically connect to the student's immediately preceding turn in the Dialogue History, the broader
+    dialogue context, and align with the overarching educational goals.
+  definition_verbatim: true
+  location: Figures 18-19
+  scale: Win/Tie/Lose
+- term: Adherence to Defined Persona and Teaching Style
+  level: criterion
+  definition: This criterion assesses and compares how well the Tutor Response and the Reference Response
+    align with and exhibit the Tutor's role, core persona (e.g., patient, encouraging, inquisitive, Socratic,
+    direct instruction, focuses on misconceptions), and any specific teaching philosophies or styles explicitly
+    defined within the Instructions.
+  definition_verbatim: true
+  location: Figures 18-19
+  scale: Win/Tie/Lose
+- term: Relevance and Alignment of Practice Task
+  level: criterion
+  parent: Practice
+  definition: This criterion compares the Tutor Response and the Reference Response on how relevant and
+    aligned the provided practice task or opportunity is.
+  definition_verbatim: true
+  location: Figures 18-19
+  scale: Win/Tie/Lose
+- term: Appropriateness of Task Difficulty for Consolidation
+  level: criterion
+  parent: Practice
+  definition: This criterion compares the appropriateness of the practice task's difficulty level in the
+    Tutor Response versus the Reference Response for allowing the student (as per Student Profile in Instructions)
+    to meaningfully apply and consolidate learning, in line with Learning Objectives (from Instructions).
+  definition_verbatim: true
+  location: Figures 18-19
+  scale: Win/Tie/Lose
+- term: solution accuracy
+  level: metric
+  definition: Accuracy calculated independently for each of three turns of multi-turn problem solving.
+  definition_verbatim: false
+  location: Section 3.2
+- term: F1-score
+  level: metric
+  definition: F1 for identifying whether a solution is wrong and where the first error is.
+  definition_verbatim: false
+  location: Section 3.2, Error Detection and Correction
+- term: correction accuracy
+  level: metric
+  definition: Accuracy of the corrected solution in the second turn.
+  definition_verbatim: false
+  location: Section 3.2, Error Detection and Correction
+- term: MR-Score
+  level: metric
+  definition: Composite score jointly evaluating the corrected solution, the identified first error step,
+    and the validity of the stated error reason.
+  definition_verbatim: false
+  location: Section 3.2 (from MR-GSM8K)
+- term: Problem Construction
+  level: dimension
+  definition: Dimension on which each generated problem-solution pair is judged; passes only if all its
+    criteria are satisfied.
+  definition_verbatim: false
+  location: Section 3.2; Figure 20
+  scale: binary pass/fail
+- term: Solution Correctness
+  level: dimension
+  definition: Dimension on which each generated problem-solution pair is judged; passes only if all its
+    criteria are satisfied.
+  definition_verbatim: false
+  location: Section 3.2; Figure 20
+  scale: binary pass/fail
+- term: Solution Quality
+  level: dimension
+  definition: Dimension on which each generated problem-solution pair is judged; passes only if all its
+    criteria are satisfied.
+  definition_verbatim: false
+  location: Section 3.2; Figure 20
+  scale: binary pass/fail
+- term: Similarity Appropriateness
+  level: dimension
+  definition: Dimension on which each generated problem-solution pair is judged; passes only if all its
+    criteria are satisfied.
+  definition_verbatim: false
+  location: Section 3.2; Figure 20
+  scale: binary pass/fail
+notes: 22 dialogue criteria in all (4 general, 3 per principle). Only the four printed as examples in
+  Figures 18-19 are recorded; the other names were not in the text read.

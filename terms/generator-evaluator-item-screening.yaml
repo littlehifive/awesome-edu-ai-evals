@@ -1,0 +1,41 @@
+entry: generator-evaluator-item-screening
+sources:
+- https://doi.org/10.1109/iisa71656.2026.11705534
+extracted: '2026-12-23'
+terms:
+- term: answer agreement
+  level: criterion
+  definition: Whether the second model, solving the item without seeing the intended answer, reaches the
+    same answer.
+  definition_verbatim: false
+  location: Abstract
+  scale: match / mismatch
+- term: generator and evaluator confidence
+  level: criterion
+  definition: Confidence scores reported by the generating and the evaluating model.
+  definition_verbatim: false
+  location: Abstract
+- term: semantic rationale similarity
+  level: metric
+  definition: Semantic similarity between the generator's and evaluator's rationales.
+  definition_verbatim: false
+  location: Abstract
+- term: quality score
+  level: metric
+  definition: Pedagogical quality score the evaluator model assigns to the item.
+  definition_verbatim: false
+  location: Abstract
+  scale: 0-1 (inferred from the reported mean of 0.922)
+- term: ambiguity risk
+  level: criterion
+  definition: Risk that the item is ambiguous, used in the decision rule.
+  definition_verbatim: false
+  location: Abstract
+- term: answer match rate
+  level: metric
+  definition: Share of items on which the two models' answers agree.
+  definition_verbatim: false
+  location: Abstract
+  scale: percentage
+notes: Abstract only (read via OpenAlex). The signals feed a rule that accepts, revises or rejects each
+  item; the evaluator's quality criteria are not given.

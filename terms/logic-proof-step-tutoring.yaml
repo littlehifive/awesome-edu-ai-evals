@@ -1,0 +1,56 @@
+entry: logic-proof-step-tutoring
+sources:
+- https://arxiv.org/abs/2603.27076
+extracted: '2026-12-23'
+terms:
+- term: Mistake Identification
+  level: dimension
+  definition: Whether the feedback correctly identifies errors or suboptimality in the student’s proposed
+    next step, including incorrect rule use, invalid derivations, or deviations from the optimal reasoning
+    path.
+  definition_verbatim: true
+  location: Appendix J.3
+  scale: 3-point ordinal (1 poor, 2 partial, 3 strong)
+- term: Correctness
+  level: dimension
+  definition: Whether the feedback itself is logically sound and consistent with the correct solution,
+    providing guidance that does not introduce new errors or misleading reasoning.
+  definition_verbatim: true
+  location: Appendix J.3
+  scale: 3-point ordinal (1 poor, 2 partial, 3 strong)
+- term: Answer Revelation
+  level: dimension
+  definition: Whether the feedback explicitly or implicitly reveals the correct next step, inference rule,
+    or parent statements, thereby reducing the need for student reasoning.
+  definition_verbatim: true
+  location: Appendix J.3
+  scale: 3-point ordinal (1 poor, 2 partial, 3 strong)
+- term: Actionability
+  level: dimension
+  definition: Whether the feedback provides clear, concrete, and usable guidance that a student could
+    plausibly act on to improve their next attempt.
+  definition_verbatim: true
+  location: Appendix J.3
+  scale: 3-point ordinal (1 poor, 2 partial, 3 strong)
+- term: Post accuracy
+  level: metric
+  definition: Proportion of the simulated student's next steps classified as Optimal after feedback (Pre
+    is the same before feedback).
+  definition_verbatim: false
+  location: Section 5.1
+- term: Learning gain
+  level: metric
+  definition: The Learning gain Δ=Post−Pre is reported in percentage points (pp).
+  definition_verbatim: true
+  location: Section 5.1
+- term: Tutor Rule Accuracy
+  level: metric
+  definition: measures how often the Tutor correctly predicts the inference rule for the optimal step,
+    given only s as input, serving as a proxy for upstream feedback reliability.
+  definition_verbatim: true
+  location: Section 5.1
+- term: Unique Improvement Count (UIC)
+  level: metric
+  definition: Number of proof states where only the Judge pipeline succeeds and the Teacher pipeline fails.
+  definition_verbatim: false
+  location: Section 5.1

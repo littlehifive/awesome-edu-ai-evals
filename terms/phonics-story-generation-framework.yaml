@@ -1,0 +1,164 @@
+entry: phonics-story-generation-framework
+sources:
+- https://aclanthology.org/2026.bea-1.61/
+extracted: '2026-12-23'
+terms:
+- term: Phonological Target Alignment
+  level: dimension
+  definition: Adherence of the story to the target grapheme-phoneme correspondences.
+  definition_verbatim: false
+  location: Section 4.4; Appendix B
+- term: Developmental Lexical Appropriateness
+  level: dimension
+  definition: Lexical appropriateness captures the suitability of vocabulary for early readers.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Readability
+  level: dimension
+  definition: Readability measures the linguistic simplicity of the text
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Narrative Quality
+  level: dimension
+  definition: Narrative quality evaluates coherence and cohesion in the generated stories.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Story-Level Phoneme Density
+  level: metric
+  parent: Phonological Target Alignment
+  definition: Proportion of words in the story containing the target phoneme or a phoneme from the target
+    set.
+  definition_verbatim: false
+  location: Section 4.4; Appendix B
+- term: Sentence-Level Phoneme Density
+  level: metric
+  parent: Phonological Target Alignment
+  definition: Measures the average proportion of words containing the target phoneme or a phoneme from
+    the target set (for Prompt Set 2) computed at the sentence level.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Mean Phonics Level Deviation
+  level: metric
+  parent: Phonological Target Alignment
+  definition: Measures the deviation of the average phonics phases associated with each word from the
+    target phonics phase.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Maximum Phonics Level Deviation
+  level: metric
+  parent: Phonological Target Alignment
+  definition: Measures the deviation of the highest phonics phase deviation per word, averaged across
+    the story.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Mean AoA Deviation
+  level: metric
+  parent: Developmental Lexical Appropriateness
+  definition: Measures the deviation of the average word-level Age of Acquisition (AoA) values from the
+    target age range.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Maximum AoA Deviation
+  level: metric
+  parent: Developmental Lexical Appropriateness
+  definition: Measures the deviation of the AoA of the most difficult word in the text from the target
+    age range.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Flesch Reading Ease
+  level: metric
+  parent: Readability
+  definition: Measures how easy the text is to read.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Flesch-Kincaid Grade Level
+  level: metric
+  parent: Readability
+  definition: Estimates the U.S. grade level required to understand the text.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Gunning Fog Index
+  level: metric
+  parent: Readability
+  definition: Measures readability based on sentence length and proportion of complex words.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Automated Readability Index
+  level: metric
+  parent: Readability
+  definition: Estimates readability using character-level and sentence-level features.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+- term: Coherence
+  level: metric
+  parent: Narrative Quality
+  definition: measures global narrative organization, including setup, logical progression, causal relationships,
+    and resolution.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+  scale: 0-1 (mean of four 0-2 criteria)
+- term: Cohesion
+  level: metric
+  parent: Narrative Quality
+  definition: assesses local connectedness across sentences, including referential clarity, lexical consistency,
+    and the absence of contradictions.
+  definition_verbatim: true
+  location: Section 4.4; Appendix B
+  scale: 0-1 (mean of four 0-2 criteria)
+- term: Situation Setup Clarity
+  level: criterion
+  parent: Coherence
+  definition: Does the first sentence clearly introduce who or what the story is about?
+  definition_verbatim: true
+  location: Figure 11 (judge prompt)
+  scale: 0-2
+- term: Logical Event Progression
+  level: criterion
+  parent: Coherence
+  definition: Do the sentences follow a logical order? - Does each sentence build naturally from the previous
+    one?
+  definition_verbatim: true
+  location: Figure 11 (judge prompt)
+  scale: 0-2
+- term: Causal or Motivational Connection
+  level: criterion
+  parent: Coherence
+  definition: Are actions connected by cause, goal, or intention? - Is it clear why events happen?
+  definition_verbatim: true
+  location: Figure 11 (judge prompt)
+  scale: 0-2
+- term: Resolution or Completion
+  level: criterion
+  parent: Coherence
+  definition: Does the final sentence complete or resolve the situation?
+  definition_verbatim: true
+  location: Figure 11 (judge prompt)
+  scale: 0-2
+- term: Referential Clarity
+  level: criterion
+  parent: Cohesion
+  definition: Are pronouns clearly linked to nouns? - Is there ambiguity in who is performing actions?
+  definition_verbatim: true
+  location: Figure 11 (judge prompt)
+  scale: 0-2
+- term: Lexical Consistency
+  level: criterion
+  parent: Cohesion
+  definition: Are key words repeated or semantically related? - Is the topic maintained across all sentences?
+  definition_verbatim: true
+  location: Figure 11 (judge prompt)
+  scale: 0-2
+- term: Use of Connective Devices
+  level: criterion
+  parent: Cohesion
+  definition: Are simple connectors used appropriately? (e.g., and, then, so, but)
+  definition_verbatim: true
+  location: Figure 11 (judge prompt)
+  scale: 0-2
+- term: Absence of Contradiction
+  level: criterion
+  parent: Cohesion
+  definition: Are there inconsistencies or sudden unexplained changes?
+  definition_verbatim: true
+  location: Figure 11 (judge prompt)
+  scale: 0-2

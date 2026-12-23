@@ -1,0 +1,46 @@
+entry: errorradar
+sources:
+- https://arxiv.org/abs/2410.04509
+extracted: '2026-12-23'
+terms:
+- term: Error Step Identification (STEP) accuracy
+  level: metric
+  definition: Share of problems where the first erroneous solution step is correctly identified.
+  definition_verbatim: false
+  location: Performance Metric paragraph, Table 3
+- term: Error Categorization (CATE) accuracy
+  level: metric
+  definition: Share of problems where the error category is correctly assigned.
+  definition_verbatim: false
+  location: Performance Metric paragraph, Table 3
+- term: Visual Perception Errors (VIS)
+  level: category
+  parent: Error Categorization (CATE) accuracy
+  definition: These errors arise when there is a failure to accurately interpret the information contained within images or diagrams presented in the question due to visual issues.
+  definition_verbatim: true
+  location: problem formulation
+- term: Calculation Error (CAL)
+  level: category
+  parent: Error Categorization (CATE) accuracy
+  definition: These errors manifest during the calculation process, which may include arithmetic mistakes such as incorrect addition, subtraction, multiplication, or division, errors in unit conversion, or mistakes in the numerical signs between multiple steps.
+  definition_verbatim: true
+  location: problem formulation
+- term: Reasoning Error (REAS)
+  level: category
+  parent: Error Categorization (CATE) accuracy
+  definition: These errors occur during the problem-solving process when improper reasoning is applied
+  definition_verbatim: true
+  location: problem formulation
+- term: Knowledge Error (KNOW)
+  level: category
+  parent: Error Categorization (CATE) accuracy
+  definition: Error from missing or wrong knowledge; accuracy reported per category.
+  definition_verbatim: false
+  location: problem formulation, Table 3
+- term: Misinterpretation of the Question (MIS)
+  level: category
+  parent: Error Categorization (CATE) accuracy
+  definition: Error from misreading what the question asks; accuracy reported per category.
+  definition_verbatim: false
+  location: problem formulation, Table 3
+notes: Category accuracies are reported separately in Table 3.

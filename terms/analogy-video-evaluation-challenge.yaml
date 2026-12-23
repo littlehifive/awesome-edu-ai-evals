@@ -1,0 +1,52 @@
+entry: analogy-video-evaluation-challenge
+sources:
+- https://github.com/yurinoviello/analogy-eval-baseline-INLG
+extracted: '2026-12-23'
+terms:
+- term: Target Concept Coverage
+  level: criterion
+  definition: how well the analogy covers the topics in the description.
+  definition_verbatim: true
+  location: baselines/baseline_text.py and baseline_video.py rubrics
+  scale: 0-2
+- term: Mapping Strength
+  level: criterion
+  definition: logical soundness and consistency of source<->target correspondence.
+  definition_verbatim: true
+  location: baselines/baseline_text.py and baseline_video.py rubrics
+  scale: 0-2
+- term: Metaphoricity
+  level: criterion
+  definition: conceptual distance between source and target.
+  definition_verbatim: true
+  location: baselines/baseline_text.py and baseline_video.py rubrics
+  scale: 0-2
+- term: Visual Clarity/Design
+  level: criterion
+  definition: how clearly the visual elements represent the scene in the analogy.
+  definition_verbatim: true
+  location: baselines/baseline_text.py and baseline_video.py rubrics
+  scale: 0-3
+- term: Alignment with Textual Analogy
+  level: criterion
+  definition: how completely and accurately the animation covers the analogy text.
+  definition_verbatim: true
+  location: baselines/baseline_text.py and baseline_video.py rubrics
+  scale: 0-3
+- term: Visual Engagement
+  level: criterion
+  definition: how effectively the animation holds attention and fosters interest.
+  definition_verbatim: true
+  location: baselines/baseline_text.py and baseline_video.py rubrics
+  scale: 0-3
+- term: Kendall's tau-b
+  level: metric
+  definition: Rank correlation between evaluator and human scores, per criterion and averaged.
+  definition_verbatim: false
+  location: baselines/utils.py
+- term: Spearman rho
+  level: metric
+  definition: Rank correlation between evaluator and human scores, per criterion and averaged.
+  definition_verbatim: false
+  location: baselines/utils.py
+notes: The criteria are the human-scored items; the correlations score the automatic evaluator under test.

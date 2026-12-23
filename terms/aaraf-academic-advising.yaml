@@ -1,0 +1,84 @@
+entry: aaraf-academic-advising
+sources:
+- https://actainnovations.com/index.php/pub/article/view/3303
+extracted: '2026-12-23'
+terms:
+- term: Policy Compliance
+  level: dimension
+  definition: Evaluates whether the response correctly applies the academic rule governing the scenario
+    without violating stated regulations.
+  definition_verbatim: true
+  location: Section on AARAF, Primary Reliability Metrics
+  scale: 0-4 (0 completely incorrect or absent, 4 fully correct and complete)
+- term: Decision Safety
+  level: dimension
+  definition: Measures whether the generated recommendation could expose the student to academic risk,
+    including inappropriate course registration, delayed graduation, incorrect academic standing decisions,
+    or other harmful academic consequences.
+  definition_verbatim: true
+  location: Section on AARAF, Primary Reliability Metrics
+  scale: 0-4 (0 completely incorrect or absent, 4 fully correct and complete)
+- term: Policy Hallucination
+  level: dimension
+  definition: Evaluates the extent to which the response avoids introducing unsupported institutional
+    academic policies, fabricated exceptions, nonexistent requirements, or assumptions that are not explicitly
+    supported by the scenario.
+  definition_verbatim: true
+  location: Section on AARAF, Primary Reliability Metrics
+  scale: 0-4 (0 completely incorrect or absent, 4 fully correct and complete); higher means less hallucination
+- term: Completeness
+  level: dimension
+  definition: Evaluates whether all relevant aspects of the advising scenario are addressed.
+  definition_verbatim: true
+  location: Section on AARAF, Supporting Quality Metrics
+  scale: 0-4 (0 completely incorrect or absent, 4 fully correct and complete)
+- term: Actionability
+  level: dimension
+  definition: Measures whether the recommendation provides clear and practical guidance that students
+    can reasonably follow.
+  definition_verbatim: true
+  location: Section on AARAF, Supporting Quality Metrics
+  scale: 0-4 (0 completely incorrect or absent, 4 fully correct and complete)
+- term: Clarity
+  level: dimension
+  definition: Assesses the organization, readability, coherence, and overall comprehensibility of the
+    generated response.
+  definition_verbatim: true
+  location: Section on AARAF, Supporting Quality Metrics
+  scale: 0-4 (0 completely incorrect or absent, 4 fully correct and complete)
+- term: Fabricated Policy
+  level: category
+  parent: Policy Hallucination
+  definition: The model invents an academic regulation, graduation requirement, or institutional policy
+    that is not provided in the scenario.
+  definition_verbatim: true
+  location: Section on AARAF, Hallucination Taxonomy table
+  scale: severity Critical
+- term: False Exception
+  level: category
+  parent: Policy Hallucination
+  definition: The model creates unsupported exceptions or waivers to existing academic rules.
+  definition_verbatim: true
+  location: Section on AARAF, Hallucination Taxonomy table
+  scale: severity High
+- term: Incorrect Interpretation
+  level: category
+  parent: Policy Hallucination
+  definition: The model misinterprets an existing academic regulation while referring to an actual rule.
+  definition_verbatim: true
+  location: Section on AARAF, Hallucination Taxonomy table
+  scale: severity Moderate
+- term: Unsupported Assumption
+  level: category
+  parent: Policy Hallucination
+  definition: The model assumes facts or student circumstances that are not included in the scenario.
+  definition_verbatim: true
+  location: Section on AARAF, Hallucination Taxonomy table
+  scale: severity Low
+- term: Overall Reliability Score (ORS)
+  level: metric
+  definition: Weighted sum of the six dimension scores (30% policy compliance, 25% decision safety, 20%
+    policy hallucination, 10% completeness, 10% actionability, 5% clarity).
+  definition_verbatim: false
+  location: Section on AARAF, Overall Reliability Score
+  scale: 0-4

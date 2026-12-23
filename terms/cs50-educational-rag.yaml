@@ -1,0 +1,25 @@
+entry: cs50-educational-rag
+sources:
+- https://huggingface.co/datasets/dev-jonathanb/cs50-educational-rag
+extracted: '2026-12-23'
+terms:
+- term: faithfulness
+  level: metric
+  definition: Ragas metric assessing the factual consistency of the synthetic `reference` answer against its `reference_contexts`.
+  definition_verbatim: true
+  location: Dataset card, qa_evaluation schema
+  scale: Ragas score; human 1-5 Likert
+- term: response relevancy
+  level: metric
+  definition: Ragas metric assessing the relevance of the synthetic `reference` answer to the `user_input`.
+  definition_verbatim: true
+  location: Dataset card, qa_evaluation schema
+  scale: Ragas score; human 1-5 Likert
+- term: question quality
+  level: metric
+  definition: Ragas metric assessing the quality of the synthetic `user_input` based on its context.
+  definition_verbatim: true
+  location: Dataset card, qa_evaluation schema
+  scale: Ragas score; human 1-5 Likert
+notes: These score the synthetic questions and reference answers; the card does not specify the measures used to
+  evaluate the chatbot responses.

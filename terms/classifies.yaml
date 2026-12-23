@@ -1,0 +1,39 @@
+entry: classifies
+sources:
+- https://arxiv.org/abs/2504.03877
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of responses for which the model's correct / partially correct / incorrect label matches
+    the human label.
+  definition_verbatim: false
+  location: Sections 4.2 and 5, Tables
+- term: F1
+  level: metric
+  definition: F1 score of the model's assessment labels against the human labels.
+  definition_verbatim: false
+  location: Sections 4.2 and 5, Tables
+- term: Label Correctness
+  level: criterion
+  definition: In cases where the human and LLM label disagree, which label seems more correct with respect
+    to the rubric? (Human or LLM).
+  definition_verbatim: true
+  location: Section 4.2
+  scale: Human or LLM
+- term: Explainability
+  level: criterion
+  definition: Does the LLM explanation reasonably justify its predicted assessment based on the student's
+    answer and the rubric? (Yes or No).
+  definition_verbatim: true
+  location: Section 4.2
+  scale: binary
+- term: Subjectivity
+  level: criterion
+  definition: Does the LLM explanation favor subjective factors such as clarity or stylistic factors over
+    alignment with the rubric? (Yes or No).
+  definition_verbatim: true
+  location: Section 4.2
+  scale: binary
+notes: The last three are manual annotations of the model's labels and explanations on samples. Section
+  5.4 calls the first one 'Preference'.

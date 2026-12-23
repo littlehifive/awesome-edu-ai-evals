@@ -1,0 +1,65 @@
+entry: nepal-see-math-rag-test-set
+sources:
+- https://github.com/kharel01/ai_mathematics_tutor-rag-
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: N-gram overlap
+  definition_verbatim: true
+  location: README, Evaluation Metrics
+- term: ROUGE-L
+  level: metric
+  definition: Longest common subsequence
+  definition_verbatim: true
+  location: README, Evaluation Metrics
+- term: BERTScore
+  level: metric
+  definition: Semantic similarity
+  definition_verbatim: true
+  location: README, Evaluation Metrics
+- term: Step Correctness
+  level: metric
+  definition: Structured reasoning heuristic
+  definition_verbatim: true
+  location: README, Evaluation Metrics
+  scale: 0-1
+- term: Teacher rubric
+  level: other
+  definition: '0 — Incorrect: wrong approach or fundamental error; 1 — Partially correct: right approach, significant
+    errors in working; 2 — Correct: right approach and answer, but steps could be clearer; 3 — Fully detailed: correct,
+    all steps shown, matches exam requirements'
+  definition_verbatim: true
+  location: experiments/experiment4_human_evaluation.py, AUTO_GRADE_PROMPT
+  scale: 0-3
+- term: Mathematical correctness
+  level: criterion
+  parent: Teacher rubric
+  definition: Listed under the teachers’ rubric scoring.
+  definition_verbatim: false
+  location: README, Evaluation Setup
+- term: Completeness
+  level: criterion
+  parent: Teacher rubric
+  definition: Listed under the teachers’ rubric scoring.
+  definition_verbatim: false
+  location: README, Evaluation Setup
+- term: Clarity
+  level: criterion
+  definition: Student rating of the solution’s clarity.
+  definition_verbatim: false
+  location: README, Evaluation Setup
+  scale: 1-5 Likert
+- term: Curriculum alignment
+  level: criterion
+  definition: Student rating of the solution’s alignment with the curriculum.
+  definition_verbatim: false
+  location: README, Evaluation Setup
+  scale: 1-5 Likert
+- term: Exam usefulness
+  level: criterion
+  definition: Student rating of the solution’s usefulness for the exam.
+  definition_verbatim: false
+  location: README, Evaluation Setup
+  scale: 1-5 Likert
+notes: A GPT-4o auto-grader uses the same 0-3 rubric. Latency is also reported but is not a judgement of the output.

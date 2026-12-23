@@ -1,0 +1,38 @@
+entry: generative-evaluative-agreement
+sources:
+- https://arxiv.org/abs/2605.19529
+extracted: '2026-12-23'
+terms:
+- term: Generative-Evaluative Agreement (GEA)
+  level: other
+  definition: a validity criterion measuring whether an LLM’s scoring function recovers the skill levels
+    its generative function was instructed to produce.
+  definition_verbatim: true
+  location: Abstract and Section 1.1
+- term: Pearson r
+  level: metric
+  parent: Generative-Evaluative Agreement (GEA)
+  definition: Correlation between intended and observed skill levels, for rank-order fidelity.
+  definition_verbatim: false
+  location: Section 2 and Table 1
+  scale: strong above 0.7, moderate above 0.4
+- term: signed bias
+  level: metric
+  parent: Generative-Evaluative Agreement (GEA)
+  definition: Mean of observed minus true skill level, showing systematic over- or under-scoring.
+  definition_verbatim: false
+  location: Section 2 and Table 1
+- term: exact classification accuracy
+  level: metric
+  definition: Share of observations placed in the intended one of eight proficiency levels.
+  definition_verbatim: false
+  location: Section 4
+  scale: percentage
+- term: accuracy within ±1 adjacent level
+  level: metric
+  definition: Share of observations placed in the intended proficiency level or a neighbouring one.
+  definition_verbatim: false
+  location: Section 4
+  scale: percentage
+notes: GEA judges the LLM scorer against the skill levels it was told to simulate; the 24 rubric skills
+  are item-specific and not listed.

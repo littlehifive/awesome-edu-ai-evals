@@ -1,0 +1,85 @@
+entry: asap-aes
+sources:
+- https://www.kaggle.com/c/asap-aes
+- https://github.com/vasu5235/Kaggle-Automated-Essay-Checking-System/tree/HEAD/Essay_Set_Descriptions
+extracted: '2026-12-23'
+terms:
+- term: quadratic weighted kappa
+  level: metric
+  definition: Agreement between model and resolved human scores, averaged over essay sets after a Fisher
+    transformation.
+  definition_verbatim: false
+  location: Kaggle Evaluation page; entry notes
+- term: holistic score
+  level: dimension
+  definition: One overall score per essay on a prompt-specific rubric (sets 1 and 3-6).
+  definition_verbatim: false
+  location: Essay set ReadMe files
+  scale: prompt-specific range
+- term: Writing Applications
+  level: dimension
+  definition: Domain 1 score of set 2, covering ideas and content, organization, style and voice.
+  definition_verbatim: false
+  location: 'Essay Set #2 ReadMeFirst'
+  scale: 1-6
+- term: Language Conventions
+  level: dimension
+  definition: Does the writing sample exhibit a superior command of language skills?
+  definition_verbatim: true
+  location: 'Essay Set #2 ReadMeFirst, score point 4'
+  scale: 1-4
+- term: Ideas
+  level: criterion
+  definition: Tells a story with ideas that are clearly focused on the topic and are thoroughly developed
+    with specific, relevant details.
+  definition_verbatim: true
+  location: 'Essay Set #7 ReadMeFirst, score 3 descriptor'
+  scale: 0-3, doubled (set 7)
+- term: Organization
+  level: criterion
+  definition: Organization and connections between ideas and/or events are clear and logically sequenced.
+  definition_verbatim: true
+  location: 'Essay Set #7 ReadMeFirst, score 3 descriptor'
+  scale: 0-3 (set 7); 1-6 (set 8)
+- term: Style
+  level: criterion
+  definition: Command of language, including effective and compelling word choice and varied sentence
+    structure, clearly supports the writer's purpose and audience.
+  definition_verbatim: true
+  location: 'Essay Set #7 ReadMeFirst, score 3 descriptor'
+  scale: 0-3 (set 7)
+- term: Conventions
+  level: criterion
+  definition: Consistent, appropriate use of conventions of Standard English for grammar, usage, spelling,
+    capitalization, and punctuation for the grade level.
+  definition_verbatim: true
+  location: 'Essay Set #7 ReadMeFirst, score 3 descriptor'
+  scale: 0-3 (set 7); 1-6 (set 8)
+- term: Ideas and Content
+  level: criterion
+  definition: The writing is exceptionally clear, focused, and interesting.
+  definition_verbatim: true
+  location: 'Essay Set #8 ReadMeFirst, score 6 descriptor'
+  scale: 1-6 (set 8)
+- term: Voice
+  level: criterion
+  definition: The writer has chosen a voice appropriate for the topic, purpose, and audience.
+  definition_verbatim: true
+  location: 'Essay Set #8 ReadMeFirst, score 6 descriptor'
+  scale: 1-6 (set 8)
+- term: Word Choice
+  level: criterion
+  definition: Words convey the intended message in an exceptionally interesting, precise, and natural
+    way appropriate to audience and purpose.
+  definition_verbatim: true
+  location: 'Essay Set #8 ReadMeFirst, score 6 descriptor'
+  scale: 1-6 (set 8)
+- term: Sentence Fluency
+  level: criterion
+  definition: The writing has an effective flow and rhythm.
+  definition_verbatim: true
+  location: 'Essay Set #8 ReadMeFirst, score 6 descriptor'
+  scale: 1-6 (set 8)
+notes: Rubric text read from a third-party GitHub mirror of the official ReadMe files (as in the entry).
+  Verbatim definitions are the opening of the top-score descriptor. Set 2 also prints Ideas and Content,
+  Organization, Style and Voice headings within Writing Applications, scored as one domain.

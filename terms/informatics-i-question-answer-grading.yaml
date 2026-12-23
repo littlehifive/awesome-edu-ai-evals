@@ -1,0 +1,64 @@
+entry: informatics-i-question-answer-grading
+sources:
+- https://doi.org/10.1527/tjsai.37-4_b-lc2
+- https://github.com/mmi-kit/TutoringData
+extracted: '2026-12-23'
+terms:
+- term: ドメイン外
+  level: category
+  definition: 情報Iに関する内容が解答に全く含まれていない場合に「ドメイン外」と評価しました。また「わかりません」や「答えられません」などの解答にもドメイン外と評価しました。ドメイン外に対するラベルは「1」とします。
+  definition_verbatim: true
+  location: README, evaluation labels table
+  scale: label 1 of 7
+- term: 無関係
+  level: category
+  definition: 情報Iに関する内容が解答に含まれているが、発問の内容を全く含んでいない場合に「無関係」と評価しました。無関係に対するラベルは「2」とします。
+  definition_verbatim: true
+  location: README, evaluation labels table
+  scale: label 2 of 7
+- term: 不十分
+  level: category
+  definition: 発問に求められる型と解答の型が一致していない場合、「不十分」と評価しました。また発問の内容に沿った解答であるが、模範解答が求める解答の内容を十分に満たしていない場合に「不十分」と評価しました。不十分に対するラベルは「3」とします。
+  definition_verbatim: true
+  location: README, evaluation labels table
+  scale: label 3 of 7
+- term: 矛盾
+  level: category
+  definition: 発問の内容に沿った解答であるが、語句の関係が明らかに間違っている、あるいは発問の内容と矛盾した解答である、列挙した語句が全て正しくない場合に「矛盾」と評価しました。矛盾に対するラベルは「4」とします。
+  definition_verbatim: true
+  location: README, evaluation labels table
+  scale: label 4 of 7
+- term: 欠如
+  level: category
+  definition: 語句の列挙を求める発問 (~ が挙げられますか、~にはどのような種類がありますか) に対して、正しい語句が1つ以上含まれているが、1つあるいは複数が不足している、あるいは一部が正しくない場合に「欠如」と評価しました。なお、列挙されているものが全て正しくない場合は欠如と評価せず、「矛盾」と評価しました。欠如に対するラベルは「5」とします。
+  definition_verbatim: true
+  location: README, evaluation labels table
+  scale: label 5 of 7
+- term: 異なる修飾
+  level: category
+  definition: 模範解答が求める語やそれらの正しい関係を解答例が含んでいるが、それらを修飾している語、句、節が1つ以上正しくない、あるいは1つ以上不足している場合に「異なる修飾」と評価しました。異なる修飾に対するラベルは「6」とします。
+  definition_verbatim: true
+  location: README, evaluation labels table
+  scale: label 6 of 7
+- term: 正解
+  level: category
+  definition: 模範解答と解答例が完全に一致、あるいは言い換えである場合に「正解」と評価しました。模範解答が求める内容より多くの内容が解答例に含まれていたとしても、模範解答の内容を解答例が満たしていれば、正解としました。その際、模範解答が求める内容以上のことに関する正誤は考慮していません。正解に対するラベルは「7」とします。
+  definition_verbatim: true
+  location: README, evaluation labels table
+  scale: label 7 of 7
+- term: Accuracy (Acc)
+  level: metric
+  definition: モデルが正しく分類できたラベルの割合
+  definition_verbatim: true
+  location: Section 7 (evaluation metrics)
+- term: Macro average F1 (m-F1)
+  level: metric
+  definition: 各評価ラベルにおける F1 値の平均
+  definition_verbatim: true
+  location: Section 7 (evaluation metrics)
+- term: Weighted average F1 (F1)
+  level: metric
+  definition: 各評価ラベルにおける F1 値をその評価ラベルのデータ数で重み付けして平均したもの
+  definition_verbatim: true
+  location: Section 7 (evaluation metrics)
+notes: Experiments use 2-way, 4-way and 7-way versions of the labels.

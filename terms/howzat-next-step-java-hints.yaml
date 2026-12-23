@@ -1,0 +1,61 @@
+entry: howzat-next-step-java-hints
+sources:
+- https://arxiv.org/abs/2411.18151
+extracted: '2026-12-23'
+terms:
+- term: best hint
+  level: criterion
+  definition: We want you to determine which is the best hint to give in each circumstance.
+  definition_verbatim: true
+  location: Section 3.4 (instruction to judges)
+  scale: pairwise adaptive comparative judgement, converted to ranks
+- term: word count
+  level: other
+  definition: Number of words in the hint, including words in code.
+  definition_verbatim: false
+  location: Sections 3.5 and 4.7
+  scale: integer
+- term: reading level
+  level: other
+  definition: Flesch-Kincaid Reading Grade Level of the hint.
+  definition_verbatim: false
+  location: Sections 3.5 and 4.7
+  scale: real number
+- term: sentiment
+  level: other
+  definition: VADER compound polarity score of the hint.
+  definition_verbatim: false
+  location: Sections 3.5 and 4.7
+  scale: real number
+- term: Partially incorrect
+  level: criterion
+  definition: Flag indicating whether a hint was partially incorrect.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary
+- term: Telling
+  level: category
+  definition: The hint contains instructions on exactly what to change in the code.
+  definition_verbatim: true
+  location: Table 3
+  scale: yes/no
+- term: Guiding
+  level: category
+  definition: The hint contains explicit feedback about the original code above and beyond just direct accompaniment
+    of what to change.
+  definition_verbatim: true
+  location: Table 3
+  scale: yes/no
+- term: Developing understanding
+  level: category
+  definition: The hint contains a more general explanation of a concept or of the needed change to the code.
+  definition_verbatim: true
+  location: Table 3
+  scale: yes/no
+- term: Opening up a new perspective
+  level: category
+  definition: Feedback-literacy category tagged yes/no on each hint.
+  definition_verbatim: false
+  location: Table 3
+  scale: yes/no
+notes: Judges got no rubric; the other attributes were coded by the researchers to explain the rankings.

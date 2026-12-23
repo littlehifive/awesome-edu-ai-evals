@@ -1,0 +1,63 @@
+entry: ellipse-essay-scoring-robustness
+sources:
+- https://github.com/yousefmrashad/ellipse-essay-scoring-robustness/blob/main/README.md
+extracted: '2026-12-23'
+terms:
+- term: paired change (Δ)
+  level: metric
+  definition: Manipulated minus original score for the same essay, per criterion and manipulation; median must lie within ±0.25 with its bootstrap CI.
+  definition_verbatim: false
+  location: README, Results
+  scale: score points
+- term: MAE
+  level: metric
+  definition: Mean absolute error of the scorer against human scores on original essays.
+  definition_verbatim: false
+  location: README, Agreement with human raters
+- term: QWK
+  level: metric
+  definition: Quadratic weighted kappa between scorer and human scores.
+  definition_verbatim: false
+  location: README, Agreement with human raters
+- term: Quote-validity
+  level: metric
+  definition: Reported as a rate on original essays; the README does not define it.
+  definition_verbatim: false
+  location: README, Agreement with human raters
+- term: cohesion
+  level: criterion
+  definition: ELLIPSE analytic criterion scored by the LLM; the README gives no definition.
+  definition_verbatim: false
+  location: README introduction
+  scale: 1.0-5.0 in 0.5 steps
+- term: syntax
+  level: criterion
+  definition: ELLIPSE analytic criterion scored by the LLM; the README gives no definition.
+  definition_verbatim: false
+  location: README introduction
+  scale: 1.0-5.0 in 0.5 steps
+- term: vocabulary
+  level: criterion
+  definition: ELLIPSE analytic criterion scored by the LLM; the README gives no definition.
+  definition_verbatim: false
+  location: README introduction
+  scale: 1.0-5.0 in 0.5 steps
+- term: phraseology
+  level: criterion
+  definition: ELLIPSE analytic criterion scored by the LLM; the README gives no definition.
+  definition_verbatim: false
+  location: README introduction
+  scale: 1.0-5.0 in 0.5 steps
+- term: grammar
+  level: criterion
+  definition: ELLIPSE analytic criterion scored by the LLM; the README gives no definition.
+  definition_verbatim: false
+  location: README introduction
+  scale: 1.0-5.0 in 0.5 steps
+- term: conventions
+  level: criterion
+  definition: ELLIPSE analytic criterion scored by the LLM; the README gives no definition.
+  definition_verbatim: false
+  location: README introduction
+  scale: 1.0-5.0 in 0.5 steps
+notes: Manipulations (padded, prompt-injected, vocabulary-inflated) are test conditions, not terms.

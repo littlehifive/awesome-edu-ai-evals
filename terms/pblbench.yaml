@@ -1,0 +1,136 @@
+entry: pblbench
+sources:
+- https://arxiv.org/abs/2505.17050
+extracted: '2026-12-23'
+terms:
+- term: Ave
+  level: metric
+  definition: Average of the scores the model gives a project over repeated assessments (highest and lowest
+    removed), compared with human scores.
+  definition_verbatim: false
+  location: Section 3.1, Metrics
+- term: Std
+  level: metric
+  definition: Standard deviation of the model's scores over repeated assessments.
+  definition_verbatim: false
+  location: Section 3.1, Metrics
+- term: Acc
+  level: metric
+  definition: we rank the projects based on human scores and report the accuracy of the model’s rankings
+    (Acc).
+  definition_verbatim: true
+  location: Section 3.1, Metrics
+- term: knowledge
+  level: dimension
+  definition: One of the four primary dimensions of the AHP-weighted rubric; groups the indicators concept
+    understanding, interdisciplinary application, evidence-based reasoning.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 25 points
+- term: Concept understanding
+  level: criterion
+  parent: knowledge
+  definition: Secondary indicator scored under the knowledge dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-15 points
+- term: Interdisciplinary application
+  level: criterion
+  parent: knowledge
+  definition: Secondary indicator scored under the knowledge dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-5 points
+- term: Evidence-based reasoning
+  level: criterion
+  parent: knowledge
+  definition: Secondary indicator scored under the knowledge dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-5 points
+- term: skills
+  level: dimension
+  definition: One of the four primary dimensions of the AHP-weighted rubric; groups the indicators tool
+    and process application, problem-solving ability, self-regulation and planning.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 30 points
+- term: Tool and process application
+  level: criterion
+  parent: skills
+  definition: Secondary indicator scored under the skills dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-10 points
+- term: Problem-solving ability
+  level: criterion
+  parent: skills
+  definition: Secondary indicator scored under the skills dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-10 points
+- term: Self-regulation and planning
+  level: criterion
+  parent: skills
+  definition: Secondary indicator scored under the skills dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-10 points
+- term: expression
+  level: dimension
+  definition: One of the four primary dimensions of the AHP-weighted rubric; groups the indicators clarity
+    of information expression, multimodal expression capability, audience awareness and adaptation.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 20 points
+- term: Clarity of information expression
+  level: criterion
+  parent: expression
+  definition: Secondary indicator scored under the expression dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-8 points
+- term: Multimodal expression capability
+  level: criterion
+  parent: expression
+  definition: Secondary indicator scored under the expression dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-6 points
+- term: Audience awareness and adaptation
+  level: criterion
+  parent: expression
+  definition: Secondary indicator scored under the expression dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-6 points
+- term: innovation and reflection
+  level: dimension
+  definition: One of the four primary dimensions of the AHP-weighted rubric; groups the indicators innovation
+    and practicality, creative development and iteration, self-reflection and growth.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 25 points
+- term: Innovation and practicality
+  level: criterion
+  parent: innovation and reflection
+  definition: Secondary indicator scored under the innovation and reflection dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-15 points
+- term: Creative development and iteration
+  level: criterion
+  parent: innovation and reflection
+  definition: Secondary indicator scored under the innovation and reflection dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-5 points
+- term: Self-reflection and growth
+  level: criterion
+  parent: innovation and reflection
+  definition: Secondary indicator scored under the innovation and reflection dimension with a brief reason.
+  definition_verbatim: false
+  location: Section 2 (Evaluation Criteria); Table 8 prompt
+  scale: 0-5 points
+notes: Point values follow the detailed prompt (Table 8). A second, shorter prompt in the paper gives
+  each dimension 25 points.

@@ -1,0 +1,31 @@
+entry: unlearn-relearn-python-novice-mcqs
+sources:
+- https://arxiv.org/abs/2603.26142
+- https://github.com/GEMLab-HKU/Unlearn_and_Relearn
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Answer accuracy on the multiple-choice questions.
+  definition_verbatim: false
+  location: Section 4, Fig. 4(a)
+- term: F1 score
+  level: metric
+  definition: the F1 score captures both precision and recall
+  definition_verbatim: true
+  location: Section 4, Fig. 4(b)
+- term: Answer correctness
+  level: criterion
+  definition: Is the selected option correct? (1 if correct, 0 if incorrect)
+  definition_verbatim: true
+  location: chat_analysis/prompt/score_response_system.txt
+  scale: binary
+- term: Explanation quality
+  level: criterion
+  definition: Is the explanation accurate, relevant, and demonstrates understanding? (1 if good explanation,
+    0 if no explanation or incorrect explanation)
+  definition_verbatim: true
+  location: chat_analysis/prompt/score_response_system.txt
+  scale: binary
+notes: The judge averages the two binary scores into a total (the paper’s answer correctness score, Fig.
+  5).

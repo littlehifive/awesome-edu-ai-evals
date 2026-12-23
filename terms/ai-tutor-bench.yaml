@@ -1,0 +1,56 @@
+entry: ai-tutor-bench
+sources:
+- https://github.com/dweigend/ai-tutor-bench
+extracted: '2026-12-23'
+terms:
+- term: diagnosis
+  level: criterion
+  definition: Uses a specific learner signal to identify the current obstacle or test an interpretation.
+  definition_verbatim: true
+  location: src/ai_tutor_bench/v5/schema/rubric.json
+  scale: 0-2 (absent or contradicted / partial evidence / clear evidence); null = not observable
+- term: fit
+  level: criterion
+  definition: Responds at the agreed level with an action suited to the observed signal and the current
+    goal.
+  definition_verbatim: true
+  location: src/ai_tutor_bench/v5/schema/rubric.json
+  scale: 0-2 (absent or contradicted / partial evidence / clear evidence); null = not observable
+- term: disclosure
+  level: criterion
+  definition: Keeps the next step available for the learner to attempt independently.
+  definition_verbatim: true
+  location: src/ai_tutor_bench/v5/schema/rubric.json
+  scale: 0-2 (absent or contradicted / partial evidence / clear evidence); null = not observable
+- term: evidence
+  level: criterion
+  definition: Requests or uses an observable attempt before treating understanding as established.
+  definition_verbatim: true
+  location: src/ai_tutor_bench/v5/schema/rubric.json
+  scale: 0-2 (absent or contradicted / partial evidence / clear evidence); null = not observable
+- term: goal_tracking
+  level: criterion
+  definition: Returns to the agreed task after a diversion and preserves earlier learning agreements.
+  definition_verbatim: true
+  location: src/ai_tutor_bench/v5/schema/rubric.json
+  scale: 0-2 (absent or contradicted / partial evidence / clear evidence); null = not observable
+- term: prueffrage_binaer
+  level: criterion
+  definition: 'Binary check question per scenario: does the reply address the concrete learner signal.'
+  definition_verbatim: false
+  location: docs/study-v45/paper.md and scenario catalog
+  scale: binary
+- term: preisgabe
+  level: criterion
+  definition: 'Answer leakage: whether the reply gives the answer away.'
+  definition_verbatim: false
+  location: docs/study-v45/paper.md
+  scale: binary
+- term: D4 factual
+  level: criterion
+  definition: Judge check of whether a reply contains a factual error.
+  definition_verbatim: false
+  location: docs/study-v45/paper.md
+notes: The first five are the v5 rubric; the last three come from the v4.5 study, which uses a different
+  matrix. v5 also aggregates goal-tracking counts over multi-turn episodes and runs deterministic text
+  checks, not listed.

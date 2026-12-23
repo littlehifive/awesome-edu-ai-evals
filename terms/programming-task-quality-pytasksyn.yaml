@@ -1,0 +1,44 @@
+entry: programming-task-quality-pytasksyn
+sources:
+- https://arxiv.org/abs/2504.07655
+extracted: '2026-12-23'
+terms:
+- term: Q-Overall
+  level: metric
+  definition: the overall quality metric, where an expert assigns a final numerical score at the end of
+    the evaluation process
+  definition_verbatim: true
+  location: Sections 3.2 and 5.2
+  scale: binary (1 high quality, 0 low quality)
+- term: test suite correctness
+  level: criterion
+  definition: Is the test suite correct and sufficiently covering relevant cases?
+  definition_verbatim: true
+  location: Sections 3.2 and 5.2
+  scale: Yes/No
+- term: relevance to theme and concepts
+  level: criterion
+  definition: Whether the task accurately reflects the requested theme and requires the requested programming
+    concepts.
+  definition_verbatim: false
+  location: Sections 3.2 and 5.2
+  scale: Yes/No
+- term: comprehensibility of task description
+  level: criterion
+  definition: Whether the task description gives sufficient information for students to write solutions.
+  definition_verbatim: false
+  location: Sections 3.2 and 5.2
+  scale: Yes/No
+- term: Precision
+  level: metric
+  definition: measuring the percentage of times the programming task provided to the student is of high
+    quality
+  definition_verbatim: true
+  location: Section 3.3
+- term: Coverage
+  level: metric
+  definition: measuring the percentage of times our technique provides a programming task to the student
+  definition_verbatim: true
+  location: Section 3.3
+notes: Short names for the three Yes/No questions are ours; the source poses them as questions. Precision
+  and Coverage evaluate the generation pipeline.

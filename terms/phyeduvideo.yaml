@@ -1,0 +1,61 @@
+entry: phyeduvideo
+sources:
+- https://arxiv.org/abs/2601.00943
+extracted: '2026-12-23'
+terms:
+- term: Semantic Alignment (SA)
+  level: dimension
+  definition: This metric measures how well a generated video matches the main idea of the input prompt.
+  definition_verbatim: true
+  location: Section 3.1
+  scale: 0-3 (object score 0-2 plus action score 0-1)
+- term: Physics Commonsense (PC)
+  level: dimension
+  definition: This metric evaluates whether the generated video correctly follows the intended teaching
+    point.
+  definition_verbatim: true
+  location: Section 3.1
+  scale: 0-3
+- term: Key Physical Phenomena Detection
+  level: criterion
+  parent: Physics Commonsense (PC)
+  definition: This sub-metric evaluates whether the video successfully captures the essential physical
+    behavior described in the prompt.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Physics Order Verification
+  level: criterion
+  parent: Physics Commonsense (PC)
+  definition: This stage assesses the temporal coherence of physical events within the video.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Overall Naturalness Evaluation
+  level: criterion
+  parent: Physics Commonsense (PC)
+  definition: This component assesses the naturalness of a video by examining whether objects and their
+    movements appear physically plausible.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Motion Smoothness (MS)
+  level: dimension
+  definition: This refers to the continuity and coherence of object motion and background in the video.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Temporal Flickering (TF)
+  level: dimension
+  definition: This evaluates the stability of visual properties (like object color, size, or shape) across
+    frames.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Spearman’s ρ
+  level: metric
+  definition: Correlation between human and model scores.
+  definition_verbatim: false
+  location: Table 1
+- term: Kendall’s τ
+  level: metric
+  definition: Correlation between human and model scores.
+  definition_verbatim: false
+  location: Table 1
+notes: Human raters score only semantic accuracy and physics commonsense, 0-3 each. Table 1 calls PC "Physical
+  Commonsense" in places and SA "Semantic Adherence".

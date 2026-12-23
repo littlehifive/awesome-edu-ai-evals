@@ -1,0 +1,101 @@
+entry: conversational-ai-education-eval-framework
+sources:
+- https://koreascience.kr/article/JAKO202422243439087.page
+extracted: '2026-12-23'
+terms:
+- term: Long-term Coherence Tracking (LCT)
+  level: metric
+  definition: The LCT measures the semantic similarity between the current dialogue turn and the previous
+    turns.
+  definition_verbatim: true
+  location: Section 4.3.1
+- term: Cumulative Relevance Index (CRI)
+  level: metric
+  definition: CRI quantifies how well the dialogue stays on-topic relative to the original question.
+  definition_verbatim: true
+  location: Section 4.3.2
+- term: Explanation Satisfaction Rating (ESR)
+  level: metric
+  definition: ESR provides an aggregate measure of subjective explanation quality based on user ratings.
+  definition_verbatim: true
+  location: Section 4.3.3
+  scale: weighted sum of ratings
+- term: clarity_rating
+  level: criterion
+  parent: Explanation Satisfaction Rating (ESR)
+  definition: User rating of the clarity of the explanation.
+  definition_verbatim: false
+  location: Section 4.3.3, Formulation 3
+- term: completeness_rating
+  level: criterion
+  parent: Explanation Satisfaction Rating (ESR)
+  definition: User rating of completeness (cost-effectiveness or coverage of concepts).
+  definition_verbatim: false
+  location: Section 4.3.3, Formulation 3
+- term: precision_rating
+  level: criterion
+  parent: Explanation Satisfaction Rating (ESR)
+  definition: User rating of the precision or exactness of the explanation.
+  definition_verbatim: false
+  location: Section 4.3.3, Formulation 3
+- term: Pedagogical Impact Rating (PIR)
+  level: metric
+  definition: The Pedagogical Impact Rating (PIR) quantifies the reported improvements in students' motivation,
+    engagement, and comprehension that arise from using the system.
+  definition_verbatim: true
+  location: Section 4.5
+  scale: weighted sum
+- term: Trust Index (TI)
+  level: metric
+  definition: The Trust Index (TI) is a statistic that evaluates the overall dependability, data privacy
+    guarantees, and transparency of the system.
+  definition_verbatim: true
+  location: Section 4.5
+  scale: weighted sum
+- term: Ethical Alignment Standards (EAS)
+  level: principle
+  definition: Flexible, regularly revised criteria covering privacy, openness, personalization, fairness
+    and accountability.
+  definition_verbatim: false
+  location: Section 4.4
+- term: Concurrency Support
+  level: metric
+  definition: Maximum number of active users.
+  definition_verbatim: false
+  location: Section 5
+- term: Scalability
+  level: metric
+  definition: Average response latency as users increase.
+  definition_verbatim: false
+  location: Section 5
+- term: Projected Adoption Rate
+  level: metric
+  definition: Expected adoption divided by target users.
+  definition_verbatim: false
+  location: Section 5
+- term: Assistance Offload Reduction
+  level: metric
+  definition: Instructor assistance time saved, used to quantify return on investment.
+  definition_verbatim: false
+  location: Section 5
+- term: Workflow Disruption
+  level: metric
+  definition: Share of institutional procedures that must change.
+  definition_verbatim: false
+  location: Section 5
+- term: Update Latency
+  level: metric
+  definition: Time to release a new version; lower is better.
+  definition_verbatim: false
+  location: Section 5
+- term: Compliance Overheads
+  level: metric
+  definition: Resources needed for policy adaptation; lower is better.
+  definition_verbatim: false
+  location: Section 5
+- term: Personalization Latency
+  level: metric
+  definition: Time to update student models.
+  definition_verbatim: false
+  location: Section 5
+notes: Proposal only; not applied to any system. Tables 1-5 of the paper are images and were not read.

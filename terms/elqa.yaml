@@ -1,0 +1,46 @@
+entry: elqa
+sources:
+- https://arxiv.org/abs/2205.00395
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: Automatic overlap metric between generated and human-written answers.
+  definition_verbatim: false
+  location: Section 4.3.1, Table 3
+- term: ROUGE-1
+  level: metric
+  definition: Automatic unigram overlap metric between generated and human-written answers.
+  definition_verbatim: false
+  location: Table 3
+- term: ROUGE-2
+  level: metric
+  definition: Automatic bigram overlap metric between generated and human-written answers.
+  definition_verbatim: false
+  location: Table 3
+- term: ROUGE-L
+  level: metric
+  definition: Automatic longest-common-subsequence overlap metric between generated and human-written
+    answers.
+  definition_verbatim: false
+  location: Table 3
+- term: BERTScore
+  level: metric
+  definition: Automatic embedding-based similarity metric between generated and human-written answers.
+  definition_verbatim: false
+  location: Table 3
+- term: well-formedness
+  level: criterion
+  definition: Does the answer look grammatically/structurally like a good answer (ignoring whether it
+    answers the question)?
+  definition_verbatim: true
+  location: Section 4.3.2
+  scale: 1-5
+- term: correctness/completeness
+  level: criterion
+  definition: Is the information in this answer a valid response to the question (ignoring formatting/stylistic
+    issues)?
+  definition_verbatim: true
+  location: Section 4.3.2
+  scale: 1-5
+notes: Human criteria C1 and C2; C1 aims at fluency and coherence, C2 at correctness and completeness.

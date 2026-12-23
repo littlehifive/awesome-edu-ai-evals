@@ -1,0 +1,110 @@
+entry: sensei-eval
+sources:
+- https://github.com/CodeJonesW/sensei-eval
+extracted: '2026-12-23'
+terms:
+- term: format_compliance
+  level: criterion
+  definition: No unclosed code blocks, bold, or italic markers
+  definition_verbatim: true
+  location: dist/criteria/universal.js
+  scale: deterministic, 0/1
+- term: length_compliance
+  level: criterion
+  definition: Content length within acceptable range for its type
+  definition_verbatim: true
+  location: dist/criteria/universal.js
+  scale: deterministic, 0-1
+- term: has_code_block
+  level: criterion
+  definition: Content includes at least one fenced code block
+  definition_verbatim: true
+  location: dist/criteria/universal.js
+  scale: deterministic, 0/1
+- term: has_structure
+  level: criterion
+  definition: Content has headings and multiple sections
+  definition_verbatim: true
+  location: dist/criteria/universal.js
+  scale: deterministic, 0 / 0.5 / 1
+- term: engagement
+  level: criterion
+  definition: Content has a hook, good pacing, and satisfying closure
+  definition_verbatim: true
+  location: dist/criteria/universal.js
+  scale: LLM judge 1-5
+- term: repetition_avoidance
+  level: criterion
+  definition: Content differs meaningfully from previously delivered content
+  definition_verbatim: true
+  location: dist/criteria/universal.js
+  scale: LLM judge 1-5
+- term: topic_accuracy
+  level: criterion
+  definition: Content accurately covers the stated topic
+  definition_verbatim: true
+  location: dist/criteria/lesson.js
+  scale: LLM judge 1-5
+- term: pedagogical_structure
+  level: criterion
+  definition: Lesson follows intuition → examples → practice → synthesis
+  definition_verbatim: true
+  location: dist/criteria/lesson.js
+  scale: LLM judge 1-5
+- term: code_quality
+  level: criterion
+  definition: Code examples are relevant, correct, and well-explained
+  definition_verbatim: true
+  location: dist/criteria/lesson.js
+  scale: LLM judge 1-5
+- term: progressive_difficulty
+  level: criterion
+  definition: Content builds appropriately on prerequisites
+  definition_verbatim: true
+  location: dist/criteria/lesson.js
+  scale: LLM judge 1-5
+- term: problem_clarity
+  level: criterion
+  definition: Problem statement is unambiguous and complete
+  definition_verbatim: true
+  location: dist/criteria/challenge.js
+  scale: LLM judge 1-5
+- term: difficulty_calibration
+  level: criterion
+  definition: Challenge matches the expected difficulty level
+  definition_verbatim: true
+  location: dist/criteria/challenge.js
+  scale: LLM judge 1-5
+- term: hint_quality
+  level: criterion
+  definition: Hints are progressive and helpful without spoiling the solution
+  definition_verbatim: true
+  location: dist/criteria/challenge.js
+  scale: LLM judge 1-5
+- term: testability
+  level: criterion
+  definition: Solution is verifiable with clear expected outputs
+  definition_verbatim: true
+  location: dist/criteria/challenge.js
+  scale: LLM judge 1-5
+- term: brevity
+  level: criterion
+  definition: Review content is concise and under character budget
+  definition_verbatim: true
+  location: dist/criteria/review.js
+  scale: deterministic, 0-1
+- term: actionability
+  level: criterion
+  definition: Review contains concrete next steps
+  definition_verbatim: true
+  location: dist/criteria/review.js
+  scale: LLM judge 1-5
+- term: honesty
+  level: criterion
+  definition: Review honestly assesses gaps without sugarcoating
+  definition_verbatim: true
+  location: dist/criteria/review.js
+  scale: LLM judge 1-5
+notes: 17 criteria in the built package. The current src/ also has job and insight criteria (accuracy,
+  insight_actionability, depth, relevance, persuasiveness, completeness), which concern job application
+  content and are not listed.

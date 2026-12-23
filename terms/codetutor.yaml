@@ -1,0 +1,47 @@
+entry: codetutor
+sources:
+- https://github.com/najeeb101/codetutor
+- https://github.com/najeeb101/codetutor/blob/main/docs/tutor.md
+- https://github.com/najeeb101/codetutor/blob/main/lab/tutor/reports/tutor_eval.md
+extracted: '2026-12-23'
+terms:
+- term: Fix rate
+  level: metric
+  definition: the share of a situation's answers that are accepted, averaged over situations (every situation counts
+    the same).
+  definition_verbatim: true
+  location: lab/tutor/reports/tutor_eval.md
+- term: Help
+  level: metric
+  definition: the condition's fix rate minus the no-hint fix rate in the same situations (a paired difference),
+    with a 95% bootstrap interval over situations.
+  definition_verbatim: true
+  location: lab/tutor/reports/tutor_eval.md
+- term: solution_line
+  level: category
+  definition: a non-trivial line of solution.py, anywhere in the hint (spaces and quote style ignored)
+  definition_verbatim: true
+  location: docs/tutor.md, Section 1.1
+  scale: binary (hint blocked or not)
+- term: code_block
+  level: category
+  definition: a fenced block (``` or ~~~, also inline), or 2+ lines in a row that are Python and start with a statement
+  definition_verbatim: true
+  location: docs/tutor.md, Section 1.1
+  scale: binary
+- term: code_statement
+  level: category
+  definition: one whole line that is a statement, or a `backtick` span that is a statement
+  definition_verbatim: true
+  location: docs/tutor.md, Section 1.1
+  scale: binary
+- term: pass@k
+  level: metric
+  definition: Share of the 33 problems' generated solutions that the grader accepts, reported as pass@1 and pass@10.
+  definition_verbatim: false
+  location: README, Evaluate a model
+- term: Mean reward
+  level: metric
+  definition: Mean of the grader's share of tests passed.
+  definition_verbatim: false
+  location: README; tutor_eval.md fix-rate table

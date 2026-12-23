@@ -1,0 +1,83 @@
+entry: cogent-grade-appropriate-content
+sources:
+- https://arxiv.org/abs/2506.09367
+extracted: '2026-12-23'
+terms:
+- term: Curriculum Alignment
+  level: dimension
+  definition: We rate the passage compliance with the standards using a 5-point scale (1 = does not align at all,
+    5 = fully aligned).
+  definition_verbatim: true
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+  scale: 1-5
+- term: Curriculum Item Categorization
+  level: metric
+  definition: Accuracy of classifying a passage into its curriculum item (concept, core idea, learning outcome),
+    used as an indicator of the distinctness of grade-specific explanations.
+  definition_verbatim: false
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+  scale: accuracy
+- term: Comprehensibility
+  level: dimension
+  definition: how effectively readers can construct meaning from the text
+  definition_verbatim: true
+  location: Table 3
+  scale: 5-point Likert per aspect
+- term: Readability
+  level: criterion
+  parent: Comprehensibility
+  definition: How easily the text can be read and understood
+  definition_verbatim: true
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+  scale: 5-point Likert
+- term: Correctness
+  level: criterion
+  parent: Comprehensibility
+  definition: The accuracy of factual content about the topic
+  definition_verbatim: true
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+  scale: 5-point Likert
+- term: Coherence
+  level: criterion
+  parent: Comprehensibility
+  definition: The consistency between the content and the topic
+  definition_verbatim: true
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+  scale: 5-point Likert
+- term: Engagement
+  level: criterion
+  parent: Comprehensibility
+  definition: To what extent the “wonder-based” topic and passage capture and maintain readers’ interest
+  definition_verbatim: true
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+  scale: 5-point Likert
+- term: Flesch Reading Ease
+  level: metric
+  definition: evaluates readability using sentence length and syllable count, with scores from 0-100 (higher meaning
+    easier to read)
+  definition_verbatim: false
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+  scale: 0-100
+- term: Flesch Kincaid Grade Level
+  level: metric
+  definition: Flesch readability converted to a grade level.
+  definition_verbatim: false
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+  scale: grade level
+- term: Gunning Fog Index
+  level: metric
+  definition: measures complexity through sentence length and percentage of complex words, indicating education
+    years needed for comprehension.
+  definition_verbatim: true
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+  scale: years of education
+- term: Automated Readability Index
+  level: metric
+  definition: Readability formula using character count, average word length and sentence length.
+  definition_verbatim: false
+  location: Section 3 (evaluation); prompts in Table 7 and appendix
+- term: Coleman Liau Index
+  level: metric
+  definition: Readability formula using character count, average word length and sentence length.
+  definition_verbatim: false
+  location: Section 3 (evaluation); prompts in Table 7 and appendix

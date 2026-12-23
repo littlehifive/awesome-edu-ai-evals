@@ -1,0 +1,24 @@
+entry: intrex
+sources:
+- https://arxiv.org/abs/2509.06652
+extracted: '2026-12-23'
+terms:
+- term: AC2
+  level: metric
+  definition: Gwet's AC2 agreement, with linear weights, between the model's predicted ratings and the human ratings of interestingness.
+  definition_verbatim: false
+  location: Section 3.3, Eq. 1-2; Table 3
+  scale: chance-corrected agreement
+- term: Interestingness
+  level: dimension
+  definition: Annotators' rating of how interesting the message from the other party (turn or sequence) is.
+  definition_verbatim: false
+  location: Section 3 (Turn-level and Sequence-level Annotations)
+  scale: 1-5
+- term: Expected interestingness
+  level: dimension
+  definition: Annotators' rating of how interesting they expect what follows to be, given the other party's turn or sequence.
+  definition_verbatim: false
+  location: Section 3 (Turn-level and Sequence-level Annotations)
+  scale: 1-5
+notes: The 1-5 range is taken from the 5x5 AC2 weight matrix.

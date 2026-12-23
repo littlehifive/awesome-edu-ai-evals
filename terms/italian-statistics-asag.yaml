@@ -1,0 +1,27 @@
+entry: italian-statistics-asag
+sources:
+- https://ceur-ws.org/Vol-2481/paper48.pdf
+extracted: '2026-12-23'
+terms:
+- term: pass/fail
+  level: other
+  definition: 'Decision on each answer against the gold standard: fail if the manually assigned degree is below 0.6, otherwise pass.'
+  definition_verbatim: false
+  location: Section 3
+  scale: binary (from a 0-1 degree)
+- term: F1 score
+  level: metric
+  definition: F1 of the pass/fail classification against the manual labels.
+  definition_verbatim: false
+  location: Section 5 (results)
+- term: Accuracy
+  level: metric
+  definition: Share of answers whose predicted pass/fail label matches the manual label.
+  definition_verbatim: false
+  location: Section 5 (results)
+- term: balanced accuracy
+  level: metric
+  definition: Accuracy averaged over the pass and fail classes.
+  definition_verbatim: false
+  location: Section 5 (results)
+notes: ''

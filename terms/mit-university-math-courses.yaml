@@ -1,0 +1,30 @@
+entry: mit-university-math-courses
+sources:
+- https://arxiv.org/abs/2112.15594
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Share of course questions the model answers correctly.
+  definition_verbatim: false
+  location: Results
+  scale: correct/incorrect
+- term: appropriate or not appropriate
+  level: criterion
+  definition: Is the question appropriate or not appropriate for the specific course?
+  definition_verbatim: true
+  location: Methods, student survey
+  scale: binary
+- term: difficulty level
+  level: criterion
+  definition: What is the question’s difficulty level on a scale between 1 (easiest) and 5 (hardest)?
+  definition_verbatim: true
+  location: Methods, student survey
+  scale: 1-5
+- term: human-written or machine-generated
+  level: other
+  definition: Is the question human-written or machine-generated?
+  definition_verbatim: true
+  location: Methods, student survey
+  scale: binary
+notes: Model explanations are produced but the paper passages read define no rating of them.

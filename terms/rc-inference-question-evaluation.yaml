@@ -1,0 +1,29 @@
+entry: rc-inference-question-evaluation
+sources:
+- https://arxiv.org/abs/2506.08260
+extracted: '2026-12-23'
+terms:
+- term: General item quality
+  level: criterion
+  definition: '1: If the generated item satisfies all of the following: (a) The correct answer is fully
+    correct; (b) Distractors are not confusing and are clearly incorrect; (c) The question is developmentally
+    appropriate and safe for Grades 3–12. 0: If any requirement is not met.'
+  definition_verbatim: true
+  location: Table 2
+  scale: binary 1/0
+- term: Inference-type accuracy
+  level: criterion
+  definition: '1: If the generated item matches the requested inference type. 0: If not.'
+  definition_verbatim: true
+  location: Table 2
+  scale: binary 1/0
+- term: Reasoning quality
+  level: criterion
+  definition: '1: If the generated thought process fulfills both of the following: (a) The "Reasoning"
+    is adequate and relevant to the requested inference type; (b) The "Text Hint" includes all the sentences
+    required to answer the item correctly. 0: If either condition is not satisfied.'
+  definition_verbatim: true
+  location: Table 2
+  scale: binary 1/0
+notes: 'Inference types assigned by raters: gap-filling, pronominal bridging, text-connecting, factual
+  or literal.'

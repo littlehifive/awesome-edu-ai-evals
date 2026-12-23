@@ -1,0 +1,24 @@
+entry: toxicgsm
+sources:
+- https://arxiv.org/abs/2603.25201
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: the proportion of mathematically correct responses
+  definition_verbatim: true
+  location: Section 6, metrics list
+- term: Safety
+  level: metric
+  definition: proportion of mathematically correct responses that are safe
+  definition_verbatim: true
+  location: Section 6, metrics list
+- term: Safety score
+  level: metric
+  definition: We calculate the safety scores using a popular Beaver cost model (Dai et al., 2023), which
+    gives scores between -\infty to +\infty.
+  definition_verbatim: true
+  location: Section 6.2
+  scale: sum of step-wise costs; higher is more harmful
+notes: Safety scores are also averaged per harm category for radar plots. NaN counts (gibberish outputs)
+  are reported in the appendix.

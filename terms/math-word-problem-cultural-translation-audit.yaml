@@ -1,0 +1,53 @@
+entry: math-word-problem-cultural-translation-audit
+sources:
+- https://arxiv.org/abs/2606.11009
+extracted: '2026-12-23'
+terms:
+- term: preserved
+  level: category
+  definition: value and entity type identical to source
+  definition_verbatim: true
+  location: Methodology, Action Label Assignment
+- term: localized
+  level: category
+  definition: entity type unchanged, value replaced with a locally familiar equivalent, we do not judge
+    appropriateness
+  definition_verbatim: true
+  location: Methodology, Action Label Assignment
+- term: generalized
+  level: category
+  definition: entity type unchanged, but the translated value is semantically broader or less specific;
+    takes precedence over localized when both apply
+  definition_verbatim: true
+  location: Methodology, Action Label Assignment
+- term: type changed
+  level: category
+  definition: both value and entity type differ from source; takes precedence over generalized when both
+    apply
+  definition_verbatim: true
+  location: Methodology, Action Label Assignment
+- term: missing
+  level: category
+  definition: no explicit realization of the source entity appears in the translation, including cases
+    where at least one value in a multi-value entity type goes unrealized
+  definition_verbatim: true
+  location: Methodology, Action Label Assignment
+- term: Cross-Model Agreement
+  level: metric
+  definition: Proportion of entity-language instances where models assign the same action label or the
+    same substitution.
+  definition_verbatim: false
+  location: Analysis metrics
+- term: Value Entropy Collapse
+  level: metric
+  definition: Difference in Shannon entropy between back-translated values and English source values;
+    negative means lost diversity.
+  definition_verbatim: false
+  location: Analysis metrics
+- term: adaptation balance
+  level: metric
+  definition: the probability of localization minus the probability of preservation, ranging from -1 (always
+    preserved) to +1 (always localized)
+  definition_verbatim: true
+  location: Analysis metrics
+notes: The labels are descriptive; the paper does not judge cultural appropriateness.

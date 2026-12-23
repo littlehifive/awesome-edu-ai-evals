@@ -1,0 +1,37 @@
+entry: aes-robustness-toolkit
+sources:
+- https://arxiv.org/abs/2007.06796
+extracted: '2026-12-23'
+terms:
+- term: N_pos
+  level: metric
+  definition: Percentage of positively impacted samples
+  definition_verbatim: true
+  location: Table 2 (Adversarial Evaluation Metrics)
+  scale: percentage of samples
+- term: N_neg
+  level: metric
+  definition: Percentage of negatively impacted samples
+  definition_verbatim: true
+  location: Table 2 (Adversarial Evaluation Metrics)
+  scale: percentage of samples
+- term: σ
+  level: metric
+  definition: Standard deviation of the difference
+  definition_verbatim: true
+  location: Table 2 (Adversarial Evaluation Metrics)
+  scale: percentage of score range
+- term: μ_pos
+  level: metric
+  definition: Mean difference in scores for positively impacted samples
+  definition_verbatim: true
+  location: Table 2 (Adversarial Evaluation Metrics)
+  scale: percentage of score range
+- term: μ_neg
+  level: metric
+  definition: Mean difference in scores for negatively impacted samples
+  definition_verbatim: true
+  location: Table 2 (Adversarial Evaluation Metrics)
+  scale: percentage of score range
+notes: Metrics compare a scorer's score on the original and perturbed response, reported per perturbation
+  test (15 tests in ADD, DELETE, MODIFY, GENERATE categories).

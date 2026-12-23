@@ -1,0 +1,34 @@
+entry: sefora
+sources:
+- https://arxiv.org/abs/2607.00274
+extracted: '2026-12-23'
+terms:
+- term: UniMatch
+  level: metric
+  definition: a reference-based framework that compares model and instructor feedback at the level of
+    feedback units rather than as monolithic texts
+  definition_verbatim: true
+  location: Sections 1 and 4
+- term: precision
+  level: metric
+  parent: UniMatch
+  definition: precision captures how much of the model’s feedback aligns with what an instructor wrote
+  definition_verbatim: true
+  location: Section 4.3
+  scale: soft precision, 0-1
+- term: recall
+  level: metric
+  parent: UniMatch
+  definition: recall captures how much of the instructor’s feedback the model recovers
+  definition_verbatim: true
+  location: Section 4.3
+  scale: soft recall, 0-1
+- term: F1
+  level: metric
+  parent: UniMatch
+  definition: Harmonic mean of UniMatch soft precision and recall.
+  definition_verbatim: false
+  location: Section 4.3; Table 4
+  scale: 0-1
+notes: WindowDiff and Pearson correlation are used only to validate the pipeline stages. Threshold-based
+  hard precision, recall and F1 are a variant reported in the appendix.

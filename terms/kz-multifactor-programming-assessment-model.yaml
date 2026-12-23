@@ -1,0 +1,91 @@
+entry: kz-multifactor-programming-assessment-model
+sources:
+- https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1996990/full
+extracted: '2026-12-23'
+terms:
+- term: Functional correctness
+  level: dimension
+  definition: Functional correctness of the code and compliance with the requirements
+  definition_verbatim: true
+  location: Table 3
+  scale: weight 36.26%
+- term: Quality of explanation
+  level: dimension
+  definition: Explanation of the algorithmic logic and conscious justification
+  definition_verbatim: true
+  location: Table 3
+  scale: weight 36.41%; three levels (basic, intermediate, advanced)
+- term: Level of AI use
+  level: dimension
+  definition: Quality and depth of the use of AI tools
+  definition_verbatim: true
+  location: Table 3
+  scale: weight 27.33%; three levels
+- term: Basic
+  level: other
+  parent: Quality of explanation
+  definition: Explains the syntax of the code but not its overall logic
+  definition_verbatim: true
+  location: Table 5
+  scale: 41% of max points
+- term: Intermediate
+  level: other
+  parent: Quality of explanation
+  definition: Explains the logic and the choice of solution, but has difficulty when the conditions of
+    the problem change
+  definition_verbatim: true
+  location: Table 5
+  scale: 49% of max points
+- term: Advanced
+  level: other
+  parent: Quality of explanation
+  definition: The student deeply understands the code, justifies the choices made and is able to modify
+    the solution and compare alternatives.
+  definition_verbatim: false
+  location: Section 3.5.1
+  scale: top level
+- term: Copy-and-use
+  level: other
+  parent: Level of AI use
+  definition: Copying a ready-made answer without analysis; inability to explain the logic of the code;
+    minimal revision
+  definition_verbatim: true
+  location: Table 4
+  scale: 27.03%
+- term: Adaptive integration
+  level: other
+  parent: Level of AI use
+  definition: Decomposing the task, comparing several answers, combining and adapting them manually, correcting
+    errors
+  definition_verbatim: true
+  location: Table 4
+  scale: 34.42%
+- term: Conscious engineering use
+  level: other
+  parent: Level of AI use
+  definition: 'Design and advanced prompt engineering: clarifying requirements, iterative improvement,
+    conscious control of the solution, and reflection'
+  definition_verbatim: true
+  location: Table 4
+  scale: 38.55%
+- term: Pearson
+  level: metric
+  definition: Pearson correlation between LLM and instructor scores.
+  definition_verbatim: false
+  location: Sections 3 and 4
+- term: Spearman
+  level: metric
+  definition: Spearman rank correlation between LLM and instructor scores.
+  definition_verbatim: false
+  location: Sections 3 and 4
+- term: MAE
+  level: metric
+  definition: Mean absolute error of LLM scores against instructor scores.
+  definition_verbatim: false
+  location: Sections 3 and 4
+- term: MD
+  level: metric
+  definition: Mean difference between LLM and instructor scores.
+  definition_verbatim: false
+  location: Sections 3 and 4
+notes: Scores are on a 0-100 scale. The metrics measure agreement of the LLM grader with instructors.

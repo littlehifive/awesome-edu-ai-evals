@@ -1,0 +1,104 @@
+entry: algogen-bench
+sources:
+- https://arxiv.org/abs/2605.12159
+extracted: '2026-12-23'
+terms:
+- term: Rendering success rate
+  level: metric
+  definition: The fraction of tasks that complete tracker execution, trace validation, and rendering without
+    unrecoverable exceptions (playable video).
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: percent
+- term: Algorithm correctness
+  level: metric
+  definition: A code-level LLM evaluator scores each tracker with a rubric; the 0–50 algorithm-logic score
+    is rescaled to 0–100.
+  definition_verbatim: false
+  location: Section on evaluation metrics
+  scale: 0-100
+- term: Algorithm logic correctness
+  level: criterion
+  definition: coverage of key steps and execution order for the given example.
+  definition_verbatim: true
+  location: Appendix, tier-2 rubric
+  scale: 50 points
+- term: VTA-JSON compliance
+  level: criterion
+  definition: required fields, operation names, data types, and extension declarations.
+  definition_verbatim: true
+  location: Appendix, tier-2 rubric
+  scale: 30 points
+- term: Result presentation
+  level: criterion
+  definition: how final outputs and important variables are surfaced in the trace.
+  definition_verbatim: true
+  location: Appendix, tier-2 rubric
+  scale: 10 points
+- term: Code quality
+  level: criterion
+  definition: naming, comments on key steps, and overall structure of the trace-generation code.
+  definition_verbatim: true
+  location: Appendix, tier-2 rubric
+  scale: 10 points
+- term: AES
+  level: metric
+  definition: Aesthetic quality from the automatic scoring model of Code2Video, averaged over sampled
+    frames.
+  definition_verbatim: false
+  location: Section on visual quality
+  scale: 0-100
+- term: Element Layout
+  level: dimension
+  parent: AES
+  definition: 'One of the five AES dimensions: Element Layout.'
+  definition_verbatim: false
+  location: Table 3
+  scale: 0-20
+- term: Attractiveness
+  level: dimension
+  parent: AES
+  definition: 'One of the five AES dimensions: Attractiveness.'
+  definition_verbatim: false
+  location: Table 3
+  scale: 0-20
+- term: Logic Flow
+  level: dimension
+  parent: AES
+  definition: 'One of the five AES dimensions: Logic Flow.'
+  definition_verbatim: false
+  location: Table 3
+  scale: 0-20
+- term: Visual Consistency
+  level: dimension
+  parent: AES
+  definition: 'One of the five AES dimensions: Visual Consistency.'
+  definition_verbatim: false
+  location: Table 3
+  scale: 0-20
+- term: Accuracy & Depth
+  level: dimension
+  parent: AES
+  definition: 'One of the five AES dimensions: Accuracy & Depth.'
+  definition_verbatim: false
+  location: Table 3
+  scale: 0-20
+- term: TEA rubric
+  level: other
+  definition: Multimodal evaluation rubric from TheoremExplainAgent used to assess visual and textual
+    quality.
+  definition_verbatim: false
+  location: Section on evaluation metrics
+  scale: 0-5 per dimension
+- term: Generation time
+  level: metric
+  definition: Average minutes per task.
+  definition_verbatim: false
+  location: Table 3
+- term: Tokens
+  level: metric
+  definition: Average token consumption per task.
+  definition_verbatim: false
+  location: Table 3
+notes: The VTA-JSON compliance, presentation and code-quality criteria apply to the authors' own trace
+  pipeline. The TEA dimension names were not read in the paper text.

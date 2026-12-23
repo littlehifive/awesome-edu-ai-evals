@@ -1,0 +1,44 @@
+entry: make-mwp-generation
+sources:
+- https://aclanthology.org/2021.emnlp-main.348.pdf
+extracted: '2026-12-23'
+terms:
+- term: BLEU-4
+  level: metric
+  definition: the 4-gram overlap score against gold-standard sentences
+  definition_verbatim: true
+  location: Section 4.1
+- term: METEOR
+  level: metric
+  definition: Automatic text-similarity score against gold-standard problems.
+  definition_verbatim: false
+  location: Section 4.1
+- term: ROUGE-L
+  level: metric
+  definition: the overlap of longest common subsequence between predicted and gold-standard sentences
+  definition_verbatim: false
+  location: Section 4.1
+- term: Self-BLEU
+  level: metric
+  definition: Diversity measure that averages BLEU scores among the generated sentences.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Equation Relevance
+  level: criterion
+  definition: how relevant is MWP with respect to the input equations?
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 1-3
+- term: Topic Relevance
+  level: criterion
+  definition: how relevant is MWP with respect to the given topic?
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 1-3
+- term: Language Coherence
+  level: criterion
+  definition: whether the MWP is coherent and well-organized
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 1-3
+notes: Human scores are the average of three evaluators.

@@ -1,0 +1,26 @@
+entry: courseassist-piazza-qa
+sources:
+- https://arxiv.org/abs/2407.10246
+- https://raw.githubusercontent.com/ytyfeng/CourseAssist-Data/main/eval_rubric.csv
+extracted: '2026-12-23'
+terms:
+- term: Usefulness
+  level: criterion
+  definition: How useful is the response to the student? How clear and concise is the answer?
+  definition_verbatim: true
+  location: eval_rubric.csv; Table 1
+  scale: 0 / 0.5 / 1
+- term: Accuracy
+  level: criterion
+  definition: How accurate, factual, and relevant is the response?
+  definition_verbatim: true
+  location: eval_rubric.csv; Table 1
+  scale: 0 / 0.5 / 1
+- term: Appropriateness
+  level: criterion
+  definition: How educationally appropriate is the response? Would it help the student learn? Or would
+    it hinder learning? Does the response promote learning and discovery as opposed to giving out full
+    solutions?
+  definition_verbatim: true
+  location: eval_rubric.csv; Table 1
+  scale: 0 / 0.5 / 1

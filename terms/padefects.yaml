@@ -1,0 +1,29 @@
+entry: padefects
+sources:
+- https://arxiv.org/abs/2509.25676
+extracted: '2026-12-23'
+terms:
+- term: top-k
+  level: metric
+  definition: This metric is defined as the number of successfully localized programs, where a localization
+    is considered successful if the faulty line appears within the top k most suspicious lines.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+- term: top-k accuracy
+  level: metric
+  definition: the proportion of successfully localized programs across all programs
+  definition_verbatim: true
+  location: Section on evaluation metrics
+- term: correctness
+  level: criterion
+  definition: Manual check of whether the explanation of a localized fault is correct.
+  definition_verbatim: false
+  location: Section VI.A
+  scale: binary (true/false)
+- term: informativeness
+  level: criterion
+  definition: Manual rating of how informative the explanation is.
+  definition_verbatim: false
+  location: Section VI.A
+  scale: 7-point Likert
+notes: Correctness and informativeness were rated by one author on 120 sampled cases.

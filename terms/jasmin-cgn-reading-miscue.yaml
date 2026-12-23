@@ -1,0 +1,71 @@
+entry: jasmin-cgn-reading-miscue
+sources:
+- https://arxiv.org/abs/2406.07060
+extracted: '2026-12-23'
+terms:
+- term: Phoneme error rate (PER)
+  level: metric
+  definition: Recognition error rate of the model's transcription at phoneme level against the manual transcription.
+  definition_verbatim: false
+  location: Section 2.2; Table 2
+- term: Word error rate (WER)
+  level: metric
+  definition: Recognition error rate of the model's transcription at word level against the manual transcription.
+  definition_verbatim: false
+  location: Section 2.2; Table 4
+- term: Error Ratio
+  level: metric
+  definition: the number of predicted reading errors by each model divided vs number of ground truth reading errors
+  definition_verbatim: true
+  location: Section 3 (word-level results), Table 4
+- term: Precision
+  level: metric
+  definition: Precision of reading error and reading miscue detection, overall and per category.
+  definition_verbatim: false
+  location: Section 2.3; Section 3
+- term: Recall
+  level: metric
+  definition: Recall of reading error and reading miscue detection, overall and per category.
+  definition_verbatim: false
+  location: Section 2.3; Section 3
+- term: F1 score
+  level: metric
+  definition: F1 of reading error and reading miscue detection, overall and per category.
+  definition_verbatim: false
+  location: Section 2.3; Section 3
+- term: Recognition accuracy
+  level: metric
+  definition: Share of correctly read words, restarts and incorrectly read attempts that the model transcribes correctly.
+  definition_verbatim: false
+  location: Section 2.3; Table 7
+- term: SS
+  level: category
+  parent: Reading miscue type
+  definition: Substitute a word in prompt by another existing dutch word which was semantically identical
+  definition_verbatim: true
+  location: Table 1
+- term: OS
+  level: category
+  parent: Reading miscue type
+  definition: Substitute a word in prompt by another existing dutch word which was orthographically similar
+  definition_verbatim: true
+  location: Table 1
+- term: O
+  level: category
+  parent: Reading miscue type
+  definition: Replace a word in prompt by another existing dutch word which was not orthographically or semantically similar
+  definition_verbatim: true
+  location: Table 1
+- term: I_m
+  level: category
+  parent: Reading miscue type
+  definition: Insertion of extra word not in the prompt
+  definition_verbatim: true
+  location: Table 1
+- term: D
+  level: category
+  parent: Reading miscue type
+  definition: 'Deletion of word: a word in the prompt is not read'
+  definition_verbatim: true
+  location: Table 1
+notes: General reading errors (substitution, insertion, deletion) are also scored per category.

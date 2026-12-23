@@ -1,0 +1,55 @@
+entry: predactbench
+sources:
+- https://arxiv.org/abs/2608.02372
+extracted: '2026-12-23'
+terms:
+- term: F1
+  level: metric
+  definition: F1 measures whether instructors correctly identify at-risk students before and after dialogue
+  definition_verbatim: true
+  location: Sections 1 and 4; Appendix A.9
+- term: precision
+  level: metric
+  definition: P = TP / (TP + FP) against the per-student is_at_risk ground truth, using the rater's final
+    flag set.
+  definition_verbatim: false
+  location: Sections 1 and 4; Appendix A.9
+- term: recall
+  level: metric
+  definition: R = TP / (TP + FN) against the per-student is_at_risk ground truth, using the rater's final
+    flag set.
+  definition_verbatim: false
+  location: Sections 1 and 4; Appendix A.9
+- term: RAIR (Relative AI Improvement Rate)
+  level: metric
+  definition: 'Computed over agent-flagged students: of cases where the initial decision was wrong and
+    the agent was right, the share where the final decision is right.'
+  definition_verbatim: false
+  location: Sections 1 and 4; Appendix A.9
+- term: RSR (Relative Self-Reliance)
+  level: metric
+  definition: Of cases where the initial decision was right and the agent was wrong, the share where the
+    final decision stays right.
+  definition_verbatim: false
+  location: Sections 1 and 4; Appendix A.9
+- term: override rates
+  level: metric
+  definition: 'Buckets over agent-flagged students: correct follow, bad follow, correct override and bad
+    override.'
+  definition_verbatim: false
+  location: Sections 1 and 4; Appendix A.9
+- term: verification quality
+  level: dimension
+  definition: verification quality captures whether the rater actively checked the agent’s call before
+    deciding
+  definition_verbatim: true
+  location: Sections 1 and 4; Appendix (dialogue-quality ratings)
+  scale: 0-2
+- term: question quality
+  level: dimension
+  definition: question quality captures whether the rater’s questions were specific, targeted, and built
+    on prior tool answers
+  definition_verbatim: true
+  location: Sections 1 and 4; Appendix (dialogue-quality ratings)
+  scale: 0-2
+notes: Verification and question quality were hand-scored on a sample of human and LLM instructor dialogues.

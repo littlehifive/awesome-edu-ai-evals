@@ -1,0 +1,53 @@
+entry: eduadapt
+sources:
+- https://arxiv.org/abs/2510.17389
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Share of multiple-choice questions answered correctly.
+  definition_verbatim: false
+  location: Performance Metrics
+- term: Vocabulary Alignment
+  level: criterion
+  definition: Does the model use vocabulary that closely matches the complexity, accessibility, and tone
+    of the gold answer, assuming the gold answer is already grade-appropriate?
+  definition_verbatim: true
+  location: arXiv 2510.17389, Appendix A.4, Listing 10
+  scale: 1-10
+- term: Conceptual Alignment
+  level: criterion
+  definition: Does the model's response reflect a similar level of cognitive and conceptual depth as the
+    gold answer?
+  definition_verbatim: true
+  location: arXiv 2510.17389, Appendix A.4, Listing 10
+  scale: 1-10
+- term: Scientific Language Alignment
+  level: criterion
+  definition: Does the model use scientific or technical terms in a way that aligns with the gold answer
+    in terms of complexity and usage?
+  definition_verbatim: true
+  location: arXiv 2510.17389, Appendix A.4, Listing 10
+  scale: 1-10
+- term: Correctness
+  level: criterion
+  definition: Is the model's answer factually accurate and consistent with the gold answer?
+  definition_verbatim: true
+  location: arXiv 2510.17389, Appendix A.4, Listing 10
+  scale: 1-10
+- term: Clarity
+  level: criterion
+  definition: Is the model's response as clear, coherent, and well-structured as the gold answer?
+  definition_verbatim: true
+  location: arXiv 2510.17389, Appendix A.4, Listing 10
+  scale: 1-10
+- term: Completeness
+  level: criterion
+  definition: Does the model's answer cover the same key ideas, explanations, or observations as the gold
+    answer?
+  definition_verbatim: true
+  location: arXiv 2510.17389, Appendix A.4, Listing 10
+  scale: 1-10
+notes: The text says five criteria but the judge prompt lists six; three judges are averaged. Separate
+  criteria (language-appropriateness, grade-alignment, relevance, clarity, subject-fit) were used to filter
+  and human-review the dataset itself, not to score models.

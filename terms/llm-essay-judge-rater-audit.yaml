@@ -1,0 +1,43 @@
+entry: llm-essay-judge-rater-audit
+sources:
+- https://arxiv.org/abs/2608.29517
+extracted: '2026-12-23'
+terms:
+- term: severity
+  level: metric
+  definition: Judge's mean displacement from the human reference score (many-facet Rasch estimate and
+    raw points).
+  definition_verbatim: false
+  location: Section 4.1, Figure 1
+  scale: ENEM points (0-1000) and logits
+- term: halo
+  level: metric
+  definition: Mean off-diagonal correlation of standardized MFRM residuals across the five competencies.
+  definition_verbatim: false
+  location: Section 3.3 (A3), Section 4.3
+- term: dependability
+  level: metric
+  definition: Generalizability-theory dependability φ(k) of a judge's scores over k replications.
+  definition_verbatim: false
+  location: Section 4.4
+- term: QWK
+  level: metric
+  definition: quadratically weighted kappa vs. the human reference
+  definition_verbatim: true
+  location: Section 4
+- term: Pearson correlation
+  level: metric
+  definition: r = Pearson correlation with the human total.
+  definition_verbatim: false
+  location: Section 4.1
+- term: silent drift
+  level: other
+  definition: a version update shifts severity while QWK stays equivalent
+  definition_verbatim: true
+  location: Section 4.6
+- term: differential judge functioning
+  level: other
+  definition: Change in a judge's severity between corpora or rubric types, in human-SD units.
+  definition_verbatim: false
+  location: Section 4.8
+notes: Also reports held-out RMSE and false-fail/false-pass shares in an exploratory calibration arm.

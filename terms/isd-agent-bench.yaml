@@ -1,0 +1,168 @@
+entry: isd-agent-bench
+sources:
+- https://arxiv.org/abs/2602.10620
+- https://github.com/codingchild2424/isd-agent-benchmark
+extracted: '2026-12-23'
+terms:
+- term: ADDIE Rubric Evaluation
+  level: axis
+  definition: Output quality across 13 items mapped from 33 ADDIE sub-steps; 70% of the final score.
+  definition_verbatim: false
+  location: Section 3.4.1
+- term: Analysis
+  level: dimension
+  parent: ADDIE Rubric Evaluation
+  definition: ADDIE phase with default weight 25% of the rubric score.
+  definition_verbatim: false
+  location: Section 3.4.1
+- term: A1 요구분석
+  level: criterion
+  parent: Analysis
+  definition: 문제 확인·정의, 차이분석, 수행분석을 통해 현재-목표 상태 간 수행 격차(Performance Gap)를 분석하고, 요구 우선순위를 결정하여 교육적 개입의 필요성과 방향을 규명했는지
+    평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: A2 학습자 및 환경분석
+  level: criterion
+  parent: Analysis
+  definition: 학습자의 수준, 선지식, 특성, 동기, 요구를 분석하고, 수업에 영향을 미치는 물리적·조직적·기술적 환경을 분석하여 교육 설계의 출발점을 설정했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: A3 과제 및 목표분석
+  level: criterion
+  parent: Analysis
+  definition: 초기 학습목표 분석, 하위 기능 분석, 출발점 행동 분석, 과제분석 결과 검토·정리를 수행하여 학습 과제를 체계적으로 분석했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: Design
+  level: dimension
+  parent: ADDIE Rubric Evaluation
+  definition: ADDIE phase with default weight 25% of the rubric score.
+  definition_verbatim: false
+  location: Section 3.4.1
+- term: D1 평가 및 목표 정렬 설계
+  level: criterion
+  parent: Design
+  definition: 분석 결과를 바탕으로 ABCD 모델에 따라 학습목표를 정교화하고, 학습 목표 달성 여부를 판단하기 위한 평가 계획을 수립했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: D2 교수전략 및 학습경험 설계
+  level: criterion
+  parent: Design
+  definition: 교수 내용 선정, 교수적/비교수적 전략 수립, 매체 선정, 학습활동 및 시간 구조화를 포함하여 학습 목표 달성을 위한 체계적인 학습경험을 설계했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: D3 프로토타입 구조 설계
+  level: criterion
+  parent: Design
+  definition: 스토리보드 및 화면 흐름을 설계하여 학습 콘텐츠의 구조와 네비게이션을 구체화했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: Development
+  level: dimension
+  parent: ADDIE Rubric Evaluation
+  definition: ADDIE phase with default weight 20% of the rubric score.
+  definition_verbatim: false
+  location: Section 3.4.1
+- term: Dev1 프로토타입 개발
+  level: criterion
+  parent: Development
+  definition: 학습자용 자료, 교수자용 매뉴얼, 운영자용 매뉴얼, 평가 도구·문항을 개발하여 설계를 구현했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: Dev2 개발 결과 검토 및 수정
+  level: criterion
+  parent: Development
+  definition: 전문가 검토를 통해 개발된 자료의 품질을 검증하고 필요한 수정을 수행했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: Implementation
+  level: dimension
+  parent: ADDIE Rubric Evaluation
+  definition: ADDIE phase with default weight 15% of the rubric score.
+  definition_verbatim: false
+  location: Section 3.4.1
+- term: I1 프로그램 실행 준비
+  level: criterion
+  parent: Implementation
+  definition: 교수자·운영자 오리엔테이션과 시스템/환경 점검을 수행하여 프로그램 실행을 준비했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: I2 프로그램 실행
+  level: criterion
+  parent: Implementation
+  definition: 프로토타입 실행 및 운영 모니터링·지원을 통해 프로그램을 효과적으로 운영했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: Evaluation
+  level: dimension
+  parent: ADDIE Rubric Evaluation
+  definition: ADDIE phase with default weight 15% of the rubric score.
+  definition_verbatim: false
+  location: Section 3.4.1
+- term: E1 형성평가
+  level: criterion
+  parent: Evaluation
+  definition: 파일럿/초기 실행 중 자료 수집과 형성평가 결과 기반 1차 프로그램 개선을 수행했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: E2 총괄평가 및 채택 결정
+  level: criterion
+  parent: Evaluation
+  definition: 총괄 평가 문항 개발, 총괄평가 시행 및 프로그램 효과 분석, 프로그램 채택 여부 결정을 체계적으로 수행했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: E3 프로그램 개선 및 환류
+  level: criterion
+  parent: Evaluation
+  definition: 평가 결과를 바탕으로 프로그램을 개선하고 환류 체계를 구축했는지 평가
+  definition_verbatim: true
+  location: evaluator/src/isd_evaluator/rubrics/addie_definitions.py, ADDIE_RUBRIC_DEFINITIONS
+  scale: 1-10 in five levels (Absent to Excellent)
+- term: Trajectory Evaluation
+  level: axis
+  definition: Assesses the agent's tool usage patterns; 30% of the final score.
+  definition_verbatim: false
+  location: Section 3.4.2
+- term: Tool Correctness
+  level: dimension
+  parent: Trajectory Evaluation
+  definition: measures whether appropriate tools were selected for each task.
+  definition_verbatim: true
+  location: Section 3.4.2
+  scale: 25 points
+- term: Argument Accuracy
+  level: dimension
+  parent: Trajectory Evaluation
+  definition: evaluates the correctness of parameters passed to tools.
+  definition_verbatim: true
+  location: Section 3.4.2
+  scale: 25 points
+- term: Redundancy Avoidance
+  level: dimension
+  parent: Trajectory Evaluation
+  definition: penalizes unnecessary or duplicate tool calls.
+  definition_verbatim: true
+  location: Section 3.4.2
+  scale: 25 points
+- term: Result Utilization
+  level: dimension
+  parent: Trajectory Evaluation
+  definition: assesses how effectively tool outputs were incorporated into the final design.
+  definition_verbatim: true
+  location: Section 3.4.2
+  scale: 25 points
+notes: Item names and definitions are in Korean from the repository. A separate analysis (Section 6) labels outputs
+  on 5 Merrill and 4 Design Coherence dimensions, not part of the benchmark score and not listed.

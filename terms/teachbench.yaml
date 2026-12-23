@@ -1,0 +1,24 @@
+entry: teachbench
+sources:
+- https://arxiv.org/abs/2601.21375
+extracted: '2026-12-23'
+terms:
+- term: improvement in accuracy
+  level: metric
+  definition: The improvement in accuracy between the pre-instruction and post-instruction evaluations
+    reflects the change in the student’s capability and is used as the primary metric for assessing the
+    teacher agent’s teaching effectiveness.
+  definition_verbatim: true
+  location: Section 3 (Evaluation)
+  scale: points
+- term: Pass@k
+  level: metric
+  definition: Student accuracy at sampling budget k (Pass@1 is the headline), reported with the gain over
+    the no-teaching baseline.
+  definition_verbatim: false
+  location: Section 5, Table 2
+- term: Acc
+  level: metric
+  definition: Absolute accuracy of the student on the target questions.
+  definition_verbatim: false
+  location: Table 2

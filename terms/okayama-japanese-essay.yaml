@@ -1,0 +1,35 @@
+entry: okayama-japanese-essay
+sources:
+- https://huggingface.co/datasets/cl-okayama/jp-univ-essay
+extracted: '2026-12-23'
+terms:
+- term: comprehensiveness
+  level: criterion
+  definition: Score for Understanding the intended theme behind the essay prompt (1–5)
+  definition_verbatim: true
+  location: Dataset card, Field Descriptions
+  scale: 1-5
+- term: logical_consistency
+  level: criterion
+  definition: Score for logical structure and coherence (1–5)
+  definition_verbatim: true
+  location: Dataset card, Field Descriptions
+  scale: 1-5
+- term: validity
+  level: criterion
+  definition: Score for the relevance and depth of domain knowledge related to the essay theme (1–5)
+  definition_verbatim: true
+  location: Dataset card, Field Descriptions
+  scale: 1-5
+- term: grammar
+  level: criterion
+  definition: Score for grammar and language usage (1–5)
+  definition_verbatim: true
+  location: Dataset card, Field Descriptions
+  scale: 1-5
+- term: agreement with human scores
+  level: metric
+  definition: Agreement between model and rater trait scores.
+  definition_verbatim: false
+  location: Implied by the entry
+notes: The source names no metric; scoring by agreement with the human scores is implied.

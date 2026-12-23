@@ -1,0 +1,36 @@
+entry: history-conditioned-student-simulation
+sources:
+- https://arxiv.org/abs/2605.30051
+extracted: '2026-12-23'
+terms:
+- term: Acts
+  level: metric
+  definition: measures whether the simulated turn expresses the same dialogue act as the ground-truth turn.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: binary per turn
+- term: Correctness (Corr.)
+  level: metric
+  definition: measures whether the simulated and ground-truth turns have the same correctness status with respect
+    to the preceding tutor turn, i.e., whether both are correct or both are incorrect.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: binary per turn
+- term: Errors
+  level: metric
+  definition: is computed for ground-truth turns that are incorrect and measures whether the simulated turn reflects
+    the same underlying mistake or misconception.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: binary per turn
+- term: Cosine Similarity (Cos. Sim.)
+  level: metric
+  definition: measures semantic similarity between their text embeddings
+  definition_verbatim: true
+  location: Section 4.4
+- term: ROUGE-L
+  level: metric
+  definition: measures word-level recall based on the longest common subsequence
+  definition_verbatim: true
+  location: Section 4.4
+notes: Corr. and Errors are judged by GPT-5 mini.

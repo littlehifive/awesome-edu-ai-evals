@@ -1,0 +1,41 @@
+entry: lead-tutoring-dialogues
+sources:
+- https://ojs.aaai.org/index.php/AAAI/article/view/36984
+extracted: '2026-12-23'
+terms:
+- term: coherence
+  level: dimension
+  definition: Coherence measures the alignment of the guidance with the given context
+  definition_verbatim: true
+  location: Experiments, Evaluation Metrics
+  scale: 0-1
+- term: insight
+  level: dimension
+  definition: insight evaluates whether the generated guidance effectively addresses the student’s issues
+    and provides meaningful instructions.
+  definition_verbatim: true
+  location: Experiments, Evaluation Metrics
+  scale: 0-1
+- term: BLEU
+  level: metric
+  definition: Automatic metric for the quality of the generated dialogue against LEAD.
+  definition_verbatim: false
+  location: Experiments, Evaluation Metrics
+- term: ROUGE
+  level: metric
+  definition: Automatic metric for the quality of the generated dialogue against LEAD.
+  definition_verbatim: false
+  location: Experiments, Evaluation Metrics
+- term: average number of dialogue turns
+  level: metric
+  definition: We use the average number of dialogue turns as the evaluation metric. A correct answer given
+    earlier indicates better guidance ability of the model, so fewer turns represent better performance.
+  definition_verbatim: true
+  location: Comparison on Teaching Effectiveness
+- term: precision of scaffold planning
+  level: metric
+  definition: Share of planned scaffold types that are correct, reported when comparing planner settings.
+  definition_verbatim: false
+  location: Table 5
+notes: Scaffold types (Inspire, Introduce and others) are labels of tutor turns, not scoring criteria.
+  Teaching effectiveness uses a simulated student.

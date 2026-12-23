@@ -1,0 +1,57 @@
+entry: littlemu-vta
+sources:
+- https://arxiv.org/abs/2308.05935
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-1
+  level: metric
+  definition: F1 ROUGE-1 overlap between the generated answer and the reference answer.
+  definition_verbatim: false
+  location: Section 4 (Evaluation Metrics); Table 4
+- term: ROUGE-2
+  level: metric
+  definition: F1 ROUGE-2 overlap between the generated answer and the reference answer.
+  definition_verbatim: false
+  location: Section 4 (Evaluation Metrics); Table 4
+- term: ROUGE-L
+  level: metric
+  definition: F1 ROUGE-L overlap between the generated answer and the reference answer.
+  definition_verbatim: false
+  location: Section 4 (Evaluation Metrics); Table 4
+- term: Coherence
+  level: dimension
+  definition: to measure response's consistency and relevance with context
+  definition_verbatim: true
+  location: Section 4 (Evaluation Metrics)
+  scale: 0-2
+- term: Informativeness
+  level: dimension
+  definition: to measure whether the response is informative
+  definition_verbatim: true
+  location: Section 4 (Evaluation Metrics)
+  scale: 0-2
+- term: Hallucination
+  level: dimension
+  definition: a fine-grained metric for informativeness evaluation, checking the correctness of the fact
+  definition_verbatim: true
+  location: Section 4 (Evaluation Metrics)
+  scale: 0-2, higher is better
+- term: Humanness
+  level: dimension
+  definition: evaluates how much the chatbot seems like a human being
+  definition_verbatim: true
+  location: Section 4 (Evaluation Metrics)
+  scale: 0-2
+- term: Helpfulness
+  level: dimension
+  definition: to evaluate whether the response answers students' query
+  definition_verbatim: true
+  location: Section 4 (Evaluation Metrics)
+  scale: 0-2
+- term: Instructiveness
+  level: dimension
+  definition: to evaluate whether the response ... provide instructive information
+  definition_verbatim: true
+  location: Section 4 (Evaluation Metrics)
+  scale: 0-2
+notes: Helpfulness and Instructiveness are defined in one shared sentence in the source.

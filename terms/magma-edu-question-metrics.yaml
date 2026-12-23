@@ -1,0 +1,55 @@
+entry: magma-edu-question-metrics
+sources:
+- https://arxiv.org/abs/2511.18714
+extracted: '2026-12-23'
+terms:
+- term: User Orientation (UO)
+  level: dimension
+  definition: Evaluates whether the generated question satisfies the instructional requirements specified
+    in the system input.
+  definition_verbatim: false
+  location: Section 5; Appendix B
+  scale: percentage
+- term: Language Readability (LR)
+  level: dimension
+  definition: Ensures grammatical fluency and the absence of corrupted characters or non-standard symbols
+    in the generated content.
+  definition_verbatim: true
+  location: Section 5; Appendix B
+  scale: percentage
+- term: Question Feasibility (QF)
+  level: dimension
+  definition: Assesses the rationality and pedagogical appropriateness of the question stem and its associated
+    image information.
+  definition_verbatim: true
+  location: Section 5; Appendix B
+  scale: percentage
+- term: Accurate Analysis (AA)
+  level: dimension
+  definition: Examines the logical soundness and coherence of the reasoning presented in the generated
+    explanation or solution.
+  definition_verbatim: true
+  location: Section 5; Appendix B
+  scale: percentage
+- term: Correct Answer (CA)
+  level: dimension
+  definition: Verifies the numerical or symbolic correctness of the final answer derived for the question.
+  definition_verbatim: true
+  location: Section 5; Appendix B
+  scale: percentage
+- term: Image Description Quality (IDQ)
+  level: dimension
+  definition: Evaluates whether the image description accurately captures the intended textual requirements
+    and visual context.
+  definition_verbatim: true
+  location: Section 5; Appendix B
+  scale: percentage
+- term: Image-Text Consistency (ITC)
+  level: dimension
+  definition: 'A question is considered valid if it successfully passes all three verification stages:
+    code quality, code-text alignment, and multimodal reasoning.'
+  definition_verbatim: true
+  location: Section 5; Appendix B
+  scale: percentage
+notes: The UO definition drops the input symbol, so it is marked not verbatim. EQGBench's five criteria,
+  reprinted in Appendix B, are not repeated here.

@@ -1,0 +1,88 @@
+entry: cc-eval
+sources:
+- https://github.com/yudongxing999/cc-eval
+extracted: '2026-12-23'
+terms:
+- term: exact_match
+  level: metric
+  definition: The cleaned or normalized answer matches the gold answer.
+  definition_verbatim: false
+  location: runner/run_eval.py
+  scale: 0 or 1
+- term: numeric_proximity
+  level: metric
+  definition: Predicted essay score is compared with the human score, full credit within 10 points and
+    half within 20.
+  definition_verbatim: false
+  location: runner/run_eval.py
+  scale: 0 / 0.5 / 1
+- term: set_overlap
+  level: metric
+  definition: Half credit for naming the learner error type and half for giving the correction.
+  definition_verbatim: false
+  location: runner/run_eval.py
+  scale: 0 / 0.5 / 1
+- term: deterministic_rule
+  level: metric
+  definition: Generated text is checked for vocabulary within the target level and, where set, for the
+    required words.
+  definition_verbatim: false
+  location: runner/run_eval.py
+  scale: 0 / 0.5 / 1
+- term: 语法点使用正确
+  level: criterion
+  definition: The required grammar point is used correctly.
+  definition_verbatim: false
+  location: items/v1.0/items.jsonl, llm_rubric items
+  scale: 0-5 points
+- term: 等级适配
+  level: criterion
+  definition: Vocabulary and sentence complexity fit the target level.
+  definition_verbatim: false
+  location: items/v1.0/items.jsonl, llm_rubric items
+  scale: 0-3 points
+- term: 自然度
+  level: criterion
+  definition: The sentence is natural and its context clear.
+  definition_verbatim: false
+  location: items/v1.0/items.jsonl, llm_rubric items
+  scale: 0-2 points
+- term: 内容与文化框架
+  level: criterion
+  definition: Content agrees with the syllabus and teaching aims of the culture framework, with no factual
+    errors.
+  definition_verbatim: false
+  location: items/v1.0/items.jsonl, llm_rubric items
+  scale: 0-4 points
+- term: 学段适配
+  level: criterion
+  definition: Depth and expression suit primary school level.
+  definition_verbatim: false
+  location: items/v1.0/items.jsonl, llm_rubric items
+  scale: 0-3 points
+- term: 跨文化意识
+  level: criterion
+  definition: Chinese and foreign differences are compared appropriately, avoiding stereotypes.
+  definition_verbatim: false
+  location: items/v1.0/items.jsonl, llm_rubric items
+  scale: 0-3 points
+- term: 与等级描述一致
+  level: criterion
+  definition: Task difficulty matches the requirement of the standard.
+  definition_verbatim: false
+  location: items/v1.0/items.jsonl, llm_rubric items
+  scale: 0-4 points
+- term: 职业场景真实性
+  level: criterion
+  definition: The scenario is close to a real workplace.
+  definition_verbatim: false
+  location: items/v1.0/items.jsonl, llm_rubric items
+  scale: 0-3 points
+- term: 可操作性
+  level: criterion
+  definition: The task can be used directly in class.
+  definition_verbatim: false
+  location: items/v1.0/items.jsonl, llm_rubric items
+  scale: 0-3 points
+notes: The six task families (KNO, ERR, SCO, GEN, CUL, PED) are reported as percentage scores. Rubric
+  descriptions are paraphrased in English from the item file; some name item-specific grammar points.

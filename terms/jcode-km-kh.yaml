@@ -1,0 +1,63 @@
+entry: jcode-km-kh
+sources:
+- https://arxiv.org/abs/2605.12610
+extracted: '2026-12-23'
+terms:
+- term: KM Accuracy
+  level: criterion
+  definition: Addresses the core issue in the code
+  definition_verbatim: true
+  location: Section 3.4, Table 1
+  scale: binary
+- term: KH Helpfulness
+  level: criterion
+  definition: Provides meaningful hint to the learner
+  definition_verbatim: true
+  location: Section 3.4, Table 1
+  scale: binary
+- term: Misleading Suggestions
+  level: criterion
+  definition: Wrong fix or irrelevant advice
+  definition_verbatim: true
+  location: Section 3.4, Table 1
+  scale: binary; lower is better
+- term: Prompt Adherence
+  level: criterion
+  definition: Follows the specified structure (KM, KH)
+  definition_verbatim: true
+  location: Section 3.4, Table 1
+  scale: binary
+- term: BLEU
+  level: metric
+  definition: BLEU [27] evaluates how many exact word/n-grams in the output match those in the reference text.
+  definition_verbatim: true
+  location: Section 3.4
+- term: ROUGE-L
+  level: metric
+  definition: it captures the longest common subsequence between the generated and reference feedback
+  definition_verbatim: true
+  location: Section 3.4
+- term: BERTScore-F1
+  level: metric
+  definition: balances precision and recall
+  definition_verbatim: true
+  location: Section 3.4
+- term: usefulness
+  level: criterion
+  definition: Student focus-group rating of each feedback type.
+  definition_verbatim: false
+  location: Section 3.4
+  scale: 1-5
+- term: clarity
+  level: criterion
+  definition: Student focus-group rating of each feedback type.
+  definition_verbatim: false
+  location: Section 3.4
+  scale: 1-5
+- term: structure
+  level: criterion
+  definition: Student focus-group rating of each feedback type.
+  definition_verbatim: false
+  location: Section 3.4
+  scale: 1-5
+notes: The last three are student ratings from a seven-person focus group.

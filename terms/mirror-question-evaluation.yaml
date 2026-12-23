@@ -1,0 +1,38 @@
+entry: mirror-question-evaluation
+sources:
+- https://arxiv.org/abs/2410.12893
+extracted: '2026-12-23'
+terms:
+- term: Grammaticality
+  level: criterion
+  definition: Measures the grammatical correctness of the generated question, regardless of the context
+  definition_verbatim: true
+  location: Section 3 prompt
+  scale: 1-5
+- term: Appropriateness
+  level: criterion
+  definition: Examines the semantic correctness of the question irrespective of the context
+  definition_verbatim: true
+  location: Section 3 prompt
+  scale: 1-5
+- term: Relevance
+  level: criterion
+  definition: Measures the degree to which the generated question is pertinent and aligned with the given
+    context.
+  definition_verbatim: true
+  location: Section 3 prompt
+  scale: 1-5
+- term: Complexity
+  level: criterion
+  definition: Estimates the level of reasoning or cognitive effort required to answer the generated question.
+  definition_verbatim: true
+  location: Section 3 prompt
+  scale: 1-5
+- term: Novelty
+  level: criterion
+  definition: Measures the originality and distinctiveness of the generated question in comparison to
+    the gold standard question for the given context.
+  definition_verbatim: true
+  location: Section 3 prompt
+  scale: 1-5
+notes: Agreement of LLM scores with educators is measured by Pearson correlation and exact score match.

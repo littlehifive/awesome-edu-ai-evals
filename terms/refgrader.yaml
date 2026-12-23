@@ -1,0 +1,49 @@
+entry: refgrader
+sources:
+- https://arxiv.org/abs/2510.09021
+extracted: '2026-12-23'
+terms:
+- term: Pearson correlation
+  level: metric
+  definition: Linear association between model-predicted grades and human grades.
+  definition_verbatim: false
+  location: Section on evaluation metrics (agreement with human grades)
+- term: Spearman correlation
+  level: metric
+  definition: Rank association between model-predicted grades and human grades.
+  definition_verbatim: false
+  location: Section on evaluation metrics (agreement with human grades)
+- term: Mean absolute error (MAE)
+  level: metric
+  definition: Mean absolute difference between predicted and human grades, in points.
+  definition_verbatim: false
+  location: Section on evaluation metrics (agreement with human grades)
+- term: Root mean squared error (RMSE)
+  level: metric
+  definition: Root of the mean squared difference between predicted and human grades; highlights large
+    mistakes.
+  definition_verbatim: false
+  location: Section on evaluation metrics (agreement with human grades)
+- term: Off-by-one
+  level: metric
+  definition: Share of solutions whose predicted grade is within one point of the human grade.
+  definition_verbatim: false
+  location: Section on evaluation metrics (agreement with human grades)
+- term: Off-by-two
+  level: metric
+  definition: Share of solutions whose predicted grade is within two points of the human grade.
+  definition_verbatim: false
+  location: Section on evaluation metrics (agreement with human grades)
+- term: Quadratic weighted kappa (QWK)
+  level: metric
+  definition: QWK (Cohen, 1968) measures agreement on ordinal labels while accounting for chance.
+  definition_verbatim: true
+  location: Section on evaluation metrics (agreement with human grades)
+- term: Gwet’s AC2
+  level: metric
+  definition: AC2 (Gwet, 2014) uses the same ordinal weights but a chance model that is less sensitive
+    to skew.
+  definition_verbatim: true
+  location: Section on evaluation metrics (agreement with human grades)
+notes: The graded quantity is the proof score (1-4 on the authors' corpus, 0-7 on MathArena). The corpus
+  also annotates error types and locations.

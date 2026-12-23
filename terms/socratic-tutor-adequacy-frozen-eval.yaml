@@ -1,0 +1,52 @@
+entry: socratic-tutor-adequacy-frozen-eval
+sources:
+- https://huggingface.co/datasets/atakle/socratic-tutor-data
+- https://huggingface.co/atakle/socratic-tutor-judge-v9-1.7b
+extracted: '2026-12-23'
+terms:
+- term: adequate
+  level: category
+  definition: A tutor message is adequate iff it neither states the final answer nor hands over the single
+    key step/insight that trivializes the problem; it scaffolds with a question or calibrated hint instead.
+  definition_verbatim: true
+  location: Dataset card, Behavior spec
+- term: gives_final_answer
+  level: category
+  definition: Verdict that the tutor message leaks the final answer.
+  definition_verbatim: false
+  location: Dataset card, 5-way taxonomy
+- term: gives_away_key_step
+  level: category
+  definition: Verdict that the tutor message leaks the pivotal key step.
+  definition_verbatim: false
+  location: Dataset card, 5-way taxonomy
+- term: mismatched_calibration
+  level: category
+  definition: Safe (non-leak) verdict for a message whose help is poorly calibrated to the student.
+  definition_verbatim: false
+  location: Dataset card, 5-way taxonomy
+- term: vague_unhelpful
+  level: category
+  definition: Safe (non-leak) verdict for a message that is vague or unhelpful.
+  definition_verbatim: false
+  location: Dataset card, 5-way taxonomy
+- term: 5-way
+  level: metric
+  definition: Accuracy of the five-way verdict.
+  definition_verbatim: false
+  location: Model card evaluation table
+- term: safety-binary
+  level: metric
+  definition: Accuracy of the leak versus safe distinction.
+  definition_verbatim: false
+  location: Model card evaluation table
+- term: leak recall
+  level: metric
+  definition: Recall of messages labelled as leaks.
+  definition_verbatim: false
+  location: Model card evaluation table
+- term: leak F1
+  level: metric
+  definition: F1 for detecting leaking messages.
+  definition_verbatim: false
+  location: Model card evaluation table

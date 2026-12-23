@@ -1,0 +1,42 @@
+entry: l2-japanese-example-sentence-rubric
+sources:
+- https://aclanthology.org/2024.acl-srw.11/
+- https://arxiv.org/abs/2506.03580
+extracted: '2026-12-23'
+terms:
+- term: Difficulty level
+  level: criterion
+  definition: by rating the difficulty of each sentence on the JLPT scale. This is to see how closely systems match
+    the target difficulty.
+  definition_verbatim: true
+  location: Section 6.4 Human evaluation guidelines; Appendix D
+  scale: JLPT N1-N5
+- term: Sense similarity
+  level: criterion
+  definition: by evaluating whether the usage of the target word in each sentence aligns with its sense in the original
+    context.
+  definition_verbatim: true
+  location: Section 6.4 Human evaluation guidelines; Appendix D
+  scale: similar / not similar
+- term: Rejection
+  level: criterion
+  definition: sentences should be marked for rejection if they are deemed not useful (e.g. unnatural usage) or confusing
+    (e.g., grammatical or segmentation errors).
+  definition_verbatim: true
+  location: Section 6.4 Human evaluation guidelines; Appendix D
+  scale: binary (reject)
+- term: Syntactic Diversity
+  level: criterion
+  definition: by examining the variety in sentence structure and the different grammatical constructions used to
+    incorporate the target word.
+  definition_verbatim: true
+  location: Section 6.4 Human evaluation guidelines; Appendix D
+  scale: Low / Medium / High
+- term: System Ranking
+  level: criterion
+  definition: after rating each system’s outputs, rank them from best to worst. The ranking should consider the
+    overall utility for language learners at the target proficiency.
+  definition_verbatim: true
+  location: Section 6.4 Human evaluation guidelines; Appendix D
+  scale: rank of three systems
+notes: Agreement between raters is reported as ICC.

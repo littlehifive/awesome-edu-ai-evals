@@ -1,0 +1,72 @@
+entry: storyfeedback
+sources:
+- https://aclanthology.org/2025.acl-long.1254/
+extracted: '2026-12-23'
+terms:
+- term: Sanity-check
+  level: dimension
+  definition: Is the model-generated output phrased as feedback about the story?
+  definition_verbatim: true
+  location: Section 6.1, Annotation Task
+  scale: Yes / No / Contains both, mapped to 0-1
+- term: Feedback-type
+  level: dimension
+  definition: Whether the feedback is positive or provides suggestions.
+  definition_verbatim: false
+  location: Section 6.1, Annotation Task
+  scale: Positive comments / Suggestions / Contains both, mapped to 0-1
+- term: Perfect-agree
+  level: dimension
+  definition: If the feedback says that the story is perfect as-is, do you agree?
+  definition_verbatim: true
+  location: Section 6.1, Annotation Task
+  scale: Yes / No
+- term: Correctness
+  level: dimension
+  definition: If the feedback makes a suggestion, would following the suggestion improve the story?
+  definition_verbatim: true
+  location: Section 6.1, Annotation Task
+  scale: Yes / Some of the suggestions / No
+- term: Error-detection
+  level: dimension
+  definition: Would following the suggestion fix the biggest issue with the story?
+  definition_verbatim: true
+  location: Section 6.1, Annotation Task
+  scale: Yes / No / no issues seen
+- term: Specificity
+  level: dimension
+  definition: Is the suggestion specific to this story?
+  definition_verbatim: true
+  location: Section 6.1, Annotation Task
+  scale: Yes / No
+- term: Relevance
+  level: dimension
+  definition: Whether, for a corrupted story, the suggestions are relevant to the induced corruption.
+  definition_verbatim: false
+  location: Section 6.1, Annotation Task
+- term: PAI prec
+  level: metric
+  definition: Share of "perfect as-is" outputs that were given for original (uncorrupted) stories.
+  definition_verbatim: false
+  location: Section 5, Eq. 1
+  scale: 0-1
+- term: '% PAI'
+  level: metric
+  definition: Percentage of feedback containing the phrase "is perfect as-is".
+  definition_verbatim: false
+  location: Section 5
+  scale: percentage
+- term: 3-gramR
+  level: metric
+  definition: Trigram repetition between one piece of feedback and all other feedback in the subset, used
+    to detect low diversity.
+  definition_verbatim: false
+  location: Section 5
+  scale: 0-1
+- term: 3-gramR (w/o PAI)
+  level: metric
+  definition: Trigram repetition excluding the perfect-as-is outputs.
+  definition_verbatim: false
+  location: Section 5
+  scale: 0-1
+notes: Table 1 also reports output length in characters, a descriptive statistic.

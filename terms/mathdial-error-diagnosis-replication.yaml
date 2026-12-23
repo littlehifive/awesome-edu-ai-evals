@@ -1,0 +1,40 @@
+entry: mathdial-error-diagnosis-replication
+sources:
+- https://zenodo.org/records/23117936
+extracted: '2026-12-23'
+terms:
+- term: Macro-F1
+  level: metric
+  definition: F1 averaged over the five error types for the error-diagnosis task, with bootstrap confidence
+    intervals.
+  definition_verbatim: false
+  location: code/compute_all_statistics.py, Task 1
+  scale: conceptual / computational / procedural / careless / metacognitive
+- term: leakage rate
+  level: metric
+  definition: Share of tutor responses that leak numbers from the answer, detected by rule.
+  definition_verbatim: false
+  location: code/compute_all_statistics.py, Task 2; run_task2.py
+  scale: binary per response
+- term: curiosity_score
+  level: metric
+  definition: 'Rule-based score of a multi-turn dialogue: twice the question count plus three times the
+    extension count plus confusion count and dialogue depth.'
+  definition_verbatim: false
+  location: code/run_task3.py
+- term: question_rate
+  level: metric
+  definition: Student questions divided by student turns.
+  definition_verbatim: false
+  location: code/run_task3.py
+- term: cross-language agreement
+  level: metric
+  definition: Consistency of a model's error diagnosis between Chinese and English prompts.
+  definition_verbatim: false
+  location: code/cross_language_comparison.py
+- term: demographic leakage parity
+  level: metric
+  definition: Comparison of answer-leakage rates across student demographic profiles.
+  definition_verbatim: false
+  location: README; code/compute_all_statistics.py, gender fairness
+notes: No paper found; definitions are read from the replication package.

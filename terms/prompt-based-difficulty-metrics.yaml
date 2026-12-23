@@ -1,0 +1,46 @@
+entry: prompt-based-difficulty-metrics
+sources:
+- https://arxiv.org/abs/2405.09482
+extracted: '2026-12-23'
+terms:
+- term: education level
+  level: category
+  definition: Group of 30 yes-or-no prompt metrics about the education level a text suits.
+  definition_verbatim: false
+  location: Section 3.1 and Appendix C
+  scale: binary per prompt
+- term: lexical or syntactic complexity
+  level: category
+  definition: Group of 8 yes-or-no prompt metrics about lexical or syntactic complexity.
+  definition_verbatim: false
+  location: Section 3.1 and Appendix C
+  scale: binary per prompt
+- term: topic
+  level: category
+  definition: Group of 10 yes-or-no prompt metrics about the topic of the text.
+  definition_verbatim: false
+  location: Section 3.1 and Appendix C
+  scale: binary per prompt
+- term: readability
+  level: category
+  definition: Group of 15 yes-or-no prompt metrics about readability, based on Imperial and Madabushi
+    (2023).
+  definition_verbatim: false
+  location: Section 3.1 and Appendix C
+  scale: binary per prompt
+- term: macro-F1
+  level: metric
+  definition: Macro-averaged F1 of classifying texts as elementary, middle or high school level.
+  definition_verbatim: false
+  location: Table 1
+- term: Precision
+  level: metric
+  definition: Per-level precision of the difficulty classifier.
+  definition_verbatim: false
+  location: Table 2
+- term: Recall
+  level: metric
+  definition: Per-level recall of the difficulty classifier.
+  definition_verbatim: false
+  location: Table 2
+notes: The 63 individual prompts are listed in Appendix C and not repeated here.

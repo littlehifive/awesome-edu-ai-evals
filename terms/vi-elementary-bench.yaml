@@ -1,0 +1,45 @@
+entry: vi-elementary-bench
+sources:
+- https://arxiv.org/abs/2604.17794
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: dimension
+  definition: Measures the correctness of the final numeric result and the validity of the calculation process.
+  definition_verbatim: true
+  location: Section on LLM-as-a-Judge, rubric list
+  scale: 1-5
+- term: Completeness
+  level: dimension
+  definition: Assesses whether all logical steps and sub-questions required by the problem statement are addressed.
+  definition_verbatim: true
+  location: Section on LLM-as-a-Judge, rubric list
+  scale: 1-5
+- term: Explanation Quality
+  level: dimension
+  definition: Evaluates the clarity, pedagogical value, and instructional tone of the response, specifically targeting
+    the "tutor-like" quality suitable for elementary students.
+  definition_verbatim: true
+  location: Section on LLM-as-a-Judge, rubric list
+  scale: 1-5
+- term: Argumentation & Logical Structure
+  level: dimension
+  definition: Checks for deductive validity and penalizes "hallucinations" (e.g., inventing data or non-sequitur
+    logic).
+  definition_verbatim: true
+  location: Section on LLM-as-a-Judge, rubric list
+  scale: 1-5
+- term: Cultural & Linguistic Appropriateness
+  level: dimension
+  definition: Ensures the terminology (e.g., "số bị chia") and formatting style align with standard Vietnamese educational
+    textbooks.
+  definition_verbatim: true
+  location: Section on LLM-as-a-Judge, rubric list
+  scale: 1-5
+- term: Overall
+  level: metric
+  definition: Aggregate of the five judge dimension scores.
+  definition_verbatim: false
+  location: Results tables
+  scale: 1-5
+notes: Scored by a single Gemini 2.5 Flash Lite judge; prompt with score-level anchors in Appendix A.

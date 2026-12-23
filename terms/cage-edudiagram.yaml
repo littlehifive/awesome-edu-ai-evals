@@ -1,0 +1,61 @@
+entry: cage-edudiagram
+sources:
+- https://arxiv.org/abs/2604.09691
+extracted: '2026-12-23'
+terms:
+- term: Label Exact-Match Rate (LEM)
+  level: metric
+  definition: The fraction of ground-truth labels that appear verbatim (case-insensitive) in the OCR-extracted
+    text from the generated image.
+  definition_verbatim: true
+  location: Section 2.1
+  scale: percent
+- term: Character Error Rate (CER)
+  level: metric
+  definition: The character-level edit distance between expected labels and their closest OCR-detected
+    matches, normalized by the total expected character count.
+  definition_verbatim: true
+  location: Section 2.1
+  scale: percent
+- term: Fréchet Inception Distance (FID)
+  level: metric
+  definition: Distance between the generated diagrams and a reference set of 500 textbook-quality educational
+    diagrams; lower is closer to the textbook standard.
+  definition_verbatim: false
+  location: Section 2.1
+  scale: lower is better
+- term: Human Visual Appeal (HVA)
+  level: dimension
+  definition: Mean composite rating of visual appeal given by six annotators with publishing or instructional
+    design experience.
+  definition_verbatim: false
+  location: Section 2.1
+  scale: 5-point Likert
+- term: color quality and contrast
+  level: criterion
+  parent: Human Visual Appeal (HVA)
+  definition: color quality and contrast
+  definition_verbatim: true
+  location: Section 2.1
+  scale: 5-point Likert
+- term: professional appearance
+  level: criterion
+  parent: Human Visual Appeal (HVA)
+  definition: professional appearance
+  definition_verbatim: true
+  location: Section 2.1
+  scale: 5-point Likert
+- term: visual engagement
+  level: criterion
+  parent: Human Visual Appeal (HVA)
+  definition: would a student want to look at this?
+  definition_verbatim: true
+  location: Section 2.1
+  scale: 5-point Likert
+- term: clarity of visual hierarchy
+  level: criterion
+  parent: Human Visual Appeal (HVA)
+  definition: clarity of visual hierarchy
+  definition_verbatim: true
+  location: Section 2.1
+  scale: 5-point Likert

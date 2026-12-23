@@ -1,0 +1,53 @@
+entry: csed-mcq-quality-benchmark
+sources:
+- https://github.com/sailplatform/mcq-llm-autoeval
+extracted: '2026-12-23'
+terms:
+- term: enough information to answer
+  level: criterion
+  definition: You need to identify if the question and the choices contain enough information to arrive
+    at an answer.
+  definition_verbatim: true
+  location: config/prompts/criteria_1
+  scale: binary
+- term: a correct keyed answer
+  level: criterion
+  definition: You need to identify if among all the answer choices listed for the multiple choice question,
+    there is a choice that is factually correct, AND the same answer choice is also marked correctly in
+    the answer key.
+  definition_verbatim: true
+  location: config/prompts/criteria_2
+  scale: 4 categories
+- term: distinct options
+  level: criterion
+  definition: You need to identify if the options are distinct from each other, such that they are unique
+    choices.
+  definition_verbatim: true
+  location: config/prompts/criteria_3
+  scale: 3 categories
+- term: distractor quality
+  level: criterion
+  definition: You need to evaluate the quality of the distractors in terms of how difficult it is for
+    a student to answer the question.
+  definition_verbatim: true
+  location: config/prompts/criteria_4
+  scale: binary
+- term: code correctness
+  level: criterion
+  definition: If there is a code block present in the question or the answer choices, you need to identify
+    if the code is syntactically and logically correct.
+  definition_verbatim: true
+  location: config/prompts/criteria_5
+  scale: 4 categories
+- term: accuracy
+  level: metric
+  definition: Share of questions on which the model's label for a criterion matches the gold label.
+  definition_verbatim: false
+  location: src/analysis/predictions.py
+- term: f1
+  level: metric
+  definition: Per-label F1 of the model's labels against the gold labels for each criterion.
+  definition_verbatim: false
+  location: src/analysis/predictions.py
+notes: Criterion names follow the entry's wording; the repository numbers them criteria 1-5. The ACM PDF
+  was not reachable.

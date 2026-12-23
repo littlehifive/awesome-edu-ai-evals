@@ -1,0 +1,17 @@
+entry: equal-scores-unequal-choices
+sources:
+- https://huggingface.co/datasets/anonymus-author-8364587/essay-judges
+extracted: '2026-12-23'
+terms:
+- term: holistic score
+  level: dimension
+  definition: Judge's 1-6 score of an essay, on the same scale the trained raters used.
+  definition_verbatim: false
+  location: dataset card
+  scale: 1-6
+- term: equal-score choice share
+  level: metric
+  definition: Share of human-machine essay pairs the judge scored equally in which it chooses the machine-written essay.
+  definition_verbatim: false
+  location: dataset card (equal-score test); results/equal_score/pairs_own_score_by_kind.csv
+notes: The card describes the equal-score test but defines no named metric; the second term's name is descriptive.

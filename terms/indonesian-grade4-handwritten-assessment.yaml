@@ -1,0 +1,52 @@
+entry: indonesian-grade4-handwritten-assessment
+sources:
+- https://arxiv.org/abs/2506.04822
+extracted: '2026-12-23'
+terms:
+- term: mean absolute error (MAE)
+  level: metric
+  definition: Mean absolute difference between LLM scores and teacher scores for multiple-choice, short-answer,
+    essay and total scores.
+  definition_verbatim: false
+  location: Section 4, Tables 1 and 3
+  scale: on 0-100 component scores; lower is better
+- term: exact match (EM)
+  level: metric
+  definition: Exact string match between GPT-4o and human transcriptions for multiple-choice and short answers.
+  definition_verbatim: false
+  location: Section 5, Table 4
+- term: ROUGE-L (RL)
+  level: metric
+  definition: ROUGE-L F1 between GPT-4o and human transcriptions of essay answers.
+  definition_verbatim: false
+  location: Section 5, Table 4
+- term: Correctness
+  level: criterion
+  definition: Correctness assesses whether the feedback is factually accurate based on the student’s response, the
+    answer key, and the rubric.
+  definition_verbatim: true
+  location: Section 4 (Evaluation); Appendix C
+  scale: 1-5
+- term: Personalization
+  level: criterion
+  definition: Personalization measures how well the feedback is tailored to the student’s specific answer, including
+    whether it addresses actual strengths, weaknesses, or errors rather than offering generic comments.
+  definition_verbatim: true
+  location: Section 4 (Evaluation); Appendix C
+  scale: 1-5
+- term: Clarity
+  level: criterion
+  definition: Clarity evaluates whether the feedback is easy to understand, well-structured, and communicated in
+    an age-appropriate and supportive tone.
+  definition_verbatim: true
+  location: Section 4 (Evaluation); Appendix C
+  scale: 1-5
+- term: Educational Value / Helpfulness
+  level: criterion
+  definition: Educational Value / Helpfulness considers the extent to which the feedback supports learning and encourages
+    the student to reflect and improve.
+  definition_verbatim: true
+  location: Section 4 (Evaluation); Appendix C
+  scale: 1-5
+notes: Feedback criteria are rated by one experienced educator. The body text also reports MSE in a table header,
+  but the caption names MAE.

@@ -1,0 +1,62 @@
+entry: qacp
+sources:
+- https://arxiv.org/abs/2402.07913
+extracted: '2026-12-23'
+terms:
+- term: Answer Correctness (AC)
+  level: dimension
+  definition: technical accuracy and rigor of answer
+  definition_verbatim: true
+  location: Table 2 and Section 4.3
+  scale: weighted into a 0-100 comprehensive satisfaction index (weight 60%)
+- term: Expressive Ability (EA)
+  level: dimension
+  definition: the logical organization and expressiveness of language
+  definition_verbatim: true
+  location: Table 2 and Section 4.3
+  scale: weighted into a 0-100 comprehensive satisfaction index (weight 5%)
+- term: Usefulness (UF)
+  level: dimension
+  definition: whether the content of the answer solves the problem
+  definition_verbatim: true
+  location: Table 2 and Section 4.3
+  scale: weighted into a 0-100 comprehensive satisfaction index (weight 20%)
+- term: Consistency with Learner (CL)
+  level: dimension
+  definition: whether it aligns with the type of learner
+  definition_verbatim: true
+  location: Table 2 and Section 4.3
+  scale: weighted into a 0-100 comprehensive satisfaction index (weight 15%)
+- term: comprehensive satisfaction index
+  level: metric
+  definition: 0.6 * AC + 0.05 * EA + 0.2 * UF + 0.15 * CL
+  definition_verbatim: true
+  location: Equation 1
+  scale: out of 100 (Excellent 90-100, Good 80-90, Average 60-70, Poor below 60)
+- term: Code Accuracy
+  level: metric
+  definition: Share of generated code answers that are correct.
+  definition_verbatim: false
+  location: Section 4.3, item 3; Table 3
+  scale: 1 correct / 0 incorrect
+- term: Correctness of Answer Explanation
+  level: criterion
+  definition: This is used to assess the accuracy of the LLM's teaching content explanation and to test
+    the model's code checking ability.
+  definition_verbatim: true
+  location: Section 4.3, LLM reasoning task 1
+  scale: incorrect / correct explanation
+- term: Consistency Between Question and Answer
+  level: criterion
+  definition: This measures whether the LLM can accurately understand the learner's query.
+  definition_verbatim: true
+  location: Section 4.3, LLM reasoning task 2
+  scale: 0.5 / 1 / 1.5
+- term: Helpfulness
+  level: criterion
+  definition: This is used to measure the LLMs' ability to understand professional content.
+  definition_verbatim: true
+  location: Section 4.3, LLM reasoning task 3
+  scale: inappropriate / appropriate
+notes: The first four dimensions are teacher-rated on generated answers; the last three are tasks in which
+  LLMs judge annotated answers, reported as accuracies.

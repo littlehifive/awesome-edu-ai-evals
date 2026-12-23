@@ -1,0 +1,78 @@
+entry: visualedu
+sources:
+- https://aclanthology.org/2025.findings-emnlp.889/
+extracted: '2026-12-23'
+terms:
+- term: Step Execution Rate (SER)
+  level: metric
+  definition: From a macro perspective, this phase evaluates the coverage of subtasks by the generated video.
+  definition_verbatim: true
+  location: Section 5.2
+  scale: weighted, with retry penalty and dependency constraints
+- term: Internal Hallucination Resistance (IHR)
+  level: metric
+  definition: A score closer to 1 indicates higher semantic alignment.
+  definition_verbatim: true
+  location: Section 5.2, equation 2
+  scale: 0-1
+- term: Logical Pass Rate (LPR)
+  level: metric
+  definition: We compute the Logical Pass Rate (LPR) by multiplying the Step Execution Rate (SER) with Internal
+    Hallucination Resistance (IHR), providing a quantitative measure of whether the execution of the plan adheres
+    to the intended task logic.
+  definition_verbatim: true
+  location: Section 5.2.1
+- term: Feedback Effectiveness (FE)
+  level: metric
+  definition: This assessment rigorously examines the effectiveness of the visual feedback recommendations produced
+    by the Vision-Language Model (VLM), as well as the existence of any errors in the generated code that could
+    potentially obstruct the successful execution of subsequent steps.
+  definition_verbatim: true
+  location: Section 5.2.2
+  scale: weighted 0-1
+- term: Upstream Completion (UC)
+  level: metric
+  definition: examining the model’s capability in identifying and processing inter-task dependencies.
+  definition_verbatim: true
+  location: Appendix B.4
+- term: Code Correctness (CC)
+  level: metric
+  parent: Feedback Effectiveness (FE)
+  definition: measures the model’s ability to handle different categories of code-related errors
+  definition_verbatim: true
+  location: Appendix B.4
+- term: Visual Accuracy (VA)
+  level: metric
+  parent: Feedback Effectiveness (FE)
+  definition: captures whether the VLM provides effective guidance based on the visual keyframes
+  definition_verbatim: true
+  location: Appendix B.4
+- term: Aesthetic Score (AS)
+  level: metric
+  definition: we define the overall aesthetic score based on a weighted combination of multiple positive and negative
+    visual quality indicators.
+  definition_verbatim: true
+  location: Section 5.2.3
+  scale: weighted binary indicators
+- term: Overall
+  level: metric
+  definition: Weighted aggregation of Logical Pass Rate, Feedback Effectiveness and Aesthetic Score.
+  definition_verbatim: false
+  location: Table 2
+- term: clarity
+  level: dimension
+  definition: Human annotators and VLMs rate the rendered videos for clarity.
+  definition_verbatim: false
+  location: Section 4 (pipeline evaluation stage)
+- term: visual appeal
+  level: dimension
+  definition: Human annotators and VLMs rate the rendered videos for visual appeal.
+  definition_verbatim: false
+  location: Section 4 (pipeline evaluation stage)
+- term: explanatory effectiveness
+  level: dimension
+  definition: Human annotators and VLMs rate the explanatory effectiveness of the rendered videos.
+  definition_verbatim: false
+  location: Section 4 (pipeline evaluation stage)
+notes: Aesthetic indicators are logical coherence, garbled characters, element overlap, inconsistent font, layout
+  misalignment and incomplete display (Appendix B.4).

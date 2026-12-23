@@ -1,0 +1,64 @@
+entry: stepwise-verification-math
+sources:
+- https://aclanthology.org/2024.emnlp-main.478/
+- https://arxiv.org/abs/2407.09136
+extracted: '2026-12-23'
+terms:
+- term: Overall Verification micro F1
+  level: metric
+  definition: F1 on judging whether a student solution is correct or erroneous.
+  definition_verbatim: false
+  location: Section 6.1, Table 1
+- term: Corr. F1
+  level: metric
+  definition: Verification F1 on correct student solutions.
+  definition_verbatim: false
+  location: Section 6.1, Table 1
+- term: Err. F1
+  level: metric
+  definition: Verification F1 on erroneous student solutions.
+  definition_verbatim: false
+  location: Section 6.1, Table 1
+- term: Stepwise F1
+  level: metric
+  definition: F1 on locating the first erroneous step of a student solution.
+  definition_verbatim: false
+  location: Section 6.1, Table 1
+- term: sBLEU
+  level: metric
+  definition: the sacrebleu (Post, 2018) implementation of BLEU (sBLEU) to measure word overlap
+  definition_verbatim: true
+  location: Section 5.1
+- term: BF1
+  level: metric
+  definition: BERTScore (BF1, all-MiniLM-L6-v2) to measure semantic similarity between the generated and the teacher
+    response.
+  definition_verbatim: false
+  location: Section 5.1
+- term: KF1
+  level: metric
+  definition: Knowledge F1 with respect to the grounding information (the correct solution), used as a proxy for
+    faithfulness.
+  definition_verbatim: false
+  location: Section 5.1
+- term: Targeted
+  level: criterion
+  definition: Does the Teacher point out to the root cause of the student's mistake?
+  definition_verbatim: true
+  location: Appendix (annotation questions for response quality); Section 6.3, Table 3
+  scale: Yes/No (four expert annotators; Llama-3-70B judge)
+- term: Correctness
+  level: criterion
+  definition: Is the Teacher's response factually correct with respect to the reference solution?
+  definition_verbatim: true
+  location: Appendix (annotation questions for response quality); Section 6.3, Table 3
+  scale: Yes/No (four expert annotators; Llama-3-70B judge)
+- term: Actionable
+  level: criterion
+  definition: Does the Teacher provide actionable steps to let the Student correct the mistake without giving away
+    the full answer?
+  definition_verbatim: true
+  location: Appendix (annotation questions for response quality); Section 6.3, Table 3
+  scale: Yes/No (four expert annotators; Llama-3-70B judge)
+notes: Teacher annotators also classify each first error into eight categories (e.g. misunderstanding of the question,
+  numerical calculation, unit conversion); these label the data rather than score models.

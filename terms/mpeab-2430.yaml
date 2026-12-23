@@ -1,0 +1,112 @@
+entry: mpeab-2430
+sources:
+- https://aclanthology.org/2026.findings-emnlp.883/
+extracted: '2026-12-23'
+terms:
+- term: Content
+  level: criterion
+  definition: Sub-score for essay content, covering adherence to the prompt, development and elaboration,
+    and maturity and perspective.
+  definition_verbatim: false
+  location: Appendix I.1, Table 15
+  scale: 0-40
+- term: Adherence
+  level: criterion
+  parent: Content
+  definition: Relevance & Alignment with prompt; avoidance of memorized templates.
+  definition_verbatim: true
+  location: Table 15
+- term: Development & Elaboration
+  level: criterion
+  parent: Content
+  definition: Depth of supporting details; logical extension.
+  definition_verbatim: true
+  location: Table 15
+- term: Maturity & Perspective
+  level: criterion
+  parent: Content
+  definition: Critical thinking; cultural sensitivity.
+  definition_verbatim: true
+  location: Table 15
+- term: Structure
+  level: criterion
+  definition: Sub-score for essay organization.
+  definition_verbatim: false
+  location: Appendix I.2, Table 16
+  scale: 0-30
+- term: Paragraph Unity
+  level: criterion
+  parent: Structure
+  definition: Consistent focus; clear topic sentences.
+  definition_verbatim: true
+  location: Table 16
+- term: Cohesion & Connectives
+  level: criterion
+  parent: Structure
+  definition: Explicit discourse markers; logical linking.
+  definition_verbatim: true
+  location: Table 16
+- term: Global Organization
+  level: criterion
+  parent: Structure
+  definition: Introduction-body-conclusion flow; argumentative arc.
+  definition_verbatim: true
+  location: Table 16
+- term: Language
+  level: criterion
+  definition: Sub-score for language use, assessed with language-specific error categories and severity
+    tiers.
+  definition_verbatim: false
+  location: Section 3, Appendix I
+  scale: 0-30
+- term: QWK
+  level: metric
+  definition: Primary metric for agreement with human holistic scores.
+  definition_verbatim: false
+  location: Section 4.1 Evaluation Protocol
+- term: MAE
+  level: metric
+  definition: Mean absolute error against human scores.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Pearson r
+  level: metric
+  definition: Correlation with human scores.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Mean Error (ME)
+  level: metric
+  definition: '|ME| → 0 indicates no systematic bias.'
+  definition_verbatim: true
+  location: Section 4.1
+- term: use of curriculum-prescribed register and terminology
+  level: criterion
+  definition: Consultant criterion for rating generated teacher comments.
+  definition_verbatim: false
+  location: Appendix I rubric; Appendix P
+  scale: 1-5
+- term: actionability of the suggested corrections relative to identified errors
+  level: criterion
+  definition: Consultant criterion for rating generated teacher comments.
+  definition_verbatim: false
+  location: Appendix I rubric; Appendix P
+  scale: 1-5
+- term: alignment with the pedagogical tone and format prescribed by the national examination feedback
+    norms
+  level: criterion
+  definition: Consultant criterion for rating generated teacher comments.
+  definition_verbatim: false
+  location: Appendix I rubric; Appendix P
+  scale: 1-5
+- term: ∆S
+  level: metric
+  definition: mean score improvement of essays revised by an LLM acting as a student using the feedback.
+  definition_verbatim: false
+  location: Section 4.5, Table 6
+- term: WR%
+  level: metric
+  definition: win-rate over original essays.
+  definition_verbatim: true
+  location: Section 4.5
+notes: Error categories per language are annotated but not listed. Holistic score is the sum of the three
+  sub-scores.

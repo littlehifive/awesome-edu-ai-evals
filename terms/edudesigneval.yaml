@@ -1,0 +1,33 @@
+entry: edudesigneval
+sources:
+- https://www.ijiet.org/vol16/IJIET-V16N9-2697.pdf
+extracted: '2026-12-23'
+terms:
+- term: Unified Evaluation Score (UES)
+  level: metric
+  definition: measures the overall quality of a model by aggregating IGS, GSS, and TFM into a single scalar.
+  definition_verbatim: true
+  location: Section on metrics, Eq. 7
+  scale: 0-1 weighted sum
+- term: Information Groundedness Score (IGS)
+  level: metric
+  parent: Unified Evaluation Score (UES)
+  definition: measures how much the generated text is based solely on the provided context and does not contain unconfirmed statements or hallucinations.
+  definition_verbatim: true
+  location: Section on metrics, Eq. 1-2
+  scale: G-Eval GPT-4 rating 1-10 divided by 10 (text generation); share of predicted labels in the source set (classification)
+- term: Generation Coherence Coefficient (GCC)
+  level: metric
+  parent: Unified Evaluation Score (UES)
+  definition: evaluates the logical flow and thematic integrity of generated text.
+  definition_verbatim: true
+  location: Section on metrics, Eq. 3-4
+  scale: mean of BERTScore F1, ROUGE-L and word overlap (text); mean of BERT match and exact match (classification)
+- term: Text Fluency Metric (TFM)
+  level: metric
+  parent: Unified Evaluation Score (UES)
+  definition: measures the correctness of the output format and the absence of excessive duplication or unnecessary labels.
+  definition_verbatim: true
+  location: Section on metrics, Eq. 5-6
+  scale: mean of perplexity, consistency and repetition terms (text); structure and no-repetition (classification)
+notes: The formula names the coherence part GSS while the text calls it GCC. Components (BERTScore, ROUGE-L, overlap, exact match, perplexity) are inside the three scores.

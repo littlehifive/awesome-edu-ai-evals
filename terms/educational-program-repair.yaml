@@ -1,0 +1,18 @@
+entry: educational-program-repair
+sources:
+- https://arxiv.org/abs/2405.05347
+extracted: '2026-12-23'
+terms:
+- term: pass@k
+  level: metric
+  definition: Probability that a random sample of k of the n generated repairs contains at least one passing
+    all unit tests, averaged over programs.
+  definition_verbatim: false
+  location: Section 3.1 (Evaluation procedure)
+- term: rouge@k
+  level: metric
+  definition: Average over combinations of k repairs of the highest ROUGE score against the buggy program,
+    with repairs that fail unit tests scoring 0.
+  definition_verbatim: false
+  location: Section 3.1 (Evaluation procedure)
+notes: The paper's text mentions Rouge1 in the procedure and Rouge-L in a footnote.

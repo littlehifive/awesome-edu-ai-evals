@@ -1,0 +1,62 @@
+entry: tactbench
+sources:
+- https://arxiv.org/abs/2608.03952
+extracted: '2026-12-23'
+terms:
+- term: Pedagogical move
+  level: dimension
+  definition: Selects a teacher action matching the gold tutor-strategy function and local dialogue need.
+  definition_verbatim: true
+  location: Table 4
+  scale: 1-5, normalized to 0-1
+- term: Learner agency
+  level: dimension
+  definition: Gives appropriate support without doing the learner’s work unless direct correction is warranted.
+  definition_verbatim: true
+  location: Table 4
+  scale: 1-5, normalized to 0-1
+- term: Content accuracy
+  level: dimension
+  definition: Gives correct English-language feedback, explanation, examples, or correction.
+  definition_verbatim: true
+  location: Table 4
+  scale: 1-5, normalized to 0-1
+- term: Tutor rapport
+  level: dimension
+  definition: Sounds natural, supportive, and locally appropriate as a teacher turn.
+  definition_verbatim: true
+  location: Table 4
+  scale: 1-5, normalized to 0-1
+- term: Cognitive load
+  level: dimension
+  definition: Stays focused and avoids unnecessary length, distraction, or too many teaching points.
+  definition_verbatim: true
+  location: Table 4
+  scale: 1-5, normalized to 0-1
+- term: TACT_Overall
+  level: metric
+  definition: Mean normalized score across the five dimensions.
+  definition_verbatim: false
+  location: Section on TACTBench evaluation
+  scale: 0-1
+- term: accept rate
+  level: metric
+  definition: Share of responses the judge flags as acceptable.
+  definition_verbatim: false
+  location: Judge flags; Appendix Table 6
+  scale: binary flag, rate
+- term: leak-or-overhelp rate
+  level: metric
+  definition: Share of responses the judge flags as leaking the answer or over-helping.
+  definition_verbatim: false
+  location: Judge flags; Appendix Table 6
+  scale: binary flag, rate
+- term: off-task-or-incoherent rate
+  level: metric
+  definition: Share of responses the judge flags as off task or incoherent.
+  definition_verbatim: false
+  location: Judge flags; Appendix Table 6
+  scale: binary flag, rate
+notes: The judge prompt names the dimensions Pedagogical move appropriateness, Answer leakage and learner
+  agency control, ESL content accuracy, Human-like tutor tone and rapport, Conciseness and cognitive load
+  management.

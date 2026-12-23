@@ -1,0 +1,34 @@
+entry: dg-race
+sources:
+- https://arxiv.org/abs/1809.02768
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: BLEU evaluates average n-gram precision on a set of reference sentences, with a penalty
+    for overly long sentences.
+  definition_verbatim: true
+  location: Automatic evaluation section, Table 2
+  scale: BLEU-1 to BLEU-4
+- term: ROUGE1
+  level: metric
+  definition: ROUGE1 and ROUGE2 is the recall of unigrams and bigrams
+  definition_verbatim: true
+  location: Automatic evaluation section, Table 2
+- term: ROUGE2
+  level: metric
+  definition: ROUGE1 and ROUGE2 is the recall of unigrams and bigrams
+  definition_verbatim: true
+  location: Automatic evaluation section, Table 2
+- term: ROUGEL
+  level: metric
+  definition: ROUGEL is the recall of longest common subsequences.
+  definition_verbatim: true
+  location: Automatic evaluation section, Table 2
+- term: Confusion of annotators (human evaluation)
+  level: metric
+  definition: How often a method's distractor is chosen as the answer by annotators answering the question.
+  definition_verbatim: false
+  location: Human Evaluation section, Table 3
+  scale: selection counts
+notes: Three annotators answered questions whose options were distractors from different methods.

@@ -1,0 +1,29 @@
+entry: mathcog
+sources:
+- https://arxiv.org/abs/2504.00843
+extracted: '2026-12-23'
+terms:
+- term: macro F1 score
+  level: metric
+  definition: F1 computed over teacher-model checklist verdicts, macro-averaged, to quantify the effectiveness
+    of skill diagnosis.
+  definition_verbatim: false
+  location: Section 4, Metrics
+- term: accuracy
+  level: metric
+  definition: Share of checklist verdicts that match the human experts' diagnostic results.
+  definition_verbatim: false
+  location: Section 4, Metrics
+- term: overconfidence
+  level: metric
+  definition: overconfidence is defined as the conditional proportion of "evident" verdicts produced by
+    the LLMs that were incorrect
+  definition_verbatim: true
+  location: Section 4, Metrics
+- term: underconfidence
+  level: metric
+  definition: underconfidence is the conditional proportion of verdicts labeled as "vague" by the LLMs
+    that were, in fact, both correct and should have been classified as "evident."
+  definition_verbatim: true
+  location: Section 4, Metrics
+notes: Results are also broken down by cognitive skill category (TIMSS framework).

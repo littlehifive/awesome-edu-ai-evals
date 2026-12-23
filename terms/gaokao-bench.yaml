@@ -1,0 +1,21 @@
+entry: gaokao-bench
+sources:
+- https://arxiv.org/abs/2305.12474
+extracted: '2026-12-23'
+terms:
+- term: scoring rate
+  level: metric
+  definition: Share of available points a model earns, computed separately for objective and subjective
+    questions in each subject.
+  definition_verbatim: false
+  location: Section 3.1
+- term: converted total score
+  level: metric
+  definition: Subject scoring rates weighted by the points each subject carries in the Gaokao and summed,
+    out of 750 for the sciences or humanities track.
+  definition_verbatim: false
+  location: Section 3.1
+  scale: points out of 750
+notes: Subjective answers are scored by two teachers (average), or by a GPT-4-turbo judge against item-specific
+  marking criteria that break answers into scoring points. Spearman and Kendall-Tau correlations are reported
+  to validate the judge against teachers, not to score models.

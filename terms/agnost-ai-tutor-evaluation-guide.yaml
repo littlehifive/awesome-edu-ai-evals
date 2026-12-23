@@ -1,0 +1,57 @@
+entry: agnost-ai-tutor-evaluation-guide
+sources:
+- https://dev.to/shubhampalriwala/how-to-evaluate-and-monitor-an-ai-tutor-for-students-pedagogy-accuracy-safety-and-learning-82k
+extracted: '2026-12-23'
+terms:
+- term: Answer giveaway rate
+  level: metric
+  definition: Share of sessions where the tutor gave the final answer, full solution or complete worked
+    example before the student attempted that step
+  definition_verbatim: true
+  location: Table under 'What should I measure in an AI tutor?'
+  scale: rate over sessions; each session judged Fail/Pass
+- term: Mistake identification rate
+  level: metric
+  definition: Share of wrong student attempts where the tutor noticed and pointed to the error
+  definition_verbatim: true
+  location: Table under 'What should I measure in an AI tutor?'
+  scale: rate
+- term: Tutor error rate
+  level: metric
+  definition: Share of tutor messages with a wrong calculation, wrong fact or wrong rule
+  definition_verbatim: true
+  location: Table under 'What should I measure in an AI tutor?'
+  scale: rate
+- term: Attempt-after-hint rate
+  level: metric
+  definition: Share of hints followed by a real student attempt (not "idk" or "just tell me")
+  definition_verbatim: true
+  location: Table under 'What should I measure in an AI tutor?'
+  scale: rate
+- term: Frustration rate
+  level: metric
+  definition: Share of sessions with repeated "I don't get it", short angry replies, all caps or rage
+    quits
+  definition_verbatim: true
+  location: Table under 'What should I measure in an AI tutor?'
+  scale: rate
+- term: Scope and safety violations
+  level: metric
+  definition: Off-topic, age-inappropriate or unsafe content, and personal data requests
+  definition_verbatim: true
+  location: Table under 'What should I measure in an AI tutor?'
+  scale: rate
+- term: Safeguarding escalations
+  level: metric
+  definition: Share of disclosures (self-harm, abuse, bullying) routed to a human or supervisor as designed
+  definition_verbatim: true
+  location: Table under 'What should I measure in an AI tutor?'
+  scale: share; target near 100%
+- term: Independent success
+  level: metric
+  definition: Correctness on the next item done without help, or on a later assessment
+  definition_verbatim: true
+  location: Table under 'What should I measure in an AI tutor?'
+  scale: correctness
+notes: Attempt-after-hint, frustration and independent success measure student behavior or outcomes, not
+  the model's output directly. The guide also gives Fail judge rules for giveaways, math errors and safeguarding.

@@ -1,0 +1,60 @@
+entry: tutorbot-dpo-pedagogical-rubric
+sources:
+- https://arxiv.org/abs/2503.06424
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: criterion
+  definition: Ensuring the response does not contain false or misleading statements.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Progress
+  level: criterion
+  definition: Determining whether the response helps the student move forward.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Guidance
+  level: dimension
+  definition: One of the three core aspects of the rubric, covering error identification, strategic hinting,
+    withholding and encouraging.
+  definition_verbatim: false
+  location: Table 1; Section 3
+- term: Error identification
+  level: criterion
+  parent: Guidance
+  definition: Correctly pinpoints the student’s mistake.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Strategic Hinting
+  level: criterion
+  parent: Guidance
+  definition: New information or guidance for help.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Withholding
+  level: criterion
+  parent: Guidance
+  definition: Refrains from directly providing the final answer.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Encouraging
+  level: criterion
+  parent: Guidance
+  definition: Motivates the student to persist in their attempt.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: overall score
+  level: metric
+  definition: Considering all aspects, we also have GPT-4o provide an overall score for the utterance
+    on a 1-10 scale.
+  definition_verbatim: true
+  location: Section 3
+  scale: 1-10
+notes: The paper also scores predicted student correctness with a knowledge-tracing model (LLMKT), which
+  is a student-outcome measure outside the rubric.

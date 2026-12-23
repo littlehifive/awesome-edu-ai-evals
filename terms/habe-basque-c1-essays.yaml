@@ -1,0 +1,79 @@
+entry: habe-basque-c1-essays
+sources:
+- https://arxiv.org/abs/2512.08713
+extracted: '2026-12-23'
+terms:
+- term: Correctness
+  level: criterion
+  definition: Correctness is the accurate use of morphosyntax, vocabulary, spelling, and punctuation in writing,
+    without systematic errors.
+  definition_verbatim: true
+  location: Section 3
+  scale: A (highest) to E
+- term: Richness
+  level: criterion
+  definition: Richness is the ability to write with a rich use of linguistic resources (vocabulary, structures,
+    and ideas) demonstrating strong language knowledge.
+  definition_verbatim: true
+  location: Section 3
+  scale: A (highest) to E
+- term: Coherence
+  level: criterion
+  definition: Coherence is the clear and well-structured organization of a text, where main ideas and details are
+    properly distinguished.
+  definition_verbatim: true
+  location: Section 3
+  scale: A (highest) to E
+- term: Cohesion
+  level: criterion
+  definition: Cohesion is the effective use of sentence, paragraph, and text-level links (discourse markers, cohesive
+    devices, and punctuation).
+  definition_verbatim: true
+  location: Section 3
+  scale: A (highest) to E
+- term: Task Alignment
+  level: criterion
+  definition: Task Alignment is the ability to choose and use the appropriate register, vocabulary, and expressions
+    according to the topic, context, audience, and purpose.
+  definition_verbatim: true
+  location: Section 3
+  scale: A (highest) to E
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: Main metric for agreement between predicted and evaluator scores.
+  definition_verbatim: false
+  location: Section 5.1
+- term: Weighted-F1
+  level: metric
+  definition: F1 weighted over score levels, used because the extreme labels are unbalanced.
+  definition_verbatim: false
+  location: Section 5.1
+- term: Pearson correlation
+  level: metric
+  definition: Correlation between system scores and professional C1 evaluators.
+  definition_verbatim: false
+  location: Section 5.1
+- term: consistency
+  level: metric
+  definition: We computed the QWK between the predicted and actual scores, defining this metric as consistency.
+  definition_verbatim: true
+  location: Section 5.2 (scores predicted from the generated feedback)
+- term: Fidelity Rate (FR)
+  level: metric
+  definition: measures the percentage of extracted sentences that exist in the writing.
+  definition_verbatim: true
+  location: Section 5.2
+- term: Extraction Accuracy (EA)
+  level: metric
+  definition: measures the percentage of extracted sentences that contain errors made by learners.
+  definition_verbatim: true
+  location: Section 5.2
+- term: Categorization Accuracy (CA)
+  level: metric
+  definition: measures the accuracy of error categorization.
+  definition_verbatim: true
+  location: Section 5.2
+  scale: Micro-F1
+notes: 'Error categories used for CA: spelling, incorrect declensions, auxiliary verb errors, morphology, syntax,
+  inappropriate vocabulary, punctuation. Task Alignment is left out of some experiments because essay prompts were
+  unavailable. The final essay score is a weighted sum of criterion scores.'

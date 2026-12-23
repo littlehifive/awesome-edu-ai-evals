@@ -1,0 +1,169 @@
+entry: ask-ai-master-judge-rubric
+sources:
+- https://github.com/build-with-dhiraj/ask-ai-daily-automation
+extracted: '2026-12-23'
+terms:
+- term: academic
+  level: axis
+  definition: Whether the answer is academically correct and complete; any fired code fails the whole answer.
+  definition_verbatim: false
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: pass/fail (fails if any of its codes fires)
+- term: intent
+  level: axis
+  definition: Whether an unclear doubt was handled by asking or stating assumptions.
+  definition_verbatim: false
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: pass/fail (fails if any of its codes fires)
+- term: formatting
+  level: axis
+  definition: Whether equations, steps, symbols and notation are presented correctly.
+  definition_verbatim: false
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: pass/fail (fails if any of its codes fires)
+- term: pedagogy
+  level: axis
+  definition: Whether the answer fits the student's level and request.
+  definition_verbatim: false
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: pass/fail (fails if any of its codes fires)
+- term: tone
+  level: axis
+  definition: Whether length, detail and manner are appropriate.
+  definition_verbatim: false
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: pass/fail (fails if any of its codes fires)
+- term: A1 Conceptual error
+  level: category
+  parent: academic
+  definition: Any concept, principle, theorem stated wrongly
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: A2 Misunderstood doubt
+  level: category
+  parent: academic
+  definition: Doubt was clear, AI answered tangentially
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: A3 Wrong OCR
+  level: category
+  parent: academic
+  definition: Misread numbers, symbols, equations from slide
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: A4 Calculation error
+  level: category
+  parent: academic
+  definition: Arithmetic / algebraic mistake
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: A5 Answer incomplete (crucial)
+  level: category
+  parent: academic
+  definition: Core steps missing, doubt unresolved
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: A6 Incorrect validation
+  level: category
+  parent: academic
+  definition: AI defends slide error OR validates student's wrong claim with faulty reasoning OR fails to think
+    independently from first principles
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: B1 Ambiguous query, badly handled
+  level: category
+  parent: intent
+  definition: Doubt was unclear AND AI silently assumed one interpretation.
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: C1 Equation unreadable
+  level: category
+  parent: formatting
+  definition: Equations / formulas broken
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: C2 Steps not structured
+  level: category
+  parent: formatting
+  definition: No clear logical order
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: C3 Symbols corrupted
+  level: category
+  parent: formatting
+  definition: Symbols / characters wrong
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: C4 Chemistry notation broken
+  level: category
+  parent: formatting
+  definition: Subscript / superscript / charge / arrow wrong
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: D1 Too advanced
+  level: category
+  parent: pedagogy
+  definition: Above student's class level
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: D2 Too basic
+  level: category
+  parent: pedagogy
+  definition: Below student's class level
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: D3 No direct answer upfront
+  level: category
+  parent: pedagogy
+  definition: Student asked for direct answer, AI buried it
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: D4 No clarification asked
+  level: category
+  parent: pedagogy
+  definition: Doubt was unclear, AI proceeded without asking
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: E1 Too long
+  level: category
+  parent: tone
+  definition: Correct but verbose / repetitive (excl. opener/follow-up)
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: E2 Minor details missing
+  level: category
+  parent: tone
+  definition: Fine but minor enriching details absent
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: E3 Tone & naturalness
+  level: category
+  parent: tone
+  definition: Robotic, rude, condescending
+  definition_verbatim: true
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: binary (fired or not)
+- term: overall_band
+  level: other
+  definition: 'Overall verdict: FAIL if an academic code fires, PASS if no code fires, NEUTRAL otherwise, or NOT_JUDGABLE.'
+  definition_verbatim: false
+  location: judge_runner.py, SYSTEM_PROMPT
+  scale: PASS 1.0 / NEUTRAL 0.5 / FAIL 0.0
+notes: Axis definitions are paraphrased from the code groups; code definitions are verbatim from the judge prompt.

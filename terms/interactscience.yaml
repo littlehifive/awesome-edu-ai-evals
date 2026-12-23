@@ -1,0 +1,59 @@
+entry: interactscience
+sources:
+- https://arxiv.org/abs/2510.09724
+extracted: '2026-12-23'
+terms:
+- term: Programmatic Functional Testing (PFT)
+  level: axis
+  definition: Programmatic Functional Testing (PFT) provides deterministic verification of the component definitions
+    in P, objectively measuring whether the generated code C behaves as specified.
+  definition_verbatim: true
+  location: Section 3.2
+  scale: each unit test 0/1
+- term: Visually-Grounded Qualitative Testing (VQT)
+  level: axis
+  definition: Visually-Grounded Qualitative Testing (VQT) evaluates the correctness of the visualization and the
+    visual quality of the generated demonstration, anchoring the assessment in explicit visual evidence.
+  definition_verbatim: true
+  location: Section 3.3
+- term: Overall Pass Rate
+  level: metric
+  parent: Programmatic Functional Testing (PFT)
+  definition: the percentage of unit tests passed across the entire benchmark
+  definition_verbatim: true
+  location: Section 5.1 (Metrics)
+- term: Average Pass Rate
+  level: metric
+  parent: Programmatic Functional Testing (PFT)
+  definition: averages the pass rates over problems
+  definition_verbatim: true
+  location: Section 5.1 (Metrics)
+- term: Perfect Pass Rate
+  level: metric
+  parent: Programmatic Functional Testing (PFT)
+  definition: the proportion of problems for which all unit tests pass
+  definition_verbatim: true
+  location: Section 5.1 (Metrics)
+- term: Action Success Rate
+  level: metric
+  parent: Visually-Grounded Qualitative Testing (VQT)
+  definition: measures the percentage of cases where the expected visual state appears after the specified action
+    sequence
+  definition_verbatim: true
+  location: Section 5.1 (Metrics)
+- term: CLIP score
+  level: metric
+  parent: Visually-Grounded Qualitative Testing (VQT)
+  definition: Perceptual similarity corresponds to the CLIP score between the generated snapshot and the reference
+    snapshot.
+  definition_verbatim: true
+  location: Section 5.1 (Metrics)
+  scale: normalized 0-100
+- term: VLM-Judge score
+  level: metric
+  parent: Visually-Grounded Qualitative Testing (VQT)
+  definition: checks whether the visual result aligns with the task specification
+  definition_verbatim: true
+  location: Section 5.1 (Metrics)
+  scale: normalized 0-100
+notes: The VLM judge follows item-specific checklists (about 22 points per problem), not listed here.

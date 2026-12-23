@@ -1,0 +1,65 @@
+entry: hakembench-education
+sources:
+- https://arxiv.org/abs/2610.02293
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Share of questions whose chosen option or level matches the gold label.
+  definition_verbatim: false
+  location: Section 5
+- term: macro F1
+  level: metric
+  definition: Macro-averaged F1 per model, track and question type; serves as the decision quality axis.
+  definition_verbatim: false
+  location: Section 5
+- term: Brier score
+  level: metric
+  definition: Brier score summed over outcomes, 0 to 2.
+  definition_verbatim: false
+  location: Section 5
+- term: smooth ECE
+  level: metric
+  definition: Top-label smooth expected calibration error.
+  definition_verbatim: false
+  location: Section 5
+- term: AUGRC
+  level: metric
+  definition: Area under the generalised risk-coverage curve on the 0/1 error.
+  definition_verbatim: false
+  location: Section 5
+- term: coverage at 5 and 1 percent risk
+  level: metric
+  definition: Share of questions that can be answered automatically while keeping risk at 5 or 1 percent.
+  definition_verbatim: false
+  location: Section 5
+- term: median time per question
+  level: metric
+  definition: Median time the model takes per question.
+  definition_verbatim: false
+  location: Section 5
+- term: Decision quality
+  level: axis
+  definition: Decision quality is macro F1 (“intelligence” in the board files).
+  definition_verbatim: true
+  location: Section 5
+  scale: 0 to 1
+- term: Calibration
+  level: axis
+  definition: Calibration is one minus the Brier score divided by that of the uniform guess ( 1-1/K for
+    K outcomes), floored at 0
+  definition_verbatim: true
+  location: Section 5
+  scale: 0 to 1
+- term: Selective automation
+  level: axis
+  definition: Selective automation is one minus AUGRC divided by that of a model wrong on every question
+    ( (N+1)/2N ), floored at 0.
+  definition_verbatim: true
+  location: Section 5
+  scale: 0 to 1
+- term: composite
+  level: metric
+  definition: Equal-weight geometric mean of the three axes.
+  definition_verbatim: false
+  location: Section 5

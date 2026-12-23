@@ -1,0 +1,43 @@
+entry: python-teaching-assistant-selection-framework
+sources:
+- https://pdf.hanspub.org/csa_1543641.pdf
+extracted: '2026-12-23'
+terms:
+- term: 回答准确性
+  level: dimension
+  definition: 通过对比模型回答与 Python 官方文档或权威教材的规范性，验证其是否符合语法要求及最佳实践。
+  definition_verbatim: true
+  location: Section 3.1 and 3.2
+  scale: 1-5
+- term: 完整性
+  level: dimension
+  definition: 评估模型是否覆盖问题所有关键点
+  definition_verbatim: true
+  location: Section 3.1 and 3.2
+  scale: 1-5
+- term: 语言流畅性
+  level: dimension
+  definition: 关注回答的逻辑连贯性与表述清晰度
+  definition_verbatim: true
+  location: Section 3.1 and 3.2
+  scale: 1-5
+- term: 上下文理解能力
+  level: dimension
+  definition: 通过多轮对话测试模型对历史交互的追踪能力
+  definition_verbatim: true
+  location: Section 3.1 and 3.2
+  scale: 1-5
+- term: 代码示例质量
+  level: dimension
+  definition: 从功能正确性(如无语法错误)、可读性(缩进、注释规范)及扩展性(如兼容 Python 3.x 版本特性)进行综合评分。
+  definition_verbatim: true
+  location: Section 3.1 and 3.2
+  scale: 1-5
+- term: 对话连贯性指标
+  level: metric
+  definition: Coherence measure for multi-turn dialogue, for example how often earlier context is referenced,
+    used to quantify context understanding.
+  definition_verbatim: false
+  location: Section 3.2
+notes: Chinese paper. Accuracy, completeness, fluency, context understanding, code example quality, scored
+  on a five-level scale; Table 1 also reports a total score (总分).

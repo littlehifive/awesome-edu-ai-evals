@@ -1,0 +1,76 @@
+entry: dft-gen-dyslexia-diagnostics
+sources:
+- https://arxiv.org/abs/2608.13583
+extracted: '2026-12-23'
+terms:
+- term: DCFI
+  level: metric
+  definition: a fidelity-dominant development scorecard
+  definition_verbatim: true
+  location: Section 4.3, Eq. 2
+  scale: Weighted sum with hard fidelity gate and utility penalty
+- term: S_acc
+  level: dimension
+  parent: DCFI
+  definition: 'uses an adaptive formulation: for already-short texts, visual restructuring (segmentation,
+    chunking) dominates; for complex dense passages, sentence shortening contributes more'
+  definition_verbatim: true
+  location: Section 4.3
+- term: S_con
+  level: dimension
+  parent: DCFI
+  definition: measures semantic and keyword preservation
+  definition_verbatim: true
+  location: Section 4.3
+  scale: LLM-judge rubric; weight 0.35
+- term: S_task
+  level: dimension
+  parent: DCFI
+  definition: checks task labels, marks, source references, and task verbs
+  definition_verbatim: true
+  location: Section 4.3
+  scale: LLM-judge rubric; weight 0.30
+- term: S_safe
+  level: dimension
+  parent: DCFI
+  definition: penalizes over-highlighting, answer-like cues, duplicated task statements, and layout risks
+  definition_verbatim: true
+  location: Section 4.3
+  scale: weight 0.15
+- term: G_fid
+  level: criterion
+  parent: DCFI
+  definition: Hard gate that zeros DCFI on content loss over 30%, task drift, answer leakage or unsafe
+    formatting.
+  definition_verbatim: false
+  location: Section 4.3
+  scale: binary
+- term: G_util
+  level: criterion
+  parent: DCFI
+  definition: Continuous penalty when the output is a near-verbatim copy of the input.
+  definition_verbatim: false
+  location: Section 4.3
+  scale: 0.5-1.0
+- term: B-DVAS-VL
+  level: metric
+  definition: Multimodal judge compares rendered reading cards pairwise under an expert-derived rubric
+    rewarding compact anchors, clear separation and short chunks and penalizing clumped text, over-highlighting
+    and answer-like cues.
+  definition_verbatim: false
+  location: Section 4.3
+  scale: pairwise win rate
+- term: Meaning preservation
+  level: dimension
+  definition: Expert audit rating of how well the output keeps the meaning.
+  definition_verbatim: false
+  location: Appendix, expert-score correlation analysis
+  scale: 1-5
+- term: Dyslexia-friendly presentation
+  level: dimension
+  definition: Expert audit rating of the presentation for dyslexic readers.
+  definition_verbatim: false
+  location: Appendix, expert-score correlation analysis
+  scale: 1-5
+notes: The two diagnostics are the framework; the two expert ratings come from the audit used to check
+  them.

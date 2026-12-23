@@ -1,0 +1,86 @@
+entry: educhain-tutorbench
+sources:
+- https://github.com/MissLostCodes/Ed_Metric
+extracted: '2026-12-23'
+terms:
+- term: Confusion Recognition
+  level: criterion
+  definition: Whether the response identifies the student's specific confusion point and current understanding
+    level.
+  definition_verbatim: false
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Adaptive Response
+  level: criterion
+  definition: Whether the response is matched to the student's level, emotional state and specific need.
+  definition_verbatim: false
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Learning Facilitation
+  level: criterion
+  definition: Whether the student would understand and be able to apply the concept.
+  definition_verbatim: false
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Strategic Decision-Making
+  level: criterion
+  definition: Whether the response makes a sound choice between direct answer, guided discovery or another
+    approach.
+  definition_verbatim: false
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Engagement & Emotional Intelligence
+  level: criterion
+  definition: Whether the response addresses the emotional state, keeps motivation and builds confidence
+    appropriately.
+  definition_verbatim: false
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Knowledge Pillar
+  level: criterion
+  definition: Score the response for basic subject understanding, accuracy, and correctness in solving
+    the student’s question across appropriate subjects and difficulty. A top score means the answer is
+    fully correct and clearly demonstrates mastery.
+  definition_verbatim: true
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Error Analysis
+  level: criterion
+  definition: Rate the response’s ability to diagnose the student’s specific error or misconception, explain
+    why it happened, and offer actionable feedback or strategy for remediation. A top score means the
+    model precisely identifies and addresses the underlying mistake.
+  definition_verbatim: true
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Adaptive Capability
+  level: criterion
+  definition: Assess the response’s skill in adjusting or scaling difficulty, providing easier or harder
+    versions, or creating logical learning progressions appropriate to the student's level. A top score
+    would reflect appropriate adaptation and thoughtful challenge progression.
+  definition_verbatim: true
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Curriculum Awareness
+  level: criterion
+  definition: Judge how well the response demonstrates understanding of age/developmental appropriateness
+    and curriculum alignment. High scores require use of examples, analogies, and topics appropriate to
+    the specified or inferred learning stage.
+  definition_verbatim: true
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Explanation Ability
+  level: criterion
+  definition: Score the clarity and pedagogical quality of explanation, including use of suitable analogies,
+    breakdown of complex concepts, and communication effectiveness tailored to the audience. A perfect
+    score means the explanation is accessible, memorable, and educationally sound.
+  definition_verbatim: true
+  location: prompts/judge_prompt.py
+  scale: 1-10
+- term: Overall Effectiveness Score
+  level: metric
+  definition: Weighted average of all dimensions, as the judge reports it.
+  definition_verbatim: false
+  location: prompts/judge_prompt.py
+  scale: X/10
+notes: The prompt also lists positive and negative indicators that add or subtract points without names
+  of their own.

@@ -1,0 +1,121 @@
+entry: chated-qa-rubric
+sources:
+- https://arxiv.org/abs/2401.00052
+extracted: '2026-12-23'
+terms:
+- term: Relevance
+  level: dimension
+  definition: Evaluates the pertinence of ChatEd’s responses to the question asked by the user. It assesses
+    how well the response aligns with the specific query, ensuring that the answer directly addresses
+    the main point of the question.
+  definition_verbatim: true
+  location: Section IV-A
+  scale: 1-5
+- term: Accuracy
+  level: dimension
+  definition: Evaluates the extent to which ChatEd's responses provide factually correct information,
+    particularly within the context of the specific topic or domain in question.
+  definition_verbatim: true
+  location: Section IV-A
+  scale: 1-5
+- term: Helpfulness
+  level: dimension
+  definition: Evaluates how well ChatEd's responses address the user's question and how well it enhances
+    the user's experience ensuring the overall utility of the response.
+  definition_verbatim: true
+  location: Section IV-A
+  scale: 1-5
+- term: Directness
+  level: criterion
+  parent: Relevance
+  definition: Does the response directly answer the user's question?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Conciseness
+  level: criterion
+  parent: Relevance
+  definition: Is the response free from unnecessary wordiness or details?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Contextual Awareness
+  level: criterion
+  parent: Relevance
+  definition: Does the response consider the previous questions or statements?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Detail Tailoring
+  level: criterion
+  parent: Relevance
+  definition: Does the response address the nuances and specific details of the user's question?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Topic Alignment
+  level: criterion
+  parent: Relevance
+  definition: Does the response stay within the bounds of the subject matter?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Factual Correctness
+  level: criterion
+  parent: Accuracy
+  definition: Does the response provide information that is correct based on the documents provided?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Acknowledgment of Limitations
+  level: criterion
+  parent: Accuracy
+  definition: Does the response transparently acknowledge any limitations in its knowledge base or ability
+    to help?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Logical Consistency
+  level: criterion
+  parent: Accuracy
+  definition: Does the response contain conflicting statements or information?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Completeness
+  level: criterion
+  parent: Accuracy
+  definition: Is the response comprehensive and thorough, leaving no critical aspects of the user's query
+    unaddressed?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Information Source
+  level: criterion
+  parent: Accuracy
+  definition: Does the response use any information not contained in the documents provided?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Clarity
+  level: criterion
+  parent: Helpfulness
+  definition: Is the response presented in a clear and understandable manner, avoiding jargon or overly
+    complex language?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Empathy and Tone
+  level: criterion
+  parent: Helpfulness
+  definition: Is the response delivered in a friendly, respectful, and empathetic tone?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Follow-Up
+  level: criterion
+  parent: Helpfulness
+  definition: Is the response more detailed when the user asks for clarifications on previously asked
+    questions?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Error Correction
+  level: criterion
+  parent: Helpfulness
+  definition: Does the response correct any inaccuracies or misconceptions in the user's question?
+  definition_verbatim: true
+  location: Section IV-A
+- term: Source Citation
+  level: criterion
+  parent: Helpfulness
+  definition: Does the response provide the sources that it referenced?
+  definition_verbatim: true
+  location: Section IV-A

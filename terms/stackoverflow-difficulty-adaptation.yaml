@@ -1,0 +1,57 @@
+entry: stackoverflow-difficulty-adaptation
+sources:
+- https://arxiv.org/abs/2402.14453
+extracted: '2026-12-23'
+terms:
+- term: Text Difficulty
+  level: dimension
+  definition: In contexts like language education, it’s crucial for teachers to adapt explanations to
+    match students’ vocabulary and comprehension levels. Thus, we consider this ability as a measure of
+    text difficulty.
+  definition_verbatim: true
+  location: Section 2.4
+  scale: correlation between question and response
+- term: FKGL
+  level: metric
+  parent: Text Difficulty
+  definition: Traditional readability indicator used to measure text difficulty (Flesch-Kincaid Grade
+    Level).
+  definition_verbatim: false
+  location: Section 2.4
+- term: FRE
+  level: metric
+  parent: Text Difficulty
+  definition: Traditional readability indicator used to measure text difficulty (Flesch Reading Ease).
+  definition_verbatim: false
+  location: Section 2.4
+- term: SMOG
+  level: metric
+  parent: Text Difficulty
+  definition: Traditional readability indicator used to measure text difficulty.
+  definition_verbatim: false
+  location: Section 2.4
+- term: NERF
+  level: metric
+  parent: Text Difficulty
+  definition: NERF uses manually created features based on vocabulary difficulty, sentence structure complexity,
+    the diversity of unique words, and bias to formalize text difficulty
+  definition_verbatim: true
+  location: Section 2.4
+- term: Synonymity
+  level: dimension
+  definition: To assess synonymity, it’s essential to determine if LLMs deliver the correct content.
+  definition_verbatim: true
+  location: Section 2.4
+- term: BERTScore
+  level: metric
+  parent: Synonymity
+  definition: Similarity of the generated text to the collected human answer used as reference.
+  definition_verbatim: false
+  location: Section 2.4
+- term: Redundancy
+  level: dimension
+  definition: In contexts like question-answering and education, it’s preferable for explanations to be
+    concise and without redundancy.
+  definition_verbatim: true
+  location: Section 2.4
+  scale: correlation of response length with input length

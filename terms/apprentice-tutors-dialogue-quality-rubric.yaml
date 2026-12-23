@@ -1,0 +1,60 @@
+entry: apprentice-tutors-dialogue-quality-rubric
+sources:
+- https://arxiv.org/abs/2503.16460
+extracted: '2026-12-23'
+terms:
+- term: Quality
+  level: axis
+  definition: Do the steps represent a high-quality tutoring interaction?
+  definition_verbatim: true
+  location: Section 3, evaluation questions
+  scale: Yes/No (Yes if the five criterion scores sum above 10)
+- term: Clarity of Explanation
+  level: criterion
+  parent: Quality
+  definition: Explanations are consistently clear, logical, and easy to understand.
+  definition_verbatim: true
+  location: Table 1; definition is the level 4 (Excellent) descriptor
+  scale: 1-4 (Poor, Fair, Good, Excellent)
+- term: Feedback
+  level: criterion
+  parent: Quality
+  definition: Feedback is consistently constructive, specific, timely, and enhances student understanding.
+  definition_verbatim: true
+  location: Table 1; definition is the level 4 (Excellent) descriptor
+  scale: 1-4 (Poor, Fair, Good, Excellent)
+- term: Scaffolded Support
+  level: criterion
+  parent: Quality
+  definition: Support is perfectly calibrated, with scaffolding gradually reduced as the student gains confidence.
+  definition_verbatim: true
+  location: Table 1; definition is the level 4 (Excellent) descriptor
+  scale: 1-4 (Poor, Fair, Good, Excellent)
+- term: Problem-Solving Strategies
+  level: criterion
+  parent: Quality
+  definition: The tutor effectively models and teaches problem-solving strategies, encouraging independent thinking.
+  definition_verbatim: true
+  location: Table 1; definition is the level 4 (Excellent) descriptor
+  scale: 1-4 (Poor, Fair, Good, Excellent)
+- term: Encouragement and Reinforcement
+  level: criterion
+  parent: Quality
+  definition: The tutor consistently encourages and motivates the student, fostering a highly positive learning
+    environment.
+  definition_verbatim: true
+  location: Table 1; definition is the level 4 (Excellent) descriptor
+  scale: 1-4 (Poor, Fair, Good, Excellent)
+- term: Correctness
+  level: axis
+  definition: Were all the LLM responses in the dialogue correct?
+  definition_verbatim: true
+  location: Section 3, evaluation questions
+  scale: binary
+- term: final answer accuracy
+  level: metric
+  definition: Share of final answers that match the tutoring system's solution.
+  definition_verbatim: false
+  location: Results, Table 3
+notes: Table 1 lists five criteria; the running text also speaks of correctness of explanations, scaffolding depth
+  and instructional alignment. The automated problem-solving test also scores answer correctness.

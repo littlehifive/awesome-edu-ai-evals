@@ -1,0 +1,63 @@
+entry: eduexplain
+sources:
+- https://arxiv.org/abs/2611.00802
+extracted: '2026-12-23'
+terms:
+- term: GoldSet F1
+  level: metric
+  definition: The primary benchmark metric is the corresponding F1 score, computed against the best-matching human-validated gold explanation set; only exact resource matches are credited.
+  definition_verbatim: true
+  location: Section 5.1
+- term: Concept Coverage
+  level: metric
+  definition: Core Concept Coverage measures whether the retrieved explanation addresses the central concepts required by the query, regardless of which specific resources were selected.
+  definition_verbatim: true
+  location: Section 5.2
+  scale: 0-1
+- term: Controlled GoldSet F1
+  level: metric
+  definition: F1 averaged across all gold explanation sets instead of taking the maximum (auxiliary).
+  definition_verbatim: false
+  location: Section 5.3
+- term: Set Concept Coverage
+  level: metric
+  definition: Set Concept Coverage averages this over the query's gold sets (the fraction of each set's concepts recovered by the retrieval).
+  definition_verbatim: true
+  location: Section 5.3
+- term: Attainment
+  level: metric
+  definition: GoldSet F1 normalized by the query-specific maximum achievable under a fixed retrieval budget (auxiliary).
+  definition_verbatim: false
+  location: Section 5.3
+- term: Recall@K
+  level: metric
+  definition: Share of resources appearing in any validated explanation set that are in the top K candidates (auxiliary).
+  definition_verbatim: false
+  location: Section 5.3
+- term: Role-set F1 (RS-F1)
+  level: metric
+  definition: the multiset F1 between predicted and reference roles
+  definition_verbatim: true
+  location: Section 5.4
+- term: Role-sequence similarity (RSS)
+  level: metric
+  definition: additionally penalises ordering differences via normalised edit distance
+  definition_verbatim: true
+  location: Section 5.4
+- term: Grounding faithfulness (GF)
+  level: metric
+  definition: the fraction of segments whose grounding set is non-empty and contained in the input set
+  definition_verbatim: true
+  location: Section 5.4
+- term: Grounding coverage (GCov)
+  level: metric
+  definition: Fraction of the available resource set that the storyboard uses.
+  definition_verbatim: false
+  location: Section 5.4
+- term: Budget adherence
+  level: metric
+  definition: whether the planned total duration meets the target within tolerance.
+  definition_verbatim: true
+  location: Section 5.4
+  scale: binary per storyboard
+notes: GoldSet F1 and Concept Coverage are the primary metrics; the rest are auxiliary or storyboard metrics.

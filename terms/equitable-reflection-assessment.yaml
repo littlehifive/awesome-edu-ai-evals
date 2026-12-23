@@ -1,0 +1,93 @@
+entry: equitable-reflection-assessment
+sources:
+- https://arxiv.org/abs/2511.11772
+extracted: '2026-12-23'
+terms:
+- term: Concept Understanding
+  level: dimension
+  definition: Accurate, nuanced explanation (3); Mostly clear (2); Partial/confused (1); Missing or off-topic
+    (0)
+  definition_verbatim: true
+  location: Section 4, Table 1
+  scale: 0-3 points
+- term: Real-World Application
+  level: dimension
+  definition: Specific, thoughtful (3); Reasonable or generic (2); Vague (1); None (0)
+  definition_verbatim: true
+  location: Section 4, Table 1
+  scale: 0-3 points
+- term: Reflection & Questions
+  level: dimension
+  definition: Insightful question or challenge (3); Identifies a question (2); Surface-level (1); None
+    (0)
+  definition_verbatim: true
+  location: Section 4, Table 1
+  scale: 0-3 points
+- term: Clarity & Communication
+  level: dimension
+  definition: Clear, polished (3); Minor issues (2); Hard to follow (1); Incoherent (0)
+  definition_verbatim: true
+  location: Section 4, Table 1
+  scale: 0-3 points
+- term: Correctness
+  level: criterion
+  parent: AI feedback quality
+  definition: Factually accurate; avoids hallucinations.
+  definition_verbatim: true
+  location: Section 4, Table 2
+  scale: 1-5 Likert
+- term: Alignment with Rubric
+  level: criterion
+  parent: AI feedback quality
+  definition: Closely reflects the official grading criteria.
+  definition_verbatim: true
+  location: Section 4, Table 2
+  scale: 1-5 Likert
+- term: Actionability
+  level: criterion
+  parent: AI feedback quality
+  definition: Offers specific, constructive suggestions for improvement.
+  definition_verbatim: true
+  location: Section 4, Table 2
+  scale: 1-5 Likert
+- term: Depth of Insight
+  level: criterion
+  parent: AI feedback quality
+  definition: Demonstrates nuanced, critical understanding.
+  definition_verbatim: true
+  location: Section 4, Table 2
+  scale: 1-5 Likert
+- term: Empathy & Tone
+  level: criterion
+  parent: AI feedback quality
+  definition: Supportive, respectful, and learner-appropriate.
+  definition_verbatim: true
+  location: Section 4, Table 2
+  scale: 1-5 Likert
+- term: Mean Absolute Error (MAE)
+  level: metric
+  definition: measures the average L_1 deviation across the four rubric dimensions.
+  definition_verbatim: true
+  location: Section 4, Evaluation Metrics
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: quantifies chance-corrected ordinal concordance.
+  definition_verbatim: true
+  location: Section 4, Evaluation Metrics
+- term: intraclass correlation coefficient ICC(2,1)
+  level: metric
+  definition: Computed for both Human–Human and Human–AI pairs to assess consistency at the item level.
+  definition_verbatim: false
+  location: Section 4, Evaluation Metrics
+- term: worst-band error gap (ΔMAE)
+  level: metric
+  definition: we measure the error gap Δ_MAE across learner proficiency bands to evaluate whether scoring
+    accuracy is comparable for lower- and higher-scoring learners.
+  definition_verbatim: true
+  location: Section 3, Equation 4
+- term: aggregate usefulness score Q(g)
+  level: metric
+  definition: averages ratings across the five feedback-quality dimensions.
+  definition_verbatim: true
+  location: Section 3, Equation 5
+  scale: 1-5

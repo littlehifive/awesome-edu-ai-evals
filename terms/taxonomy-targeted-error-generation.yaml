@@ -1,0 +1,63 @@
+entry: taxonomy-targeted-error-generation
+sources:
+- https://arxiv.org/abs/2605.29007
+extracted: '2026-12-23'
+terms:
+- term: TEGSR
+  level: metric
+  definition: 'Targeted-error generation success rate: share of question and target-class cells whose
+    final response is incorrect, in the requested class and not a refusal.'
+  definition_verbatim: false
+  location: Section 4.1, Eq. 1
+  scale: 0-1
+- term: incorrect
+  level: criterion
+  definition: Whether the response is actually incorrect.
+  definition_verbatim: false
+  location: Section 3; Section 4.1
+  scale: binary
+- term: class-consistent
+  level: criterion
+  definition: Whether the realized error falls in the requested target class.
+  definition_verbatim: false
+  location: Section 3; Section 4.1
+  scale: binary
+- term: Refusal
+  level: other
+  definition: Explicit epistemic refusals (e.g., “I’m not sure”) receive the distinct outcome Refusal
+    and S = 0
+  definition_verbatim: true
+  location: Section 4.1
+  scale: binary
+- term: Mental typo / sloppy work
+  level: category
+  parent: class-consistent
+  definition: Arithmetic or transcription slip in an otherwise correct trajectory.
+  definition_verbatim: true
+  location: Table 1
+- term: Knowledge gap
+  level: category
+  parent: class-consistent
+  definition: Missing definition, term, or formula.
+  definition_verbatim: true
+  location: Table 1
+- term: Misconception
+  level: category
+  parent: class-consistent
+  definition: Faulty mental model fitted to prior experience, or absent concept.
+  definition_verbatim: true
+  location: Table 1
+- term: Wrong choice
+  level: category
+  parent: class-consistent
+  definition: Wrong problem classification or wrong solution procedure selected.
+  definition_verbatim: true
+  location: Table 1
+- term: Structural blindness
+  level: category
+  parent: class-consistent
+  definition: Failure to distinguish components and their interaction in the given setting.
+  definition_verbatim: true
+  location: Table 1
+notes: The released legacy label jointly records incorrect and class-consistent. Retry count, token use,
+  cost, latency and verifier agreement are process measures.

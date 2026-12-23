@@ -1,0 +1,39 @@
+entry: jades
+sources:
+- https://aclanthology.org/2022.tsar-1.17/
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: Automatic text simplification score against reference simplifications.
+  definition_verbatim: false
+  location: Section 4
+- term: SARI
+  level: metric
+  definition: Automatic simplification score comparing output with source and references.
+  definition_verbatim: false
+  location: Section 4
+- term: BERTScore
+  level: metric
+  definition: Embedding-based similarity to the reference.
+  definition_verbatim: false
+  location: Section 4
+- term: Fluency
+  level: criterion
+  definition: Is the following sentence fluent?
+  definition_verbatim: true
+  location: Appendix B
+  scale: 1-4 Likert
+- term: Meaning Preservation
+  level: criterion
+  definition: How much of the meaning of sentence A is retained in sentence B?
+  definition_verbatim: true
+  location: Appendix B
+  scale: 1-4 Likert
+- term: Simplicity
+  level: criterion
+  definition: Is sentence B is easier to understand compared to sentence A?
+  definition_verbatim: true
+  location: Appendix B
+  scale: 1-4 Likert
+notes: Manual scores cover sampled reference, BART and EditNTS outputs.

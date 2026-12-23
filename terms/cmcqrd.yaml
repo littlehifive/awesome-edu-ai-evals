@@ -1,0 +1,37 @@
+entry: cmcqrd
+sources:
+- https://arxiv.org/abs/2306.13047
+- https://researchdatasets.cambridge.org/datasets/cambridge-multiple-choice-questions-reading-dataset
+extracted: '2026-12-23'
+terms:
+- term: acc
+  level: metric
+  definition: Accuracy of the reading comprehension system's answers on the exam questions.
+  definition_verbatim: false
+  location: Table 3-4
+- term: tcp
+  level: metric
+  definition: 'True class probability: the probability the system assigns to the correct option.'
+  definition_verbatim: false
+  location: Section 6, Tables 3-4
+- term: KL Divergence
+  level: metric
+  definition: Divergence between the true candidate answer distribution and the predicted one.
+  definition_verbatim: false
+  location: Section 4, Evaluation
+- term: Total Variation
+  level: metric
+  definition: Half the summed absolute differences between the candidate and predicted answer distributions.
+  definition_verbatim: false
+  location: Section 4, Evaluation
+- term: Hellinger
+  level: metric
+  definition: Hellinger distance between the candidate and predicted answer distributions.
+  definition_verbatim: false
+  location: Section 4, Evaluation
+- term: precision-recall
+  level: metric
+  definition: Precision-recall of detecting underperforming distractors (chosen by fewer than 10% of candidates)
+    from the lowest predicted probabilities.
+  definition_verbatim: false
+  location: Section 6, Figure 3

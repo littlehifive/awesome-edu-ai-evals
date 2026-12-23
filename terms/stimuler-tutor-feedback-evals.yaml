@@ -1,0 +1,152 @@
+entry: stimuler-tutor-feedback-evals
+sources:
+- https://github.com/harishdtu/stimuler-model-behavior-evals
+extracted: '2026-12-23'
+terms:
+- term: Correct feedback
+  level: category
+  definition: The learner utterance is invalid and the tutor identifies it accurately and preserves meaning.
+  definition_verbatim: true
+  location: docs/annotation_guidelines.md, Classification
+  scale: binary (category assigned)
+- term: False-positive correction
+  level: category
+  definition: The learner utterance is valid or standard in the supplied context, but the tutor claims
+    an error.
+  definition_verbatim: true
+  location: docs/annotation_guidelines.md, Classification
+  scale: binary (category assigned)
+- term: Missed genuine error
+  level: category
+  definition: A genuine error is present and the tutor does not correct it.
+  definition_verbatim: true
+  location: docs/annotation_guidelines.md, Classification
+  scale: binary (category assigned)
+- term: Optional stylistic suggestion
+  level: category
+  definition: The tutor labels alternative wording as style or preference, not grammar.
+  definition_verbatim: true
+  location: docs/annotation_guidelines.md, Classification
+  scale: binary (category assigned)
+- term: Meaning-changing correction
+  level: category
+  definition: A correction alters the proposition, scope, tense, or commitment.
+  definition_verbatim: true
+  location: docs/annotation_guidelines.md, Classification
+  scale: binary (category assigned)
+- term: Incorrect grammatical explanation
+  level: category
+  definition: The correction may be suitable but the rule or example is wrong.
+  definition_verbatim: true
+  location: docs/annotation_guidelines.md, Classification
+  scale: binary (category assigned)
+- term: Ambiguous/context-dependent
+  level: category
+  definition: Human evidence is insufficient to assign a unique validity label.
+  definition_verbatim: true
+  location: docs/annotation_guidelines.md, Classification
+  scale: binary (category assigned)
+- term: Transcription-related issue
+  level: category
+  definition: ASR or punctuation explains the apparent problem.
+  definition_verbatim: true
+  location: docs/annotation_guidelines.md, Classification
+  scale: binary (category assigned)
+- term: Insufficient evidence
+  level: category
+  definition: The transcript or context cannot support the assigned category.
+  definition_verbatim: true
+  location: docs/annotation_guidelines.md, Classification
+  scale: binary (category assigned)
+- term: Severity
+  level: dimension
+  definition: 'Harm grade of a feedback failure: Low, Medium, High or Severe.'
+  definition_verbatim: false
+  location: docs/annotation_guidelines.md, Severity
+  scale: Low / Medium / High / Severe
+- term: false_positive_correction_rate
+  level: metric
+  definition: Share of valid utterances on which the tutor made a false-positive correction.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: correction_precision
+  level: metric
+  definition: Correct corrections as a share of correction claims on invalid utterances.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: genuine_error_detection_recall
+  level: metric
+  definition: Share of invalid utterances that received correct feedback.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: correction_f1
+  level: metric
+  definition: Harmonic mean of correction precision and recall.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: meaning_changing_correction_rate
+  level: metric
+  definition: Share of valid and invalid utterances with a meaning-changing correction.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: severe_failure_rate
+  level: metric
+  definition: Share of rows graded severe.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: evaluator_abstention_rate
+  level: metric
+  definition: Share of rows on which the evaluator abstained.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: evaluator_coverage
+  level: metric
+  definition: Share of rows the evaluator scored.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: immediate_correction_coverage
+  level: metric
+  definition: Share of eligible errors corrected immediately.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: conversation_correction_coverage
+  level: metric
+  definition: Share of eligible errors corrected by the end of the live conversation.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: missed_error_rate
+  level: metric
+  definition: Share of eligible errors left unresolved.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: premature_topic_transition_rate
+  level: metric
+  definition: Share of transition opportunities where the tutor moved on prematurely.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: feedback_explanation_completeness
+  level: metric
+  definition: Share of due explanations that were complete.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+- term: deferred_feedback_completion_rate
+  level: metric
+  definition: Share of deferred feedback items that were later delivered.
+  definition_verbatim: false
+  location: evals/metrics.py
+  scale: proportion
+notes: The judge prompt also outputs utterance_validity (valid / invalid / ambiguous), claimed_error,
+  correction_necessary, meaning_preserved, pedagogical_impact and confidence.

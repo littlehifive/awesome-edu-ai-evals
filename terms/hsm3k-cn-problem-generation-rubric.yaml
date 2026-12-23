@@ -1,0 +1,75 @@
+entry: hsm3k-cn-problem-generation-rubric
+sources:
+- https://arxiv.org/abs/2601.11792
+extracted: '2026-12-23'
+terms:
+- term: Requirement
+  level: dimension
+  definition: '10 points: Perfectly meets all requirements. Chapter, difficulty level, and question type are completely
+    consistent with user requirements, with no involvement of any knowledge beyond the syllabus.'
+  definition_verbatim: true
+  location: Appendix A.3, judge prompt
+  scale: 0-10
+- term: Correctness - P
+  level: dimension
+  definition: '10 points: Problem conditions are sufficient, unambiguous, and logically rigorous, with a correct
+    answer existing.'
+  definition_verbatim: true
+  location: Appendix A.3, judge prompt
+  scale: 0-10
+- term: Correctness - S
+  level: dimension
+  definition: '10 points: Solution process is complete, steps are clear, reasoning is rigorous, and the final answer
+    is accurate.'
+  definition_verbatim: true
+  location: Appendix A.3, judge prompt
+  scale: 0-10
+- term: Fluency
+  level: dimension
+  definition: '10 points: Mathematical language in the problem and solution is extremely professional, precise,
+    and concise.'
+  definition_verbatim: true
+  location: Appendix A.3, judge prompt
+  scale: 0-10
+- term: Optimization
+  level: dimension
+  definition: '10 points: Optimal approach or most classic, standard solution.'
+  definition_verbatim: true
+  location: Appendix A.3, judge prompt
+  scale: 0-10
+- term: Coverage
+  level: dimension
+  definition: '10 points: Precisely examines core knowledge points and skillfully integrates multiple important
+    knowledge points.'
+  definition_verbatim: true
+  location: Appendix A.3, judge prompt
+  scale: 0-10
+- term: Innovation
+  level: dimension
+  definition: '10 points: Constructing newly defined contexts, involving new concepts, new formulas, etc.'
+  definition_verbatim: true
+  location: Appendix A.3, judge prompt
+  scale: 0-10
+- term: Computability
+  level: dimension
+  definition: '10 points: Computational load is designed perfectly.'
+  definition_verbatim: true
+  location: Appendix A.3, judge prompt
+  scale: 0-10
+- term: Discrimination
+  level: dimension
+  definition: '10 points: Excellently distinguishes students of different levels, with the optimal approach being
+    concealed.'
+  definition_verbatim: true
+  location: Appendix A.3, judge prompt
+  scale: 0-10
+- term: human preference
+  level: metric
+  definition: Evaluators' preference between expert-written and model-generated problems on correctness, fluency,
+    knowledge coverage, innovation and computational consistency.
+  definition_verbatim: false
+  location: Man-machine benchmark section
+  scale: 5-point Likert
+notes: Definitions are the 10-point anchors. The prompt's heading calls the eighth dimension Compatibility (Computational
+  Appropriateness); the main text calls it Computability. The internal evaluator splits Fluency into Fluency-P and
+  Fluency-S.

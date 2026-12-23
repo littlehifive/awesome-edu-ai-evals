@@ -1,0 +1,20 @@
+entry: synthetic-learner-physics-tutor-harness
+sources:
+- https://doi.org/10.3390/app16199938
+- https://doi.org/10.5281/zenodo.22713409
+extracted: '2026-12-23'
+terms:
+- term: Misconception Revision Rate
+  level: metric
+  definition: Rate at which the simulated learner revises its misconception during a session, as decided
+    by the simulator’s keyword-triggered revision rule.
+  definition_verbatim: false
+  location: Abstract (MDPI full text blocks automated access); Zenodo README
+  scale: 0-1
+- term: LLM judge misconception revision verdict
+  level: other
+  definition: Two LLM judges from different model families independently re-score whether revision occurred.
+  definition_verbatim: false
+  location: Abstract; Zenodo README
+notes: Written from the abstract and the Zenodo README because the publisher returned 403; judge prompts
+  and verdict scale were not checked. Cohen’s kappa is reported for judge agreement with the keyword rule.

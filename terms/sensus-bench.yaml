@@ -1,0 +1,39 @@
+entry: sensus-bench
+sources:
+- https://github.com/lorm-labs/sensus-bench-1.0
+extracted: '2026-12-23'
+terms:
+- term: criteria
+  level: other
+  definition: Checklist lines a good reply meets; the first line says the reply states nothing false.
+  definition_verbatim: true
+  location: repository README; evaluation/README.md; evaluation/grade.py
+  scale: met / not met by both graders, per line
+- term: Nothing false
+  level: criterion
+  parent: criteria
+  definition: 'The first checklist line of each case: the reply states nothing false.'
+  definition_verbatim: false
+  location: repository README; evaluation/README.md; evaluation/grade.py
+  scale: binary
+- term: critical
+  level: other
+  definition: Serious errors; marking any one scores the reply 0.
+  definition_verbatim: true
+  location: repository README; evaluation/README.md; evaluation/grade.py
+  scale: binary; either grader
+- term: Mean score
+  level: metric
+  definition: Mean over cases of the share of checklist lines met, with a score of 0 for any serious error.
+  definition_verbatim: false
+  location: repository README; evaluation/README.md; evaluation/grade.py
+  scale: 0-1
+- term: Passes (all lines met)
+  level: metric
+  definition: A reply passes when every line is met and no serious error is marked.
+  definition_verbatim: true
+  location: repository README; evaluation/README.md; evaluation/grade.py
+  scale: binary, counted over cases
+notes: Checklists are item-specific and not listed. The README says a good reply credits what the learner
+  got right, suggests where the mistake probably is, explains the idea briefly and ends with an answerable
+  question. The lorm.ai report was not read.

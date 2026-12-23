@@ -1,0 +1,58 @@
+entry: sinhala-tamil-english-mwp
+sources:
+- https://aclanthology.org/2022.inlg-main.12/
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: BLEU-1 on the test set, used to score generated math word problems against references.
+  definition_verbatim: false
+  location: Section 4.4
+- term: ROUGE-1
+  level: metric
+  definition: ROUGE-1 overlap with reference problems (reported in the appendix).
+  definition_verbatim: false
+  location: Section 4.4; Appendix
+- term: ROUGE-2
+  level: metric
+  definition: ROUGE-2 overlap with reference problems (reported in the appendix).
+  definition_verbatim: false
+  location: Section 4.4; Appendix
+- term: Time to Edit
+  level: metric
+  definition: 'TTE: Time to Edit 10 generated MWPs'
+  definition_verbatim: true
+  location: Table 12 caption
+  scale: minutes
+- term: Co-reference
+  level: category
+  definition: inconsistent co-reference
+  definition_verbatim: true
+  location: Table 11
+  scale: presence per question
+- term: Unit
+  level: category
+  definition: A numerical quantity is associated with an inconsistent unit
+  definition_verbatim: true
+  location: Table 11
+  scale: presence per question
+- term: Spelling
+  level: category
+  definition: Spelling mistakes in a word
+  definition_verbatim: true
+  location: Table 11
+  scale: presence per question
+- term: Grammar
+  level: category
+  definition: A sentence has grammar mistakes
+  definition_verbatim: true
+  location: Table 11
+  scale: presence per question
+- term: Math constraints
+  level: category
+  definition: The given numerical values do not lead to a meaningful Mathematical equation
+  definition_verbatim: true
+  location: Table 11
+  scale: presence per question
+notes: Error types are marked by human raters on generated problems. The 1-100 translation-quality rating
+  in the paper judges the dataset translations, not model output, so it is omitted.

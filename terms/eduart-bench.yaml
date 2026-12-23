@@ -1,0 +1,94 @@
+entry: eduart-bench
+sources:
+- https://github.com/hopeSerendipity/EduArt-Bench
+extracted: '2026-12-23'
+terms:
+- term: Task Fulfillment
+  level: dimension
+  definition: Aligned with the assignment's Must/Should items.
+  definition_verbatim: true
+  location: benchmark/prompts/rubric_2d.json and rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: Theme Expression & Clarity
+  level: dimension
+  definition: Is it understandable? (Judge clarity only, not originality.)
+  definition_verbatim: true
+  location: benchmark/prompts/rubric_2d.json and rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: Composition & Spatial Organization
+  level: dimension
+  definition: Layout and depth/layering.
+  definition_verbatim: true
+  location: benchmark/prompts/rubric_2d.json and rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: Color Use (including Value)
+  level: dimension
+  definition: Applicable to line art/monochrome as well (look at value contrast and layering).
+  definition_verbatim: true
+  location: benchmark/prompts/rubric_2d.json and rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: Linework & Form Clarity
+  level: dimension
+  definition: How clearly the drawing is rendered.
+  definition_verbatim: true
+  location: benchmark/prompts/rubric_2d.json and rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: Creativity & Imagination
+  level: dimension
+  definition: Originality of ideas (allow strong ideas even if technique is weak).
+  definition_verbatim: true
+  location: benchmark/prompts/rubric_2d.json and rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: Completion & Refinement
+  level: dimension
+  definition: Whether the work is finished, workload is adequate, and details/finishing are done (based
+    only on observable evidence; do not infer subjective 'effort').
+  definition_verbatim: true
+  location: benchmark/prompts/rubric_2d.json and rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: Overall Performance
+  level: dimension
+  definition: Overall teaching-quality as a finished assignment product.
+  definition_verbatim: true
+  location: benchmark/prompts/rubric_2d.json and rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: Composition & Structural Organization
+  level: dimension
+  definition: Structure, proportion, balance, and pose.
+  definition_verbatim: true
+  location: rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: Craftsmanship & Form Clarity
+  level: dimension
+  definition: Build quality and clarity of form.
+  definition_verbatim: true
+  location: rubric_3d.json
+  scale: 1-5 (anchors at 1, 3, 5)
+- term: qwk
+  level: metric
+  definition: Quadratic weighted kappa between model and expert ratings.
+  definition_verbatim: false
+  location: methods/aesthetic_fedc/src/metrics.py and benchmark/results/result.csv
+- term: mae
+  level: metric
+  definition: Mean absolute error between model and expert ratings.
+  definition_verbatim: false
+  location: methods/aesthetic_fedc/src/metrics.py and benchmark/results/result.csv
+- term: mse
+  level: metric
+  definition: Mean squared error between model and expert ratings.
+  definition_verbatim: false
+  location: methods/aesthetic_fedc/src/metrics.py and benchmark/results/result.csv
+- term: exact
+  level: metric
+  definition: Share of ratings on which the model matches the expert score exactly.
+  definition_verbatim: false
+  location: methods/aesthetic_fedc/src/metrics.py and benchmark/results/result.csv
+- term: srcc
+  level: metric
+  definition: Spearman rank correlation between model and expert ratings.
+  definition_verbatim: false
+  location: methods/aesthetic_fedc/src/metrics.py and benchmark/results/result.csv
+notes: Listed definitions for shared dimensions are from the 2D rubric; the 3D rubric has two differently
+  named dimensions (listed separately) and words some definitions differently. The book chapter was not
+  read.

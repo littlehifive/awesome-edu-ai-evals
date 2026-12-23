@@ -1,0 +1,33 @@
+entry: predict-score
+sources:
+- https://scienceandculture-isna.org/uploads/latestIssue/1793094558_15_Atanu_Kumar_Paul.pdf
+extracted: '2026-12-23'
+terms:
+- term: Topic Relevance
+  level: metric
+  definition: how well a question aligns with the given topic using keyword overlap, concept coverage,
+    and semantic similarity
+  definition_verbatim: true
+  location: Proposed Methodology and Evaluation Metrics
+- term: Bloom Accuracy
+  level: metric
+  definition: whether the question matches the intended cognitive level in Bloom’s Taxonomy
+  definition_verbatim: true
+  location: Proposed Methodology and Evaluation Metrics
+  scale: expert validated, reported as percent
+- term: Marks Alignment
+  level: metric
+  definition: ensures that the question’s difficulty is appropriate for the assigned marks, maintaining
+    fairness in assessment
+  definition_verbatim: true
+  location: Proposed Methodology and Evaluation Metrics
+  scale: expert validated, reported as percent
+- term: Predict Score
+  level: metric
+  definition: Weighted sum of the relevance score, Bloom alignment and marks alignment; the paper also
+    calls it the pedagogical score.
+  definition_verbatim: false
+  location: Proposed Methodology and Evaluation Metrics
+  scale: weighted sum; weights not printed
+notes: Semantic similarity (cosine) is a component of relevance. Table I reports an Overall Accuracy per
+  model.

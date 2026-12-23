@@ -1,0 +1,116 @@
+entry: cognitiveqg
+sources:
+- https://github.com/cognitiveqg2026-hub/cognitiveQG
+- https://github.com/cognitiveqg2026-hub/cognitiveQG/blob/main/prompts/llm_judge/rubric_scalar.txt
+extracted: '2026-12-23'
+terms:
+- term: Interpretation
+  level: dimension
+  definition: One of Facione's six critical-thinking phases; the model's trace fields for this phase are compared
+    with the expert annotation.
+  definition_verbatim: false
+  location: prompts/P1_main_baseline_prompt.txt
+- term: Analysis
+  level: dimension
+  definition: One of Facione's six critical-thinking phases; the model's trace fields for this phase are compared
+    with the expert annotation.
+  definition_verbatim: false
+  location: prompts/P1_main_baseline_prompt.txt
+- term: Inference
+  level: dimension
+  definition: One of Facione's six critical-thinking phases; the model's trace fields for this phase are compared
+    with the expert annotation.
+  definition_verbatim: false
+  location: prompts/P1_main_baseline_prompt.txt
+- term: Evaluation
+  level: dimension
+  definition: One of Facione's six critical-thinking phases; the model's trace fields for this phase are compared
+    with the expert annotation.
+  definition_verbatim: false
+  location: prompts/P1_main_baseline_prompt.txt
+- term: Explanation
+  level: dimension
+  definition: One of Facione's six critical-thinking phases; the model's trace fields for this phase are compared
+    with the expert annotation.
+  definition_verbatim: false
+  location: prompts/P1_main_baseline_prompt.txt
+- term: Self-Regulation
+  level: dimension
+  definition: One of Facione's six critical-thinking phases; the model's trace fields for this phase are compared
+    with the expert annotation.
+  definition_verbatim: false
+  location: prompts/P1_main_baseline_prompt.txt
+- term: Reasoning Depth
+  level: criterion
+  definition: 5 = Targets a deep logical assumption, inferential gap, unstated premise, or causal claim that requires
+    substantive reasoning to answer.
+  definition_verbatim: true
+  location: prompts/llm_judge/rubric_scalar.txt
+  scale: 1-5
+- term: Contextual Relevance
+  level: criterion
+  definition: 5 = Directly and specifically addresses a claim, term, or inferential move in THIS argument. Could
+    not be asked of a generic argument on a different topic.
+  definition_verbatim: true
+  location: prompts/llm_judge/rubric_scalar.txt
+  scale: 1-5
+- term: Critical Thinking Stimulation
+  level: criterion
+  definition: 5 = Compels the respondent to interrogate their own reasoning, assumptions, or evidence. A good answer
+    requires genuine intellectual effort.
+  definition_verbatim: true
+  location: prompts/llm_judge/rubric_scalar.txt
+  scale: 1-5
+- term: Pedagogical Equivalence
+  level: criterion
+  definition: 5 = Probes the EXACT SAME reasoning weakness, assumption, or cognitive gap as the reference question,
+    even if the wording is entirely different.
+  definition_verbatim: true
+  location: prompts/llm_judge/rubric_scalar.txt
+  scale: 1-5
+- term: Semantic Equivalence
+  level: criterion
+  definition: Do both questions, when answered, produce the same type of critical reflection in the respondent about
+    the SAME specific aspect of the argument?
+  definition_verbatim: true
+  location: prompts/llm_judge/rubric_scalar.txt
+  scale: 1-5
+- term: Focus Appropriateness
+  level: criterion
+  definition: 5 = Targets an appropriate and specific Socratic focus for this argument (e.g., evidence quality,
+    hidden assumptions, causal reasoning, overgeneralization, vague terms, alternative perspectives, credibility).
+  definition_verbatim: true
+  location: prompts/llm_judge/rubric_scalar.txt
+  scale: 1-5
+- term: Combined Reasoning Trace Score
+  level: metric
+  definition: Per-argument weighted sum of exact match over single-label fields, set Jaccard over multi-label fields
+    and token Jaccard over span/text fields against the expert annotation.
+  definition_verbatim: false
+  location: src/score_v41/README.md, Eq. 2
+- term: exact match
+  level: metric
+  definition: mean exact match over 16 single-label fields
+  definition_verbatim: true
+  location: src/score_v41/README.md
+- term: set Jaccard
+  level: metric
+  definition: mean set Jaccard over 4 multi-label fields
+  definition_verbatim: true
+  location: src/score_v41/README.md
+- term: token-level Jaccard
+  level: metric
+  definition: mean token-level Jaccard over 21 span/text fields
+  definition_verbatim: true
+  location: src/score_v41/README.md
+- term: BERTScore
+  level: metric
+  definition: Used with support-weighted F1 in the per-field baseline tables.
+  definition_verbatim: false
+  location: README; src/score_v41/README.md, Known scope limits
+- term: F1
+  level: metric
+  definition: Support-weighted F1 per annotation field.
+  definition_verbatim: false
+  location: src/score_v41/README.md, Known scope limits
+notes: The IEEE Access paper was not read (bot check); all terms come from the repository.

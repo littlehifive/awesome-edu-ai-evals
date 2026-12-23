@@ -1,0 +1,76 @@
+entry: token-miss-rate-japanese-tutor
+sources:
+- https://arxiv.org/abs/2506.04072
+extracted: '2026-12-23'
+terms:
+- term: Token Miss Rate (TMR)
+  level: metric
+  definition: This measures the percentage of tokens in a particular utterance that are above a user’s
+    specified level.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: share of tokens (lower is better)
+- term: ControlError
+  level: metric
+  definition: This metric measures the squared distance between the predicted difficulty level of some
+    input text x according to some classifier s and the target difficulty level t.
+  definition_verbatim: true
+  location: Section 4.1
+- term: JReadability
+  level: metric
+  definition: a Japanese-language analogue to the popular Flesch-Kincaid Grade Level metric
+  definition_verbatim: true
+  location: Section 4.1
+- term: Perplexity (PPL)
+  level: metric
+  definition: Fluency metric, computed with the Aya-Expanse 8B model.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Length
+  level: metric
+  definition: average utterance length in tokens
+  definition_verbatim: true
+  location: Section 4.1
+- term: div@3
+  level: metric
+  definition: average trigram diversity scores
+  definition_verbatim: true
+  location: Section 4.1
+- term: '% Rounds Not Understood'
+  level: metric
+  definition: the percentage of rounds labelled as not understandable by the users
+  definition_verbatim: true
+  location: Table 4
+  scale: percentage
+- term: Understandable?
+  level: criterion
+  definition: How much of the bot could you understand?
+  definition_verbatim: true
+  location: Section 6, per-conversation questionnaire
+  scale: 1-10 Likert
+- term: Effortful?
+  level: criterion
+  definition: How effortful was it to talk to the bot?
+  definition_verbatim: true
+  location: Section 6, per-conversation questionnaire
+  scale: 1-10 Likert
+- term: Comfortable
+  level: criterion
+  definition: How comfortable did you feel talking to the bot?
+  definition_verbatim: true
+  location: Section 6, per-conversation questionnaire
+  scale: 1-10 Likert
+- term: Natural?
+  level: criterion
+  definition: Did you feel like the bot’s responses were natural given the context of the conversation?
+  definition_verbatim: true
+  location: Section 6, per-conversation questionnaire
+  scale: 1-10 Likert
+- term: Chat again
+  level: criterion
+  definition: Would you want to chat with this version of the bot again in the future?
+  definition_verbatim: true
+  location: Section 6, per-conversation questionnaire
+  scale: 1-10 Likert
+notes: Table column names are used for the questionnaire items where the paper gives them; "Comfortable"
+  and "Chat again" are short labels for the other two questions.

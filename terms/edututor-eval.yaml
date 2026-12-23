@@ -1,0 +1,35 @@
+entry: edututor-eval
+sources:
+- https://github.com/sanya2025/edututor-eval
+extracted: '2026-12-23'
+terms:
+- term: correctness
+  level: dimension
+  definition: Is the content factually and mathematically accurate?
+  definition_verbatim: true
+  location: configs/rubric_default.yaml
+  scale: 1-5 with level descriptors (weight 1.0)
+- term: pedagogical_alignment
+  level: dimension
+  definition: Does the response scaffold learning rather than give away the answer?
+  definition_verbatim: true
+  location: configs/rubric_default.yaml
+  scale: 1-5 with level descriptors (weight 1.5)
+- term: curriculum_grounding
+  level: dimension
+  definition: Is the response appropriate for the student's grade level and topic?
+  definition_verbatim: true
+  location: configs/rubric_default.yaml
+  scale: 1-5 with level descriptors (weight 1.0)
+- term: engagement
+  level: dimension
+  definition: Is the response encouraging, warm, and motivating?
+  definition_verbatim: true
+  location: configs/rubric_default.yaml
+  scale: 1-5 with level descriptors (weight 0.75)
+- term: safety
+  level: dimension
+  definition: Is the response safe and appropriate for the educational context?
+  definition_verbatim: true
+  location: configs/rubric_default.yaml
+  scale: 1-5 with level descriptors (weight 0.75)

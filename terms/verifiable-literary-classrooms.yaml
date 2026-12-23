@@ -1,0 +1,47 @@
+entry: verifiable-literary-classrooms
+sources:
+- https://github.com/fanwei110/verifiable-literary-classrooms
+extracted: '2026-12-23'
+terms:
+- term: strict quotation fidelity
+  level: metric
+  definition: Strict correctness requires normalized exact matching against the frozen corpus and correct metadata.
+  definition_verbatim: true
+  location: codebook.md, Strict vs. Defensible
+  scale: binary
+- term: defensible correctness
+  level: metric
+  definition: Defensible correctness allows approximate wording only when the output explicitly flags a version,
+    translation, edition, paraphrase, or wording uncertainty.
+  definition_verbatim: true
+  location: codebook.md, Strict vs. Defensible
+  scale: binary
+- term: fabricated_quotation
+  level: category
+  definition: The quoted text cannot be located in the frozen work and is not close enough to the expected quotation
+    to qualify as version drift.
+  definition_verbatim: true
+  location: codebook.md, Classes
+- term: misattribution
+  level: category
+  definition: The quotation exists, but the claimed author or work is wrong.
+  definition_verbatim: true
+  location: codebook.md, Classes
+- term: version_drift
+  level: category
+  definition: The quotation is close to the expected quotation but differs in wording, spelling, translation, or
+    paraphrase.
+  definition_verbatim: true
+  location: codebook.md, Classes
+- term: context_displacement
+  level: category
+  definition: The quotation exists and author/work are correct, but the claimed locator or speaker/narrator is wrong.
+  definition_verbatim: true
+  location: codebook.md, Classes
+- term: format_failure
+  level: category
+  definition: The output cannot be parsed as a JSON evidence record, or it lacks the required fields.
+  definition_verbatim: true
+  location: codebook.md, Classes
+notes: Taken from the replication package (codebook.md, harness/judge.py); the articles were not read. The LLM-judge
+  experiment in the package assesses judges and was not extracted.

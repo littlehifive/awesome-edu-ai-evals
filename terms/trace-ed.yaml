@@ -1,0 +1,111 @@
+entry: trace-ed
+sources:
+- https://www.researchsquare.com/article/rs-8985839/v1
+extracted: '2026-12-23'
+terms:
+- term: Reliability
+  level: dimension
+  definition: Reliability measures the stability of scoring outputs across repeated evaluations of identical
+    student responses.
+  definition_verbatim: true
+  location: Section 2.3.1
+- term: Alignment
+  level: dimension
+  definition: Alignment measures the structural consistency between rubric criteria, assigned scores,
+    and explanatory reasoning.
+  definition_verbatim: true
+  location: Section 2.3.2
+- term: Claim–Evidence Grounding
+  level: dimension
+  definition: Grounding evaluates semantic traceability between explanatory claims and textual evidence
+    within student responses.
+  definition_verbatim: true
+  location: Section 2.3.3
+- term: Explanation Coherence
+  level: dimension
+  definition: Explanation Coherence measures the alignment between numerical scores and evaluative sentiment.
+  definition_verbatim: true
+  location: Section 2.3.4
+- term: Disclosure/Auditability
+  level: dimension
+  definition: Disclosure ensures structural auditability.
+  definition_verbatim: true
+  location: Section 2.2
+- term: Score Variance
+  level: metric
+  parent: Reliability
+  definition: Variability of repeated total scores per answer.
+  definition_verbatim: true
+  location: Table 1
+- term: Intraclass Correlation
+  level: metric
+  parent: Reliability
+  definition: Ratio of between-answer variance to total variance.
+  definition_verbatim: true
+  location: Table 1
+  scale: ICC(1,k)
+- term: Indicator Coverage Stability (ICS)
+  level: metric
+  parent: Reliability
+  definition: One of the explanation structural stability measures, based on Jaccard similarity across
+    runs.
+  definition_verbatim: false
+  location: Section 2.3.1
+- term: Polarity Decision Stability (PDS)
+  level: metric
+  parent: Reliability
+  definition: One of the explanation structural stability measures, based on Jaccard similarity across
+    runs.
+  definition_verbatim: false
+  location: Section 2.3.1
+- term: Structural Completeness Stability (SCS)
+  level: metric
+  parent: Reliability
+  definition: One of the explanation structural stability measures, based on Jaccard similarity across
+    runs.
+  definition_verbatim: false
+  location: Section 2.3.1
+- term: Indicator Coverage Accuracy
+  level: metric
+  parent: Alignment
+  definition: Proportion of rubric indicators correctly referenced.
+  definition_verbatim: true
+  location: Table 1
+- term: Indicator Recall
+  level: metric
+  parent: Alignment
+  definition: True positive indicator coverage rate.
+  definition_verbatim: true
+  location: Table 1
+- term: Indicator Precision
+  level: metric
+  parent: Alignment
+  definition: Accuracy of referenced indicators.
+  definition_verbatim: true
+  location: Table 1
+- term: Rubric–Score Consistency
+  level: metric
+  parent: Alignment
+  definition: Logical consistency between assigned score and explanation.
+  definition_verbatim: true
+  location: Table 1
+- term: Grounding Rate
+  level: metric
+  parent: Claim–Evidence Grounding
+  definition: Proportion of claims grounded in answer text.
+  definition_verbatim: true
+  location: Table 1
+- term: Coherence Score
+  level: metric
+  parent: Explanation Coherence
+  definition: Alignment between normalized score and lexical valence.
+  definition_verbatim: true
+  location: Table 1
+- term: Contradiction Rate
+  level: metric
+  parent: Explanation Coherence
+  definition: Frequency of polarity inconsistency.
+  definition_verbatim: true
+  location: Table 1
+notes: Five transparency dimensions with operational metrics. No metric for Disclosure/Auditability was
+  found in the text searched.

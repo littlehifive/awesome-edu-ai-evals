@@ -1,0 +1,57 @@
+entry: koutcheme-programming-feedback-rubric
+sources:
+- https://arxiv.org/abs/2407.04873
+extracted: '2026-12-23'
+terms:
+- term: EXPLANATION ACCURATE
+  level: criterion
+  definition: the explanation identifies and correctly explains the bug in the student program.
+  definition_verbatim: true
+  location: Section 3.2, Grading Criteria
+  scale: binary
+- term: EXPLANATION SELECTIVE
+  level: criterion
+  definition: the explanation does not mention non-existent (or non-relevant) bugs or issues.
+  definition_verbatim: true
+  location: Section 3.2, Grading Criteria
+  scale: binary
+- term: EXPLANATION CLEAR
+  level: criterion
+  definition: 'the explanation is easy to understand for a novice programmer, presented in a readable
+    format and contains the right amount of information. Note: this criterion is independent of the correctness
+    of the explanations.'
+  definition_verbatim: true
+  location: Section 3.2, Grading Criteria
+  scale: binary
+- term: FIXES ACCURATE
+  level: criterion
+  definition: the required bug fixes are laid out and explained.
+  definition_verbatim: true
+  location: Section 3.2, Grading Criteria
+  scale: binary
+- term: FIXES SELECTIVE
+  level: criterion
+  definition: no unnecessary or irrelevant changes are outlined;
+  definition_verbatim: true
+  location: Section 3.2, Grading Criteria
+  scale: binary
+- term: FIXES CLEAR
+  level: criterion
+  definition: the proposed fixes are succinct and mention the unique changes to perform in the code.
+  definition_verbatim: true
+  location: Section 3.2, Grading Criteria
+  scale: binary
+- term: f0.5 score
+  level: metric
+  definition: Weighted average f0.5 used to compare each LLM judge or jury with the human annotations,
+    as it accounts for false positives and potential class imbalances.
+  definition_verbatim: false
+  location: Section 3.3, Evaluation
+- term: kappa score
+  level: metric
+  definition: Cohen's kappa agreement between judge and human annotations, reported to complement f0.5.
+  definition_verbatim: false
+  location: Section 3.3, Evaluation
+notes: The six criteria are EA, ES, EC, FA, FS, FC. The paper also reports the groups E_all (all explanation
+  criteria correct), F_all (all fix criteria) and ALL. f0.5 and kappa score the LLM judges, not the feedback
+  itself.

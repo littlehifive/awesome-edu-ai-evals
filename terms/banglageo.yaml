@@ -1,0 +1,50 @@
+entry: banglageo
+sources:
+- https://arxiv.org/abs/2612.24448
+extracted: '2026-12-23'
+terms:
+- term: exact-match accuracy
+  level: metric
+  definition: Share of open-answer predictions matching the reference after normalization.
+  definition_verbatim: false
+  location: Section 4.4
+- term: accuracy
+  level: metric
+  definition: Share of correct answers on multiple-choice and statement-verification items.
+  definition_verbatim: false
+  location: Section 4.4
+- term: macro-averaged F1
+  level: metric
+  definition: F1 averaged over the true and false classes in statement verification.
+  definition_verbatim: false
+  location: Section 4.4
+- term: AUROC
+  level: metric
+  definition: Area under the ROC curve for statement verification, reported because of class imbalance.
+  definition_verbatim: false
+  location: Section 4.4
+- term: visual perception
+  level: dimension
+  definition: Error rating for diagram interpretation.
+  definition_verbatim: false
+  location: Section 5.2 and Appendix D
+  scale: 0 (severe error), 1 (partial error), 2 (no error)
+- term: knowledge
+  level: dimension
+  definition: Error rating for geometric concepts and theorems.
+  definition_verbatim: false
+  location: Section 5.2 and Appendix D
+  scale: 0 (severe error), 1 (partial error), 2 (no error)
+- term: reasoning
+  level: dimension
+  definition: Error rating for derivations and calculations.
+  definition_verbatim: false
+  location: Section 5.2 and Appendix D
+  scale: 0 (severe error), 1 (partial error), 2 (no error)
+- term: language
+  level: dimension
+  definition: Error rating for understanding of Bangla statements and terminology.
+  definition_verbatim: false
+  location: Section 5.2 and Appendix D
+  scale: 0 (severe error), 1 (partial error), 2 (no error)
+notes: The four human-rated dimensions sum to 0-8 and were applied to 144 responses on diagram problems.

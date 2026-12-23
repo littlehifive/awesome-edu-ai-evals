@@ -1,0 +1,43 @@
+entry: jorgpt-student-answers
+sources:
+- https://zenodo.org/records/18981627
+- https://zenodo.org/records/18981627/files/dataset_en.csv
+extracted: '2026-12-23'
+terms:
+- term: teacher_grade
+  level: other
+  definition: Grade the human instructor gave the student answer.
+  definition_verbatim: false
+  location: Zenodo record, dataset_en.csv columns
+  scale: 0-10
+- term: total_score
+  level: other
+  definition: Overall grade each LLM grader and the LLM judge assign to the answer.
+  definition_verbatim: false
+  location: Zenodo record, dataset_en.csv columns
+  scale: 0-10
+- term: coverage_accuracy
+  level: criterion
+  definition: Field of the LLM grading schema scoring how accurately the answer covers the expected content.
+  definition_verbatim: false
+  location: Zenodo record, dataset_en.csv columns
+  scale: numeric
+- term: justification_reasoning
+  level: criterion
+  definition: Field of the LLM grading schema scoring the answer's justification and reasoning.
+  definition_verbatim: false
+  location: Zenodo record, dataset_en.csv columns
+  scale: numeric
+- term: terminology_clarity
+  level: criterion
+  definition: Field of the LLM grading schema scoring terminology and clarity.
+  definition_verbatim: false
+  location: Zenodo record, dataset_en.csv columns
+  scale: numeric
+- term: learning_transfer
+  level: criterion
+  definition: Field of the LLM grading schema flagging whether learning transfer applies and the bonus given.
+  definition_verbatim: false
+  location: Zenodo record, dataset_en.csv columns
+  scale: applies (true/false) plus bonus
+notes: The source names no agreement metric (Pearson and Spearman are only future analyses); the scoring implied is agreement of LLM grades with teacher grades. The data descriptor at MDPI refuses automated access; criteria are read from the released CSV.

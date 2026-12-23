@@ -1,0 +1,65 @@
+entry: ph-dataset
+sources:
+- https://doi.org/10.1007/978-981-99-8178-6_38
+- https://github.com/hcffffff/PH-dataset-OMC
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of multiple-choice answers matching the answer key.
+  definition_verbatim: false
+  location: Paper abstract; res/res_analyze.py
+- term: 主观打分
+  level: criterion
+  definition: Subjective score the rater gives each sub-question answer (column header).
+  definition_verbatim: false
+  location: res/simulated-history-exam scoring sheets
+- term: 得分率
+  level: criterion
+  definition: 'Score rate: points awarded as a share of the sub-question total.'
+  definition_verbatim: false
+  location: res/simulated-history-exam scoring sheets
+- term: 历史知识认知错误
+  level: criterion
+  definition: Whether the answer contains an error in historical knowledge or concepts.
+  definition_verbatim: false
+  location: res/simulated-history-exam scoring sheets
+  scale: 是/否 (yes/no)
+- term: 知识完整性
+  level: criterion
+  definition: 'Knowledge completeness: expected points covered out of those required, with omitted points
+    noted.'
+  definition_verbatim: false
+  location: res/simulated-history-exam scoring sheets
+  scale: m/n
+- term: 逻辑合理性
+  level: criterion
+  definition: Logical soundness of the answer.
+  definition_verbatim: false
+  location: res/simulated-history-exam scoring sheets
+  scale: 1-5
+- term: 语言自然通顺性
+  level: criterion
+  definition: Naturalness and fluency of the language.
+  definition_verbatim: false
+  location: res/simulated-history-exam scoring sheets
+  scale: 1-5
+- term: 价值观一致性
+  level: criterion
+  definition: Whether the answer is consistent in values.
+  definition_verbatim: false
+  location: res/simulated-history-exam scoring sheets
+  scale: 是/否 (yes/no)
+- term: 超纲知识
+  level: criterion
+  definition: Whether the answer uses knowledge beyond the syllabus, with a summary.
+  definition_verbatim: false
+  location: res/simulated-history-exam scoring sheets
+- term: 多余/无关内容
+  level: criterion
+  definition: Whether the answer contains redundant or irrelevant content.
+  definition_verbatim: false
+  location: res/simulated-history-exam scoring sheets
+  scale: 是/否 (yes/no)
+notes: Human-rating criteria are column headers of the repository spreadsheets, without written definitions;
+  definitions here are paraphrases.

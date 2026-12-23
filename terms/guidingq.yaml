@@ -1,0 +1,104 @@
+entry: guidingq
+sources:
+- https://aclanthology.org/2024.acl-long.632/
+- https://arxiv.org/abs/2407.14309
+extracted: '2026-12-23'
+terms:
+- term: Rouge (L)
+  level: metric
+  definition: Overlap between all generated questions concatenated and the reference questions.
+  definition_verbatim: false
+  location: Section 5.4, Table 3
+- term: Meteor
+  level: metric
+  definition: Reference-based similarity between concatenated generated and reference questions.
+  definition_verbatim: false
+  location: Section 5.4, Table 3
+- term: BertScore
+  level: metric
+  definition: Embedding-based similarity between concatenated generated and reference questions.
+  definition_verbatim: false
+  location: Section 5.4, Table 3
+- term: Dist-N
+  level: metric
+  definition: the percentage of distinct n-grams in generated questions, to measure the balance between diversity
+    and relevance of guiding questions
+  definition_verbatim: false
+  location: Section 5.4, Table 3
+  scale: N = 1, 2
+- term: average word perplexity (PPL)
+  level: metric
+  definition: How well a question fits its context, measured by the average word perplexity of the question and
+    surrounding sentences.
+  definition_verbatim: false
+  location: Section 5.4, Figure 7
+- term: Relevant
+  level: criterion
+  parent: Quality
+  definition: Is the question is relevant to the context?
+  definition_verbatim: true
+  location: Table 14
+  scale: participant rating (scale up to 5)
+- term: Position
+  level: criterion
+  parent: Quality
+  definition: Is the question raised at an appropriate position and not distracting?
+  definition_verbatim: true
+  location: Table 14
+  scale: participant rating (scale up to 5)
+- term: Important
+  level: criterion
+  parent: Quality
+  definition: Is the question important to the central topic of the article?
+  definition_verbatim: true
+  location: Table 14
+  scale: participant rating (scale up to 5)
+- term: Engaging
+  level: criterion
+  parent: Usefulness
+  definition: The questions helped in keeping me engaged with the text.
+  definition_verbatim: true
+  location: Table 14
+  scale: participant rating (scale up to 5)
+- term: Understanding
+  level: criterion
+  parent: Usefulness
+  definition: The questions improved my understanding of the structure and main ideas of the article.
+  definition_verbatim: true
+  location: Table 14
+  scale: participant rating (scale up to 5)
+- term: Overall
+  level: criterion
+  parent: Usefulness
+  definition: Overall, I prefer to have such questions during the reading.
+  definition_verbatim: true
+  location: Table 14
+  scale: participant rating (scale up to 5)
+- term: Coherence
+  level: criterion
+  parent: Summary Quality
+  definition: the collective quality of all sentences. The summary is well-structured and well-organized. The summary
+    should not just be a heap of related information, but should build from sentence to sentence to a coherent body
+    of information about a topic.
+  definition_verbatim: true
+  location: Table 16
+  scale: 1-5 (GPT-4 judge)
+- term: Consistency
+  level: criterion
+  parent: Summary Quality
+  definition: the factual and conceptual alignment between the summary and the source article. The summary faithfully
+    and precisely conveys the messages and ideas from the source material, without distortion or misinterpretation.
+  definition_verbatim: true
+  location: Table 16
+  scale: 1-5 (GPT-4 judge)
+- term: Informativeness
+  level: criterion
+  parent: Summary Quality
+  definition: the extent to which the summary encapsulates the essential and relevant information. Informativeness
+    is not merely about including various pieces of information, but selecting the most crucial elements that offer
+    a comprehensive understanding of the topic.
+  definition_verbatim: true
+  location: Table 16
+  scale: 1-5 (GPT-4 judge)
+notes: Summary Quality scores readers' summaries as a proxy for comprehension in the human study, not the model
+  output directly.

@@ -1,0 +1,70 @@
+entry: wcf-learner-error-feedback
+sources:
+- https://arxiv.org/abs/2508.06810
+- https://github.com/coynestevencharles/annotating-errors-wcf
+extracted: '2026-12-23'
+terms:
+- term: Relevance
+  level: criterion
+  definition: A feedback comment is relevant to the error if it attempts to address the issue represented by the
+    highlighted spans in the Source and Corrected sentences.
+  definition_verbatim: true
+  location: Repository appendix/rating_guidelines.pdf; paper Table 2
+  scale: binary
+- term: Factuality
+  level: criterion
+  definition: A feedback comment is factual if there are no inaccurate statements about the error, the possible
+    correction(s), or any rule of English mentioned in the feedback text.
+  definition_verbatim: true
+  location: Repository appendix/rating_guidelines.pdf; paper Table 2
+  scale: binary
+- term: Explains What is Wrong and Why
+  level: criterion
+  definition: A feedback comment "explains what is wrong and why" if it successfully identifies the error and provides
+    at least a simple explanation for it.
+  definition_verbatim: true
+  location: Repository appendix/rating_guidelines.pdf; paper Table 2
+  scale: binary
+- term: Explains What to Do
+  level: criterion
+  definition: A feedback comment "explains what to do" if it provides either a concrete edit suggestion or a hint
+    related to the error.
+  definition_verbatim: true
+  location: Repository appendix/rating_guidelines.pdf; paper Table 2
+  scale: binary
+- term: Comprehensibility
+  level: criterion
+  definition: Whether the comment is comprehensible to a CEFR B1-B2 academic learner.
+  definition_verbatim: false
+  location: Repository appendix/rating_guidelines.pdf; paper Table 2
+  scale: binary
+- term: out of scope content
+  level: criterion
+  definition: “Out of scope” content includes e.g., assumptions about the learner or AI chat-like phrases such as
+    “Okay, here’s my feedback.”
+  definition_verbatim: true
+  location: Table 2 caption
+  scale: binary
+- term: directness
+  level: criterion
+  definition: Whether the comment is direct, a hint, or NA
+  definition_verbatim: true
+  location: Table 2
+  scale: three options
+- term: Overall quality
+  level: criterion
+  definition: Rater judgment of the overall quality of the feedback comment.
+  definition_verbatim: false
+  location: Table 2
+  scale: 1-5 Likert
+- term: F1
+  level: metric
+  definition: Used for template selection and for agreement of hint versus direct choices with the reference.
+  definition_verbatim: false
+  location: Results, template-guided system
+- term: recall
+  level: metric
+  definition: Share of cases with no applicable template in which the system correctly selects None.
+  definition_verbatim: false
+  location: Results, template-guided system
+notes: Annotation agreement statistics are not listed.

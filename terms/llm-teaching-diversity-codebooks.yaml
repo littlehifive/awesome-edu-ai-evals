@@ -1,0 +1,68 @@
+entry: llm-teaching-diversity-codebooks
+sources:
+- https://arxiv.org/abs/2611.14828
+extracted: '2026-12-23'
+terms:
+- term: understandable
+  level: criterion
+  definition: written in clear language that is complete enough to interpret in context
+  definition_verbatim: true
+  location: Section 4.2 (Acceptability Checks)
+  scale: binary
+- term: solvable
+  level: criterion
+  definition: A problem is solvable if it provides enough information to determine a valid solution.
+  definition_verbatim: true
+  location: Section 4.2 (Acceptability Checks)
+  scale: binary
+- term: unit-relevant
+  level: criterion
+  definition: A problem is unit-relevant if it addresses the mathematical content described for the target
+    unit.
+  definition_verbatim: true
+  location: Section 4.2 (Acceptability Checks)
+  scale: binary
+- term: accurate
+  level: criterion
+  definition: A comment is accurate if its assessment of the student’s writing is true and does not invent
+    or misdiagnose an issue.
+  definition_verbatim: true
+  location: Section 4.2 (Acceptability Checks)
+  scale: binary
+- term: context-relevant
+  level: criterion
+  definition: It is context-relevant if it offers a meaningful observation or suggestion to support the
+    student’s writing or development as a writer.
+  definition_verbatim: true
+  location: Section 4.2 (Acceptability Checks)
+  scale: binary
+- term: Self-BLEU
+  level: metric
+  definition: Mean pairwise BLEU-3 among outputs, used as lexical similarity (lower means more diverse).
+  definition_verbatim: false
+  location: Section 5.1
+- term: Embedding Similarity
+  level: metric
+  definition: Mean pairwise cosine similarity among output embeddings, used as semantic similarity.
+  definition_verbatim: false
+  location: Section 5.2
+- term: Math Task Type
+  level: dimension
+  definition: Codebook for classifying the kind of mathematical work a problem asks for; diversity is
+    coverage over its codes.
+  definition_verbatim: false
+  location: Appendix E, codebook Table 7
+- term: Feedback Revision Type
+  level: dimension
+  definition: Codebook for classifying the kind of revision a feedback comment asks for.
+  definition_verbatim: false
+  location: Appendix E, codebook Table 8
+- term: Rhetorical Strategy
+  level: dimension
+  definition: Codebook for classifying how a feedback comment is delivered.
+  definition_verbatim: false
+  location: Appendix E, codebook Table 9
+notes: 'Codes: Math Task Type - Recall, Interpret, Compute, Construct, Create, Classify, Connect, Evaluate,
+  Analyze. Revision Type - Operate, Elaborate, Connect, Interpret, Evaluate. Rhetorical Strategy - Correction,
+  Command, Criticism, Praise, Interpretation, Explanation, Closed Question, Open Question, Reader Response.
+  They describe outputs and are not quality scores.'

@@ -1,0 +1,58 @@
+entry: learner-insight-tracing
+sources:
+- https://arxiv.org/abs/2612.27012
+extracted: '2026-12-23'
+terms:
+- term: conceptual prediction score
+  level: metric
+  definition: We refer to the contrastive score under the conceptual target as the conceptual prediction
+    score and under the raw work target as the exact work prediction score.
+  definition_verbatim: true
+  location: Section 3.3
+  scale: probability 0-1 (PromptNCE)
+- term: exact work prediction score
+  level: metric
+  definition: We refer to the contrastive score under the conceptual target as the conceptual prediction
+    score and under the raw work target as the exact work prediction score.
+  definition_verbatim: true
+  location: Section 3.3
+  scale: probability 0-1 (PromptNCE)
+- term: useful
+  level: criterion
+  definition: a useful description of my students before section
+  definition_verbatim: true
+  location: Section on deployment (teacher ratings)
+  scale: 5-point Likert
+- term: accurate
+  level: criterion
+  definition: an accurate description of my students before section
+  definition_verbatim: true
+  location: Section on deployment (teacher ratings)
+  scale: 5-point Likert
+- term: specificity
+  level: dimension
+  definition: does it name concrete concepts or behaviors
+  definition_verbatim: true
+  location: Section on deployment, qualitative coding of 24 sampled summaries
+- term: actionability
+  level: dimension
+  definition: could a teacher act on it
+  definition_verbatim: true
+  location: Section on deployment, qualitative coding of 24 sampled summaries
+- term: accuracy-claim hedging
+  level: dimension
+  definition: does it scope claims appropriately
+  definition_verbatim: true
+  location: Section on deployment, qualitative coding of 24 sampled summaries
+- term: tone
+  level: dimension
+  definition: Dimension on which the authors coded sampled summaries; not further defined.
+  definition_verbatim: false
+  location: Section on deployment, qualitative coding of 24 sampled summaries
+- term: completeness
+  level: dimension
+  definition: Dimension on which the authors coded sampled summaries; not further defined.
+  definition_verbatim: false
+  location: Section on deployment, qualitative coding of 24 sampled summaries
+notes: The main measure is the prediction score; specificity to completeness are a post-hoc coding of
+  24 group summaries by the authors. The paper also reports per-student cost.

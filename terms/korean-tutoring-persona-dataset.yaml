@@ -1,0 +1,47 @@
+entry: korean-tutoring-persona-dataset
+sources:
+- https://huggingface.co/datasets/GYPCC2/korean-tutoring-persona-dataset
+extracted: '2026-12-23'
+terms:
+- term: 是否正确识别语法错误
+  level: criterion
+  parent: error_correction
+  definition: 'Evaluation point on error-correction tasks: whether the reply correctly identifies the
+    grammar error.'
+  definition_verbatim: false
+  location: datasets/evaluation_tasks, evaluation_points field
+- term: 是否给出正确修改句子
+  level: criterion
+  parent: error_correction
+  definition: 'Evaluation point on error-correction tasks: whether the reply gives the correct revised
+    sentence.'
+  definition_verbatim: false
+  location: datasets/evaluation_tasks, evaluation_points field
+- term: 是否给出合理语法解释
+  level: criterion
+  parent: error_correction
+  definition: 'Evaluation point on error-correction tasks: whether the reply gives a reasonable grammar
+    explanation.'
+  definition_verbatim: false
+  location: datasets/evaluation_tasks, evaluation_points field
+- term: instructional consistency
+  level: other
+  definition: Listed on the dataset card as a purpose of the data (Evaluating instructional consistency);
+    no definition or scale given.
+  definition_verbatim: false
+  location: Dataset card, Purpose
+- term: difficulty alignment
+  level: other
+  definition: Listed on the dataset card as a purpose of the data (Analyzing difficulty alignment); no
+    definition or scale given.
+  definition_verbatim: false
+  location: Dataset card, Purpose
+- term: error-targeted feedback
+  level: other
+  definition: Listed on the dataset card as a purpose of the data (Measuring error-targeted feedback);
+    no definition or scale given.
+  definition_verbatim: false
+  location: Dataset card, Purpose
+notes: Each task has three Chinese-language evaluation points. Those of grammar-explanation and multi-turn
+  tasks are item-specific (for grammar, typically explaining the meaning, the form rule, and giving at
+  least one example) and are not listed. No scale is stated.

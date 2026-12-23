@@ -1,0 +1,115 @@
+entry: evalconvolearn
+sources:
+- https://arxiv.org/abs/2608.07497
+extracted: '2026-12-23'
+terms:
+- term: appropriate skill acquisition
+  level: axis
+  definition: Learner-behavior axis, scored by how closely simulated solution outcomes match real ones
+    for each skill and mastery scenario.
+  definition_verbatim: false
+  location: Section 2
+- term: conversational realism
+  level: axis
+  definition: Conversation-quality axis, scored by distances between simulated and real distributions
+    of talk moves, error types, question rate and turn length.
+  definition_verbatim: false
+  location: Section 2
+- term: learning-behavior score (LB)
+  level: metric
+  parent: appropriate skill acquisition
+  definition: The learning-behavior score LB is the L1 distance between simulated and real outcome distributions
+    for each scenario and skill, macro-averaged across the skill pool
+  definition_verbatim: true
+  location: Section 2.2
+  scale: distance (lower is better)
+- term: conversational score (CONV)
+  level: metric
+  parent: conversational realism
+  definition: The resulting conversational score CONV_s averages the four distance metrics with equal
+    weights.
+  definition_verbatim: true
+  location: Section 2.2
+  scale: distance (lower is better)
+- term: talk moves
+  level: dimension
+  parent: conversational realism
+  definition: Presence of three LLM-labeled talk moves in learner turns, compared as distributions.
+  definition_verbatim: false
+  location: Section 2.2; Figure 2
+  scale: Jensen-Shannon divergence
+- term: Asking for information
+  level: category
+  parent: talk moves
+  definition: A learner talk move counted in the talk-moves distribution.
+  definition_verbatim: false
+  location: Figure 2
+- term: Making a claim
+  level: category
+  parent: talk moves
+  definition: A learner talk move counted in the talk-moves distribution.
+  definition_verbatim: false
+  location: Figure 2
+- term: Providing evidence/reasoning
+  level: category
+  parent: talk moves
+  definition: A learner talk move counted in the talk-moves distribution.
+  definition_verbatim: false
+  location: Figure 2
+- term: error types
+  level: dimension
+  parent: conversational realism
+  definition: Presence of five LLM-labeled error types in learner turns, compared as distributions.
+  definition_verbatim: false
+  location: Section 2.2; Figure 2
+  scale: Jensen-Shannon divergence
+- term: Numerical calculation
+  level: category
+  parent: error types
+  definition: A learner error type counted in the error-types distribution.
+  definition_verbatim: false
+  location: Figure 2
+- term: Conceptual understanding
+  level: category
+  parent: error types
+  definition: A learner error type counted in the error-types distribution.
+  definition_verbatim: false
+  location: Figure 2
+- term: Problem comprehension
+  level: category
+  parent: error types
+  definition: A learner error type counted in the error-types distribution.
+  definition_verbatim: false
+  location: Figure 2
+- term: Strategic decision
+  level: category
+  parent: error types
+  definition: A learner error type counted in the error-types distribution.
+  definition_verbatim: false
+  location: Figure 2
+- term: Step omission
+  level: category
+  parent: error types
+  definition: A learner error type counted in the error-types distribution.
+  definition_verbatim: false
+  location: Figure 2
+- term: Question Rate
+  level: metric
+  parent: conversational realism
+  definition: Average number of questions per interrogative turn
+  definition_verbatim: true
+  location: Figure 2
+  scale: Wasserstein-1 distance
+- term: Turn Length
+  level: metric
+  parent: conversational realism
+  definition: Average words per learner turn
+  definition_verbatim: true
+  location: Figure 2
+  scale: Wasserstein-1 distance
+- term: EvalConvoLearn score (ECL)
+  level: metric
+  definition: The final EvalConvLearn score (ECL) averages CONV_s and LB_s across scenarios s, accounting
+    for scenario distributions from their occurrence in real dialogues
+  definition_verbatim: true
+  location: Section 2.2

@@ -1,0 +1,56 @@
+entry: dist-retrieval-mcq
+sources:
+- https://arxiv.org/abs/2210.13964
+extracted: '2026-12-23'
+terms:
+- term: Recall@k
+  level: metric
+  definition: fraction of gold-standard distractors that are in the top-k distractors
+  definition_verbatim: true
+  location: Section 5, Tables 4-8
+- term: Precision@k
+  level: metric
+  definition: fraction of relevant distractors in the top-k retrieved distractors
+  definition_verbatim: true
+  location: Section 5, Tables 4-8
+- term: MRR
+  level: metric
+  definition: mean reciprocal rank, reflecting how high the most relevant item is ranked
+  definition_verbatim: false
+  location: Section 5, Tables 4-8
+- term: MAP
+  level: metric
+  definition: mean average precision, reflecting how high all relevant items are ranked on average
+  definition_verbatim: false
+  location: Section 5, Tables 4-8
+- term: True Answer
+  level: category
+  definition: specifies that the distractor partially or completely overlaps with the answer key.
+  definition_verbatim: true
+  location: User study annotation scheme
+- term: Good distractor
+  level: category
+  definition: specifies that the distractor is viable and could be used in an MCQ as is.
+  definition_verbatim: true
+  location: User study annotation scheme
+- term: Poor distractor
+  level: category
+  definition: specifies that the distractor is on topic but could easily be ruled out by students.
+  definition_verbatim: true
+  location: User study annotation scheme
+- term: Nonsense distractor
+  level: category
+  definition: specifies that the proposed distractor is completely out of context.
+  definition_verbatim: true
+  location: User study annotation scheme
+- term: GDR@10
+  level: metric
+  definition: the percentage of distractors that were rated ‘good’ among the top 10 ranked distractors
+  definition_verbatim: true
+  location: Table 8
+- term: NDR@10
+  level: metric
+  definition: the percentage of distractors that were rated ‘nonsense’ among the top 10 ranked distractors
+  definition_verbatim: true
+  location: Table 8
+notes: Teachers assign one of four categories to each candidate distractor.

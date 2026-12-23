@@ -1,0 +1,92 @@
+entry: nepedubench
+sources:
+- https://doi.org/10.5281/zenodo.22933234
+- https://doi.org/10.1007/978-3-032-45766-0_28
+extracted: '2026-12-23'
+terms:
+- term: Perplexity
+  level: metric
+  definition: Automatic metric listed for model output evaluation (Perplexity).
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+- term: Token-level F1
+  level: metric
+  definition: Automatic metric listed for model output evaluation (Token-level F1).
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+- term: ROUGE-L F1
+  level: metric
+  definition: Automatic metric listed for model output evaluation (ROUGE-L F1).
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+- term: BERTScore-F1
+  level: metric
+  definition: Automatic metric listed for model output evaluation (BERTScore-F1).
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+- term: Relevance
+  level: criterion
+  definition: Criterion of the 8-point human rubric (Relevance); the file gives only its name and points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: 0-1
+- term: Accuracy
+  level: criterion
+  definition: Criterion of the 8-point human rubric (Accuracy); the file gives only its name and points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: 0-2
+- term: Completeness
+  level: criterion
+  definition: Criterion of the 8-point human rubric (Completeness); the file gives only its name and points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: 0-2
+- term: Coherence
+  level: criterion
+  definition: Criterion of the 8-point human rubric (Coherence); the file gives only its name and points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: 0-1
+- term: Correct option identified
+  level: criterion
+  definition: Criterion of the 8-point human rubric (Correct option identified); the file gives only its name and
+    points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: points per rubric item
+- term: No distractor confusion
+  level: criterion
+  definition: Criterion of the 8-point human rubric (No distractor confusion); the file gives only its name and
+    points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: points per rubric item
+- term: Concise and direct
+  level: criterion
+  definition: Criterion of the 8-point human rubric (Concise and direct); the file gives only its name and points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: points per rubric item
+- term: Key term used correctly
+  level: criterion
+  definition: Criterion of the 8-point human rubric (Key term used correctly); the file gives only its name and
+    points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: points per rubric item
+- term: Depth of Explanation
+  level: criterion
+  definition: Criterion of the 8-point human rubric (Depth of Explanation); the file gives only its name and points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: points per rubric item
+- term: Logical structure
+  level: criterion
+  definition: Criterion of the 8-point human rubric (Logical structure); the file gives only its name and points.
+  definition_verbatim: false
+  location: final_english_gold_qa_v3.json, evaluation_framework
+  scale: points per rubric item
+notes: 'Type-specific pairs: the first two criteria after Coherence apply to multiple-choice, the next two to short
+  and the last two to long questions. If Relevance = 0, all other dimensions are set to 0. Computational efficiency
+  measures are also reported.'

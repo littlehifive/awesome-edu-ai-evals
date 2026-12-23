@@ -1,0 +1,30 @@
+entry: multilingual-factuality-school-qa
+sources:
+- https://arxiv.org/abs/2506.03051
+extracted: '2026-12-23'
+terms:
+- term: Keyword Coverage
+  level: metric
+  definition: counting the presence of each target keyword
+  definition_verbatim: true
+  location: Methodology (manual analysis)
+  scale: percentage (higher is better)
+- term: factual accuracy
+  level: criterion
+  definition: Bilingual evaluators rate the factual accuracy of each response; reported as Incorrectness
+    (lower is better).
+  definition_verbatim: false
+  location: Methodology (manual analysis), Table 1
+  scale: 1-3
+- term: extraneous information
+  level: criterion
+  definition: Bilingual evaluators rate how much extraneous information a response contains; reported
+    as Extraneous Score (lower is better).
+  definition_verbatim: false
+  location: Methodology (manual analysis), Table 1
+  scale: 1-5
+- term: keyword repetition
+  level: metric
+  definition: Automated count of extracted keywords and how many times they repeat.
+  definition_verbatim: false
+  location: Methodology (manual analysis)

@@ -1,0 +1,40 @@
+entry: cyberq
+sources:
+- https://par.nsf.gov/servlets/purl/10502603
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: N-gram overlap between the model's answer and the ChatGPT-generated, expert-validated answer.
+  definition_verbatim: false
+  location: Table 3 and the question-answering evaluation text
+- term: Rouge1
+  level: metric
+  parent: ROUGE
+  definition: Unigram overlap with the reference answer.
+  definition_verbatim: false
+  location: Table 3 and the question-answering evaluation text
+- term: Rouge2
+  level: metric
+  parent: ROUGE
+  definition: Bigram overlap with the reference answer.
+  definition_verbatim: false
+  location: Table 3 and the question-answering evaluation text
+- term: RougeL
+  level: metric
+  parent: ROUGE
+  definition: Longest-common-subsequence overlap with the reference answer.
+  definition_verbatim: false
+  location: Table 3 and the question-answering evaluation text
+- term: RougeLS
+  level: metric
+  parent: ROUGE
+  definition: 'ROUGE-LSum: longest-common-subsequence overlap computed sentence by sentence.'
+  definition_verbatim: false
+  location: Table 3 and the question-answering evaluation text
+- term: METEOR
+  level: metric
+  definition: Alignment-based similarity between the model's answer and the reference answer.
+  definition_verbatim: false
+  location: Table 3 and the question-answering evaluation text
+notes: RougeLS expansion (LSum) is this file's reading; the paper gives only the column label.

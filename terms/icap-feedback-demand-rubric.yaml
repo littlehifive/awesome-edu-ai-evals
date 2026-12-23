@@ -1,0 +1,44 @@
+entry: icap-feedback-demand-rubric
+sources:
+- https://arxiv.org/abs/2612.23360
+extracted: '2026-12-23'
+terms:
+- term: Feedback Demand Level
+  level: axis
+  definition: It codes the highest ICAP mode that a feedback message asks the student to perform in order to act
+    on it.
+  definition_verbatim: true
+  location: Section 3.2
+  scale: P / A / C / I, or U
+- term: Passive
+  level: category
+  parent: Feedback Demand Level
+  definition: names no activity; the message only evaluates or points to a gap
+  definition_verbatim: true
+  location: Section 3.2, Table 1
+- term: Active
+  level: category
+  parent: Feedback Demand Level
+  definition: asks for an action the student can execute without generating new understanding, such as revising
+    or adding material
+  definition_verbatim: true
+  location: Section 3.2, Table 1
+- term: Constructive
+  level: category
+  parent: Feedback Demand Level
+  definition: requires explaining, reflecting, predicting, connecting, or analyzing
+  definition_verbatim: true
+  location: Section 3.2, Table 1
+- term: Interactive
+  level: category
+  parent: Feedback Demand Level
+  definition: requires dialogue with a teacher or peer
+  definition_verbatim: true
+  location: Section 3.2, Table 1
+- term: Uncodable
+  level: category
+  parent: Feedback Demand Level
+  definition: reserved for empty, non-English, or system-generated text.
+  definition_verbatim: true
+  location: Note to Table 1
+notes: Highest level wins when a request names activities at more than one level.

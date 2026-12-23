@@ -1,0 +1,20 @@
+entry: cmmath
+sources:
+- https://arxiv.org/abs/2407.12023
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of model responses whose result GradeGPT (or multiple-choice matching) judges equivalent to
+    the standard answer, written Acc_outcome.
+  definition_verbatim: false
+  location: Section 5; Appendix E.2, Equation 2
+  scale: binary per item (Yes / No)
+- term: Successful Solve Rate (SSR)
+  level: metric
+  definition: We have formulated a Knowledge Successful Solve Rate(SSR) as a structural metric to gauge the proficiency
+    level of multi-modal extensive models in mastering knowledge points.
+  definition_verbatim: true
+  location: Appendix D, Equation 1; Figure 5
+  scale: share of knowledge points with accuracy above a threshold (0.1, 0.2, 0.3, 0.6)
+notes: GradeGPT's own precision as an answer comparator is a grader check and is not listed.

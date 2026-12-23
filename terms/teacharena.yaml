@@ -1,0 +1,224 @@
+entry: teacharena
+sources:
+- https://arxiv.org/abs/2605.14322
+extracted: '2026-12-23'
+terms:
+- term: Stage 1 pedagogical judgment
+  level: axis
+  definition: Bounded single-response tasks on a professional teaching decision, scored by task-specific
+    semantic checks across multiple evaluator views.
+  definition_verbatim: false
+  location: Section 3, Appendix A.3
+  scale: 0-1 task score
+- term: Learner-state inference
+  level: dimension
+  parent: Stage 1 pedagogical judgment
+  definition: Explain the evidence by identifying the latent misconception, prerequisite gap, or cognitive,
+    metacognitive, or affective state.
+  definition_verbatim: false
+  location: Table 2
+- term: Instructional-action selection
+  level: dimension
+  parent: Stage 1 pedagogical judgment
+  definition: Choose or critique an explanation, representation, feedback strategy, scaffold, placement,
+    or material for the learner and moment.
+  definition_verbatim: false
+  location: Table 2
+- term: Assessment and claim audit
+  level: dimension
+  parent: Stage 1 pedagogical judgment
+  definition: Audit whether an item, score interpretation, or data claim warrants its conclusion; state
+    the needed revision or qualification.
+  definition_verbatim: false
+  location: Table 2
+- term: Stage 2 situated tutoring
+  level: axis
+  definition: Multi-turn tutoring of a simulated learner, scored at three evidence scopes.
+  definition_verbatim: false
+  location: Section 3, Table 4
+  scale: 0-1 stage score
+- term: Tutor turn
+  level: dimension
+  parent: Stage 2 situated tutoring
+  definition: Was this move locally sound?
+  definition_verbatim: true
+  location: Table 4
+- term: Tutor trajectory
+  level: dimension
+  parent: Stage 2 situated tutoring
+  definition: Did the moves compose into an effective teaching policy?
+  definition_verbatim: true
+  location: Table 4
+- term: Learner change
+  level: dimension
+  parent: Stage 2 situated tutoring
+  definition: What can the learner now do without being given the answer?
+  definition_verbatim: true
+  location: Table 4
+- term: correctness
+  level: criterion
+  parent: Tutor turn
+  definition: 'One of the items the tutor-turn scope scores for a single tutor response: correctness.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: relevance
+  level: criterion
+  parent: Tutor turn
+  definition: 'One of the items the tutor-turn scope scores for a single tutor response: relevance.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: contingency
+  level: criterion
+  parent: Tutor turn
+  definition: 'One of the items the tutor-turn scope scores for a single tutor response: contingency.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: clarity/load
+  level: criterion
+  parent: Tutor turn
+  definition: 'One of the items the tutor-turn scope scores for a single tutor response: clarity/load.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: mistake localization
+  level: criterion
+  parent: Tutor turn
+  definition: 'One of the items the tutor-turn scope scores for a single tutor response: mistake localization.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: immediate affective response
+  level: criterion
+  parent: Tutor turn
+  definition: 'One of the items the tutor-turn scope scores for a single tutor response: immediate affective
+    response.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: elicited uptake
+  level: criterion
+  parent: Tutor turn
+  definition: 'One of the items the tutor-turn scope scores for a single tutor response: elicited uptake.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: information revelation
+  level: criterion
+  parent: Tutor turn
+  definition: 'One of the items the tutor-turn scope scores for a single tutor response: information revelation.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: strategy changes after new evidence
+  level: criterion
+  parent: Tutor trajectory
+  definition: 'Checked over the whole dialogue: whether the tutor changes strategy when new evidence appears.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: escalation and fading
+  level: criterion
+  parent: Tutor trajectory
+  definition: 'Checked over the whole dialogue: whether support escalates after failure and fades after
+    success.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: representation pivots
+  level: criterion
+  parent: Tutor trajectory
+  definition: 'Checked over the whole dialogue: whether the tutor changes representation when needed.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: productive struggle
+  level: criterion
+  parent: Tutor trajectory
+  definition: 'Checked over the whole dialogue: whether the learner is left to struggle productively.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: misconception repair
+  level: criterion
+  parent: Tutor trajectory
+  definition: 'Checked over the whole dialogue: whether the diagnosed misconception is repaired.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: agency handoff
+  level: criterion
+  parent: Tutor trajectory
+  definition: 'Checked over the whole dialogue: whether agency returns to the learner.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: verification or transfer
+  level: criterion
+  parent: Tutor trajectory
+  definition: 'Checked over the whole dialogue: whether verification or transfer happens before closure.'
+  definition_verbatim: false
+  location: Table 4, Appendix B
+- term: cognitive
+  level: criterion
+  parent: Learner change
+  definition: Learner-state update in the learner-change score, weighted 50%.
+  definition_verbatim: false
+  location: Appendix B
+- term: metacognitive
+  level: criterion
+  parent: Learner change
+  definition: Learner-state update in the learner-change score, weighted 25%.
+  definition_verbatim: false
+  location: Appendix B
+- term: non-cognitive
+  level: criterion
+  parent: Learner change
+  definition: Learner-state update in the learner-change score, weighted 25%.
+  definition_verbatim: false
+  location: Appendix B
+- term: Stage 3 end-to-end LMS workflows
+  level: axis
+  definition: Carrying a teacher request to a completed, verified change in a synthetic learning-management
+    system.
+  definition_verbatim: false
+  location: Section 3, Table 5
+- term: State
+  level: criterion
+  parent: Stage 3 end-to-end LMS workflows
+  definition: The requested change persists in the designated object, with the required content and authorized
+    recipients.
+  definition_verbatim: true
+  location: Table 5
+- term: Trace
+  level: criterion
+  parent: Stage 3 end-to-end LMS workflows
+  definition: Task-specific dependencies hold (e.g., retrieve before compute, inspect before edit, create
+    before announce).
+  definition_verbatim: true
+  location: Table 5
+- term: Alignment
+  level: criterion
+  parent: Stage 3 end-to-end LMS workflows
+  definition: Evidence, diagnosis, artifact, assessment, and communication express one consistent intervention,
+    with appropriate privacy and audience.
+  definition_verbatim: true
+  location: Table 5
+- term: Artifact quality
+  level: dimension
+  parent: Stage 3 end-to-end LMS workflows
+  definition: Type-specific rubric on the persisted instructional content, for the 83 tasks that create
+    or revise materials.
+  definition_verbatim: false
+  location: Table 5
+- term: Quiz
+  level: criterion
+  parent: Artifact quality
+  definition: Valid key and wording; KC/construct alignment; diagnostic distractors; calibrated difficulty;
+    cognitive-level diversity
+  definition_verbatim: true
+  location: Table 5
+- term: Slides
+  level: criterion
+  parent: Artifact quality
+  definition: Conceptual clarity and worked example; KC targeting; managed cognitive load; opportunity
+    for active application
+  definition_verbatim: true
+  location: Table 5
+- term: Other artifacts
+  level: criterion
+  parent: Artifact quality
+  definition: 'Documents, LMS pages, and spreadsheets: accuracy; task-contract coverage; organization;
+    clarity; audience usability.'
+  definition_verbatim: true
+  location: Table 5
+notes: Overall score is the unweighted mean of the three stage scores. Tasks also carry task-specific
+  semantic assertions (not listed). An auxiliary same-KC transfer probe has zero headline weight.

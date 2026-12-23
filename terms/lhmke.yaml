@@ -1,0 +1,18 @@
+entry: lhmke
+sources:
+- https://arxiv.org/abs/2403.12601
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of objective questions answered correctly.
+  definition_verbatim: false
+  location: Section 5.2
+- term: accuracy
+  level: metric
+  definition: Please rate the accuracy of Answer 2's answer to the questions.
+  definition_verbatim: true
+  location: Table 3 (evaluator prompt)
+  scale: GPT-4 score against the reference answer, out of 10; converted to exam total scores in results
+notes: Subjective answers are scored by a GPT-4 judge. BLEU, ROUGE and multi-agent debate are compared only as candidate
+  evaluators.

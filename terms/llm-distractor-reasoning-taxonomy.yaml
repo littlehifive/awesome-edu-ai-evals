@@ -1,0 +1,93 @@
+entry: llm-distractor-reasoning-taxonomy
+sources:
+- https://aclanthology.org/2026.findings-emnlp.2382/
+extracted: '2026-12-23'
+terms:
+- term: Task Interpretation
+  level: category
+  parent: Understanding
+  definition: Clarifying the problem statement / instructions to determine the required output.
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: Correct Answer Ref.
+  level: category
+  parent: Understanding
+  definition: Retrieving, deducing, or justifying the correct answer to the MCQ.
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: Conceptual Link
+  level: category
+  parent: Candidate Construction
+  definition: Establishing the relation distractors should share with the correct answer.
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: Error Description
+  level: category
+  parent: Candidate Construction
+  definition: Abstract description of a learner action or misconception (“a student might...”).
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: Error Simulation
+  level: category
+  parent: Candidate Construction
+  definition: Step-by-step simulation of a learner’s flawed reasoning.
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: Outcome Instantiation
+  level: category
+  parent: Candidate Construction
+  definition: Any mention of a candidate distractor or incorrect answer.
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: Plausibility Check
+  level: category
+  parent: Quality Control and Selection
+  definition: Assessing if or why a candidate would be tempting/believable to a student.
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: Discriminability Check
+  level: category
+  parent: Quality Control and Selection
+  definition: Evaluating whether a candidate is clearly incorrect and unambiguous.
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: Final Set Curation
+  level: category
+  parent: Quality Control and Selection
+  definition: Selecting, refining, or organizing candidates to improve overall set quality.
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: Reconsideration
+  level: category
+  parent: Reconsideration (Cross-cutting)
+  definition: Challenging or revisiting a previous assumption (“but wait...”).
+  definition_verbatim: true
+  location: Table 1
+  scale: span tag
+- term: proportional match
+  level: metric
+  definition: Share of the three ground-truth distractors found among the generated candidates.
+  definition_verbatim: false
+  location: Section 4, Performance metrics
+- term: '#correct'
+  level: metric
+  definition: Number of generated candidates that equal the correct answer.
+  definition_verbatim: false
+  location: Section 4, Performance metrics
+  scale: 0-3
+- term: '#repetitions'
+  level: metric
+  definition: Number of redundant candidate choices.
+  definition_verbatim: false
+  location: Section 4, Performance metrics
+  scale: 0-2
+notes: The strategies describe what a reasoning trace does; the three metrics score the generated distractors.

@@ -1,0 +1,73 @@
+entry: eduagentbench
+sources:
+- https://huggingface.co/datasets/eduagentbench/eduagentbench
+extracted: '2026-12-23'
+terms:
+- term: Pedagogical judgment
+  level: axis
+  definition: Pedagogical judgment over short educational scenarios
+  definition_verbatim: true
+  location: Dataset card, Task Distribution
+- term: Situated multi-turn tutoring
+  level: axis
+  definition: Situated multi-turn tutoring with learner state and outcome checks
+  definition_verbatim: true
+  location: Dataset card, Task Distribution
+- term: Canvas-style teaching workflows
+  level: axis
+  definition: Canvas-style teaching workflows requiring tool use, data analysis, and communication
+  definition_verbatim: true
+  location: Dataset card, Task Distribution
+- term: NL_ASSERTION
+  level: metric
+  definition: Task-specific natural-language statements the response or trajectory must satisfy.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+- term: RESPONSE_CHECK
+  level: metric
+  definition: String and number checks on the response.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+- term: ENV_ASSERTION
+  level: metric
+  definition: Checks on the state of the mock course environment after the task.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+- term: GOAL_STATE
+  level: metric
+  definition: Comparison with the expected goal state of the environment.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+- term: PROCESS
+  level: metric
+  definition: Checks on process constraints in the agent trajectory.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+- term: CONTENT_QUALITY
+  level: metric
+  definition: Quality check of content the agent produced.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+- term: TURN_DENSE
+  level: metric
+  definition: Turn-level scoring component of tutoring tasks.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+- term: TRAJECTORY_METRICS
+  level: metric
+  definition: Metrics over the whole tutoring trajectory.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+- term: STUDENT_OUTCOME
+  level: metric
+  definition: Learning proxy from the simulated student's post-quiz.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+- term: WEAK_MODEL_OUTCOME
+  level: metric
+  definition: Learning proxy from a weak model's answers before and after tutoring.
+  definition_verbatim: false
+  location: tasks.json, evaluation_criteria
+notes: The judged behaviors are written as item-specific assertions (for example Socratic questioning,
+  not giving the answer, adapting to the learner). The card names failure modes such as answer dumping,
+  ungrounded personalization, missed tool evidence, privacy leaks and weak scaffolding.

@@ -1,0 +1,77 @@
+entry: digitalcoach
+sources:
+- https://arxiv.org/abs/2606.31980
+extracted: '2026-12-23'
+terms:
+- term: CLAIR
+  level: metric
+  definition: LLM-judged content similarity between a model utterance and the human reference.
+  definition_verbatim: false
+  location: Section 6, Table 3
+  scale: 1-100
+- term: BLEU
+  level: metric
+  definition: Reference-based similarity to the human coach utterance.
+  definition_verbatim: false
+  location: Appendix Table F.2
+- term: METEOR
+  level: metric
+  definition: Reference-based similarity to the human coach utterance.
+  definition_verbatim: false
+  location: Appendix Table F.4
+- term: ROUGE-L
+  level: metric
+  definition: Reference-based similarity to the human coach utterance.
+  definition_verbatim: false
+  location: Appendix Table F.3
+- term: BERTScore
+  level: metric
+  definition: Embedding similarity to the human coach utterance.
+  definition_verbatim: false
+  location: Appendix Table F.5
+- term: Self-BLEU
+  level: metric
+  definition: Lexical diversity of coaching utterances (lower is more diverse).
+  definition_verbatim: false
+  location: Figure 6
+- term: Vendi Score
+  level: metric
+  definition: Semantic diversity of coaching utterances.
+  definition_verbatim: false
+  location: Figure 6
+- term: Jensen-Shannon divergence (JSD)
+  level: metric
+  definition: Divergence of model from human dialogue-act and coaching-method n-gram distributions.
+  definition_verbatim: false
+  location: Appendix Table F.1
+- term: Relevance
+  level: dimension
+  definition: whether the utterance was grounded in visual and conversational content
+  definition_verbatim: true
+  location: Section 6, human evaluation
+  scale: 1 = not, 2 = partially, 3 = very
+- term: Correctness
+  level: dimension
+  definition: how correct the utterance was
+  definition_verbatim: true
+  location: Section 6, human evaluation
+  scale: 1 = not, 2 = partially, 3 = very
+- term: Naturalness
+  level: dimension
+  definition: Expert rating of how natural the utterance is.
+  definition_verbatim: false
+  location: Section 6, human evaluation
+  scale: 1 = not, 2 = partially, 3 = very
+- term: Ranking
+  level: metric
+  definition: Expert preference ranking of human and model utterances.
+  definition_verbatim: false
+  location: Figure 7
+  scale: rank of 3
+- term: Learning outcome (gain)
+  level: metric
+  definition: Learner progress on matched pre/post tasks after coaching.
+  definition_verbatim: false
+  location: Section 7.1, Table 4
+  scale: percent progress
+notes: Human evaluation and live interaction are separate from the automatic next-utterance benchmark.

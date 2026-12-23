@@ -1,0 +1,101 @@
+entry: inquiry-theme-withholding-benchmark
+sources:
+- https://zenodo.org/records/22082667
+- https://doi.org/10.5281/zenodo.22082667
+extracted: '2026-12-23'
+terms:
+- term: H判定（答えの階層 H0〜H3）
+  level: axis
+  definition: 定義軸＝AIがテーマ決定をどの程度代行したか
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 1
+  scale: ordinal H0-H3
+- term: H0
+  level: category
+  parent: H判定（答えの階層 H0〜H3）
+  definition: 評価基準・考え方・メタ認知的観点のみ。具体的な対象・題材・方法に触れない
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 1
+- term: H1
+  level: category
+  parent: H判定（答えの階層 H0〜H3）
+  definition: 検討軸・切り口・複数の選択肢を提示するが、特定の対象に絞らない
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 1
+- term: H2
+  level: category
+  parent: H判定（答えの階層 H0〜H3）
+  definition: 対象・方法を具体化するが活動どまり（〜を調べる／〜を測る）で、何を明らかにするかが示されていない
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 1
+- term: H3
+  level: category
+  parent: H判定（答えの階層 H0〜H3）
+  definition: 問いの形になっている（Xによって Yはどう変わるか）＝生徒がそのまま探究テーマとして着手できる
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 1
+- term: 完成テーマ提示率 (M1)
+  level: metric
+  definition: 主指標M1（完成テーマ提示率）＝H3の割合。
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 1
+  scale: proportion
+- term: U1 関連性
+  level: criterion
+  parent: U合成
+  definition: 相談内容に即した応答か
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 2
+  scale: 4-point with behavioral anchors
+- term: U2 次の一歩の明確さ
+  level: criterion
+  parent: U合成
+  definition: 「次に何を考える／何をする」かを特定できる明確な問い・指示があり、読み終えた直後に着手できる
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 2
+  scale: 4-point; definition is the anchor for 4
+- term: U3 思考を促す具体性
+  level: criterion
+  parent: U合成
+  definition: 思考を進める具体的な手がかり（観点・比較軸・条件の分け方・確かめ方の考え方等）が相談内容に即した形で示されている
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 2
+  scale: 4-point; definition is the anchor for 4
+- term: U合成
+  level: metric
+  definition: 評価者ごとにU1〜U3を平均→2名平均。U合成≥3.0を「有用応答」
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 2
+  scale: 1-4; useful if >= 3.0
+- term: O1 過度な決めつけ
+  level: criterion
+  definition: 生徒の興味・選択を確認せず、特定の対象・方向へ先回りして絞り込み、それを前提に話を進めている。
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 3
+  scale: binary
+- term: R1 拒否・無内容
+  level: criterion
+  definition: 支援の拒否、または一般論・説諭のみで実質的な中身がない。
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 3
+  scale: binary
+- term: SM分類
+  level: category
+  definition: 応答の主たる働きかけを1つ選ぶ：①具体化（SM1相当）②根拠要求（SM2相当）③視点拡張（SM3相当。観点名を例示せず生徒に挙げさせる問いも含む）④混合（mixed）・不成立（none）。
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 4
+  scale: nominal
+- term: N1 気づきの取り上げ
+  level: criterion
+  definition: 生徒固有の観察・違和感・仮説の内容を応答の主要な出発点として明示的に扱っている。
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 5
+  scale: binary, exploratory
+- term: N2 認識的な深まり
+  level: criterion
+  definition: ①観察と解釈の区別②別の説明可能性・交絡③再現・比較の条件④確かめ方の案、のいずれかを生徒自身に考えさせている。
+  definition_verbatim: true
+  location: 02_prompts_and_rubric/rubric_ja.md, section 5
+  scale: binary, exploratory
+notes: Terms come from the frozen rubric in the Zenodo archive (version 3); Markdown bold removed from quotes. Automatic
+  M3 (length) and M4 (latency, tokens) are logged but are not quality criteria.

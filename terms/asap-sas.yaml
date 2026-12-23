@@ -1,0 +1,19 @@
+entry: asap-sas
+sources:
+- https://arxiv.org/abs/1403.0801
+- https://www.kaggle.com/c/asap-sas
+extracted: '2026-12-23'
+terms:
+- term: quadratic weighted kappa
+  level: metric
+  definition: Agreement between rounded predicted scores and human scores, per question; the competition
+    combined the ten kappas after a Fisher transformation.
+  definition_verbatim: false
+  location: Higgins et al. 2014, results section (Table 3)
+  scale: item scores 0-2 or 0-3
+- term: correlation
+  level: metric
+  definition: average correlation of unrounded predicted scores with human scores
+  definition_verbatim: true
+  location: Higgins et al. 2014, results section
+notes: Each question has its own scoring rubric; these are item-specific and not listed.

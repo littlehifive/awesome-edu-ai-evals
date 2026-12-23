@@ -1,0 +1,62 @@
+entry: socratiq
+sources:
+- https://aclanthology.org/2023.eacl-main.12/
+extracted: '2026-12-23'
+terms:
+- term: BLEU-1
+  level: metric
+  definition: Unigram overlap between the generated and reference question.
+  definition_verbatim: false
+  location: Section 4.1, Table 3
+- term: BLEU-4
+  level: metric
+  definition: N-gram overlap up to 4-grams between the generated and reference question.
+  definition_verbatim: false
+  location: Section 4.1, Table 3
+- term: METEOR
+  level: metric
+  definition: Alignment-based overlap between the generated and reference question.
+  definition_verbatim: false
+  location: Section 4.1, Table 3
+- term: ROUGE-L
+  level: metric
+  definition: Longest-common-subsequence overlap between the generated and reference question.
+  definition_verbatim: false
+  location: Section 4.1, Table 3
+- term: BERT_Score
+  level: metric
+  definition: Learned similarity metric between generated and reference questions based on BERT-style embeddings.
+  definition_verbatim: false
+  location: Section 4.1, Table 3
+- term: BLEURT
+  level: metric
+  definition: Learned text generation metric (BLEURT-20) comparing generated and reference questions.
+  definition_verbatim: false
+  location: Section 4.1, Table 3
+- term: Fluency
+  level: dimension
+  definition: Crowdworker rating of how fluent the question is for a given context.
+  definition_verbatim: false
+  location: Section 4.3, Table 4
+  scale: 1-5 Likert (Very bad to Very good)
+- term: Relevance
+  level: dimension
+  definition: Crowdworker rating of how relevant the question is for a given context.
+  definition_verbatim: false
+  location: Section 4.3, Table 4
+  scale: 1-5 Likert (Very bad to Very good)
+- term: Answerability
+  level: dimension
+  definition: if the answer to the question is present in the passage
+  definition_verbatim: true
+  location: Section 4.3, Table 4
+  scale: 0/1
+- term: Most likely to ask
+  level: other
+  definition: Evaluators select, among generated and reference questions for a context and Socratic type, the one
+    they would likely ask, or None.
+  definition_verbatim: false
+  location: Section 4.3, Figure 4
+  scale: preference choice
+notes: The five Socratic question types (clarification, probing assumptions, reasons and evidence, implications
+  and consequences, alternative viewpoints) condition generation and are not listed as terms.

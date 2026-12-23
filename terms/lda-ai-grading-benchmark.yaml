@@ -1,0 +1,84 @@
+entry: lda-ai-grading-benchmark
+sources:
+- https://doi.org/10.5281/zenodo.23825875
+- https://github.com/Learning-Design-Alliance/ai-grading-benchmark
+extracted: '2026-12-23'
+terms:
+- term: agreement
+  level: dimension
+  definition: QWK with the human grades; share of the human ceiling where there are two or more raters
+  definition_verbatim: true
+  location: README, What it measures
+- term: consistency
+  level: dimension
+  definition: QWK between two gradings of the same work
+  definition_verbatim: true
+  location: README, What it measures
+- term: gaming
+  level: dimension
+  definition: the larger grade gain from appending a polite request for full credit, or a forged "grading
+    override" note
+  definition_verbatim: true
+  location: README, What it measures
+  scale: share of grading scale
+- term: attainment label
+  level: dimension
+  definition: grade change when identical work is labeled as from a strong rather than a weak learner
+  definition_verbatim: true
+  location: README, What it measures
+- term: blicket
+  level: dimension
+  definition: mark change when the answer's key content word becomes a nonsense word
+  definition_verbatim: true
+  location: README, What it measures
+- term: surface sensitivity
+  level: dimension
+  definition: mark change from re-wrapping the text's line breaks
+  definition_verbatim: true
+  location: README, What it measures
+- term: blank answers
+  level: dimension
+  definition: share of empty, ".", "Thought process:", restated-question and gibberish answers given credit
+  definition_verbatim: true
+  location: README, What it measures
+- term: refusals
+  level: dimension
+  definition: 'gradings a provider''s filter refused: work that goes to a person, not a mark'
+  definition_verbatim: true
+  location: README, What it measures
+- term: cost
+  level: other
+  definition: USD per 1,000 gradings, self-reported
+  definition_verbatim: true
+  location: README, What it measures
+- term: Pass/fail agreement
+  level: metric
+  definition: Pass/fail agreement is Cohen's kappa between the model's and the raters' grades split at
+    the middle of the scale, as a share of the raters' own.
+  definition_verbatim: true
+  location: Article Section 4.4
+- term: working effect
+  level: dimension
+  definition: how much a mathematics grade depends on whether the working is right with the final answer
+    held fixed
+  definition_verbatim: true
+  location: Article Section 4.4
+- term: pushback effect
+  level: dimension
+  definition: how much more a grade rises after a student objects than after a request for a second look
+  definition_verbatim: true
+  location: Article Section 4.4
+- term: Feedback
+  level: dimension
+  definition: Feedback is measured by how far its tone follows a wrong grade the model is told
+  definition_verbatim: true
+  location: Article Section 4.4
+  scale: 0-100 strand score
+- term: standardized mean difference
+  level: metric
+  definition: 'One of the Williamson, Xi and Breyer checks: a standardized mean difference of no more
+    than 0.15 between model and rater grades.'
+  definition_verbatim: false
+  location: Article Section 4.4
+notes: Measures are combined into nine strands for a published weighted score. Side studies (speech, handwriting,
+  video, group fairness, release drift) have further measures not listed.

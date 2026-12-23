@@ -1,0 +1,25 @@
+entry: quranic-audio-dataset
+sources:
+- https://arxiv.org/abs/2405.02675
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of recitation labels matching the consensus or expert label.
+  definition_verbatim: false
+  location: Evaluation of annotator quality
+- term: F1 score
+  level: metric
+  definition: F1 of labels against the consensus or expert labels.
+  definition_verbatim: false
+  location: Evaluation of annotator quality
+- term: Matthews correlation coefficient (MCC)
+  level: metric
+  definition: a more reliable statistical rate that produces a high score only if the prediction obtained
+    good results in all of the four confusion matrix categories (true positives, false negatives, true
+    negatives, and false positives)
+  definition_verbatim: true
+  location: Evaluation of annotator quality
+notes: The paper uses these to assess crowd annotators and names no model metric; a model would be scored
+  the same way against the labels (correct, incorrect, not related to Quran, not matching the verse, multiple
+  verses, incomplete).

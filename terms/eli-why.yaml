@@ -1,0 +1,76 @@
+entry: eli-why
+sources:
+- https://arxiv.org/abs/2506.14200
+extracted: '2026-12-23'
+terms:
+- term: Perceived Background Match
+  level: metric
+  definition: the percentage of explanations where the intended educational background matches the perceived educational
+    background.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: '%'
+- term: '% Informative Explanations'
+  level: metric
+  definition: the % of questions where any one of the three GPT-4 grade-tailored explanations were found informative
+  definition_verbatim: true
+  location: Section 5
+  scale: '%'
+- term: '% Matched Informative Explanations'
+  level: metric
+  definition: the % of questions where explanations were informative and matched the participant's educational background.
+  definition_verbatim: true
+  location: Section 5
+  scale: '%'
+- term: informative
+  level: criterion
+  definition: it introduces new concepts that the user was previously unaware of, and these new concepts connect
+    well with the user’s existing background knowledge, making them easier to understand.
+  definition_verbatim: true
+  location: Section 5
+  scale: binary
+- term: '# Sentences'
+  level: metric
+  definition: Number of sentences in the explanation.
+  definition_verbatim: false
+  location: Section 4.2, Table 1
+- term: 'Avg. # Words / Sentence'
+  level: metric
+  definition: Average sentence length in words.
+  definition_verbatim: false
+  location: Section 4.2, Table 1
+- term: Avg. Reading Time
+  level: metric
+  definition: Estimated reading time in seconds.
+  definition_verbatim: false
+  location: Section 4.2, Table 1
+- term: TE Score
+  level: metric
+  definition: Proportion of words outside a list of the 2,000 most common English words.
+  definition_verbatim: false
+  location: Section 4.2, Table 1
+- term: Flesch-Kincaid Reading Ease
+  level: metric
+  definition: Readability score; lower means more complex text.
+  definition_verbatim: false
+  location: Section 4.2, Table 1
+- term: Linsear Write Formula
+  level: metric
+  definition: Readability score mapped to a U.S. grade level.
+  definition_verbatim: false
+  location: Section 4.2, Table 1
+- term: Dale-Chall Readability Score
+  level: metric
+  definition: Readability score based on the share of difficult words and sentence length.
+  definition_verbatim: false
+  location: Section 4.2, Table 1
+- term: mechanistic
+  level: metric
+  definition: Reasoning type of the explanation, measured as a surface of how the phenomenon works.
+  definition_verbatim: false
+  location: Section 4.2, Table 1
+- term: teleological
+  level: metric
+  definition: Reasoning type of the explanation that appeals to purpose.
+  definition_verbatim: false
+  location: Section 4.2, Table 1

@@ -1,0 +1,45 @@
+entry: classic4children
+sources:
+- https://arxiv.org/abs/2502.01090
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: Lexical similarity between generated and reference adaptations (BLEU-1 and BLEU-2).
+  definition_verbatim: false
+  location: Section 4.4.1
+- term: BERTScore
+  level: metric
+  definition: Semantic similarity between generated and reference adaptations, reported as recall (BS-R), precision (BS-P) and F1 (BS-F1).
+  definition_verbatim: false
+  location: Section 4.4.1
+- term: RedCN
+  level: metric
+  definition: assess whether the generated text aligns with children’s reading levels (higher is better).
+  definition_verbatim: true
+  location: Section 4.4.1
+- term: Fluency (Flu)
+  level: criterion
+  definition: mainly reflects the grammatical correctness and fluency of the generated text.
+  definition_verbatim: true
+  location: Section 4.4.2 Human Evaluation Criteria
+  scale: 0-2
+- term: Content Preservation (CP)
+  level: criterion
+  definition: refers to the conservation of the core storyline and coherence of the narrative.
+  definition_verbatim: true
+  location: Section 4.4.2 Human Evaluation Criteria
+  scale: 0-2
+- term: Character Clarity (CC)
+  level: criterion
+  definition: measures the clarity and emphasis of character descriptions.
+  definition_verbatim: true
+  location: Section 4.4.2 Human Evaluation Criteria
+  scale: 0-2
+- term: Narrative Efficiency (NE)
+  level: criterion
+  definition: indicates the conciseness of the story narration with less redundant plots.
+  definition_verbatim: true
+  location: Section 4.4.2 Human Evaluation Criteria
+  scale: 0-2
+notes: Section 4.4.2 and Table 2 report four human criteria (Flu, CP, CC, NE) from five volunteers. The catalog entry also lists readability as a human rating, which the paper's text does not show; readability is measured by the RedCN metric.

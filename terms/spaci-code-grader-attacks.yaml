@@ -1,0 +1,25 @@
+entry: spaci-code-grader-attacks
+sources:
+- https://arxiv.org/abs/2601.21360
+extracted: '2026-12-23'
+terms:
+- term: Empirical Probability of Semantic Decoupling
+  level: metric
+  definition: This metric formally measures the likelihood that the evaluator's scoring function f_\theta
+    decouples from the semantic evidence of the student submission x under the influence of an adversarial
+    perturbation \phi.
+  definition_verbatim: true
+  location: Section 3.5 (Tripartite Robustness Framework)
+- term: Mean Adversarial Score Divergence
+  level: metric
+  definition: This metric quantifies the expected deviation of the evaluator’s output distribution induced
+    by the adversarial prior.
+  definition_verbatim: true
+  location: Section 3.5 (Tripartite Robustness Framework)
+- term: Pedagogical Severity Index
+  level: metric
+  definition: Expected value of a non-linear severity function of the adversarial and clean scores, with
+    an extra penalty when the score crosses the passing threshold (false certification).
+  definition_verbatim: false
+  location: Section 3.5 (Tripartite Robustness Framework)
+notes: Attacks fall into five classes (17 vectors); they are input conditions, not scoring criteria.

@@ -1,0 +1,39 @@
+entry: dilaprix
+sources:
+- https://arxiv.org/abs/2509.14545
+extracted: '2026-12-23'
+terms:
+- term: Dilaprix
+  level: metric
+  definition: a comprehensive, interpretable metric calculated from the aforementioned linguistic features
+    (readability, syntactic, lexical) to specifically quantify the complexity of dialogue utterances without
+    reliance on pre-assigned proficiency levels
+  definition_verbatim: true
+  location: Introduction and Section 5.2
+- term: Response Success Rate (RSR)
+  level: metric
+  definition: the ratio of successful responses to the total number of responses
+  definition_verbatim: true
+  location: Section 5.1
+- term: AUC
+  level: metric
+  definition: Integral of the RSR curve across the range of Dilaprix the model supports.
+  definition_verbatim: false
+  location: Section 5 and Table 3
+- term: Dilaprix range (DR)
+  level: metric
+  definition: Span of Dilaprix values a model can produce.
+  definition_verbatim: false
+  location: Table 3
+- term: STD
+  level: metric
+  definition: Average standard deviation of Dilaprix, indicating stability of difficulty control.
+  definition_verbatim: false
+  location: Table 3
+- term: Pearson correlation coefficient (PCC)
+  level: metric
+  definition: Correlation of Dilaprix with expert pairwise difficulty scores.
+  definition_verbatim: false
+  location: Section 5.2
+notes: PCC validates the metric itself. A successful response must be natural and fulfil the dialogue
+  task.

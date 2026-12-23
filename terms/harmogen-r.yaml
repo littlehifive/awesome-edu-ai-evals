@@ -1,0 +1,30 @@
+entry: harmogen-r
+sources:
+- https://www.nature.com/articles/s41597-026-07397-8
+extracted: '2026-12-23'
+terms:
+- term: score
+  level: metric
+  definition: Points awarded to each response criterion by criterion under a question-specific rubric, by instructors
+    and LLMs, normalized to 0-100.
+  definition_verbatim: false
+  location: Methods
+  scale: question-specific points, normalized to 0-100
+- term: Spearman rank correlation
+  level: metric
+  definition: Rank correlation between teacher and LLM scores, reported as consistency across evaluator types.
+  definition_verbatim: false
+  location: Technical Validation
+- term: mean signed score difference
+  level: metric
+  definition: LLM score minus teacher score, averaged over paired evaluations.
+  definition_verbatim: false
+  location: Technical Validation
+- term: tolerance band
+  level: metric
+  definition: Share of paired teacher and LLM evaluations within ±15% of each other.
+  definition_verbatim: false
+  location: Technical Validation
+notes: Rubric criteria are specific to each of the 15 questions (title, description, scoring rules, point values)
+  and come from one human-written and four LLM-generated rubric sources; they are not listed here. Scores are of
+  student work.

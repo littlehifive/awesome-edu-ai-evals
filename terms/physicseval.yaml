@@ -1,0 +1,55 @@
+entry: physicseval
+sources:
+- https://arxiv.org/abs/2508.00079
+extracted: '2026-12-23'
+terms:
+- term: Mathematical Accuracy
+  level: criterion
+  definition: Assesses the correctness of calculations, numerical answers, units, and appropriate presentation,
+    strictly in comparison to the ground-truth answer.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: 1-5 Likert
+- term: Logical Consistency
+  level: criterion
+  definition: Evaluates the soundness of the step-by-step reasoning and its alignment with physics principles
+    and the ground-truth solution’s logic.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: 1-5 Likert
+- term: Completeness
+  level: criterion
+  definition: Measures whether all parts of the problem, as scoped and addressed by the ground-truth solution,
+    were fully addressed.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: 1-5 Likert
+- term: Clarity and Coherence
+  level: criterion
+  definition: Judges the clarity, conciseness, organization, and ease of understanding of the AI’s explanation
+    and use of terminology.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: 1-5 Likert
+- term: Formulas and Principles
+  level: criterion
+  definition: Determines if the correct physical formulas and principles were identified, stated, and
+    applied appropriately by the AI, consistent with the problem’s framing in the ground-truth.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: 1-5 Likert
+- term: Assumptions Made
+  level: criterion
+  definition: Assesses whether the a priori assumptions were clearly stated, justified, reasonable for
+    the problem context, and did not contradict limitations identified by the ground-truth.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: 1-5 Likert
+- term: Physics Proficiency Score (PPS)
+  level: metric
+  definition: a weighted average of six key evaluation metrics
+  definition_verbatim: true
+  location: Section 4.5, Table 3
+  scale: 0-100
+notes: 'Gemini 2.5 Pro scores the six criteria. PPS weights: 0.30, 0.25, 0.20, 0.10, 0.10, 0.05 (accuracy,
+  logic, formulas, completeness, assumptions, clarity).'

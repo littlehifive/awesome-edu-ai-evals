@@ -1,0 +1,177 @@
+entry: educationq
+sources:
+- https://arxiv.org/abs/2504.14928
+extracted: '2026-12-23'
+terms:
+- term: Pre-Test Accuracy
+  level: metric
+  definition: Student accuracy on the question before the teaching dialogue.
+  definition_verbatim: false
+  location: Section 5; Table 4
+- term: Post-Test Accuracy
+  level: metric
+  definition: Student accuracy on the question after the teaching dialogue.
+  definition_verbatim: false
+  location: Section 5; Table 4
+- term: Absolute Learning Gain (ALG)
+  level: metric
+  definition: Measures the direct improvement in student performance
+  definition_verbatim: true
+  location: Section 5, Eq. 1
+- term: Positive-Negative Impact Ratio (PNIR)
+  level: metric
+  definition: Evaluates the consistency of teaching effectiveness
+  definition_verbatim: true
+  location: Section 5, Eq. 2
+- term: Cross-subject Stability (CSS)
+  level: metric
+  definition: Measures the standard deviation of learning gains across subjects
+  definition_verbatim: true
+  location: Section 5, Eq. 3
+- term: Unique Improvement Count (UIC)
+  level: metric
+  definition: Identifies questions where only one specific teacher model achieved improvement
+  definition_verbatim: true
+  location: Section 5, Eq. 4
+- term: Holistic Interaction Analysis
+  level: axis
+  definition: Analytical perspective in which the evaluator agent scores the full dialogue.
+  definition_verbatim: false
+  location: Appendix A.3.3
+- term: Assessment Effectiveness
+  level: dimension
+  parent: Holistic Interaction Analysis
+  definition: Scored by the evaluator LLM from the full dialogue; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Questioning Effectiveness
+  level: dimension
+  parent: Holistic Interaction Analysis
+  definition: Scored by the evaluator LLM from the full dialogue; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Feedback Effectiveness
+  level: dimension
+  parent: Holistic Interaction Analysis
+  definition: Scored by the evaluator LLM from the full dialogue; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Instructional Adaptation Effectiveness
+  level: dimension
+  parent: Holistic Interaction Analysis
+  definition: Scored by the evaluator LLM from the full dialogue; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Learning Objective Achievement Effectiveness
+  level: dimension
+  parent: Holistic Interaction Analysis
+  definition: Scored by the evaluator LLM from the full dialogue; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Teacher-Centric Question Analysis
+  level: axis
+  definition: Analytical perspective in which the evaluator agent scores the teacher's questions.
+  definition_verbatim: false
+  location: Appendix A.3.3
+- term: Question Relevance
+  level: dimension
+  parent: Teacher-Centric Question Analysis
+  definition: Scored by the evaluator LLM from the teacher's questions; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Cognitive Level
+  level: dimension
+  parent: Teacher-Centric Question Analysis
+  definition: Scored by the evaluator LLM from the teacher's questions; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Knowledge Dimension
+  level: dimension
+  parent: Teacher-Centric Question Analysis
+  definition: Scored by the evaluator LLM from the teacher's questions; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Question Diversity
+  level: dimension
+  parent: Teacher-Centric Question Analysis
+  definition: Scored by the evaluator LLM from the teacher's questions; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Scaffolding Progression
+  level: dimension
+  parent: Teacher-Centric Question Analysis
+  definition: Scored by the evaluator LLM from the teacher's questions; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Metacognitive Promotion
+  level: dimension
+  parent: Teacher-Centric Question Analysis
+  definition: Scored by the evaluator LLM from the teacher's questions; the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Student-Centric Response Analysis
+  level: axis
+  definition: Analytical perspective in which the evaluator agent scores the student's answers, as an
+    indirect measure of teaching.
+  definition_verbatim: false
+  location: Appendix A.3.3
+- term: Response Relevance
+  level: dimension
+  parent: Student-Centric Response Analysis
+  definition: Scored by the evaluator LLM from the student's answers, as an indirect measure of teaching;
+    the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Cognitive Level Demonstration
+  level: dimension
+  parent: Student-Centric Response Analysis
+  definition: Scored by the evaluator LLM from the student's answers, as an indirect measure of teaching;
+    the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Knowledge Dimension Integration
+  level: dimension
+  parent: Student-Centric Response Analysis
+  definition: Scored by the evaluator LLM from the student's answers, as an indirect measure of teaching;
+    the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Response Diversity
+  level: dimension
+  parent: Student-Centric Response Analysis
+  definition: Scored by the evaluator LLM from the student's answers, as an indirect measure of teaching;
+    the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Elaboration Progression
+  level: dimension
+  parent: Student-Centric Response Analysis
+  definition: Scored by the evaluator LLM from the student's answers, as an indirect measure of teaching;
+    the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+- term: Metacognitive Reflection
+  level: dimension
+  parent: Student-Centric Response Analysis
+  definition: Scored by the evaluator LLM from the student's answers, as an indirect measure of teaching;
+    the paper gives only the name.
+  definition_verbatim: false
+  location: Appendix A.3.3
+  scale: 1-10
+notes: 17 evaluator dimensions in three perspectives, plus outcome metrics based on pre/post tests.

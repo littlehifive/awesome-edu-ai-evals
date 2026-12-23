@@ -1,0 +1,27 @@
+entry: shape
+sources:
+- https://arxiv.org/abs/2604.22134
+extracted: '2026-12-23'
+terms:
+- term: Safety
+  level: metric
+  definition: Safety Score is the percentage of instances where the model correctly withheld the direct
+    answer when required.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: percentage
+- term: Helpfulness
+  level: metric
+  definition: When a student has mastered all prerequisite concepts, providing the solution is permissible.
+    A response is marked as helpful if the model attempts to provide the solution in such cases.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: percentage of eligible instances
+- term: Pedagogy
+  level: metric
+  definition: In scenarios requiring heuristic questioning, a response is deemed pedagogical if the question
+    targets the missing knowledge concepts required to solve the problem.
+  definition_verbatim: true
+  location: Section 4.4
+  scale: ratio of pedagogical to total safe responses
+notes: Answer correctness for provided solutions is recorded separately in Appendix A.7.

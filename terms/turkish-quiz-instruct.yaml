@@ -1,0 +1,55 @@
+entry: turkish-quiz-instruct
+sources:
+- https://arxiv.org/abs/2406.03397
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-1
+  level: metric
+  definition: Overlap of generated questions with the GPT-4-Turbo reference questions.
+  definition_verbatim: false
+  location: Section 4, Tables 1 and 2
+- term: ROUGE-2
+  level: metric
+  definition: Overlap of generated questions with the GPT-4-Turbo reference questions.
+  definition_verbatim: false
+  location: Section 4, Tables 1 and 2
+- term: ROUGE-L
+  level: metric
+  definition: Overlap of generated questions with the reference; in Section 3.1 also used against the
+    input text to gauge faithfulness to context.
+  definition_verbatim: false
+  location: Sections 3.1 and 4
+- term: RATING-A
+  level: category
+  definition: Questions are factually accurate and directly relate to significant concepts from the source
+    text.
+  definition_verbatim: true
+  location: Section 3.1, five-point rating scale
+  scale: level of a five-point scale
+- term: RATING-B
+  level: category
+  definition: Questions are mostly factual and related to the text, however, there may be lapses in directly
+    addressing significant concepts or some minor grammatical issues.
+  definition_verbatim: true
+  location: Section 3.1, five-point rating scale
+  scale: level of a five-point scale
+- term: RATING-C
+  level: category
+  definition: Questions are loosely related to the text but may address topics.
+  definition_verbatim: true
+  location: Section 3.1, five-point rating scale
+  scale: level of a five-point scale
+- term: RATING-D
+  level: category
+  definition: Questions contain factual inaccuracies or are only minimally relevant to the text.
+  definition_verbatim: true
+  location: Section 3.1, five-point rating scale
+  scale: level of a five-point scale
+- term: RATING-E
+  level: category
+  definition: Questions are demonstrably wrong or misleading or have no clear connection to the educational
+    text.
+  definition_verbatim: true
+  location: Section 3.1, five-point rating scale
+  scale: level of a five-point scale
+notes: The human scale is a single quality rating; its five levels are recorded as categories.

@@ -1,0 +1,38 @@
+entry: edu-eval-interactive-html
+sources:
+- https://doi.org/10.16383/j.aas.c260145
+- https://github.com/347s/ie-code-eval-pipeline
+extracted: '2026-12-23'
+terms:
+- term: 语法层 (L1)
+  level: dimension
+  definition: 主要评估生成 HTML 代码的语法正确性与可执行性.
+  definition_verbatim: true
+  location: Section 3 (evaluation metrics), PDF from aas.net.cn
+  scale: 0-100
+- term: 逻辑层 (L2)
+  level: dimension
+  definition: 主要评估生成内容在科学原理和逻辑上的准确性.
+  definition_verbatim: true
+  location: Section 3 (evaluation metrics), PDF from aas.net.cn
+  scale: 0-100
+- term: 视觉层 (L3)
+  level: dimension
+  definition: 主要评估页面的渲染质量与布局合理性.
+  definition_verbatim: true
+  location: Section 3 (evaluation metrics), PDF from aas.net.cn
+  scale: 0-100
+- term: 交互层 (L4)
+  level: dimension
+  definition: 主要评估页面交互响应的覆盖率与正确性.
+  definition_verbatim: true
+  location: Section 3 (evaluation metrics), PDF from aas.net.cn
+  scale: 0-100; below 60 counts as failing
+- term: 总分
+  level: metric
+  definition: Weighted sum of the four layer scores.
+  definition_verbatim: false
+  location: Section 3 (evaluation metrics), PDF from aas.net.cn
+  scale: 0-100
+notes: The paper weights L1-L4 0.1/0.2/0.3/0.4; the released code uses 0.20/0.25/0.25/0.30 and caps the
+  total when L4 is low.

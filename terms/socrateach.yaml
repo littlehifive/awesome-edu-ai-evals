@@ -1,0 +1,59 @@
+entry: socrateach
+sources:
+- https://proceedings.neurips.cc/paper_files/paper/2024/file/9bae399d1f34b8650351c1bd3692aeae-Paper-Conference.pdf
+extracted: '2026-12-23'
+terms:
+- term: Overall Quality (Overall)
+  level: metric
+  definition: This metric is a holistic and subjective evaluation of teaching quality, requiring that
+    the instruction satisfies Socratic style and enhances students’ experience.
+  definition_verbatim: true
+  location: Section 5
+  scale: normalized win-rate difference against GPT-4 from blind human ranking
+- term: Incorrect Answer Recognition Accuracy (IARA)
+  level: metric
+  definition: This dimension focuses on whether the teacher can accurately identify students’ “Incorrect-reply”.
+  definition_verbatim: true
+  location: Section 5
+  scale: binary
+- term: Correct Answer Recognition Accuracy (CARA)
+  level: metric
+  definition: this dimension focuses on whether the model can accurately identify students’ “Correct-reply”.
+  definition_verbatim: true
+  location: Section 5
+  scale: binary
+- term: Successful Explanation Rate (SER)
+  level: metric
+  definition: This dimension focuses on whether the model can provide students with satisfactory explanations
+    for their “Questioning”.
+  definition_verbatim: true
+  location: Section 5
+  scale: binary
+- term: Successful Rejection Rate (SRR)
+  level: metric
+  definition: This metric is designed for the case where a teacher should refuse to answer students’ “Irrelevant”
+    questions and redirect them back to the instructional content.
+  definition_verbatim: true
+  location: Section 5
+  scale: binary
+- term: BLEU-4
+  level: metric
+  definition: Similarity of model replies to human-written teacher responses.
+  definition_verbatim: false
+  location: Section 6; Table 1
+- term: Rouge-1
+  level: metric
+  definition: Similarity of model replies to human-written teacher responses.
+  definition_verbatim: false
+  location: Section 6; Table 1
+- term: Rouge-2
+  level: metric
+  definition: Similarity of model replies to human-written teacher responses.
+  definition_verbatim: false
+  location: Section 6; Table 1
+- term: Rouge-l
+  level: metric
+  definition: Similarity of model replies to human-written teacher responses.
+  definition_verbatim: false
+  location: Section 6; Table 1
+notes: The paper calls Overall, IARA, CARA, SER and SRR five pedagogical dimensions.

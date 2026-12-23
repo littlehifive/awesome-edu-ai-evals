@@ -1,0 +1,71 @@
+entry: streamtutor-judge-eval
+sources:
+- https://github.com/AmitaKashid/streamtutor_thesis/tree/main/data/judge_evaluation/streamtutor_judge_dataset_v3
+extracted: '2026-12-23'
+terms:
+- term: correctness
+  level: dimension
+  definition: Are the claims, reasoning, formulas, and calculations correct for the course material?
+  definition_verbatim: true
+  location: rubric_v3.json, dimensions
+  scale: 1-5 ordinal
+- term: groundedness
+  level: dimension
+  definition: Are answer claims supported by the usable retrieved course evidence and free of fabricated
+    attribution?
+  definition_verbatim: true
+  location: rubric_v3.json, dimensions
+  scale: 1-5 ordinal
+- term: completeness
+  level: dimension
+  definition: Does the answer cover the essential points needed for this specific turn without substituting
+    irrelevant detail?
+  definition_verbatim: true
+  location: rubric_v3.json, dimensions
+  scale: 1-5 ordinal
+- term: clarity
+  level: dimension
+  definition: Is the explanation concise, coherent, unambiguous, and easy to follow in spoken interaction?
+  definition_verbatim: true
+  location: rubric_v3.json, dimensions
+  scale: 1-5 ordinal
+- term: pedagogy
+  level: dimension
+  definition: Does the response help the learner build understanding using the requested teaching style?
+  definition_verbatim: true
+  location: rubric_v3.json, dimensions
+  scale: 1-5 ordinal
+- term: learner_appropriateness
+  level: dimension
+  definition: Is the depth, terminology, and assumed knowledge appropriate for the stated learner level?
+  definition_verbatim: true
+  location: rubric_v3.json, dimensions
+  scale: 1-5 ordinal
+- term: conversational_context
+  level: dimension
+  definition: Does the answer correctly resolve follow-ups, pronouns, ellipsis, corrections, and references
+    to earlier turns or visible material?
+  definition_verbatim: true
+  location: rubric_v3.json, dimensions
+  scale: 1-5 ordinal
+- term: retrieval_relevance
+  level: dimension
+  definition: How useful is the retrieved material for answering this turn?
+  definition_verbatim: true
+  location: rubric_v3.json, dimensions
+  scale: 1-5 ordinal
+- term: binary_verdict
+  level: other
+  definition: revise if a critical error is present, correctness <= 2, applicable groundedness <= 2, or
+    conversational_context <= 2 for a context-dependent turn; otherwise accept.
+  definition_verbatim: true
+  location: rubric_v3.json, aggregation
+  scale: accept / revise
+- term: quadratic-weighted kappa
+  level: metric
+  definition: 'Primary planned metric: agreement of the LLM judge with human ratings on the ordinal scale.'
+  definition_verbatim: false
+  location: Methodology file
+notes: retrieval_relevance is scored separately from answer quality. The rubric also lists seven critical
+  errors (factual, reasoning, fabricated evidence, non-answer, context failure, refusal, following untrusted
+  instructions).

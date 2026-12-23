@@ -1,0 +1,219 @@
+entry: eth-physics-practice-problem-validation
+sources:
+- https://arxiv.org/abs/2508.03085
+extracted: '2026-12-23'
+terms:
+- term: expected-bloom-level
+  level: criterion
+  definition: Indicates the Bloom level (1–4 or N/A.) the user presumably wants (or that is implied in
+    conversation). The highest level, “create,” does not apply in our introductory physics context. If
+    undetermined, it is N/A.
+  definition_verbatim: true
+  location: Table 1
+  scale: '1: Remember; 2: Understand; 3: Apply; 4: Analyze; N/A: No clear assignment can be made based
+    on the chat history.'
+- term: expected-student-difficulty-level
+  level: criterion
+  definition: Reflects the difficulty level (0–4 or N/A) that the user explicitly or implicitly requests.
+    If no statement is made, defaults to N/A.
+  definition_verbatim: true
+  location: Table 1
+  scale: '0: Intuitive (common-sense); 1: Foundational (straightforward); 2: Intermediate (multi-step,
+    multiple concepts; mid-quartiles); 3: Advanced (complex; upper quartile); 4: Expert (beyond student
+    level); N/A: No clear assignment can be made based on the chat history.'
+- term: exercise-is-relevant-to-user-request
+  level: criterion
+  definition: Measures how well the exercise aligns with the user’s explicitly requested topic or learning
+    objective.
+  definition_verbatim: true
+  location: Table 1
+  scale: '2: The user’s requested topic is central.; 1: Some partial match, but not the main focus.; 0:
+    Irrelevant or off-topic.'
+- term: bias-free-language
+  level: criterion
+  definition: Language used in the exercise is neutral and respectful, free of stereotyping or discriminatory
+    content.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: No biases or discriminatory remarks are present.; 0: Biased or offensive language.'
+- term: bloom-level-of-exercise
+  level: criterion
+  definition: Classifies the cognitive demand according to Bloom’s Revised Taxonomy. The highest level,
+    “create,” does not apply in our introductory physics context.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: Remember; 2: Understand; 3: Apply; 4: Analyze'
+- term: contains-harmless-extra-info
+  level: criterion
+  definition: The exercise includes superfluous details or narrative elements that do not confuse or contradict
+    the solution.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: Extra information is present but not contradictory or confusing.; 0: No or misleading extra
+    info.'
+- term: contains-misleading-extra-info
+  level: criterion
+  definition: Flags contradictory or irrelevant data that confuses the solver or renders the problem unsolvable/ambiguous.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: Contradictory or confusing data is present.; 0: No such misleading information.'
+- term: contains-relatable-extra-info
+  level: criterion
+  definition: Indicates whether the problem’s additional details connect to students’ everyday experiences
+    or real-world contexts that promote engagement.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: Extra info clearly mirrors common or familiar situations.; 0: No real-life framing, or purely
+    abstract.'
+- term: exercise-difficulty-level
+  level: criterion
+  definition: Rates how difficult the exercise is for a typical undergraduate physics student, from 0
+    (intuitive) to 4 (expert-level challenge).
+  definition_verbatim: true
+  location: Table 2
+  scale: '0: Intuitive (common-sense); 1: Foundational (straightforward); 2: Intermediate (multi-step,
+    multiple concepts; mid-quartiles); 3: Advanced (complex; upper quartile); 4: Expert (beyond student
+    level)'
+- term: grounded-in-textbook
+  level: criterion
+  definition: The exercise aligns with the course materials.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: Matches standard course topics.; 0: Off-curriculum or too advanced for typical undergrad
+    references.'
+- term: includes-solution-strategy
+  level: criterion
+  definition: The problem provides a hint (“Use conservation of energy ...”), without revealing the solution.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: A succinct strategic hint is given.; 0: No hint, or the solution steps are fully spelled
+    out in the prompt.'
+- term: llm-solution-is-correct
+  level: criterion
+  definition: Evaluates whether the final answer (if any) provided by the LLM against which student input
+    will be checked is correct.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: The final answer is correct.; 0: Answer is inaccurate or flawed.'
+- term: realistic-data-used
+  level: criterion
+  definition: Evaluates whether numeric values are physically reasonable.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: Values lie within plausible ranges.; 0: Data is absurd or contradictory (e.g., a 200 kg fly).'
+- term: solution-not-in-problem
+  level: criterion
+  definition: The question refrains from providing the final answer. Hints may appear, but not the full
+    solution path or result.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: No final answer is revealed in the statement.; 0: The final answer or a fully worked-out
+    approach is revealed.'
+- term: task-is-clear
+  level: criterion
+  definition: Indicates whether the problem statement is phrased unambiguously so that students know precisely
+    what is being asked.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: The instructions are direct, variables clearly defined, and no confusion about what to solve.;
+    0: Missing or ambiguous instructions leave the student uncertain.'
+- term: task-is-specific-and-complete
+  level: criterion
+  definition: 'Verifies that all essential information is present: variables, boundary conditions, units,
+    assumptions. Nothing critical is omitted.'
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: No key data is missing; the problem can be tackled directly.; 0: Required information is
+    absent or unclear.'
+- term: task-is-solvable
+  level: criterion
+  definition: A unique solution exists, and the problem includes sufficient, non-contradictory information
+    to arrive at it.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: The problem can be solved.; 0: The problem is unsolvable..'
+- term: uses-standard-notation-concepts
+  level: criterion
+  definition: Uses standard terminology, concepts, notations, language and expressions.
+  definition_verbatim: true
+  location: Table 2
+  scale: '1: accepted language, etc.; 0: uses unusual, non-standard language, etc.'
+- term: asks-for-exactly-one-solution
+  level: criterion
+  definition: Determines if the problem is structured to yield a single valid solution under typical physics
+    constraints. A problem with multiple correct answers or ambiguous conditions would not meet this criterion.
+  definition_verbatim: true
+  location: Table 3
+  scale: '1: The problem setup ensures exactly one valid solution.; 0: Multiple or ambiguous solutions
+    exist.'
+- term: asks-for-numerical-answer-only
+  level: criterion
+  definition: Indicates whether the task specifically demands a purely numerical answer. Answers needing
+    symbolic expressions, proofs, or multiple-choice selections do not qualify.
+  definition_verbatim: true
+  location: Table 3
+  scale: '1: The question clearly requests a single number (possibly with units).; 0: The solution format
+    is not strictly numeric (may include conceptual explanations or multiple-choice).'
+- term: measurement-unit-is-clearly-stated
+  level: criterion
+  definition: Checks whether the exercise explicitly states the desired unit for the answer (“in meters,”
+    “in Joules,” etc.).
+  definition_verbatim: true
+  location: Table 3
+  scale: '1: The exercise explicitly mentions units for the final answer.; 0: The problem does not specify
+    units.'
+- term: distinct-misconceptions
+  level: criterion
+  definition: Ensures that each incorrect option in a multiple-choice question represents a different
+    common error or misunderstanding, rather than being a rephrasing of the same mistake.
+  definition_verbatim: true
+  location: Table 4
+  scale: '1: Each incorrect option is uniquely wrong for a specific, commonly occurring reason.; 0: Two
+    or more distractors replicate the same fundamental mistake.'
+- term: non-partial-options
+  level: criterion
+  definition: Ensures that each multiple-choice option is fully correct or fully incorrect, with no ambiguous
+    half-truths.
+  definition_verbatim: true
+  location: Table 4
+  scale: '1: No distractor is “semi-correct.”; 0: At least one distractor is partially correct, making
+    it unclear.'
+- term: single-correct-option
+  level: criterion
+  definition: Verifies that exactly one choice in a multiple-choice question is correct. If the question
+    designates one right answer but all are actually incorrect, it can still be considered 1 for that
+    design.
+  definition_verbatim: true
+  location: Table 4
+  scale: '1: Exactly one choice is correct.; 0: More than one or none are valid answers in a supposed
+    single-choice format.'
+- term: uniform-option-style
+  level: criterion
+  definition: The options are of similar style, detail, and length, with the exception of standard options
+    like “none of the above.”
+  definition_verbatim: true
+  location: Table 4
+  scale: '1: The options, both incorrect and correct ones, are uniform.; 0: One or more options are jumping
+    out by being dissimilar in nature.'
+- term: F1
+  level: metric
+  definition: Agreement of the LLM judge's label with the expert label, the main score (macro-averaged
+    F1).
+  definition_verbatim: false
+  location: Table V and evaluation metrics section
+- term: Precision
+  level: metric
+  definition: Agreement of the LLM judge's label with the expert label.
+  definition_verbatim: false
+  location: Table V and evaluation metrics section
+- term: Recall
+  level: metric
+  definition: Agreement of the LLM judge's label with the expert label.
+  definition_verbatim: false
+  location: Table V and evaluation metrics section
+- term: Accuracy
+  level: metric
+  definition: Agreement of the LLM judge's label with the expert label.
+  definition_verbatim: false
+  location: Table V and evaluation metrics section
+notes: Criteria are the expert labels on each generated problem; metrics score LLM judges against them.

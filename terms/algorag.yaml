@@ -1,0 +1,85 @@
+entry: algorag
+sources:
+- https://arxiv.org/abs/2609.14572
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-1 F1
+  level: metric
+  definition: n-gram overlap with reference answers.
+  definition_verbatim: false
+  location: Evaluation section (metrics list)
+- term: ROUGE-2 F1
+  level: metric
+  definition: n-gram overlap with reference answers.
+  definition_verbatim: false
+  location: Evaluation section (metrics list)
+- term: ROUGE-L F1
+  level: metric
+  definition: n-gram overlap with reference answers.
+  definition_verbatim: false
+  location: Evaluation section (metrics list)
+- term: BLEU-4
+  level: metric
+  definition: BLEU measures precision on n-grams up to length 4.
+  definition_verbatim: true
+  location: Evaluation section (metrics list)
+- term: Semantic similarity
+  level: metric
+  definition: Cosine similarity between sentence-level embeddings of generated and reference answers measures
+    conceptual alignment beyond surface wording
+  definition_verbatim: true
+  location: Evaluation section (metrics list)
+- term: Pedagogical quality score
+  level: metric
+  definition: a composite pedagogical quality score on [0, 1] as the mean of six binary criteria
+  definition_verbatim: true
+  location: Evaluation section (metrics list)
+  scale: mean of six binary criteria
+- term: Step-by-step exposition
+  level: criterion
+  parent: Pedagogical quality score
+  definition: score 1 if clearly enumerated reasoning steps are present, 0 otherwise.
+  definition_verbatim: true
+  location: Evaluation section (metrics list)
+  scale: binary
+- term: Correct mathematical notation
+  level: criterion
+  parent: Pedagogical quality score
+  definition: score 1 if LaTeX-formatted expressions are consistently used.
+  definition_verbatim: true
+  location: Evaluation section (metrics list)
+  scale: binary
+- term: Worked example
+  level: criterion
+  parent: Pedagogical quality score
+  definition: score 1 if at least one concrete instance or case analysis is included.
+  definition_verbatim: true
+  location: Evaluation section (metrics list)
+  scale: binary
+- term: Query coverage
+  level: criterion
+  parent: Pedagogical quality score
+  definition: score 1 if all key sub-questions identified in the prompt are addressed.
+  definition_verbatim: true
+  location: Evaluation section (metrics list)
+  scale: binary
+- term: Explanation depth
+  level: criterion
+  parent: Pedagogical quality score
+  definition: score 1 if substantive reasoning beyond a single-line answer is provided.
+  definition_verbatim: true
+  location: Evaluation section (metrics list)
+  scale: binary
+- term: Proof-step granularity
+  level: criterion
+  parent: Pedagogical quality score
+  definition: score 1 if each logical transition in a proof is explicitly justified.
+  definition_verbatim: true
+  location: Evaluation section (metrics list)
+  scale: binary
+- term: Success Rate
+  level: metric
+  definition: Share of questions for which the system returned a response.
+  definition_verbatim: false
+  location: Table of overall results
+notes: Response time is also reported; it is not a judgment on output content.

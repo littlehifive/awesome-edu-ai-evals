@@ -1,0 +1,62 @@
+entry: inverse-student-simulation
+sources:
+- https://arxiv.org/abs/2612.17374
+extracted: '2026-12-23'
+terms:
+- term: label variation
+  level: criterion
+  definition: Whether the target state labels meaningfully vary across students rather than being dominated by repeated
+    labels or construction rules.
+  definition_verbatim: false
+  location: Section 1
+- term: recoverability
+  level: criterion
+  definition: Whether the structured state can be recovered from student-dialogue evidence beyond label priors and
+    other shortcuts.
+  definition_verbatim: false
+  location: Section 1
+- term: downstream use in forward replay
+  level: criterion
+  definition: Whether a student simulator actually uses the structured state when predicting later student responses.
+  definition_verbatim: false
+  location: Section 1
+- term: Brier score
+  level: metric
+  definition: Brier score measures the mean squared difference between predicted and Silver-Z KC probabilities,
+    with lower values indicating closer agreement.
+  definition_verbatim: true
+  location: Section 3.4
+- term: Expected calibration error (ECE)
+  level: metric
+  definition: Expected calibration error (ECE) compares predicted probabilities with binary Silver-Z targets obtained
+    using a threshold of 0.50 across 15 equal-width probability bins.
+  definition_verbatim: true
+  location: Section 3.4
+- term: Per-KC AUC
+  level: metric
+  definition: Per-KC AUC evaluates how well the inverter distinguishes higher and lower target values for each KC
+    across dialogues
+  definition_verbatim: true
+  location: Section 3.4
+- term: Spearman correlation and top-3 overlap
+  level: metric
+  definition: Within-dialogue agreement between predicted and silver knowledge-component rankings.
+  definition_verbatim: false
+  location: Section 3.4
+- term: F1@1, F1@5, MRR
+  level: metric
+  definition: Ranking metrics for misconception labels, read together with prevalence, entropy, variance and a label-prior
+    baseline.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Pearson correlation
+  level: metric
+  definition: How well the inverter reproduces the deterministic metacognition targets.
+  definition_verbatim: false
+  location: Section 3.4
+- term: negative log-likelihood (NLL) and perplexity
+  level: metric
+  definition: Loss on the next student-role tokens under different supplied states.
+  definition_verbatim: false
+  location: Section 3.4
+notes: The three criteria are the framework checks; the metrics implement them.

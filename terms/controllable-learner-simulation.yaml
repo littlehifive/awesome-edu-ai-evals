@@ -1,0 +1,38 @@
+entry: controllable-learner-simulation
+sources:
+- https://arxiv.org/abs/2605.25601
+extracted: '2026-12-23'
+terms:
+- term: Per-Skill Mastery
+  level: metric
+  definition: Share of items tagged with a skill that the simulated student answers correctly.
+  definition_verbatim: false
+  location: Section 4.3
+- term: Relative loss
+  level: metric
+  definition: Relative loss measures the proportional drop in performance relative to the perfect-student
+    baseline
+  definition_verbatim: true
+  location: Section 3.2.1
+- term: Root Mean Squared Error
+  level: metric
+  definition: RMSE measures the discrepancy between the intended binary profile and the observed continuous
+    performance profile.
+  definition_verbatim: true
+  location: Section 3.2.2
+- term: Controllability Score
+  level: metric
+  definition: This score rewards high accuracy on retained skills and low accuracy on forgotten skills.
+  definition_verbatim: true
+  location: Section 3.2.3
+  scale: 0-1
+- term: Cross-Skill Influence
+  level: metric
+  definition: To assess interference across skills, we define the cross-skill influence matrix
+  definition_verbatim: true
+  location: Section 3.2.4
+- term: Prediction Score
+  level: metric
+  definition: Observed mean retained-skill accuracy minus the accuracy expected from the calibration model.
+  definition_verbatim: false
+  location: Section 3.2.5

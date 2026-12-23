@@ -1,0 +1,46 @@
+entry: zaebuc-star
+sources:
+- http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.137.pdf
+extracted: '2026-12-23'
+terms:
+- term: F0.5
+  level: metric
+  definition: F0.5 is commonly used in GEC and it weighs precision twice as much as recall, emphasizing the accuracy of system edits.
+  definition_verbatim: true
+  location: Section 4.1, Evaluation; Tables 6-7
+- term: precision (P)
+  level: metric
+  definition: Precision of system edits against reference edits (M2 scorer for Arabic, ERRANT for English).
+  definition_verbatim: false
+  location: Section 4.1, Evaluation; Tables 6-7
+- term: recall (R)
+  level: metric
+  definition: Recall of system edits against reference edits (M2 scorer for Arabic, ERRANT for English).
+  definition_verbatim: false
+  location: Section 4.1, Evaluation; Tables 6-7
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: Primary essay scoring metric, comparing predicted CEFR levels with the average gold labels and with the three individual labels.
+  definition_verbatim: false
+  location: Section 4.2, Evaluation; Tables 8-9
+- term: macro precision, recall, and F1
+  level: metric
+  definition: Class-averaged precision, recall and F1 of predicted CEFR levels.
+  definition_verbatim: false
+  location: Section 4.2, Evaluation; Tables 8-9
+- term: accuracy
+  level: metric
+  definition: Accuracy of morphological tagging for tokenization (Tok), part-of-speech tagging (POS) and lemmatization (Lex).
+  definition_verbatim: false
+  location: Section 4.3; Tables 10-12
+- term: Word Error Rate (WER)
+  level: metric
+  definition: ASR performance on ZAEBUC-Spoken, reported overall and for Arabic, English and code-switched utterances.
+  definition_verbatim: false
+  location: Section 4.4; Table 13
+- term: F1 (language identification)
+  level: metric
+  definition: F1 of Whisper's language identification on monolingual Arabic and English utterances.
+  definition_verbatim: false
+  location: Section 4.4
+notes: 'Metrics are listed per task: grammatical error correction, essay scoring, morphological tagging and speech recognition.'

@@ -1,0 +1,42 @@
+entry: kazprofterm-judge-terminology
+sources:
+- https://zenodo.org/records/25455935
+extracted: '2026-12-23'
+terms:
+- term: overall_1to5
+  level: other
+  definition: Score one standalone answer only. Judge based only on the supplied answer; do not invent missing content.
+  definition_verbatim: true
+  location: judge_prompt_v1_0.md (system message)
+  scale: integer 1-5
+- term: relevance_1to5
+  level: criterion
+  definition: the answer addresses the question that was asked.
+  definition_verbatim: true
+  location: judge_prompt_v1_0.md (system message)
+  scale: integer 1-5
+- term: correctness_1to5
+  level: criterion
+  definition: the statements are technically or factually correct.
+  definition_verbatim: true
+  location: judge_prompt_v1_0.md (system message)
+  scale: integer 1-5
+- term: completeness_1to5
+  level: criterion
+  definition: share of the essential points that are covered.
+  definition_verbatim: true
+  location: judge_prompt_v1_0.md (system message)
+  scale: integer 1-5
+- term: terminology_1to5
+  level: criterion
+  definition: domain terms are used correctly and appropriately.
+  definition_verbatim: true
+  location: judge_prompt_v1_0.md (system message)
+  scale: integer 1-5
+- term: d
+  level: metric
+  definition: overall score (form A) − overall score (form B), for the same item
+  definition_verbatim: true
+  location: PREREGISTRATION_DRAFT.md, outcome definition
+  scale: rubric points; equivalence bound ±0.25
+notes: The primary outcome is the score difference d between term forms. Preregistration draft; no results.

@@ -1,0 +1,98 @@
+entry: scd-accessible-story-evaluation-framework
+sources:
+- https://doi.org/10.63317/3b9f4txwp2n2
+- http://www.lrec-conf.org/proceedings/lrec2026/workshops/readixtsar/pdf/2026.readixtsar-1.10.pdf
+extracted: '2026-12-23'
+terms:
+- term: Simplicity
+  level: dimension
+  definition: Evaluates surface accessibility of syntax and vocabulary; lower grade level indicates simpler,
+    more accessible text
+  definition_verbatim: true
+  location: Table 2; Section 3.2
+- term: Fluency & Coherence
+  level: dimension
+  definition: Assesses narrative logical flow, referential consistency, and structural regularity relative
+    to DLM format constraints
+  definition_verbatim: true
+  location: Table 2; Section 3.2
+- term: Thematic Adherence
+  level: dimension
+  definition: Measures whether each story’s text semantically reflects its declared theme, and whether
+    themes are diverse within a book and fold.
+  definition_verbatim: false
+  location: Table 2; Section 3.2
+- term: Flesch-Kincaid Grade Level
+  level: metric
+  parent: Simplicity
+  definition: Primary readability metric computed from average sentence length and syllables per word;
+    lower is simpler.
+  definition_verbatim: false
+  location: Table 2; Section 3.2
+  scale: grade 0-16+
+- term: Flesch Reading Ease
+  level: metric
+  parent: Simplicity
+  definition: Supplementary readability score; higher is easier.
+  definition_verbatim: false
+  location: Table 2; Section 3.2
+  scale: 0-100
+- term: Avg. words per sentence
+  level: metric
+  parent: Simplicity
+  definition: Word count per sentence, a direct input to the readability formulas.
+  definition_verbatim: false
+  location: Table 2; Section 3.2
+- term: Avg. syllables per word
+  level: metric
+  parent: Simplicity
+  definition: Syllable count per word, a direct input to the readability formulas.
+  definition_verbatim: false
+  location: Table 2; Section 3.2
+- term: Entity Continuity Score
+  level: metric
+  parent: Fluency & Coherence
+  definition: the proportion of adjacent sentence pairs sharing at least one proper noun (identified by
+    capitalization) or personal pronoun
+  definition_verbatim: true
+  location: Table 2; Section 3.2
+  scale: 0-1
+- term: Adjacent Sentence TF-IDF Similarity
+  level: metric
+  parent: Fluency & Coherence
+  definition: the mean TF-IDF cosine similarity between consecutive sentence pairs
+  definition_verbatim: true
+  location: Table 2; Section 3.2
+  scale: 0-1
+- term: Sentence Length Standard Deviation
+  level: metric
+  parent: Fluency & Coherence
+  definition: Structural regularity indicator; lower is more uniform.
+  definition_verbatim: false
+  location: Table 2; Section 3.2
+- term: Theme-Text Semantic Similarity
+  level: metric
+  parent: Thematic Adherence
+  definition: Cosine similarity between sentence embeddings of the declared theme statement and the story
+    text.
+  definition_verbatim: false
+  location: Table 2; Section 3.2
+  scale: 0-1
+- term: Within-Book Pairwise TF-IDF
+  level: metric
+  parent: Thematic Adherence
+  definition: Mean TF-IDF similarity between theme statements of stories from the same book; lower means
+    more diverse.
+  definition_verbatim: false
+  location: Table 2; Section 3.2
+  scale: 0-1
+- term: Within-Fold Pairwise TF-IDF
+  level: metric
+  parent: Thematic Adherence
+  definition: Mean pairwise TF-IDF cosine similarity across all theme statements generated in a fold;
+    lower means more diverse.
+  definition_verbatim: false
+  location: Table 2; Section 3.2
+  scale: 0-1
+notes: All metrics are automatic and reference-free; generated stories are compared with the range of
+  human-written stories.

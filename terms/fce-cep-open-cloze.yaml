@@ -1,0 +1,96 @@
+entry: fce-cep-open-cloze
+sources:
+- https://arxiv.org/abs/2204.07237
+- https://aclanthology.org/2022.findings-acl.100/
+extracted: '2026-12-23'
+terms:
+- term: precision
+  level: metric
+  definition: We report precision (P), recall (R) and F_1 scores based on a strict matching between the
+    gaps predicted by our models and those in the gold standard.
+  definition_verbatim: true
+  location: Section 5 (automatic evaluation); Section 6 (human evaluation), Table 2
+  scale: strict match
+- term: recall
+  level: metric
+  definition: We report precision (P), recall (R) and F_1 scores based on a strict matching between the
+    gaps predicted by our models and those in the gold standard.
+  definition_verbatim: true
+  location: Section 5 (automatic evaluation); Section 6 (human evaluation), Table 2
+  scale: strict match
+- term: F_1
+  level: metric
+  definition: We report precision (P), recall (R) and F_1 scores based on a strict matching between the
+    gaps predicted by our models and those in the gold standard.
+  definition_verbatim: true
+  location: Section 5 (automatic evaluation); Section 6 (human evaluation), Table 2
+  scale: strict match
+- term: Good
+  level: category
+  definition: The gap is appropriate, i.e. it is expected to be effective during testing.
+  definition_verbatim: true
+  location: Table 2
+  scale: Good/Bad label per gap
+- term: Too close to other gaps
+  level: category
+  definition: The gap is in close proximity to another gap.
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+- term: Too many possible answers
+  level: category
+  definition: The gap allows too many answers (often more than 5).
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+- term: Too many gaps of this type
+  level: category
+  definition: There are many gaps with the same part-of-speech or testing focus in the text.
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+- term: Answers can change meaning
+  level: category
+  definition: The gap can be filled by answers that would change the meaning of the text, e.g. ‘and’ or
+    ‘but’.
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+- term: Answers can have different PoS
+  level: category
+  definition: The gap can be filled by answers that have a different grammatical function, e.g. ‘which’
+    or ‘and’.
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+- term: Gap depends on another
+  level: category
+  definition: There is some dependency between this gap and another in the text.
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+- term: Repeated gap
+  level: category
+  definition: There is already another gap testing the same word in the text.
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+- term: Phantom gap
+  level: category
+  definition: The gap does not require an answer for the text to make sense.
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+- term: Unacceptable outlier
+  level: category
+  definition: The gap does not fit in the text for multiple reasons (e.g. inappropriate difficulty).
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+- term: Other (please specify)
+  level: category
+  definition: Any other reason why the gap is considered unsuitable.
+  definition_verbatim: true
+  location: Table 2
+  scale: reason for a 'Bad' label
+notes: Experts label each proposed gap Good or Bad and give a reason for the label.

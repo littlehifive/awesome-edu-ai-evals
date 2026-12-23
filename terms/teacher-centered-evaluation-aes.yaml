@@ -1,0 +1,107 @@
+entry: teacher-centered-evaluation-aes
+sources:
+- https://drpress.org/ojs/index.php/ajmss/article/download/36517/35615
+extracted: '2026-12-23'
+terms:
+- term: Teacher-Relative Rubric Consistency
+  level: dimension
+  definition: Agreement of the AI grader with teachers on the rubric, benchmarked against agreement between
+    two teachers, including a teacher-substitution test.
+  definition_verbatim: false
+  location: Section 3.1
+- term: Rubric-Guided Counterfactual Tests
+  level: dimension
+  definition: Whether scores respond as a teacher rubric judgment would to edits with unambiguous effects,
+    such as sentence shuffling or deleting evidence.
+  definition_verbatim: false
+  location: Section 3.2
+- term: Feedback Diagnostic Validity
+  level: dimension
+  definition: Whether AI revise and praise flags point to the argumentative elements experts rated Ineffective
+    or Effective.
+  definition_verbatim: false
+  location: Section 3.3
+- term: Score-Conditional Fairness
+  level: dimension
+  definition: Group differences in AI scores compared among essays that received the same teacher score.
+  definition_verbatim: false
+  location: Section 3.4
+- term: QWK
+  level: metric
+  parent: Teacher-Relative Rubric Consistency
+  definition: Quadratic weighted kappa between AI and teacher or consensus scores.
+  definition_verbatim: false
+  location: Section 3.1
+- term: Δκ
+  level: metric
+  parent: Teacher-Relative Rubric Consistency
+  definition: Mean QWK of the AI with the other teacher minus the teacher-teacher QWK; at least -0.10
+    meets the degradation criterion.
+  definition_verbatim: false
+  location: Section 3.1, Eq. 1
+- term: severity
+  level: metric
+  parent: Teacher-Relative Rubric Consistency
+  definition: Mean score difference of a rater, or the AI, from co-raters.
+  definition_verbatim: false
+  location: Section 3.1
+- term: trait discrimination index (TDI)
+  level: metric
+  parent: Teacher-Relative Rubric Consistency
+  definition: Correlation of a source trait score with the same teacher trait minus its mean correlation
+    with the other traits.
+  definition_verbatim: false
+  location: Section 3.1, Eq. 2
+- term: construct sensitivity index (CSI)
+  level: metric
+  parent: Rubric-Guided Counterfactual Tests
+  definition: Score change per 100 removed words for targeted deletions minus that for length-matched
+    control deletions.
+  definition_verbatim: false
+  location: Section 3.2, Eq. 3
+- term: revise precision and recall
+  level: metric
+  parent: Feedback Diagnostic Validity
+  definition: Precision and recall of budget-matched revise flags against expert Ineffective ratings.
+  definition_verbatim: false
+  location: Section 3.3
+- term: false-criticism rate (FCR)
+  level: metric
+  parent: Feedback Diagnostic Validity
+  definition: 'P(revise | Effective): share of expert-rated Effective elements flagged for revision.'
+  definition_verbatim: false
+  location: Section 3.3
+- term: misplaced-praise rate
+  level: metric
+  parent: Feedback Diagnostic Validity
+  definition: 'P(praise | Ineffective): share of Ineffective elements praised.'
+  definition_verbatim: false
+  location: Section 3.3
+- term: accuracy of structural feedback
+  level: metric
+  parent: Feedback Diagnostic Validity
+  definition: Accuracy of feedback asking a student to add a missing counterclaim or rebuttal.
+  definition_verbatim: false
+  location: Section 3.3
+- term: Feedback–score coherence
+  level: metric
+  parent: Feedback Diagnostic Validity
+  definition: Spearman correlation between an essay mean element effectiveness and its holistic score.
+  definition_verbatim: false
+  location: Section 3.3
+- term: standardized mean difference (SMD)
+  level: metric
+  parent: Score-Conditional Fairness
+  definition: Difference of AI and teacher mean scores for a group divided by their pooled standard deviation;
+    |SMD| above 0.10 is flagged.
+  definition_verbatim: false
+  location: Section 3.4, Eq. 4
+- term: score-conditional SMD
+  level: metric
+  parent: Score-Conditional Fairness
+  definition: Mean difference of group members AI scores from the mean AI score of essays with the same
+    teacher score, divided by the teacher-score standard deviation.
+  definition_verbatim: false
+  location: Section 3.4, Eq. 5
+notes: The ELLIPSE traits are scored by the audited engines and feed lens 1; routing and coverage audits
+  are a deployment policy, not recorded.

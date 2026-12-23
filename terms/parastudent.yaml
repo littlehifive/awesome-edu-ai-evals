@@ -1,0 +1,84 @@
+entry: parastudent
+sources:
+- https://arxiv.org/abs/2507.12674
+- https://arxiv.org/html/2507.12674
+extracted: '2026-12-23'
+terms:
+- term: pass rate
+  level: metric
+  definition: the fraction of the problem’s autograder test cases that the submission passes
+  definition_verbatim: true
+  location: Section 4.3.1
+- term: Wasserstein distance (WD)
+  level: metric
+  definition: Distance between the real-student and model-generated distributions of a metric.
+  definition_verbatim: false
+  location: Section 4.3.1; Table 1
+- term: Mean Absolute Error (MAE)
+  level: metric
+  definition: Error between paired real and generated values at the same attempt index.
+  definition_verbatim: false
+  location: Section 4.3.1; Table 1
+- term: PEP 8 violations
+  level: metric
+  definition: The number of deviations from Python’s style guide (PEP 8)
+  definition_verbatim: true
+  location: Section 4.3.2
+- term: Code length
+  level: metric
+  definition: Measured by Lines of Code (LOC), reflecting verbosity and conciseness.
+  definition_verbatim: true
+  location: Section 4.3.2
+- term: Abstract Syntax Tree (AST) structure
+  level: metric
+  definition: AST depth and width, which characterize structural complexity.
+  definition_verbatim: true
+  location: Section 4.3.2
+- term: Cosine distance
+  level: metric
+  definition: We compute 1- cosine similarity between each student-written submission and the corresponding
+    model-generated submission for the same attempt, then average across submissions.
+  definition_verbatim: true
+  location: Section 4.3.3
+- term: Top-k coverage
+  level: metric
+  definition: For each model-generated embedding, we identify its k nearest student embeddings and report
+    the proportion of unique student samples that appear in at least one such neighborhood.
+  definition_verbatim: true
+  location: Section 4.3.3
+- term: relevance
+  level: criterion
+  definition: indicating whether the sentence influenced the student’s subsequent code edit
+  definition_verbatim: true
+  location: Section 4.4
+  scale: binary (LLM judge, per feedback sentence)
+- term: success
+  level: criterion
+  definition: indicating whether the resulting edit successfully applied the feedback
+  definition_verbatim: true
+  location: Section 4.4
+  scale: binary (LLM judge, relevant sentences only)
+- term: RelScore
+  level: metric
+  definition: RelScore measures the proportion of feedback sentences labeled as relevant (rel=1) among
+    all feedback sentences
+  definition_verbatim: true
+  location: Section 4.4
+- term: SuccScore
+  level: metric
+  definition: SuccScore measures the proportion of successfully applied feedback sentences (succ=1) among
+    the relevant feedback sentences.
+  definition_verbatim: true
+  location: Section 4.4
+- term: RMSE
+  level: metric
+  definition: Error of simulated stream-level engagement scores against real student scores.
+  definition_verbatim: false
+  location: Section 4.4 (engagement fidelity)
+- term: ROC-AUC
+  level: metric
+  definition: measuring their ability to discriminate between these real-student engagement labels across
+    simulated-score cutoffs
+  definition_verbatim: true
+  location: Section 4.4 (decision consistency)
+notes: Latest arXiv version. All measures compare simulated submissions with real student ones.

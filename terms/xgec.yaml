@@ -1,0 +1,24 @@
+entry: xgec
+sources:
+- https://arxiv.org/abs/2309.11439
+extracted: '2026-12-23'
+terms:
+- term: BERTScore
+  level: metric
+  definition: Precision, recall and F1 of BERTScore between the generated and reference explanations.
+  definition_verbatim: false
+  location: Table 1
+- term: validity
+  level: dimension
+  definition: The validity perspective refers to the accuracy and usefulness of grammatical information in LLM-generated
+    explanations for language learners.
+  definition_verbatim: true
+  location: Section on human evaluation
+  scale: 0-2
+- term: coverage
+  level: dimension
+  definition: The coverage perspective means that the LLM-generated explanation mentions all grammatical corrections.
+  definition_verbatim: true
+  location: Section on human evaluation
+  scale: 0-2
+notes: Human ratings were given for 200 explanations of CoNLL-2013 sentences by four annotators.

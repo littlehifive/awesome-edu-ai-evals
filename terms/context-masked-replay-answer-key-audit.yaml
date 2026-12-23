@@ -1,0 +1,34 @@
+entry: context-masked-replay-answer-key-audit
+sources:
+- https://arxiv.org/abs/2607.04572
+extracted: '2026-12-23'
+terms:
+- term: TRACE AUC
+  level: metric
+  definition: TRACE AUC is the trapezoidal area under the curve p(f) over F.
+  definition_verbatim: true
+  location: Section II
+- term: Pass@10
+  level: metric
+  definition: Pass@10 is p(0.10), the earliest-prefix pass indicator.
+  definition_verbatim: true
+  location: Section II
+  scale: binary per problem
+- term: First-pass
+  level: metric
+  definition: First-pass is the first prefix fraction where p(f) ≥ 0.5, or 1.0 if no earlier prefix passes.
+  definition_verbatim: true
+  location: Section II
+- term: Orig. Acc.
+  level: metric
+  definition: the accuracy of the unmodified full tutor response
+  definition_verbatim: true
+  location: Table II caption
+- term: AUROC
+  level: metric
+  definition: Area under the ROC curve for distinguishing answer-key from question-only traces by TRACE
+    AUC.
+  definition_verbatim: false
+  location: Section IV, Table III
+notes: p(f) is the verifier pass rate of answers forced after a fraction f of the chain of thought. Higher
+  TRACE AUC and Pass@10 mean earlier gold-answer availability.

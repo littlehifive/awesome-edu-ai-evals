@@ -1,0 +1,56 @@
+entry: sketchjudge
+sources:
+- https://arxiv.org/abs/2601.06944
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Overall proportion of correct decisions
+  definition_verbatim: true
+  location: Appendix E (metrics)
+  scale: binary (Correct/Incorrect)
+- term: MacroF1bin
+  level: metric
+  definition: Average of the F1 scores for the gold-correct and gold-incorrect classes.
+  definition_verbatim: false
+  location: Appendix E (metrics)
+- term: FNR
+  level: metric
+  definition: The false negative rate (FNR) reflects a tendency toward over-strictness (i.e., failing
+    to recognize correct answers)
+  definition_verbatim: true
+  location: Appendix E (metrics)
+- term: FPR
+  level: metric
+  definition: the false positive rate (FPR) captures over-lenience (i.e., accepting incorrect answers).
+  definition_verbatim: true
+  location: Appendix E (metrics)
+- term: Matthews Correlation Coefficient (MCC)
+  level: metric
+  definition: MCC ranges from -1 (inverse prediction) to 1 (perfect), with 0 indicating random performance.
+  definition_verbatim: true
+  location: Appendix E (metrics)
+- term: MacroF1err
+  level: metric
+  definition: We report Macro-F1 over all error labels with at least one positive gold instance
+  definition_verbatim: true
+  location: Appendix E (metrics)
+- term: MicroF1err
+  level: metric
+  definition: This variant aggregates counts across all labels before computing F1
+  definition_verbatim: true
+  location: Appendix E (metrics)
+- term: Example-based F1 (ebF1)
+  level: metric
+  definition: This metric measures the overlap between the predicted error set and the gold error set
+    for each instance and averages over all instances.
+  definition_verbatim: true
+  location: Appendix E (metrics)
+- term: Per-class diagnostic recall
+  level: metric
+  definition: For an error class c, recall is defined as the ratio of correctly recovered instances to
+    the total number of gold instances of c, aggregated across all evaluated models
+  definition_verbatim: true
+  location: Appendix E (metrics)
+notes: Error types are domain-specific (geometry, physics, charts, flowcharts; 23 in the entry), for example
+  Geometric Principle Error and Connection Error; see the appendix taxonomy tables.

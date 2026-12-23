@@ -1,0 +1,97 @@
+entry: child-align
+sources:
+- https://aclanthology.org/2026.emnlp-main.1115.pdf
+extracted: '2026-12-23'
+terms:
+- term: Format & Context
+  level: criterion
+  parent: Applied
+  definition: Correct letter or notice format and a tone that fits the specified role and context.
+  definition_verbatim: false
+  location: Table 1; anchors in Appendix G
+  scale: 1-5 (per-score anchors)
+- term: Suggestion & Emotion
+  level: criterion
+  parent: Applied
+  definition: How actionable the suggestions are and how sincere the expressed emotion is.
+  definition_verbatim: false
+  location: Table 1; anchors in Appendix G
+  scale: 1-5 (per-score anchors)
+- term: Logical Coherence
+  level: criterion
+  parent: Imagination
+  definition: Structure and logical flow of the imaginative essay.
+  definition_verbatim: false
+  location: Table 1; anchors in Appendix G
+  scale: 1-5 (per-score anchors)
+- term: Novelty
+  level: criterion
+  parent: Imagination
+  definition: Originality and richness of imagination.
+  definition_verbatim: false
+  location: Table 1; anchors in Appendix G
+  scale: 1-5 (per-score anchors)
+- term: Detail & Emotion
+  level: criterion
+  parent: Narrative
+  definition: Fine-grained depiction of action, expression and psychology.
+  definition_verbatim: false
+  location: Table 1; anchors in Appendix G
+  scale: 1-5 (per-score anchors)
+- term: Narration Completeness
+  level: criterion
+  parent: Narrative
+  definition: Whether the narrative elements are all present with a natural plot arc.
+  definition_verbatim: false
+  location: Table 1; anchors in Appendix G
+  scale: 1-5 (per-score anchors)
+- term: Feature Accuracy
+  level: criterion
+  parent: Object
+  definition: Precision and distinctiveness of the features described.
+  definition_verbatim: false
+  location: Table 1; anchors in Appendix G
+  scale: 1-5 (per-score anchors)
+- term: Multisense & Rhetoric
+  level: criterion
+  parent: Object
+  definition: Use of several senses and of rhetorical devices.
+  definition_verbatim: false
+  location: Table 1; anchors in Appendix G
+  scale: 1-5 (per-score anchors)
+- term: routing accuracy
+  level: metric
+  definition: Share of generated essays whose predicted genre tag matches the target genre.
+  definition_verbatim: false
+  location: Appendix G, output parsing, and Section 5
+- term: BERTScore
+  level: metric
+  definition: Semantic similarity between generated essays and reference essays.
+  definition_verbatim: false
+  location: Section 5
+- term: QWK
+  level: metric
+  definition: Quadratic weighted kappa between reward-model scores and adjudicated human scores.
+  definition_verbatim: false
+  location: Section 4.2, Table 2
+- term: Pearson r
+  level: metric
+  definition: Correlation between reward-model scores and human scores.
+  definition_verbatim: false
+  location: Section 4.2, Table 2
+- term: MAE
+  level: metric
+  definition: Mean absolute error of reward-model scores against human scores.
+  definition_verbatim: false
+  location: Table 2
+- term: MSE
+  level: metric
+  definition: Mean squared error of reward-model scores against human scores.
+  definition_verbatim: false
+  location: Table 2
+- term: teacher preference
+  level: metric
+  definition: Share of paired comparisons in which teachers prefer one system’s essay over another’s.
+  definition_verbatim: false
+  location: Human study section
+notes: Each genre uses two of the eight rubric dimensions. A GPT-4.1 holistic judge and register analysis are also reported.

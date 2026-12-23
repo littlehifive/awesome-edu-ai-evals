@@ -1,0 +1,58 @@
+entry: speechocean762
+sources:
+- https://arxiv.org/abs/2104.01378
+extracted: '2026-12-23'
+terms:
+- term: Phoneme-level Accuracy
+  level: dimension
+  definition: The phoneme-level score is the pronunciation accuracy of each phone.
+  definition_verbatim: true
+  location: Table 1 (Manual Scoring Metrics)
+  scale: 0-2
+- term: Word-level Accuracy
+  level: dimension
+  definition: Rated correctness of the pronunciation of a whole word.
+  definition_verbatim: false
+  location: Table 1 (Manual Scoring Metrics)
+  scale: 0-10
+- term: Word-level Stress
+  level: dimension
+  definition: Whether the stress position of the word is correct.
+  definition_verbatim: false
+  location: Table 1 (Manual Scoring Metrics)
+  scale: 5 or 10
+- term: Sentence-level Accuracy
+  level: dimension
+  definition: The accuracy indicates the level of the learner pronounce each word in the utterance correctly
+  definition_verbatim: true
+  location: Introduction; Table 1
+  scale: 0-10
+- term: completeness
+  level: dimension
+  definition: The sentence-level completeness score, which is not depicted in Table 1, is the percentage
+    of the words in the target text that are actually pronounced.
+  definition_verbatim: true
+  location: Section 3.1
+  scale: percentage
+- term: Sentence-level Fluency
+  level: dimension
+  definition: focuses on whether the speaker pronounces smoothly and without unnecessary pauses
+  definition_verbatim: true
+  location: Introduction; Table 1
+  scale: 0-10
+- term: Sentence-level Prosodic
+  level: dimension
+  definition: Rating of intonation, speaking speed and rhythm.
+  definition_verbatim: false
+  location: Table 1 (Manual Scoring Metrics)
+  scale: 0-10
+- term: mean squared error (MSE)
+  level: metric
+  definition: Error between predicted and expert scores.
+  definition_verbatim: false
+  location: Baseline evaluation, Table 2
+- term: Pearson correlation coefficient (PCC)
+  level: metric
+  definition: Correlation between predicted and expert scores.
+  definition_verbatim: false
+  location: Baseline evaluation, Table 2

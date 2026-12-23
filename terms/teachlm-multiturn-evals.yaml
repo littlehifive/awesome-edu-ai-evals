@@ -1,0 +1,44 @@
+entry: teachlm-multiturn-evals
+sources:
+- https://arxiv.org/abs/2510.05087
+extracted: '2026-12-23'
+terms:
+- term: Student talk-time
+  level: metric
+  definition: The percentage of words uttered by the student relative to the total number of words in
+    the dialogue.
+  definition_verbatim: true
+  location: Section on benchmarks (education-focused evaluations)
+  scale: percentage
+- term: Average number of words per tutor turn
+  level: metric
+  definition: Words per tutor turn, used to detect wall-of-text responses.
+  definition_verbatim: false
+  location: Section on benchmarks (education-focused evaluations)
+- term: Mean questions per interrogative turn
+  level: metric
+  definition: This metric captures the average number of questions per interrogative turn and serves as
+    a proxy for human-like questioning practices, such as favoring open-ended inquiries.
+  definition_verbatim: true
+  location: Section on benchmarks (education-focused evaluations)
+- term: number of turns before wrap-up
+  level: metric
+  definition: This metric is defined as the number of student and tutor turns before the tutor indicates
+    that the discussion is over
+  definition_verbatim: true
+  location: Section on benchmarks (education-focused evaluations)
+- term: Uncovering student background and learning context
+  level: metric
+  definition: we track what percentage of all known information about a student is uncovered by a tutor
+    during a dialogue.
+  definition_verbatim: true
+  location: Section on benchmarks (education-focused evaluations)
+  scale: percentage
+- term: Checking coding skills for coding projects
+  level: metric
+  definition: A targeted version of the previous benchmark, this tests whether the model probes a student’s
+    coding proficiency (a binary yes/no decision) before initiating technical projects.
+  definition_verbatim: true
+  location: Section on benchmarks (education-focused evaluations)
+  scale: binary
+notes: Human Polygence tutoring is the reference for each measure.

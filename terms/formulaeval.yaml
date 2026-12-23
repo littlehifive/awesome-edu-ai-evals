@@ -1,0 +1,32 @@
+entry: formulaeval
+sources:
+- https://github.com/ai4ed/FormulaEval
+- https://doi.org/10.1007/978-3-032-29744-0_6
+extracted: '2026-12-23'
+terms:
+- term: WER
+  level: metric
+  definition: Error rate between the reference spoken form and the transcription of the model audio, with
+    character tokenization (percentage).
+  definition_verbatim: false
+  location: almeval/datasets/ds_tts.py and almeval/metrics/wer.py
+  scale: percent, lower is better
+- term: BLEU
+  level: metric
+  definition: BLEU of the transcription of the model audio against the reference spoken form (characters
+    for Chinese, words otherwise).
+  definition_verbatim: false
+  location: almeval/datasets/utils.py
+- term: llm-eval
+  level: metric
+  definition: LLM judge rating of the transcribed speech against the formula and reference spoken form.
+  definition_verbatim: false
+  location: almeval/datasets/utils.py, evaluate_with_llm_judge
+  scale: integer 0-3
+- term: nmos
+  level: metric
+  definition: Predicted mean opinion score of the generated audio.
+  definition_verbatim: false
+  location: almeval/datasets/ds_tts.py, evaluate_nmos
+notes: 'Chapter is paywalled: the abstract only says character-level and semantics-level metrics; names
+  come from the repository code, so the paper may report a subset.'

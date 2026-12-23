@@ -1,0 +1,43 @@
+entry: bengali-gee
+sources:
+- https://arxiv.org/abs/2406.00039
+extracted: '2026-12-23'
+terms:
+- term: precision
+  level: metric
+  definition: Token-level precision of the model's correction against the teacher's.
+  definition_verbatim: false
+  location: Automatic evaluation, Table 2
+- term: recall
+  level: metric
+  definition: Token-level recall of the model's correction against the teacher's.
+  definition_verbatim: false
+  location: Automatic evaluation, Table 2
+- term: F1
+  level: metric
+  definition: Token-level F1 of the correction.
+  definition_verbatim: false
+  location: Automatic evaluation, Table 2
+- term: F0.5
+  level: metric
+  definition: Token-level F-measure weighting precision over recall.
+  definition_verbatim: false
+  location: Automatic evaluation, Table 2
+- term: exact match (EM)
+  level: metric
+  definition: The exact match (EM) evaluates the agreement between the predicted and gold standard sentences.
+  definition_verbatim: true
+  location: Automatic evaluation, Table 2
+- term: wrong error type
+  level: category
+  definition: an error type that is not present in the erroneous sentence according to the gold standard error type
+  definition_verbatim: true
+  location: Human evaluation, Table 4
+  scale: percentage of explanations (WET)
+- term: wrong error explanation
+  level: category
+  definition: An explanation that does not hold for the error type given by human experts.
+  definition_verbatim: false
+  location: Human evaluation, Table 4
+  scale: percentage of explanations (WEE)
+notes: Teachers check each explanation for the two mistake types.

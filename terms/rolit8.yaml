@@ -1,0 +1,20 @@
+entry: rolit8
+sources:
+- https://zenodo.org/records/24662149
+extracted: '2026-12-23'
+terms:
+- term: grade (out of 100)
+  level: metric
+  definition: Points awarded item by item under the official marking scheme (barem) plus the 10 points
+    given by default, by LLM and human graders.
+  definition_verbatim: false
+  location: Release stats/grade_stats_table.py and grade_run.py
+  scale: 0-100
+- term: explanation correctness
+  level: criterion
+  definition: Human label of whether a tutor-mode explanation is correct.
+  definition_verbatim: false
+  location: Zenodo record description
+notes: Item-specific barem points are in the released subiect_barem.json files and are not listed. No
+  definition of the explanation-correctness labels was found in the release README; the paper was not
+  found, so agreement measures it may report are not recorded.

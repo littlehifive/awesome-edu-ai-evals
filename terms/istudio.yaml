@@ -1,0 +1,23 @@
+entry: istudio
+sources:
+- https://aclanthology.org/2023.findings-emnlp.254/
+extracted: '2026-12-23'
+terms:
+- term: (Essentially) correct / Partially correct / Incorrect
+  level: other
+  definition: Three-way correctness score assigned to each student response using a rubric that gives scoring criteria and example answers per class.
+  definition_verbatim: false
+  location: Section 3 (dataset and rubric)
+  scale: 3-way (correct 1 point, partially correct, incorrect 0 points)
+- term: Accuracy
+  level: metric
+  definition: Share of responses whose predicted correctness class matches the human label, overall and per question.
+  definition_verbatim: false
+  location: Tables 2-3
+- term: QWK
+  level: metric
+  definition: a quadratic weighting for agreement, partial agreement, and disagreement applied to Cohen’s Kappa
+  definition_verbatim: true
+  location: Section 3 (dataset and rubric)
+  scale: -1 to 1
+notes: Question-specific rubric criteria are not listed.
