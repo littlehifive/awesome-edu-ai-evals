@@ -1,7 +1,8 @@
 """Survey-reference track: works cited by every record screened as a survey or review.
 
 Runs after the first screening pass. New records go through dedup and the same
-screening.
+screening. Each run adds to the track's earlier output and never drops from it: a record found
+through a survey stays found even if a later prompt no longer calls that source a survey.
 
 Usage:
     uv run scripts/search_survey_refs.py
@@ -41,17 +42,24 @@ def main() -> None:
                        "select": "id,referenced_works"})
         for w in body["results"]:
             refs.update(x.rsplit("/", 1)[-1] for x in w.get("referenced_works") or [])
-    known = {r["openalex_id"] for r in read_jsonl(WORK / "records.jsonl") if r["openalex_id"]}
+    # Works another track found. Works this track found on an earlier run are kept from its
+    # output below rather than fetched again.
+    known = {r["openalex_id"] for r in read_jsonl(WORK / "records.jsonl")
+             if r["openalex_id"] and set(r["tracks"]) - {"survey_refs"}}
     new = sorted(refs - known)
     print(f"{len(refs)} referenced works, {len(new)} not already found", file=sys.stderr)
 
-    hits = []
+    out = WORK / "survey_refs.jsonl"
+    hits = read_jsonl(out) if out.exists() else []
+    have = {h["openalex_id"] for h in hits}
+    new = [w for w in new if w not in have]
+    print(f"{len(hits)} hits from earlier runs kept, {len(new)} works to fetch", file=sys.stderr)
     for i in range(0, len(new), 50):
         works = oa.fetch_all(f"openalex:{'|'.join(new[i:i + 50])},from_publication_date:{since_year}-01-01")
         hits += [to_record(w, "survey-refs", track="survey_refs") for w in works]
     log_query("survey_refs", "survey-refs", "openalex",
-              f"references of {len(ids)} surveys, published {since_year} or later", len(hits))
-    write_jsonl(WORK / "survey_refs.jsonl", hits)
+              f"references of {len(ids)} surveys (this run and earlier), published {since_year} or later", len(hits))
+    write_jsonl(out, hits)
     print(f"wrote {len(hits)} hits to search/work/survey_refs.jsonl", file=sys.stderr)
 
 

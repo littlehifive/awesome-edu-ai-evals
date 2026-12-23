@@ -33,6 +33,11 @@ or the normalized title), so a record keeps its ID across runs and the indexes b
    then `uv run scripts/search_survey_refs.py` and `dedup.py` again, so survey references join the
    one screening run.
 6. **First pass.** `screen.py flex --stage title_abstract` (`--dry-run` prints the projected cost).
+   The full pass finds surveys whose titles the regex missed, so run `search_survey_refs.py`,
+   `dedup.py` and this step once more. The survey-reference track adds to its earlier output
+   rather than replacing it. A merge can give a record a new ID (it gained a DOI, say); its
+   screening then runs again under the new ID, and a calibration label on the old ID must be moved
+   by hand (`calibration.py status` lists labels on IDs no longer in the records).
 7. **Choose the strict model.** `calibration.py sample --set B`; label; merge. Run
    `screen.py flex --stage strict --gold --gold-set B --model <m>` for each candidate model and
    compare with `screen.py agree --stage strict --gold-set B --model <m> --vs-model <other>`. Set

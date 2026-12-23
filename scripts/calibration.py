@@ -150,6 +150,11 @@ def cmd_status(args) -> None:
         done = [g for g in rows if g["gold_label"]]
         keeps = sum(1 for g in done if g["gold_label"] in KEEP)
         print(f"set {s}: {len(done)}/{len(rows)} labelled, {keeps} labelled benchmark, framework or borderline")
+    # A dedup merge can give a record a new ID; its label must then be moved by hand.
+    ids = {r["id"] for r in read_jsonl(WORK / "records.jsonl")}
+    for g in gold:
+        if g["id"] not in ids:
+            print(f"  label on an ID no longer in the records: {g['id']} ({g['title'][:70]})")
 
 
 def main() -> None:

@@ -261,8 +261,8 @@ def select(args, stage: str, model: str) -> list[dict]:
     and prompt, not in a running batch, and matching the filters."""
     records = read_jsonl(args.input)
     if stage == "strict":
-        first = {rid: row for rid, row in latest_decisions().items()
-                 if row["stage"] == "title_abstract"}
+        # First-pass decisions only: a strict result from another model must not hide a record.
+        first = latest_decisions({"title_abstract": chosen_models()["title_abstract"], "strict": ""})
         rescue = set(getattr(args, "rescue", []) or [])
         records = [r for r in records if r["id"] in first and (
             first[r["id"]]["label"] in KEEP
