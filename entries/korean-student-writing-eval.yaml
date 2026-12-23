@@ -1,9 +1,9 @@
 id: korean-student-writing-eval
-name: Korean student writing LLM-judge set
-kind: benchmark
+name: Korean student writing LLM-judge rubric
+kind: eval_framework
 year: 2024
-summary: 100 texts in Korean (63) and English (37) written by 32 Korean students aged 11 to 19 across 15 writing types, scored by an LLM judge from 1 to 5 with feedback on grammaticality, fluency, coherence, consistency and relevance, with the students judging whether the verdicts were reasonable.
-readme_section: assessment_feedback
+summary: Five 1-5 rubrics with level descriptions (grammaticality, fluency, coherence, consistency, relevance, each adjusted for Korean student writers) for an LLM judge that scores and gives feedback on student writing, released with the 100 Korean and English texts by 32 Korean students aged 11 to 19 it was applied to, which students then judged for validity.
+readme_section: frameworks
 links: {paper: 'https://arxiv.org/abs/2407.17022', arxiv: '2407.17022', code: 'https://github.com/seungyoon1/llm-as-a-judge-human-eval'}
 license: Apache-2.0
 open_data: open
@@ -23,10 +23,10 @@ facets:
   eval_methods: [rubric_llm_judge, annotator_rating]
   rated_responses: false
   modality: [text]
-  size: 100 texts
+  size: 5 rubrics with 5 score levels each; 100 student texts (63 Korean, 37 English) across 15 writing types
 provenance:
   records: [r_44a7999d92]
   extracted: '2026-12-23'
   read_full_text: true
   confidence: high
-  notes: 'The repo releases the texts and GPT-4-Turbo scores and feedback; the students'' validity judgments are not in the files, and there are no human scores of the writing, so rated_responses is false. Item origin KOR rests on the writers being described as Korean students. Lead countries: the first author is a school student in Korea, the corresponding author is at Carnegie Mellon. Small, preliminary study.'
+  notes: 'Reclassified at review from benchmark to eval_framework: the released texts carry no human scores (human_data.json holds student id, age, language, task, prompt and text only; evaluation_results.json holds GPT-4-Turbo scores and feedback), so they cannot check a grader, while run.py gives each of the five criteria a question and five score-level descriptions for the prometheus-eval absolute-grading prompt. The students'' validity judgments (valid, overly critical, overly optimistic) are reported in Table 4 but not released, so rated_responses is false; annotator_rating refers to that student meta-evaluation. Item origin KOR rests on the writers being described as Korean students. Lead countries: the first author is a school student in Korea, the corresponding author is at Carnegie Mellon. Small, preliminary study.'

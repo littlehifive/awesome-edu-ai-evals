@@ -1,0 +1,37 @@
+id: mwptutor-hint-prompt-criteria
+name: MWPTutor hint and prompt quality criteria
+kind: eval_framework
+year: 2024
+summary: "Six binary criteria, each defined in a sentence (grammatical and not revealing the step's answer for all utterances; relevant and not redundant for hints; specific and helpful for prompts), for judging an LLM tutor's step-level hints and prompts in math word-problem tutoring; applied by three education-sector raters to each of 289 tutor utterances on MathDial problems."
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2402.09216
+  arxiv: "2402.09216"
+  doi: 10.1145/3657604.3662041
+  code: https://github.com/eth-lre/MWPTutor
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Applied to tutor utterances generated on MathDial test problems; the paper does not say where the problems came from.
+  localization: unknown
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: "6 binary criteria (4 per utterance type); applied to 289 hint and prompt utterances, 3 raters each"
+provenance:
+  records: [r_41f1ff3490]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Restored in review (excluded in pass 1 as model_or_method). The paper (L@S 2024; arXiv February 2024) is a tutor-system paper, but it prints its utterance criteria in full with definitions (Section 5.3 and the annotation interface in Figure 6) and applies them to LLM output, which meets the eval_framework rule; the criteria are boiled down from the paper's own hint and prompt definitions in the AutoTutor style. Raters were Prolific workers described as working in the education sector; their countries are not stated. The 289 rated utterances (102 hints and 29 prompts from the cached tutor, 88 hints and 70 prompts from the live tutor) and their ratings are not in the repository, which holds code and MathDial/MultiArith solution files; no repository license was seen. Conversation-level metrics (success rate, telling rate) are also defined. Education level follows MathDial's grade-school word problems. All authors are at ETH Zurich."

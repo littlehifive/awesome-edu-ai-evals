@@ -56,7 +56,8 @@ its GitHub repo, a blog post or report about it.
      learning (surveys, interviews, pilots, A/B tests, RCTs).
    - `out_of_scope`: knowledge tracing and other non-generative educational data mining, AI-text or
      plagiarism detection, proctoring, general reasoning or knowledge suites not built for education,
-     professional and medical exams, vision tasks with no educational output, video lectures.
+     professional and medical exams, vision tasks with no educational output, video lectures, and
+     sports, fitness or workplace coaching outside school physical education.
    - `training_data`, `model_or_method`, `survey`, `guidance`.
    - `mirror`: a copy or subset of another benchmark; name it.
    - `pre_2019`: released before 2019 and not used to evaluate generative models.

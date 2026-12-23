@@ -2,16 +2,16 @@ id: multi-turn-classroom-dialogue
 name: Multi-turn Classroom Dialogue (MCD)
 kind: benchmark
 year: 2024
-summary: About 5,000 speech-recognized teacher-student dialogue segments from online one-on-one grade-8 math tutoring classes, each on one question and labeled with the student's mastery level, which models predict.
+summary: 5,226 speech-recognized Chinese teacher-student dialogue segments from online one-on-one grade-8 math classes, each on one example question and labeled with the student's mastery level (apprentice, understanding, mastery), which models predict from the dialogue.
 readme_section: assessment_feedback
 links: {paper: 'https://doi.org/10.1145/3627673.3679108', doi: 10.1145/3627673.3679108, code: 'https://github.com/ai4ed/MCD'}
 license: MIT
 open_data: open
 geography:
-  item_languages: [UNKNOWN]
+  item_languages: [Mandarin Chinese]
   item_origin_countries: [UNKNOWN]
-  item_origin_note: Videos come from an unnamed K-12 online learning platform; neither the abstract nor the README gives its country or the language of the classes.
-  localization: unknown
+  item_origin_note: Videos come from an unnamed K-12 online learning platform; the transcripts are in Chinese, but neither the abstract nor the README states the platform's country.
+  localization: native
   lead_institution_countries: [CHN]
 origin:
   builder_types: [industry_lab, academic]
@@ -30,4 +30,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: false
   confidence: medium
-  notes: Read the abstract and repository README; the paper was not reached. The abstract says 5,000+ samples and the README 5,226 segments, split into train, dev and test with three mastery labels (Apprentice, Understanding, Mastery). The data is a Google Drive link in the README (not downloaded); MIT is the repository license. The README figure shows English example dialogue and the code trains a Chinese LLaMA variant, so the data language is unconfirmed. Lead institutions (TAL Education Group, Jinan University) are from Crossref.
+  notes: Read the abstract and repository README; the paper was not reached. The abstract says 5,000+ samples and the README 5,226 segments, split into train, dev and test with three mastery labels (Apprentice, Understanding, Mastery). The data is a Google Drive link in the README (not downloaded); MIT is the repository license. In review, the first rows of item_dict_anonymized.json from the public Google Drive folder were read, and the ASR transcripts are in Chinese (the README figure shows English translations). The paper is paywalled (ACM, closed per OpenAlex), so who assigned the mastery labels is unchecked. Lead institutions (TAL Education Group, Jinan University) are from Crossref.

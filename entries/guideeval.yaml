@@ -1,15 +1,15 @@
 id: guideeval
 name: GuideEval
-kind: benchmark
+kind: eval_framework
 year: 2025
-summary: 5,177 evaluation samples built from 800 dialogues between learners and a Socratic tutoring platform on middle-school science problems, with paired learner states, on which an LLM judge scores how a model perceives the state, adapts instruction and asks guiding questions.
-readme_section: tutoring
+summary: A three-phase rubric (assessing the learner's state, orchestrating instruction, eliciting reflection) with discrete levels and Bloom-based question depth for judging Socratic tutor turns, applied by an LLM judge to 5,177 unreleased samples built from 800 learner dialogues with a tutoring platform on middle-school mathematics.
+readme_section: frameworks
 links:
   paper: https://arxiv.org/abs/2508.06583
   arxiv: '2508.06583'
   doi: 10.18653/2026.findings-emnlp.1588
 license: null
-open_data: unknown
+open_data: described_only
 geography:
   item_languages:
   - UNKNOWN
@@ -28,7 +28,7 @@ origin:
   venue: peer_reviewed
 facets:
   subjects:
-  - science
+  - math
   education_levels:
   - lower_secondary
   intended_users:
@@ -45,4 +45,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: true
   confidence: high
-  notes: No download link was found in the paper. The sources don't state the dialogue language. GPT-4o-mini is the judge; agreement with human labels is 89-97% (Table 3). The human labels are not shown as released.
+  notes: "Review read the EMNLP 2026 Findings PDF, the latest version, which says middle-school mathematics (subject changed from science) and renames the phases Assessment, Orchestration and Elicitation. Neither it nor the arXiv version gives a release link, access route or release plan; the arXiv version's reproducibility statement points only to descriptions, rubrics and prompts in the appendices, and the platform is withheld for privacy. Under the withheld-items rule the entry is therefore an eval_framework with open_data described_only (metrics in Section 3.2 and the metric appendix, judge prompts in the appendix). The sources don't state the dialogue language. GPT-4o-mini is the judge; agreement with human labels is 89-97% (Table 3). The human labels are not shown as released."

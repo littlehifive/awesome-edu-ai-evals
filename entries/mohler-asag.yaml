@@ -1,0 +1,36 @@
+id: mohler-asag
+name: Mohler Short Answer Grading Dataset
+kind: benchmark
+year: 2009
+summary: 2,273 short answers by 31 students to 80 data structures questions from a University of North Texas course, with instructor reference answers and two human grades (0-5), used to score automatic and LLM graders by correlation and RMSE.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/P11-1076/
+  dataset: https://aclanthology.org/attachments/P11-1076.Datasets.zip
+  huggingface: [nkazi/MohlerASAG]
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+  rater_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 2,273 answers to 80 questions (the released v2.0 README and HF mirror count 2,442 including 169 selection or ordering answers)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list (round 2). Pre-2019 set kept because it is used to evaluate LLMs (for example GPT-4 in Ferreira Mello et al., LAK 2025, which calls it the Texas dataset). Year is the first release (the smaller Mohler and Mihalcea 2009 version); the v2.0 data is from April 2011. The graders were the class teaching assistant and one author, both graduate students. The original paper tested no generative model. The nkazi HF mirror tags CC BY 4.0, but the original README states no license, so license is null.

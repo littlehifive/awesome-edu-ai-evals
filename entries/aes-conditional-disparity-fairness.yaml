@@ -10,9 +10,9 @@ license: null
 open_data: described_only
 geography:
   item_languages: [English]
-  item_origin_countries: [UNKNOWN]
-  item_origin_note: Demonstrated on PERSUADE 2.0 essays, which the catalog records as US student writing; the abstract does not say.
-  localization: unknown
+  item_origin_countries: [USA]
+  item_origin_note: Demonstrated on the Facial Action Coding System prompt essays of PERSUADE 2.0, US student writing (per the PERSUADE 2.0 paper; the abstract does not say).
+  localization: native
   lead_institution_countries: [CAN]
 origin:
   builder_types: [academic]
@@ -20,7 +20,7 @@ origin:
   venue: peer_reviewed
 facets:
   subjects: [writing]
-  education_levels: [unspecified]
+  education_levels: [lower_secondary, upper_secondary]
   intended_users: [teacher]
   eval_methods: [automatic_metric]
   rated_responses: false
@@ -30,4 +30,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: false
   confidence: low
-  notes: 'Abstract only: the article is open access but ScienceDirect refused automated access (HTTP 403), so the measure definitions and any code release are unchecked. Author countries are from OpenAlex affiliations.'
+  notes: 'Abstract only: the article is open access (CC BY-NC-ND per OpenAlex) but ScienceDirect refused automated access (HTTP 403, again in the review pass), so the measure definitions and any code release are unchecked. Author countries are from OpenAlex affiliations (University of British Columbia). Two measures rather than a rubric; kept because the abstract presents the bias-detection method as the main contribution. Levels and country follow PERSUADE 2.0 (grades 6 to 12; source-based prompts grades 6 to 10). Scorers tested: TF-IDF ordinal regression, fine-tuned BERT, ChatGPT zero- and few-shot.'

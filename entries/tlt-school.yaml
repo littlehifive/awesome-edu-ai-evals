@@ -1,0 +1,37 @@
+id: tlt-school
+name: TLT-school (Trentino Language Testing in schools)
+kind: benchmark
+year: 2020
+summary: Spoken and written answers by Italian pupils aged 9 to 16 to English and German proficiency-test prompts from the 2017 and 2018 Trentino school evaluation campaigns, each scored by a human expert on six 0-2 proficiency indicators, with manual transcriptions of part of the speech, for automatic speech rating and recognition of non-native children's speech.
+readme_section: voice
+links:
+  paper: https://aclanthology.org/2020.lrec-1.47/
+  arxiv: "2001.08051"
+license: null
+open_data: unknown
+geography:
+  item_languages: [English, German]
+  item_origin_countries: [ITA]
+  item_origin_note: Answers were recorded in schools across the Trentino region of northern Italy; pupils often mix in Italian words.
+  localization: native
+  lead_institution_countries: [ITA]
+  rater_countries: [ITA]
+  curricula: [CEFR]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [voice, text]
+  size: 47 speaking prompts (24 English, 23 German) at CEFR A1, A2 and B1, answered by about 3,000 pupils in grades 5, 8, 10 and 11 (2017 try-out and 2018 campaign), plus written answers
+provenance:
+  records: [r_b2feea891f]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: medium
+  notes: "Split in review from the tlt2020-nonnative-childrens-speech entry, where this record had been merged: TLT-school is the fuller corpus (English and German, spoken and written, expert proficiency scores), while the TLT2020 challenge released only an English ASR subset with transcripts. Section 5 of the paper says the corpus was still being prepared for release (removing inappropriate content, normalising text, possibly remapping scores to a 0-4 scale) and that an English subset would go to an ASR challenge; no release of the full corpus was found, so open_data is unknown. Each item was scored by one expert (no agreement measured); the scores and data came from ISIT, and transcriptions were made by students from two Italian linguistic high schools and checked at FBK, so rater_countries is ITA. Exact utterance counts (Table 3) were not legible in the text read. The paper evaluates no model; automatic_metric is inferred from the intended uses (ASR word error rate, agreement with expert scores), and no generative model was tested. Funded by IPRASE (Trentino)."

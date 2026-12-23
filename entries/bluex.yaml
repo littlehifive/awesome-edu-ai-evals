@@ -1,0 +1,37 @@
+id: bluex
+name: BLUEX
+kind: benchmark
+year: 2023
+summary: 1,095 multiple-choice questions in Portuguese from the UNICAMP and USP university entrance exams of 2018-2023, annotated by subject, required skills and image position, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2307.05410
+  arxiv: '2307.05410'
+  huggingface: [portuguese-benchmark-datasets/BLUEX]
+  code: https://github.com/Portuguese-Benchmark-Datasets/BLUEX
+license: null
+open_data: open
+geography:
+  item_languages: [Portuguese]
+  item_origin_countries: [BRA]
+  localization: native
+  lead_institution_countries: [BRA]
+  curricula: [UNICAMP entrance exam, USP entrance exam]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: 1,095 questions (638 without images used in the paper)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list (round 2). Authors are at UNICAMP, Maritaca AI and NeuralMind AI. Size is the paper's Table 1; the Hugging Face dataset may since have gained later exam years. No license on the HF card or GitHub repository. Tropic-AI/BLUEX-v2 (open-ended questions with rubrics) is a separate set (bluex-v2).

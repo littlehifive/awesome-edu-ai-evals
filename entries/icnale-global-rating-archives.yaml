@@ -1,19 +1,31 @@
 id: icnale-global-rating-archives
 name: ICNALE Global Rating Archives
 kind: benchmark
-year: 2020
-summary: Rubric-based ratings by 80 raters of varied first-language and occupational backgrounds on 140 essays and 140 role-play speeches by Asian college learners of English (22,400 assessments), plus edited versions of the essays.
-readme_section: assessment_feedback
+year: 2021
+summary: Rubric-based holistic and ten-criterion analytic ratings by 160 raters of varied first-language and occupational backgrounds (80 per mode) on 140 persuasive role-play speeches (audio) and 140 essays by Asian college learners of English and a few native speakers (22,400 assessments, with rater comments), plus proofread versions of the essays.
+readme_section: voice
 links:
   website: https://language.sakura.ne.jp/icnale/download.html
+  paper: https://da.lib.kobe-u.ac.jp/da/kernel/0100487713/0100487713.pdf
+  doi: 10.24546/0100487713
 license: custom
 open_data: gated
 geography:
   item_languages:
   - English
   item_origin_countries:
-  - UNKNOWN
-  item_origin_note: Samples come from ICNALE Written Essays and Spoken Dialogues, collected from learners in China, Hong Kong, Indonesia, Japan, Korea, Pakistan, the Philippines, Singapore/Malaysia, Taiwan and Thailand, plus English native speakers; the site does not list which are in the rated subset.
+  - CHN
+  - IDN
+  - JPN
+  - KOR
+  - TWN
+  - THA
+  - HKG
+  - PAK
+  - PHL
+  - SGP
+  - MYS
+  item_origin_note: 'Per mode, 120 samples come from EFL college students (20 each from China, Indonesia, Japan, Korea, Taiwan and Thailand), 16 from ESL regions (4 each from Hong Kong, Pakistan, the Philippines, and Singapore for essays or Malaysia for speeches) and 4 from English native speakers whose countries are not given. Speeches are from the ICNALE Spoken Dialogues, essays from the ICNALE Written Essays.'
   localization: native
   lead_institution_countries:
   - JPN
@@ -22,6 +34,7 @@ origin:
   - academic
   item_provenance:
   - student_work
+  - adapted_dataset
   venue: grey_literature
 facets:
   subjects:
@@ -38,10 +51,10 @@ facets:
   modality:
   - text
   - voice
-  size: 140 essays and 140 speeches, 22,400 assessments
+  size: 140 essays and 140 speeches, 160 raters, 22,400 assessments
 provenance:
   records: []
   extracted: '2026-12-23'
-  read_full_text: false
-  confidence: medium
-  notes: From the missed-candidates list. Read the ICNALE home and download pages. Version 2.1 is dated 2024/03; the 2020 year comes from the missed-candidates note (Ishikawa 2020) and was not confirmed on the site. Password given after registration; the Terms of Use bar reproduction and redistribution. No generative model was tested by the releaser; other entries here (icnale-key-point-detection, l2-analytic-profile-feedback-evaluation) evaluate LLMs on it. automatic_metric is inferred (agreement with the ratings).
+  read_full_text: true
+  confidence: high
+  notes: 'From the missed-candidates list. Review read Ishikawa 2024 (Learner Corpus Studies in Asia and the World 6, Kobe University departmental bulletin) in full: the project began in April 2020, v0.1 (80 raters) was released in August 2021, v1.0 (120 raters) in November 2022, v2.0 (160 raters) in October 2023 and v2.1 in March 2024; year is the first release. Speeches are the first 90 seconds of role-plays, given as links to online sound files; readme_section is voice because half the items are audio. Rubric: a holistic score (/100) and ten analytic criteria (/10) in language, content and attitude, rated from an English-as-a-lingua-franca viewpoint. Download password given after registration; the Terms of Use bar reproduction and redistribution. No generative model was tested by the releaser; other entries here (icnale-key-point-detection, l2-analytic-profile-feedback-evaluation) evaluate LLMs on it. automatic_metric is inferred (agreement with the ratings).'

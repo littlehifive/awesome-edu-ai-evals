@@ -1,0 +1,37 @@
+id: lhmke
+name: LHMKE
+kind: benchmark
+year: 2024
+summary: A 10,465-question Chinese benchmark of objective and subjective questions from standard exams, whose in-scope part is 3,555 primary, middle and high school questions in nine subjects plus the Teacher Certification (General Qualifications) exam; objective items are scored by accuracy and subjective ones by a GPT-4 judge against the reference answer.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2403.12601
+  arxiv: "2403.12601"
+  doi: 10.63317/3582yurtjaq3
+  code: https://github.com/tjunlp-lab/LHMKE
+license: null
+open_data: unknown
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [China Teacher Certification (General Qualifications)]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science, social_studies, pedagogy]
+  education_levels: [primary, lower_secondary, upper_secondary, higher_education]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: "3,555 school questions (2,031 objective, 1,524 subjective) in nine subjects, plus the Teacher Certification subject (count not given), out of 10,465 questions in 75 tasks"
+provenance:
+  records: [r_e7349c1a27]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in review (rq-18), following the C-Eval and M3KE entries: only the Elementary and Secondary School group (primary math; middle school politics, history, biology, chemistry; high school politics, history, biology, geography) and the Teacher Certification subject of the Career Development group are in scope. The College group (postgraduate entrance subjects) and the other nine professional qualification exams are out of scope. Counts from Table 2. Questions are standard exam questions collected online by college students; subjective questions are scored by GPT-4 with the printed prompt (Table 3) on a 0-10 scale against the reference answer. The paper says 'We will publicly release the benchmark'; the GitHub repository (created March 2024) holds only a README, so open_data is unknown. Venue is LREC-COLING 2024, from the arXiv comment. higher_education stands for teacher certification candidates."

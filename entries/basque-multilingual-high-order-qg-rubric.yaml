@@ -1,0 +1,53 @@
+id: basque-multilingual-high-order-qg-rubric
+name: Teacher rubric for high-order question generation in Basque, Spanish and English
+kind: eval_framework
+year: 2026
+summary: A four-criterion teacher rubric (answerability yes/no, four-level relevance, Bloom's taxonomy level, three-level teacher adoption) with which four Basque Country secondary science teachers rated 300 LLM-generated physics questions in Basque, Spanish and English.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2607.13901
+  arxiv: "2607.13901"
+  doi: 10.63317/56rihjwb6jq7
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - Basque
+  - Spanish
+  - English
+  item_origin_countries:
+  - ESP
+  item_origin_note: Questions were generated from 30 secondary physics texts (10 per language) from the Agrega repository, tailored to students in the Basque Autonomous Community.
+  rater_countries:
+  - ESP
+  localization: native
+  lead_institution_countries:
+  - ESP
+  - BEL
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 4 criteria; applied to 300 generated questions (90 double-rated)
+provenance:
+  records:
+  - r_3a45fca2f1
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Review restored this from a study_no_release exclusion: Section 3.1 defines all four teacher criteria with their answer levels, which meets the rubric bar, though the paper presents its prompting frameworks (Bloom's taxonomy, Claim-Evidence-Reasoning, divergent questioning) as the contribution rather than the rubric. No data or code link was found in the full text, so the 300 questions and ratings are not released. The criteria resemble those of Elkins et al. (elkins-educational-question-generation) and Scaria et al. (aeqg-blooms-datascienceq, whose prompt design the paper adapts), but the paper names no source for the rubric, so adapted_from is left empty. A second, author-run analysis of the 117 high-order questions used six descriptive criteria (task type, single or nested, lexical patterns, prompt-wording alignment, text referencing, length). Texts are for students aged 12-16, mapped to lower and upper secondary. Raters were teachers at one institution in the Basque Autonomous Community; inter-annotator agreement was low (Cohen's kappa 0.11-0.38). Venue is LREC 2026."

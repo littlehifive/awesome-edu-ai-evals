@@ -3,7 +3,9 @@ name: ELBench
 kind: benchmark
 year: 2026
 summary: An education-facing model suite of about 2,939 items in four modules (general capability, safety, basic teaching tasks, higher-level pedagogical judgment), mixing sampled public benchmarks with newly synthesized data and scored by answer matching, rules or an LLM judge.
-readme_section: safety
+readme_section: multilingual_regional
+adapted_from:
+- elmes
 links:
   paper: https://arxiv.org/abs/2608.09548
   arxiv: '2608.09548'
@@ -51,4 +53,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: true
   confidence: high
-  notes: No download link found in the paper, although it says per-model results are released with the benchmark. The paper does not state item languages outright; Chinese and English are taken from the sources (C-Eval; MMLU-Pro, IFEval, AIME) and the Chinese educational context. Safety is the module the paper calls most discriminative, but the suite spans teaching quality too, so the main focus is a judgment call. The judge was chosen by agreement with a 300-response expert gold set (mean weighted kappa 0.83).
+  notes: "No download link found in the paper, although it says per-model results are released with the benchmark. The paper does not state item languages outright; Chinese and English are taken from the sources (C-Eval; MMLU-Pro, IFEval, AIME) and the Chinese educational context. Safety is the module the paper calls most discriminative, but the suite spans teaching quality too, so the main focus is a judgment call. Review (rq-04): main focus moved to multilingual_regional, as for the peer suites EduBench, OmniEduBench and OpenLearnLM, since safety is one module of four; the Basic Education items are sampled from ELMES. The judge was chosen by agreement with a 300-response expert gold set (mean weighted kappa 0.83)."

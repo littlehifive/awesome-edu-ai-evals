@@ -4,6 +4,8 @@ kind: benchmark
 year: 2026
 summary: 230 K-12 STEM and geography problems for which a model writes a step-by-step explanation interleaved with code-rendered diagrams, scored on an 8-dimension rubric by an LLM judge checked against 20 expert raters.
 readme_section: teaching_materials
+adapted_from:
+- k12vista
 links:
   paper: https://arxiv.org/abs/2604.05005
   arxiv: '2604.05005'
@@ -17,11 +19,11 @@ geography:
   item_languages:
   - English
   item_origin_countries:
-  - UNKNOWN
-  localization: unknown
+  - CHN
+  localization: translated
   lead_institution_countries:
   - CHN
-  item_origin_note: Problems curated from K12-Vista; the paper states no country.
+  item_origin_note: Problems curated from K12-Vista, whose items are Chinese school exam questions in Mandarin; the EduIllustrate problems shown are in English, so they appear to have been translated (the paper does not say).
 origin:
   builder_types:
   - academic
@@ -54,4 +56,4 @@ provenance:
   extracted: 2026-12-23
   read_full_text: true
   confidence: medium
-  notes: Item language is not stated; English is taken from the problem statements in the project's example solutions. The Hugging Face dataset is access-restricted and was not opened. The 20 raters are STEM graduate students and education doctoral students.
+  notes: "Review (rq-04): origin set to CHN and localization to translated because the problems come from K12-Vista (Chinese exams, entry k12vista); the Hugging Face dataset is confirmed gated (manual approval). Item language is not stated; English is taken from the problem statements in the project's example solutions. The Hugging Face dataset is access-restricted and was not opened. The 20 raters are STEM graduate students and education doctoral students."

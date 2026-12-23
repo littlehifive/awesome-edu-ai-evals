@@ -2,7 +2,7 @@ id: ck12
 name: CK12
 kind: benchmark
 year: 2023
-summary: 39,452 Chinese K-12 questions of five types across nine subjects, organized by an education knowledge graph of 584 level-1 and 1,989 level-2 knowledge points, scored against answer keys, with a reasoning-step check on a math subset.
+summary: 39,452 Chinese K-12 questions of five types across nine subjects from TAL's teacher-reviewed question bank, organized by an education knowledge graph of 584 level-1 and 1,989 level-2 knowledge points, scored against answer keys, with a reasoning-step check on a math subset.
 readme_section: multilingual_regional
 links:
   paper: https://ojs.aaai.org/index.php/AAAI/article/download/29914/31598
@@ -11,25 +11,25 @@ links:
 license: null
 open_data: open
 geography:
-  item_languages: [Mandarin Chinese]
+  item_languages: [Mandarin Chinese, English]
   item_origin_countries: [CHN]
   localization: native
   lead_institution_countries: [CHN]
 origin:
   builder_types: [implementer]
-  item_provenance: [unknown]
+  item_provenance: [curriculum_textbook]
   venue: peer_reviewed
 facets:
   subjects: [multi_subject]
   education_levels: [primary, lower_secondary, upper_secondary]
   intended_users: [learner]
-  eval_methods: [mcq_exact_match]
+  eval_methods: [mcq_exact_match, automatic_metric]
   rated_responses: false
   modality: [text]
   size: 39,452 questions (the README says 41k)
 provenance:
   records: [r_e6951374e1]
   extracted: '2026-12-23'
-  read_full_text: false
-  confidence: medium
-  notes: Read the abstract and repo README only. Data is linked on Google Drive from the README (not downloaded). Year is from the repo creation (2023-08); AAAI publication 2024. The sources read do not say where the questions came from; CHN is inferred from the Chinese K-12 setting. Lead institution is TAL (tal-tech repo owner), recorded as CHN.
+  read_full_text: true
+  confidence: high
+  notes: "Read the AAAI-24 paper (Tomorrow Advancing Life, TAL) and the repo README. Questions come 'exclusively from a private test bank' that TAL built over decades, classified by professional teachers on a K-12 knowledge graph covering textbook and teaching materials; subjects are Chinese, mathematics, English, politics, history, geography, physics, chemistry and biology (English-subject items are taken to contain English). Item types: single choice 48.9%, multiple choice 12.9%, blank filling 7.7%, judgment 25.2%, sorting 0.5%; option-shuffled and 10-distractor variants are included. A 7,334-problem math reasoning subset is scored with ROSCOE-style step metrics (automatic_metric). Data is linked on Google Drive from the README (not downloaded); the repo has no license file. Year is from the repo creation (2023-08); AAAI publication 2024."

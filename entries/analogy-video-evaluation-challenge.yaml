@@ -1,0 +1,37 @@
+id: analogy-video-evaluation-challenge
+name: Analogy Evaluation Challenge (text and video analogies)
+kind: benchmark
+year: 2026
+summary: 74 long-form analogies with animation videos explaining computer science concepts, each with human scores on six criteria, used to test automatic evaluators by rank correlation with the human judgments.
+readme_section: teaching_materials
+adapted_from: [long-form-analogy-evaluation]
+links:
+  website: https://huggingface.co/spaces/analogy-evaluation/Analogy-Evaluation-Challenge
+  report: https://www.aclweb.org/portal/content/analogy-evaluation-challenge
+  huggingface: [analogy-evaluation/release-dataset, analogy-evaluation/challenge-dataset]
+  code: https://github.com/yurinoviello/analogy-eval-baseline-INLG
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [USA, NLD]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [annotator_rating, automatic_metric]
+  rated_responses: true
+  modality: [text, image]
+  size: 74 analogies with videos (12 validation, 62 test)
+provenance:
+  records: []
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: low
+  notes: "From the missed-candidates list (round 2). INLG 2026 shared task; organizers at IBM and TU Delft. Criteria (from the baseline code): target concept coverage, mapping strength and metaphoricity on 0-2; visual clarity, alignment with the text and engagement on 0-3. challenge-dataset test scores are hidden (-1); release-dataset has them in its test_secret split. No paper or card describes how analogies and videos were made or who rated them: llm_generated and annotator_rating are inferred, as is English from the validation items. No license stated (datasets, space or baseline repository). Modality image stands for the videos. Review (2026-12-23): the ACL Anthology lists no INLG 2026 Generation Challenges volume yet and the arXiv API found no overview paper; the space holds a final leaderboard of 19 submissions ranked by Kendall's tau and Spearman's rho per criterion, and the baseline is a Gemini prompt with the rubric. Validation items include one non-computing concept (Universal Design for Learning)."

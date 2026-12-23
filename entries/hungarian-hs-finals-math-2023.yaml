@@ -1,0 +1,36 @@
+id: hungarian-hs-finals-math-2023
+name: Hungarian National High School Finals Exam (Mathematics, 2023)
+kind: benchmark
+year: 2023
+summary: 33 questions from the May 2023 Hungarian national high-school finals (érettségi) in mathematics, English-language intermediate-level paper, transcribed in LaTeX, on which models' written solutions are graded by hand against the official marking scheme, with graded solutions from 17 models released.
+readme_section: multilingual_regional
+links:
+  huggingface: [keirp/hungarian_national_hs_finals_exam]
+  website: https://huggingface.co/datasets/keirp/hungarian_national_hs_finals_exam
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [HUN]
+  item_origin_note: The official English-language version (Matematika angol nyelven, középszint) of the 9 May 2023 written exam set by Hungary's Educational Authority (Oktatási Hivatal), as the exam PDF in the repository shows.
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+  curricula: [Hungarian national high school finals (érettségi)]
+origin:
+  builder_types: [individual]
+  item_provenance: [exam_questions]
+  venue: grey_literature
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 33 questions; hand-graded solutions from 17 models
+provenance:
+  records: [r_dba7ce10bb]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "Restored by orchestrator decision (fixup from review rq-18): below the 50-item floor for an upload with no paper, but a real national school-leaving exam with notable uptake. The card says xAI evaluated Grok-1 on this exam and reports exam scores for 20 models; later model reports that use it were not checked here. The uploader (Keiran Paster) graded every model solution by hand over one day using the official marking scheme, which the card links on the Educational Authority's site (dload-oktatas.educatio.hu; that site timed out, so the copy of the exam in the repository, test/exam.pdf, was read). Problems that need reading or drawing a figure were graded incorrect. The solutions folder holds each model's answers with a grade column, so rated_responses is true. The card gives no affiliation for the uploader and no license. annotator_rating because the grader is not described as an educator."

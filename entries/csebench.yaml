@@ -2,21 +2,21 @@ id: csebench
 name: CSEBench
 kind: benchmark
 year: 2026
-summary: 624 expert-annotated English multiple-choice items at Levels 2-7 of China's Standards of English Language Ability, with responses from 2,050 English learners, scored by accuracy and mapped to proficiency levels and subskills.
+summary: 624 expert-annotated English multiple-choice items at Levels 2-7 of China's Standards of English Language Ability, from a diagnostic item bank for Chinese EFL learners and calibrated with responses from 2,050 Grade 8 and college students, on which LLM accuracy is mapped to a CSE level and to subskill mastery (vocabulary, syntax, phonology, cohesion).
 readme_section: multilingual_regional
-links: {paper: 'https://doi.org/10.1016/j.caeai.2026.100656', doi: 10.1016/j.caeai.2026.100656}
+links: {paper: 'https://doi.org/10.1016/j.caeai.2026.100656', doi: 10.1016/j.caeai.2026.100656, website: 'https://osf.io/6x9sv/overview?view_only=58ace849d6e1402fbc4fd5188747d17c'}
 license: null
-open_data: unknown
+open_data: open
 geography:
   item_languages: [English]
-  item_origin_countries: [UNKNOWN]
-  item_origin_note: Aligned to China's CSE standard; the abstract does not say where the items came from.
+  item_origin_countries: [CHN]
+  item_origin_note: Items come from an existing item bank of diagnostic English tests (junior-high and college forms) built for Chinese EFL learners and aligned to China's CSE standard.
   curricula: [China's Standards of English Language Ability (CSE)]
   localization: native
   lead_institution_countries: [HKG, CHN]
 origin:
   builder_types: [academic]
-  item_provenance: [unknown]
+  item_provenance: [educator_written]
   venue: peer_reviewed
 facets:
   subjects: [language_learning]
@@ -25,10 +25,10 @@ facets:
   eval_methods: [mcq_exact_match]
   rated_responses: false
   modality: [text]
-  size: 624 multiple-choice items
+  size: 624 multiple-choice items, with responses from 2,050 learners
 provenance:
   records: [r_f11537b133]
   extracted: 2026-12-23
-  read_full_text: false
-  confidence: low
-  notes: Abstract only; the article is open access (CC BY-NC, an article license, not a data license) but the publisher page could not be read by tools, and no dataset was found on GitHub or Hugging Face. Levels follow the learner respondents (middle school and sophomore college students). Lead countries from OpenAlex affiliations.
+  read_full_text: true
+  confidence: high
+  notes: "Review (rv-03): read the Research Square preprint (rs-8820245, CC BY 4.0), which matches the journal article. Its data availability statement says the dataset is publicly available at an OSF view-only link, so open_data is open; the OSF API returned a server error at review time, so the files and any data license were not checked (license null). Items were selected from an existing item bank by the test development team; five applied-linguistics experts coded subskills and two language-testing experts set CSE level cut scores. Test takers were 1,102 Grade 8 students and 948 college sophomores in central and eastern China. Lead countries from OpenAlex affiliations (Hong Kong Polytechnic University, Zhejiang University)."

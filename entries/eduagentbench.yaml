@@ -15,8 +15,8 @@ geography:
   localization: native
   lead_institution_countries: [UNKNOWN]
 origin:
-  builder_types: [individual]
-  item_provenance: [llm_generated, educator_written]
+  builder_types: [unknown]
+  item_provenance: [llm_generated, educator_written, adapted_dataset]
   venue: grey_literature
 facets:
   subjects: [multi_subject]
@@ -29,6 +29,6 @@ facets:
 provenance:
   records: [r_20793df4a1, r_70f8d7ca55]
   extracted: 2026-12-23
-  read_full_text: false
+  read_full_text: true
   confidence: medium
-  notes: Dataset card and tasks.json only; an anonymous NeurIPS 2026 Evaluations and Datasets submission. Authors are anonymous, so builder type is a placeholder. The card says project-authored designs, transformed material, synthetic records and model-assisted review; the provenance codes are a reading of that. Unrelated to the EduAgentBench science-concept set from the PQMAgent paper.
+  notes: "Dataset card and tasks.json read; an anonymous NeurIPS 2026 Evaluations and Datasets submission with no paper found on arXiv at review. Authors are anonymous, so builder type is unknown. The card says project-authored designs, transformed material, synthetic records and model-assisted review. At review, tasks.json showed reused material: tutoring problems from the MATH dataset, 10 diagnosis or remediation items built on verbatim teacher-labeled math dialogues (source not named), and items described as source-grounded Stats, CS A, Calc AB and Physics 1 open-response items, so adapted_dataset was added; the sources' countries are not stated. Stage 1 items are scored by string and number checks plus natural-language assertions; workflow tasks by environment state checks. Anna3112/eduagentbench is an identical copy. Unrelated to the EduAgentBench science-concept set from the PQMAgent paper."

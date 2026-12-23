@@ -1,22 +1,25 @@
 id: esqad
 name: ESQAD
 kind: benchmark
-year: 2026
-summary: Spanish question-answer generation dataset aligned with national curricula, with 6,980 exam questions, 340 literary comprehension items, 47 legal FAQs and 913 LLM-generated pairs, assessed with computational metrics and classroom validation.
+year: 2025
+summary: Spanish question-answer generation dataset with 6,980 curated questions and answers aligned with Spain's EvAU university-entrance exam, 340 literary comprehension pairs from Don Quijote, 47 legal FAQs, and about 920 LLM-generated pairs rated by teachers and students for clarity, complexity and pedagogical value, scored with computational metrics and those ratings.
 readme_section: teaching_materials
 links:
   paper: https://doi.org/10.1016/j.knosys.2025.115255
   doi: 10.1016/j.knosys.2025.115255
-license: null
-open_data: unknown
+  dataset: https://zenodo.org/records/16351733
+license: CC-BY-4.0
+open_data: open
 geography:
   item_languages:
   - Spanish
   item_origin_countries:
-  - UNKNOWN
-  localization: unknown
+  - ESP
+  localization: native
   lead_institution_countries:
   - ESP
+  curricula:
+  - EvAU (Spain university-entrance exam)
 origin:
   builder_types:
   - academic
@@ -28,21 +31,21 @@ facets:
   subjects:
   - multi_subject
   education_levels:
-  - unspecified
+  - upper_secondary
   intended_users:
   - teacher
   - learner
   eval_methods:
   - automatic_metric
   - educator_rating
-  rated_responses: false
+  rated_responses: true
   modality:
   - text
-  size: 8,280 items (6,980 exam questions, 340 comprehension items, 47 FAQs, 913 generated pairs)
+  size: 6,980 EvAU exam questions, 340 literary comprehension pairs, 47 legal FAQs, 913 to 923 LLM-generated pairs with teacher and student ratings
 provenance:
   records:
   - r_dd07bb0d1e
   extracted: 2026-12-23
   read_full_text: false
-  confidence: low
-  notes: Only the abstract was reached. It says dataset, code and validation tool are publicly available, but no link was found. Which national curricula and exams are used is not stated in the abstract. educator_rating is inferred from 'classroom validation'. Lead country from OpenAlex affiliations. An SSRN preprint exists (10.2139/ssrn.5379205), possibly from 2025.
+  confidence: medium
+  notes: "Reviewer found the release on Zenodo (record 16351733, published 2025-07-23, datasets CC BY 4.0, code MIT) and read its description; the open-access article on ScienceDirect returned 403 to automated access and SSRN (10.2139/ssrn.5379205) did too, so the full text was not read. The Zenodo description names the EvAU subset as a QAG benchmark (question, answer, subject, difficulty) and a pilot subset of 923 generated pairs rated 1-3 by teachers and students for clarity, complexity and pedagogical value, with intended versus perceived difficulty and comments; the abstract gives 913. The pilot's school level is not stated; upper_secondary comes from the EvAU subset. The Quijote and legal subsets were generated automatically; the legal FAQs (Spanish administrative law) are outside education."

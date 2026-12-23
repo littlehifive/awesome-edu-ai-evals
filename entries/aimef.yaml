@@ -11,7 +11,7 @@ license: null
 open_data: described_only
 geography:
   item_languages:
-  - UNKNOWN
+  - English
   item_origin_countries:
   - GLOBAL
   localization: unknown
@@ -38,11 +38,11 @@ facets:
   rated_responses: false
   modality:
   - text
-  size: 3 core and 3 optional dimensions; tried on 50 metaphors
+  size: 3 core and 3 optional dimensions with 1-5 anchors; tried on 50 metaphors
 provenance:
   records:
   - r_3f7de0a4ec
   extracted: '2026-12-23'
-  read_full_text: false
-  confidence: low
-  notes: 'Abstract only: OSF returned an app page and its API an error. Score levels, language, countries and whether the 50 metaphors are released are unchecked; described_only assumes the preprint prints the criteria. OpenAlex lists no institution for the single author, hence individual and UNKNOWN. rubric_llm_judge is inferred from the AI self-evaluation mentioned in the abstract.'
+  read_full_text: true
+  confidence: medium
+  notes: 'Review pass read the preprint PDF (OSF file D1.pdf, CC BY). Table 1 gives 1-5 score anchors for each dimension; three biology educators rate each metaphor and GPT-4 is prompted to score the same metaphors against the rubric (LLM-as-judge), compared with the experts. The 50 metaphors (GPT-4 and Claude 3, biology concepts for Grade 10) are not released and no data statement is given. Item language is taken from the English rubric and prompts; the school''s country is not stated. Single author with only a gmail address, hence individual and UNKNOWN. The paper''s participant counts are inconsistent (abstract 20 students, methods about 60).'

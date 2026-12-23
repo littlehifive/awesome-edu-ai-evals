@@ -16,7 +16,7 @@ geography:
   - USA
   localization: native
   lead_institution_countries:
-  - UNKNOWN
+  - BRA
   item_origin_note: Questions were generated from Harvard CS50 lecture transcripts, notes and problem sets.
 origin:
   builder_types:
@@ -34,6 +34,7 @@ facets:
   - learner
   eval_methods:
   - rubric_llm_judge
+  - automatic_metric
   - annotator_rating
   rated_responses: true
   modality:
@@ -43,6 +44,6 @@ provenance:
   records:
   - r_1745c8196b
   extracted: '2026-12-23'
-  read_full_text: false
+  read_full_text: true
   confidence: medium
-  notes: From the repository README, data/README.md and data files. The counts of 120 and 97 rows come from the CSVs. One annotator rated faithfulness, relevancy and question quality. English is inferred from the CS50 materials; higher_education from CS50 being a Harvard introductory course.
+  notes: "From the repository README, data/README.md and data files. The counts of 120 and 97 rows come from the CSVs. One annotator rated faithfulness, relevancy and question quality. English is inferred from the CS50 materials; higher_education from CS50 being a Harvard introductory course. Review (2026-12-23): no paper exists; the README (the full source) describes Bloom's-taxonomy personas for question generation, Ragas metrics including semantic similarity and factual correctness, and correlation of Ragas scores with the human ratings. The owner's GitHub profile gives Brazil as location, which is the source of the lead country; the README calls it part of an academic research initiative but names no institution."

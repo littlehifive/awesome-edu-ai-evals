@@ -2,7 +2,7 @@ id: classic4children
 name: Classic4Children
 kind: benchmark
 year: 2025
-summary: 2,986 paired passages from the Four Great Classical Novels of Chinese literature and their children's editions, for adapting the originals into child-friendly text, scored with BLEU, BERTScore and ratings from five volunteers.
+summary: 2,986 paired passages from the Four Great Classical Novels of Chinese literature and their children's editions, for adapting the originals into child-friendly text, scored with BLEU, BERTScore, a Chinese readability score (RedCN) and ratings from five volunteers.
 readme_section: teaching_materials
 links:
   paper: https://arxiv.org/abs/2502.01090
@@ -33,4 +33,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: true
   confidence: high
-  notes: Source texts are published editions of the novels and their adapted children's editions, matched by hand; item_provenance curriculum_textbook is the closest available value (the paper says the classics are part of the Chinese curriculum). Five volunteers rated 200 test outputs on fluency, content preservation, character clarity, narrative efficiency and readability. No license file.
+  notes: Source texts are published editions of the novels and their adapted children's editions, matched by hand; item_provenance curriculum_textbook is the closest available value (the paper says the classics are part of the Chinese curriculum). Five volunteers with good educational backgrounds in Chinese rated 200 test outputs on four criteria, each 0-2 - fluency, content preservation, character clarity and narrative efficiency (Sec. 4.4.2); readability is not a human criterion but the automatic RedCN metric (Eq. 5, Sec. 4.4.1), so eval_methods stay automatic_metric and annotator_rating (corrected in fixup review after pass 2). No license file.

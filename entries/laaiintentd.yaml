@@ -2,32 +2,39 @@ id: laaiintentd
 name: LAAIIntentD
 kind: benchmark
 year: 2024
-summary: Student utterances to a dialogue tutor labeled by intent, such as valid answer, question, boredom or request for clarification (1,244 training and 278 evaluation records), with intent classification scored by precision, recall and F1.
+summary: 1,524 English student inputs to a dialogue tutor, each with a lesson context from Sri Lankan curriculum material in math, ICT and science, labeled with one of seven intents (such as valid answer, question, boredom or clarification request), with intent classification by fine-tuned and prompted LLMs scored by precision, recall and F1 on a 279-row evaluation split.
 readme_section: tutoring
 links:
   paper: https://doi.org/10.1109/icitr64794.2024.10857758
   doi: 10.1109/icitr64794.2024.10857758
-license: null
-open_data: unknown
+  huggingface:
+  - malshanCS/LAAIIntentD
+license: MIT
+open_data: open
 geography:
   item_languages:
-  - UNKNOWN
+  - English
   item_origin_countries:
-  - UNKNOWN
-  localization: unknown
+  - LKA
+  item_origin_note: Inputs were generated with retrieval-augmented few-shot prompting over Sri Lankan curriculum resources and high school physics texts, then checked by hand.
+  localization: native
   lead_institution_countries:
   - LKA
 origin:
   builder_types:
   - academic
   item_provenance:
-  - unknown
+  - llm_generated
+  - curriculum_textbook
   venue: peer_reviewed
 facets:
   subjects:
-  - unspecified
+  - math
+  - science
+  - computer_science
   education_levels:
-  - unspecified
+  - upper_secondary
+  - higher_education
   intended_users:
   - learner
   eval_methods:
@@ -35,11 +42,11 @@ facets:
   rated_responses: false
   modality:
   - text
-  size: 1,522 records (278 evaluation)
+  size: 1,524 labeled inputs (1,245 train, 279 validation)
 provenance:
   records:
   - r_a00ac9c2ab
   extracted: 2026-12-23
   read_full_text: false
-  confidence: low
-  notes: Abstract only; no release, arXiv version or repository found. Item language, source and subject are not stated. Affiliation (University of Moratuwa) is from Crossref.
+  confidence: medium
+  notes: "Abstract plus the Hugging Face card and dataset viewer (malshanCS/LAAIIntentD, MIT, created 2024-10-28), found at review; the IEEE paper is paywalled and not open access. The abstract gives 1,244 training and 278 evaluation records; the hosted files have 1,245 and 279 rows. The card says items target high school to university students and draws contexts from Sri Lankan curricula, without naming a specific curriculum. Affiliation (University of Moratuwa) is from Crossref and OpenAlex. Scope edge: the model classifies learner intent inside a tutor rather than generating a reply; kept because the set is released for testing LLM tutor components and the paper compares prompted GPT models."

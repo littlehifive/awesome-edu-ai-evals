@@ -2,8 +2,9 @@ id: vi-math-school-full
 name: "vi_math_school_full (Vietnamese School Math Dataset)"
 kind: benchmark
 year: 2024
-summary: "8,656 Vietnamese school math problems, mostly four-option multiple choice, with answers and worked explanations, offered for training and for evaluating Vietnamese language models."
+summary: "8,656 Vietnamese primary-school math problems, mostly four-option multiple choice, with answers and worked explanations, many citing Vietnamese textbooks and workbooks; offered for training and for evaluating Vietnamese language models, scored against the answer key."
 readme_section: multilingual_regional
+adapted_from: ["vi-grade-school-math-mcq"]
 links:
   huggingface: ["ngquocvinh/vi_math_school_full"]
   report: "https://huggingface.co/datasets/ngquocvinh/vi_math_school_full"
@@ -11,24 +12,25 @@ license: null
 open_data: open
 geography:
   item_languages: ["Vietnamese"]
-  item_origin_countries: ["UNKNOWN"]
-  localization: "unknown"
+  item_origin_countries: ["VNM"]
+  item_origin_note: "About a third of the questions cite a Vietnamese textbook or workbook page (SGK, VBT, VNEN, Chan troi sang tao); the card names no source."
+  localization: "native"
   lead_institution_countries: ["UNKNOWN"]
 origin:
   builder_types: ["individual"]
-  item_provenance: ["unknown"]
+  item_provenance: ["curriculum_textbook", "adapted_dataset"]
   venue: grey_literature
 facets:
   subjects: ["math"]
-  education_levels: ["unspecified"]
+  education_levels: ["primary"]
   intended_users: ["learner"]
   eval_methods: ["mcq_exact_match"]
   rated_responses: false
   modality: ["text"]
-  size: "8,656 problems (single file, no test split)"
+  size: "8,656 problems (single file, no test split); 8,178 have four choices"
 provenance:
   records: ["r_7362311b05"]
   extracted: '2026-12-23'
   read_full_text: false
   confidence: low
-  notes: "Dataset card and data file read. The card gives no source, grade level or uploader affiliation, and has no test split. About a quarter of the items (2,133 question-and-choice matches) also appear in hllj/vi_grade_school_math_mcq (vi-grade-school-math-mcq), so part was probably taken from the same VietJack pages. The content looks mainly primary-school, but no level is stated. Scoring method inferred from the answer keys."
+  notes: "Dataset card and data file read. The card gives no source, grade level or uploader affiliation, and has no test split. Review: the level and country come from the items themselves: about 2,800 questions cite Vietnamese textbook or workbook pages (VNEN 1,070, SGK 1,201, VBT 560), and the grades named are 1 to 5 (mostly 4 and 5). The file merges two source groups: 5,206 rows with hash IDs in the VietJack crawl format and 3,450 with numeric IDs, some with LLM-style explanations. About a quarter of the items (2,133 question-and-choice matches) also appear in hllj/vi_grade_school_math_mcq (vi-grade-school-math-mcq), so it is not a mirror but overlaps. Scoring method inferred from the answer keys."

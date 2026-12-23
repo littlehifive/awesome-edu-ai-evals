@@ -1,0 +1,35 @@
+id: misstepmath
+name: MisstepMath
+kind: benchmark
+year: 2025
+summary: About 12,000 semi-synthetic K-8 math student mistake cases, each with the problem, the mistake, its type and teacher resolutions, built with AI generation and expert review for training and evaluating teacher-training models.
+readme_section: tutoring
+links:
+  paper: https://doi.org/10.1007/978-3-031-98414-3_27
+  doi: 10.1007/978-3-031-98414-3_27
+  huggingface: [LLMEducation/MisstepMath]
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [early_childhood, primary, lower_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 12,319 rows in the released CSV (the paper says 12,000 cases)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: From the missed-candidates list (round 2). Read the publisher's abstract and the released CSV; the chapter is paywalled, and the HF repository has no card or license. The abstract offers it as a benchmark for AI teacher models but gives no scoring method; eval_methods come from MisEdu-RAG (arXiv 2604.04036), which scores retrieval by cosine and token F1 and responses with an LLM judge on five dimensions. MisEdu-RAG describes it as U.S. K-8 mathematics.

@@ -1,0 +1,50 @@
+id: block-coding-algebraic-competence-rubric
+name: LLM rubric-based assessment of algebraic competence in block coding tasks
+kind: eval_framework
+year: 2025
+summary: "An expert-written rubric (three domains, five subcategories, High/Medium/Low descriptors) for quadratic-equation knowledge, solving with block coding and attitudes, mapped to segments of a six-stage block-coding task; an LLM applies it to students' logged work, checked against expert ratings for 42 middle-school students."
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2510.06253
+  arxiv: "2510.06253"
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - UNKNOWN
+  item_origin_countries:
+  - KOR
+  localization: native
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - educator_written
+  - student_work
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - computer_science
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - educator_rating
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3 domains, 5 rubric subcategories, 3 levels; field study with 42 middle-school students (student data not released)
+provenance:
+  records:
+  - r_8e60656f99
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in review (rq-30). Pass 1 excluded it as model_or_method; under the current rule a student-work rubric applied by an LLM grader counts, and Table 2 prints the rubric in full (three domains with High/Medium/Low descriptors; Section 2.2.1 splits it into five subcategories), with the rubric-segment mapping named as the first contribution. Task-specific to quadratic equations taught with block coding. LLM-derived rubric scores were compared with expert ratings (r = 0.79, Spearman 0.76, MAE 12.4 on a 100-point scale). The study ran on Algeomath, a Korean online platform (KOFAC), with students from two schools; the paper does not name the schools' country or the language of the tasks, so KOR is taken from the platform and item_languages is UNKNOWN. The LLM used is not named in the parts read. No code, data or license link appears in the paper. Authors are at Hongik University, Seoul."

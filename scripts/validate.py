@@ -31,6 +31,18 @@ def load_entries(errors: list[str] | None = None) -> dict[str, dict]:
     return entries
 
 
+# North America, Western Europe and Australasia: items from elsewhere make an entry regional (schema/README.md).
+WESTERN = {"USA", "CAN", "GBR", "IRL", "FRA", "DEU", "NLD", "BEL", "LUX", "CHE", "AUT", "ESP", "PRT", "ITA", "DNK",
+           "NOR", "SWE", "FIN", "ISL", "AUS", "NZL", "MLT", "MCO", "LIE", "AND", "SMR"}
+
+
+def regional(geo: dict) -> bool:
+    """True when an entry's items are in a language other than English or come from outside WESTERN."""
+    langs = [x for x in geo.get("item_languages") or [] if x not in ("English", "UNKNOWN")]
+    places = [x for x in geo.get("item_origin_countries") or [] if x not in WESTERN | {"UNKNOWN", "GLOBAL"}]
+    return bool(langs or places)
+
+
 def main() -> int:
     schema = json.loads((ROOT / "schema" / "entry.schema.json").read_text())
     validator = Draft202012Validator(schema)
@@ -60,6 +72,9 @@ def main() -> int:
                 errors.append(f"{stem}: adapted_from {parent!r} is not an entry")
         if e.get("kind") == "eval_framework" and e.get("readme_section") != "frameworks":
             errors.append(f"{stem}: eval_framework entries go in readme_section 'frameworks'")
+        if e.get("readme_section") in ("knowledge_exam", "learner_qa") and regional(geo):
+            errors.append(f"{stem}: items are not English or come from outside North America, Western Europe and "
+                          "Australia, so readme_section is 'multilingual_regional' (it comes first in the order)")
         facets = e.get("facets") or {}
         if "any_subject" in (facets.get("subjects") or []) and len(facets["subjects"]) > 1:
             errors.append(f"{stem}: 'any_subject' means no particular subject; don't list others with it")

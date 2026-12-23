@@ -4,20 +4,22 @@ kind: benchmark
 year: 2026
 summary: 120 argumentative texts with two experts' reasoning-trace annotations (Facione's six critical-thinking phases) and Socratic questions, used to score LLM reasoning traces and generated questions against the experts.
 readme_section: tutoring
+adapted_from: [socratiq]
 links: {paper: 'https://doi.org/10.1109/access.2026.3753640', doi: 10.1109/access.2026.3753640, code: 'https://github.com/cognitiveqg2026-hub/cognitiveQG'}
 license: CC-BY-4.0
 open_data: open
 geography:
   item_languages: [English]
   item_origin_countries: [UNKNOWN]
+  item_origin_note: Arguments are Reddit r/changemyview posts taken from SoQG-2023 via the FOCUS development split (dev1-dev12); the 20 LSAT arguments come via AGIEval.
   localization: unknown
   lead_institution_countries: [JPN]
 origin:
   builder_types: [academic]
-  item_provenance: [adapted_dataset, educator_written]
+  item_provenance: [adapted_dataset, web_forum, researcher_written]
   venue: peer_reviewed
 facets:
-  subjects: [reading_literacy]
+  subjects: [writing]
   education_levels: [unspecified]
   intended_users: [learner]
   eval_methods: [automatic_metric, rubric_llm_judge, annotator_rating]
@@ -29,4 +31,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: false
   confidence: medium
-  notes: Read the abstract, repo README and DATA.md. Argument texts come from FOCUS/SoQG-2023 and are not redistributed; only annotations, outputs and scores are. educator_written stands for the two expert annotators, whose teaching background isn't stated. License CC BY 4.0 covers the annotations.
+  notes: "Read the abstract, repo README and DATA.md. Argument texts come from FOCUS/SoQG-2023 and are not redistributed; only annotations, outputs and scores are. License CC BY 4.0 covers the annotations. Review: repo README and DATA.md re-read; the IEEE Access page returns a bot check, so the paper was not read. Arguments trace back to SoQG-2023 (catalog entry socratiq), so adapted_from and web_forum were added; the two expert annotators (JAIST, IRB HU26-007) are not described as teachers, so researcher_written replaces educator_written. Released human ratings: one expert's 1-5 ratings of 400 model-question/gold-question pairs. Subject set to writing (argumentation) to match socratiq. Scope edge kept: the paper frames Socratic questioning for critical-thinking education, but the source texts are forum posts."

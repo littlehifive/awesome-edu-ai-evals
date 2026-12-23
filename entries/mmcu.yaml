@@ -1,0 +1,38 @@
+id: mmcu
+name: MMCU (Measuring Massive Multitask Chinese Understanding)
+kind: benchmark
+year: 2023
+summary: An 11,900-question Chinese single- and multiple-choice suite in medicine, law, psychology and education whose in-scope part is the education domain of 3,331 Gaokao questions in eight school subjects, scored by accuracy in zero- and few-shot settings.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2304.12986
+  arxiv: "2304.12986"
+  doi: 10.48550/arxiv.2304.12986
+  huggingface: [Besteasy/MMCU]
+  code: https://github.com/Felixgithub2017/MMCU
+license: CC-BY-NC-SA-4.0
+open_data: gated
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [Gaokao]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [multi_subject, math, science, social_studies]
+  education_levels: [upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: "3,331 Gaokao questions in 8 subjects (in-scope part) out of 11,900 (11,845 test, 55 few-shot development)"
+provenance:
+  records: [r_5605d7bc2a]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in review (excluded in pass 1 as a general suite). Treated like C-Eval and M3KE: only the education domain is in scope (Chinese language, mathematics, physics, chemistry, politics, history, geography, biology, all from the Gaokao); the medicine (2,819), law (3,695) and psychology (2,001) domains come from university medical, legal-qualification, counselor and graduate-entrance exams and are out of scope. The paper says questions were collected manually by professionals from free online resources. Built by Besteasy (Beijing) Language Technology Co., a language-data company (single author); research_or_funder is the closest builder type. Access from the GitHub README (download on Hugging Face, or apply by email) and the Hugging Face API, which shows the dataset gated with automatic approval and license cc-by-nc-sa-4.0 in its metadata; files not opened. Accuracy matching of multiple-answer items is described in the README."

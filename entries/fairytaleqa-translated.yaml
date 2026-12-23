@@ -1,0 +1,92 @@
+id: fairytaleqa-translated
+name: FairytaleQA Translated
+kind: benchmark
+year: 2024
+summary: DeepL translations of FairytaleQA's 10,580 children's story comprehension question-answer pairs
+  into Spanish, European and Brazilian Portuguese, Italian, French and Romanian, used to score question
+  answering and question generation by ROUGE-L F1.
+readme_section: teaching_materials
+adapted_from:
+- fairytaleqa
+links:
+  paper: https://arxiv.org/abs/2406.04233
+  arxiv: '2406.04233'
+  doi: 10.1007/978-3-031-72315-5_16
+  huggingface:
+  - benjleite/FairytaleQA-translated-spanish
+  - benjleite/FairytaleQA-translated-ptPT
+  - benjleite/FairytaleQA-translated-ptBR
+  - benjleite/FairytaleQA-translated-italian
+  - benjleite/FairytaleQA-translated-french
+  - benjleite/FairytaleQA-translated-romanian
+  code: https://github.com/bernardoleite/fairytaleqa-translated
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Spanish
+  - Portuguese
+  - Italian
+  - French
+  - Romanian
+  item_origin_countries:
+  - UNKNOWN
+  localization: translated
+  lead_institution_countries:
+  - PRT
+  subsets:
+  - name: Spanish
+    languages:
+    - Spanish
+    localization: translated
+  - name: European Portuguese
+    languages:
+    - Portuguese
+    localization: translated
+  - name: Brazilian Portuguese
+    languages:
+    - Portuguese
+    localization: translated
+  - name: Italian
+    languages:
+    - Italian
+    localization: translated
+  - name: French
+    languages:
+    - French
+    localization: translated
+  - name: Romanian
+    languages:
+    - Romanian
+    localization: translated
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - early_childhood
+  - primary
+  - lower_secondary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 10,580 QA pairs on 278 stories per language version
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list (r2-b003). Translations are machine-made; the authors checked
+    150 pt-PT QA pairs and found errors in names and gender. A separate case study with 15 Portuguese
+    volunteers rated generated pt-PT questions; those ratings were not released. License from the Hugging
+    Face cards. Grades (kindergarten to eighth) from the card. Venue is EC-TEL 2024 (Crossref).

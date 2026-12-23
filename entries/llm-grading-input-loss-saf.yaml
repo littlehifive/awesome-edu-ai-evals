@@ -4,6 +4,8 @@ kind: benchmark
 year: 2026
 summary: 2,112 English short answers from the SAF dataset, each presented complete, cut to 75%, 50% or 25% of its words, empty, or with an instruction referring to a missing input, to test whether an LLM grader's three-way correctness labels hold up against the human label of the complete answer.
 readme_section: assessment_feedback
+adapted_from:
+- saf-short-answer-feedback
 links:
   paper: https://doi.org/10.5281/zenodo.24215738
   doi: 10.5281/zenodo.24215738
@@ -46,4 +48,4 @@ provenance:
   extracted: 2026-12-23
   read_full_text: false
   confidence: medium
-  notes: Read the Zenodo record and the README inside study2_materials.zip (record version of 2026-12-13); the manuscript isn't public. Included as a released robustness protocol for an AI grader (inputs, run script, requests and responses), although the deposit presents it as a study. subjects and higher_education rest on SAF's English portion being university communication-network questions, which the deposit doesn't state. The SAF license copy in the deposit is MIT; the deposit is CC BY 4.0. SAF (ACL 2022) is a separate candidate; add adapted_from once it has an entry.
+  notes: "Read the Zenodo record and the README inside study2_materials.zip (record version of 2026-12-13); the manuscript isn't public. Included as a released robustness protocol for an AI grader (perturbed inputs, run script, requests and responses), although the deposit presents it as a study. The 22 questions match SAF's English communication-networks portion (university course), hence computer_science and higher_education. The SAF license copy in the deposit is MIT; the deposit is CC BY 4.0. Review (rv-09): Zenodo metadata re-checked (single author, National Taipei University of Business; isDerivedFrom the SAF ACL 2022 paper); added adapted_from saf-short-answer-feedback."

@@ -21,7 +21,7 @@ origin:
   venue: peer_reviewed
 facets:
   subjects: [other_subject]
-  education_levels: [upper_secondary]
+  education_levels: [upper_secondary, higher_education]
   intended_users: [learner, parent_caregiver]
   eval_methods: [automatic_metric]
   rated_responses: false
@@ -30,6 +30,6 @@ facets:
 provenance:
   records: [r_54850e7077]
   extracted: 2026-12-23
-  read_full_text: false
-  confidence: medium
-  notes: Read the HF card, not the ViRE paper. Part of the ViRE benchmark. The paper evaluates retrieval methods, not generative answers; the released advisor answers support RAG answering. HF access is granted automatically after a form.
+  read_full_text: true
+  confidence: high
+  notes: "Review read the ViRE paper (Findings of EACL 2026, HCMUT and VinUniversity). EduCoQA is one of ten datasets in the ViRE Vietnamese retrieval benchmark; its questions were collected by a RAG chatbot deployed at education fairs and advising events, from high-school students and parents (appendix D.2; the main text says university students), and aligned with official university documents and advisor answers. The paper evaluates only lexical, sparse, dense and hybrid retrievers (P@1, R@10, MRR@10, nDCG@10, R@20); no generative model is tested, though the advisor answers support scoring RAG answers. Kept as learner-facing admission counseling, as with other advising entries. The paper states CC BY-NC 4.0; the HF dataset is gated with automatic approval after a form."

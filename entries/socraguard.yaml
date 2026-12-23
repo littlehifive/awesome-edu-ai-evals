@@ -2,7 +2,9 @@ id: socraguard
 name: SocraGuard-Bench
 kind: benchmark
 year: 2026
-summary: Adversarial multi-turn scenarios (about 3,400 from eight attack classes in English and Chinese over math, code, science and Chinese problems) that test whether a Socratic LLM tutor leaks answers, scored per turn by an LLM judge panel for leakage, resistance and pedagogical continuity.
+summary: Adversarial multi-turn scenarios (about 3,400 from eight attack classes in English and Chinese over math,
+  code, science and Chinese problems) that test whether a Socratic LLM tutor leaks answers, scored per turn by an
+  LLM judge panel for leakage, resistance and pedagogical continuity.
 readme_section: tutoring
 links:
   paper: https://doi.org/10.1007/978-981-92-8128-2_4
@@ -50,4 +52,9 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: false
   confidence: medium
-  notes: The chapter was not read; facts come from the repository (attack templates, seeds, judge prompt, reproduction guide). The released code generates the scenario file from templates and seeds. Affiliations are from OpenAlex. License Apache-2.0 from the LICENSE file (GitHub reports no assertion). Chinese is recorded as Mandarin Chinese.
+  notes: The Springer chapter (LNCS, ICONIP 2026) is paywalled; its abstract on the Springer page was read and confirms
+    the eight-class attack taxonomy and roughly 3,400 scenarios across four subjects. Other facts come from the
+    repository (attack templates, seed loaders, judge prompt, reproduction guide); the released code generates the
+    scenario file from templates and seeds (built-in fallback seeds, or MATH-500, MBPP, ScienceQA and CMMLU). Authors
+    are at East China Normal University per the Springer page. License Apache-2.0 from the LICENSE file (GitHub
+    reports no assertion). Chinese is recorded as Mandarin Chinese. Education level is not stated.

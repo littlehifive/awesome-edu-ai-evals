@@ -1,0 +1,36 @@
+id: fde-arg
+name: FDE-Arg
+kind: benchmark
+year: 2026
+summary: 100 German argumentative essays by 9th-grade students at German secondary schools (from the Fair Debating and Written Argumentation project), split into 2,595 segments each labeled with one of six argumentative content zones (central thesis, two opposing theses, pro and con arguments, non-argumentative); LLMs predict the zones, scored by accuracy and macro F1 against the gold labels.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2026.bea-1.27/
+  doi: 10.18653/v1/2026.bea-1.27
+  code: https://github.com/discourse-lab/FairDebArgMining
+license: null
+open_data: open
+geography:
+  item_languages: [German]
+  item_origin_countries: [DEU]
+  localization: native
+  lead_institution_countries: [DEU]
+  curricula: []
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [upper_secondary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 100 essays (2,595 labeled segments)
+provenance:
+  records: [r_075b160714]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Restored in review: pass 1 saw only the Underline talk abstract (record r_075b160714, doi 10.48448/93zz-ve33) and excluded it as not_found; the full paper is BEA 2026 (Bai and Stede, University of Potsdam). The paper links github.com/discourse-lab/FairDebArgMining, which holds the 100-essay v2 gold set (data/v2/gold_data/ac_types, first pushed January 2026), the German annotation guideline, and an earlier 50-essay v1 set and 30-essay agreement study from Bai et al. (2026, Argument & Computation, doi 10.1177/19462174261466578). The repo says the full FDE corpus (about 1,010 essays) and argument-relation labels will be released later. No license file in the repo, so license is null. Grade 9 is mapped to upper_secondary by the schema's grade rule (the paper says only 'secondary schools'). Inter-annotator Cohen's kappa 0.79 on 30 essays. Baselines: Llama 8B and 70B with zero- and few-shot prompting (the prompt casts the model as a 9th-grade teacher) and QLoRA fine-tuning; the paper also reports results on GerTE (entry gerte), which uses a different label set. The stated use is analysing students' argumentation as a basis for constructive feedback."

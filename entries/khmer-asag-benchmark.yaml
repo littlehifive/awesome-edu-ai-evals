@@ -2,12 +2,12 @@ id: khmer-asag-benchmark
 name: Khmer Automatic Short-Answer Grading Benchmark
 kind: benchmark
 year: 2026
-summary: 1,184 real Khmer short answers from 203 students at two Cambodian high schools to 41 biology, history, geography and earth science exam questions, each scored by one teacher; grading models are scored by agreement with the teacher (quadratic weighted kappa, exact and within-one-point match).
+summary: 1,184 real Khmer short answers from 203 students at two Cambodian high schools to 41 biology, history, geography and earth science exam questions, each scored by one teacher; grading models, including zero-shot LLMs, are scored by agreement with the teacher (quadratic weighted kappa, exact and within-one-point match).
 readme_section: assessment_feedback
 links:
   huggingface: [phorknorak/khmer-asag-benchmark]
   code: https://github.com/PhorkNorak/Explainable-AI-for-Automated-Grading-of-Khmer-Language-Short-Answer-Questions-in-Education
-  report: https://www.researchgate.net/publication/416039997_Explainable_AI_for_Automated_Grading_of_Khmer_Language_Short-Answer_Questions_in_Education
+  report: https://github.com/PhorkNorak/Explainable-AI-for-Automated-Grading-of-Khmer-Language-Short-Answer-Questions-in-Education/releases/tag/v1.1.0
 license: CC-BY-NC-4.0
 open_data: open
 geography:
@@ -31,6 +31,6 @@ facets:
 provenance:
   records: [r_dce38a98db]
   extracted: 2026-12-23
-  read_full_text: false
-  confidence: medium
-  notes: From the dataset card (version 1.0.1) and repository README; the final report PDF was not read. Undergraduate project at the Royal University of Phnom Penh. The reference answer is the highest-scoring student response, not an official key. The class 10C biology subset had inconsistent grading and is excluded in the curated file. The teacher's location is inferred from the Cambodian schools. Code is MIT, data CC BY-NC 4.0.
+  read_full_text: true
+  confidence: high
+  notes: "From the dataset card (version 1.0.1), repository README and the final report PDF (GitHub release v1.1.0; ResearchGate record https://www.researchgate.net/publication/416039997 not opened). Undergraduate project at the Royal University of Phnom Penh. Answers were transcribed from handwritten semester-1 exam papers at one provincial and one Phnom Penh high school (2026). The reference answer is the highest-scoring student response, not an official key. The class 10C biology subset had inconsistent grading and is excluded in the curated file. The report compares classical, BiLSTM, encoder and QLoRA-tuned Qwen/Gemma/SEA-LION graders with four zero-shot frontier LLMs (best QWK 0.734 versus 0.850 for the tuned model). Report metrics were computed on version 1.0.0 (one score later corrected). The teacher's location is inferred from the Cambodian schools. Code is MIT, data CC BY-NC 4.0."

@@ -25,7 +25,7 @@ origin:
   - academic
   - implementer
   item_provenance:
-  - real_user_queries
+  - human_teaching_transcripts
   venue: peer_reviewed
 facets:
   subjects:
@@ -37,6 +37,7 @@ facets:
   - teacher
   eval_methods:
   - automatic_metric
+  - trained_scorer
   - real_user_data
   rated_responses: false
   modality:
@@ -48,4 +49,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: true
   confidence: medium
-  notes: 'Read arXiv v2. Not yet released: the paper says ''we are in the process of publicly releasing the dataset after careful PII removal'' and the repo README promises release. Dialogue-act and correctness labels are GPT-4.1 annotations. Turn count is the sum of the act labels in Appendix B.1. 80/10/10 split by student, 5-fold cross-validation.'
+  notes: 'Read arXiv v2. Not yet released: the paper says ''we are in the process of publicly releasing the dataset after careful PII removal'' and the repo README promises release. Dialogue-act and correctness labels are GPT-4.1 annotations. Turn count is the sum of the act labels in Appendix B.1. 80/10/10 split by student, 5-fold cross-validation. Review (rq-06): the dialogues are student chats with human tutors on the platform, so item_provenance is human_teaching_transcripts; the acts and knowledge metrics use fine-tuned classifiers (trained_scorer). On 2026-12-23 the repo README still says the data will be released after de-identification; the paper''s limitations call it a private dataset.'

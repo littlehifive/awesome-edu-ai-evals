@@ -1,0 +1,36 @@
+id: lead-tutoring-dialogues
+name: LEAD (Long-term Educational Archive Dataset)
+kind: benchmark
+year: 2026
+summary: GPT-4o-simulated multi-session scaffolding tutoring dialogues built from real students' code submissions in three programming courses on the PTA online judge, with tutor turns labeled by scaffold type; models write the next tutor guidance, scored by BLEU and ROUGE, an LLM judge and human raters on coherence and insight.
+readme_section: tutoring
+links:
+  paper: https://ojs.aaai.org/index.php/AAAI/article/view/36984
+  doi: 10.1609/aaai.v40i1.36984
+  code: https://github.com/PlayerDza/LEAP
+license: null
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: "Problems and student submissions come from PTADisc, a dataset of the PTA online judge (pintia.cn); problem statements are in Chinese. The paper doesn't say where the platform's users are."
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge, annotator_rating, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: "Paper Table 1: 2,461 students, 721 problems and 65,490 dialogues (apparently counted by round) across three courses; the released file covers only the C++ course (956 students, 4,762 problem-level dialogues)"
+provenance:
+  records: [r_9f07c162d9]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in review (rq-18); the AAAI open-access PDF was read. LEAD is named as a contribution of the LEAP paper and models are evaluated on its sessions 2-4 (session 1 is history). The repository holds only LEAD/cpp.json (committed 2026-01-29); the Data Structure and Statistical Analysis courses are not released, and the repository has no license. Dialogues were generated with GPT-4o in a Dean-Teacher-Student multi-agent setup and checked by a manual review and by reconstructing the next submission from the dialogue (CodeBERTScore 0.90-0.93). Dialogue turns are in English; problem statements are in Chinese. Courses are taken to be university level from their titles (Data Structures and Algorithms Analysis, C++ Programming, Multivariate Statistical Analysis). Human ratings: five computer science PhD students rated 100 generated rounds on coherence and insight (0-1); these ratings are not released. The paper also runs an agent-based teacher-student simulation. Year is the data release; the repository was created in July 2025 with only a README."

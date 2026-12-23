@@ -1,0 +1,36 @@
+id: augmented-algorithm-av-rubric
+name: Augmented Algorithm visualization quality rubric
+kind: eval_framework
+year: 2026
+summary: "Four-dimension rubric (execution fidelity, data encoding, visualization type, aesthetics), each defined by a guiding question and rated on a 1-5 scale, for judging LLM-generated interactive algorithm visualizations built from textbook pseudocode; applied by two raters to 30 generated animations."
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2611.35634
+  arxiv: "2611.35634"
+  doi: 10.1145/3817122.3872889
+license: null
+open_data: described_only
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The rubric was applied to visualizations generated from 30 pseudocode samples taken from 23 data-structures-and-algorithms textbooks, which are not named.
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher, learner]
+  eval_methods: [annotator_rating]
+  rated_responses: false
+  modality: [text, image]
+  size: "4 rubric dimensions; applied to 30 generated visualizations (10 pseudocode samples each for insertion sort, linked-list traversal and binary search tree search)"
+provenance:
+  records: [r_e85e47b267]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Restored in review (excluded in pass 1 as model_or_method). The paper is a system paper (ACM IUI 2027) but prints its animation rubric in full in Table 1, says it was designed because no standardized method exists for evaluating algorithm visualizations, and applies it to LLM output, which meets the eval_framework rule. Two authors rated each animation independently on a 1-5 scale (1 poor, 5 excellent) and scores were averaged; no inter-rater statistic is reported. The 30 textbook pseudocode samples are not released and no code link was seen. Authors Yuki Ueno, Zhuojun Jiang and Chris Bryan, all Arizona State University (affiliation from OpenAlex; the full-text extract has no affiliation block). Education level is from the paper's framing of core DSA topics in university curricula and its interviews with university CS educators. Item language is not stated."

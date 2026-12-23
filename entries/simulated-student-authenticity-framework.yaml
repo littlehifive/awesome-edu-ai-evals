@@ -2,7 +2,7 @@ id: simulated-student-authenticity-framework
 name: Simulated-student authenticity framework (Cognition and Language)
 kind: eval_framework
 year: 2026
-summary: Coding framework for judging whether an LLM playing a fifth-grade fraction learner sounds authentic to pre-service teachers, with binary judgments on Cognition (knowledge scope, logical consistency, explanation level, uncertainty) and Language (student-like tone, no formal or formulaic wording).
+summary: Coding framework for judging whether an LLM playing a fifth-grade fraction learner sounds authentic to pre-service teachers, with seven defined sub-dimensions under Cognition (knowledge scope, logical consistency, no inconsistent uncertainty, explanation level) and Language (tone, formality, formulaic expressions) and a binary pass/fail score.
 readme_section: frameworks
 links:
   paper: https://arxiv.org/abs/2604.04361
@@ -38,11 +38,11 @@ facets:
   rated_responses: false
   modality:
   - text
-  size: 2 dimensions (Cognition, Language) with sub-codes
+  size: 2 dimensions with 7 sub-dimensions, binary pass/fail
 provenance:
   records:
   - r_531c406b21
   extracted: 2026-12-23
   read_full_text: true
-  confidence: medium
-  notes: Criteria as described in Section 3.2; Appendix A code descriptions are on OSF (https://osf.io/5nv6u/?view_only=a0f57da0ddc746c58d1156fccb24d211), which returned server errors and was not read, so the sub-code definitions and whether any coded data are released are unchecked. Two researchers with mathematics teaching experience built the codes from 40 inauthentic interactions and coded generated responses (0/1); no inter-rater agreement is reported. The same framework prompts a GPT-4o evaluator agent and a GPT-5.2 reflector inside the generation pipelines. Text or voice interaction was possible in the simulation; only text is coded here. English is inferred from the quoted dialogue.
+  confidence: high
+  notes: Criteria as described in Section 3.2; the OSF appendix (https://osf.io/5nv6u/?view_only=a0f57da0ddc746c58d1156fccb24d211), read at review, gives a one-line description of each of the seven sub-dimensions (Appendix A, Table 1) and the full GPT-4o evaluator prompt with the rubric, scoring logic and worked examples (Appendix B). The OSF project holds only that appendix PDF, so no coded responses are released. Two researchers with mathematics teaching experience built the codes from 40 inauthentic interactions and coded generated responses (0/1); no inter-rater agreement is reported. The same framework prompts a GPT-4o evaluator agent and a GPT-5.2 reflector inside the generation pipelines. Text or voice interaction was possible in the simulation; only text is coded here. English is inferred from the quoted dialogue.

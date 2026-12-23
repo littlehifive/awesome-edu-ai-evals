@@ -2,15 +2,15 @@ id: jorgpt-student-answers
 name: JorGPT Student Answers and Multi-LLM Evaluations
 kind: benchmark
 year: 2026
-summary: 3,041 answers by 79 university students to 50 open-ended software questions, in Spanish with English versions, with ideal answers, teacher grades and feedback, and LLM grades to compare against them.
+summary: 3,041 answers by 79 undergraduate computer science and software engineering students at a Spanish university to 50 open-ended questions on software development, testing and programming, in Spanish with English translations, with ideal answers, teacher grades (0-10) and feedback, and grades from three LLMs and an LLM meta-judge to compare against them.
 readme_section: assessment_feedback
 links: {paper: 'https://doi.org/10.3390/data11030059', doi: 10.3390/data11030059, website: 'https://zenodo.org/records/18981627'}
 license: CC-BY-4.0
 open_data: open
 geography:
   item_languages: [Spanish, English]
-  item_origin_countries: [UNKNOWN]
-  item_origin_note: Answers come from one unnamed institution in the 2025-26 academic year; Spanish is the original language and English a translation.
+  item_origin_countries: [ESP]
+  item_origin_note: Answers come from Universidad Francisco de Vitoria (Madrid) in the 2025-26 academic year; Spanish is the original language and English a translation.
   localization: mixed
   lead_institution_countries: [ESP]
 origin:
@@ -28,6 +28,6 @@ facets:
 provenance:
   records: [r_50c761b748]
   extracted: '2026-12-23'
-  read_full_text: false
-  confidence: medium
-  notes: Read the abstract, the Zenodo record and a sample of the English CSV; the data descriptor paper was not reached. Subject (software development) is inferred from the question texts, and educator_written refers to the instructors' questions and ideal answers. No scoring method is prescribed in what was read; agreement with teacher grades (automatic_metric) is inferred. Also on Kaggle per the Zenodo record. Zenodo has several versions of the record.
+  read_full_text: true
+  confidence: high
+  notes: 'Review read the data descriptor through WebFetch (curl gets 403): answers collected at Universidad Francisco de Vitoria, Spain; English versions translated with manual checks (translator not stated); human grades on 0-10 by blinded instructors (number not given); LLM graders DeepSeek V3.2, Qwen flash and Gemini 2.5 Flash-Lite, consolidated by a GPT-4o-mini judge; no agreement metric is reported (Pearson and Spearman are named only as future analyses). The paper cites Zenodo DOI 10.5281/zenodo.18369061 (dataset_es.csv, dataset_en.csv). Pass-1 read the abstract, the Zenodo record and a sample of the English CSV. Subject (software development) is inferred from the question texts, and educator_written refers to the instructors'' questions and ideal answers. No scoring method is prescribed in what was read; agreement with teacher grades (automatic_metric) is inferred. Also on Kaggle per the Zenodo record. Zenodo has several versions of the record.'

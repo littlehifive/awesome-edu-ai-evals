@@ -4,9 +4,10 @@ kind: eval_framework
 year: 2026
 summary: An audit protocol for programming tutors that must not give answers, testing a machine-checkable response contract and a five-dimension 1-5 LLM and teaching-assistant rubric on 443 held-out SelfCode pairs of Java line explanations.
 readme_section: frameworks
+adapted_from: [selfcode]
 links: {paper: 'https://arxiv.org/abs/2609.03470', arxiv: '2609.03470'}
 license: null
-open_data: unknown
+open_data: described_only
 geography:
   item_languages: [English]
   item_origin_countries: [UNKNOWN]
@@ -30,4 +31,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: true
   confidence: medium
-  notes: The paper mentions a release bundle (protocol, scripts, metrics) but no link was found. SelfCode (github.com/jeevanchaps/SelfCode) is referenced, not redistributed. Three teaching assistants rated 40 records; composite weighted kappa 0.32. Education level is inferred from an introductory Java course; lead countries from the Beihang University and Chinese funding statements.
+  notes: "The paper mentions a release bundle (protocol, scripts, metrics) but no link was found. SelfCode (github.com/jeevanchaps/SelfCode) is referenced, not redistributed. Three teaching assistants rated 40 records; composite weighted kappa 0.32. Education level is inferred from an introductory Java course; lead countries from the Beihang University and Chinese funding statements. Review (rq-04) added adapted_from selfcode, the corpus the holdout records come from, and set open_data to described_only because the contract fields and the five judge dimensions (grounding, diagnosis, actionability, leakage safety, strategy adherence) are given in the paper."

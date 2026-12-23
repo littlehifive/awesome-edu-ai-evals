@@ -1,0 +1,51 @@
+id: learner-centred-feedback-gerg-rubric
+name: G-E-RG learner-centred feedback quality rubric
+kind: eval_framework
+year: 2025
+summary: 'Rubric for LLM feedback on student quiz answers: two reliability checks (judges the answer correctly, retrieves the right course slides), four yes/no components and five 1-3 features adapted from Ryan et al.''s learner-centred feedback framework, and word count; applied by two trained coders and GPT-4o to 1,248 GPT-4o feedback messages on 208 answers from a US graduate course.'
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2505.04869
+  arxiv: '2505.04869'
+  doi: 10.1007/978-3-031-98417-4_12
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+  - HKG
+  item_origin_note: Student answers came from the quiz of a graduate course (E-Learning Design Principles and Methods) at Carnegie Mellon University, Fall 2024.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - annotator_rating
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 4 dimensions, 12 sub-indicators; applied to 1,248 feedback messages on 208 student answers (63 multiple-choice questions, 1 open-ended question)
+provenance:
+  records:
+  - r_60c5a13d82
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Restored in review (pass 1 excluded it as model_or_method). Table 1 prints every sub-indicator with a one-line definition and its scale (true/false, yes/no, 1-3, word count). Components and features come from Ryan et al. 2021 (Assessment & Evaluation in Higher Education), which has no catalog entry; the reliability and simplicity dimensions and the 1-3 feature scale are this paper's, and it moves the framework to judging LLM feedback. Two research assistants double-coded 10% (Cohen's kappa 0.751 to 0.962); GPT-4o agreement with the coders ranged from F1 0.73 (F5-independence) to 0.98 (C3-actionable). The detailed rubric and prompts are in a Digital Appendix not linked from the arXiv version; student answers and feedback are not released. item_languages is the rubric's language; the language of the course answers is not stated. Published at AIED 2025.

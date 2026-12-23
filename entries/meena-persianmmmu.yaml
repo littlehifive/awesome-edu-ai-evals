@@ -3,13 +3,15 @@ name: MEENA (PersianMMMU)
 kind: benchmark
 year: 2025
 summary: 7,483 Persian multiple-choice questions with images from Iranian school exercises and university entrance exams, plus 3,067 of them in English, scored by accuracy.
-readme_section: knowledge_exam
+readme_section: multilingual_regional
 links:
   paper: https://arxiv.org/abs/2508.17290
   arxiv: '2508.17290'
   doi: 10.48448/17pj-tn56
-license: custom
-open_data: unknown
+  huggingface:
+  - raia-center/meena
+license: CC-BY-ND-4.0
+open_data: gated
 geography:
   item_languages:
   - Persian
@@ -51,4 +53,4 @@ provenance:
   extracted: 2026-12-23
   read_full_text: true
   confidence: medium
-  notes: The paper says the dataset is on Hugging Face and the code on GitHub but the text read gives no link, and a Hugging Face and GitHub search found none. License is stated in the paper only as 'Creative Commons No Derivatives (CC ND)'. English items are translations.
+  notes: "The paper says the dataset is on Hugging Face (with a leaderboard) and the code on GitHub but gives no link. Review found raia-center/meena, a manually gated dataset (license cc-by-nd-4.0, matching the paper's 'Creative Commons No Derivatives'); the same organization hosts the Khayyam Challenge (PersianMMLU) dataset from Sharif University and leaderboard results and requests sets, so it is taken to be the authors' release. Only the public API metadata was read (the card itself is behind the gate). No GitHub repository was found. English items are translations."

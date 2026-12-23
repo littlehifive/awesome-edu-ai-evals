@@ -2,7 +2,7 @@ id: estbook
 name: ESTBook
 kind: benchmark
 year: 2025
-summary: 10,576 questions of 29 types from SAT, TOEFL, IELTS, GRE and GMAT preparation materials, with distractor rationales and reasoning-step annotations, for scoring multimodal LLMs' accuracy and diagnostic reasoning.
+summary: 6,524 SAT, TOEFL and IELTS questions (text, images, tables and listening audio) from official preparation materials, part of a 10,576-question set that also has GRE and GMAT items, with reasoning-step breakdowns, scoring multimodal LLMs by accuracy (F1 for TOEFL).
 readme_section: knowledge_exam
 links:
   paper: https://arxiv.org/abs/2505.17056
@@ -16,7 +16,7 @@ geography:
   item_origin_countries: [USA, GLOBAL]
   localization: native
   lead_institution_countries: [USA]
-  curricula: [SAT, TOEFL, IELTS, GRE, GMAT]
+  curricula: [SAT, TOEFL, IELTS]
 origin:
   builder_types: [academic, industry_lab]
   item_provenance: [exam_questions, curriculum_textbook]
@@ -28,10 +28,10 @@ facets:
   eval_methods: [mcq_exact_match, automatic_metric]
   rated_responses: false
   modality: [text, image, voice]
-  size: 10,576 questions
+  size: "6,524 in-scope questions (SAT 1,713, TOEFL 1,795, IELTS 3,016) of 10,576; GRE 2,252 and GMAT 1,800 are out of scope"
 provenance:
   records: [r_9cdf755914]
   extracted: '2026-12-23'
   read_full_text: true
   confidence: medium
-  notes: The paper links an anonymous 4open repository that could not be opened; the Hugging Face repo Luoxi0416/ESTBook (first author's name, GRE/GMAT/SAT/TOEFL/IELTS folders) is not linked from the paper and its item count was not checked. No license seen. GRE and GMAT items (graduate admission, out of catalog scope on their own) are part of the set. The published title differs from arXiv v1.
+  notes: "The paper links an anonymous 4open repository that could not be opened; the Hugging Face repo Luoxi0416/ESTBook (first author's name, GRE/GMAT/SAT/TOEFL/IELTS folders) is not linked from the paper and its item count was not checked. No license seen. GRE and GMAT items (graduate admission, out of catalog scope on their own) are part of the set. The published title differs from arXiv v1. Review (rq-04): the Hugging Face repository by the first author has GRE, GMAT, SAT, TOFEL and IELTS folders matching the paper's sections, so it is taken as the release (open, no license on the card); summary, size and curricula now describe only the SAT, TOEFL and IELTS part, counted from Table 1."

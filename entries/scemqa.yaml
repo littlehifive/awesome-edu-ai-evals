@@ -1,0 +1,52 @@
+id: scemqa
+name: SceMQA
+kind: benchmark
+year: 2024
+summary: 1,045 college-entrance-level multimodal math, physics, chemistry and biology questions (845 multiple-choice, 200 free-response) collected from online test-preparation materials, scored by accuracy with GPT-4 checking free responses.
+readme_section: knowledge_exam
+links:
+  paper: https://aclanthology.org/2024.acl-short.11/
+  arxiv: '2402.05138'
+  doi: 10.18653/v1/2024.acl-short.11
+  huggingface:
+  - Haozy/SceMQA-main
+  code: https://github.com/SceMQA/SceMQA
+  website: https://scemqa.github.io/
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 1,045 questions (845 multiple-choice, 200 free-response)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: From the missed-candidates list (round 3). The paper (Sec. 3.2) says only that items came from publicly available online materials for college entrance level tests and names no exam. Explanation fields in the Hugging Face multiple-choice file link to crackap.com (AP Physics practice tests) and sanfoundry.com, so items look like test-preparation material, not official exam papers; kept as curriculum and practice sources. Country not stated. License is the LICENSE file in the Hugging Face repository linked from the GitHub README. Lead country from the University of Notre Dame affiliation. ACL 2024 short paper per Crossref; the arXiv version was read.

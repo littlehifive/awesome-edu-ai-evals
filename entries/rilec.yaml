@@ -8,8 +8,12 @@ links:
   paper: https://arxiv.org/abs/2603.07366
   arxiv: '2603.07366'
   doi: 10.63317/5bas35hntskv
-license: null
-open_data: unknown
+  huggingface:
+  - Zlovoblachko/RILEC
+  - Zlovoblachko/L1_true_errors
+  code: https://github.com/harlamovads/RILEC
+license: MIT
+open_data: open
 geography:
   item_languages:
   - English
@@ -49,4 +53,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: true
   confidence: medium
-  notes: The paper's release link https://github.com/harlavovads/RILEC returned 404 on 2026-12-23. Item origin RUS is inferred from REALEC, essays by native Russian speakers in IELTS-like tasks, linked to the Higher School of Economics; the higher_education level is also inferred from that. Country order in lead_institution_countries follows the author affiliations (HSE, Lyon). Main experiments fine-tune RoBERTa classifiers; LLMs were used to generate and annotate data.
+  notes: "The paper's footnote link https://github.com/harlavovads/RILEC is a typo (404); review found the code at github.com/harlamovads/RILEC and the data on Hugging Face: Zlovoblachko/RILEC (augmented subsets, MIT, ungated) and Zlovoblachko/L1_true_errors (the real-error evaluation data, MIT), both linked from the RILEC card. Item origin RUS is inferred from REALEC, essays by native Russian speakers in IELTS-like tasks, linked to the Higher School of Economics; the higher_education level is also inferred from that. Country order in lead_institution_countries follows the author affiliations (HSE, Lyon). Main experiments fine-tune RoBERTa classifiers; LLMs were used to generate and annotate data. Review (rq-11): kept as student work with expert error labels that a feedback model can be checked against, though the paper's detectors are RoBERTa classifiers."

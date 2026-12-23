@@ -1,0 +1,37 @@
+id: c-eval
+name: C-Eval
+kind: benchmark
+year: 2023
+summary: A 13,948-question Chinese multiple-choice exam suite whose in-scope part is 3,451 questions from middle school (7 subjects), high school (8 subjects) and teacher qualification tests, mostly mock exams, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2305.08322
+  arxiv: "2305.08322"
+  huggingface: [ceval/ceval-exam]
+  code: https://github.com/hkust-nlp/ceval
+  website: https://cevalbenchmark.com
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN, HKG]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject, science, social_studies, pedagogy]
+  education_levels: [lower_secondary, upper_secondary, higher_education]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: "3,451 in-scope questions (1,409 middle school, 1,594 high school, 448 teacher qualification) out of 13,948"
+provenance:
+  records: []
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: high
+  notes: "From the missed-candidates list. Only the middle school, high school and teacher qualification subjects are counted; the college and other professional subjects (including the college-level Education Science set) are out of scope. Counts from Table 1 and the appendix subject table. Questions are mainly mock or small local exams found online, chosen over official national papers to limit contamination. The paper (2023) kept test labels private behind a submission site; the GitHub README announces (2025-07-27) release of the complete test set. NeurIPS 2023 acceptance is from the README. License from the README and Hugging Face card (dataset); code is MIT. higher_education stands for teacher certification candidates."

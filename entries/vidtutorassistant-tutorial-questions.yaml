@@ -1,0 +1,50 @@
+id: vidtutorassistant-tutorial-questions
+name: VidTutorAssistant dataset (viewer questions on programming video tutorials)
+kind: benchmark
+year: 2026
+summary: "105,553 viewer comments paired with the creator's first reply from 7,522 Python and Java programming tutorials on YouTube, with a 440-comment evaluation subset (220 questions, 220 non-questions) on which generated answers to learners' follow-up questions are rated by two programmers for correctness and completeness alongside the creators' own replies."
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2609.29129
+  arxiv: "2609.29129"
+  doi: 10.1145/3832783.3834599
+  dataset: https://doi.org/10.5281/zenodo.14290285
+  website: https://vidtutor.softengpaper.com
+license: CC-BY-4.0
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Public YouTube comments on English-language programming tutorials found with W3Schools topics as search queries; commenters' countries are not given.
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - web_forum
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 105,553 comment-reply pairs from 7,522 videos; evaluation subset of 440 labeled comments, 220 of them questions with rated creator and model answers
+provenance:
+  records:
+  - r_5c69c9eefb
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in review (pass 1 excluded it as a tool paper). The ASE 2026 Tools and Datasets Track paper lists the dataset, with its manually labeled evaluation subset of 440 comments and the 220 creator and 220 tool answers, as a contribution, so the test subset is a reusable learner-question set. Answers were rated correct, partially correct or incorrect and for completeness by two programmers with MS degrees in computer science, blind to source, with a third resolving disagreements (kappa 0.86); question detection and language identification are scored with accuracy and F1 against the labels. The replication package (Zenodo 10.5281/zenodo.14290285, license CC BY 4.0, created 2024-12-06 under 'Anonymous Author(s)' with the title 'Automating Responses to Viewer Questions about Software Development Video Tutorials') is restricted, so access needs a request and its files, including whether the ratings are released, were not checked; rated_responses is false for that reason. The public platform shows only 40 videos with stored comments and generated replies. Authors are Ahmad Tayeb, Sonia Haiduc and Mohammad D. Alahmadi; the sources read give no affiliations, so lead countries are UNKNOWN and builder type academic follows the research-paper setting. Viewers are described as software developers and computer science students; no education level is given."

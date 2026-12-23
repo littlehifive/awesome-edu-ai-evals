@@ -1,0 +1,35 @@
+id: llm-tutor-training-lesson-rubric
+name: Rubric for LLM-generated tutor-training lessons
+kind: eval_framework
+year: 2025
+summary: "A 17-point rubric of binary codes (learning-objective specificity and clarity, scenario problem structure, alignment, feedback quality, plain language, use of examples, pedagogical grounding, authentic references) for rating LLM-generated scenario-based lessons that train novice tutors of middle-school math, applied by two experienced tutors to 15 GPT-4o lessons."
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2506.17356
+  arxiv: "2506.17356"
+  dataset: https://osf.io/wafnm/files/osfstorage?view_only=e6dfcb2c31854245b4882621f7469be5
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [HKG, USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [pedagogy, math]
+  education_levels: [lower_secondary]
+  intended_users: [teacher]
+  eval_methods: [educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 17 binary codes over four lesson sections (title page 2, each of two scenarios 4, instruction 5, conclusion 2)
+provenance:
+  records: [r_21ab71cf79]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Restored in review from a study_no_release exclusion. The rubric (Table A1 of the Digital Appendix on OSF, read in review) gives each code a one-sentence definition and a 1-point value, 17 points in all. The paper says it was summarized from Vai and Sosulski, Essentials of Online Course Design (2011), a general standards-based course-design guide; the codes here are specific to scenario-based tutor-training lessons (exactly two open-ended and two multiple-choice problems per scenario, feedback per problem, authenticity of references) and are applied to LLM output, so it is treated as the paper's own adaptation (the source has no catalog entry). Two coders with middle-school math tutoring experience rated three lessons per prompting strategy (five segmentation strategies), Cohen's kappa 0.72, disagreements settled with a third reviewer; only consensus counts per code are reported (Tables 1-2), so rated_responses is false. Two lesson designers also answered open-ended questions (Table A2). The OSF project (view-only link from the arXiv HTML) also holds the human- and LLM-created lessons, the prompts and Python code; it has no license. Where the tutors and coders were based is not stated, so item_origin_countries is UNKNOWN. Lead countries - first author lists the University of Hong Kong first (also CMU and Monash); last author Carnegie Mellon University. Published at EC-TEL 2025 (arXiv comment)."

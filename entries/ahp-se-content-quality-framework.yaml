@@ -2,15 +2,16 @@ id: ahp-se-content-quality-framework
 name: AHP-Fuzzy AHP Framework for LLM Educational Content in Software Engineering
 kind: eval_framework
 year: 2026
-summary: Weighted criteria adapted from open educational resource rubrics for judging LLM-generated software engineering learning content, demonstrated on five LLMs over three topics with an eight-expert panel.
+summary: A six-group, 25-level rubric (accuracy, depth, examples, pedagogical clarity, visual structure, language style) adapted from the Open Textbook and Achieve OER rubrics for judging LLM-generated software engineering learning content, with AHP and fuzzy AHP weights from an eight-expert panel, applied to five LLMs on three topics.
 readme_section: frameworks
 links: {paper: 'https://doi.org/10.3390/math14101637', doi: 10.3390/math14101637}
 license: null
 open_data: described_only
 geography:
-  item_languages: [UNKNOWN]
-  item_origin_countries: [UNKNOWN]
-  localization: unknown
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: Framework; illustrated with three researcher-written English prompts on software engineering topics.
+  localization: native
   lead_institution_countries: [SRB]
 origin:
   builder_types: [academic]
@@ -23,9 +24,10 @@ facets:
   eval_methods: [educator_rating]
   rated_responses: false
   modality: [text]
+  size: 6 criteria groups with 25 graded levels; applied to 5 LLMs x 3 topics
 provenance:
   records: [r_069e8d1a1d]
   extracted: '2026-12-23'
-  read_full_text: false
-  confidence: low
-  notes: 'Abstract only: MDPI returned HTTP 403 to automated access, so the full criteria list, scales and item language are unchecked. The abstract names accuracy and professional correctness as the most important criterion and visual presentation and language style as the least. Author countries from OpenAlex.'
+  read_full_text: true
+  confidence: medium
+  notes: 'Review pass read the MDPI article page (CC BY; some tables and the last third did not render). Groups A (accuracy and professional correctness, 5 levels), D (depth and coverage, 4), E (examples and practical application, 5), P (pedagogical clarity and didactic quality, 5), V (visual and structural presentation, 3), L (language style and academic tone, 3), each level defined in a sentence; AHP gives A a weight of 0.405. Adapted from the Open Textbook rubric and the Achieve OER rubric and refined with experts, so it is its own entry (neither rubric has a catalog entry). Models: GPT-4o, Claude 3.5 Sonnet, Gemini 2.5 Flash, DeepSeek-R1, Llama 3.3 70B. Prompts are shown in English. Data availability: contributions are in the article; no dataset released. Eight experts from academia, industry and the public sector; their countries were not visible. Author countries from OpenAlex (Serbia).'

@@ -2,33 +2,36 @@ id: edu-eval-classroom-multimodal
 name: Edu-Eval (multimodal classroom scenarios)
 kind: benchmark
 year: 2026
-summary: 75,900 annotated samples from over 3,000 real classroom scenarios, in nine tasks under a teacher-student-resource framework, for testing multimodal models as classroom assistants.
+summary: A nine-task multimodal classroom benchmark (75,900 samples from over 3,000 real scenarios) whose in-scope part tests models as teaching assistants on 2,000 lesson-plan generation tasks under Chinese curriculum standards, 2,000 photographed student essays to score and give feedback on, and 5,400 question-generation tasks set by knowledge point, difficulty and Bloom level.
 readme_section: teaching_materials
 links:
   paper: https://doi.org/10.1145/3770855.3817503
   doi: 10.1145/3770855.3817503
-license: null
-open_data: unknown
+  code: https://github.com/271213/Edu-Eval
+license: CC-BY-NC-ND-4.0
+open_data: open
 geography:
-  item_languages: [UNKNOWN]
-  item_origin_countries: [UNKNOWN]
-  localization: unknown
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [CHN]
+  item_origin_note: Lesson-plan prompts follow the Chinese National Curriculum Standards (PEP edition) for primary school and the essays are Chinese student essays; the problem-solving task rewrites GSM8K-style English word problems.
+  localization: native
   lead_institution_countries: [CHN]
+  curricula: [Chinese National Curriculum Standards]
 origin:
   builder_types: [academic]
-  item_provenance: [unknown]
+  item_provenance: [student_work, curriculum_textbook, adapted_dataset]
   venue: peer_reviewed
 facets:
-  subjects: [unspecified]
-  education_levels: [unspecified]
+  subjects: [multi_subject, writing]
+  education_levels: [primary]
   intended_users: [teacher]
   eval_methods: [automatic_metric]
   rated_responses: false
   modality: [text, image]
-  size: 75,900 samples from over 3,000 scenarios
+  size: "75,900 samples in nine tasks; in scope: 2,000 lesson-plan generation, 2,000 essay images, 5,400 question generation (plus 30,000 rewritten GSM8K-style math problems)"
 provenance:
   records: [r_dd14647f38]
   extracted: 2026-12-23
   read_full_text: false
   confidence: low
-  notes: Abstract only (KDD 2026). Scoring method, languages, levels and release are not stated there; eval_methods is a placeholder guess and needs the full text. Modality is inferred from 'multimodal'. readme_section is a guess.
+  notes: "Review: the ACM paper (KDD 2026, open access per OpenAlex) returned 403 to automated access; facts come from the abstract and the official GitHub repository (README, task prompts, sample data). The README links the full dataset on Baidu Netdisk (no approval step stated) and carries a CC BY-NC-ND 4.0 badge. Five of the nine tasks are out of scope (teacher behaviour recognition from video, teacher emotion from audio, student gaze and action recognition from images, and student ability modelling, which is knowledge tracing), and problem solving rewrites GSM8K-style word problems; the entry describes the lesson-plan, essay-scoring and question-generation tasks. Education level primary comes from the lesson-plan prompt; the essays' level is not stated. eval_methods is a placeholder: the scoring method was not seen."

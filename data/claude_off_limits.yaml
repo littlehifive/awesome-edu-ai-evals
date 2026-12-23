@@ -1,6 +1,8 @@
 # Sources whose license or terms bar access or use by Anthropic, Claude or AI systems.
 # Claude agents (extraction, review, pass-2 terms) must not open these. Catalog entries for them are
-# built only from sources without that restriction (usually the paper).
+# built only from sources without that restriction (usually the paper). scripts/sources.py refuses to
+# fetch, read from cache, or pass on any URL listed here (a site root covers its subdomains), so the
+# card step never sends these sources to a model.
 - entry: emnlp-educator-role-profiling
   match: The GitHub repository and Hugging Face dataset of "EMNLP" (Educator-role Moral and Normative LLMs Profiling, arXiv 2508.15250), and its project site.
   urls:
@@ -10,6 +12,7 @@
   match: The GitHub repository of EduGuardBench (arXiv 2511.06890), YL1N/EduGuardBench.
   urls:
   - https://github.com/YL1N/EduGuardBench
+  - https://github.com/YLIN/EduGuardBench
   note: Repository LICENSE is MIT plus a clause reserving all rights against Anthropic and Claude, including access and indexing. Use the paper (AAAI, arXiv) only.
 - entry: sensus-bench
   match: The website of Lorm Labs (lorm.ai), including the SENSUS Bench technical report.

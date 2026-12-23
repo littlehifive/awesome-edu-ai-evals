@@ -2,11 +2,11 @@ id: multils-japanese
 name: MultiLS-Japanese
 kind: benchmark
 year: 2024
-summary: 600 Japanese target words in sentence context, rated for complexity by non-native readers and given simpler substitutes, for scoring lexical complexity prediction and lexical simplification.
+summary: 600 Japanese target words in sentences sampled from Japanese Wikipedia, government sites, fiction and news, each rated for complexity by ten non-native readers (JLPT N1/N2) and given simpler substitutes by ten Japanese-as-a-foreign-language teachers, for scoring lexical complexity prediction and lexical simplification for language learners; the Japanese part of the MLSP 2024 shared task.
 readme_section: teaching_materials
 links:
-  paper: https://aclanthology.org/2024.tsar-1.8/
-  doi: 10.34413/dr.02177
+  paper: https://doi.org/10.5715/jnlp.32.1129
+  doi: 10.5715/jnlp.32.1129
   huggingface: [naist-nlp/multils-japanese]
   code: https://github.com/naist-nlp/multils-japanese
   report: https://naist.repo.nii.ac.jp/records/2001212
@@ -14,8 +14,9 @@ license: CC-BY-SA-4.0
 open_data: gated
 geography:
   item_languages: [Japanese]
-  item_origin_countries: [UNKNOWN]
-  item_origin_note: The sources read do not say where the context sentences were written.
+  item_origin_countries: [JPN]
+  item_origin_note: Sentences come from Japanese Wikipedia (half), Government of Japan, ministry and municipal sites, Aozora Bunko fiction, Wikinews and Japan Heritage, chosen as texts non-native speakers may read.
+  rater_countries: [JPN]
   localization: native
   lead_institution_countries: [JPN]
 origin:
@@ -33,6 +34,6 @@ facets:
 provenance:
   records: [r_906858edaf]
   extracted: '2026-12-23'
-  read_full_text: false
-  confidence: medium
-  notes: Read the NAIST repository record (doctoral dissertation abstract; DOI is the dissertation's), the TSAR 2024 paper's opening sections, the GitHub README and the Hugging Face card metadata; the dissertation full text and the journal paper (10.5715/jnlp.32.1129) were not read. Access is auto-gated on Hugging Face. It is the Japanese part of the MLSP 2024 shared task. The provenance of the context sentences was not checked, so researcher_written is a guess; automatic metrics follow the shared-task setup. The annotators were non-native readers, not educators.
+  read_full_text: true
+  confidence: high
+  notes: "Reviewed from the dataset paper (Journal of Natural Language Processing 32(4), 2025, open on J-STAGE), the TSAR 2024 analysis paper (aclanthology.org/2024.tsar-1.8), the GitHub README and the Hugging Face API (auto-gated, CC BY-SA 4.0). The report link is the NAIST dissertation record the screening record came from. Sentences were sampled by the authors from CC-licensed or public-domain sources and target words chosen by them (researcher_written). Complexity raters were non-native speakers (not Chinese or Korean L1) holding JLPT N1/N2, all living in Japan; substitutions came from native speakers with at least a year of experience teaching Japanese as a foreign language, told to simplify for language learners, whose location is not stated. The paper names no school level for the target readers, so education_levels is unspecified. Scoring follows the MLSP shared-task metrics."

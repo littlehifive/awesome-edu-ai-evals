@@ -1,0 +1,50 @@
+id: enem-challenge
+name: ENEM Challenge
+kind: benchmark
+year: 2017
+summary: 1,754 multiple-choice questions from Brazil's 2009 to 2017 ENEM exams in Portuguese, tagged by the skills needed (including image comprehension and math reasoning), scored by answer accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://www.ime.usp.br/~ddm/project/enem/ENEM-GuidingTest.pdf
+  doi: 10.1109/BRACIS.2017.44
+  website: https://www.ime.usp.br/~ddm/project/enem/
+  dataset: https://www.ime.usp.br/~ddm/project/enem/ENEMdataset.zip
+  huggingface:
+  - eduagarcia/enem_challenge
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Portuguese
+  item_origin_countries:
+  - BRA
+  localization: native
+  lead_institution_countries:
+  - BRA
+  curricula:
+  - ENEM
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 1,754 questions
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "From the missed-candidates list (round 3). Review read the authors' copy of the BRACIS 2017 paper (Silveira and Mauá, University of São Paulo) linked from the project page. The paper describes the first stage: 510 Humanities and Languages questions from 2010 to 2015, manually converted to XML (header, statement, five alternatives), foreign-language questions dropped, images discarded but used for tags (image, text comprehension, encyclopedic knowledge, image comprehension), with information-retrieval and Word2Vec baselines. The current zip holds 1,754 questions from all four areas, 2009 to 2017 (counted from the XML files), with added tags for math reasoning, domain-specific knowledge and chemical equations; this matches Nunes et al. 2023 (arXiv 2303.17003), which evaluated GPT-3.5 and GPT-4 on the set. No license on the project page, in the paper or in the zip (the site's CC BY-NC-ND footer covers the web page). eduagarcia/enem_challenge (no card text) is a re-upload of 1,432 rows covering 2009-2017, 2022 and 2023. The same exams are in enem-vl (gated, 2026); this earlier set is kept for its open download and skill tags."

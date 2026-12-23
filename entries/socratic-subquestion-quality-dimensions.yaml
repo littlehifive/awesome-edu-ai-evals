@@ -1,0 +1,37 @@
+id: socratic-subquestion-quality-dimensions
+name: Socratic sub-question quality dimensions (Shridhar et al., EMNLP 2022)
+kind: eval_framework
+year: 2022
+summary: "Seven dimensions (repetition, factuality, logical relevance, right sequence, granularity, completeness, fluency), each defined in one line and rated on a 1-5 Likert scale, for judging language-model-generated Socratic sub-questions that guide students through math word problems; applied by four annotators to sub-questions for 100 GSM8K test problems."
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2022.emnlp-main.277/
+  arxiv: "2211.12835"
+  doi: 10.18653/v1/2022.emnlp-main.277
+  code: https://github.com/eth-nlped/scaffolding-generation
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The dimensions were applied to sub-questions generated for 100 randomly chosen GSM8K test problems; GSM8K is not drawn from a named country's curriculum.
+  localization: unknown
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 7 dimensions on a 1-5 scale; applied to sub-questions for 100 GSM8K test problems
+provenance:
+  records: [r_fb920784a6]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Restored in review (excluded in pass 1 as model_or_method). The paper is a method paper (RL-guided sub-question generation) but its human evaluation section prints all seven dimensions with one-line definitions and a 1 (poor) to 5 (very good) scale and applies them to model output, which meets the rubric floor. Four annotators, not described as educators, split the questions with a 40% overlap for agreement. The ratings are not released; the code repository holds the GSM8K Socratic data, training code and user-study pages. The paper also reports automatic metrics (SacreBLEU, BERTScore, question count, QA-solver accuracy), which are not part of this rubric. Education level is not stated beyond GSM8K's grade-school math problems. Authors at ETH Zurich (first and last)."

@@ -2,21 +2,22 @@ id: luganda-pedagogical-knowledge
 name: Luganda Linguistic Pedagogical Knowledge (LLPK) Benchmark
 kind: benchmark
 year: 2026
-summary: Multiple-choice questions in Luganda and English on how to teach foundational literacy in Uganda, generated with Gemini 2.5 Flash and validated by an education expert and native speakers, scored against answer keys.
+summary: 100 multiple-choice questions, in English and in a Luganda translation, on how to teach early-grade Luganda literacy in Ugandan classrooms, generated with Gemini 2.5 Flash, validated by an education expert and native speakers, and scored against answer keys.
 readme_section: multilingual_regional
 links:
   website: https://huggingface.co/datasets/AI-for-Education/Luganda-Linguistic-Pedagogical-Knowledge-Benchmark
   huggingface: [AI-for-Education/Luganda-Linguistic-Pedagogical-Knowledge-Benchmark]
+  code: https://github.com/AI-for-Education/luganda-linguistic-benchmarks
 license: null
-open_data: gated
+open_data: open
 geography:
   item_languages: [Luganda, English]
   item_origin_countries: [UGA]
   localization: native
-  lead_institution_countries: [UNKNOWN]
+  lead_institution_countries: [GBR]
   curricula: [Uganda P1 Luganda Teacher's Guide]
 origin:
-  builder_types: [implementer]
+  builder_types: [research_or_funder]
   item_provenance: [llm_generated, curriculum_textbook]
   venue: grey_literature
 facets:
@@ -26,10 +27,10 @@ facets:
   eval_methods: [mcq_exact_match]
   rated_responses: false
   modality: [text]
-  size: under 1,000 questions (card size tag); exact count not visible
+  size: 100 questions per language
 provenance:
   records: [r_f136b4dcae]
   extracted: '2026-12-23'
-  read_full_text: false
+  read_full_text: true
   confidence: medium
-  notes: Only the card description shown in the Hugging Face API metadata was read; the dataset is gated with automatic approval, so files and full card were not opened. No license tag. Grounded in the Ministry of Education P1 Luganda Teacher's Guide, the GEEAP report and Pilkington's 1915 handbook. Scoring is inferred from the multiple-choice format. Releasing organization's country not stated.
+  notes: "Review (rv-09): read the public Hugging Face card, the GitHub README and the item file evals/llpk_eval.csv (100 items with answer letter, source references and rationale). The Hugging Face copy is gated (automatic approval), but the GitHub repository ships the items openly (no license file), so open_data is open. Grounded in the Ministry of Education P1 Luganda Teacher's Guide, the GEEAP report and Pilkington's 1915 handbook. Answers are extracted by regex and scored as accuracy. Built by AI for Education with Crane AI Labs for a small model that assists teachers in Uganda; lead country is the organization's headquarters (Fab Inc, GBR), as in linguistic-knowledge-benchmark, not stated in these sources."

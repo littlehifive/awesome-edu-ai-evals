@@ -1,13 +1,14 @@
 id: xgec
 name: Explainable GEC (XGEC)
 kind: benchmark
-year: 2024
+year: 2023
 summary: English learner sentences from NUCLE, CoNLL-2013 and CoNLL-2014 with their corrections and a
   native speaker's written explanation of each edit; models explain the corrections, scored by BERTScore
   against the references and by human validity and coverage ratings.
 readme_section: assessment_feedback
 links:
-  paper: https://doi.org/10.63317/2ngirj447qyt
+  paper: https://arxiv.org/abs/2309.11439
+  arxiv: '2309.11439'
   doi: 10.63317/2ngirj447qyt
   code: https://github.com/kanekomasahiro/gec-explanation
 license: null
@@ -19,7 +20,8 @@ geography:
   - UNKNOWN
   localization: native
   lead_institution_countries:
-  - UNKNOWN
+  - ARE
+  - JPN
   item_origin_note: Sentences come from earlier learner-English corpora; the paper does not say where
     the writers were.
 origin:
@@ -50,10 +52,13 @@ provenance:
   - r_1bee173950
   extracted: '2026-12-23'
   read_full_text: true
-  confidence: medium
-  notes: The paper says 362 sampled texts from NUCLE and CoNLL-2013 and 444 from CoNLL-2014 with two annotators,
-    888 in total. The repository JSON files hold 180 (NUCLE), 96 (CoNLL-2013) and 581 entries in each
-    of the two CoNLL-2014 files, which does not match. Annotators were two native English speakers. The
-    human ratings of 200 generated explanations are not described as released. The repository states no
-    license; the source corpora have their own terms. The PDF read lists the authors as anonymous, so
-    lead_institution_countries is UNKNOWN.
+  confidence: high
+  notes: "First posted on arXiv in September 2023 (2309.11439); published at LREC-COLING 2024. Authors
+    Masahiro Kaneko (MBZUAI; Tokyo Institute of Technology) and Naoaki Okazaki (Tokyo Institute of
+    Technology), from the arXiv full text. The paper says 362 sampled texts from NUCLE and CoNLL-2013
+    and 444 from CoNLL-2014 with two annotators, 888 in total. The repository data folder holds
+    nucle.json, conll2013.json and two CoNLL-2014 files (plus gold files); an earlier count of 180
+    (NUCLE), 96 (CoNLL-2013) and 581 entries in each CoNLL-2014 file does not match the paper's
+    figures. Annotators were two native English speakers. The human ratings of 200 generated
+    explanations are not described as released. The repository states no license; the source corpora
+    have their own terms."

@@ -17,7 +17,7 @@ geography:
   lead_institution_countries: [USA]
   curricula: [Common Core]
 origin:
-  builder_types: [industry_lab]
+  builder_types: [industry_lab, academic]
   item_provenance: [llm_generated]
   venue: grey_literature
 facets:
@@ -33,4 +33,4 @@ provenance:
   extracted: 2026-12-23
   read_full_text: false
   confidence: medium
-  notes: From the GitHub README, evaluation README and HF card. The technical report is on lorm.ai, whose site terms bar automated access, so it was not used (listed in data/claude_off_limits.yaml). The card says learners, questions and replies are synthetic but not how they were produced; llm_generated is inferred. lead_institution_countries USA rests on the card's citation of an author at Georgetown University; Lorm Labs' own location was not taken from a permitted source.
+  notes: "From the GitHub README, evaluation README and HF card. The technical report is on lorm.ai, whose site terms bar automated access, so it was not used (listed in data/claude_off_limits.yaml). The card says learners, questions and replies are synthetic but not how they were produced; llm_generated is inferred. lead_institution_countries USA rests on the card's citation of an author at Georgetown University; Lorm Labs' own location was not taken from a permitted source. Review (2026-12-23) re-read the GitHub README and evaluation README only: the technical report's citation lists its author's institution as Georgetown University, so academic was added to builder_types; each case carries a Common Core standard code, a checklist, critical errors and a reference reply; recorded replies carry LLM grader marks only."

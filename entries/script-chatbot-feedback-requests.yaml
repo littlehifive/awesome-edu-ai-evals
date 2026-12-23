@@ -1,0 +1,36 @@
+id: script-chatbot-feedback-requests
+name: SCRIPT chatbot feedback requests and responses
+kind: benchmark
+year: 2025
+summary: 1,409 German prompt-response pairs from 136 first-year programming students using SCRIPT, a GPT-4o-mini tutoring chatbot, with each student request and chatbot response coded for feedback type (Keuning et al. typology plus inductive categories), each response coded for problem-solving steps, solution giveaway, code correction and correctness, and students' thumbs ratings.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2507.17258
+  arxiv: "2507.17258"
+  dataset: https://osf.io/tg5r3/
+license: null
+open_data: open
+geography:
+  item_languages: [German]
+  item_origin_countries: [DEU]
+  item_origin_note: Chat sessions from an introductory programming course at Goethe University Frankfurt, winter term 2024/25.
+  localization: native
+  lead_institution_countries: [DEU]
+origin:
+  builder_types: [academic]
+  item_provenance: [real_user_queries]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [annotator_rating, real_user_data]
+  rated_responses: true
+  modality: [text]
+  size: 1,409 prompt-response pairs from 136 students on 3 programming tasks
+provenance:
+  records: [r_65c4f04611]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in review: pass 1 excluded it as a user study, but the data publication (OSF, doi 10.17605/OSF.IO/TG5R3) is public and holds the full chat protocols with student ratings, per-query prompt and response coding, definitions and anchor examples for the added categories, the three tasks and both system prompts, so the coded chatbot responses can be reused to check feedback-type or giveaway judges. The paper's own analysis is a usage study (request sequences, request-response match, constraint adherence). The feedback typology is borrowed from Keuning et al. (2018); all data were coded twice by the first author, so annotator_rating. The OSF project states no license. File contents checked from the downloaded CSV headers and readme."

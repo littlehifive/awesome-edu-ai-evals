@@ -10,7 +10,11 @@ Pass-1 agents worked fast and in parallel, so some entries rest on abstracts, so
 - Read `data/claude_off_limits.yaml` and never open a source it lists; bundles in
   `search/work/bundles/` were built before it, so skip any section that names one of its URLs.
 - If a site blocks automated access, don't work around it (no spoofed user agents or unofficial
-  endpoints); say what you couldn't check in `provenance.notes`.
+  endpoints); say what you couldn't check in `provenance.notes`. Never set a browser-like User-Agent
+  header (no `curl -A "Mozilla..."`, no browser headers in Python); use the tool's default or a plain
+  name such as `awesome-edu-ai-evals`. A 403, login wall or bot check is a block: don't retry the page
+  with another tool or client (WebFetch included); use another open copy (arXiv, the author's page,
+  paperclip) or the abstract.
 - Never run `$PC search`; `$PC cat` of a known paper is fine.
 - Put helper scripts and temporary files only in `search/work/tmp/<your list name>/`.
 

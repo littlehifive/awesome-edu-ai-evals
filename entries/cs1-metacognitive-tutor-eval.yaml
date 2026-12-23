@@ -1,9 +1,9 @@
 id: cs1-metacognitive-tutor-eval
-name: Synthetic-learner evaluation of metacognitive CS1 tutor prompts
-kind: benchmark
+name: Synthetic-learner evaluation framework for metacognitive CS1 tutor prompts
+kind: eval_framework
 year: 2026
-summary: Protocol that runs LLM tutors against three constrained synthetic learner profiles on five introductory programming tasks and scores each tutor turn on answer disclosure, self-explanation elicitation, route accuracy, metacognitive quality and safe scaffolding, with a six-dimensional taxonomy of tutoring behavior.
-readme_section: tutoring
+summary: "A framework for judging LLM tutors in introductory programming, with a six-dimensional taxonomy of tutoring behavior and a protocol that runs tutors against three synthetic learner profiles on five CS1 tasks, scoring each tutor turn on answer disclosure, self-explanation elicitation, route accuracy, metacognitive quality and safe scaffolding."
+readme_section: frameworks
 links: {paper: 'https://doi.org/10.1109/clei71791.2026.11808820', doi: 10.1109/clei71791.2026.11808820}
 license: null
 open_data: unknown
@@ -23,10 +23,10 @@ facets:
   eval_methods: [simulated_learner, automatic_metric]
   rated_responses: false
   modality: [text]
-  size: 5 CS1 tasks, 3 learner profiles; 1,800 scored tutor turns in the reported run
+  size: 6 taxonomy dimensions and 5 turn-level scores; 5 CS1 tasks and 3 learner profiles (1,800 scored tutor turns in the reported run)
 provenance:
   records: [r_42ab09373a]
   extracted: '2026-12-23'
   read_full_text: false
   confidence: low
-  notes: 'Built from the abstract only (OpenAlex); no open full text or release found. automatic_metric is inferred: the abstract does not say who or what scores the turns. higher_education is inferred from CS1. Lead country from OpenAlex affiliations.'
+  notes: 'Built from the abstract only (OpenAlex); no open full text or release found. automatic_metric is inferred: the abstract does not say who or what scores the turns. higher_education is inferred from CS1. Lead country from OpenAlex affiliations. Review (rv-03): OpenAlex lists the IEEE CLEI paper as closed access with no repository copy, and GitHub and arXiv searches found no release. Changed to eval_framework: the abstract presents the evaluation framework and taxonomy as the contribution, and five tasks with no release do not make a reusable test set.'

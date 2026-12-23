@@ -2,26 +2,32 @@ id: mecgec
 name: MECGEC
 kind: benchmark
 year: 2026
-summary: 3,097 sentences with errors typical of compositions by learners of Chinese as a second language, each with several LLM-generated, expert-checked corrections and explanations, used to evaluate LLM grammatical error correction.
+summary: 3,097 sentences from HSK exam compositions by learners of Chinese as a second language, each with one or more corrections and an explanation (GPT-generated, checked by Chinese teachers), on which LLMs correct and explain errors, scored by F0.5 and BERTScore.
 readme_section: assessment_feedback
 links:
   paper: https://www.nature.com/articles/s41597-026-08469-5
   doi: 10.1038/s41597-026-08469-5
-license: null
-open_data: unknown
+  dataset: https://doi.org/10.5281/zenodo.22699929
+  code: https://github.com/HZY-blcu/MECGEC
+license: CC-BY-4.0
+open_data: open
 geography:
   item_languages:
   - Mandarin Chinese
   item_origin_countries:
   - UNKNOWN
+  item_origin_note: Sentences come from the HSK Dynamic Composition Corpus (11,337 HSK exam compositions by CSL learners, 1992-2005); the paper does not say where the learners sat the exam.
   localization: native
   lead_institution_countries:
   - CHN
+  curricula:
+  - HSK
 origin:
   builder_types:
   - academic
   item_provenance:
   - student_work
+  - adapted_dataset
   - llm_generated
   venue: peer_reviewed
 facets:
@@ -37,11 +43,11 @@ facets:
   rated_responses: false
   modality:
   - text
-  size: 3,097 instances in 4 error categories and 14 subcategories
+  size: 3,097 sentences (2,998 in data.jsonl plus a 99-sentence hand-annotated test set), 4,072 references, 4 error categories and 14 subcategories
 provenance:
   records:
   - r_1a54107def
   extracted: 2026-12-23
-  read_full_text: false
-  confidence: low
-  notes: Only the abstract and author affiliations were read. No data link or data license was found on the article page (the CC BY-NC-ND 4.0 notice covers the article). The scoring metric is not named in the abstract; automatic_metric is inferred. The abstract does not say whether the erroneous sentences are taken directly from learner compositions.
+  read_full_text: true
+  confidence: high
+  notes: "Review (rv-09): read the full Scientific Data article (accelerated preview PDF). Data are on Zenodo (record 22699929, CC BY 4.0); code on GitHub under Apache-2.0. Learner sentences were restored from the HSK corpus annotations (complex errors corrected by experienced Chinese teachers); extra references and explanations were generated with GPT-5.1 and checked, with three teachers judging explanations (moderate agreement). The paper evaluates 11 LLMs on the 99-item test set with sentence- and corpus-level Acc, P, R and F0.5 and BERTScore for explanations. Learners' level and country are not stated."

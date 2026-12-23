@@ -18,14 +18,43 @@ import time
 from pathlib import Path
 
 import requests
+import yaml
 
-from common import RAW
+from common import RAW, ROOT
 
 CACHE = RAW / "sources"
 PC = ["uv", "run", "-q", "--no-project", "--python", "3.12", "--with", "requests,pyyaml,click,rookiepy",
       "python", str(Path.home() / ".local/bin/paperclip")]
 UA = {"User-Agent": "awesome-edu-ai-evals/0.1 (catalog build)"}
 ACADEMIC_HOSTS = re.compile(r"^https?://(dx\.)?(doi\.org|arxiv\.org|huggingface\.co|github\.com|openalex\.org)/", re.I)
+
+
+def _norm(url: str) -> str:
+    return re.sub(r"^(https?://)?(www\.)?", "", (url or "").strip().lower()).rstrip("/")
+
+
+def _off_limits() -> list[str]:
+    path = ROOT / "data" / "claude_off_limits.yaml"
+    rows = yaml.safe_load(path.read_text()) if path.exists() else []
+    return [_norm(u) for r in rows or [] for u in r.get("urls") or []]
+
+
+OFF_LIMITS = _off_limits()
+
+
+def off_limits(url: str) -> bool:
+    """True for a source listed in data/claude_off_limits.yaml: its license or terms bar access or use by
+    AI systems, so it is never fetched, read from the cache, or sent to a model. A listed site root
+    (no path) covers the whole site and its subdomains; a listed path covers everything under it."""
+    u = _norm(url)
+    for o in OFF_LIMITS:
+        if "/" not in o:
+            host = u.split("/", 1)[0]
+            if host == o or host.endswith("." + o):
+                return True
+        elif u == o or u.startswith(o + "/"):
+            return True
+    return False
 
 
 def cached(kind: str, key: str, fetch, force: bool = False) -> str:
@@ -84,6 +113,8 @@ def arxiv_html(arxiv_id: str, force: bool = False) -> str:
 
 # ---------- Datasets and repositories ----------
 def hf_card(ds: str, force: bool = False) -> str:
+    if off_limits(f"https://huggingface.co/datasets/{ds}"):
+        return ""
     """The dataset card, front matter included (it holds the license and size)."""
     def fetch():
         r = requests.get(f"https://huggingface.co/datasets/{ds}/raw/main/README.md", timeout=60, headers=UA)
@@ -92,6 +123,8 @@ def hf_card(ds: str, force: bool = False) -> str:
 
 
 def hf_files(ds: str, force: bool = False) -> str:
+    if off_limits(f"https://huggingface.co/datasets/{ds}"):
+        return ""
     """The top of the dataset's file listing, one 'path  size' line per file."""
     def fetch():
         r = requests.get(f"https://huggingface.co/api/datasets/{ds}/tree/main?recursive=true", timeout=60, headers=UA)
@@ -103,6 +136,8 @@ def hf_files(ds: str, force: bool = False) -> str:
 
 
 def gh_readme(repo: str, force: bool = False) -> str:
+    if off_limits(f"https://github.com/{repo}"):
+        return ""
     def fetch():
         res = subprocess.run(["gh", "api", f"repos/{repo}/readme", "-H", "Accept: application/vnd.github.raw"],
                              capture_output=True, text=True, timeout=60)
@@ -112,6 +147,8 @@ def gh_readme(repo: str, force: bool = False) -> str:
 
 def gh_meta(repo: str, force: bool = False) -> str:
     """Description, license, stars and dates of a repository, as one line."""
+    if off_limits(f"https://github.com/{repo}"):
+        return ""
     def fetch():
         res = subprocess.run(["gh", "api", f"repos/{repo}"], capture_output=True, text=True, timeout=60)
         if res.returncode != 0:
@@ -131,6 +168,8 @@ def repo_of(url_or_repo: str) -> str:
 # ---------- Web pages ----------
 def page(url: str, force: bool = False) -> str:
     """Readable text of a web page or PDF."""
+    if off_limits(url):
+        return ""
     def fetch():
         r = requests.get(url, timeout=60, headers=UA, allow_redirects=True)
         if not r.ok:

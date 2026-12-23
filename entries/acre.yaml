@@ -1,0 +1,57 @@
+id: acre
+name: ACRE (Ancient Chinese Reading-comprehension End-question)
+kind: benchmark
+year: 2023
+summary: Multiple-choice reading-comprehension questions on ancient Chinese passages, gathered from public websites
+  and the end-questions of Native Chinese Reader (Chinese high-school exam materials), scored by answer key.
+readme_section: multilingual_regional
+adapted_from:
+- native-chinese-reader
+links:
+  paper: https://doi.org/10.1007/978-981-99-7022-3_14
+  doi: 10.1007/978-981-99-7022-3_14
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - Literary Chinese
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  item_origin_note: Part of the items are Native Chinese Reader end-questions from China's high-school Chinese exam materials; the origin of the web-collected questions is not stated.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - unspecified
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: not stated in the abstract; CRISIS takes 3,655 questions from it
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: low
+  notes: From the missed-candidates list (r2-b003). Only the abstract (Rao, Huang and Jiang, PRICAI 2023)
+    was read; no release link was found. The CRISIS paper (crisis-literary-chinese) says ACRE collects
+    from public websites and merges the end-questions of Native Chinese Reader, and that some of its questions
+    test common knowledge of Literary Chinese. Answer-key scoring and the question-language mix are inferred
+    from CRISIS. Paper title is "Ancient Chinese Machine Reading Comprehension Exception Question Dataset with
+    a Non-trivial Model"; per a search snippet of the chapter, a footnote promises ACRE and the EVERGREEN code on
+    GitHub after publication, but no repository was found (GitHub search, review pass). Lead country from OpenAlex
+    affiliations (Guangdong University of Technology, Jinan University). Paywalled (Springer bot check). No generative
+    model was tested as far as the abstract shows.

@@ -4,6 +4,7 @@ kind: eval_framework
 year: 2024
 summary: Five criteria (clarity, relevance, difficulty, slide relation, question-answer alignment), rated 1 to 5 with rater confidence, for questions that LLMs generate from university lecture slides, applied by computer science students.
 readme_section: frameworks
+adapted_from: [elkins-educational-question-generation]
 links: {paper: 'https://arxiv.org/abs/2407.20578', arxiv: '2407.20578', doi: 10.1007/978-3-031-72312-4_18, code: 'https://github.com/limu-research/2024-ectel-qg'}
 license: null
 open_data: described_only
@@ -30,4 +31,4 @@ provenance:
   extracted: '2026-12-23'
   read_full_text: true
   confidence: high
-  notes: ECTEL 2024. The definitions are printed in Section 2.3 and build on earlier metrics; the paper's main contribution is a model comparison. The repository (MIT) holds the generation pipeline; no rated question set was seen. 246 questions from 21 Kyushu University Pattern Recognition slides were rated by 46 students.
+  notes: "ECTEL 2024. The one-sentence definitions are printed in Section 2.3 and are based on the metrics of Elkins et al. 2023 (arXiv 2304.06638, catalog entry elkins-educational-question-generation); only relevance carries over, while clarity, difficulty, slide relation and question-answer alignment are new or redefined for slide-based generation, so it is kept as its own framework with adapted_from. The paper's main contribution is a model comparison. The repository (MIT) holds the generation notebook, requirements and figures only (file tree checked at review); no rated question set is released. 246 questions from 21 Kyushu University Pattern Recognition slides were rated by 46 students."

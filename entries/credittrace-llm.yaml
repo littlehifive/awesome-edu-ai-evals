@@ -1,12 +1,13 @@
 id: credittrace-llm
 name: CreditTrace-LLM
-kind: benchmark
+kind: eval_framework
 year: 2026
-summary: 500 response families (an original undergraduate answer plus evidence-added, evidence-removed and paraphrased variants, on ten rubric-scored questions) for auditing whether LLM graders move credit to the right rubric point, with expert scores as a reference.
-readme_section: assessment_feedback
+summary: A controlled audit framework for LLM graders that pairs each student answer with evidence-added, evidence-removed and paraphrased variants and measures directional responsiveness, credit locality, paraphrase stability and agreement with expert score changes, applied to 500 response families from ten rubric-scored university questions (not released).
+readme_section: frameworks
+adapted_from: [gradeagentops-ml-exam]
 links: {paper: 'https://www.mdpi.com/2073-431X/15/9/571', doi: 10.3390/computers15090571, code: 'https://github.com/anghelcata/CreditTrace-LLM'}
 license: null
-open_data: closed
+open_data: described_only
 geography:
   item_languages: [English]
   item_origin_countries: [UNKNOWN]
@@ -18,16 +19,16 @@ origin:
   item_provenance: [student_work, researcher_written, adapted_dataset]
   venue: peer_reviewed
 facets:
-  subjects: [unspecified]
+  subjects: [computer_science]
   education_levels: [higher_education]
   intended_users: [teacher]
   eval_methods: [automatic_metric, educator_rating]
   rated_responses: false
   modality: [text]
-  size: 500 response families (2,000 texts) over 10 questions (5 technical, 5 argumentative)
+  size: 4 audit conditions and 4 measures; applied to 500 response families (2,000 texts) over 10 questions (5 technical, 5 argumentative), not released
 provenance:
   records: [r_018c230b96]
   extracted: '2026-12-23'
   read_full_text: true
   confidence: medium
-  notes: Read the MDPI article up to 100,000 characters. The data availability statement offers only source code, and the repository holds one inference script, so the families are recorded as not released. item_languages is inferred from the English appendix examples; the paper does not state the language. The two experts are computer science academics who had also scored the source corpus. Screening labelled this a framework; it is coded benchmark because items and scoring are described.
+  notes: Review changed kind from benchmark to eval_framework - the families are not released and the paper offers no access or release plan, so the reusable part is the audit protocol the paper names as its contribution. Subject set to computer_science from the source GradeAgentOps machine-learning exam corpus. Read the MDPI article up to 100,000 characters. The data availability statement offers only source code, and the repository holds one inference script, so the families are recorded as not released. item_languages is inferred from the English appendix examples; the paper does not state the language. The two experts are computer science academics who had also scored the source corpus. Screening labelled this a framework.

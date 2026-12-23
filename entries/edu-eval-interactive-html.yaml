@@ -2,7 +2,7 @@ id: edu-eval-interactive-html
 name: Edu-Eval (interactive instructional content)
 kind: benchmark
 year: 2026
-summary: 226 Chinese K-12 prompts asking a model to generate interactive HTML teaching pages in mathematics, Chinese, English and physics, scored on code validity, subject and pedagogical consistency, visual quality and runtime interaction by automated and LLM or VLM checks.
+summary: 226 Chinese K-12 prompts, organized by curriculum knowledge point, asking a model to generate interactive HTML teaching pages in mathematics, Chinese, English and physics, scored on four layers (code syntax, scientific and teaching logic, visual rendering, interaction response) by automated browser tests and LLM or VLM judges.
 readme_section: teaching_materials
 links:
   paper: https://doi.org/10.16383/j.aas.c260145
@@ -16,10 +16,10 @@ geography:
   item_origin_countries: [CHN]
   localization: native
   lead_institution_countries: [CHN]
-  curricula: [Chinese K-12 curricula]
+  curricula: [Chinese National Curriculum Standards]
 origin:
   builder_types: [academic]
-  item_provenance: [curriculum_textbook, llm_generated]
+  item_provenance: [curriculum_textbook]
   venue: peer_reviewed
 facets:
   subjects: [math, science, reading_literacy, language_learning]
@@ -32,6 +32,6 @@ facets:
 provenance:
   records: [r_3676534c3c, r_1949ca11b9]
   extracted: 2026-12-23
-  read_full_text: false
-  confidence: medium
-  notes: Read the repo README, data README, scoring document and the Science Data Bank DOI record; the Acta Automatica Sinica paper was not read. CC BY 4.0 is from the DOI record; the GitHub copy says its data license is still to be confirmed. The manuscript's score weights differ from the code's (docs/SCORING.md). llm_generated for the prompts is a guess from 'transformed into generation instructions'.
+  read_full_text: true
+  confidence: high
+  notes: "Review: read the Acta Automatica Sinica paper (PDF from aas.net.cn, online first) alongside the repo README, data README and scoring document. The test set covers 9 subject-stage combinations and 103 leaf knowledge-point categories in three difficulty tiers (concept demonstration, parameter exploration, multi-step reasoning); the training set (Edu-Interact) is tagged against the national curriculum standards and expert syllabi. The paper gives layer weights 0.1/0.2/0.3/0.4 for L1-L4, while the released code uses 0.20/0.25/0.25/0.30 (docs/SCORING.md). A small human A/B preference check (20 samples, 20+ reviewers with education, AI or content-design backgrounds) compared two models; those judgments are not released. How the curriculum metadata were turned into prompts is not described, so llm_generated was removed. CC BY 4.0 is from the Science Data Bank DOI record; the GitHub copy says its data license is still to be confirmed."

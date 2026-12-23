@@ -2,13 +2,14 @@ id: csed-mcq-quality-benchmark
 name: Programming MCQ Quality Assessment Benchmark
 kind: benchmark
 year: 2024
-summary: 192 introductory programming multiple-choice questions annotated with rubric-based quality scores (clarity, single correct answer, distractor quality), testing how well LLMs assess question quality.
+summary: 192 introductory Python programming multiple-choice questions with human gold labels on five quality criteria (enough information to answer, a correct keyed answer, distinct options, distractor quality, code correctness), testing how well LLMs judge question quality, scored by accuracy and F1 against the gold labels.
 readme_section: teaching_materials
 links:
   paper: https://dl.acm.org/doi/pdf/10.1145/3649165.3690123
   doi: 10.1145/3649165.3690123
-license: null
-open_data: unknown
+  code: https://github.com/sailplatform/mcq-llm-autoeval
+license: MIT
+open_data: open
 geography:
   item_languages:
   - English
@@ -35,11 +36,11 @@ facets:
   rated_responses: false
   modality:
   - text
-  size: 192 multiple-choice questions
+  size: 192 multiple-choice questions, 5 quality criteria
 provenance:
   records:
   - r_760ea1c2a0
   extracted: 2026-12-23
   read_full_text: false
-  confidence: low
-  notes: Abstract only (ACM page blocked); it says the dataset and pipeline are released, but no link was found. Item language is assumed English.
+  confidence: medium
+  notes: "Review (rv-03): the ACM PDF returned 403, but the release was found at github.com/sailplatform/mcq-llm-autoeval (MIT license, created October 2024), whose README cites the paper. It holds the 192 MCQs as JSON, gold labels per criterion with inter-rater agreement files, the per-criterion judge prompts, and outputs of Llama 3, GPT-4 and Claude 3 Opus. Items are English Python questions; who wrote them (course, people or LLM) was not stated in what was read. Accuracy and F1 against gold labels come from the repo's analysis scripts."

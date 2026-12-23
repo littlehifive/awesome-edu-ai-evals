@@ -1,0 +1,36 @@
+id: dynawrite-dynamic-assessment-criteria
+name: DynaWrite dynamic-assessment feedback criteria
+kind: eval_framework
+year: 2025
+summary: Three defined criteria (consistency, gradation, resolution) for judging whether an LLM's four-step graduated grammar hints on English learner sentences are usable, alongside a four-level explicitness scale (implicit hint, probing question, error location, explicit correction), applied to GPT-4o and neural-chat feedback on 200 sentences by Japanese university students.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2505.00931
+  arxiv: "2505.00931"
+  doi: 10.1109/access.2025.3603191
+  website: https://dynawrite.org
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [JPN]
+  localization: native
+  lead_institution_countries: [JPN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [educator_rating, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 3 criteria and a 4-level hint scale; applied to 200 learner sentences (8 printed in Appendix A, the rest on request)
+provenance:
+  records: [r_75ff6375cb]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in review (rq-18). Scope edge: a one-off system study, kept because its three criteria are each defined in the text (consistency: the hints stay on the same error across all four iterations; gradation: they become more explicit; resolution: the fourth iteration resolves the error and improves the sentence) and feedback counts as usable only when all three hold. The four-level explicitness scale (Table 2) is adapted from earlier dynamic-assessment work. Sentences come from a corpus of modified writing by Japanese university students; the full 200-sentence set is available only on request, and the paper releases no ratings. Who judged the feedback isn't stated; educator_rating assumes the authors, who include TESOL and applied linguistics faculty. Error detection is scored by precision, recall and F1 against two authors' labels. Published in IEEE Access (DOI from the screening record)."

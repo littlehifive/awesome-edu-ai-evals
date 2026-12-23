@@ -2,7 +2,7 @@ id: cpp-oop-grading-dataset
 name: C++ OOP Grading Dataset
 kind: benchmark
 year: 2026
-summary: 271 C++ student solutions to eight university object-oriented programming exam problems, with problem statements and auto-grader reference grades; LLM graders are scored by agreement, output-format compliance, reproducibility and degeneracy.
+summary: 271 C++ student solutions to eight first-year object-oriented programming exam problems at a Romanian university, with problem statements and auto-grader reference grades on a 30-point scale; LLM graders are scored by agreement with the reference grades (MAE, correlation, QWK), output-format compliance and reproducibility.
 readme_section: assessment_feedback
 links:
   paper: https://doi.org/10.3390/electronics15184331
@@ -13,8 +13,8 @@ geography:
   item_languages:
   - UNKNOWN
   item_origin_countries:
-  - UNKNOWN
-  localization: unknown
+  - ROU
+  localization: native
   lead_institution_countries:
   - ROU
 origin:
@@ -40,6 +40,6 @@ provenance:
   records:
   - r_0e1d313c47
   extracted: '2026-12-23'
-  read_full_text: false
-  confidence: low
-  notes: Known from the abstract only (Crossref); the MDPI page returned 403, so the data availability statement and license of the data were not checked. Reference grades come from the university auto-grader; two instructors also graded a subset blind. The language of the problem statements and the country of the university are not given; author affiliations are Romanian (OpenAlex).
+  read_full_text: true
+  confidence: medium
+  notes: "Review (rv-03): read the MDPI full text (Electronics 15(18) 4331, CC BY 4.0 article). Submissions come from two cohorts of a first-year, second-semester OOP course at the Faculty of Electronics, Telecommunications and IT, National University of Science and Technology Politehnica Bucharest. The data availability statement says the anonymized dataset, prompts, model outputs and scripts will be deposited in a public repository upon acceptance and are available from the corresponding author on reasonable request until then; no repository link was found, so open_data stays unknown and license null. Reference grades come from the university auto-grader (270 of 271 submissions); two instructors graded a 25-submission subset blind to validate it. The language of the problem statements and code comments is not stated."

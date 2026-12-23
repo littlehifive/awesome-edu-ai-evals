@@ -45,7 +45,9 @@ facets:
 provenance:
   records:
   - r_87d64e2754
+  - r_3774a12a2d
+  - r_beea3d001b
   extracted: '2026-12-23'
   read_full_text: true
   confidence: high
-  notes: Read the arXiv full text and the repository file list and README. The repository has per-strategy spreadsheets with both experts' item ratings (checked for PS4). The rubric is a modified version of an earlier one (reference 7 in the paper) with no catalog entry. License is the repository MIT license. The LLM judge (Gemini Pro) disagreed substantially with the experts.
+  notes: Read the arXiv full text and the repository file list and README. The repository has per-strategy spreadsheets with both experts' item ratings (checked for PS4). The rubric is a modified version of an earlier one (reference 7 in the paper) with no catalog entry. License is the repository MIT license. The LLM judge (Gemini Pro) disagreed substantially with the experts. Review merged the AI literacy MCQ study (Wang, Xiao and Tseng, SIGCSE TS 2025, arXiv 2412.00970, record r_3774a12a2d) here, since it cites this paper as the source of its ten-item rubric, which only renames topic relatedness to learning-objective relatedness, makes the Bloom item yes/no and adds a grade-level item, applied by three experts to 40 unreleased grade 7-9 questions. Review also merged Jaldi et al. (arXiv 2605.15015, doi 10.1007/978-3-032-29755-6_15, code https://github.com/kastle-lab/bloom-taxonomy-lm-analysis, MIT, record r_beea3d001b), which reuses this paper's topics, prompts, quality rubric and expert labels unchanged, adds off-the-shelf readability, similarity and Bloom-verb metrics, and releases 4,080 more generated questions from small and large models with model-judge outputs but no new human ratings.
