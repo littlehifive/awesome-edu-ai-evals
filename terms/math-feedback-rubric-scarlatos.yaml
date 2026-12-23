@@ -1,0 +1,56 @@
+entry: math-feedback-rubric-scarlatos
+sources:
+- https://arxiv.org/abs/2403.01304
+extracted: '2026-12-23'
+terms:
+- term: Correct (COR.)
+  level: criterion
+  definition: The feedback does not make any incorrect statements and is relevant to the current question
+    and student answer.
+  definition_verbatim: true
+  location: Section 3.1
+  scale: binary
+- term: Revealing (REV.)
+  level: criterion
+  definition: The feedback does not directly reveal the correct answer to the student.
+  definition_verbatim: true
+  location: Section 3.1
+  scale: binary
+- term: Suggestion (SUG.)
+  level: criterion
+  definition: The feedback provides suggestions to the student that, when followed, will guide them towards
+    the correct answer.
+  definition_verbatim: true
+  location: Section 3.1
+  scale: binary
+- term: Diagnostic (DIA.)
+  level: criterion
+  definition: The feedback correctly points out the error the student made or the misconception underlying
+    their answer.
+  definition_verbatim: true
+  location: Section 3.1
+  scale: binary
+- term: Positive (POS.)
+  level: criterion
+  definition: The feedback is positive and has an encouraging tone.
+  definition_verbatim: true
+  location: Section 3.1
+  scale: binary
+- term: rubric score
+  level: metric
+  definition: 'Overall score: 0 if incorrect, otherwise rising by 0.2 for each of the five aspects satisfied.'
+  definition_verbatim: false
+  location: Section 3.1
+  scale: 0-1
+- term: ROUGE
+  level: metric
+  definition: Text overlap of generated feedback with the gold feedback (reported as ROU.).
+  definition_verbatim: false
+  location: Results table
+- term: BERTScore
+  level: metric
+  definition: Embedding similarity of generated feedback with the gold feedback (reported as BER.).
+  definition_verbatim: false
+  location: Results table
+notes: Agreement of GPT-4 with human labels (accuracy, precision, recall, F1) validates the judge and
+  is not listed.

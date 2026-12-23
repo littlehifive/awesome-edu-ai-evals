@@ -1,0 +1,86 @@
+entry: ai-tutor-feedback-engagement-metrics
+sources:
+- https://arxiv.org/abs/2605.05648
+extracted: '2026-12-23'
+terms:
+- term: mistake_identification
+  level: dimension
+  definition: Has the tutor identified or recognized a mistake in the student’s response?
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes / To some extent / No
+- term: mistake_location
+  level: dimension
+  definition: Does the tutor’s response accurately point to a genuine mistake and its location?
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes / To some extent / No
+- term: revealing_answer
+  level: dimension
+  definition: Does the tutor reveal the final answer (whether correct or not)?
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes (correct) / Yes (incorrect) / No
+- term: providing_guidance
+  level: dimension
+  definition: Does the tutor offer correct and relevant guidance, such as an explanation, elaboration,
+    hint, or examples?
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes / To some extent / No
+- term: actionability
+  level: dimension
+  definition: Is it clear from the tutor’s feedback what the student should do next?
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes / To some extent / No
+- term: coherence
+  level: dimension
+  definition: Is the tutor’s response logically consistent with the student’s previous responses?
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes / To some extent / No
+- term: tutor_tone
+  level: dimension
+  definition: Is the tutor’s response encouraging, neutral, or offensive?
+  definition_verbatim: true
+  location: Table 1
+  scale: Encouraging / Neutral / Offensive
+- term: humanness
+  level: dimension
+  definition: Does the tutor’s response sound natural rather than robotic or artificial?
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes / To some extent / No
+- term: relevance
+  level: dimension
+  definition: whether feedback is used
+  definition_verbatim: true
+  location: Section on engagement quality; Table 1
+  scale: binary per feedback sentence
+- term: success
+  level: dimension
+  definition: whether used feedback is applied correctly
+  definition_verbatim: true
+  location: Section on engagement quality; Table 1
+  scale: binary per relevant sentence
+- term: RelScore
+  level: metric
+  parent: relevance
+  definition: Fraction of feedback sentences the student engages with in the next submission.
+  definition_verbatim: false
+  location: Section on engagement quality; Table 1
+  scale: 0-1
+- term: SuccScore
+  level: metric
+  parent: success
+  definition: Fraction of engaged feedback that is applied correctly.
+  definition_verbatim: false
+  location: Section on engagement quality; Table 1
+  scale: 0-1
+- term: Desired Annotation Match Rate (DAMR)
+  level: metric
+  definition: Share of responses whose label on a pedagogical dimension matches the desired label.
+  definition_verbatim: false
+  location: DAMR formula and Table 1
+notes: The eight pedagogical dimensions are adapted from MRBench.

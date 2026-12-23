@@ -1,0 +1,27 @@
+entry: aes-individual-fairness
+sources:
+- https://zenodo.org/records/6853151
+extracted: '2026-12-23'
+terms:
+- term: Individual Fairness Equation
+  level: metric
+  definition: Individual fairness requires that the distance between two individual essays’ outcomes is
+    no greater than their distance according to the distance metric.
+  definition_verbatim: true
+  location: Section 5 (methodology, evaluate individual fairness)
+  scale: percentage of essay pairs satisfying the Lipschitz condition (cosine distance)
+- term: Score Difference vs. Distance of Essays
+  level: metric
+  definition: We study the correlation of score difference versus the distance of essays based on their
+    text representation, as this is a quick method to check whether similar essays are treated similarly
+    or not.
+  definition_verbatim: true
+  location: Section 5 (methodology, evaluate individual fairness)
+  scale: correlation across distance groups
+- term: quadratic weighted kappa (QWK)
+  level: metric
+  definition: Agreement between system scores and human scores, required to be at least 0.7 alongside
+    the fairness checks.
+  definition_verbatim: false
+  location: Section 5 (methodology, evaluate individual fairness)
+  scale: kappa, threshold 0.7

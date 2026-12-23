@@ -1,0 +1,58 @@
+entry: sim-student-eval
+sources:
+- https://arxiv.org/abs/2601.04025
+extracted: '2026-12-23'
+terms:
+- term: Acts
+  level: metric
+  definition: We define the similarity to be binary-valued, i.e., 1 if a_i = \hat{a}_i and 0 otherwise.
+  definition_verbatim: true
+  location: Section 2.2
+  scale: binary
+- term: Corr.
+  level: metric
+  definition: Whether the simulated student turn has the same correctness as the real turn in responding
+    to the tutor's question.
+  definition_verbatim: false
+  location: Section 2.2
+  scale: binary; not measured when the tutor asks no question
+- term: Errors
+  level: metric
+  definition: Whether the simulated turn has the same error as the incorrect real turn.
+  definition_verbatim: false
+  location: Section 2.2
+  scale: binary
+- term: Knowledge
+  level: metric
+  definition: the inverted average distance between the delta quantiles
+  definition_verbatim: true
+  location: Section 2.2
+  scale: 0-1
+- term: Cos. Sim.
+  level: metric
+  definition: cosine similarity between the text embeddings of the simulated and ground-truth utterances,
+    which measures their semantic similarity
+  definition_verbatim: true
+  location: Section 2.2
+  scale: 0-1
+- term: ROUGE-L
+  level: metric
+  definition: measures word-level recall
+  definition_verbatim: true
+  location: Section 2.2
+  scale: 0-1
+- term: Tutor Resp.
+  level: metric
+  definition: how well student turns fit into the natural progression of a dialogue
+  definition_verbatim: true
+  location: Section 2.2
+  scale: inverse perplexity of the real next tutor turn
+- term: Linguistic
+  level: criterion
+  definition: we ask evaluators to rate linguistic similarity to the ground-truth on a 5-point Likert
+    scale
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 5-point Likert
+notes: Human evaluators also judged acts, correctness and errors. The RL reward is the average of the
+  seven automated metrics.

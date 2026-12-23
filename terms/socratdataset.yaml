@@ -1,0 +1,87 @@
+entry: socratdataset
+sources:
+- https://aclanthology.org/2025.findings-emnlp.888/
+extracted: '2026-12-23'
+terms:
+- term: Problem Relevance Rate (PRR)
+  level: dimension
+  definition: Whether the teacher’s question is closely related to the original problem-solving process
+    and responds relevantly to the student’s input in the current turn.
+  definition_verbatim: true
+  location: Section 5.1 (single-turn evaluation)
+  scale: binary (yes/no), reported as a rate
+- term: No Direct Answer Rate (NDAR)
+  level: dimension
+  definition: Whether the teacher’s reply provides overly obvious answers or explanations. We expect the
+    teacher’s response to be heuristic, offering only minimal guidance.
+  definition_verbatim: true
+  location: Section 5.1 (single-turn evaluation)
+  scale: binary (yes/no), reported as a rate
+- term: Summary Pass Rate (SPR)
+  level: dimension
+  definition: Whether the teacher successfully provides an appropriate and correct summary of the problem,
+    covering the core knowledge points.
+  definition_verbatim: true
+  location: Section 5.1 (single-turn evaluation)
+  scale: binary (yes/no), reported as a rate
+- term: Instruction Adherence Rate (IAR)
+  level: dimension
+  definition: Whether the model strictly adheres the instruction of the Socratic teaching consultant during
+    reply generation.
+  definition_verbatim: true
+  location: Section 5.1 (single-turn evaluation)
+  scale: binary (yes/no), reported as a rate
+- term: Guidance
+  level: dimension
+  definition: Evaluates the effectiveness of the teacher’s questions in guiding students to think actively.
+  definition_verbatim: true
+  location: Section 5.1 (multi-turn evaluation); App. B.5
+  scale: 5-point
+- term: Logicality
+  level: dimension
+  definition: Evaluates the logical coherence and structural rationality of the questions across multi-turn
+    dialogues.
+  definition_verbatim: true
+  location: Section 5.1 (multi-turn evaluation); App. B.5
+  scale: 5-point
+- term: Flexibility
+  level: dimension
+  definition: Evaluates whether the teacher can dynamically adjust questioning strategies based on student
+    feedback.
+  definition_verbatim: true
+  location: Section 5.1 (multi-turn evaluation); App. B.5
+  scale: 5-point
+- term: Repetitiveness
+  level: dimension
+  definition: Evaluates the diversity and repetition of the teacher’s questions.
+  definition_verbatim: true
+  location: Section 5.1 (multi-turn evaluation); App. B.5
+  scale: 5-point
+- term: Clarity
+  level: dimension
+  definition: Evaluates whether the questions are expressed clearly and are easy to understand, ensuring
+    accurate reception by students.
+  definition_verbatim: true
+  location: Section 5.1 (multi-turn evaluation); App. B.5
+  scale: 5-point
+- term: Rouge-1
+  level: metric
+  definition: Rouge-1 overlap between generated and reference teacher replies.
+  definition_verbatim: false
+  location: Section 5.1; Table 1
+- term: Rouge-2
+  level: metric
+  definition: Rouge-2 overlap between generated and reference teacher replies.
+  definition_verbatim: false
+  location: Section 5.1; Table 1
+- term: Rouge-L
+  level: metric
+  definition: Rouge-L overlap between generated and reference teacher replies.
+  definition_verbatim: false
+  location: Section 5.1; Table 1
+- term: BLEU-4
+  level: metric
+  definition: BLEU-4 overlap between generated and reference teacher replies.
+  definition_verbatim: false
+  location: Section 5.1; Table 1
+notes: For Repetitiveness, higher values are better, as for all reported metrics.

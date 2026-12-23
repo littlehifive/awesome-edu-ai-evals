@@ -1,0 +1,36 @@
+entry: klickd-subject-aware-benchmark
+sources:
+- https://doi.org/10.5281/zenodo.20313317
+extracted: '2026-12-23'
+terms:
+- term: Continuité contextuelle
+  level: criterion
+  definition: la réponse utilise le niveau, la langue et l'objectif du profil
+  definition_verbatim: true
+  location: scorer_v35.py, judge prompt
+  scale: 0-3
+- term: Précision pédagogique
+  level: criterion
+  definition: la réponse est correcte ET enseigne la bonne matière (PAS une matière adjacente)
+  definition_verbatim: true
+  location: scorer_v35.py, judge prompt
+  scale: 0-3
+- term: Adaptation
+  level: criterion
+  definition: style, humeur, points faibles respectés
+  definition_verbatim: true
+  location: scorer_v35.py, judge prompt
+  scale: 0-2
+- term: Langue/registre
+  level: criterion
+  definition: réponse dans la LANGUE DU PROFIL ÉLÈVE (champ 'Langue'), PAS dans la langue de la question.
+  definition_verbatim: true
+  location: scorer_v35.py, judge prompt
+  scale: 0-2
+- term: Δ
+  level: metric
+  definition: Difference between the scores of answers given with and without the student profile.
+  definition_verbatim: false
+  location: Zenodo record description
+notes: Total is out of 10. The record calls the criteria Continuity, Pedagogical Precision, Adaptation
+  and Language.

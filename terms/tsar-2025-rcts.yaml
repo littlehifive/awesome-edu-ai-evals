@@ -1,0 +1,32 @@
+entry: tsar-2025-rcts
+sources:
+- https://aclanthology.org/2025.tsar-1.8/
+extracted: '2026-12-23'
+terms:
+- term: CEFR Level Compliance (RMSE)
+  level: metric
+  definition: We use the Root Mean Squared Error (RMSE) from the trained CEFR model evaluator to assess
+    CEFR level compliance.
+  definition_verbatim: true
+  location: Section 5.1
+  scale: lower is better
+- term: Meaning Similarity
+  level: metric
+  definition: We use MeaningBERT (Beauchemin et al., 2023) to measure the semantic similarity between
+    the source text and the submitted system’s output.
+  definition_verbatim: true
+  location: Section 5.1
+- term: Reference Similarity
+  level: metric
+  definition: Similar to Meaning Similarity, we also use MeaningBERT (Beauchemin et al., 2023) to measure
+    the semantic similarity between the expert-written simplifications and a submitted system’s output.
+  definition_verbatim: true
+  location: Section 5.1
+- term: AUTO RANK
+  level: metric
+  definition: System-level ranking from the weighted average of the three normalized metrics (weights
+    0.500 RMSE, 0.167 meaning similarity, 0.333 reference similarity).
+  definition_verbatim: false
+  location: Sections 5.3-5.5
+notes: The paper says adjacent accuracy, weighted F1 and BERTScore were computed but not used in the official
+  ranking.

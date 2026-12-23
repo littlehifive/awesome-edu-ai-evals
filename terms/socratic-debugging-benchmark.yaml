@@ -1,0 +1,66 @@
+entry: socratic-debugging-benchmark
+sources:
+- https://arxiv.org/abs/2310.03210
+extracted: '2026-12-23'
+terms:
+- term: appropriate Socratic utterance
+  level: criterion
+  definition: At each instructor dialogue turn, we manually examine each LM utterance to determine if
+    it is an appropriate Socratic utterance at that turn.
+  definition_verbatim: true
+  location: Section 5.1 (Manual Evaluation)
+  scale: binary
+- term: Precision
+  level: metric
+  definition: Share of generated instructor utterances that are good; poor utterances count as false positives
+    and paraphrases are merged.
+  definition_verbatim: false
+  location: Section 5.1 (Manual Evaluation)
+- term: Recall
+  level: metric
+  definition: Share of reference utterances at the turn that semantically match a generated one.
+  definition_verbatim: false
+  location: Section 5.1 (Manual Evaluation)
+- term: F1
+  level: metric
+  definition: Harmonic mean of precision and recall.
+  definition_verbatim: false
+  location: Section 5.1 (Manual Evaluation)
+- term: BLEU-4
+  level: metric
+  definition: Automatic similarity of generated to reference utterances, aggregated as precision, recall
+    and F1.
+  definition_verbatim: false
+  location: Section 5; Table 2
+- term: BERT F1
+  level: metric
+  definition: BERTScore similarity of generated to reference utterances.
+  definition_verbatim: false
+  location: Section 5; Table 2
+- term: Rouge-L
+  level: metric
+  definition: ROUGE-L overlap of generated with reference utterances.
+  definition_verbatim: false
+  location: Section 5; Table 2
+- term: irrelevant
+  level: category
+  definition: Irrelevant utterances, such as GPT-3.5’s third, shift focus from the actual bug
+  definition_verbatim: true
+  location: Section 5.2
+- term: repeated
+  level: category
+  definition: Repeated utterances, like GPT-3.5’s fourth one, are already asked or answered.
+  definition_verbatim: true
+  location: Section 5.2
+- term: overly direct
+  level: category
+  definition: Utterances that are too direct, such as GPT-4’s fourth one, disclose the bug too early,
+    reducing the learning challenge.
+  definition_verbatim: true
+  location: Section 5.2
+- term: premature
+  level: category
+  definition: premature utterances guide learners to code changes before they identify the issue
+  definition_verbatim: true
+  location: Section 5.2
+notes: The four categories of ineffective guidance come from the qualitative analysis.

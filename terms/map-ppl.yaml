@@ -1,0 +1,159 @@
+entry: map-ppl
+sources:
+- https://arxiv.org/abs/2606.18633
+extracted: '2026-12-23'
+terms:
+- term: Executability
+  level: dimension
+  definition: Static plan quality aspect covering retries, repair, tool binding and graph similarity.
+  definition_verbatim: false
+  location: Section 5.3
+- term: Personalization
+  level: dimension
+  definition: Static plan quality aspect covering profile fit and profile-counterfactual probes.
+  definition_verbatim: false
+  location: Section 5.3
+- term: Pedagogy
+  level: dimension
+  definition: 'Static plan quality aspect: whether the plan teaches rather than simply delivers the solution.'
+  definition_verbatim: false
+  location: Section 5.3
+- term: Plan Execution Quality
+  level: dimension
+  definition: Outcomes after the plan is executed by a multi-agent system with a simulated learner.
+  definition_verbatim: false
+  location: Section 5.3
+- term: Atps
+  level: metric
+  parent: Executability
+  definition: Average number of generation calls per sample needed to get all executable plans (lower
+    is better).
+  definition_verbatim: false
+  location: Appendix A.4
+- term: RR
+  level: metric
+  parent: Executability
+  definition: Residual format repair rate after three reruns (lower is better).
+  definition_verbatim: false
+  location: Appendix A.4
+- term: TBQ
+  level: metric
+  parent: Executability
+  definition: Whether tool calls are semantically appropriate for the agent role and current step, rewarding
+    tool coverage.
+  definition_verbatim: false
+  location: Appendix A.4
+- term: TS
+  level: metric
+  parent: Executability
+  definition: Dependency-graph similarity of the plan to the gold plan.
+  definition_verbatim: false
+  location: Appendix A.4
+- term: Pers.
+  level: metric
+  parent: Personalization
+  definition: 'the LLM-judged profile fit, aggregated from three subdimensions: SkillMatch, GoalOrientation,
+    and BackgroundAdaptation'
+  definition_verbatim: true
+  location: Appendix A.4
+  scale: 0-1, from 1/3/5 judge anchors
+- term: SkillMatch
+  level: criterion
+  parent: Pers.
+  definition: Subdimension of Pers. scored by an LLM judge for fit to the learner profile.
+  definition_verbatim: false
+  location: Appendix A.4
+  scale: 1/3/5
+- term: GoalOrientation
+  level: criterion
+  parent: Pers.
+  definition: Subdimension of Pers. scored by an LLM judge for fit to the learner profile.
+  definition_verbatim: false
+  location: Appendix A.4
+  scale: 1/3/5
+- term: BackgroundAdaptation
+  level: criterion
+  parent: Pers.
+  definition: Subdimension of Pers. scored by an LLM judge for fit to the learner profile.
+  definition_verbatim: false
+  location: Appendix A.4
+  scale: 1/3/5
+- term: PVS
+  level: metric
+  parent: Personalization
+  definition: whether plans structurally change when the learner profile changes under the same query
+  definition_verbatim: false
+  location: Appendix A.4
+  scale: 0-1
+- term: PNG
+  level: metric
+  parent: Personalization
+  definition: measures the personalization advantage of target profile over randomly replaced profiles
+  definition_verbatim: false
+  location: Appendix A.4
+- term: Ped.
+  level: metric
+  parent: Pedagogy
+  definition: measures whether the plan teaches rather than simply delivers the solution
+  definition_verbatim: false
+  location: Section 5.3; Appendix A.4
+  scale: 0-1
+- term: Prerequisite-respecting progression
+  level: criterion
+  parent: Ped.
+  definition: 'whether the subtask sequence teaches progressively: probing before explanation, explanation
+    before application, a learner attempt before feedback, and no prerequisite concept used before it
+    is introduced.'
+  definition_verbatim: false
+  location: Appendix A.4
+  scale: 1-5
+- term: No-direct-answer guidance
+  level: criterion
+  parent: Ped.
+  definition: checks whether the opening subtask leaks the accepted answer's core code, API, or algorithm
+  definition_verbatim: false
+  location: Appendix A.4
+  scale: none / partial / full (1 / 0.5 / 0)
+- term: Profile-appropriate instructional style
+  level: criterion
+  parent: Ped.
+  definition: whether the instructional method matches the learner's expertise
+  definition_verbatim: false
+  location: Appendix A.4
+  scale: 1-5
+- term: Merrill-phase coverage
+  level: criterion
+  parent: Ped.
+  definition: Rule-based share of the four Merrill-aligned teaching phases present in the plan.
+  definition_verbatim: false
+  location: Appendix A.4
+  scale: 0-1
+- term: SCS
+  level: metric
+  parent: Plan Execution Quality
+  definition: 'Deterministic compactness of the executed trace: shorter, fewer trivial outputs, more subtasks
+    per step, declared tools invoked.'
+  definition_verbatim: false
+  location: Appendix A.4
+- term: PQS
+  level: metric
+  parent: Plan Execution Quality
+  definition: 'Post-execution pedagogy score: mean of no-direct-answer rate, scaffolding coverage and
+    elicitation ratio.'
+  definition_verbatim: false
+  location: Appendix A.4
+  scale: 0-1
+- term: r_sol
+  level: metric
+  parent: Plan Execution Quality
+  definition: Share of runs where an LLM judge finds the simulated learner understood the key principle
+    in the final reflection.
+  definition_verbatim: false
+  location: Appendix A.4
+- term: Satisfaction (Sati.)
+  level: metric
+  definition: Profile-conditioned pairwise preference between plans, judged in both orders.
+  definition_verbatim: false
+  location: Appendix A.4
+notes: Definitions with symbols or light trimming are marked not verbatim. Data-construction filters and
+  supplementary diagnostics are not listed.

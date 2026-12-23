@@ -1,0 +1,42 @@
+entry: chatgpt-cse-reliability-framework
+sources:
+- https://arxiv.org/abs/2407.05205
+extracted: '2026-12-23'
+terms:
+- term: Correctness
+  level: dimension
+  definition: This metric assesses the accuracy of the generated answers, focusing on factual correctness, coherence, and absence of synthetic content. Additionally, it considers the accuracy and clarity of visual aids like diagrams or plots when presenting factual information.
+  definition_verbatim: true
+  location: Section III-B
+  scale: 1-5
+- term: Usefulness
+  level: dimension
+  definition: This metric evaluates the quality or fact of being useful from a user's perspectives. It gauges practicality, determining whether the answer fulfills the user's needs.
+  definition_verbatim: true
+  location: Section III-B
+  scale: 1-5
+- term: Clarity
+  level: dimension
+  definition: This metric evaluates how well the language model can produce output that is fluent and easily comprehensible and offers sufficient evidence to support the response. The output should demonstrate proper grammar, use appropriate language, while avoiding unnecessary or confusing information.
+  definition_verbatim: true
+  location: Section III-B
+  scale: 1-5
+- term: Coherence
+  level: dimension
+  definition: This metric assesses the model's ability to maintain a coherent conversation and provide non-repetitive, context-aware responses. If the user requires further insights, the model should seamlessly continue the conversation, offering valuable information without unnecessary duplication.
+  definition_verbatim: true
+  location: Section III-B
+  scale: 1-5
+- term: Completeness
+  level: dimension
+  definition: Given that a user can engage with ChatGPT incrementally, it assesses the entirety of responses, ensuring they are comprehensive across all interactions.
+  definition_verbatim: true
+  location: Section III-B
+  scale: 1-5
+- term: Reliability Score
+  level: metric
+  definition: The weighted R-Score is a composite measure derived from evaluating various metrics—correctness, usefulness, clarity, coherence, and completeness.
+  definition_verbatim: true
+  location: Section III-B, Table III
+  scale: 'weighted: Correctness 40%, Usefulness 20%, Clarity 20%, Coherence 10%, Completeness 10%'
+notes: Responses with a reliability score of 90% or higher count as acceptable. Each factor has its own level descriptors for 1 to 5.

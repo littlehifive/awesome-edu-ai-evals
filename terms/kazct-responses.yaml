@@ -1,0 +1,44 @@
+entry: kazct-responses
+sources:
+- https://doi.org/10.3390/bdcc10120419
+- https://zenodo.org/records/24047376
+- https://github.com/DarkhanGit/KazCT-Responses
+extracted: '2026-12-23'
+terms:
+- term: Reasoning quality
+  level: dimension
+  definition: Score given to each written response on the study's reasoning-quality rubric.
+  definition_verbatim: false
+  location: Zenodo record; docs rubric v1.1
+  scale: 0-4
+- term: QWK
+  level: metric
+  definition: Quadratic weighted kappa between a scorer's predictions and the reference scores, overall and per prompt.
+  definition_verbatim: false
+  location: GitHub results/report_2026-11-07/T3_all_conditions.csv
+- term: MAE
+  level: metric
+  definition: Mean absolute error of predicted scores (secondary metric).
+  definition_verbatim: false
+  location: GitHub results/report_2026-11-07/T3b_secondary_metrics.csv
+- term: exact
+  level: metric
+  definition: Share of responses where the predicted score equals the reference score (secondary metric).
+  definition_verbatim: false
+  location: GitHub results/report_2026-11-07/T3b_secondary_metrics.csv
+- term: w1
+  level: metric
+  definition: Share of responses where the predicted score is within one point of the reference (secondary metric).
+  definition_verbatim: false
+  location: GitHub results/report_2026-11-07/T3b_secondary_metrics.csv
+- term: f1
+  level: metric
+  definition: F1 of predicted score classes (secondary metric).
+  definition_verbatim: false
+  location: GitHub results/report_2026-11-07/T3b_secondary_metrics.csv
+- term: ece
+  level: metric
+  definition: Expected calibration error (secondary metric).
+  definition_verbatim: false
+  location: GitHub results/report_2026-11-07/T3b_secondary_metrics.csv
+notes: Metric definitions are paraphrased from column names. The rubric (in Russian) was not opened.

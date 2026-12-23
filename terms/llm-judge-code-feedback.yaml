@@ -1,0 +1,62 @@
+entry: llm-judge-code-feedback
+sources:
+- https://arxiv.org/abs/2510.11822
+extracted: '2026-12-23'
+terms:
+- term: Valid / invalid
+  level: other
+  definition: Human expert label of whether a piece of feedback is valid.
+  definition_verbatim: false
+  location: Section 3
+  scale: binary
+- term: True Positive (TP)
+  level: category
+  parent: Valid
+  definition: identifying issues or suggesting fixes
+  definition_verbatim: true
+  location: Section 3
+- term: TP-Extra (TP-E)
+  level: category
+  parent: Valid
+  definition: proposing code quality improvements
+  definition_verbatim: true
+  location: Section 3
+- term: TP-Redundant (TP-R)
+  level: category
+  parent: Valid
+  definition: providing non-essential information like code explanations
+  definition_verbatim: true
+  location: Section 3
+- term: False Positive-Incorrect (FP-I)
+  level: category
+  parent: Invalid
+  definition: incorrect suggestions
+  definition_verbatim: true
+  location: Section 3
+- term: False Positive-Hallucination (FP-H)
+  level: category
+  parent: Invalid
+  definition: feedback that refers to code elements that do not exist in the student’s program
+  definition_verbatim: true
+  location: Section 3
+- term: precision
+  level: metric
+  definition: the proportion of valid feedback among all successfully generated items
+  definition_verbatim: true
+  location: Section 3, Table 1
+- term: True Positive Rate (TPR)
+  level: metric
+  definition: Share of valid feedback that a judge labels valid.
+  definition_verbatim: false
+  location: Section 3, Figure 4
+- term: True Negative Rate (TNR)
+  level: metric
+  definition: Share of invalid feedback that a judge labels invalid.
+  definition_verbatim: false
+  location: Section 3, Figure 4
+- term: maximum absolute error
+  level: metric
+  definition: Largest gap between estimated and human-annotated generator precision.
+  definition_verbatim: false
+  location: Sections 3-5
+notes: Precision is the generator score; TPR, TNR and error in estimated precision score the judges.

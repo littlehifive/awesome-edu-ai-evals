@@ -1,0 +1,70 @@
+entry: turkish-socratic-tutoring-dialogues
+sources:
+- https://huggingface.co/datasets/momererkoc/turkish-socratic-tutoring-dialogues
+- https://huggingface.co/datasets/momererkoc/turkish-socratic-tutoring-dialogues/blob/main/code/stage6_judge.py
+extracted: '2026-12-23'
+terms:
+- term: yonlendirme
+  level: criterion
+  definition: 1 = cevabı ya da bir sonraki adımı doğrudan veriyor, 5 = tek ve hedefli yönlendirici soru.
+  definition_verbatim: true
+  location: code/stage6_judge.py, judge rubric (Turkish)
+  scale: 1-5
+- term: uyum
+  level: criterion
+  definition: öğrencinin son mesajındaki hataya/duruma özgü mü (1 = alakasız/genel, 5 = tam özgü).
+  definition_verbatim: true
+  location: code/stage6_judge.py, judge rubric (Turkish)
+  scale: 1-5
+- term: dogruluk
+  level: criterion
+  definition: matematiksel/bilimsel olarak doğru mu, yanlış yöne sevk ediyor mu (1 = yanlış/yanıltıcı,
+    5 = tamamen doğru).
+  definition_verbatim: true
+  location: code/stage6_judge.py, judge rubric (Turkish)
+  scale: 1-5
+- term: turkce
+  level: criterion
+  definition: akıcı, doğal, lise öğrencisine uygun mu (1 = bozuk, 5 = çok doğal).
+  definition_verbatim: true
+  location: code/stage6_judge.py, judge rubric (Turkish)
+  scale: 1-5
+- term: leak_rate
+  level: metric
+  definition: Rule check for tutor replies that give away the answer.
+  definition_verbatim: false
+  location: results/table_rule_metrics.csv
+  scale: proportion
+- term: ends_with_question
+  level: metric
+  definition: Share of replies that end with a question.
+  definition_verbatim: false
+  location: results/table_rule_metrics.csv
+  scale: proportion
+- term: contains_question
+  level: metric
+  definition: Share of replies that contain a question.
+  definition_verbatim: false
+  location: results/table_rule_metrics.csv
+  scale: proportion
+- term: mean_words
+  level: metric
+  definition: Average reply length in words.
+  definition_verbatim: false
+  location: results/table_rule_metrics.csv
+  scale: count
+- term: empty_or_broken
+  level: metric
+  definition: Share of empty or broken replies.
+  definition_verbatim: false
+  location: results/table_rule_metrics.csv
+  scale: proportion
+- term: non_turkish_shift
+  level: metric
+  definition: Share of replies that shift out of Turkish.
+  definition_verbatim: false
+  location: results/table_rule_metrics.csv
+  scale: proportion
+notes: Criterion names are the Turkish keys (guidance, fit to the student, correctness, Turkish quality).
+  Judges also compare replies pairwise. The repository also reports problem-solving accuracy of the models,
+  which is not a tutoring judgment.

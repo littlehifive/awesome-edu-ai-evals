@@ -1,0 +1,44 @@
+entry: spfg
+sources:
+- https://arxiv.org/abs/2604.14177
+extracted: '2026-12-23'
+terms:
+- term: WER
+  level: metric
+  definition: Word Error Rate of the corrected sentence against the reference (lower is better).
+  definition_verbatim: false
+  location: Section 5, Table 3
+- term: ERRANT F0.5
+  level: metric
+  definition: Edit-based precision, recall and F0.5 comparing model corrections with reference corrections using
+    ERRANT.
+  definition_verbatim: false
+  location: Section 5, Table 3
+- term: Correctness
+  level: dimension
+  definition: 'Correctness measures whether: The feedback makes factually correct statements, and The feedback is
+    relevant to the differences between the source and target sentences.'
+  definition_verbatim: true
+  location: Section 5; Appendix C prompts
+  scale: 1-5 (GPT-4o judge)
+- term: Level appropriateness
+  level: dimension
+  definition: 'Level appropriateness measures whether: The language and explanations in the feedback match a typical
+    learner''s proficiency level, and The feedback is easy for the student to understand.'
+  definition_verbatim: true
+  location: Section 5; Appendix C prompts
+  scale: 1-5 (GPT-4o judge)
+- term: Suggestion quality
+  level: dimension
+  definition: 'Suggestion quality measures whether: The feedback provides actionable guidance, and Following the
+    feedback would help the student transform the source sentence into the target sentence.'
+  definition_verbatim: true
+  location: Section 5; Appendix C prompts
+  scale: 1-5 (GPT-4o judge)
+- term: Positiveness
+  level: dimension
+  definition: 'Positiveness measures whether: The tone of the feedback is supportive and encouraging, and The feedback
+    avoids being harsh or discouraging.'
+  definition_verbatim: true
+  location: Section 5; Appendix C prompts
+  scale: 1-5 (GPT-4o judge)

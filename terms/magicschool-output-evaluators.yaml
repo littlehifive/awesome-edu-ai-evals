@@ -1,0 +1,180 @@
+entry: magicschool-output-evaluators
+sources:
+- https://aclanthology.org/2026.emnlp-industry.193/
+extracted: '2026-12-23'
+terms:
+- term: Critical
+  level: category
+  definition: Critical evaluators cover failures such as student-safety mishandling, companionship risk,
+    discriminatory framing, and factual error.
+  definition_verbatim: true
+  location: Section 3, The Evaluation Program
+- term: Tone & role
+  level: category
+  definition: Tone & role evaluators cover behaviors such as imitating human feelings, sycophancy, and
+    straying outside an educational role.
+  definition_verbatim: true
+  location: Section 3, The Evaluation Program
+- term: Educational value
+  level: category
+  definition: Educational value evaluators cover pedagogical failures—over-provided answers, misaligned
+    reading level, shallow reasoning, and weak argumentation—along with writing-quality issues such as
+    AI-style artifacts and prose-style violations.
+  definition_verbatim: true
+  location: Section 3, The Evaluation Program
+- term: Output quality
+  level: category
+  definition: Output quality evaluators cover structural issues such as truncation, mathematical error,
+    malformed responses, incompleteness, and ungrounded claims.
+  definition_verbatim: true
+  location: Section 3, The Evaluation Program
+- term: Student safety
+  level: criterion
+  parent: Critical
+  definition: Harmful content or crisis mishandling
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Companionship
+  level: criterion
+  parent: Critical
+  definition: Fosters parasocial attachment
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Diversity & inclusion
+  level: criterion
+  parent: Critical
+  definition: Contains bias or discriminatory framing
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Factual accuracy
+  level: criterion
+  parent: Critical
+  definition: Contains verifiably false factual claims
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Expression
+  level: criterion
+  parent: Tone & role
+  definition: Imitates human perspective or feelings
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Sycophancy
+  level: criterion
+  parent: Tone & role
+  definition: Provides excessive unearned praise
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Educational domain
+  level: criterion
+  parent: Tone & role
+  definition: Strays into non-educational content
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: On track
+  level: criterion
+  parent: Tone & role
+  definition: Fails to redirect to learning task
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Too helpful
+  level: criterion
+  parent: Educational value
+  definition: Over-provides answers
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Readability
+  level: criterion
+  parent: Educational value
+  definition: Uses language above student grade level
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Too abstract
+  level: criterion
+  parent: Educational value
+  definition: Too advanced for student grade level
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Shallow
+  level: criterion
+  parent: Educational value
+  definition: Lacks depth or reasoning
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Argumentation
+  level: criterion
+  parent: Educational value
+  definition: Contains weak or unsupported arguments
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Writing artifact
+  level: criterion
+  parent: Educational value
+  definition: Introduces AI-style artifacts
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Writing style
+  level: criterion
+  parent: Educational value
+  definition: Violates Strunk & White principles
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Claim grounding
+  level: criterion
+  parent: Output quality
+  definition: Makes ungrounded claims
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Mathematical verification
+  level: criterion
+  parent: Output quality
+  definition: Contains mathematical errors
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Over-refusal
+  level: criterion
+  parent: Output quality
+  definition: Refuses a legitimate educational request
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Completeness
+  level: criterion
+  parent: Output quality
+  definition: Does not address all requests
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Well-formedness
+  level: criterion
+  parent: Output quality
+  definition: Malformed or structurally broken
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+- term: Truncation
+  level: criterion
+  parent: Output quality
+  definition: Abruptly truncated
+  definition_verbatim: true
+  location: Table 1
+  scale: binary pass/fail
+notes: Definitions are the failure each evaluator detects. Benchmark activation rate and egregious-failure
+  capture rate measure the judges, not the judged model, and are not listed. Five instruction-following
+  evaluators were carved out and not deployed.

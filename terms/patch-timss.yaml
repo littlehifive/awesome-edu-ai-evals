@@ -1,0 +1,22 @@
+entry: patch-timss
+sources:
+- https://arxiv.org/abs/2404.01799
+extracted: '2026-12-23'
+terms:
+- term: proficiency score (θ)
+  level: metric
+  definition: the proficiency of the test taker, where higher proficiency has a greater probability of
+    responding correctly
+  definition_verbatim: true
+  location: Section 3.1
+  scale: IRT latent score, standardised; optionally rescaled to mean 500, SD 100
+- term: item score
+  level: metric
+  definition: Each response is graded with the TIMSS scoring rubrics as incorrect, partially correct or
+    correct.
+  definition_verbatim: false
+  location: Sections 3.1 and 4
+  scale: 0/1 for multiple choice and some open items; 0/1/2 for partial-credit items
+notes: TIMSS content domains (number, algebra, geometry, data and chance) and cognitive domains (knowing,
+  applying, reasoning) describe items and are not listed as scored criteria. Open-ended responses were
+  graded manually with item-specific TIMSS scoring guides.

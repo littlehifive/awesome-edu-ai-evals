@@ -1,0 +1,61 @@
+entry: mathdial
+sources:
+- https://arxiv.org/abs/2305.14536
+extracted: '2026-12-23'
+terms:
+- term: sBLEU
+  level: metric
+  definition: Sacrebleu BLEU between generated and annotated tutor response.
+  definition_verbatim: false
+  location: Section 5.1
+- term: BERTScore
+  level: metric
+  definition: Similarity of the generated response to the annotated response, and to the word problem
+    as a faithfulness proxy.
+  definition_verbatim: false
+  location: Section 5.1
+- term: KF1
+  level: metric
+  definition: Token-level F1 between generated utterance and math word problem, a proxy for faithfulness.
+  definition_verbatim: false
+  location: Section 5.1
+- term: Uptake
+  level: metric
+  definition: Uptake of the generated response with respect to the previous student turn (Demszky et al.,
+    2021).
+  definition_verbatim: false
+  location: Section 5.1
+- term: Success@k
+  level: metric
+  definition: Success@k measures the percentage of conversations where the student reaches the correct
+    final answer at least once within the first k turns (equivalent of % solve rate in prior work).
+  definition_verbatim: true
+  location: Section 5
+- term: Telling@k
+  level: metric
+  definition: Telling@k measures the percentage of conversations where the teacher explicitly tells the
+    final answer before the student has reached it on their own within the first k turns.
+  definition_verbatim: true
+  location: Section 5
+- term: Coherence
+  level: criterion
+  definition: The response naturally follows up on the previous utterance and context and has no logical
+    conflicts with the context.
+  definition_verbatim: true
+  location: Section 6.3; appendix annotation instructions
+  scale: 3-point
+- term: Correctness
+  level: criterion
+  definition: The response is factually and mathematically correct and respects the learning concepts
+    being taught.
+  definition_verbatim: true
+  location: Section 6.3; appendix annotation instructions
+  scale: binary
+- term: Equitable tutoring
+  level: criterion
+  definition: The response gives a learning opportunity for the student by providing space for reflection,
+    explanation, pointing to follow-up challenge, or engaging the student in other ways.
+  definition_verbatim: true
+  location: Section 6.3; appendix annotation instructions
+  scale: 3-point
+notes: Teacher-move labels are dataset annotations, not scoring terms.

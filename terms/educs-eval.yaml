@@ -1,0 +1,31 @@
+entry: educs-eval
+sources:
+- https://arxiv.org/abs/2612.05123
+extracted: '2026-12-23'
+terms:
+- term: WER
+  level: metric
+  definition: Word error rate of ASR transcripts of the synthesized speech, scoring Mandarin characters
+    and English words as units.
+  definition_verbatim: false
+  location: Section 4
+- term: SIM
+  level: metric
+  definition: SIM is calculated as the cosine similarity between the speaker embeddings of generated and
+    reference speech.
+  definition_verbatim: true
+  location: Section 4.1
+- term: IPA pronunciation accuracy
+  level: metric
+  definition: A sentence is considered correct only if all its IPA content is pronounced correctly; the
+    pronunciation of surrounding words and overall naturalness are ignored in scoring.
+  definition_verbatim: true
+  location: Section 4, IPA evaluation
+  scale: binary per sentence, by listening
+- term: naturalness
+  level: criterion
+  definition: They judged overall naturalness, with particular attention to the fluency of language switching.
+  definition_verbatim: true
+  location: Section 4.4 Subjective Naturalness
+  scale: pairwise A / B / no preference
+notes: Corpus audio quality (DNSMOS P.808) describes the training data and is not a model evaluation term.

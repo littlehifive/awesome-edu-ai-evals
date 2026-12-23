@@ -1,0 +1,26 @@
+entry: tutorduel
+sources:
+- https://arxiv.org/abs/2610.17203
+extracted: '2026-12-23'
+terms:
+- term: strong regret
+  level: metric
+  definition: Strong regret, computed from hidden utilities, sums the gaps of both displayed answers to
+    the user’s best answer.
+  definition_verbatim: true
+  location: Figure 1 caption; Section 3
+- term: excess strong regret
+  level: metric
+  definition: We define excess strong regret as R_{T}-G_{T} and report the share of random pairs’ excess
+    regret that a policy removes
+  definition_verbatim: true
+  location: Section 3
+- term: share of random pairs’ excess regret that a policy removes
+  level: metric
+  definition: Random pairs score 0, and a policy would score 100 only by reaching the floor G_T on every
+    question.
+  definition_verbatim: true
+  location: Section 4.1 (Benchmark score)
+  scale: 0-100
+notes: The scored system is a persona-selection policy. The LLM judge picks the preferred of two tutor
+  answers as a simulated student; no rubric dimensions are defined.

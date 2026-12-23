@@ -1,0 +1,126 @@
+entry: genai-html-simulation-release-protocol
+sources:
+- https://arxiv.org/abs/2611.15686
+extracted: '2026-12-23'
+terms:
+- term: Required layers present
+  level: criterion
+  definition: All layers required by the learning object's level are present.
+  definition_verbatim: false
+  location: Section 4.1
+  scale: pass/fail
+- term: Runs without console errors
+  level: criterion
+  definition: it runs without console errors in current desktop Chrome, Firefox, and Edge and remains
+    usable on a mobile browser
+  definition_verbatim: true
+  location: Section 4.1
+  scale: pass/fail
+- term: Verification metrics at default settings
+  level: criterion
+  definition: every verification metric meets its criterion at the default settings
+  definition_verbatim: true
+  location: Section 4.1
+  scale: pass/fail
+- term: Stress test
+  level: criterion
+  definition: a stress test (each control at its extremes and 40 random parameter combinations per file)
+    raises no runtime errors, and under-resolved settings produce a visible FAIL with an explanation
+  definition_verbatim: true
+  location: Section 4.1
+  scale: pass/fail
+- term: Instructor approval
+  level: criterion
+  definition: the instructor has approved the mathematics and physics.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: pass/fail
+- term: relative error (Erel)
+  level: metric
+  parent: Verification metrics at default settings
+  definition: Absolute difference between the in-page scalar and the reference, as a percentage of the
+    reference.
+  definition_verbatim: false
+  location: Section 4.1, Equation 1
+  scale: pass at 1% (2% for FDTD)
+- term: range-normalized root-mean-square error (NRMSE)
+  level: metric
+  parent: Verification metrics at default settings
+  definition: Root-mean-square error of a waveform against the reference, divided by the reference range.
+  definition_verbatim: false
+  location: Section 4.1, Equation 1
+  scale: pass at 1% (2% for FDTD)
+- term: C1 Content organization
+  level: criterion
+  definition: Structure and navigation of the material.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C2 Mathematical representation
+  level: criterion
+  definition: Quality of equation typesetting.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C3 Static visualization
+  level: criterion
+  definition: Support for static diagrams and plots.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C4 Interactive visualization
+  level: criterion
+  definition: How far learners can interact with visualizations.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C5 3D visualization
+  level: criterion
+  definition: Support for 3D views and data-driven 3D plots.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C6 Numerical simulation
+  level: criterion
+  definition: Native capability to run numerical models.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C7 Parameter interaction
+  level: criterion
+  definition: How learners can change parameters.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C8 Assessment integration
+  level: criterion
+  definition: Extent of built-in self-checks and scored items.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C9 Cross-platform access
+  level: criterion
+  definition: Licence, runtime and device requirements for using the material.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C10 Content integration
+  level: criterion
+  definition: Number of the five content layers in one artifact.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C11 Ease of updating
+  level: criterion
+  definition: Effort to change the material and confirm it stays correct.
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+- term: C12 Authoring demand
+  level: criterion
+  definition: Skill needed to author the material (reverse-coded).
+  definition_verbatim: false
+  location: Appendix B, Table 6
+  scale: 1-5 anchored levels
+notes: C1-C12 rate material formats (PPTX, LaTeX, MATLAB, HTML), not model outputs; the release conditions
+  judge the generated simulations. The student survey constructs are not listed.

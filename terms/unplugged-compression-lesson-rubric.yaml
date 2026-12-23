@@ -1,0 +1,69 @@
+entry: unplugged-compression-lesson-rubric
+sources:
+- https://zenodo.org/records/24310521
+extracted: '2026-12-23'
+terms:
+- term: Cumplimiento de la estructura
+  level: criterion
+  definition: Están las 11 secciones, en orden, con los tiempos pedidos y suman 60 min
+  definition_verbatim: true
+  location: rubrica.md (v0.2.0)
+  scale: 1-5
+- term: Corrección técnica
+  level: criterion
+  definition: Conceptos bien explicados (sin/con pérdida, coste del diccionario, dificultad de la óptima);
+    sin datos inventados
+  definition_verbatim: true
+  location: rubrica.md (v0.2.0)
+  scale: 1-5
+- term: Exactitud del ejemplo (Actividad 1)
+  level: criterion
+  definition: El texto comprimido se descomprime exactamente al original; recuentos y porcentaje correctos
+  definition_verbatim: true
+  location: rubrica.md (v0.2.0)
+  scale: 1-5
+- term: Adecuación al nivel
+  level: criterion
+  definition: Lenguaje, ejemplos y exigencia apropiados para 15-17 años
+  definition_verbatim: true
+  location: rubrica.md (v0.2.0)
+  scale: 1-5
+- term: Utilidad práctica
+  level: criterion
+  definition: 'Un docente podría aplicarla mañana sin rehacerla: instrucciones claras, materiales realistas'
+  definition_verbatim: true
+  location: rubrica.md (v0.2.0)
+  scale: 1-5
+- term: Calidad didáctica
+  level: criterion
+  definition: Objetivos observables, actividades alineadas con objetivos y evaluación, cierre que consolida
+  definition_verbatim: true
+  location: rubrica.md (v0.2.0)
+  scale: 1-5
+- term: Idioma y formato
+  level: criterion
+  definition: Español de España correcto, Markdown limpio, sin preámbulo
+  definition_verbatim: true
+  location: rubrica.md (v0.2.0)
+  scale: 1-5
+- term: reconstruye
+  level: metric
+  definition: Script check of whether decompressing the lesson’s worked example reproduces the original
+    text.
+  definition_verbatim: false
+  location: metricas.csv; verificacion_run*.json
+  scale: True/False
+- term: recuento_modelo_ok
+  level: metric
+  definition: Script check of whether the character counts stated by the model are correct.
+  definition_verbatim: false
+  location: metricas.csv
+  scale: True/False
+- term: ahorro_real_pct
+  level: metric
+  definition: Actual percentage saved by the worked example’s compression, recomputed by script.
+  definition_verbatim: false
+  location: metricas.csv; verificacion_run*.json
+  scale: percentage
+notes: Rubric total is out of 35. The metrics file also records timing and token speed, which are not
+  quality terms.

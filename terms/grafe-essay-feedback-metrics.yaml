@@ -1,0 +1,46 @@
+entry: grafe-essay-feedback-metrics
+sources:
+- https://aclanthology.org/2026.emnlp-main.1055/
+extracted: '2026-12-23'
+terms:
+- term: Structure-Aware Diagnosis
+  level: metric
+  definition: Assess whether the comment identifies important structural issues in the essay, such as unsupported
+    claims, weak evidence, insufficient source use, missing event consequences, or poorly connected ideas. Generic
+    comments or comments focusing only on surface-level issues should receive low scores.
+  definition_verbatim: true
+  location: Section 4, Evaluation Metrics; Appendix E, Tables 8-9
+  scale: 1-5 LLM judge
+- term: Structure-Grounded Actionability
+  level: metric
+  definition: Assess whether the comment provides specific and useful revision advice based on the diagnosed structural
+    problems, such as adding evidence, strengthening support relations, improving source use, clarifying causal
+    or temporal progression, or completing narrative event chains. Vague suggestions without structural grounding
+    should receive low scores.
+  definition_verbatim: true
+  location: Section 4, Evaluation Metrics; Appendix E, Tables 8-9
+  scale: 1-5 LLM judge
+- term: Structural Faithfulness
+  level: metric
+  definition: assess whether the structural claims in the feedback are supported by the essay and the correct graph.
+  definition_verbatim: true
+  location: Section 4, Evaluation Metrics; Appendix E, Tables 8-9
+  scale: 1-5 LLM judge
+- term: Overall Feedback Quality
+  level: metric
+  definition: the arithmetic mean of SAD and SGA scores
+  definition_verbatim: false
+  location: Section 4, Evaluation Metrics
+  scale: 1-5 LLM judge
+- term: BERTScore
+  level: metric
+  definition: Similarity of generated feedback to the expert-revised reference feedback, used as a supplementary
+    measure.
+  definition_verbatim: false
+  location: Section 4, Table 2
+- term: Quadratic Weighted Kappa
+  level: metric
+  definition: Agreement between predicted and gold essay trait scores.
+  definition_verbatim: false
+  location: Section 4, Table 3
+notes: QWK covers the ASAP++ trait scores (see asap-plus-plus).

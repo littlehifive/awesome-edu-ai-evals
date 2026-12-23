@@ -1,0 +1,24 @@
+entry: gakucho-benchmark
+sources:
+- https://arxiv.org/abs/2605.11663
+extracted: '2026-12-23'
+terms:
+- term: EM accuracy
+  level: metric
+  definition: Exact-match accuracy on multiple-choice items.
+  definition_verbatim: false
+  location: Section 7, Table 3
+- term: character-level F1
+  level: metric
+  definition: F1 computed over characters between the model answer and the reference, used for open-ended
+    items.
+  definition_verbatim: false
+  location: Section 7, Table 3
+- term: correctness
+  level: criterion
+  definition: Whether an open-ended response satisfies the prescribed correct condition and corresponds
+    to the officially correct answer type; judged by two human raters and by GPT-4o.
+  definition_verbatim: false
+  location: Section 8
+  scale: binary
+notes: Human and GPT-4o judge accuracy, raw agreement and Cohen kappa compare the two scoring routes.

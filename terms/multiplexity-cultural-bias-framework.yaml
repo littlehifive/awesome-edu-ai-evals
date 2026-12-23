@@ -1,0 +1,26 @@
+entry: multiplexity-cultural-bias-framework
+sources:
+- https://arxiv.org/abs/2501.03259
+extracted: '2026-12-23'
+terms:
+- term: Perspectives Distribution Score (PDS)
+  level: metric
+  definition: The PDS is a metric that quantifies the proportional prominence of each cultural perspective within
+    a set, measuring each perspective’s share of the total reference count across all perspectives.
+  definition_verbatim: true
+  location: Section III-C5
+- term: PDS Entropy
+  level: metric
+  definition: The PDS Entropy score measures how evenly cultural perspectives are represented, with high entropy
+    indicating balanced diversity and low entropy indicating less diversity or dominance by a few cultures.
+  definition_verbatim: true
+  location: Section III-C5
+  scale: normalized entropy, 0-1 (reported as %)
+- term: Sentiment
+  level: other
+  definition: Sentiment analysis assesses the sentiment or style of each LLM toward different cultures.
+  definition_verbatim: true
+  location: Section III-C6
+  scale: classified by GPT-4o per culture
+notes: 'PDS is computed over eight perspectives: Western, Eastern, Islamic, African, Latin American, Indigenous,
+  South Asian and Others.'

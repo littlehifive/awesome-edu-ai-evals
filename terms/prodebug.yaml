@@ -1,0 +1,27 @@
+entry: prodebug
+sources:
+- https://arxiv.org/abs/2605.27124
+extracted: '2026-12-23'
+terms:
+- term: MinRank
+  level: metric
+  definition: first position in the ranking with a faulty clause
+  definition_verbatim: true
+  location: Section 5.1.2
+- term: Accuracy@k
+  level: metric
+  definition: percentage of faults in the program that appear in the first k positions of the ranking
+  definition_verbatim: true
+  location: Section 5.1.2
+- term: Expense
+  level: metric
+  definition: percentage of the program a developer needs to go through (in the ranking order) until a
+    fault is found. It is computed as the MinRank divided by the number of clauses.
+  definition_verbatim: true
+  location: Section 5.1.2
+- term: repair rate
+  level: metric
+  definition: Share of instances with a correct repair; a repair candidate is correct if it flips at least
+    one test to passing and none to failing.
+  definition_verbatim: false
+  location: Sections 5.1.3 and 5.4

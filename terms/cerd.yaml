@@ -1,0 +1,73 @@
+entry: cerd
+sources:
+- https://arxiv.org/abs/2409.19691
+extracted: '2026-12-23'
+terms:
+- term: Exact Match
+  level: metric
+  definition: Share of items whose predicted labels or spans match the gold exactly.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: percent
+- term: Precision
+  level: metric
+  definition: Micro and macro precision on the classification and extraction tasks.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: percent
+- term: Recall
+  level: metric
+  definition: Micro and macro recall on the classification and extraction tasks.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: percent
+- term: F1 score
+  level: metric
+  definition: Micro and macro F1 on the classification and extraction tasks; seqeval for extraction.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: percent
+- term: Accuracy
+  level: metric
+  definition: Share of correct predictions, reported for one extraction or classification task.
+  definition_verbatim: false
+  location: Section 4.3 tables
+  scale: percent
+- term: BLEU
+  level: metric
+  definition: N-gram overlap of generated rhetorical sentences with references (BLEU-2, BLEU-4).
+  definition_verbatim: false
+  location: Section 4.2
+  scale: percent
+- term: ROUGE-L
+  level: metric
+  definition: Longest-common-subsequence overlap with the reference.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: percent
+- term: PPL
+  level: metric
+  definition: Perplexity of the generated sentence; lower is better.
+  definition_verbatim: false
+  location: Section 4.2
+- term: BERTScore
+  level: metric
+  definition: Contextual embedding similarity with the reference (precision, recall, F).
+  definition_verbatim: false
+  location: Section 4.2
+  scale: percent
+- term: Single-answer Rating
+  level: metric
+  definition: The Single-answer Rating metric asks the LLM to rate the generations on a scale from 1 to
+    5.
+  definition_verbatim: true
+  location: Section 4.2
+  scale: 1-5
+- term: Pairwise Ranking
+  level: metric
+  definition: The Pairwise Ranking metric asks the LLM to compare the generated sentences with the original
+    ones written in the essays.
+  definition_verbatim: true
+  location: Section 4.2
+  scale: percent better than reference
+notes: Ten people also rate the rhetoric generation task; the paper does not state separate human criteria.

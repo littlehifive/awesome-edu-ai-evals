@@ -1,0 +1,40 @@
+entry: math-qg-multi-agent-evaluation
+sources:
+- https://arxiv.org/abs/2511.03958
+extracted: '2026-12-23'
+terms:
+- term: Relevance
+  level: criterion
+  definition: Measures how well the generated questions align with example questions and the targeted
+    KC.
+  definition_verbatim: true
+  location: Section 3 (evaluation metrics)
+  scale: 1-5
+- term: Importance
+  level: criterion
+  definition: Assesses whether the question emphasizes key conceptual components of the targeted KC.
+  definition_verbatim: true
+  location: Section 3 (evaluation metrics)
+  scale: 1-5
+- term: Clarity
+  level: criterion
+  definition: Evaluates structural coherence and linguistic precision of a question to ensure it is easily
+    understood by middle-school students.
+  definition_verbatim: true
+  location: Section 3 (evaluation metrics)
+  scale: 1-5
+- term: Difficulty Matching
+  level: criterion
+  definition: Determines how well a question’s complexity aligns with the specified difficulty level (easy,
+    medium, hard).
+  definition_verbatim: true
+  location: Section 3 (evaluation metrics)
+  scale: 1-5
+- term: Answerability
+  level: criterion
+  definition: Evaluates whether a middle-school student can reasonably understand and respond to the question
+    based on the provided information.
+  definition_verbatim: true
+  location: Section 3 (evaluation metrics)
+  scale: 1-5
+notes: Scored by a GPT-4 judge; an average score over the five is also reported.

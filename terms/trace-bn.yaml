@@ -1,0 +1,96 @@
+entry: trace-bn
+sources:
+- https://arxiv.org/abs/2608.15223
+extracted: '2026-12-23'
+terms:
+- term: Schema validity
+  level: metric
+  definition: Schema validity requires a response to be valid JSON with all seven fields present, including
+    a parseable English natural_translation field.
+  definition_verbatim: true
+  location: Evaluation setup
+  scale: percentage
+- term: chrF++
+  level: metric
+  definition: Computed on extracted natural_translation strings against the teacher-model reference.
+  definition_verbatim: false
+  location: Evaluation setup
+- term: BLEU
+  level: metric
+  definition: Computed on extracted natural_translation strings against the teacher-model reference.
+  definition_verbatim: false
+  location: Evaluation setup
+- term: Word gloss accuracy
+  level: dimension
+  definition: Judged accuracy of the word-level glosses against the reference trace.
+  definition_verbatim: false
+  location: Field-level evaluation, evaluation setup and Table III
+  scale: 0-4 anchored ordinal
+- term: Literal translation accuracy
+  level: dimension
+  definition: Judged accuracy of the literal translation against the reference trace.
+  definition_verbatim: false
+  location: Field-level evaluation, evaluation setup and Table III
+  scale: 0-4 anchored ordinal
+- term: Natural translation accuracy
+  level: dimension
+  definition: Judged accuracy of the natural translation against the reference trace.
+  definition_verbatim: false
+  location: Field-level evaluation, evaluation setup and Table III
+  scale: 0-4 anchored ordinal
+- term: Grammar explanation accuracy
+  level: dimension
+  definition: Judged accuracy of the Bangla grammar explanation against the reference trace.
+  definition_verbatim: false
+  location: Field-level evaluation, evaluation setup and Table III
+  scale: 0-4 anchored ordinal
+- term: Learner-error diagnosis
+  level: dimension
+  definition: Judged quality of the plausible learner error given in the trace.
+  definition_verbatim: false
+  location: Field-level evaluation, evaluation setup and Table III
+  scale: 0-4 anchored ordinal
+- term: Practice alignment
+  level: dimension
+  definition: Judged alignment of the practice question and answer with the trace.
+  definition_verbatim: false
+  location: Field-level evaluation, evaluation setup and Table III
+  scale: 0-4 anchored ordinal
+- term: Overall tutoring quality
+  level: dimension
+  definition: Judged overall quality of the tutoring response.
+  definition_verbatim: false
+  location: Field-level evaluation, evaluation setup and Table III
+  scale: 0-4 anchored ordinal
+- term: Translation quality
+  level: dimension
+  definition: Educator rating of the translation in sampled supervision traces.
+  definition_verbatim: false
+  location: Human validation of the supervision traces
+  scale: 1-5 Likert
+- term: Grammar explanations
+  level: dimension
+  definition: Educator rating of the grammar explanation in sampled supervision traces.
+  definition_verbatim: false
+  location: Human validation of the supervision traces
+  scale: 1-5 Likert
+- term: Learner-mistake plausibility
+  level: dimension
+  definition: Educator rating of how plausible the learner mistake is.
+  definition_verbatim: false
+  location: Human validation of the supervision traces
+  scale: 1-5 Likert
+- term: Practice-question alignment
+  level: dimension
+  definition: Educator rating of how well the practice question is aligned.
+  definition_verbatim: false
+  location: Human validation of the supervision traces
+  scale: 1-5 Likert
+- term: Overall
+  level: dimension
+  definition: Educator rating of the trace overall.
+  definition_verbatim: false
+  location: Human validation of the supervision traces
+  scale: 1-5 Likert
+notes: Judge dimensions (0-4) score model outputs; the five 1-5 dimensions were rated by educators on
+  the supervision traces. The paper also reports throughput (Tok/s), not recorded here.

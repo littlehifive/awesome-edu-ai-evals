@@ -1,0 +1,45 @@
+entry: ee-eval
+sources:
+- https://arxiv.org/abs/2606.31012
+extracted: '2026-12-23'
+terms:
+- term: Structural Similarity
+  level: metric
+  definition: Structural similarity captures alignment in graph topology, reflecting interaction complexity and
+    control-flow patterns.
+  definition_verbatim: true
+  location: Section 3.3.1
+- term: Semantic Similarity
+  level: metric
+  definition: Embedding-based similarity of state labels, actions, events and metadata between the extracted and
+    ideal finite state machines.
+  definition_verbatim: false
+  location: Section 3.3.2
+- term: Behavioural Coherence
+  level: metric
+  definition: FSM isomorphism score, 1 when structural and semantic signatures match exactly and 0 otherwise, measuring
+    whether interactions unfold consistently.
+  definition_verbatim: false
+  location: Section 3.3, Figure 2
+  scale: binary
+- term: Functional correctness
+  level: dimension
+  definition: Human rating dimension for the generated explorable explanation.
+  definition_verbatim: false
+  location: Section 4 (human evaluation)
+- term: Visual quality
+  level: dimension
+  definition: Human rating dimension for the generated explorable explanation.
+  definition_verbatim: false
+  location: Section 4 (human evaluation)
+- term: Interactivity
+  level: dimension
+  definition: Human rating dimension for the generated explorable explanation.
+  definition_verbatim: false
+  location: Section 4 (human evaluation)
+- term: Pedagogical effectiveness
+  level: dimension
+  definition: Human rating dimension for the generated explorable explanation.
+  definition_verbatim: false
+  location: Section 4 (human evaluation)
+notes: The final EE-Eval score is a weighted combination of the FSM metrics.

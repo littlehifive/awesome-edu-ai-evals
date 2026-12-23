@@ -1,0 +1,38 @@
+entry: geodial
+sources:
+- https://arxiv.org/abs/2606.12419
+extracted: '2026-12-23'
+terms:
+- term: Macro-F1
+  level: metric
+  definition: Macro-averaged F1 for the predicted act, subact and feedback type.
+  definition_verbatim: false
+  location: Evaluation section, Metrics
+- term: BLEU
+  level: metric
+  definition: Overlap of the generated teacher utterance with the reference utterance.
+  definition_verbatim: false
+  location: Evaluation section, Metrics
+- term: BERTScore
+  level: metric
+  definition: Embedding similarity of the generated teacher utterance with the reference utterance.
+  definition_verbatim: false
+  location: Evaluation section, Metrics
+- term: Prediction
+  level: metric
+  definition: Highlight score (accuracy and F1) for predicting the set of diagram elements to highlight,
+    per element category.
+  definition_verbatim: false
+  location: Evaluation section, Metrics
+- term: Decision
+  level: metric
+  definition: Highlight score reported alongside Prediction to handle the frequent cases where the ground-truth
+    highlight set is empty.
+  definition_verbatim: false
+  location: Evaluation section, Metrics
+- term: Combined F1
+  level: metric
+  definition: Like the Prediction F1 score, except that each True Positive contributes its corresponding
+    Decision F1 score instead of a value of 1.
+  definition_verbatim: false
+  location: Table 2, Section E

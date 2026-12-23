@@ -1,0 +1,258 @@
+entry: programming-education-scenarios-phung
+sources:
+- https://arxiv.org/abs/2306.17156
+extracted: '2026-12-23'
+terms:
+- term: Program repair
+  level: category
+  definition: One of six programming education scenarios, each with its own quality attributes.
+  definition_verbatim: false
+  location: Section 3
+- term: Hint generation
+  level: category
+  definition: One of six programming education scenarios, each with its own quality attributes.
+  definition_verbatim: false
+  location: Section 4
+- term: Grading feedback
+  level: category
+  definition: One of six programming education scenarios, each with its own quality attributes.
+  definition_verbatim: false
+  location: Section 5
+- term: Pair programming
+  level: category
+  definition: One of six programming education scenarios, each with its own quality attributes.
+  definition_verbatim: false
+  location: Section 6
+- term: Contextualized explanation
+  level: category
+  definition: One of six programming education scenarios, each with its own quality attributes.
+  definition_verbatim: false
+  location: Section 7
+- term: Task synthesis
+  level: category
+  definition: One of six programming education scenarios, each with its own quality attributes.
+  definition_verbatim: false
+  location: Section 8
+- term: Correct
+  level: criterion
+  parent: Program repair
+  definition: captures whether the generated program is correct w.r.t. the problem specification
+  definition_verbatim: true
+  location: Section 3
+  scale: binary
+- term: EditTokens
+  level: metric
+  parent: Program repair
+  definition: captures the token-based edit distance between the generated program and the buggy program.
+  definition_verbatim: true
+  location: Section 3
+  scale: non-negative number, lower is better
+- term: HCorrect
+  level: criterion
+  parent: Hint generation
+  definition: captures whether the generated hint provides correct information for resolving issues in
+    the student’s buggy program.
+  definition_verbatim: true
+  location: Section 4
+  scale: binary
+- term: HInformative
+  level: criterion
+  parent: Hint generation
+  definition: captures whether the generated hint provides useful information to help the student resolve
+    bug(s)
+  definition_verbatim: true
+  location: Section 4
+  scale: binary
+- term: HConceal
+  level: criterion
+  parent: Hint generation
+  definition: captures that the information in the generated hint is not too detailed, so the student
+    would also have to reason about implementing the fixes
+  definition_verbatim: true
+  location: Section 4
+  scale: binary
+- term: HComprehensible
+  level: criterion
+  parent: Hint generation
+  definition: captures whether the generated hint is easy to understand, presented in a readable format,
+    and doesn’t contain redundant information.
+  definition_verbatim: true
+  location: Section 4
+  scale: binary
+- term: HOverall
+  level: criterion
+  parent: Hint generation
+  definition: is 1, i.e., good quality, only if the generated hint satisfies all the four quality attributes
+    mentioned above.
+  definition_verbatim: true
+  location: Section 4
+  scale: binary
+- term: ECorrect
+  level: criterion
+  parent: Hint generation
+  definition: captures whether the generated explanation contains correct reasoning behind the generated
+    hint
+  definition_verbatim: true
+  location: Section 4
+  scale: binary
+- term: Overall
+  level: criterion
+  parent: Hint generation
+  definition: is 1 only when both the HOverall and ECorrect attributes are 1.
+  definition_verbatim: true
+  location: Section 4
+  scale: binary
+- term: Match
+  level: criterion
+  parent: Grading feedback
+  definition: captures the exact match between the points w.r.t. grading rubric provided by the method
+    and that provided by the human evaluator during annotation.
+  definition_verbatim: true
+  location: Section 5
+  scale: binary
+- term: D-Total
+  level: metric
+  parent: Grading feedback
+  definition: captures the absolute difference between the total points provided by the method and that
+    provided by the human evaluator during annotation.
+  definition_verbatim: true
+  location: Section 5
+  scale: point difference, lower is better
+- term: D-ProgramFormat
+  level: metric
+  parent: Grading feedback
+  definition: Absolute difference from the human points on the rubric dimension of program format.
+  definition_verbatim: false
+  location: Section 5
+  scale: point difference, lower is better
+- term: D-TimeComplexity
+  level: metric
+  parent: Grading feedback
+  definition: Absolute difference from the human points on the rubric dimension of time complexity.
+  definition_verbatim: false
+  location: Section 5
+  scale: point difference, lower is better
+- term: D-SpaceComplexity
+  level: metric
+  parent: Grading feedback
+  definition: Absolute difference from the human points on the rubric dimension of space complexity.
+  definition_verbatim: false
+  location: Section 5
+  scale: point difference, lower is better
+- term: D-CorrectGeneral
+  level: metric
+  parent: Grading feedback
+  definition: Absolute difference from the human points on the rubric dimension of correctness for general
+    inputs.
+  definition_verbatim: false
+  location: Section 5
+  scale: point difference, lower is better
+- term: D-CorrectEdge
+  level: metric
+  parent: Grading feedback
+  definition: Absolute difference from the human points on the rubric dimension of correctness for edge
+    cases.
+  definition_verbatim: false
+  location: Section 5
+  scale: point difference, lower is better
+- term: Correct
+  level: criterion
+  parent: Pair programming
+  definition: captures whether the completed program is correct w.r.t. the problem specification
+  definition_verbatim: true
+  location: Section 6
+  scale: binary
+- term: ContextKept
+  level: criterion
+  parent: Pair programming
+  definition: captures whether the completed program keeps the context of the partial program, e.g., variable
+    names.
+  definition_verbatim: true
+  location: Section 6
+  scale: binary
+- term: EditLines
+  level: metric
+  parent: Pair programming
+  definition: captures the line-based edit distance between the completed program and the partial program.
+  definition_verbatim: true
+  location: Section 6
+  scale: non-negative number, lower is better
+- term: Overall
+  level: criterion
+  parent: Pair programming
+  definition: is 1 only when both the Correct and ContextKept attributes are 1.
+  definition_verbatim: true
+  location: Section 6
+  scale: binary
+- term: Correct
+  level: criterion
+  parent: Contextualized explanation
+  definition: captures whether the generated explanation contains correct information about the specific
+    part in the context of the whole program.
+  definition_verbatim: true
+  location: Section 7
+  scale: binary
+- term: Complete
+  level: criterion
+  parent: Contextualized explanation
+  definition: captures whether the generated explanation contains complete information in the context
+    of the whole program.
+  definition_verbatim: true
+  location: Section 7
+  scale: binary
+- term: Comprehensible
+  level: criterion
+  parent: Contextualized explanation
+  definition: captures whether the generated explanation is easy to understand, presented in a readable
+    format, and doesn’t contain redundant information.
+  definition_verbatim: true
+  location: Section 7
+  scale: binary
+- term: Overall
+  level: criterion
+  parent: Contextualized explanation
+  definition: is 1 only when if the generated explanation satisfies all the three attributes mentioned
+    above.
+  definition_verbatim: true
+  location: Section 7
+  scale: binary
+- term: Correct
+  level: criterion
+  parent: Task synthesis
+  definition: captures whether the generated new problem is correct in terms of its description and specification,
+    and can be solved.
+  definition_verbatim: true
+  location: Section 8
+  scale: binary
+- term: Simpler
+  level: criterion
+  parent: Task synthesis
+  definition: captures whether the generated new problem is simpler than the input problem.
+  definition_verbatim: true
+  location: Section 8
+  scale: binary
+- term: SimilarBugs
+  level: criterion
+  parent: Task synthesis
+  definition: captures whether the generated new buggy program has bug(s) similar to bug(s) in the student’s
+    buggy program.
+  definition_verbatim: true
+  location: Section 8
+  scale: binary
+- term: MinimalBugs
+  level: criterion
+  parent: Task synthesis
+  definition: captures that the generated new buggy program doesn’t contain any other bugs.
+  definition_verbatim: true
+  location: Section 8
+  scale: binary
+- term: Overall
+  level: criterion
+  parent: Task synthesis
+  definition: is 1 only if the generated new problem and new buggy program jointly satisfy all the four
+    attributes mentioned earlier.
+  definition_verbatim: true
+  location: Section 8
+  scale: binary
+notes: Attribute names repeat across scenarios; parent gives the scenario. The grading-feedback D- variants
+  refer to the five-dimension rubric used to grade the student program.

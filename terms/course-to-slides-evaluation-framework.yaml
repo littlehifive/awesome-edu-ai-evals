@@ -1,0 +1,99 @@
+entry: course-to-slides-evaluation-framework
+sources:
+- https://ijcaonline.org/archives/volume187/number94/ao-2026-ijca-926616.pdf
+extracted: '2026-12-23'
+terms:
+- term: BERTScore
+  level: metric
+  definition: BERTScore evaluates semantic similarity between generated and source content using contextual
+    token embeddings
+  definition_verbatim: true
+  location: Section 5.1
+- term: Cosine Similarity
+  level: metric
+  definition: Cosine similarity measures semantic alignment between vectorized representations of generated
+    and source content.
+  definition_verbatim: true
+  location: Section 5.2
+- term: Context Match Score
+  level: metric
+  definition: The Context Match Score (CMS) evaluates alignment between generated content and intended
+    instructional goals by measuring semantic and keyword consistency with expected learning objectives.
+  definition_verbatim: true
+  location: Section 5.3
+- term: Perplexity
+  level: metric
+  definition: Perplexity measures the predictability of generated text under a language model
+  definition_verbatim: true
+  location: Section 5.4
+- term: Entropy
+  level: metric
+  definition: Entropy quantifies lexical variability by measuring unpredictability in token selection
+  definition_verbatim: true
+  location: Section 5.5
+- term: Distinct-N
+  level: metric
+  definition: Distinct-N measures the proportion of unique n-grams in generated text
+  definition_verbatim: true
+  location: Section 5.6
+- term: Self-BLEU
+  level: metric
+  definition: Self-BLEU evaluates redundancy by computing BLEU overlap among generated outputs
+  definition_verbatim: true
+  location: Section 5.7
+- term: Type–Token Ratio
+  level: metric
+  definition: Type–Token Ratio (TTR) measures vocabulary richness by comparing the number of unique word
+    types to the total number of tokens
+  definition_verbatim: true
+  location: Section 5.8
+- term: LLM-Eval Score
+  level: metric
+  definition: 'The LLM-Eval Score is a rubric-based, LLM-assisted evaluation that assesses generated slides
+    across five criteria: readability, structure, coverage, formatting, and usability.'
+  definition_verbatim: true
+  location: Section 5.9
+  scale: mean of 1-5 criterion scores
+- term: Readability
+  level: criterion
+  parent: LLM-Eval Score
+  definition: Evaluate clarity, flow, and adherence to the Microsoft Writing Style Guide.
+  definition_verbatim: true
+  location: Appendix A.1
+  scale: 1-5
+- term: Content Alignment
+  level: criterion
+  parent: LLM-Eval Score
+  definition: Assess alignment between slide titles and content.
+  definition_verbatim: true
+  location: Appendix A.1
+  scale: 1-5
+- term: Coverage
+  level: criterion
+  parent: LLM-Eval Score
+  definition: Check whether key themes from the source material are included.
+  definition_verbatim: true
+  location: Appendix A.1
+  scale: 1-5
+- term: Formatting
+  level: criterion
+  parent: LLM-Eval Score
+  definition: Evaluate adherence to formatting guidelines.
+  definition_verbatim: true
+  location: Appendix A.1
+  scale: 1-5
+- term: Usability
+  level: criterion
+  parent: LLM-Eval Score
+  definition: Assess practical instructional value.
+  definition_verbatim: true
+  location: Appendix A.1
+  scale: 1-5
+- term: Rule Compliance Score
+  level: metric
+  definition: RCS measures adherence to predefined structural, formatting, and instructional rules
+  definition_verbatim: true
+  location: Section 5.10
+  scale: 0-1
+notes: 'Section 5.9 names ''structure'' as a criterion; the printed prompt has Content Alignment instead.
+  RCS rule categories: Coverage, Content Alignment, Formatting, Readability, Usability.'

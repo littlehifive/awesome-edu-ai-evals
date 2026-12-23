@@ -1,0 +1,66 @@
+entry: keyword-mnemonic-quality-rubric
+sources:
+- https://arxiv.org/abs/2409.13952
+extracted: '2026-12-23'
+terms:
+- term: imageability
+  level: criterion
+  definition: 'High (5): The sentence evokes a vivid and detailed mental image, making it easy to visualize
+    the scene or situation described in the sentence.'
+  definition_verbatim: true
+  location: Appendix D.2, Table 10
+  scale: 5-point Likert
+- term: coherence
+  level: criterion
+  definition: 'High (5): The sentence is highly coherent: the meaning is clear, and the wording is natural.'
+  definition_verbatim: true
+  location: Appendix D.2, Table 11
+  scale: 5-point Likert
+- term: usefulness
+  level: criterion
+  definition: 'High (5): The sentence given is a useful tool for memorizing the vocabulary word. It will
+    help me remember the meaning of the word, or I imagine it would be helpful to others.'
+  definition_verbatim: true
+  location: Appendix D.2, Table 12
+  scale: 5-point Likert
+- term: ImageReward (IMR)
+  level: metric
+  definition: The imageability of the verbal cue is then set as the maximum ImageReward score (IMR) between
+    the verbal cue and the generated images.
+  definition_verbatim: true
+  location: Section 4.2.2
+- term: Perplexity (PPL)
+  level: metric
+  definition: For coherence, we calculate the perplexity (PPL) of the verbal cue using the open-source
+    LLM Llama3-8B
+  definition_verbatim: true
+  location: Section 4.2.2
+- term: Imageability (word-level)
+  level: metric
+  definition: Ranking criterion for the keywords, taken from prior work.
+  definition_verbatim: false
+  location: Section 4.2.1, Table 1
+- term: Syllable Ratio
+  level: metric
+  definition: Syllable ratio is calculated by dividing the number of keywords by the total number of syllables,
+    assessing how well the keywords align with the syllables of the target word.
+  definition_verbatim: true
+  location: Section 4.2.1
+- term: Phonetic Sim.
+  level: metric
+  definition: Levenshtein distance between the concatenated IPAs of the keywords and that of the target
+    word.
+  definition_verbatim: false
+  location: Section 4.2.1
+- term: Orthographic Sim.
+  level: metric
+  definition: Orthographic similarity between keywords and target word, a ranking criterion.
+  definition_verbatim: false
+  location: Section 4.2.1
+- term: Semantic Sim.
+  level: metric
+  definition: Semantic similarity between keywords and target word, a ranking criterion.
+  definition_verbatim: false
+  location: Section 4.2.1
+notes: The verbatim definitions of the three rated criteria are the top score level; levels 3 and 1 are
+  also printed.

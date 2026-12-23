@@ -1,0 +1,32 @@
+entry: testhallvqa
+sources:
+- https://arxiv.org/abs/2609.13158
+extracted: '2026-12-23'
+terms:
+- term: F1-R2
+  level: metric
+  definition: a unified evaluation metric that jointly integrates the assessment of visual reasoning ability
+    and robustness to redundant visual distractions
+  definition_verbatim: true
+  location: Section 1, Section 3.5
+- term: S_RT
+  level: metric
+  parent: F1-R2
+  definition: 'Retrieval score: based on the slope (rotation angle) of performance decay as redundant
+    pages are added.'
+  definition_verbatim: false
+  location: Section 3.5
+  scale: 0-1
+- term: S_RN
+  level: metric
+  parent: F1-R2
+  definition: 'Reasoning score: accuracy under the last (most redundant) regime.'
+  definition_verbatim: false
+  location: Section 3.5
+  scale: 0-1
+- term: accuracy
+  level: metric
+  definition: Average LLM-as-a-judge correctness score over a regime.
+  definition_verbatim: false
+  location: Section 3.5, Appendix G
+  scale: 0-1 per output

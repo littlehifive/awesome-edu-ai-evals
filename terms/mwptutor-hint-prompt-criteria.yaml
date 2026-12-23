@@ -1,0 +1,43 @@
+entry: mwptutor-hint-prompt-criteria
+sources:
+- https://arxiv.org/abs/2402.09216
+extracted: '2026-12-23'
+terms:
+- term: Grammatical
+  level: criterion
+  definition: Is linguistically and grammatically correct.
+  definition_verbatim: true
+  location: Section 5.3 and Figure 6
+  scale: binary
+- term: Not Reveal
+  level: criterion
+  definition: Does not reveal the final answer for the step.
+  definition_verbatim: true
+  location: Section 5.3 and Figure 6
+  scale: binary
+- term: Relevant
+  level: criterion
+  definition: Addresses the step and the only way to correctly answer the question is to complete the current step.
+  definition_verbatim: true
+  location: Section 5.3 and Figure 6
+  scale: binary
+- term: Not Redundant
+  level: criterion
+  definition: Is not redundant to what the student already said in the previous step ie it makes sense to ask this
+    question after the previous response.
+  definition_verbatim: true
+  location: Section 5.3 and Figure 6
+  scale: binary
+- term: Specific
+  level: criterion
+  definition: Is specific to the step, and not just a vague lead-on statement.
+  definition_verbatim: true
+  location: Section 5.3 and Figure 6
+  scale: binary
+- term: Helpful
+  level: criterion
+  definition: Can help the student make progress in the current step, given the previous student’s utterance.
+  definition_verbatim: true
+  location: Section 5.3 and Figure 6
+  scale: binary
+notes: Relevant and Not Redundant apply to hints only; Specific and Helpful to prompts only.

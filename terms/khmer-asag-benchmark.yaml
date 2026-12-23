@@ -1,0 +1,37 @@
+entry: khmer-asag-benchmark
+sources:
+- https://huggingface.co/datasets/phorknorak/khmer-asag-benchmark
+extracted: '2026-12-23'
+terms:
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: 'Primary metric: chance-corrected agreement between predicted and teacher scores with quadratic penalties.'
+  definition_verbatim: false
+  location: dataset card (report metrics)
+- term: Accuracy
+  level: metric
+  definition: Share of answers whose predicted score label matches the teacher's.
+  definition_verbatim: false
+  location: dataset card (report metrics)
+- term: macro-F1
+  level: metric
+  definition: F1 averaged over score labels.
+  definition_verbatim: false
+  location: dataset card (report metrics)
+- term: exact raw-mark agreement
+  level: metric
+  definition: Share of answers where the predicted raw mark equals the teacher's mark.
+  definition_verbatim: false
+  location: dataset card (report metrics)
+- term: within-one-point agreement
+  level: metric
+  definition: Share of answers where the predicted mark is within one point of the teacher's.
+  definition_verbatim: false
+  location: dataset card (report metrics)
+- term: Student Score
+  level: other
+  definition: Teacher-assigned raw mark, including the documented correction below
+  definition_verbatim: true
+  location: dataset card, column table
+  scale: 0 to Max Score
+notes: score_label is the normalized score binned to 0-4.

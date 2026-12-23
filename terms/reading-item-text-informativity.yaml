@@ -1,0 +1,63 @@
+entry: reading-item-text-informativity
+sources:
+- https://arxiv.org/abs/2404.07720
+- https://aclanthology.org/2024.readi-1.3/
+extracted: '2026-12-23'
+terms:
+- term: text informativity
+  level: metric
+  definition: the difference between answerability and guessability
+  definition_verbatim: true
+  location: Section 3; Section 4.4
+  scale: difference of accuracies
+- term: answerability
+  level: metric
+  definition: the response accuracy of high-performing test takers when they have access to the text
+  definition_verbatim: true
+  location: Section 3; Section 4.4
+  scale: accuracy over answer options
+- term: guessability
+  level: metric
+  definition: their response accuracy when guessing the correct answer without seeing the text
+  definition_verbatim: true
+  location: Section 3; Section 4.4
+  scale: accuracy over answer options
+- term: item quality rating
+  level: other
+  definition: Annotators were asked to respond to the items again and additionally rate the quality of
+    each item on a scale from 1 (unusable) to 5 (perfect).
+  definition_verbatim: true
+  location: Section 4.4
+  scale: 1 (unusable) to 5 (perfect)
+- term: The item refers to the content of the text.
+  level: criterion
+  parent: item quality rating
+  definition: The item refers to the content of the text.
+  definition_verbatim: true
+  location: Section 4.4
+- term: The item is comprehensible and grammatically correct.
+  level: criterion
+  parent: item quality rating
+  definition: The item is comprehensible and grammatically correct.
+  definition_verbatim: true
+  location: Section 4.4
+- term: The item is unambiguously answerable.
+  level: criterion
+  parent: item quality rating
+  definition: The item is unambiguously answerable.
+  definition_verbatim: true
+  location: Section 4.4
+- term: The item is answerable without additional world knowledge.
+  level: criterion
+  parent: item quality rating
+  definition: The item is answerable without additional world knowledge.
+  definition_verbatim: true
+  location: Section 4.4
+- term: The item is only answerable after reading the text (not through world knowledge alone).
+  level: criterion
+  parent: item quality rating
+  definition: The item is only answerable after reading the text (not through world knowledge alone).
+  definition_verbatim: true
+  location: Section 4.4
+notes: The five listed criteria guide the single quality rating; annotators weighted them freely. Inter-annotator
+  and human-LLM agreement are also reported.

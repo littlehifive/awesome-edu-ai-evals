@@ -1,0 +1,76 @@
+entry: eloquent-2025-sensemaking
+sources:
+- https://arxiv.org/abs/2507.12143
+extracted: '2026-12-23'
+terms:
+- term: Relevance
+  level: metric
+  definition: Relevance measures how much a given set of questions and text relate to each other.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: mean rank among 4 systems
+- term: Coverage
+  level: metric
+  definition: Coverage measures how uniformly the questions cover different parts of the text.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: mean rank among 4 systems
+- term: Diversity
+  level: metric
+  definition: Diversity estimates how uniquely different questions cover different parts of the text.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: mean rank among 4 systems
+- term: cover the material well
+  level: criterion
+  definition: LLM-judge ranking category for how well a question set covers the learning material.
+  definition_verbatim: false
+  location: Section 4.2, Figure 4, Table 4
+  scale: rank 1-3 among triplets
+- term: require thinking about different parts of the material
+  level: criterion
+  definition: LLM-judge ranking category for whether the questions make a student think about different
+    parts of the material.
+  definition_verbatim: false
+  location: Section 4.2, Figure 4, Table 4
+  scale: rank 1-3 among triplets
+- term: useful for learning the material
+  level: criterion
+  definition: LLM-judge ranking category for how useful a question set is for learning the material.
+  definition_verbatim: false
+  location: Section 4.2, Figure 4, Table 4
+  scale: rank 1-3 among triplets
+- term: useful for learning to reason about the material
+  level: criterion
+  definition: LLM-judge ranking category for how useful a question set is for learning to reason about
+    the material.
+  definition_verbatim: false
+  location: Section 4.2, Figure 4, Table 4
+  scale: rank 1-3 among triplets
+- term: ROUGE-L Recall
+  level: metric
+  definition: We preferred the Recall variant to ROUGE-L F1 because most of the answers are reasonably
+    long, and we did not want to penalize longer answers.
+  definition_verbatim: true
+  location: Section 5.1
+- term: answer is correct
+  level: criterion
+  definition: Manual rating of whether a Student answer is correct.
+  definition_verbatim: false
+  location: Section 5.3, Figure 6, Table 11
+  scale: 1-5 Likert
+- term: answer is based solely on the material
+  level: criterion
+  definition: Manual rating of whether a Student answer was created using only the provided texts.
+  definition_verbatim: false
+  location: Section 5.3, Figure 6, Table 11
+  scale: 1-5 Likert
+- term: answer rating
+  level: other
+  definition: Evaluator systems rate the quality of each answer to a question against the reference text;
+    they are checked with adversarial inputs and agreement between systems.
+  definition_verbatim: false
+  location: Section 6
+  scale: 0-100 (baseline 0-5)
+notes: Teacher, Student and Evaluator tracks. Teacher scores are also manually revised for a small subset
+  using the same four categories.

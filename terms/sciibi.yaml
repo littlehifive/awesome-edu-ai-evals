@@ -1,0 +1,55 @@
+entry: sciibi
+sources:
+- https://arxiv.org/abs/2602.18466
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: the percentage of clips where the predicted label matches any valid ground truth label (accounting
+    for clips with multiple acceptable codings)
+  definition_verbatim: true
+  location: Metrics and Invalid Outputs
+- term: macro-averaged F1
+  level: metric
+  definition: Macro-averaged F1 over the classification labels, reported for completeness.
+  definition_verbatim: false
+  location: Metrics and Invalid Outputs
+- term: precision
+  level: metric
+  definition: Macro-averaged precision, reported for completeness.
+  definition_verbatim: false
+  location: Metrics and Invalid Outputs
+- term: recall
+  level: metric
+  definition: Macro-averaged recall, reported for completeness.
+  definition_verbatim: false
+  location: Metrics and Invalid Outputs
+- term: Evidence Quality Score (EQS)
+  level: axis
+  definition: Human-rated quality of the evidence a model cites for its label.
+  definition_verbatim: false
+  location: Section 4.4, Evidence Quality Analysis
+  scale: 1-3
+- term: Alignment
+  level: dimension
+  parent: Evidence Quality Score (EQS)
+  definition: does the cited evidence support the predicted category?
+  definition_verbatim: true
+  location: Section 4.4, Evidence Quality Analysis
+  scale: 1-3
+- term: Sufficiency
+  level: dimension
+  parent: Evidence Quality Score (EQS)
+  definition: is enough evidence provided to justify the prediction?
+  definition_verbatim: true
+  location: Section 4.4, Evidence Quality Analysis
+  scale: 1-3
+- term: Specificity
+  level: dimension
+  parent: Evidence Quality Score (EQS)
+  definition: does the evidence reference concrete transcript spans or timestamps rather than vague descriptions?
+  definition_verbatim: true
+  location: Section 4.4, Evidence Quality Analysis
+  scale: 1-3
+notes: The four Core Instructional Practices (BI, D1, D2, D3) and Low/High sophistication are the labels
+  predicted, not listed as terms.

@@ -1,0 +1,25 @@
+entry: cquae
+sources:
+- https://aclanthology.org/2024.jeptalnrecital-taln.4/
+extracted: '2026-12-23'
+terms:
+- term: ROUGE
+  level: metric
+  definition: ROUGE mesure la similarité entre les réponses générées et les réponses de référence en évaluant
+    la correspondance des n-grams
+  definition_verbatim: true
+  location: Section 5.1 (in French)
+- term: BERTScore
+  level: metric
+  definition: BERTScore compare la similarité sémantique à l’aide des plongements de mots.
+  definition_verbatim: true
+  location: Section 5.1 (in French)
+- term: GPT
+  level: metric
+  definition: L’évaluation par GPT (version gpt-3.5-turbo-0125) se fait en donnant une réponse de référence
+    et une générée pour obtenir une note de 0 à 10 mais aussi une explication sur la qualité suivant des
+    critères que nous avons définis.
+  definition_verbatim: true
+  location: Section 5.1 (in French)
+  scale: 0-10
+notes: ROUGE is reported as R-1 and R-L. The criteria given to the GPT judge are not printed in the paper.

@@ -1,0 +1,47 @@
+entry: theorem-explain-bench
+sources:
+- https://arxiv.org/abs/2502.19400
+extracted: '2026-12-23'
+terms:
+- term: Accuracy and Depth
+  level: dimension
+  definition: Evaluates whether the narration provides a precise and well-structured explanation of the
+    theorem, offering both intuitive insights and rigorous justifications for why it holds.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: 0-1 (humans used 0 / 0.5 / 1)
+- term: Visual Relevance
+  level: dimension
+  definition: Assesses whether the video frames effectively align with the theorem’s concepts and derivations,
+    reinforcing the explanation through appropriate visual representations.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: 0-1 (humans used 0 / 0.5 / 1)
+- term: Logical Flow
+  level: dimension
+  definition: Examines whether the video follows a clear and coherent structure, ensuring a logical progression
+    that builds upon ideas effectively.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: 0-1 (humans used 0 / 0.5 / 1)
+- term: Element Layout
+  level: dimension
+  definition: Evaluates whether visual elements are well-positioned and appropriately sized within the
+    frame, avoiding unintended overlap and ensuring clarity in presentation.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: 0-1 (humans used 0 / 0.5 / 1)
+- term: Visual Consistency
+  level: dimension
+  definition: Assesses whether the motions are smooth, and whether the visual style remains uniform across
+    frames.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: 0-1 (humans used 0 / 0.5 / 1)
+- term: Overall Score
+  level: metric
+  definition: The overall score (ranging from 0 to 1) is then computed as the geometric mean of all dimensions.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+  scale: 0-1
+notes: The paper also reports the success rate of video generation for the agents.

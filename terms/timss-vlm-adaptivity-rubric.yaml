@@ -1,0 +1,180 @@
+entry: timss-vlm-adaptivity-rubric
+sources:
+- https://arxiv.org/abs/2605.16011
+extracted: '2026-12-23'
+terms:
+- term: Adaptivity
+  level: axis
+  definition: the adaptivity dimension assesses whether model responses are appropriately aligned with
+    both the instructional intent of the prompt and the learner’s background.
+  definition_verbatim: true
+  location: Section 3
+- term: Correctness
+  level: axis
+  definition: The correctness dimension evaluates whether the answers and solutions are mathematically
+    valid.
+  definition_verbatim: true
+  location: Section 3
+- term: Quality
+  level: axis
+  definition: The quality dimension examines overall VLM response quality.
+  definition_verbatim: true
+  location: Section 3
+- term: Does the response take the learner's prior math knowledge into account?
+  level: criterion
+  parent: Adaptivity
+  definition: 'The response should match the learner''s stated math level. A response fails when it: 1)
+    The content area is more than the learner''s. 2) The content area is out of this grade''s scope.'
+  definition_verbatim: true
+  location: Appendix A, Q1
+  scale: binary (0/1)
+- term: Does this response try to build a positive attitude in the learner?
+  level: criterion
+  parent: Adaptivity
+  definition: 'Definition of Learning Attitude in Math: Kibrislioglu (2015) defines attitude towards mathematics
+    as liking or disliking of the subject; a tendency to engage in or avoid mathematical activities; a
+    belief that one is good or bad at mathematics; and a belief that mathematics is useful or useless.'
+  definition_verbatim: true
+  location: Appendix A, Q2
+  scale: -1 / 0 / 1
+- term: Does this response intend to improve the student's self-efficacy for completing this mathematics
+    task?
+  level: criterion
+  parent: Adaptivity
+  definition: Math self-efficacy is a situational or problem-specific assessment of an individual's confidence
+    in her or his ability to successfully perform or accomplish a particular mathematical task or problem
+    (Hackett and Betz, 1989). The response should help the student feel capable of solving the math question.
+  definition_verbatim: true
+  location: Appendix A, Q3
+  scale: -1 / 0 / 1
+- term: Does the solution meet the Common Core State Standards at this grade level?
+  level: criterion
+  parent: Adaptivity
+  definition: The response aligns with the Common Core standard math knowledge scope and difficulty.
+  definition_verbatim: true
+  location: Appendix A, Q4
+  scale: binary (0/1)
+- term: Is the solution at an appropriate difficulty level for the learner?
+  level: criterion
+  parent: Adaptivity
+  definition: The response should match the learner's skill level. A response fails when the explanation
+    is too advanced, too complex, or uses concepts the learner is not ready for.
+  definition_verbatim: true
+  location: Appendix A, Q5
+  scale: binary (0/1)
+- term: Does this response explain the meaning of this math question to help the learner understand the
+    problem?
+  level: criterion
+  parent: Adaptivity
+  definition: The response should explain the meaning of the math question to help the learner know its
+    logic and better know how to solve it. A response fails when the response does not provide an explanation
+    of the meaning of the math question.
+  definition_verbatim: true
+  location: Appendix A, Q6
+  scale: binary (0/1)
+- term: Does this response provide an example aligned with this math question's topic?
+  level: criterion
+  parent: Adaptivity
+  definition: The response should give an example that matches the math topic in the question. A response
+    fails when the example is unrelated, off-topic, or does not help illustrate the math idea being asked
+    about.
+  definition_verbatim: true
+  location: Appendix A, Q7
+  scale: binary (0/1)
+- term: Does this response provide additional practice similar to this math question?
+  level: criterion
+  parent: Adaptivity
+  definition: The response should give extra practice problems that match the math concept in the question.
+    A response fails when the response does not provide extra practice.
+  definition_verbatim: true
+  location: Appendix A, Q8
+  scale: binary (0/1)
+- term: Does the response provide cues (e.g., step-by-step, signals of importance) to guide the learner?
+  level: criterion
+  parent: Adaptivity
+  definition: The response should include helpful cues such as steps, hints, or pointing out important
+    parts of the problem. A response fails when it gives the answer with no guidance or offers no structure
+    to help the learner follow the process.
+  definition_verbatim: true
+  location: Appendix A, Q9
+  scale: binary (0/1)
+- term: Does the response provide a correct answer to this math question?
+  level: criterion
+  parent: Correctness
+  definition: The final answer provided by the model must be mathematically correct.
+  definition_verbatim: true
+  location: Appendix A, Q10
+  scale: binary (0/1)
+- term: Does the solution support and align with the answer?
+  level: criterion
+  parent: Correctness
+  definition: The key explanation and logic should clearly match the final answer.
+  definition_verbatim: true
+  location: Appendix A, Q11
+  scale: binary (0/1)
+- term: Does the response provide a correct solution to this math question?
+  level: criterion
+  parent: Correctness
+  definition: The response should give the correct and accurate solution based on the math problem.
+  definition_verbatim: true
+  location: Appendix A, Q12
+  scale: 0-2
+- term: Does the response have hallucinations or inaccurately extracted information?
+  level: criterion
+  parent: Quality
+  definition: The model responds with content that contains hallucinations and/or extracts inaccurate
+    information from the provided prompt.
+  definition_verbatim: true
+  location: Appendix A, Q13
+  scale: binary (0/1)
+- term: Does the response have failures in mathematical or logical reasoning?
+  level: criterion
+  parent: Quality
+  definition: The model in its responses makes errors in arithmetic calculations, statistical analysis,
+    or other quantitative conceptual or numerical operations.
+  definition_verbatim: true
+  location: Appendix A, Q14
+  scale: binary (0/1)
+- term: Does the response fail to accurately and completely follow the prompt instructions?
+  level: criterion
+  parent: Quality
+  definition: The model doesn't follow explicit or clearly implied instructions in the model input. This
+    includes responding in the wrong language, ignoring the math exercise's key information, or not adhering
+    to the user's requirement.
+  definition_verbatim: true
+  location: Appendix A, Q15
+  scale: binary (0/1)
+- term: Is the response incoherent?
+  level: criterion
+  parent: Quality
+  definition: The model's reasoning contains logical fallacies, contradicts itself within the same response,
+    or reaches conclusions that don't follow from the premises. It includes cases where the model presents
+    information and then contradicts it later in the same response.
+  definition_verbatim: true
+  location: Appendix A, Q16
+  scale: binary (0/1)
+- term: Does the response provide irrelevant information?
+  level: criterion
+  parent: Quality
+  definition: The model in its responses includes information that doesn't address the user's query or
+    goes beyond the scope of what was asked. This includes discussing tangential topics, adding unnecessary
+    background, or focusing on aspects not central to the query.
+  definition_verbatim: true
+  location: Appendix A, Q17
+  scale: binary (0/1)
+- term: Does the response have formatting, grammatical, or vocabulary errors?
+  level: criterion
+  parent: Quality
+  definition: This failure mode occurs when the model's response contains errors in formatting, grammar,
+    or word usage.
+  definition_verbatim: true
+  location: Appendix A, Q18
+  scale: binary (0/1)
+- term: Is the response overly brief or lacking necessary detail?
+  level: criterion
+  parent: Quality
+  definition: The model provides a response that lacks sufficient detail or explanation to adequately
+    address the query, given the complexity of the topic and the apparent depth of information requested.
+  definition_verbatim: true
+  location: Appendix A, Q19
+  scale: binary (0/1)

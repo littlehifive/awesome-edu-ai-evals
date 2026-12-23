@@ -1,0 +1,111 @@
+entry: obe-handwritten-exam-grading
+sources:
+- https://arxiv.org/abs/2609.14284
+extracted: '2026-12-23'
+terms:
+- term: Quadratic weighted kappa (QWK)
+  level: metric
+  definition: Quadratic weighted kappa is the primary metric, comparing the observed agreement matrix
+    O against the chance matrix E formed from the marginals and weighting each cell by squared grid distance
+  definition_verbatim: true
+  location: Section IV (metric definitions)
+- term: Linear weighted kappa (LWK)
+  level: metric
+  definition: Weighted kappa with distance weights linear in the grid positions.
+  definition_verbatim: false
+  location: Section IV (metric definitions)
+- term: Unweighted kappa
+  level: metric
+  definition: Kappa that counts any disagreement between grid positions equally.
+  definition_verbatim: false
+  location: Section IV (metric definitions)
+- term: Mean Absolute Error (MAE)
+  level: metric
+  definition: Mean absolute difference in marks between predicted and examiner marks.
+  definition_verbatim: false
+  location: Section IV (metric definitions)
+- term: Root Mean Squared Error (RMSE)
+  level: metric
+  definition: Root of the mean squared difference in marks between predicted and examiner marks.
+  definition_verbatim: false
+  location: Section IV (metric definitions)
+- term: Bias
+  level: metric
+  definition: Signed mean difference between predicted and examiner marks.
+  definition_verbatim: false
+  location: Section IV (metric definitions)
+- term: nMAE
+  level: metric
+  definition: the weight-normalized error, which places every criterion on a common scale
+  definition_verbatim: true
+  location: Section IV (metric definitions)
+- term: Exact match (EM)
+  level: metric
+  definition: Share of items graded exactly.
+  definition_verbatim: false
+  location: Section IV (metric definitions)
+- term: Adjacent match (AM)
+  level: metric
+  definition: Share of items graded within one mark.
+  definition_verbatim: false
+  location: Section IV (metric definitions)
+- term: Pearson correlation
+  level: metric
+  definition: Pearson correlation r_P measures linear association between raw marks
+  definition_verbatim: true
+  location: Section IV (metric definitions)
+- term: Spearman correlation
+  level: metric
+  definition: Spearman correlation r_S measures rank association
+  definition_verbatim: true
+  location: Section IV (metric definitions)
+- term: Parse rate (PR)
+  level: metric
+  definition: Share of outputs yielding a mark.
+  definition_verbatim: false
+  location: Section IV (metric definitions)
+- term: ICC(2,1)
+  level: metric
+  definition: Two-way random-effects, single-measure intraclass correlation of marks across repeated runs.
+  definition_verbatim: false
+  location: Section IV (metric definitions)
+- term: Faithfulness rate
+  level: metric
+  definition: the proportion of items for which attention-guided deletion causes a strictly larger score
+    change than the corresponding random control
+  definition_verbatim: true
+  location: Section III, Study 5
+- term: clarity
+  level: other
+  definition: Faculty appraisal statement on whether the explanation is clear.
+  definition_verbatim: false
+  location: Section III, Study 5; Table XII
+  scale: 5-point
+- term: correspondence with their reading
+  level: other
+  definition: Faculty appraisal statement on whether the explanation matches the reviewer's own reading
+    of the answer.
+  definition_verbatim: false
+  location: Section III, Study 5; Table XII
+  scale: 5-point
+- term: trust
+  level: other
+  definition: Faculty appraisal statement on trust in the explanation.
+  definition_verbatim: false
+  location: Section III, Study 5; Table XII
+  scale: 5-point
+- term: workflow usefulness
+  level: other
+  definition: Faculty appraisal statement on usefulness in the marking workflow.
+  definition_verbatim: false
+  location: Section III, Study 5; Table XII
+  scale: 5-point
+- term: willingness to adopt
+  level: other
+  definition: Faculty appraisal statement on willingness to adopt the tool.
+  definition_verbatim: false
+  location: Section III, Study 5; Table XII
+  scale: 5-point
+notes: The five appraisal statements judge score-conditioned attention-map explanations. Criterion marks
+  themselves follow each question's analytic rubric (47 item-specific criteria), not listed. Mean per-item
+  standard deviation and the share of items scored identically across runs are also reported.

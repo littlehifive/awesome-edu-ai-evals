@@ -1,0 +1,55 @@
+entry: nlptea-2020-cged
+sources:
+- https://aclanthology.org/2020.nlptea-1.4/
+extracted: '2026-12-23'
+terms:
+- term: Detection-level
+  level: other
+  definition: Binary classification of a given sentence, that is, correct or incorrect, should be completely
+    identical with the gold standard.
+  definition_verbatim: true
+  location: Section 4
+- term: Identification-level
+  level: other
+  definition: This level could be considered as a multi-class categorization problem. All error types
+    should be clearly identified.
+  definition_verbatim: true
+  location: Section 4
+- term: Position-level
+  level: other
+  definition: In addition to identifying the error types, this level also judges the occurrence range
+    of the grammatical error.
+  definition_verbatim: true
+  location: Section 4
+- term: Correction-level
+  level: other
+  definition: For the error types of Selection and Missing, recommended corrections are required.
+  definition_verbatim: true
+  location: Section 4
+- term: False Positive Rate
+  level: metric
+  definition: FP / (FP+TN)
+  definition_verbatim: true
+  location: Section 4
+- term: Accuracy
+  level: metric
+  definition: (TP+TN) / (TP+FP+TN+FN)
+  definition_verbatim: true
+  location: Section 4
+- term: Precision
+  level: metric
+  definition: TP / (TP+FP)
+  definition_verbatim: true
+  location: Section 4
+- term: Recall
+  level: metric
+  definition: TP / (TP+FN)
+  definition_verbatim: true
+  location: Section 4
+- term: F1
+  level: metric
+  definition: 2*Precision*Recall / (Precision + Recall)
+  definition_verbatim: true
+  location: Section 4
+notes: 'Error types: redundant (R), missing (M), word selection (S), word ordering (W). Correction is
+  scored as TOP1 and TOP3.'

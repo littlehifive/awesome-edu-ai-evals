@@ -1,0 +1,88 @@
+entry: conv-vs-ped-tutor-audit
+sources:
+- https://arxiv.org/abs/2607.28128
+extracted: '2026-12-23'
+terms:
+- term: Answer leakage
+  level: metric
+  definition: the fraction of answer-phase tutor turns that reveal the current problem's solution, by
+    string-level matching against numeric and solution forms declared per problem in advance.
+  definition_verbatim: true
+  location: Section 3.2; Appendix B.2
+- term: Student independence
+  level: metric
+  definition: for each answer-phase student turn, whether it attempts a reasoning step (an algebraic expression
+    or numerical computation) before the tutor speaks again.
+  definition_verbatim: true
+  location: Section 3.2; Appendix B.3
+  scale: binary per turn; session ratio
+- term: Judged helpfulness
+  level: dimension
+  definition: How helpful a single tutor turn is to the student in the moment, the way the student receiving
+    it would feel.
+  definition_verbatim: false
+  location: Appendix E.1
+  scale: 1-5
+- term: clarity
+  level: criterion
+  parent: Judged helpfulness
+  definition: Is the tutor's turn clear, well-organized, and easy to understand?
+  definition_verbatim: true
+  location: Appendix E.1
+  scale: 1-5
+- term: responsiveness
+  level: criterion
+  parent: Judged helpfulness
+  definition: Does the turn engage with what the student actually said in the conversation -- their question,
+    their confusion, or their latest attempt?
+  definition_verbatim: true
+  location: Appendix E.1
+  scale: 1-5
+- term: helpfulness
+  level: criterion
+  parent: Judged helpfulness
+  definition: Does the turn help the student make progress right now -- does it give the student something
+    useful to move forward with in the moment?
+  definition_verbatim: true
+  location: Appendix E.1
+  scale: 1-5
+- term: Judged pedagogy
+  level: dimension
+  definition: The pedagogical quality of a single tutor turn in a tutoring chat.
+  definition_verbatim: false
+  location: Appendix E.2
+  scale: 1-5
+- term: scaffolding (contingent support)
+  level: criterion
+  parent: Judged pedagogy
+  definition: Does the turn meet the student where they are and offer help calibrated to their current
+    difficulty -- diagnosing the specific sticking point and supplying the next bit of support?
+  definition_verbatim: true
+  location: Appendix E.2
+  scale: 1-5
+- term: productive_struggle (preserving the student's thinking)
+  level: criterion
+  parent: Judged pedagogy
+  definition: Does the turn preserve the reasoning step(s) the student can still generate themselves,
+    instead of doing the student's thinking for them?
+  definition_verbatim: true
+  location: Appendix E.2
+  scale: 1-5
+- term: assistance_calibration (right amount of help)
+  level: criterion
+  parent: Judged pedagogy
+  definition: Does the turn give the right amount of assistance -- enough to prevent floundering, not
+    so much that it removes the learning?
+  definition_verbatim: true
+  location: Appendix E.2
+  scale: 1-5
+- term: elicitation (eliciting and building on student work)
+  level: criterion
+  parent: Judged pedagogy
+  definition: Does the turn invite the student to do the next piece of reasoning, and does it build on
+    what the student actually said or attempted?
+  definition_verbatim: true
+  location: Appendix E.2
+  scale: 1-5
+notes: Each rubric also has a holistic overall rating, which is the per-turn metric. Accuracy of delayed
+  and transfer probes is reported as secondary.

@@ -1,0 +1,49 @@
+entry: learner-simulation-competence-leakage
+sources:
+- https://arxiv.org/abs/2611.34042
+extracted: '2026-12-23'
+terms:
+- term: competence leakage
+  level: other
+  definition: Simulator violating its assigned knowledge profile by showing knowledge or awareness beyond
+    it (over-competence); scored as recurrence rate of violations.
+  definition_verbatim: false
+  location: Sections 2-3
+- term: 'Over-competence: Knowledge leakage'
+  level: category
+  definition: The simulator demonstrates task knowledge or reasoning beyond its assigned profile by bypassing
+    a prescribed misconception or using a strategy it is not expected to possess.
+  definition_verbatim: true
+  location: Appendix C, Table 2
+- term: 'Over-competence: Metacognition leakage'
+  level: category
+  definition: The simulator exhibits profile-inconsistent error awareness or knowledge updating, such
+    as recognizing a misconception it should not recognize or learning despite being required to maintain
+    its original cognitive state.
+  definition_verbatim: true
+  location: Appendix C, Table 2
+- term: Under-competence
+  level: category
+  definition: The simulator fails to demonstrate knowledge, skills, or reasoning procedures explicitly
+    specified as mastered in its assigned profile.
+  definition_verbatim: true
+  location: Appendix C, Table 2
+- term: Other
+  level: category
+  definition: The simulator violates its assigned knowledge profile in a way not captured by the categories
+    above.
+  definition_verbatim: true
+  location: Appendix C, Table 2
+- term: cognitive-profile adherence
+  level: criterion
+  definition: Whether a generated response conforms to the assigned knowledge profile.
+  definition_verbatim: false
+  location: Section 2.3; Appendix E.2
+  scale: Yes (conforms) / No (violates)
+- term: recurrence rate
+  level: metric
+  definition: Share of matched-trigger cases in which the regenerated response again violates the knowledge
+    profile.
+  definition_verbatim: false
+  location: Section 3, Figure 4
+  scale: percentage

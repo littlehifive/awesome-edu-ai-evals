@@ -1,0 +1,40 @@
+entry: mmmg
+sources:
+- https://arxiv.org/abs/2506.10963
+extracted: '2026-12-23'
+terms:
+- term: MMMG-Score
+  level: metric
+  definition: The final MMMG-Score is computed by multiplying the above knowledge fidelity score and readability
+    clarity score.
+  definition_verbatim: true
+  location: Section 3.3, Eq. 2
+  scale: 0-1
+- term: knowledge fidelity score
+  level: metric
+  parent: MMMG-Score
+  definition: 1 minus the graph edit distance between the knowledge graph grounded in the generated image
+    and the reference knowledge graph.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: 0-1
+- term: Readability Score
+  level: metric
+  parent: MMMG-Score
+  definition: we compute a Readability Score using a segmentation model and a text detector, rewarding
+    coherent regions and penalizing excessive fragmentation.
+  definition_verbatim: true
+  location: Section 3.3, Eq. 1
+  scale: 0-1
+- term: entity recall ratio
+  level: metric
+  definition: Share of reference entities found in the image; used to categorize failures.
+  definition_verbatim: false
+  location: Section 4.3
+- term: dependency accuracy
+  level: metric
+  definition: Share of reference dependencies correctly shown; used to categorize failures.
+  definition_verbatim: false
+  location: Section 4.3
+notes: Expert ratings (0-10 on clarity, correctness, accuracy and faithfulness) were used only to validate
+  the metric against FID, AES-2.5 and WiScore.

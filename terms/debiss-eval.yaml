@@ -1,0 +1,110 @@
+entry: debiss-eval
+sources:
+- https://arxiv.org/abs/2612.01856
+extracted: '2026-12-23'
+terms:
+- term: Winners Accuracy (W-Acc)
+  level: metric
+  definition: measures the proportion of debates in which the LLM correctly identifies the top-ranked
+    debater according to the expert consensus.
+  definition_verbatim: true
+  location: Section 4.4
+- term: Debaters Accuracy (D-Acc)
+  level: metric
+  definition: extends Winners Accuracy to the full ranking, measuring the proportion of individual rank
+    positions correctly predicted across all debates and all debaters
+  definition_verbatim: true
+  location: Section 4.4
+- term: Mean Reciprocal Rank (MRR)
+  level: metric
+  definition: evaluates how highly the expert consensus winner is ranked by the LLM, rewarding models
+    that place the true winner near the top even when not in the first position
+  definition_verbatim: true
+  location: Section 4.4
+- term: Normalized Discounted Cumulative Gain (NDCG)
+  level: metric
+  definition: measures the quality of the full ranking by assigning higher importance to correctly ranked
+    positions near the top
+  definition_verbatim: true
+  location: Section 4.4
+- term: Kendall’s τ
+  level: metric
+  definition: measures the ordinal association between two rankings by counting the number of concordant
+    and discordant pairs
+  definition_verbatim: true
+  location: Section 4.4
+- term: Spearman’s ρ
+  level: metric
+  definition: assesses the monotonic relationship between two rankings by computing the Pearson correlation
+    between the rank values
+  definition_verbatim: true
+  location: Section 4.4
+- term: Organization and Clarity
+  level: criterion
+  definition: Evaluates how effectively the debater structures their discourse, including the logical
+    progression of ideas, the use of transitions, and the overall intelligibility of the presentation.
+  definition_verbatim: true
+  location: Section 3.3.2 (Evaluation Criteria)
+  scale: 5-point (Very poor to Very good)
+- term: Use of Examples
+  level: criterion
+  definition: Assesses the debater’s ability to support their arguments with relevant, well-chosen examples,
+    whether drawn from personal experience, technical knowledge, or external sources.
+  definition_verbatim: true
+  location: Section 3.3.2 (Evaluation Criteria)
+  scale: 5-point (Very poor to Very good)
+- term: Argumentation
+  level: criterion
+  definition: Evaluates the clarity, logical structure, and soundness of the arguments presented, including
+    the ability to construct well-founded claims and provide supporting reasoning.
+  definition_verbatim: true
+  location: Section 3.3.2 (Evaluation Criteria)
+  scale: 5-point (Very poor to Very good)
+- term: Coherence
+  level: criterion
+  definition: Measures the internal consistency of the debater’s discourse, assessing whether their positions
+    remain logically connected throughout the debate and whether successive contributions align with previously
+    stated viewpoints.
+  definition_verbatim: true
+  location: Section 3.3.2 (Evaluation Criteria)
+  scale: 5-point (Very poor to Very good)
+- term: Persuasion
+  level: criterion
+  definition: Assesses the debater’s effectiveness in convincing others of their viewpoint through rhetorical
+    strategies, strength of evidence, and the overall impact of their contributions on the discussion.
+  definition_verbatim: true
+  location: Section 3.3.2 (Evaluation Criteria)
+  scale: 5-point (Very poor to Very good)
+- term: Engagement
+  level: criterion
+  definition: Evaluates the debater’s level of active participation in the discussion, including their
+    willingness to respond to questions, comment on other debaters’ contributions, and contribute spontaneously
+    beyond the minimum required interactions.
+  definition_verbatim: true
+  location: Section 3.3.2 (Evaluation Criteria)
+  scale: 5-point (Very poor to Very good)
+- term: Adaptability
+  level: criterion
+  definition: Measures the debater’s capacity to respond to unexpected arguments, questions, or shifts
+    in the discussion, reflecting their ability to think critically and adjust their strategy in real
+    time.
+  definition_verbatim: true
+  location: Section 3.3.2 (Evaluation Criteria)
+  scale: 5-point (Very poor to Very good)
+- term: Preparation
+  level: criterion
+  definition: Assesses the level of prior preparation evident in the debater’s contributions, including
+    familiarity with the topic, the use of relevant examples, and the depth of their initial arguments.
+  definition_verbatim: true
+  location: Section 3.3.2 (Evaluation Criteria)
+  scale: 5-point (Very poor to Very good)
+- term: Mastery of the Topic
+  level: criterion
+  definition: Evaluates the debater’s demonstrated depth of knowledge regarding the subject matter, including
+    their ability to discuss nuances, provide accurate information, and engage substantively with the
+    topic beyond surface-level observations.
+  definition_verbatim: true
+  location: Section 3.3.2 (Evaluation Criteria)
+  scale: 5-point (Very poor to Very good)
+notes: LLM rankings are compared with the expert consensus; the nine criteria are what the judges (and
+  some LLM prompt variants) rate debaters on.

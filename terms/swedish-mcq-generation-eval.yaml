@@ -1,0 +1,91 @@
+entry: swedish-mcq-generation-eval
+sources:
+- https://nejlt.ep.liu.se/article/view/4886
+extracted: '2026-12-23'
+terms:
+- term: Requested number of MCQs
+  level: criterion
+  definition: Did the model produce the requested number of MCQs?
+  definition_verbatim: false
+  location: Human evaluation questions Q0-Q4 (NEJLT article)
+  scale: count / yes-no
+- term: Grammatical correctness
+  level: criterion
+  definition: Are the question (stem) and all alternatives grammatically correct?
+  definition_verbatim: true
+  location: Human evaluation questions Q0-Q4 (NEJLT article)
+  scale: Yes / No
+- term: Answerability
+  level: criterion
+  definition: Is the stem answerable by the text?
+  definition_verbatim: true
+  location: Human evaluation questions Q0-Q4 (NEJLT article)
+  scale: Yes / No
+- term: Alternative relevance
+  level: criterion
+  definition: Are all alternatives relevant for the given stem?
+  definition_verbatim: true
+  location: Human evaluation questions Q0-Q4 (NEJLT article)
+  scale: Yes / No
+- term: Single correct key
+  level: criterion
+  definition: Is the alternative (a) the only correct answer?
+  definition_verbatim: true
+  location: Human evaluation questions Q0-Q4 (NEJLT article)
+  scale: Yes / No
+- term: AltInStem
+  level: metric
+  definition: MCQ% with any ALT being verbatim in the stem.
+  definition_verbatim: true
+  location: Section 6, Model selection
+  scale: percentage (lower is better)
+- term: AltAllSame
+  level: metric
+  definition: MCQ% with all identical ALTs.
+  definition_verbatim: true
+  location: Section 6, Model selection
+  scale: percentage (lower is better)
+- term: StemTextRep
+  level: metric
+  definition: MCQ% with the stem containing repetitive phrases contiguously (up to 10 tokens).
+  definition_verbatim: true
+  location: Section 6, Model selection
+  scale: percentage (lower is better)
+- term: AltAnyTextRep
+  level: metric
+  definition: MCQ% with any ALT containing repetitive phrases contiguously (up to 10 tokens).
+  definition_verbatim: true
+  location: Section 6, Model selection
+  scale: percentage (lower is better)
+- term: AltAnySame
+  level: metric
+  definition: MCQ% with ≥ 2 (but not all) identical ALTs.
+  definition_verbatim: true
+  location: Section 6, Model selection
+  scale: percentage (lower is better)
+- term: AltAnyEmpty
+  level: metric
+  definition: MCQ% with ≥ 1 ALTs being an empty string.
+  definition_verbatim: true
+  location: Section 6, Model selection
+  scale: percentage (lower is better)
+- term: StemEmpty
+  level: metric
+  definition: MCQ% with the stem being an empty string.
+  definition_verbatim: true
+  location: Section 6, Model selection
+  scale: percentage (lower is better)
+- term: StemNoQmark
+  level: metric
+  definition: MCQ% with the stem not ending with a question mark.
+  definition_verbatim: true
+  location: Section 6, Model selection
+  scale: percentage (lower is better)
+- term: NoEndCode
+  level: metric
+  definition: MCQ% where the generation was not finished with the appropriate control code.
+  definition_verbatim: true
+  location: Section 6, Model selection
+  scale: percentage (lower is better)
+notes: The badness metrics were used to select checkpoints; model comparison uses the human questions.
+  Unanswerable and ungrammatical cases are further sub-categorized.

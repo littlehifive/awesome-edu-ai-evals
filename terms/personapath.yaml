@@ -1,0 +1,75 @@
+entry: personapath
+sources:
+- https://arxiv.org/abs/2609.18861
+extracted: '2026-12-23'
+terms:
+- term: Validity
+  level: dimension
+  definition: Validity evaluates whether a generated path is structurally and factually sound within the
+    provided curriculum.
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+- term: Adaptivity
+  level: dimension
+  definition: Adaptivity evaluates whether the path fits the specific learner rather than a generic curriculum
+    order.
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+- term: Efficiency
+  level: dimension
+  definition: Efficiency evaluates whether the path reaches the learning goal within practical bounds.
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+- term: Prerequisite Violation
+  level: criterion
+  parent: Validity
+  definition: no concept appears before its antecedents, per Knowledge Space Theory (Doignon and Falmagne,
+    2012)
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+- term: Hallucination
+  level: criterion
+  parent: Validity
+  definition: no entity falls outside the knowledge space
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+- term: Persona Alignment
+  level: criterion
+  parent: Adaptivity
+  definition: consistency with the learner’s archetype and prior experience, motivated by the Zone of
+    Proximal Development (Vygotsky, 1978)
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+- term: Difficulty Adaptability
+  level: criterion
+  parent: Adaptivity
+  definition: The Difficulty Adaptability constraint uses Cog-Gap (Eq. 1) to compare current unit mastery
+    with the difficulty of the selected concept.
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+- term: Cog-Gap
+  level: metric
+  parent: Difficulty Adaptability
+  definition: the average absolute difference between mastery and concept difficulty along the path
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+  scale: 0-1, lower is better
+- term: Goal Completion
+  level: criterion
+  parent: Efficiency
+  definition: reaching target mastery within a step budget T_max
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+- term: Progress Continuity
+  level: criterion
+  parent: Efficiency
+  definition: the average proficiency increment over a five-step sliding window must exceed a threshold
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+- term: Final Pass Rate
+  level: metric
+  definition: The Final Pass Rate is the proportion of generated paths whose Pass_{final} equals 1.
+  definition_verbatim: true
+  location: Section 4.2; Appendix B.1
+notes: Two educators also rated 100 synthetic personas; that rates the benchmark data, not the models,
+  so it is not listed.

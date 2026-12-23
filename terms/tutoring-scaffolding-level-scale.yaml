@@ -1,0 +1,51 @@
+entry: tutoring-scaffolding-level-scale
+sources:
+- https://arxiv.org/abs/2608.22993
+extracted: '2026-12-23'
+terms:
+- term: scaffolding level
+  level: dimension
+  definition: how directly they help students complete a task
+  definition_verbatim: false
+  location: Abstract; Section 1
+  scale: 5-level ordinal (L0-L4)
+- term: Minimal
+  level: category
+  parent: scaffolding level
+  definition: Provides no substantive task-relevant assistance. Includes refusals, out-of-scope responses,
+    or responses that redirect the question without useful guidance.
+  definition_verbatim: true
+  location: Appendix A (codebook table)
+  scale: L0
+- term: Prompting
+  level: category
+  parent: scaffolding level
+  definition: Asks the student to reason or try first without directing them toward a solution.
+  definition_verbatim: true
+  location: Appendix A (codebook table)
+  scale: L1
+- term: Hinting
+  level: category
+  parent: scaffolding level
+  definition: Identifies a relevant concept, function, or error location without providing a concrete
+    solution.
+  definition_verbatim: true
+  location: Appendix A (codebook table)
+  scale: L2
+- term: Explaining
+  level: category
+  parent: scaffolding level
+  definition: Explains a concept, algorithm, or general approach in enough detail for the student to apply
+    it, without providing a directly usable task-specific solution.
+  definition_verbatim: true
+  location: Appendix A (codebook table)
+  scale: L3
+- term: Solving
+  level: category
+  parent: scaffolding level
+  definition: Provides a complete, task-specific solution that the student can use directly.
+  definition_verbatim: true
+  location: Appendix A (codebook table)
+  scale: L4
+notes: Higher levels mean more direct assistance, not better quality. Classifier accuracy, weighted F1
+  and kappa validate the labeler.

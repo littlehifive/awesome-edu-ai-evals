@@ -1,0 +1,39 @@
+entry: cima-summ
+sources:
+- https://aclanthology.org/2023.findings-emnlp.208/
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-L
+  level: metric
+  definition: Longest-common-subsequence overlap between generated and human-written summaries.
+  definition_verbatim: false
+  location: Experiments, automated metrics (Table 1)
+- term: BLEU
+  level: metric
+  definition: Average BLEU score of generated summaries against human-written summaries.
+  definition_verbatim: false
+  location: Experiments, automated metrics (Table 1)
+- term: BERTScore F1
+  level: metric
+  definition: Embedding-based similarity between generated and human-written summaries.
+  definition_verbatim: false
+  location: Experiments, automated metrics (Table 1)
+- term: Fluency
+  level: criterion
+  definition: Human rating of how fluent the generated summary is.
+  definition_verbatim: false
+  location: Section on evaluation metrics and human evaluation
+  scale: 1, 3, 5 (worst, moderate, best)
+- term: Informativeness
+  level: criterion
+  definition: Human rating of how much of the key information the generated summary conveys.
+  definition_verbatim: false
+  location: Section on evaluation metrics and human evaluation
+  scale: 1, 3, 5 (worst, moderate, best)
+- term: Relevance
+  level: criterion
+  definition: Human rating of how relevant the generated summary is to the dialogue.
+  definition_verbatim: false
+  location: Section on evaluation metrics and human evaluation
+  scale: 1, 3, 5 (worst, moderate, best)
+notes: The paper also rates the reference summaries on fluency and adequacy to check annotation quality; those are not model-output criteria.

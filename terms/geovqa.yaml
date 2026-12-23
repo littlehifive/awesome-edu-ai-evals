@@ -1,0 +1,36 @@
+entry: geovqa
+sources:
+- https://arxiv.org/abs/2412.00846
+extracted: '2026-12-23'
+terms:
+- term: Top-1 accuracy
+  level: metric
+  definition: Top-1 accuracy considers only the first generated sequence, while Top-10 accuracy considers any of
+    the ten generated sequences as correct if they solve the problem.
+  definition_verbatim: true
+  location: Section 4, evaluation method
+  scale: percent correct (LLM-judged, majority of three)
+- term: final answer evaluation
+  level: criterion
+  definition: Gemini Pro compares the predicted final answer with the ground truth to judge whether it is correct.
+  definition_verbatim: false
+  location: Section 4
+  scale: Correct / Incorrect
+- term: step-by-step evaluation
+  level: criterion
+  definition: This method assesses the alignment between the prediction and the ground truth in terms of mathematical
+    concepts, computation steps, and the final answer.
+  definition_verbatim: true
+  location: Section 4, CoT evaluation
+  scale: binary 1/0 per step, aggregated with the final answer
+- term: Jaccard index
+  level: metric
+  definition: Similarity between model captions of the diagrams and human-written captions.
+  definition_verbatim: false
+  location: Experiment 2
+- term: Cosine similarity
+  level: metric
+  definition: Similarity between model captions of the diagrams and human-written captions.
+  definition_verbatim: false
+  location: Experiment 2
+notes: Jaccard and cosine similarity score a diagram-captioning experiment on the test images, not problem solving.

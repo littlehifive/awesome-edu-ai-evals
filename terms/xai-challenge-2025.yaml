@@ -1,0 +1,27 @@
+entry: xai-challenge-2025
+sources:
+- https://arxiv.org/abs/2508.01263
+extracted: '2026-12-23'
+terms:
+- term: Correctness of Answers
+  level: dimension
+  definition: measured using Exact Match (EM) between the system’s output and the ground-truth answer field.
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 0-1
+- term: Relevance of Premises
+  level: dimension
+  definition: evaluated via EM with the ground-truth idx field (one-based indexing), assessing whether the system
+    selects the minimal correct subset of premises that support the answer.
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 0-1
+- term: Explainability
+  level: dimension
+  definition: evaluates the clarity and logical coherence of the generated natural language explanation, which must
+    be concise, faithful to the selected premises, and comprehensible to human users.
+  definition_verbatim: true
+  location: Section 3.5
+  scale: 0-1, rubric-scored by professors in the final round
+notes: Score is zero if answer or premises are wrong (equation 1). Live team presentation and Q&A scores judge the
+  teams, not model output, and are not listed.

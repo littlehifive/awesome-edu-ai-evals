@@ -1,0 +1,32 @@
+entry: roars-ghana
+sources:
+- https://arxiv.org/abs/2310.18373
+extracted: '2026-12-23'
+terms:
+- term: precision
+  level: metric
+  definition: Per-class precision of model ratings against the human grader's ratings.
+  definition_verbatim: false
+  location: Section 3.3, Tables 3-4
+- term: recall
+  level: metric
+  definition: Per-class recall of model ratings against the human grader's ratings.
+  definition_verbatim: false
+  location: Section 3.3, Tables 3-4
+- term: F1 score
+  level: metric
+  definition: Per-class and average F1 of model ratings against the human grader's ratings.
+  definition_verbatim: false
+  location: Section 3.3, Tables 3-4
+- term: Linear Weighted Kappa (LWK)
+  level: metric
+  definition: Chance-adjusted agreement with human raters for the 2-class (incorrect/correct) ratings.
+  definition_verbatim: false
+  location: Section 3.3, Table 3
+  scale: 2-class (incorrect/correct)
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: Chance-adjusted agreement with human raters for the 3-class ratings, treated as ordinal.
+  definition_verbatim: false
+  location: Section 3.3, Table 4
+  scale: 3-class (incorrect/partially correct/correct)

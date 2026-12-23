@@ -1,0 +1,129 @@
+entry: gpt4umleval
+sources:
+- https://arxiv.org/abs/2412.17200
+extracted: '2026-12-23'
+terms:
+- term: Complete identification of actors
+  level: criterion
+  parent: Use case diagram
+  definition: Primary actors should exist and be named appropriately, aligning with the textual description.
+  definition_verbatim: true
+  location: Section 3.2, Table 1 (UC1)
+  scale: 1 point, with point deductions
+- term: Complete identification of use cases
+  level: criterion
+  parent: Use case diagram
+  definition: The use cases should be reflected in the text and represent essential functional requirements
+    of the system.
+  definition_verbatim: true
+  location: Section 3.2, Table 1 (UC2)
+  scale: 1 point, with point deductions
+- term: Accurate recognition of relationships among actors
+  level: criterion
+  parent: Use case diagram
+  definition: The relationship between suggested actors should be identified correctly.
+  definition_verbatim: true
+  location: Section 3.2, Table 1 (UC3)
+  scale: 1 point, with point deductions
+- term: Accurate recognition of relationships between actors and use cases
+  level: criterion
+  parent: Use case diagram
+  definition: Suggested actors and use cases are correctly linked, aligning with the texts of the given
+    case study.
+  definition_verbatim: true
+  location: Section 3.2, Table 1 (UC4)
+  scale: 1 point, with point deductions
+- term: Complete identification of classes
+  level: criterion
+  parent: Class diagram
+  definition: Essential concepts in the case study should be covered. The classes are named clearly, descriptively,
+    and meaningfully.
+  definition_verbatim: true
+  location: Section 3.2, Table 2 (CC1)
+  scale: 1 point, with point deductions
+- term: Appropriate attributes
+  level: criterion
+  parent: Class diagram
+  definition: There are necessary and reasonable attributes in the classes. The names of the attributes
+    should be in accordance with the class.
+  definition_verbatim: true
+  location: Section 3.2, Table 2 (CC2)
+  scale: 1 point, with point deductions
+- term: Appropriate operations
+  level: criterion
+  parent: Class diagram
+  definition: There are necessary and reasonable operations in the classes. The included operations should
+    be named appropriately to be in accordance with the class and the object-oriented design principles.
+  definition_verbatim: true
+  location: Section 3.2, Table 2 (CC3)
+  scale: 1 point, with point deductions
+- term: Accurate recognition of relationships between classes
+  level: criterion
+  parent: Class diagram
+  definition: For the essential classes identified by CC1, the relationships between them are represented
+    correctly and completely, including generalization, association, aggregation, composition, etc. There
+    are no obvious errors in the relationships.
+  definition_verbatim: true
+  location: Section 3.2, Table 2 (CC4)
+  scale: 1 point, with point deductions
+- term: Correct identification of objects
+  level: criterion
+  parent: Sequence diagram
+  definition: Primary objects with appropriate names should be included, aligned with the textual description.
+  definition_verbatim: true
+  location: Section 3.2, Table 3 (SC1)
+  scale: 1 point, with point deductions
+- term: Correct identification of messages
+  level: criterion
+  parent: Sequence diagram
+  definition: The messages should be identified and named appropriately to represent the message type
+    and purpose accurately and descriptively. The identified message should align with the textual description.
+  definition_verbatim: true
+  location: Section 3.2, Table 3 (SC2)
+  scale: 1 point, with point deductions
+- term: Correct identification of the order of identified messages
+  level: criterion
+  parent: Sequence diagram
+  definition: The identified messages should be invoked in a specified order, according to the system
+    process described in the texts of the case study.
+  definition_verbatim: true
+  location: Section 3.2, Table 3 (SC3)
+  scale: 1 point, with point deductions
+- term: score difference
+  level: metric
+  definition: Human expert score minus GPT score; a positive difference means the human score is higher.
+  definition_verbatim: false
+  location: Section 4.1, Figures 1-2, Table 6
+- term: Perfect Match
+  level: category
+  definition: It refers to the situation where the UML diagram whose grading results and reasons for point
+    deduction provided by GPT are the same as those by human experts.
+  definition_verbatim: true
+  location: Section 4.2
+- term: Misunderstanding
+  level: category
+  definition: It indicates the case where GPT misunderstands the grading instruction of the evaluation
+    criteria defined in Section 3.2 or uses inappropriate evaluation criteria for the UML diagrams to
+    be graded.
+  definition_verbatim: true
+  location: Section 4.2
+- term: Overstrictness
+  level: category
+  definition: It means that when grading UML diagrams, GPT is too strict by absolutely following the suggested
+    answers, rather than allowing alternative answers with similar expressions.
+  definition_verbatim: true
+  location: Section 4.2
+- term: Wrong Identification
+  level: category
+  definition: It reflects the errors made in identifying the modeling elements in the specified UML diagrams.
+  definition_verbatim: true
+  location: Section 4.2
+- term: Reasonable Identification
+  level: category
+  definition: It refers to the situation in which GPT deducts points based on its precise understanding
+    and proper utilization of the evaluation criteria. However, the modeling element that should lead
+    to point deduction is not identified by human experts.
+  definition_verbatim: true
+  location: Section 4.2
+notes: Eleven criteria (maximum 11 points per report); discrepancy types label how GPT deductions differ
+  from human ones.

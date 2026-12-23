@@ -1,0 +1,41 @@
+entry: llm-personalized-answer-criteria
+sources:
+- https://arxiv.org/abs/2506.10829
+extracted: '2026-12-23'
+terms:
+- term: Coverage
+  level: criterion
+  definition: Ensure that all question requirements are met.
+  definition_verbatim: true
+  location: Section on LLM evaluation (criteria list)
+  scale: pairwise choice
+- term: Detail consistency
+  level: criterion
+  definition: Match the detail level of the accepted answer.
+  definition_verbatim: true
+  location: Section on LLM evaluation (criteria list)
+  scale: pairwise choice
+- term: Style consistency
+  level: criterion
+  definition: Match the style of the question and accepted answer.
+  definition_verbatim: true
+  location: Section on LLM evaluation (criteria list)
+  scale: pairwise choice
+- term: Coding consistency (for programming)
+  level: criterion
+  definition: Match methods with the accepted answer.
+  definition_verbatim: true
+  location: Section on LLM evaluation (criteria list)
+  scale: pairwise choice
+- term: Correctness
+  level: criterion
+  definition: Ensure correctness of the generated answer.
+  definition_verbatim: true
+  location: Section on LLM evaluation (criteria list)
+  scale: pairwise choice
+- term: BERTScore
+  level: metric
+  definition: Contextual-embedding similarity between a generated answer and the learner's accepted answer.
+  definition_verbatim: false
+  location: Evaluation section; Table 1
+notes: GPT-4o and human experts choose the better of two answers; the criteria are not scored separately.

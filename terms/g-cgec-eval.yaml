@@ -1,0 +1,23 @@
+entry: g-cgec-eval
+sources:
+- https://arxiv.org/abs/2611.17966
+extracted: '2026-12-23'
+terms:
+- term: precision
+  level: metric
+  definition: Share of predicted edits that match a ground-truth edit in both correction text and image
+    position.
+  definition_verbatim: false
+  location: Section 3.2
+- term: recall
+  level: metric
+  definition: Share of ground-truth edits matched by a predicted edit in both text and position.
+  definition_verbatim: false
+  location: Section 3.2
+- term: F1
+  level: metric
+  definition: Harmonic mean of precision and recall over grounded edits, taking the best-matching complete
+    reference set.
+  definition_verbatim: false
+  location: Section 3.2
+notes: Spatial matching uses either Intersection over Union (IoU) or center distance (CD) at several thresholds.

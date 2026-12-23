@@ -1,0 +1,21 @@
+entry: gemma4-german-tutor-eval
+sources:
+- https://huggingface.co/datasets/kessenma/gemma4-german-tutor-data
+extracted: '2026-12-23'
+terms:
+- term: pass rate
+  level: metric
+  definition: Share of items whose response passes the automatic check, reported overall and per grammar
+    phenomenon for correction and cloze items.
+  definition_verbatim: false
+  location: scripts/run_baseline_eval.py, score and summarize
+- term: false corrections
+  level: metric
+  definition: Share of already-correct sentences for which the model invents a fix.
+  definition_verbatim: false
+  location: Dataset card
+- term: missed errors
+  level: metric
+  definition: Share of erroneous sentences the model fails to fix.
+  definition_verbatim: false
+  location: Dataset card

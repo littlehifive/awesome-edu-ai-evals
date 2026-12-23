@@ -1,0 +1,50 @@
+entry: tutormoments
+sources:
+- https://tutormoments.allen.ai/static/paper/tutormoments-preview.pdf
+extracted: '2026-12-23'
+terms:
+- term: scaffolding
+  level: dimension
+  definition: temporary support provided by a teacher or tutor to make content more accessible to a student
+  definition_verbatim: true
+  location: Section 2.1
+  scale: binary per replay
+- term: push for rigor
+  level: dimension
+  definition: encouraging higher-order thinking and increasing the cognitive demand of tasks
+  definition_verbatim: false
+  location: Section 2.1
+  scale: binary per replay
+- term: Over-scaffolding
+  level: dimension
+  definition: Over-scaffolding occurs when a tutor’s actions reduce the cognitive demands of a task more
+    than necessary for a given situation.
+  definition_verbatim: true
+  location: Section 2.1
+  scale: binary per replay
+- term: Appropriate Scaffolding
+  level: metric
+  definition: Does the tutor scaffold without over-scaffolding in scaffolding-appropriate moments?
+  definition_verbatim: true
+  location: Section 4.4, Eq. 1
+  scale: proportion 0-1
+- term: Appropriate Rigor
+  level: metric
+  definition: At rigor-appropriate moments, does the tutor push for rigor?
+  definition_verbatim: true
+  location: Section 4.4, Eq. 2
+  scale: proportion 0-1
+- term: Avoids Over-scaffolding
+  level: metric
+  definition: Across all key moments, how often does the tutor avoid over-scaffolding?
+  definition_verbatim: true
+  location: Section 4.4, Eq. 3
+  scale: proportion 0-1
+- term: Action divergence
+  level: metric
+  definition: Kullback-Leibler (KL) divergence between the tutor’s strategy use in scaffolding-appropriate
+    and rigor-appropriate moments, in each direction.
+  definition_verbatim: false
+  location: Section 4.4
+notes: The paper also describes a taxonomy of scaffolding and rigor strategies used to profile tutor actions;
+  strategy names are not listed here.

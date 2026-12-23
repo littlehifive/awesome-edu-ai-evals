@@ -1,0 +1,18 @@
+entry: calsa
+sources:
+- https://aclanthology.org/2024.findings-emnlp.661.pdf
+extracted: '2026-12-23'
+terms:
+- term: F1 (templates)
+  level: metric
+  definition: Sentence-level F1 of template selection; a predicted template is correct if it is among
+    the gold labels for that sentence.
+  definition_verbatim: false
+  location: Section 5, Table 2
+- term: Precision (slots)
+  level: metric
+  definition: Precision of slot fillers; a slot is correct if its template is correct, it appears in the
+    counterargument and its ROUGE-L with a gold slot exceeds 0.5.
+  definition_verbatim: false
+  location: Section 5, Table 2
+notes: The ten logic-pattern templates are prediction labels, not listed.

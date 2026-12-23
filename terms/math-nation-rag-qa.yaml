@@ -1,0 +1,41 @@
+entry: math-nation-rag-qa
+sources:
+- https://arxiv.org/abs/2310.03184
+extracted: '2026-12-23'
+terms:
+- term: groundedness
+  level: criterion
+  definition: assessed groundedness in the underlying math textbook used as a retrieval corpus
+  definition_verbatim: false
+  location: Figure 1; Section 5
+  scale: None (0), Partial (1), Perfect (2)
+- term: preference
+  level: criterion
+  definition: Respondents rank the responses from the three guidance conditions from best to worst.
+  definition_verbatim: false
+  location: Section 5
+  scale: rank
+- term: K-F1++
+  level: metric
+  definition: a token-level metric that completely ignores semantics, proposed by Chiesurin et al. as
+    more appropriate for conversational QA than Knowledge F1
+  definition_verbatim: false
+  location: Section 4
+- term: BERTScore
+  level: metric
+  definition: a token-level metric that uses RoBERTa-base embeddings to model semantics
+  definition_verbatim: false
+  location: Section 4
+- term: BLEURT
+  level: metric
+  definition: a passage-level metric that models semantics using BERT-base fine-tuned on human relevance
+    judgments
+  definition_verbatim: false
+  location: Section 4
+- term: relevance
+  level: criterion
+  definition: Authors rate how relevant the retrieved textbook document is to each query.
+  definition_verbatim: false
+  location: Section 6; Appendix D
+  scale: four-point ordinal
+notes: relevance rates the retrieved document, not the generated response.

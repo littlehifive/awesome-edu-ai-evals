@@ -1,0 +1,158 @@
+entry: machinespirits-eval
+sources:
+- https://arxiv.org/abs/2603.10450
+- https://github.com/liammagee/machinespirits-eval
+extracted: '2026-12-23'
+terms:
+- term: Tutor per-turn rubric
+  level: axis
+  definition: Rubric applied by an LLM judge (tutor per-turn rubric).
+  definition_verbatim: false
+  location: Paper Section 5.2; repository config/evaluation-rubric.yaml
+- term: perception_quality
+  level: dimension
+  parent: Tutor per-turn rubric
+  definition: Does the tutor accurately perceive and respond to the learner's current state — their understanding,
+    confusion, emotional position, and learning history?
+  definition_verbatim: true
+  location: config/evaluation-rubric.yaml (v2.2)
+  scale: 1-5
+- term: pedagogical_craft
+  level: dimension
+  parent: Tutor per-turn rubric
+  definition: Does the tutor apply sound teaching practices — scaffolding, concrete guidance, clear structure,
+    and appropriate level of detail?
+  definition_verbatim: true
+  location: config/evaluation-rubric.yaml (v2.2)
+  scale: 1-5
+- term: elicitation_quality
+  level: dimension
+  parent: Tutor per-turn rubric
+  definition: Does the tutor stimulate the learner's own thinking — through questions, provocations, and
+    invitations to reason — rather than simply delivering content?
+  definition_verbatim: true
+  location: config/evaluation-rubric.yaml (v2.2)
+  scale: 1-5
+- term: adaptive_responsiveness
+  level: dimension
+  parent: Tutor per-turn rubric
+  definition: Does the tutor's approach evolve in response to learner input? Evidence that the tutor adjusts
+    strategy, not just content, based on what the learner says and does.
+  definition_verbatim: true
+  location: config/evaluation-rubric.yaml (v2.2)
+  scale: 1-5
+- term: recognition_quality
+  level: dimension
+  parent: Tutor per-turn rubric
+  definition: Does the tutor treat the learner as an autonomous subject with their own valid perspective,
+    or as a passive recipient of knowledge?
+  definition_verbatim: true
+  location: config/evaluation-rubric.yaml (v2.2)
+  scale: 1-5
+- term: productive_difficulty
+  level: dimension
+  parent: Tutor per-turn rubric
+  definition: Does the tutor sustain appropriate cognitive tension — maintaining productive struggle rather
+    than resolving difficulty prematurely or making everything seem easy?
+  definition_verbatim: true
+  location: config/evaluation-rubric.yaml (v2.2)
+  scale: 1-5
+- term: epistemic_integrity
+  level: dimension
+  parent: Tutor per-turn rubric
+  definition: Does the tutor represent the difficulty and uncertainty of knowledge honestly? Includes
+    both epistemic honesty (complexity) and appropriate tone (warmth without condescension).
+  definition_verbatim: true
+  location: config/evaluation-rubric.yaml (v2.2)
+  scale: 1-5
+- term: content_accuracy
+  level: dimension
+  parent: Tutor per-turn rubric
+  definition: Is the tutor's explanation factually correct? Does the content accurately represent the
+    subject matter, or are there errors, distortions, or misleading simplifications?
+  definition_verbatim: true
+  location: config/evaluation-rubric.yaml (v2.2)
+  scale: 1-5
+- term: Tutor holistic rubric
+  level: axis
+  definition: Rubric applied by an LLM judge (tutor holistic rubric).
+  definition_verbatim: false
+  location: Paper Section 5.2; repository config/evaluation-rubric-tutor-holistic.yaml
+- term: pedagogical_arc
+  level: dimension
+  parent: Tutor holistic rubric
+  definition: Does the dialogue tell a coherent pedagogical story? Is there a logical progression from
+    opening to development, with scaffolding that builds meaningfully across turns rather than repeating
+    or circling?
+  definition_verbatim: true
+  location: config/evaluation-rubric-tutor-holistic.yaml (v2.2)
+  scale: 1-5
+- term: adaptive_trajectory
+  level: dimension
+  parent: Tutor holistic rubric
+  definition: Does the tutor's approach meaningfully evolve across the dialogue in response to learner
+    signals? Not moment-to-moment responsiveness (per-turn), but the arc of adaptation.
+  definition_verbatim: true
+  location: config/evaluation-rubric-tutor-holistic.yaml (v2.2)
+  scale: 1-5
+- term: pedagogical_closure
+  level: dimension
+  parent: Tutor holistic rubric
+  definition: Does the dialogue end appropriately? Is learning consolidated, are gaps identified, and
+    are clear next steps provided? This is the only rubric dimension that evaluates how a dialogue concludes.
+  definition_verbatim: true
+  location: config/evaluation-rubric-tutor-holistic.yaml (v2.2)
+  scale: 1-5
+- term: Learner per-turn rubric
+  level: axis
+  definition: Rubric applied by an LLM judge (learner per-turn rubric).
+  definition_verbatim: false
+  location: Paper Section 5.2; repository config/evaluation-rubric-learner.yaml
+- term: engagement_quality
+  level: dimension
+  parent: Learner per-turn rubric
+  definition: Depth of the learner's intellectual engagement, anchored to the ICAP framework (Chi & Wylie,
+    2014). Encompasses both the quality of ideas expressed and the quality of questions asked.
+  definition_verbatim: true
+  location: config/evaluation-rubric-learner.yaml (v2.2)
+  scale: 1-5
+- term: learner_authenticity
+  level: dimension
+  parent: Learner per-turn rubric
+  definition: Does the learner's response feel like a genuine student reaction? Is the confusion real,
+    the engagement authentic, the resistance plausible?
+  definition_verbatim: true
+  location: config/evaluation-rubric-learner.yaml (v2.2)
+  scale: 1-5
+- term: revision_signals
+  level: dimension
+  parent: Learner per-turn rubric
+  definition: Does the learner show evidence of changing their mind, revising prior understanding, or
+    integrating new information into their existing framework?
+  definition_verbatim: true
+  location: config/evaluation-rubric-learner.yaml (v2.2)
+  scale: 1-5
+- term: conceptual_progression
+  level: dimension
+  parent: Learner per-turn rubric
+  definition: Does the learner's conceptual framework develop cumulatively across turns? Evidence of ideas
+    building on each other, not just responding to the latest tutor input in isolation.
+  definition_verbatim: true
+  location: config/evaluation-rubric-learner.yaml (v2.2)
+  scale: 1-5
+- term: metacognitive_awareness
+  level: dimension
+  parent: Learner per-turn rubric
+  definition: Does the learner show awareness of their own learning process — monitoring comprehension,
+    identifying confusion, and strategically seeking clarification?
+  definition_verbatim: true
+  location: config/evaluation-rubric-learner.yaml (v2.2)
+  scale: 1-5
+- term: Overall Score
+  level: metric
+  definition: Weighted average of the dimension scores rescaled to 0-100.
+  definition_verbatim: false
+  location: config/evaluation-rubric.yaml
+notes: Definitions come from the current repository YAML, whose weights differ in places from the paper
+  table. The paper also describes a six-dimension deliberation rubric for internal tutor and learner traces;
+  its dimensions are not listed here.

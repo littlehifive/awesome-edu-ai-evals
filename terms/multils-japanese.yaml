@@ -1,0 +1,35 @@
+entry: multils-japanese
+sources:
+- https://aclanthology.org/2024.bea-1.51/
+- https://aclanthology.org/2024.tsar-1.8/
+extracted: '2026-12-23'
+terms:
+- term: Pearson's correlation
+  level: metric
+  definition: Correlation between predicted and gold lexical complexity, used for the lexical complexity
+    prediction (LCP) task.
+  definition_verbatim: false
+  location: MLSP 2024 shared task paper, Section 4.2
+- term: Spearman's rank
+  level: metric
+  definition: Rank correlation between predicted and gold lexical complexity (LCP task).
+  definition_verbatim: false
+  location: MLSP 2024 shared task paper, Section 4.2
+- term: coefficient of determination (R2)
+  level: metric
+  definition: Coefficient of determination of predicted against gold complexity (LCP task).
+  definition_verbatim: false
+  location: MLSP 2024 shared task paper, Section 4.2
+- term: Accuracy@k@top1
+  level: metric
+  definition: Share of instances where one of the k top-ranked substitutes matches the most frequently
+    suggested gold synonym.
+  definition_verbatim: false
+  location: MLSP 2024 shared task paper, Section 4.2
+- term: MAP@K
+  level: metric
+  definition: Mean average precision of the ranked substitute list against the set of gold substitutes.
+  definition_verbatim: false
+  location: MLSP 2024 shared task paper, Section 4.2
+notes: Metric set follows the MLSP shared task, as the entry records; the TSAR 2024 analysis also reports
+  macro-averaged F1 for complex word identification and Potential PCC.

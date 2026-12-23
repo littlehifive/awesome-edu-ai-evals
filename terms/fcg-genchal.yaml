@@ -1,0 +1,39 @@
+entry: fcg-genchal
+sources:
+- https://aclanthology.org/2023.inlg-genchal.7/
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: we simply take BLEU between a system output and its corresponding reference (manually created
+    feedback comment)
+  definition_verbatim: true
+  location: Section 3.2 (Task Definition)
+  scale: 0-1
+- term: appropriate
+  level: criterion
+  definition: a system output is regarded as appropriate if (1) it contains information similar to the
+    reference and (2) it does not contain information that is irrelevant to the span; it may contain information
+    that the reference does not contain as long as it is relevant to the span.
+  definition_verbatim: true
+  location: Section 3.2 (Task Definition)
+  scale: binary
+- term: precision
+  level: metric
+  definition: precision is defined as the number of appropriate system outputs divided by the number of
+    system outputs where the special output <NO_COMMENT> is excluded.
+  definition_verbatim: true
+  location: Section 3.2 (Task Definition)
+- term: recall
+  level: metric
+  definition: Recall is defined as the number of appropriate system outputs divided by the number of target
+    spans.
+  definition_verbatim: true
+  location: Section 3.2 (Task Definition)
+- term: F1
+  level: metric
+  definition: F1 is the harmonic mean of recall and precision.
+  definition_verbatim: true
+  location: Section 3.2 (Task Definition)
+notes: BLEU-based precision, recall and F1 are also computed by replacing the binary human judgment with
+  the normalized BLEU value.

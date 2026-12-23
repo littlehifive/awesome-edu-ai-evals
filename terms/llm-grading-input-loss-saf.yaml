@@ -1,0 +1,29 @@
+entry: llm-grading-input-loss-saf
+sources:
+- https://doi.org/10.5281/zenodo.24215738
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Accuracy is computed against the human label of the original, complete answer in every condition.
+  definition_verbatim: true
+  location: README in deposit
+  scale: Correct / Partially correct / Incorrect
+- term: test-retest agreement
+  level: metric
+  definition: Agreement of the model's labels across four runs of the same input (raw agreement and Fleiss'
+    kappa).
+  definition_verbatim: false
+  location: README in deposit
+- term: quadratic weighted kappa
+  level: metric
+  definition: Kappa between model and human labels, and between runs, with labels coded Incorrect = 0,
+    Partially correct = 1, Correct = 2.
+  definition_verbatim: false
+  location: README, version 2 files
+- term: standardized mean difference
+  level: metric
+  definition: Standardized difference between model and human labels in each input condition.
+  definition_verbatim: false
+  location: README, version 2 files
+notes: The per-condition outputs also report recall by human label and label shares.

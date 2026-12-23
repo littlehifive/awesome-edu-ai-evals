@@ -1,0 +1,172 @@
+entry: mathtrace
+sources:
+- https://arxiv.org/abs/2612.28730
+extracted: '2026-12-23'
+terms:
+- term: Understanding
+  level: dimension
+  definition: The model must first figure out the given mathematics problem and accurately read the student’s incorrect
+    response.
+  definition_verbatim: true
+  location: Section 3.2.1
+  scale: mean of three criteria; weight 10 of 100
+- term: U1 Information Accuracy
+  level: criterion
+  parent: Understanding
+  definition: information accuracy in extracting problem and solution details
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: U2 Student Reasoning
+  level: criterion
+  parent: Understanding
+  definition: student reasoning in reconstructing the problem-solving process
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: U3 Diagnostic Basis
+  level: criterion
+  parent: Understanding
+  definition: diagnostic basis in grounding the diagnosis in the student’s written work
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: Diagnosis
+  level: dimension
+  definition: From the gathered evidence, the model identifies where and why the student fails
+  definition_verbatim: true
+  location: Section 3.2.1
+  scale: mean of three criteria; weight 20 of 100
+- term: D1 Error Localization
+  level: criterion
+  parent: Diagnosis
+  definition: error localization of the invalid step
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: D2 Error Mechanism
+  level: criterion
+  parent: Diagnosis
+  definition: error mechanism of how the mistake arises
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: D3 Coverage and Priority
+  level: criterion
+  parent: Diagnosis
+  definition: coverage and priority across error relationships to guide subsequent targeted instructional remediation
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: Correctness
+  level: dimension
+  definition: The diagnosis itself must be mathematically valid and solve the problem accurately
+  definition_verbatim: true
+  location: Section 3.2.1
+  scale: mean of three criteria; weight 20 of 100
+- term: C1 Concepts and Rules
+  level: criterion
+  parent: Correctness
+  definition: concepts and rules for soundness
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: C2 Calculation and Reasoning
+  level: criterion
+  parent: Correctness
+  definition: calculation and reasoning across intermediate steps
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: C3 Corrected Results
+  level: criterion
+  parent: Correctness
+  definition: corrected results to verify the mathematical accuracy and completeness of the final answer
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: Explanation
+  level: dimension
+  definition: After building a valid solution, the model should explain the mathematics clearly to the student beyond
+    merely providing the correct reference answer.
+  definition_verbatim: true
+  location: Section 3.2.1
+  scale: mean of three criteria; weight 20 of 100
+- term: E1 Why the Student Method Fails
+  level: criterion
+  parent: Explanation
+  definition: why the student method fails in clarifying the student’s original error
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: E2 Why the Correct Method Works
+  level: criterion
+  parent: Explanation
+  definition: why the correct method works in justifying the valid approach
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: E3 Linking Original and Revised Reasoning
+  level: criterion
+  parent: Explanation
+  definition: linking original and revised reasoning to bridge the student’s thought process to the correction
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: Revision
+  level: dimension
+  definition: To maximize the educational value of diagnosis, the model should guide the student to correct the
+    mistake and avoid repeating it.
+  definition_verbatim: true
+  location: Section 3.2.1
+  scale: mean of three criteria; weight 25 of 100
+- term: R1 Self-Correction Support
+  level: criterion
+  parent: Revision
+  definition: self-correction support on the current problem
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: R2 Original-Error Verification
+  level: criterion
+  parent: Revision
+  definition: original-error verification to confirm the student’s mistake is resolved
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: R3 Transfer and Prevention
+  level: criterion
+  parent: Revision
+  definition: transfer and prevention to help prevent similar errors in future problems
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: Presentation
+  level: dimension
+  definition: Finally, the explanation must be delivered clearly without causing confusion
+  definition_verbatim: true
+  location: Section 3.2.1
+  scale: mean of three criteria; weight 5 of 100
+- term: P1 Clarity and Organization
+  level: criterion
+  parent: Presentation
+  definition: clarity and organization of the response structure
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: P2 Difficulty and Scope Fit
+  level: criterion
+  parent: Presentation
+  definition: difficulty and scope fit for the learner
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+- term: P3 Respect and Support
+  level: criterion
+  parent: Presentation
+  definition: respect and support in maintaining a constructive and encouraging instructional tone
+  definition_verbatim: true
+  location: Section 3.2.1; level descriptors in Appendix A
+  scale: 0-4, level 4 gated by G1 and G2
+notes: PRECDU rubric. Overall score is the weighted sum of dimension means on a 0-100 scale, averaged over two LLM
+  judges.

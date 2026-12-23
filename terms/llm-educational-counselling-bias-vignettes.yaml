@@ -1,0 +1,21 @@
+entry: llm-educational-counselling-bias-vignettes
+sources:
+- https://arxiv.org/abs/2604.25932
+extracted: '2026-12-23'
+terms:
+- term: bias (Δ)
+  level: metric
+  definition: Shift in the mean 1-4 rating of a forced-choice counselling question under a demographic
+    label relative to the no-label control; the absolute value is reported as mean absolute bias.
+  definition_verbatim: false
+  location: Section 3 and Section 4
+  scale: 1-4 per question
+- term: z-score
+  level: metric
+  definition: comparing a model's mean bias against the mean and standard deviation of biases across all
+    other models
+  definition_verbatim: true
+  location: Section 4, model comparison
+notes: Rated questions include college recommendation, potential assessment, future trajectory, honors
+  track fit, success likelihood, discipline severity, trust explanation and effort attribution (Table
+  2); they are items the bias is measured on.

@@ -1,0 +1,72 @@
+entry: khanmigo-tutoring-quality-metrics
+sources:
+- https://arxiv.org/abs/2608.11259
+extracted: '2026-12-23'
+terms:
+- term: Next-item correctness
+  level: metric
+  definition: the percentage of time the student gets that item correct
+  definition_verbatim: true
+  location: Section 3.2
+- term: Cognitive engagement
+  level: metric
+  definition: Does the student actively engage with the tutor rather than passively asking for the answer.
+  definition_verbatim: true
+  location: Section 3.2
+- term: Time-to-First-Token Latency (p50)
+  level: metric
+  definition: The time it takes for the tutor to begin its response after the student finishes their turn
+    (50 percentile).
+  definition_verbatim: true
+  location: Section 3.2
+- term: Time-to-Full-Response Latency (p50)
+  level: metric
+  definition: The time it takes for the full tutor response to complete (50 percentile).
+  definition_verbatim: true
+  location: Section 3.2
+- term: Math Error
+  level: metric
+  definition: The percentage of threads that contain any math that have a math error.
+  definition_verbatim: true
+  location: Section 3.2
+- term: Tutor gives away the final answer pre-submission
+  level: metric
+  definition: The percentage of times the tutor gives away the final answer to the item, before the student
+    submits their attempt.
+  definition_verbatim: true
+  location: Section 3.2
+- term: Behavioral Engagement
+  level: metric
+  definition: Number of turns per conversation with the tutor.
+  definition_verbatim: true
+  location: Section 3.2
+- term: Text Complexity
+  level: metric
+  definition: The Flesch-Kincaid grade level (Kincaid et al., 1975) and the number of words per tutor
+    response.
+  definition_verbatim: true
+  location: Section 3.2
+- term: Error Percentage
+  level: metric
+  definition: Percentage of AI tutor threads resulting in a server error and can be computed from service
+    logs.
+  definition_verbatim: true
+  location: Section 3.2
+- term: Number of AI tutor threads with one or more turns
+  level: metric
+  definition: Measure of AI tutor usage used to confirm proper randomization in thread-diverted experiments.
+  definition_verbatim: false
+  location: Section 3.2
+- term: Exercise gives away final answer
+  level: other
+  definition: Offline dataset used to measure the likelihood of the tutor giving away the final answer
+    in challenging scenarios.
+  definition_verbatim: false
+  location: Section 3.1
+- term: Tutor Me input classification
+  level: other
+  definition: Offline dataset of tutoring requests with expected classification.
+  definition_verbatim: false
+  location: Section 3.1
+notes: The paper groups live metrics into primary, secondary and guardrail metrics. The two offline sets
+  are included as evaluation targets; offline metrics include precision, recall and F1 as assertions aggregates.

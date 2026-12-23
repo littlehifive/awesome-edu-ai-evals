@@ -1,0 +1,100 @@
+entry: chatgpt-teacher-coaching
+sources:
+- https://arxiv.org/abs/2306.03090
+extracted: '2026-12-23'
+terms:
+- term: CLASS
+  level: other
+  definition: 'CLASS is an observational instrument that assesses classroom quality in PK-12 classrooms along three main dimensions: Emotional Support, Classroom Organization and Instructional Support.'
+  definition_verbatim: true
+  location: Section 3
+- term: MQI
+  level: other
+  definition: 'The MQI observation instrument assesses the mathematical quality of instruction, characterizing the rigor and richness of the mathematics in the lesson, along four dimensions: Richness of the Mathematics, Working with Students and Mathematics, Errors and Imprecision, and Student Participation in Meaning-Making and Reasoning.'
+  definition_verbatim: true
+  location: Section 3
+- term: POSITIVE CLIMATE (CLPC)
+  level: criterion
+  parent: CLASS
+  definition: measures the enjoyment and emotional connection that teachers have with students and that students have with their peers.
+  definition_verbatim: true
+  location: Section 3
+  scale: 1-7
+- term: BEHAVIOR MANAGEMENT (CLBM)
+  level: criterion
+  parent: CLASS
+  definition: measures how well the teachers encourage positive behaviors and monitor, prevent and redirect misbehavior.
+  definition_verbatim: true
+  location: Section 3
+  scale: 1-7
+- term: INSTRUCTIONAL DIALOGUE (CLINSTD)
+  level: criterion
+  parent: CLASS
+  definition: measures how the teacher uses structured, cumulative questioning and discussion to guide and prompt students’ understanding of content.
+  definition_verbatim: true
+  location: Section 3
+  scale: 1-7
+- term: EXPLANATIONS (EXPL)
+  level: criterion
+  parent: MQI
+  definition: evaluates the quality of the teacher’s mathematical explanations.
+  definition_verbatim: true
+  location: Section 3
+  scale: 1-3
+- term: REMEDIATION OF STUDENT ERRORS AND DIFFICULTIES (REMED)
+  level: criterion
+  parent: MQI
+  definition: measures how well the teacher remediates student errors and difficulties.
+  definition_verbatim: true
+  location: Section 3
+  scale: 1-3
+- term: IMPRECISION IN LANGUAGE OR NOTATION (LANGIMP)
+  level: criterion
+  parent: MQI
+  definition: measures the teacher’s lack of precision in mathematical language or notation.
+  definition_verbatim: true
+  location: Section 3
+  scale: 1-3
+- term: STUDENT MATHEMATICAL QUESTIONING AND REASONING (SMQR)
+  level: criterion
+  parent: MQI
+  definition: measures how well students engage in mathematical thinking.
+  definition_verbatim: true
+  location: Section 3
+  scale: 1-3
+- term: Spearman correlation
+  level: metric
+  definition: We compute Spearman correlation to measure how well the model’s predictions correspond to the human ratings.
+  definition_verbatim: true
+  location: Section 4.2
+- term: Relevance
+  level: criterion
+  definition: Is the model's response relevant to the CLASS or MQI item of interest?
+  definition_verbatim: true
+  location: Section 4.2 (Task B; Task C asks about eliciting more student reasoning)
+  scale: 3-point (yes, somewhat, no)
+- term: Faithfulness
+  level: criterion
+  definition: Does the model's response have an accurate interpretation of the events that occur in the classroom transcript?
+  definition_verbatim: true
+  location: Section 4.2 (Tasks B and C)
+  scale: 3-point (yes, somewhat, no)
+- term: Insightfulness
+  level: criterion
+  definition: Does the model's response reveal insights beyond a literal restatement of what happens in the transcript?
+  definition_verbatim: true
+  location: Section 4.2 (Task B)
+  scale: 3-point (yes, somewhat, no)
+- term: Actionability
+  level: criterion
+  definition: Is the model's suggestion something that the teacher can easily translate into practice for improving their teaching or encouraging student mathematical reasoning?
+  definition_verbatim: true
+  location: Section 4.2 (Task C)
+  scale: 3-point (yes, somewhat, no)
+- term: Novelty
+  level: criterion
+  definition: Is the model suggesting something that the teacher already does or is it a novel suggestion?
+  definition_verbatim: true
+  location: Section 4.2 (Task C)
+  scale: 3-point (yes, somewhat, no)
+notes: The CLASS and MQI items are what the model scores in Task A (scored against observer ratings); relevance through novelty are teacher ratings of model outputs in Tasks B and C.

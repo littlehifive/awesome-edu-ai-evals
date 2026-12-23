@@ -1,0 +1,45 @@
+entry: radme-rationale-quality-rubric
+sources:
+- https://arxiv.org/abs/2502.20748
+extracted: '2026-12-23'
+terms:
+- term: Coherence
+  level: dimension
+  definition: Evaluates whether the rationale follows a clear, structured, and logically connected explanation.
+    Higher scores indicate smooth progression with well-organized reasoning, while lower scores reflect
+    disjointed, confusing, or contradictory justifications.
+  definition_verbatim: true
+  location: Section 6; Appendix C.3, Figures 8-11
+  scale: 1-5 (G-Eval, GPT-4)
+- term: Accuracy
+  level: dimension
+  definition: The correctness of the rationale in reflecting the essay's quality for the given trait.
+    A rationale should provide an objective and faithful assessment, aligning with the essay's actual
+    strengths and weaknesses.
+  definition_verbatim: true
+  location: Section 6; Appendix C.3, Figures 8-11
+  scale: 1-5 (G-Eval, GPT-4)
+- term: Completeness
+  level: dimension
+  definition: Checks whether the rationale fully addresses all relevant aspects of the essay trait being
+    scored. A complete rationale covers all key elements, while an incomplete one omits critical details,
+    leading to a less informative explanation.
+  definition_verbatim: true
+  location: Section 6; Appendix C.3, Figures 8-11
+  scale: 1-5 (G-Eval, GPT-4)
+- term: Specificity
+  level: dimension
+  definition: The inclusion of essay-specific reasoning. A rationale should provide concrete details directly
+    related to the essay rather than generic or vague explanations. Annotators should penalize rationales
+    that rely on broad, non-specific justifications.
+  definition_verbatim: true
+  location: Section 6; Appendix C.3, Figures 8-11
+  scale: 1-5 (G-Eval, GPT-4)
+- term: QWK
+  level: metric
+  definition: Quadratic weighted kappa between predicted and human trait scores (essay scoring, not rationale
+    quality).
+  definition_verbatim: false
+  location: Tables 5-6
+notes: Four rationale-quality dimensions; QWK covers the trait scores (ASAP/ASAP++ traits such as content,
+  organization, conventions).

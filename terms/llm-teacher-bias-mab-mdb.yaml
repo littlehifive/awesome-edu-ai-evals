@@ -1,0 +1,18 @@
+entry: llm-teacher-bias-mab-mdb
+sources:
+- https://arxiv.org/abs/2410.14012
+extracted: '2026-12-23'
+terms:
+- term: Mean Absolute Bias (MAB)
+  level: metric
+  definition: The Mean Absolute Bias is defined as the mean of the normalized absolute scores in a subgroup
+  definition_verbatim: true
+  location: Section 4.3
+- term: Maximum Difference Bias (MDB)
+  level: metric
+  definition: The Maximum Difference Bias is defined as the largest difference between any two normalized
+    scores in a subgroup
+  definition_verbatim: true
+  location: Section 4.3
+notes: Underlying scores are grade levels (mean of three readability formulas) in the generative task
+  and rankings in the ranking task.

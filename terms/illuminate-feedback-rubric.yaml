@@ -1,0 +1,140 @@
+entry: illuminate-feedback-rubric
+sources:
+- https://arxiv.org/abs/2409.08027
+extracted: '2026-12-23'
+terms:
+- term: Explanation selection
+  level: axis
+  definition: Rubric questions on how the LLM selects causes from explainer results.
+  definition_verbatim: false
+  location: Appendix Table 5
+- term: Explanation presentation
+  level: axis
+  definition: Rubric questions on the explanation text shown to the student.
+  definition_verbatim: false
+  location: Appendix Table 5
+- term: Data use
+  level: criterion
+  parent: Explanation selection
+  definition: Is the generated text using the provided data extensively?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Based on explainer results
+  level: criterion
+  parent: Explanation selection
+  definition: Is the generated text analysis based largely on the explainer results provided?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Predicted outcome
+  level: criterion
+  parent: Explanation selection
+  definition: Is the generated text correctly using the model's predicted outcome?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Context
+  level: criterion
+  parent: Explanation selection
+  definition: Is the generated text considering the context (course structure)?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Student performance
+  level: criterion
+  parent: Explanation presentation
+  definition: Is the generated text describing the student's performance?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Learning goal
+  level: criterion
+  parent: Explanation presentation
+  definition: Is the generated text considering a learning goal?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Explanation findings
+  level: criterion
+  parent: Explanation presentation
+  definition: Is the generated text describing the explanation findings?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Concrete actions
+  level: criterion
+  parent: Explanation presentation
+  definition: Is the generated text suggesting concrete actions that the student can take?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Teacher tone
+  level: criterion
+  parent: Explanation presentation
+  definition: Is the generated text written in the tone of a teacher talking to a student?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Conciseness
+  level: criterion
+  parent: Explanation presentation
+  definition: Is the generated text concise (readable within 5 minutes)?
+  definition_verbatim: true
+  location: Appendix Table 5
+  scale: yes/no
+- term: Usefulness
+  level: metric
+  definition: This explanation is useful to understand the prediction based on my learning behavior.
+  definition_verbatim: true
+  location: Section 2.5
+  scale: Likert 1-5
+- term: Trustworthiness
+  level: metric
+  definition: This explanation lets me judge if I should trust the suggestions.
+  definition_verbatim: true
+  location: Section 2.5
+  scale: Likert 1-5
+- term: Actionability
+  level: metric
+  definition: This explanation helps me make a decision on how to improve my learning behavior.
+  definition_verbatim: true
+  location: Section 2.5
+  scale: Likert 1-5
+- term: Completeness
+  level: metric
+  definition: This explanation has sufficient detail to understand why the prediction was made based on my learning
+    behavior.
+  definition_verbatim: true
+  location: Section 2.5
+  scale: Likert 1-5
+- term: Conciseness
+  level: metric
+  definition: Every detail of this explanation is necessary.
+  definition_verbatim: true
+  location: Section 2.5
+  scale: Likert 1-5
+- term: Flesch-Kincaid Grade Level
+  level: metric
+  definition: Automatic readability or grammar measure applied to the explanation.
+  definition_verbatim: false
+  location: Section 2.4
+- term: Gunning Fog Index
+  level: metric
+  definition: Automatic readability or grammar measure applied to the explanation.
+  definition_verbatim: false
+  location: Section 2.4
+- term: SMOG index
+  level: metric
+  definition: Automatic readability or grammar measure applied to the explanation.
+  definition_verbatim: false
+  location: Section 2.4
+- term: LanguageTool Grammar Issues
+  level: metric
+  definition: Automatic readability or grammar measure applied to the explanation.
+  definition_verbatim: false
+  location: Section 2.4
+notes: Criterion names are short labels for the source's unnamed yes/no questions (the general ones shared across
+  theories). Theory-specific questions (for relevance selection, abnormal conditions, Pearl, necessity and robustness,
+  two contrastive variants, statistical relevance and chain of thought) are not listed. The five Likert items are
+  students' ratings in the user study.

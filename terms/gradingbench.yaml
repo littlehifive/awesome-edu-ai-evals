@@ -1,0 +1,29 @@
+entry: gradingbench
+sources:
+- https://github.com/ERRORSEMI/GradingBench
+- https://huggingface.co/datasets/ERRORSEMI/GradingBench
+extracted: '2026-12-23'
+terms:
+- term: End-to-End Accuracy
+  level: metric
+  definition: '# correct grading judgments / # GT question groups'
+  definition_verbatim: true
+  location: docs/EVALUATION.md, Metrics
+- term: Reasoning Recall
+  level: metric
+  definition: '# answer-verified groups / # GT question groups'
+  definition_verbatim: true
+  location: docs/EVALUATION.md, Metrics
+  scale: answer-free mode only; all groups kept in answer-based
+- term: FN
+  level: metric
+  definition: 'Grading errors: right→wrong'
+  definition_verbatim: true
+  location: docs/EVALUATION.md, Metrics
+- term: FP
+  level: metric
+  definition: 'Grading errors: wrong→right'
+  definition_verbatim: true
+  location: docs/EVALUATION.md, Metrics
+notes: Predictions whose text recognition has normalized edit distance above 0.7 are dropped before scoring. Breakdowns
+  by subject, stage, question type and content format. The paper itself was not read (paywalled).

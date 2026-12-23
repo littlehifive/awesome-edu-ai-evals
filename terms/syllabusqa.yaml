@@ -1,0 +1,36 @@
+entry: syllabusqa
+sources:
+- https://arxiv.org/abs/2403.14666
+extracted: '2026-12-23'
+terms:
+- term: Fact-QA Precision
+  level: metric
+  definition: we compute the proportion of facts in the predicted answer supported by the reference answer
+  definition_verbatim: true
+  location: Section 4.2
+  scale: 0-1
+- term: Fact-QA Recall
+  level: metric
+  definition: we compute the proportion of facts in the reference answer supported by the predicted answer
+  definition_verbatim: true
+  location: Section 4.2
+  scale: 0-1
+- term: Fact-QA F1
+  level: metric
+  definition: Aggregate F1 of Fact-QA precision and recall.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: 0-1
+- term: ROUGE-L F1
+  level: metric
+  definition: Surface textual similarity to the reference answer.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: 0-1
+- term: BERTScore F1
+  level: metric
+  definition: Embedding-based textual similarity to the reference answer.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: 0-1
+notes: Fact-QA uses GPT-4 to extract and verify atomic facts.

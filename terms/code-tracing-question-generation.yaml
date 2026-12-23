@@ -1,0 +1,63 @@
+entry: code-tracing-question-generation
+sources:
+- https://arxiv.org/abs/2310.15317
+extracted: '2026-12-23'
+terms:
+- term: Relevance to Learning Objectives
+  level: criterion
+  definition: The question is relevant to the learning objectives of an introductory programming course.
+  definition_verbatim: true
+  location: Table 1; questionnaire in appendix
+  scale: 1-5
+- term: Tracing or not
+  level: criterion
+  definition: Is this a tracing question?
+  definition_verbatim: true
+  location: Table 1; questionnaire in appendix
+  scale: Yes/No
+- term: Clarity of the Question
+  level: criterion
+  definition: The question presented is clear and the language used in the question is easy to understand.
+  definition_verbatim: true
+  location: Table 1; questionnaire in appendix
+  scale: 1-5
+- term: Difficulty Level
+  level: criterion
+  definition: The difficulty level of the question is appropriate for an introductory programming course.
+  definition_verbatim: true
+  location: Table 1; questionnaire in appendix
+  scale: 1-5
+- term: Relevance to the Given Code Snippet
+  level: criterion
+  definition: The question is appropriately related to the code snippet provided in the question.
+  definition_verbatim: true
+  location: Table 1; questionnaire in appendix
+  scale: 1-5
+- term: Ability to Distinguish Source
+  level: other
+  definition: Evaluator guesses whether the question was human-written or generated.
+  definition_verbatim: false
+  location: Table 1; questionnaire in appendix
+  scale: Human-created / AI-generated
+- term: Preference for Better Question
+  level: other
+  definition: Evaluator picks the preferred question of the human and GPT-4 pair.
+  definition_verbatim: false
+  location: Table 1; questionnaire in appendix
+  scale: choice of one
+- term: BLEU
+  level: metric
+  definition: Text similarity between a generated question and the human question.
+  definition_verbatim: false
+  location: Table 6
+- term: ROUGE
+  level: metric
+  definition: ROUGE-1, ROUGE-2 and ROUGE-L F-scores between a generated question and the human question.
+  definition_verbatim: false
+  location: Table 6
+- term: BERTScore
+  level: metric
+  definition: Semantic similarity (precision, recall, F1) between a generated question and the human question; also
+    used to assess diversity of generations.
+  definition_verbatim: false
+  location: Section 4; Table 6

@@ -8,12 +8,17 @@ taxonomy/constructs.yaml together with a `mapping_key` naming the constructs and
 model they came from.
 
 Re-runs send only the terms that have no mapping yet, so adding entries costs a
-few requests. Terms that mapped to nothing are sent again each run (a few hundred
-today; the raw cache answers them locally). A change to the constructs, the
-prompt or the model changes the key and re-maps every term, as does --all.
+few requests. Terms that mapped to nothing are sent again each run (the raw cache
+answers them locally). A change to the constructs, the prompt or the model changes
+the key and re-maps every term, as does --all.
+
+Requests run on the Flex tier (batch prices) and are retried when Flex capacity is
+short; nothing runs at the standard price. The run's projected cost is checked
+against the budget cap first, and its spend is recorded in costs.csv
+(scripts/costs.py). A group whose request fails stays unmapped; run again.
 
 Usage:
-    uv run scripts/map_terms.py [--model gpt-6.1-sol] [--workers 12] [--all]
+    uv run scripts/map_terms.py [--model gpt-6.1-sol] [--workers 12] [--all] [--dry-run] [--allow-over]
 """
 
 from __future__ import annotations
@@ -28,10 +33,13 @@ from concurrent.futures import ThreadPoolExecutor
 import yaml
 from openai import OpenAI
 
+import costs
 from common import ROOT, cache_get, cache_put, load_env, read_jsonl
+from screen import call_flex
 
 TAX = ROOT / "taxonomy"
 RELS = ["same", "narrower", "broader", "partial"]
+OUT_TOKENS = 1200  # per group of 25 terms, reasoning included, for the cost projection
 
 SCHEMA = {
     "type": "object",
@@ -51,7 +59,8 @@ SCHEMA = {
 
 def system_prompt(constructs: list[dict]) -> str:
     lines = [f"- {c['id']}: {c['name']}. {c['definition']}" for c in constructs]
-    return ("You map evaluation terms from health AI benchmarks and evaluation frameworks to a taxonomy of constructs "
+    return ("You map evaluation terms from benchmarks and evaluation frameworks for generative AI in education to a "
+            "taxonomy of constructs "
             "(qualities of a model's output or behavior that evaluations judge).\n\nConstructs:\n" + "\n".join(lines) +
             "\n\nFor each numbered term, give the one construct it measures, or two if it clearly measures both. "
             "relationship: same (the term measures the construct as defined), narrower (one part of it), broader "
@@ -64,6 +73,8 @@ def main() -> None:
     parser.add_argument("--model", default="gpt-6.1-sol")
     parser.add_argument("--workers", type=int, default=12)
     parser.add_argument("--all", action="store_true", help="map every term again, not only the new ones")
+    parser.add_argument("--dry-run", action="store_true", help="print the projected cost and stop")
+    parser.add_argument("--allow-over", action="store_true", help="run even if it passes the budget cap")
     args = parser.parse_args()
 
     doc = yaml.safe_load((TAX / "constructs.yaml").read_text())
@@ -76,8 +87,6 @@ def main() -> None:
     system = system_prompt(constructs)
     sys_key = hashlib.sha1((args.model + system).encode()).hexdigest()[:12]
 
-    load_env()
-    client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
     old = doc.get("mappings") or []
     todo, kept = terms, []
     if not args.all and doc.get("mapping_key") == sys_key:
@@ -90,17 +99,47 @@ def main() -> None:
     print(f"{len(todo)} terms to map, {len(kept)} mappings kept", file=sys.stderr)
     groups = [todo[i:i + 25] for i in range(0, len(todo), 25)]
 
-    def run(group: list[dict]) -> list[dict]:
-        body = "\n".join(f"{n}. {t['term']} ({t['entry']}): {t['definition'][:300]}" for n, t in enumerate(group, 1))
-        key = f"{sys_key}:{hashlib.sha1(body.encode()).hexdigest()}"
+    def body_of(group: list[dict]) -> str:
+        return "\n".join(f"{n}. {t['term']} ({t['entry']}): {t['definition'][:300]}" for n, t in enumerate(group, 1))
+
+    def key_of(body: str) -> str:
+        return f"{sys_key}:{hashlib.sha1(body.encode()).hexdigest()}"
+
+    # Only groups the raw cache can't answer cost anything.
+    sends = [body_of(g) for g in groups if cache_get("map_terms", key_of(body_of(g))) is None]
+    sys_tokens = costs.estimate_tokens(system)
+    total = sum(sys_tokens + costs.estimate_tokens(b) for b in sends)
+    cached_share = (sys_tokens * len(sends) / total) if sys_tokens >= 1024 and total else 0.0
+    costs.guard("map_terms", args.model, "flex", len(sends), total, OUT_TOKENS * len(sends),
+                cached_share=cached_share * 0.8, allow_over=args.allow_over)
+    if args.dry_run:
+        return
+    load_env()
+    client = OpenAI(api_key=os.environ["OPENAI_API_KEY"]).with_options(timeout=900.0, max_retries=0)
+    meter = costs.Meter("map_terms", args.model, "flex")
+
+    def run(group: list[dict]) -> tuple[list[dict], object, str | None]:
+        """The group's mappings, plus the usage and served tier of the request (None when cached or failed)."""
+        body = body_of(group)
+        key = key_of(body)
         cached = cache_get("map_terms", key)
+        usage = tier = None
         if cached is None:
-            resp = client.chat.completions.create(
-                model=args.model, reasoning_effort="low",
-                messages=[{"role": "system", "content": system}, {"role": "user", "content": body}],
-                response_format={"type": "json_schema",
-                                 "json_schema": {"name": "map", "strict": True, "schema": SCHEMA}})
-            cached = json.loads(resp.choices[0].message.content)["mappings"]
+            try:
+                resp = call_flex(client, {
+                    "model": args.model, "reasoning_effort": "low",
+                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": body}],
+                    "response_format": {"type": "json_schema",
+                                        "json_schema": {"name": "map", "strict": True, "schema": SCHEMA}},
+                    "prompt_cache_key": f"map-terms-{sys_key}"})
+            except Exception as err:  # the group stays unmapped; the next run sends it again
+                print(f"  a group of {len(group)} terms failed ({type(err).__name__})", file=sys.stderr)
+                return [], None, None
+            usage, tier = resp.usage, resp.service_tier
+            try:
+                cached = json.loads(resp.choices[0].message.content)["mappings"]
+            except (json.JSONDecodeError, KeyError, TypeError):
+                return [], usage, tier
             cache_put("map_terms", key, cached)
         out = []
         for m in cached:
@@ -112,10 +151,17 @@ def main() -> None:
                     out.append({"entry": t["entry"], "term": t["term"], "construct": c["id"],
                                 "relationship": c["relationship"],
                                 "status": "contested" if c["id"] in contested else "agreed"})
-        return out
+        return out, usage, tier
 
-    with ThreadPoolExecutor(args.workers) as pool:
-        mappings = kept + [m for chunk in pool.map(run, groups) for m in chunk]
+    mappings = list(kept)
+    try:
+        with ThreadPoolExecutor(args.workers) as pool:
+            for out, usage, tier in pool.map(run, groups):
+                mappings += out
+                if usage is not None:
+                    meter.add(usage, tier)
+    finally:
+        meter.save()
     doc.pop("mappings", None)
     doc["mapping_key"] = sys_key
     doc["mappings"] = mappings

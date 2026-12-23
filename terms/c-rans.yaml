@@ -1,0 +1,45 @@
+entry: c-rans
+sources:
+- https://zenodo.org/records/20297932
+extracted: '2026-12-23'
+terms:
+- term: grammaticality
+  level: dimension
+  definition: Five-point rating of the sentence's grammaticality, predicted by the model (Task A).
+  definition_verbatim: false
+  location: Zenodo description; README
+  scale: 1-5
+- term: register-specific naturalness
+  level: dimension
+  definition: Five-point rating of how natural and appropriate the sentence is for its register, predicted
+    by the model (Task B).
+  definition_verbatim: false
+  location: Zenodo description; README
+  scale: 1-5
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: Agreement between model and teacher ratings on Tasks A and B.
+  definition_verbatim: false
+  location: Zenodo description
+- term: GLEU
+  level: metric
+  definition: Sentence-level GLEU of the model's rewrite against expert revisions.
+  definition_verbatim: false
+  location: Zenodo description; scripts/eval_task_c.py
+- term: BGE-based cosine similarity
+  level: metric
+  definition: Embedding similarity between the rewrite and the expert revision.
+  definition_verbatim: false
+  location: Zenodo description; scripts/eval_bge_similarity.py
+- term: Expert-Aligned Perplexity (EAP)
+  level: metric
+  definition: Perplexity of the model's rewrite conditioned on the expert revision.
+  definition_verbatim: false
+  location: Zenodo description; scripts/eval_task_c.py
+- term: Normalized Compression Distance (NCD)
+  level: metric
+  definition: Compression-based distance between the rewrite and the expert references.
+  definition_verbatim: false
+  location: Zenodo description; scripts/compute_ncd_from_taskc.py
+notes: Ratings are reported by register (written/spoken, formal/informal). Perplexity (ppl) also appears
+  in benchmark_scores.csv.

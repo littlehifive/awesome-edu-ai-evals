@@ -1,0 +1,64 @@
+entry: iep-material-adaptation-rubric
+sources:
+- https://arxiv.org/abs/2612.20010
+extracted: '2026-12-23'
+terms:
+- term: Sensory load
+  level: dimension
+  definition: Critic dimension anchored in ASD sensory processing and WCAG 2.1; machine proxy is illustration saturation,
+    no in-image text, contrast.
+  definition_verbatim: false
+  location: Table 1
+  scale: 1-5
+- term: Language fit
+  level: dimension
+  definition: Critic dimension anchored in readability research and literal language in ASD; machine proxy is readability
+    grade, mean sentence length, figurative-language flags.
+  definition_verbatim: false
+  location: Table 1
+  scale: 1-5
+- term: Structural predictability
+  level: dimension
+  definition: Critic dimension anchored in TEACCH structured teaching; machine proxy is procedure-preview markers
+    and template consistency.
+  definition_verbatim: false
+  location: Table 1
+  scale: 1-5
+- term: Cognitive chunking
+  level: dimension
+  definition: Critic dimension anchored in cognitive load theory; machine proxy is concepts per chunk and chunk
+    length bounds.
+  definition_verbatim: false
+  location: Table 1
+  scale: 1-5
+- term: Interest integration
+  level: dimension
+  definition: Critic dimension anchored in special-interest motivation in ASD; machine proxy is interest-term presence
+    without domination.
+  definition_verbatim: false
+  location: Table 1
+  scale: 1-5
+- term: Content fidelity
+  level: dimension
+  definition: core knowledge points preserved, none invented
+  definition_verbatim: true
+  location: Table 1
+  scale: 1-5
+- term: Schema validity
+  level: metric
+  definition: Whether a draft parses against the fixed output schema; failure counts as a structural failure.
+  definition_verbatim: false
+  location: Problem formulation
+- term: Compliance
+  level: metric
+  definition: Pass rate over the student's compiled machine-checkable constraint set (rule-verified pass rate).
+  definition_verbatim: false
+  location: Problem formulation
+  scale: 0-1
+- term: drift
+  level: metric
+  definition: Share of requirements satisfied at one revision round that no longer hold at the next.
+  definition_verbatim: false
+  location: Problem formulation
+  scale: 0-1
+notes: Judge quality is the panel's 1-5 rating on the six dimensions.

@@ -1,0 +1,37 @@
+entry: llm-programming-feedback-silva
+sources:
+- https://arxiv.org/abs/2503.14630
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Share of submissions whose correctness the model judges correctly.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Accurate and Complete (AC)
+  level: category
+  definition: The feedback correctly identifies the appropriate line of code and explains the issue and/or how to
+    resolve it.
+  definition_verbatim: true
+  location: Section 3 (hint categories); Table 2
+- term: Accurate Line Only (ALO)
+  level: category
+  definition: The hint points to the right line but does not adequately explain the problem.
+  definition_verbatim: false
+  location: Section 3 (hint categories); Table 2
+- term: Accurate Issue Only (AIO)
+  level: category
+  definition: The hint describes the issue correctly but points to the wrong line.
+  definition_verbatim: false
+  location: Section 3 (hint categories); Table 2
+- term: False Positive (FP)
+  level: category
+  definition: The hint reports an error that does not exist.
+  definition_verbatim: false
+  location: Section 3 (hint categories); Table 2
+- term: Misleading Suggestions (MS)
+  level: category
+  definition: The hint gives an incorrect or misleading suggestion.
+  definition_verbatim: false
+  location: Section 3 (hint categories); Table 2
+notes: Any error in a hint message makes the hint incorrect. Categories are adapted from Hellas et al.

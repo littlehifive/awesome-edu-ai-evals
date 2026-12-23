@@ -1,0 +1,31 @@
+entry: gmeg-exp
+sources:
+- https://aclanthology.org/2024.lrec-main.688/
+extracted: '2026-12-23'
+terms:
+- term: Overall
+  level: dimension
+  definition: Which explanation better explains the revisions?
+  definition_verbatim: true
+  location: Section 6.2
+  scale: 3-point preference
+- term: Coverage
+  level: dimension
+  definition: Coverage refers to whether the explanations address all revisions in the sentence.
+  definition_verbatim: true
+  location: Section 6.2.1
+  scale: 'side by side: Explanation 1 / About the same / Explanation 2'
+- term: Informativeness
+  level: dimension
+  definition: Informativeness refers to whether the explanations provide enough information to understand the revision.
+  definition_verbatim: true
+  location: Section 6.2.2
+  scale: 'side by side: Explanation 1 / About the same / Explanation 2'
+- term: Correctness
+  level: dimension
+  definition: Correctness refers to whether the explanations provide a true description of what changed and valid
+    reasons for the change.
+  definition_verbatim: true
+  location: Section 6.2.3
+  scale: 'side by side: Explanation 1 / About the same / Explanation 2'
+notes: Annotators compare a human-written and a GPT-3.5 explanation of the same edits.

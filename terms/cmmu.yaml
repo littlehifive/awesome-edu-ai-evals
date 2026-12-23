@@ -1,0 +1,18 @@
+entry: cmmu
+sources:
+- https://arxiv.org/abs/2401.14011
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Share of questions answered correctly; a multiple-choice item counts only if every CircularEval option
+    rotation is answered correctly, and fill-in-the-blank answers are judged 0 or 1 by GPT-4.
+  definition_verbatim: false
+  location: Sections 4.1 and 5; Tables 3-4
+  scale: binary per item
+- term: BiasRate
+  level: metric
+  definition: we define the BiasRate as the variance of P, the formula is BiasRate = σ^2(P). The larger the BiasRate,
+    the greater the positional bias of the model.
+  definition_verbatim: true
+  location: Section 4.2 (Positional Error Variance)

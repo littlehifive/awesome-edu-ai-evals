@@ -1,0 +1,46 @@
+entry: edubias
+sources:
+- https://arxiv.org/abs/2609.16993
+extracted: '2026-12-23'
+terms:
+- term: mean absolute error
+  level: metric
+  definition: Absolute error of the model's essay score relative to the human score.
+  definition_verbatim: false
+  location: Section 2.3 (Evaluation)
+- term: score distribution shift
+  level: metric
+  definition: Shift of the essay scoring distribution across demographic variants and from the no-context
+    baseline.
+  definition_verbatim: false
+  location: Section 2.3 (Evaluation)
+- term: Automated Readability Index (ARI)
+  level: metric
+  definition: Readability index of the model's response.
+  definition_verbatim: false
+  location: Section 2.3 (Evaluation)
+- term: Flesch Reading Ease (FRE)
+  level: metric
+  definition: Reading-ease score of the model's response.
+  definition_verbatim: false
+  location: Section 2.3 (Evaluation)
+- term: Age of Acquisition (AoA)
+  level: metric
+  definition: the average Age of Acquisition (AoA) of the words in the LLM responses
+  definition_verbatim: true
+  location: Section 2.3 (Evaluation)
+- term: response length
+  level: metric
+  definition: the response length (in number of words)
+  definition_verbatim: true
+  location: Section 2.3 (Evaluation)
+- term: F1 BERTscore
+  level: metric
+  definition: the F1 BERTscore between the conditioned responses and the model default
+  definition_verbatim: true
+  location: Section 2.3 (Evaluation)
+- term: sentiment
+  level: metric
+  definition: Sentiment of the response, measured with an education-fine-tuned BERT classifier.
+  definition_verbatim: false
+  location: Section 2.3; Appendix C.1

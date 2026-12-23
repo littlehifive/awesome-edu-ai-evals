@@ -1,0 +1,52 @@
+entry: bea-2025-ai-tutor-assessment
+sources:
+- https://aclanthology.org/2025.bea-1.77.pdf
+extracted: '2026-12-23'
+terms:
+- term: Mistake identification
+  level: dimension
+  definition: Since all dialogues in the dataset contain a mistake made by the student, we expect a good
+    quality response from the tutor to include relevant and clear mistake identification.
+  definition_verbatim: true
+  location: Section 2
+  scale: 3-point (Yes / To some extent / No)
+- term: Mistake location
+  level: dimension
+  definition: In addition to notifying the student about the committed error, a good tutor response should
+    also point to its location in the answer and explain what the error is to help the student remediate
+    it.
+  definition_verbatim: true
+  location: Section 2
+  scale: 3-point (Yes / To some extent / No)
+- term: Providing guidance
+  level: dimension
+  definition: Ideally, a good tutor should not reveal the answer immediately and instead should provide
+    the student with relevant and helpful guidance, consisting, for example, of a hint, an explanation,
+    or a supporting question.
+  definition_verbatim: true
+  location: Section 2
+  scale: 3-point (Yes / To some extent / No)
+- term: Actionability
+  level: dimension
+  definition: Finally, once the guidance is provided to a student, a good tutor response should make it
+    clear to the student what they are supposed to do next.
+  definition_verbatim: true
+  location: Section 2
+  scale: 3-point (Yes / To some extent / No)
+- term: Tutor Identification
+  level: other
+  definition: Predicting which of the nine tutors (LLMs or human) produced a response.
+  definition_verbatim: false
+  location: Section 3 (Track 5)
+- term: macro F1
+  level: metric
+  definition: Main metric of all tracks, reported exact (three classes) and lenient ('Yes' and 'To some
+    extent' merged) on Tracks 1-4.
+  definition_verbatim: false
+  location: Section 6
+- term: accuracy
+  level: metric
+  definition: Secondary metric of all tracks, exact and lenient on Tracks 1-4.
+  definition_verbatim: false
+  location: Section 6
+notes: Systems under test predict the four dimension labels and tutor identity.

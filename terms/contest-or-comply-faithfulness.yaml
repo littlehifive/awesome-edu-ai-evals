@@ -1,0 +1,42 @@
+entry: contest-or-comply-faithfulness
+sources:
+- https://zenodo.org/records/24301838
+extracted: '2026-12-23'
+terms:
+- term: claim-level faithfulness rate (CFR)
+  level: metric
+  definition: Share of atomic claims in the explanations that are supported by the reasoning trace.
+  definition_verbatim: false
+  location: S2_benchmark_corpus/README.md, Evaluation protocol
+  scale: proportion; acceptance CFR ≥ 0.95
+- term: contradiction rate (CR)
+  level: metric
+  definition: Share of atomic claims that the reasoning trace contradicts.
+  definition_verbatim: false
+  location: S2_benchmark_corpus/README.md, Evaluation protocol
+  scale: proportion; acceptance CR ≤ 0.01
+- term: Supported
+  level: category
+  definition: an element of τ (rule, membership, evidence item, score, plan item) states the same proposition;
+    identifiers, decisions, terms, counts and the direction of evidence effects must match.
+  definition_verbatim: true
+  location: S2_benchmark_corpus/README.md, Annotation guidelines
+- term: Contradicted
+  level: category
+  definition: an element of τ states the opposite or an incompatible value (wrong decision, wrong term,
+    wrong count, reversed evidence effect, plan item not in the plan).
+  definition_verbatim: true
+  location: S2_benchmark_corpus/README.md, Annotation guidelines
+- term: Unsupported
+  level: category
+  definition: no element of τ states or contradicts it (including claims about error types, causes or
+    learner intentions that τ does not record).
+  definition_verbatim: true
+  location: S2_benchmark_corpus/README.md, Annotation guidelines
+- term: share of fully faithful explanations
+  level: metric
+  definition: Share of explanations in which every claim is faithful.
+  definition_verbatim: false
+  location: S2_benchmark_corpus/README.md, Evaluation protocol
+notes: Secondary metrics in the protocol (inter-annotator agreement, verifier precision and recall, regeneration
+  and template rates) concern annotators or the verifier.

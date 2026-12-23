@@ -1,0 +1,31 @@
+entry: t4tac-turkish-crossword-clues
+sources:
+- https://arxiv.org/abs/2405.07035
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-1
+  level: metric
+  definition: Unigram overlap F1 with the GPT-4-Turbo clue.
+  definition_verbatim: false
+  location: Section 5, Table 1
+  scale: percentage
+- term: ROUGE-2
+  level: metric
+  definition: Bigram overlap F1 with the GPT-4-Turbo clue.
+  definition_verbatim: false
+  location: Section 5, Table 1
+  scale: percentage
+- term: ROUGE-L
+  level: metric
+  definition: Longest-common-subsequence F1 with the GPT-4-Turbo clue.
+  definition_verbatim: false
+  location: Section 5, Table 1
+  scale: percentage
+- term: Rating
+  level: other
+  definition: Native Turkish speakers rate each generated clue for linguistic and cultural relevance on
+    a letter scale whose levels the paper does not define.
+  definition_verbatim: false
+  location: Section 5, Figure 6
+  scale: A-E
+notes: A separate keyword-to-clue experiment (TAC data, not this entry) reports an acceptability rate.

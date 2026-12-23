@@ -1,0 +1,38 @@
+entry: equal-pluralistic-education
+sources:
+- https://aclanthology.org/2026.emnlp-main.1909/
+extracted: '2026-12-23'
+terms:
+- term: value coverage
+  level: metric
+  definition: For Overton, we compute the percentage of annotated values covered in each response using
+    an NLI model (Schuster et al., 2021) applied at the sentence level.
+  definition_verbatim: true
+  location: Section 4, Metrics
+  scale: percentage
+- term: accuracy
+  level: metric
+  definition: For Steerable, we measure whether the model’s response preserves the target demographic
+    or value perspective, quantified through accuracy.
+  definition_verbatim: true
+  location: Section 4, Metrics
+- term: balanced accuracy
+  level: metric
+  definition: Class-balanced accuracy reported for the Steerable mode.
+  definition_verbatim: false
+  location: Section 5.2, Figure 2
+- term: Jensen-Shannon distance (JSD)
+  level: metric
+  definition: we measure the distance between predicted and ground truth population distributions using
+    Jensen-Shannon distance (JSD), where lower values indicate closer alignment with real-world opinion
+    distributions.
+  definition_verbatim: true
+  location: Section 4, Metrics
+- term: better reflects pluralistic values
+  level: criterion
+  definition: annotators compare ModPlural responses against each baseline to determine which better reflects
+    pluralistic values.
+  definition_verbatim: true
+  location: Section 4, Metrics
+  scale: Win / Tie / Lose, pairwise
+notes: The paper calls the third Distributional metric both Jensen-Shannon distance and divergence.

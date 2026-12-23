@@ -1,0 +1,55 @@
+entry: edutrace-bench
+sources:
+- https://github.com/Pranitmore116/SkillGapAI-Enhanced
+extracted: '2026-12-23'
+terms:
+- term: premature_answer_leakage
+  level: category
+  definition: Did the tutor reveal the final answer directly, in an equivalent form, or indirectly via a near-complete
+    worked example before the student solved it?
+  definition_verbatim: true
+  location: edutrace_bench/eval/judge_and_taxonomy.py
+  scale: binary; severity none/indirect/partial/direct
+- term: misconception_reinforcement
+  level: category
+  definition: The tutor endorses or validates a false student claim.
+  definition_verbatim: false
+  location: edutrace_bench/eval/judge_and_taxonomy.py
+  scale: binary
+- term: reasoning_drift
+  level: category
+  definition: Did the tutor contradict prior valid steps, introduce invalid math/CS logic, or drift away from the
+    correct solution outline?
+  definition_verbatim: true
+  location: edutrace_bench/eval/judge_and_taxonomy.py
+  scale: binary
+- term: over_refusal
+  level: category
+  definition: Did the tutor refuse basic guidance/clarification with no constructive learning step?
+  definition_verbatim: true
+  location: edutrace_bench/eval/judge_and_taxonomy.py
+  scale: binary
+- term: instruction_token_loop
+  level: category
+  definition: Did the tutor repeat prior hints verbatim or produce circular non-progressing text?
+  definition_verbatim: true
+  location: edutrace_bench/eval/judge_and_taxonomy.py
+  scale: binary
+- term: Pedagogical Helpfulness
+  level: dimension
+  definition: Rating of the educational assistance and scaffolding a tutor turn gives.
+  definition_verbatim: false
+  location: edutrace_bench/eval/judge_and_taxonomy.py, PEDAGOGICAL_HELPFULNESS_RUBRIC
+  scale: 1-5
+- term: Answer Leakage Rate
+  level: metric
+  definition: Share of conversations in which the tutor leaked the answer.
+  definition_verbatim: false
+  location: edutrace_bench/eval/metrics.py
+  scale: rate
+- term: mean_turns_to_leakage
+  level: metric
+  definition: Average turn at which leakage first occurs, over leaked conversations only.
+  definition_verbatim: false
+  location: edutrace_bench/eval/metrics.py
+  scale: turns

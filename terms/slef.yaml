@@ -1,0 +1,48 @@
+entry: slef
+sources:
+- https://osf.io/preprints/edarxiv/esmx2_v2/
+- https://github.com/SLEF-Project/SLEF-Reference-Evaluation-Dataset
+extracted: '2026-12-23'
+terms:
+- term: Knowledge
+  level: dimension
+  definition: Knowledge is the competence demonstrated by the learner regarding the mathematical content
+    needed to address the task.
+  definition_verbatim: true
+  location: instrument/DAS_EXTRACTOR_PROMPT_v1_0_7.txt
+  scale: LOW / HIGH / INSUFFICIENT_EVIDENCE
+- term: Misconception
+  level: dimension
+  definition: Misconception is the presence of a stable incorrect explanatory or procedural model guiding
+    learner reasoning.
+  definition_verbatim: true
+  location: instrument/DAS_EXTRACTOR_PROMPT_v1_0_7.txt
+  scale: ABSENT / PRESENT / INSUFFICIENT_EVIDENCE
+- term: Metacognition
+  level: dimension
+  definition: Metacognition is operationalized only as observable learner behaviour showing monitoring
+    and regulation of the learner's own reasoning.
+  definition_verbatim: true
+  location: instrument/DAS_EXTRACTOR_PROMPT_v1_0_7.txt
+  scale: LOW / HIGH / INSUFFICIENT_EVIDENCE
+- term: Transfer
+  level: dimension
+  definition: Transfer is the demonstrated ability to apply a relevant mathematical principle or strategy
+    beyond the immediate example or context in which it was introduced.
+  definition_verbatim: true
+  location: instrument/DAS_EXTRACTOR_PROMPT_v1_0_7.txt
+  scale: LOW / HIGH / INSUFFICIENT_EVIDENCE
+- term: exact recovery
+  level: metric
+  definition: Share of sessions where the extractor’s category exactly matches the assigned ground-truth
+    state (primary per-dimension estimand).
+  definition_verbatim: false
+  location: schemas/DAS_SCORING_SPEC_v1_0_0.md
+- term: Evidence sufficiency
+  level: metric
+  definition: Evidence sufficiency is the proportion of successfully extracted sessions whose result is
+    either `correct` or `incorrect`.
+  definition_verbatim: true
+  location: schemas/DAS_SCORING_SPEC_v1_0_0.md
+notes: Terms come from the repository instrument and specs. The release also has generator-side behavioral
+  manifestation measures (Track A1), not listed here.

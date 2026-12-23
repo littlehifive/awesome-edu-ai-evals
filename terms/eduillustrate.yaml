@@ -1,0 +1,83 @@
+entry: eduillustrate
+sources:
+- https://arxiv.org/abs/2604.05005
+extracted: '2026-12-23'
+terms:
+- term: Text Quality
+  level: axis
+  definition: Dimensions evaluated on the extracted text blocks.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Visual Quality
+  level: axis
+  definition: Dimensions evaluated on the rendered diagrams.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Correctness & Completeness
+  level: dimension
+  parent: Text Quality
+  definition: whether the explanation reaches the correct answer through valid reasoning with all intermediate
+    steps
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5, reported as 0-100%
+- term: Logical Coherence
+  level: dimension
+  parent: Text Quality
+  definition: whether reasoning flows naturally from premises to conclusions
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5, reported as 0-100%
+- term: Pedagogical Effectiveness
+  level: dimension
+  parent: Text Quality
+  definition: whether explanations use grade-appropriate language and effective instructional strategies
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5, reported as 0-100%
+- term: Typographic Clarity
+  level: dimension
+  parent: Text Quality
+  definition: proper mathematical notation, consistent formatting, and absence of artifacts
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5, reported as 0-100%
+- term: Diagram–Problem Alignment
+  level: dimension
+  parent: Visual Quality
+  definition: whether diagrams faithfully represent the problem’s geometric or physical setup
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5, reported as 0-100%
+- term: Element Layout Quality
+  level: dimension
+  parent: Visual Quality
+  definition: whether elements avoid overlap, maintain readable spacing, and follow discipline conventions
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5, reported as 0-100%
+- term: Visual Consistency
+  level: dimension
+  parent: Visual Quality
+  definition: whether multiple diagrams maintain coherent color schemes, labeling, and style
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5, reported as 0-100%
+- term: Text–Diagram Coordination
+  level: dimension
+  parent: Visual Quality
+  definition: how well textual references integrate with the corresponding diagrams
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5, reported as 0-100%
+- term: Overall
+  level: metric
+  definition: geometric mean of 8 dimensions
+  definition_verbatim: true
+  location: Table 2
+- term: Success Rate
+  level: metric
+  definition: Pipeline success rate.
+  definition_verbatim: false
+  location: Table 2
+notes: Human-judge agreement is reported with Spearman rho, Pearson r and Krippendorff's alpha.

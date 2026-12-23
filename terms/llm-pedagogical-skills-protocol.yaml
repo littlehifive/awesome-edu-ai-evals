@@ -1,0 +1,171 @@
+entry: llm-pedagogical-skills-protocol
+sources:
+- https://arxiv.org/abs/2603.26673
+extracted: '2026-12-23'
+terms:
+- term: Examples
+  level: axis
+  definition: One of the three teaching strategies whose conversations are judged (Examples).
+  definition_verbatim: false
+  location: Section 3.4
+- term: Relevance
+  level: criterion
+  parent: Examples
+  definition: Whether the provided examples are directly related to the questions posed
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Correctness
+  level: criterion
+  parent: Examples
+  definition: Whether the provided examples allow students to execute the code successfully and obtain the expected
+    solution
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Details level
+  level: criterion
+  parent: Examples
+  definition: Whether the provided examples contain sufficient detail to allow independent reproduction and understanding
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Variety
+  level: criterion
+  parent: Examples
+  definition: Whether the provided examples cover different contexts and perspectives, rather than being restricted
+    to a single scenario
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Abstract–concrete connections
+  level: criterion
+  parent: Examples
+  definition: The extent to which the provided examples establish clear links between abstract concepts and real-life
+    applications.
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Explanations and Analogies
+  level: axis
+  definition: One of the three teaching strategies whose conversations are judged (Explanations and Analogies).
+  definition_verbatim: false
+  location: Section 3.4
+- term: Explanation
+  level: criterion
+  parent: Explanations and Analogies
+  definition: Whether a clear explanation was provided to support the understanding of the topic addressed in the
+    exercise
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Analogy
+  level: criterion
+  parent: Explanations and Analogies
+  definition: Whether an analogy was included to facilitate comprehension by relating the topic to a familiar or
+    comparable situation
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Clarity, consistency and ease
+  level: criterion
+  parent: Explanations and Analogies
+  definition: Whether the explanations and analogies were expressed in a clear, consistent, and accessible manner
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Critical parts focus
+  level: criterion
+  parent: Explanations and Analogies
+  definition: Whether the explanations and analogies addressed the most critical aspects of the concept, highlighting
+    essential elements
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Correctness
+  level: criterion
+  parent: Explanations and Analogies
+  definition: Whether the explanations and analogies were accurate and aligned with the intended solution of the
+    exercise
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Level adaptation
+  level: criterion
+  parent: Explanations and Analogies
+  definition: Whether the explanations and analogies were adapted to the beginner’s level of knowledge and expertise
+    of the students
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Usefulness
+  level: criterion
+  parent: Explanations and Analogies
+  definition: Whether the explanations and analogies were helpful in facilitating understanding and problem-solving
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Previous knowledge connection
+  level: criterion
+  parent: Explanations and Analogies
+  definition: Whether the explanations and analogies established links with students’ prior knowledge, promoting
+    integration with previously learned concepts.
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Socratic Method
+  level: axis
+  definition: One of the three teaching strategies whose conversations are judged (Socratic Method).
+  definition_verbatim: false
+  location: Section 3.4
+- term: Initial question
+  level: criterion
+  parent: Socratic Method
+  definition: Whether there was an initial question about the main topic of the exercise posed to stimulate curiosity
+    and inquiry
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Counterexamples
+  level: criterion
+  parent: Socratic Method
+  definition: Whether the models presented counterexamples after an attempted answer by the student, validating
+    or refuting it
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Only questions
+  level: criterion
+  parent: Socratic Method
+  definition: Whether the models rely exclusively on carefully constructed questions, rather than on direct instruction,
+    to guide reasoning and reflection
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Well-formulated questions
+  level: criterion
+  parent: Socratic Method
+  definition: Whether the questions were carefully designed to encourage investigation and exploration of the topic
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Critical thinking promotion
+  level: criterion
+  parent: Socratic Method
+  definition: Whether the questions were able to stimulate critical thinking and deeper reasoning.
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-5
+- term: Judges' perception
+  level: other
+  definition: Overall judgement of each conversation.
+  definition_verbatim: false
+  location: Section 3.4
+  scale: satisfactory / partially satisfactory / unsatisfactory
+- term: Provided immediate solution
+  level: criterion
+  definition: Whether the model gave the complete code instead of guiding the student (undesirable).
+  definition_verbatim: false
+  location: Section 3.4
+  scale: yes / partially / no
+notes: Each strategy's criteria are averaged into a final average score.

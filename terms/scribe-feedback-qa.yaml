@@ -1,0 +1,60 @@
+entry: scribe-feedback-qa
+sources:
+- https://arxiv.org/abs/2510.26322
+extracted: '2026-12-23'
+terms:
+- term: Relevance
+  level: criterion
+  definition: The response from the model directly addresses the student’s question.
+  definition_verbatim: true
+  location: Appendix C, Human Annotators Rubric
+  scale: binary (YES/NO)
+- term: Actionability
+  level: criterion
+  definition: The response provides clear steps or instructions for the student to take to answer their
+    question.
+  definition_verbatim: true
+  location: Appendix C, Human Annotators Rubric
+  scale: binary (YES/NO)
+- term: Tool Relevance
+  level: criterion
+  definition: The tools that the model called are conceptually relevant to answer the question and can
+    produce a response that directly answers the student’s question.
+  definition_verbatim: true
+  location: Appendix C, Human Annotators Rubric
+  scale: binary (YES/NO)
+- term: Spelling and Grammar
+  level: criterion
+  definition: The response is understandable without grammatical mistakes.
+  definition_verbatim: true
+  location: Appendix C, Human Annotators Rubric
+  scale: binary (YES/NO)
+- term: Correctness
+  level: criterion
+  definition: The response is factually correct and strictly aligns with the provided tool outputs and
+    course feedback context without any extrapolations or assumptions beyond the given data (tool outputs
+    and feedback reports).
+  definition_verbatim: true
+  location: Appendix C, Human Annotators Rubric
+  scale: binary (YES/NO)
+- term: Usefulness
+  level: criterion
+  definition: Response provides meaningful insights that answer the question and that can enhance learning
+    or deepen understanding.
+  definition_verbatim: true
+  location: User study section
+  scale: 5-point
+- term: Coverage
+  level: criterion
+  definition: Response comprehensively addresses all components of questions asked, including sub-questions.
+  definition_verbatim: true
+  location: User study section
+  scale: 5-point
+- term: Conciseness
+  level: criterion
+  definition: Response is clear, and complete with minimal redundancy.
+  definition_verbatim: true
+  location: User study section
+  scale: 5-point
+notes: The first five are the GPT judge rubric. Students in the user study rated Relevance, Usefulness,
+  Actionability, Coverage and Conciseness on a 5-point scale.

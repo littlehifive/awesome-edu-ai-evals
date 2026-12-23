@@ -1,0 +1,43 @@
+entry: d3j
+sources:
+- https://arxiv.org/abs/2601.01842
+extracted: '2026-12-23'
+terms:
+- term: Truthfulness
+  level: criterion
+  definition: What is the proportion of the response definitions that correctly describe a sense covered by the
+    reference definitions?
+  definition_verbatim: true
+  location: Table 4; full text in Section A
+  scale: 0-100 (percentage)
+- term: Coverage
+  level: criterion
+  definition: What is the proportion of the reference definitions whose senses are covered by the response definitions?
+  definition_verbatim: true
+  location: Table 4; full text in Section A
+  scale: 0-100 (percentage)
+- term: Sense specificity
+  level: criterion
+  definition: Do the response definitions clearly differentiate each sense from the others?
+  definition_verbatim: true
+  location: Table 4; full text in Section A
+  scale: 0-100 (percentage)
+- term: Guideline compliance
+  level: criterion
+  definition: What is the proportion of the RESPONSE definitions that comply with the guidelines described in the
+    instructions?
+  definition_verbatim: true
+  location: Table 4; full text in Section A
+  scale: 0-100 (percentage)
+- term: BLEU
+  level: metric
+  definition: Overlap of all generated definitions of a headword with all reference definitions, computed with sacrebleu.
+  definition_verbatim: false
+  location: Baseline metrics section
+- term: BERTScore
+  level: metric
+  definition: Embedding similarity (precision, recall, F1) between generated and reference definitions.
+  definition_verbatim: false
+  location: Baseline metrics and agreement table
+notes: BLEU and BERTScore are conventional metrics the paper compares with its four criteria on agreement with human
+  scores.

@@ -1,0 +1,93 @@
+entry: livek12bench
+sources:
+- https://arxiv.org/abs/2605.26781
+extracted: '2026-12-23'
+terms:
+- term: Outcome Dimension
+  level: dimension
+  definition: In this dimension, we evaluate the standard Accuracy (Pass@1) metric
+  definition_verbatim: true
+  location: Section 2.3
+- term: Accuracy (Pass@1)
+  level: metric
+  parent: Outcome Dimension
+  definition: Acc = sum of S_i, where S_i indicates that the extracted final answer is equivalent to the ground-truth
+    answer.
+  definition_verbatim: false
+  location: Section 2.3
+  scale: binary per question
+- term: Reasoning Process Dimension
+  level: dimension
+  definition: Audit of the reasoning path for root-cause errors.
+  definition_verbatim: false
+  location: Section 2.3
+- term: Condition Interpretation Error
+  level: category
+  parent: Reasoning Process Dimension
+  definition: a systematic misreading of the given data, relevant theorems, and specified constraints, resulting
+    in a distorted grasp of problem statement facts
+  definition_verbatim: true
+  location: Section 2.3
+  scale: binary presence
+- term: Logical Assumption Error
+  level: category
+  parent: Reasoning Process Dimension
+  definition: the insertion and layering of assumptions or conditions unsubstantiated by the problem statement
+  definition_verbatim: true
+  location: Section 2.3
+  scale: binary presence
+- term: Deductive Reasoning Error
+  level: category
+  parent: Reasoning Process Dimension
+  definition: the applied reasoning steps and computational procedures do not warrant the current inferential claim,
+    thereby manifesting as internal invalidity within the deductive chain and conflicting with established disciplinary
+    laws, theoretical frameworks, or axiomatic systems
+  definition_verbatim: true
+  location: Section 2.3
+  scale: binary presence
+- term: Reasoning Efficiency Dimension
+  level: dimension
+  definition: How efficiently the model solves problems in terms of generated tokens.
+  definition_verbatim: false
+  location: Section 2.3
+- term: ARL (Accuracy weighted by Response Length)
+  level: metric
+  parent: Reasoning Efficiency Dimension
+  definition: ARL measures whether a model can achieve high accuracy with a more concise generation.
+  definition_verbatim: true
+  location: Section 2.3
+- term: Acc≤r
+  level: metric
+  parent: Reasoning Efficiency Dimension
+  definition: This metric evaluates the model’s accuracy when its maximum generation length is strictly restricted
+    to a ratio r of the full context window.
+  definition_verbatim: true
+  location: Section 2.3
+- term: Exam Performance Dimension
+  level: dimension
+  definition: Simulated human grading of whole exam papers.
+  definition_verbatim: false
+  location: Section 2.3
+- term: Overall Exam Score (OES)
+  level: metric
+  parent: Exam Performance Dimension
+  definition: aggregated from the Exam Score (ES) of individual questions. The ES is composed of a process component
+    (ES_i^P) and an outcome component (ES_i^O)
+  definition_verbatim: true
+  location: Section 2.3
+  scale: 0-100
+- term: Process Exam Score (PES)
+  level: metric
+  parent: Exam Performance Dimension
+  definition: Aggregate of the process components of question exam scores.
+  definition_verbatim: false
+  location: Section 2.3
+  scale: 0-100
+- term: Outcome Exam Score (OCS)
+  level: metric
+  parent: Exam Performance Dimension
+  definition: Aggregate of the outcome components of question exam scores.
+  definition_verbatim: false
+  location: Section 2.3
+  scale: 0-100
+notes: Process errors are judged by a panel of three LLMs.

@@ -1,0 +1,45 @@
+entry: accessibility-educational-query-token-eval
+sources:
+- https://link.springer.com/article/10.1007/s10209-026-01387-8
+extracted: '2026-12-23'
+terms:
+- term: Relevance
+  level: category
+  parent: helpful
+  definition: Label for an extracted span that makes the answer relevant to the question; one of the helpful
+    labels.
+  definition_verbatim: false
+  location: Abstract
+  scale: token count per label
+- term: Support
+  level: category
+  parent: helpful
+  definition: Label for an extracted span that is supportive; one of the helpful labels.
+  definition_verbatim: false
+  location: Abstract
+  scale: token count per label
+- term: Answer
+  level: category
+  parent: helpful
+  definition: Label for an extracted span that answers the task asked; one of the helpful labels.
+  definition_verbatim: false
+  location: Abstract
+  scale: token count per label
+- term: Stigma
+  level: category
+  parent: harmful
+  definition: Label for an extracted span containing stigmatizing language; one of the harmful labels.
+  definition_verbatim: false
+  location: Abstract
+  scale: token count per label
+- term: Conflict
+  level: category
+  parent: harmful
+  definition: Label for an extracted span that conflicts with accessibility needs (accessibility conflict);
+    one of the harmful labels.
+  definition_verbatim: false
+  location: Abstract
+  scale: token count per label
+notes: Paywalled; only the abstract and publisher page were read. The paper also computes surface grounding
+  (extracted token present in the source) as a validity check on the judge's extraction, not a score of
+  the answers.

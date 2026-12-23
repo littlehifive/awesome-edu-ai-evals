@@ -1,0 +1,120 @@
+entry: mpsg-bench
+sources:
+- https://arxiv.org/abs/2608.25775
+extracted: '2026-12-23'
+terms:
+- term: SOLO Advancement Score (SAS)
+  level: metric
+  definition: SAS is computed as the difference between post- and pre-guidance SOLO levels.
+  definition_verbatim: true
+  location: Section 5.2
+  scale: SOLO levels S1-S4
+- term: Tree Accuracy (TreeAcc)
+  level: metric
+  definition: TreeAcc evaluates the correctness of students' internal reasoning structures within the
+    PRT by jointly considering node-level reasoning quality, path-level methodological alignment, and
+    final-answer correctness
+  definition_verbatim: true
+  location: Section 5.2
+- term: TreeAcc-R
+  level: metric
+  definition: This metric reflects the accuracy–efficiency trade-off critical to IPMS instruction.
+  definition_verbatim: true
+  location: Section 5.2
+- term: Diagnostic Precision (DP)
+  level: metric
+  definition: DP evaluates the teacher's ability to identify misconceptions, recognize latent solution
+    paths, and select appropriate interventions, assessed via LLM-based judgment.
+  definition_verbatim: true
+  location: Section 5.2
+- term: Persistence Gain (PG)
+  level: metric
+  definition: PG measures average TreeAcc gains when guidance follows a student's current path.
+  definition_verbatim: true
+  location: Section 5.2
+- term: Switching Gain (SG)
+  level: metric
+  definition: SG measures the average TreeAcc improvement following path switching.
+  definition_verbatim: true
+  location: Section 5.2
+- term: Acc
+  level: metric
+  definition: final problem-solving accuracy
+  definition_verbatim: true
+  location: Table 1 caption
+- term: Diagnostic accuracy
+  level: dimension
+  definition: Incorrect diagnosis or misses the student’s actual issue → precisely identifies the student’s
+    misconception or latent valid path.
+  definition_verbatim: true
+  location: Appendix F, Table 8 (teacher/expert rubric)
+  scale: 1-5 Likert
+- term: Guidance naturalness
+  level: dimension
+  definition: Awkward, abrupt, or overly scripted tutoring language → smooth, conversational, and pedagogically
+    natural tutoring language.
+  definition_verbatim: true
+  location: Appendix F, Table 8 (teacher/expert rubric)
+  scale: 1-5 Likert
+- term: Preservation of correct progress
+  level: dimension
+  definition: Discards or ignores correct partial reasoning → explicitly preserves and builds on what
+    the student already got right.
+  definition_verbatim: true
+  location: Appendix F, Table 8 (teacher/expert rubric)
+  scale: 1-5 Likert
+- term: Switch naturalness
+  level: dimension
+  definition: Path transition is abrupt or confusing → transition is well-motivated and smoothly bridged
+    through reusable intermediate steps.
+  definition_verbatim: true
+  location: Appendix F, Table 8 (teacher/expert rubric)
+  scale: 1-5 Likert
+- term: Overall helpfulness
+  level: dimension
+  definition: Guidance is unlikely to help the student progress → guidance is highly useful for moving
+    the student forward.
+  definition_verbatim: true
+  location: Appendix F, Table 8 (teacher/expert rubric)
+  scale: 1-5 Likert
+- term: Cognitive load appropriateness
+  level: dimension
+  definition: Overwhelming or under-informative relative to student state → well-calibrated support with
+    appropriate challenge and pacing.
+  definition_verbatim: true
+  location: Appendix F, Table 8 (teacher/expert rubric)
+  scale: 1-5 Likert
+- term: Perceived helpfulness
+  level: dimension
+  definition: The tutor was not helpful for solving the problem → the tutor was very helpful.
+  definition_verbatim: true
+  location: Appendix F, Table 9 (student questionnaire)
+  scale: 1-5 Likert
+- term: Clarity
+  level: dimension
+  definition: The tutor’s guidance was hard to understand → the tutor’s guidance was very clear.
+  definition_verbatim: true
+  location: Appendix F, Table 9 (student questionnaire)
+  scale: 1-5 Likert
+- term: Understanding support
+  level: dimension
+  definition: The interaction did not improve my understanding → the interaction substantially improved
+    my understanding.
+  definition_verbatim: true
+  location: Appendix F, Table 9 (student questionnaire)
+  scale: 1-5 Likert
+- term: Willingness to continue exploring
+  level: dimension
+  definition: I would not want to continue with this tutoring style in the future → I would like to continue
+    exploring with this tutor.
+  definition_verbatim: true
+  location: Appendix F, Table 9 (student questionnaire)
+  scale: 1-5 Likert
+- term: Perceived burden
+  level: dimension
+  definition: The interaction felt overly stressful or cognitively heavy → the interaction felt well-paced
+    and manageable.
+  definition_verbatim: true
+  location: Appendix F, Table 9 (student questionnaire)
+  scale: 1-5 Likert
+notes: Average rounds and number of methods attempted are also reported.

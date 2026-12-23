@@ -1,0 +1,30 @@
+entry: textbook-exam
+sources:
+- https://arxiv.org/abs/2502.17383
+extracted: '2026-12-23'
+terms:
+- term: Utility
+  level: metric
+  definition: Utility measures the impact of a generated question on overall learning by evaluating simulated
+    exam performance after exposure to the question.
+  definition_verbatim: true
+  location: Section 4 (Evaluation Metric)
+- term: Saliency
+  level: metric
+  definition: Saliency measures a question’s relevance and importance within the document D
+  definition_verbatim: true
+  location: Section 4 (Evaluation Metric)
+  scale: 1-5 Likert (LLM rated)
+- term: Expected Information Gain (EIG)
+  level: metric
+  definition: Expected Information Gain (EIG) quantifies the reduction in uncertainty about a student’s
+    knowledge state after answering a question
+  definition_verbatim: true
+  location: Section 4 (Evaluation Metric)
+- term: exam score
+  level: metric
+  definition: Simulated learner score on the end-of-chapter exam using only the generated question-answer
+    pairs, with gain over the base score.
+  definition_verbatim: false
+  location: Section 5.1, Table 2
+  scale: 0-1

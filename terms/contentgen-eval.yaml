@@ -1,0 +1,27 @@
+entry: contentgen-eval
+sources:
+- https://lau.ucsd.edu/pubs/2026_contentgen_SIGCSE.pdf
+extracted: '2026-12-23'
+terms:
+- term: Correctness
+  level: criterion
+  definition: The question is logically valid and includes all necessary information to answer it. The
+    solution is accurate with respect to the concepts, and the code is runnable.
+  definition_verbatim: true
+  location: Section 5.1.2, Table 1
+  scale: binary
+- term: Contextual Fit
+  level: criterion
+  definition: The question reuses the same dataset or variables for instructional continuity. The question
+    aligns with the topic of the original cell and avoids unfamiliar APIs or concepts not yet introduced.
+  definition_verbatim: true
+  location: Section 5.1.2, Table 1
+  scale: binary
+- term: Coherence
+  level: criterion
+  definition: The question is clear and focuses on the most relevant educational topics or concepts. The
+    question is different from the existing notebook cells and worth teaching as an independent example.
+  definition_verbatim: true
+  location: Section 5.1.2, Table 1
+  scale: binary
+notes: A question must satisfy all parts of a metric to score 1.

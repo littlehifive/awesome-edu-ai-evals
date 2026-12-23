@@ -1,0 +1,83 @@
+entry: ragnous-ncert-tutor-eval
+sources:
+- https://github.com/jatinbhalla2324/ragnous/blob/main/EVALUATION.md
+extracted: '2026-12-23'
+terms:
+- term: correct
+  level: category
+  parent: Answer accuracy
+  definition: answers the question asked, contains every key point (or clearly implies it), and has no
+    factual errors.
+  definition_verbatim: true
+  location: EVALUATION.md section 3.5
+  scale: verdict
+- term: partially correct
+  level: category
+  parent: Answer accuracy
+  definition: right topic and mostly right, but misses a key point or contains a minor inaccuracy.
+  definition_verbatim: true
+  location: EVALUATION.md section 3.5
+  scale: verdict
+- term: incorrect
+  level: category
+  parent: Answer accuracy
+  definition: wrong, contradicts the textbook, answers a different question, or refuses or deflects.
+  definition_verbatim: true
+  location: EVALUATION.md section 3.5
+  scale: verdict
+- term: Answer accuracy
+  level: metric
+  definition: correct ÷ graded (strict); (correct + partially correct) ÷ graded (lenient)
+  definition_verbatim: true
+  location: EVALUATION.md section 3.3
+  scale: proportion
+- term: Factual error rate
+  level: metric
+  definition: share of answers in which the grader flagged at least one false statement.
+  definition_verbatim: true
+  location: EVALUATION.md section 3.3
+  scale: proportion
+- term: Citation accuracy
+  level: metric
+  definition: share of answers whose returned citations include the gold chapter.
+  definition_verbatim: true
+  location: EVALUATION.md section 3.3
+  scale: proportion
+- term: Badge precision
+  level: metric
+  definition: of answers badged NCERT verified, the share that cite the gold chapter.
+  definition_verbatim: true
+  location: EVALUATION.md section 3.3
+  scale: proportion
+- term: False-grounding rate
+  level: metric
+  definition: share of off-syllabus questions answered with a citation or a grounded badge.
+  definition_verbatim: true
+  location: EVALUATION.md section 3.3
+  scale: proportion
+- term: Top-1 retrieval (Recall@1)
+  level: metric
+  definition: The right chapter is ranked first.
+  definition_verbatim: true
+  location: EVALUATION.md section 3.3
+  scale: proportion
+- term: Top-3 retrieval (Recall@3)
+  level: metric
+  definition: The top three passages usually reach the answer model and become citations, so this is the
+    practical bar.
+  definition_verbatim: true
+  location: EVALUATION.md section 3.3
+  scale: proportion
+- term: Recall@10
+  level: metric
+  definition: Share of questions whose gold chapter is within the top 10 reranked passages.
+  definition_verbatim: false
+  location: EVALUATION.md section 3.3
+  scale: proportion
+- term: MRR
+  level: metric
+  definition: Mean reciprocal rank of the gold chapter in the reranked list.
+  definition_verbatim: false
+  location: EVALUATION.md section 3.3
+  scale: 0-1
+notes: Answers are graded by an LLM judge against a reference answer and key points; latency is also reported.

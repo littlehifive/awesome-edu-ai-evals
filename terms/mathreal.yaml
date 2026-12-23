@@ -1,0 +1,59 @@
+entry: mathreal
+sources:
+- https://arxiv.org/abs/2508.06009
+extracted: '2026-12-23'
+terms:
+- term: Strict Accuracy (Acc_str)
+  level: metric
+  definition: Acc_str requires that all sub-answers within a question be correct for the model to receive credit.
+    If any sub-answer is incorrect, the entire question is marked wrong.
+  definition_verbatim: true
+  location: Evaluation metrics
+- term: Loose Accuracy (Acc)
+  level: metric
+  definition: Acc allows partial correctness and is computed as the proportion of correctly answered sub-questions
+    within each question.
+  definition_verbatim: true
+  location: Evaluation metrics
+- term: Acc_OCR
+  level: metric
+  definition: 'we adopt a hybrid metric that combines five components: numeric accuracy, keyword accuracy, semantic
+    similarity, format and structure accuracy, and a lexical term based on normalized Levenshtein distance.'
+  definition_verbatim: true
+  location: OCR Accuracy Evaluation
+  scale: 0-1, equal-weighted sum of five components
+- term: Acc_num
+  level: metric
+  parent: Acc_OCR
+  definition: measures exact agreement on all numbers and units
+  definition_verbatim: true
+  location: OCR Accuracy Evaluation
+  scale: 0-1
+- term: Acc_keyword
+  level: metric
+  parent: Acc_OCR
+  definition: evaluates proper nouns and other key entities
+  definition_verbatim: true
+  location: OCR Accuracy Evaluation
+  scale: 0-1
+- term: Sim_sem
+  level: metric
+  parent: Acc_OCR
+  definition: reflects sentence-level meaning consistency
+  definition_verbatim: true
+  location: OCR Accuracy Evaluation
+  scale: 0-1
+- term: Acc_format
+  level: metric
+  parent: Acc_OCR
+  definition: assesses structural fidelity (tables, paragraphs, lists)
+  definition_verbatim: true
+  location: OCR Accuracy Evaluation
+  scale: 0-1
+- term: Lev_norm
+  level: metric
+  parent: Acc_OCR
+  definition: the normalized Levenshtein distance between the OCR output and the ground-truth question text
+  definition_verbatim: true
+  location: OCR Accuracy Evaluation
+notes: Acc_OCR evaluates the models' transcription of the question text in the image, separately from answer accuracy.

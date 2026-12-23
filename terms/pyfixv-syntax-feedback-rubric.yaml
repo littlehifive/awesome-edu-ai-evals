@@ -1,0 +1,42 @@
+entry: pyfixv-syntax-feedback-rubric
+sources:
+- https://arxiv.org/abs/2302.04662
+extracted: '2026-12-23'
+terms:
+- term: small correct fix
+  level: criterion
+  definition: P_f is syntactically correct and is obtained by making a small number of edits to fix P_b
+  definition_verbatim: true
+  location: Section 2.2
+  scale: binary
+- term: complete
+  level: criterion
+  definition: X is complete, i.e., contains information about all errors and required fixes
+  definition_verbatim: true
+  location: Section 2.2
+  scale: binary
+- term: correct
+  level: criterion
+  definition: X is correct, i.e., the provided information correctly explains errors and required fixes
+  definition_verbatim: true
+  location: Section 2.2
+  scale: binary
+- term: comprehensible
+  level: criterion
+  definition: X is comprehensible, i.e., easy to understand, presented in a readable format, and doesn’t
+    contain redundant information.
+  definition_verbatim: true
+  location: Section 2.2
+  scale: binary
+- term: precision
+  level: metric
+  definition: Share of the feedback given to students that experts rate as good quality.
+  definition_verbatim: false
+  location: Section 2.2
+- term: coverage
+  level: metric
+  definition: Share of buggy programs for which the technique gives feedback.
+  definition_verbatim: false
+  location: Section 2.2
+notes: P_f is the fixed program, X the explanation and P_b the buggy program. Feedback is good only if
+  it meets all four attributes. The criterion names are short labels for the four unnamed attributes.

@@ -1,0 +1,25 @@
+entry: tutor-move-praise-error-prompts
+sources:
+- https://arxiv.org/abs/2506.17410
+extracted: '2026-12-23'
+terms:
+- term: Praise
+  level: dimension
+  definition: If so, does the tutor focus on the student’s effort and acknowledge the learning process?
+  definition_verbatim: true
+  location: Human Annotation and Coding
+  scale: yes/no, after a filter "Does the tutor praise the student?"
+- term: Errors
+  level: dimension
+  definition: If so, does the tutor react by not calling direct attention to the error but rather guiding
+    the student to find their own mistake?
+  definition_verbatim: true
+  location: Human Annotation and Coding
+  scale: yes/no, after a filter "Did the student make a math error?"
+- term: Accuracy
+  level: metric
+  definition: Agreement of the LLM filter and evaluation decisions with the human codes.
+  definition_verbatim: false
+  location: Table 2
+  scale: percentage with 95% bootstrap CI
+notes: The two tutor moves are judged on the human tutor; accuracy is how the LLM assessor is scored.

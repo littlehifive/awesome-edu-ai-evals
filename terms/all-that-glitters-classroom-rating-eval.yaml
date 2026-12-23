@@ -1,0 +1,51 @@
+entry: all-that-glitters-classroom-rating-eval
+sources:
+- https://arxiv.org/abs/2411.15634
+extracted: '2026-12-23'
+terms:
+- term: Concordance
+  level: dimension
+  definition: Agreement and reliability between model and human ratings, measured with standard metrics.
+  definition_verbatim: false
+  location: Section 5.1
+- term: Confidence
+  level: dimension
+  definition: 'Generalizable reliability: how far ratings would persist if sources of variation such as
+    rater or lesson changed.'
+  definition_verbatim: false
+  location: Section 5.2
+- term: Validity
+  level: dimension
+  definition: To what extent do models and humans rate the same underlying construct similarly, using
+    disattenuated correlations.
+  definition_verbatim: false
+  location: Section 5.3
+- term: Bias
+  level: dimension
+  definition: Bias contributed by individual rater behaviors, disentangled with hierarchical rater models.
+  definition_verbatim: false
+  location: Section 5.4
+- term: Fairness
+  level: dimension
+  definition: Rater contributions to biased labeling across racial groups.
+  definition_verbatim: false
+  location: Section 5.5
+- term: Helpfulness
+  level: dimension
+  definition: Effect on rating quality and real-world cost of using a model with a human in the loop.
+  definition_verbatim: false
+  location: Section 5.6
+- term: generalizability coefficient (Eρ²)
+  level: metric
+  parent: Confidence
+  definition: a measure of the relative generalizability of a rating (i.e., is rating order preserved)
+  definition_verbatim: true
+  location: Section 5.2.1
+- term: dependability coefficient (Φ)
+  level: metric
+  parent: Confidence
+  definition: 'Label dependability, accounting for absolute error: how likely specific ratings would be
+    numerically the same with different sources of variation.'
+  definition_verbatim: false
+  location: Section 5.2.1
+notes: The dimensions judge model ratings of teaching, rated on MQI and CLASS items, which are not listed.

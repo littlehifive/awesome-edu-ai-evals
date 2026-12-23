@@ -1,0 +1,140 @@
+entry: exposia
+sources:
+- https://arxiv.org/abs/2601.06536
+extracted: '2026-12-23'
+terms:
+- term: quadratic weighted percent agreement (QWA)
+  level: metric
+  definition: Agreement between LLM-predicted and instructor criterion scores; reported per criterion, rubric and expertise level.
+  definition_verbatim: false
+  location: Sections 5.2 and 6.1, Table 4
+- term: Exposé
+  level: axis
+  definition: Exposé criterion-based assessment task.
+  definition_verbatim: false
+  location: Section 6.1
+- term: Lang./Quality
+  level: dimension
+  parent: Exposé
+  definition: Assessment of language quality and structural coherence of the text.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Metadata
+  level: dimension
+  parent: Exposé
+  definition: Evaluation of title appropriateness and creativity.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Form/Structure
+  level: dimension
+  parent: Exposé
+  definition: Evaluation of document formatting and structural requirements.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Motivation
+  level: dimension
+  parent: Exposé
+  definition: Assessment of problem identification, context establishment, and research question formulation.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Approach
+  level: dimension
+  parent: Exposé
+  definition: Assessment of state of the art analysis, theoretical framework.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Methodology
+  level: dimension
+  parent: Exposé
+  definition: Assessment of the methodology.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Schedule
+  level: dimension
+  parent: Exposé
+  definition: Assessment of project timeline structure, completeness, and realism.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Bibliography
+  level: dimension
+  parent: Exposé
+  definition: Assessment of bibliography consistency and literature relevance.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Addt'l points
+  level: dimension
+  parent: Exposé
+  definition: Add points for great submissions or deduct points for major mistakes.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Review
+  level: axis
+  definition: Review criterion-based assessment task.
+  definition_verbatim: false
+  location: Section 6.1
+- term: Structure/Clarity
+  level: dimension
+  parent: Review
+  definition: Assessment of overall structure and clarity.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Language
+  level: dimension
+  parent: Review
+  definition: Assessment of language quality and tone.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Feed Up
+  level: dimension
+  parent: Review
+  definition: Assessment of learning goals and success criteria.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Feed Back
+  level: dimension
+  parent: Review
+  definition: Assessment of feedback quality and knowledge transfer.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Feed Forward
+  level: dimension
+  parent: Review
+  definition: Assessment of future learning guidance.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Content Quality
+  level: dimension
+  parent: Review
+  definition: Assessment of content accuracy and usefulness.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Errors
+  level: dimension
+  parent: Review
+  definition: Assessment of potential errors and issues in feedback.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+- term: Addt'l points
+  level: dimension
+  parent: Review
+  definition: Add points for great reviews or deduct points for major mistakes.
+  definition_verbatim: true
+  location: Table 1
+  scale: points per criterion (0-1, 0-2 or -1-1)
+notes: 36 exposé and 24 review criteria (Appendix Tables 6-7) sit under these rubrics; 5 and 2 are excluded from the experiments.

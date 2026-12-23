@@ -1,0 +1,63 @@
+entry: wordchomp-morphology-item-rubric
+sources:
+- https://arxiv.org/abs/2508.20217
+extracted: '2026-12-23'
+terms:
+- term: Instruction Clarity
+  level: dimension
+  definition: Instruction Clarity ensures the item’s wording is unambiguous
+  definition_verbatim: true
+  location: Section on human evaluation (five binary dimensions)
+  scale: binary
+- term: Accuracy of the Correct Answer
+  level: dimension
+  definition: checks that the designated correct choice is unequivocally valid, without alternative interpretations.
+  definition_verbatim: true
+  location: Section on human evaluation (five binary dimensions)
+  scale: binary
+- term: Quality of Distractors
+  level: dimension
+  definition: examines whether incorrect options create appropriate cognitive challenge by resembling the correct
+    answer yet remain clearly wrong upon reasoning.
+  definition_verbatim: true
+  location: Section on human evaluation (five binary dimensions)
+  scale: binary
+- term: Word Difficulty Appropriateness
+  level: dimension
+  definition: evaluates if the model-assigned difficulty level aligns with the familiarity and frequency of affixes
+    and roots and the complexity of the morphological structure.
+  definition_verbatim: true
+  location: Section on human evaluation (five binary dimensions)
+  scale: binary
+- term: Task Difficulty Alignment
+  level: dimension
+  definition: verifies whether the assigned difficulty reflects the cognitive demands of the item, from simple recognition
+    tasks to more complex transformations involving phonological or orthographic manipulation.
+  definition_verbatim: true
+  location: Section on human evaluation (five binary dimensions)
+  scale: binary
+- term: Grammar
+  level: metric
+  definition: Grammar was assessed using language_tool_python to check spelling, punctuation, and syntax
+  definition_verbatim: true
+  location: Section on automated metrics
+  scale: 0-100
+- term: Complexity
+  level: metric
+  definition: Complexity was measured with spaCy for lexical and structural sophistication, including average word
+    length, sentence length, vocabulary diversity (unique word ratio), POS distribution, and syntactic tree depth
+  definition_verbatim: true
+  location: Section on automated metrics
+- term: Readability
+  level: metric
+  definition: Readability was computed using the Flesch Reading Ease (FRE) formula, which evaluates ease of comprehension
+  definition_verbatim: true
+  location: Section on automated metrics
+  scale: FRE / 100 as described; tables report 0-100
+- term: Fluency
+  level: metric
+  definition: Fluency employed GPT-2 perplexity as a proxy for naturalness and coherence
+  definition_verbatim: true
+  location: Section on automated metrics
+  scale: 0-100
+notes: The dimension totals are reported as a 0-5 score (Appendix tables).

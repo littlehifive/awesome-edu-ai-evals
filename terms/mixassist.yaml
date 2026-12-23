@@ -1,0 +1,69 @@
+entry: mixassist
+sources:
+- https://arxiv.org/abs/2507.06329
+extracted: '2026-12-23'
+terms:
+- term: TECHNICAL ACCURACY
+  level: criterion
+  definition: Information should be accurate within a music production context
+  definition_verbatim: true
+  location: Appendix D, judge prompt
+  scale: listwise ranking of three responses
+- term: HELPFULNESS
+  level: criterion
+  definition: Addresses the issue at hand with practical, actionable advice or suitable explanation given
+    the user's behavior
+  definition_verbatim: true
+  location: Appendix D, judge prompt
+  scale: listwise ranking of three responses
+- term: CONVERSATION FLUENCY
+  level: criterion
+  definition: Response is natural, concise, and decisive
+  definition_verbatim: true
+  location: Appendix D, judge prompt
+  scale: listwise ranking of three responses
+- term: BLEU
+  level: metric
+  definition: Text overlap with the expert response in the test set.
+  definition_verbatim: false
+  location: Appendix, automated metrics table
+- term: METEOR
+  level: metric
+  definition: Text overlap with the expert response, with synonym and stem matching.
+  definition_verbatim: false
+  location: Appendix, automated metrics table
+- term: ROUGE-L
+  level: metric
+  definition: Longest-common-subsequence overlap with the expert response.
+  definition_verbatim: false
+  location: Appendix, automated metrics table
+- term: BERTScore
+  level: metric
+  definition: Embedding similarity to the expert response.
+  definition_verbatim: false
+  location: Appendix, automated metrics table
+- term: human preference
+  level: metric
+  definition: Music producers choose between a model response and the original expert response.
+  definition_verbatim: false
+  location: Appendix E
+  scale: pairwise choice
+- term: Conversation Naturalness
+  level: other
+  definition: How natural did the conversation with the agent feel?
+  definition_verbatim: true
+  location: Appendix F.2
+  scale: 1-4 Likert
+- term: creative contribution
+  level: other
+  definition: How much did the agent contribute to the creative process, compared to your own input?
+  definition_verbatim: true
+  location: Appendix F.2
+  scale: 1-4 Likert
+- term: Novelty of Ideas
+  level: other
+  definition: Did the agent suggest musical ideas that you wouldn’t have thought of yourself?
+  definition_verbatim: true
+  location: Appendix F.2
+  scale: 1-4 Likert
+notes: The last three are real-time user study survey items.

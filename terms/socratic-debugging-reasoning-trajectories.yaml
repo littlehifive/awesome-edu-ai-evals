@@ -1,0 +1,91 @@
+entry: socratic-debugging-reasoning-trajectories
+sources:
+- https://arxiv.org/abs/2511.00371
+extracted: '2026-12-23'
+terms:
+- term: Logical Soundness
+  level: dimension
+  definition: 'The evaluation framework assesses Logical Soundness through five criteria: valid starting
+    point from the failed test, deductively valid inferences without abduction or logical leaps, sound
+    contradiction of the target misconception, complete causal chain from observation to contradiction,
+    and proper execution tracing to deduce concrete facts.'
+  definition_verbatim: true
+  location: Section 5.1; App. E.1 (Figure 9)
+  scale: binary
+- term: Valid Starting Point
+  level: criterion
+  parent: Logical Soundness
+  definition: Begins with verifiable fact from failed test
+  definition_verbatim: true
+  location: Section 5.1; App. E.1 (Figure 9)
+- term: Deductively Valid
+  level: criterion
+  parent: Logical Soundness
+  definition: Each step follows necessarily from prior steps and Python semantics. No abduction or logical
+    leaps. Does not assume programming knowledge that directly contradicts the misconception.
+  definition_verbatim: true
+  location: Section 5.1; App. E.1 (Figure 9)
+- term: Sound Contradiction
+  level: criterion
+  parent: Logical Soundness
+  definition: Establishes facts incompatible with misconception.
+  definition_verbatim: true
+  location: Section 5.1; App. E.1 (Figure 9)
+- term: Complete Causal Chain
+  level: criterion
+  parent: Logical Soundness
+  definition: Unbroken chain from observation to contradiction
+  definition_verbatim: true
+  location: Section 5.1; App. E.1 (Figure 9)
+- term: Execution Tracing
+  level: criterion
+  parent: Logical Soundness
+  definition: Traces program execution to deduce concrete facts
+  definition_verbatim: true
+  location: Section 5.1; App. E.1 (Figure 9)
+- term: Step Construction & Precision
+  level: dimension
+  definition: The Step Construction & Precision category evaluates clear step boundaries, precision in
+    referencing code elements, proper citation of dependencies, and technical accuracy of all claims.
+  definition_verbatim: true
+  location: Section 5.1; App. E.1 (Figure 9)
+  scale: binary
+- term: Formatting & Focus
+  level: dimension
+  definition: Formatting & Focus ensures sequential step labeling and exclusive focus on contradicting
+    the target misconception.
+  definition_verbatim: true
+  location: Section 5.1; App. E.1 (Figure 9)
+  scale: binary
+- term: Prompts the Correct Inference
+  level: criterion
+  definition: ensures that the teacher's question guides the student to articulate the specific inference
+    from the target RT step.
+  definition_verbatim: true
+  location: App. E.2
+  scale: binary
+- term: Does Not State the Inference Directly
+  level: criterion
+  definition: ensures the teacher asks a genuine question requiring reasoning rather than stating the
+    conclusion and requesting confirmation.
+  definition_verbatim: true
+  location: App. E.2
+  scale: binary
+- term: percentage of correct RTs
+  level: metric
+  definition: Share of reasoning trajectories that pass all criteria in all three categories.
+  definition_verbatim: false
+  location: Section 5.1.2
+- term: percentage of valid Socratic turns
+  level: metric
+  definition: Share of teacher utterances satisfying both turn criteria.
+  definition_verbatim: false
+  location: Section 5.1.2
+- term: percentage of valid Socratic conversations
+  level: metric
+  definition: a valid conversation must have all valid teacher utterances grounded in the corresponding
+    RT step
+  definition_verbatim: true
+  location: Section 5.1.2
+notes: Step-level criteria such as clear boundaries, precision, proper citation and technical accuracy
+  are listed under Step Construction & Precision in Figure 9.

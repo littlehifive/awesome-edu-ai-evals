@@ -1,0 +1,99 @@
+entry: sciq-chain-of-hints
+sources:
+- https://arxiv.org/abs/2510.21087
+extracted: '2026-12-23'
+terms:
+- term: Information Gain
+  level: metric
+  definition: To measure the extent to which a hint can add information to the knowledge base of a user
+    to help answer a question
+  definition_verbatim: true
+  location: Section 3.4; Appendix A.1
+  scale: difference in ROUGE-L recall with and without hints
+- term: InfoGain_mean
+  level: metric
+  parent: Information Gain
+  definition: average information gain across all hints
+  definition_verbatim: true
+  location: Section 3.4; Appendix A.1
+- term: InfoGain_comb
+  level: metric
+  parent: Information Gain
+  definition: combined information gain
+  definition_verbatim: true
+  location: Section 3.4; Appendix A.1
+- term: Redundancy
+  level: metric
+  definition: To evaluate the diversity of perspectives in a chain-of-hints, we measure its self-referenced
+    redundancy using the Sentence-BERT embeddings
+  definition_verbatim: true
+  location: Section 3.4; Appendix A.1
+  scale: sum of maximum cosine similarities
+- term: Consistency
+  level: metric
+  definition: To ensure the high quality of information within the hints, we measure the consistency of
+    the hints using AlignScore
+  definition_verbatim: true
+  location: Section 3.4; Appendix A.1
+  scale: AlignScore
+- term: Readability
+  level: metric
+  definition: Hints should be expressed in a clear and simple language to ensure that the learners can
+    easily grasp the underlying concept.
+  definition_verbatim: true
+  location: Section 3.4; Appendix A.1
+- term: Flesch–Kincaid grade level
+  level: metric
+  parent: Readability
+  definition: Readability formula based on words per sentence and syllables per word.
+  definition_verbatim: false
+  location: Section 3.4; Appendix A.1
+- term: Flesch reading ease
+  level: metric
+  parent: Readability
+  definition: Readability formula based on words per sentence and syllables per word.
+  definition_verbatim: false
+  location: Section 3.4; Appendix A.1
+- term: Dale–Chall readability score
+  level: metric
+  parent: Readability
+  definition: Readability formula based on a list of words familiar to fourth-grade students.
+  definition_verbatim: false
+  location: Section 3.4; Appendix A.1
+- term: Leakage (EM)
+  level: metric
+  definition: answer is leaked if the exact answer string is present in the hint
+  definition_verbatim: true
+  location: Section 3.4; Appendix A.1
+  scale: binary
+- term: Leakage (LLM)
+  level: metric
+  definition: we use the large language model’s in-context learning capabilities to identify presence
+    of answers in the hints
+  definition_verbatim: true
+  location: Section 3.4; Appendix A.1
+  scale: binary
+- term: Aggregate Score
+  level: metric
+  definition: Mean of InfoGain_comb, Consistency, 1 - Redundancy and 1 - leakage_EM, used to rank baselines.
+  definition_verbatim: false
+  location: Appendix A.1
+- term: Satisfaction
+  level: criterion
+  definition: participant satisfaction rating, an explicit measure of hint quality obtained directly from
+    the learners on a 5-point Likert scale
+  definition_verbatim: true
+  location: Section 4, Analysis
+  scale: 5-point Likert
+- term: Insightfulness
+  level: criterion
+  definition: the participant's response to the question, "Did you learn something new from the hint?"
+  definition_verbatim: true
+  location: Section 4, Analysis
+- term: Answer disclosure
+  level: criterion
+  definition: the participant's response to the question, "Did the hint give away the answer?"
+  definition_verbatim: true
+  location: Section 4, Analysis
+notes: Automatic metrics plus three learner-reported indicators from the user study; post-section difficulty
+  and overall hint quality ratings (5-point) are survey items and are not listed.

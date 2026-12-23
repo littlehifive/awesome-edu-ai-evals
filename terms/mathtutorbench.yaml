@@ -1,0 +1,62 @@
+entry: mathtutorbench
+sources:
+- https://arxiv.org/abs/2502.18940
+extracted: '2026-12-23'
+terms:
+- term: correctness
+  level: principle
+  definition: the teacher should guide the student towards the correct answer and not state incorrect facts
+  definition_verbatim: true
+  location: Section 3.2
+- term: scaffolding instead of giving away the answer
+  level: principle
+  definition: the teacher should help the student to cognitively engage with the problem and discover the answer
+    on their own
+  definition_verbatim: true
+  location: Section 3.2
+- term: encourage self-correction
+  level: principle
+  definition: by correctly identifying the student mistake and first giving the student the opportunity to self-correct
+    and learn from a mistake
+  definition_verbatim: true
+  location: Section 3.2
+- term: not overload student
+  level: principle
+  definition: manage cognitive load by not giving too much information at once
+  definition_verbatim: true
+  location: Section 3.2
+- term: accuracy
+  level: metric
+  definition: measures the accuracy of the final numeric answer generated with chain-of-thought (Wei et al., 2022)
+    compared to the answer a
+  definition_verbatim: true
+  location: Section 4.1, Table 2
+- term: bleu
+  level: metric
+  definition: BLEU against reference guiding questions for the Socratic questioning task.
+  definition_verbatim: false
+  location: Section 4.1, Table 2
+- term: F1
+  level: metric
+  definition: F1 on balanced binary classification of whether a student solution is correct.
+  definition_verbatim: false
+  location: Section 4.1, Table 2
+- term: micro F1
+  level: metric
+  definition: Micro F1 on locating the first mistaken step in a student solution.
+  definition_verbatim: false
+  location: Section 4.1, Table 2
+- term: scaff. win rate
+  level: metric
+  definition: The win rate is computed as the rate of the reward model preferring model responses over teacher responses.
+  definition_verbatim: true
+  location: Table 2 caption; Section 4.3
+  scale: 0-1
+- term: ped.IF win rate
+  level: metric
+  definition: The same reward-model win rate when the model is prompted to follow enumerated pedagogical instructions
+    (LearnLM extended prompt).
+  definition_verbatim: false
+  location: Section 4.1 item 7, Table 2
+  scale: 0-1
+notes: Accuracy is also used for mistake correction. Win rates are also reported for the longer-context [hard] split.

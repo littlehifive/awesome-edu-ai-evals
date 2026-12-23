@@ -1,0 +1,117 @@
+entry: neuropiano
+sources:
+- https://arxiv.org/abs/2410.03139
+- https://arxiv.org/abs/2409.08795
+- https://huggingface.co/datasets/anusfoil/NeuroPiano-data
+extracted: '2026-12-23'
+terms:
+- term: Are the note values uniform?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: How solid is the sound?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: How clean is the attack?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: Is it played with the correct rhythm?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: Is the tempo kept constant?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: Are the lines connected?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: Is it played with a sense of tonality?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: Is the dynamics change natural?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: Is the legato even?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: Are the left and right hands balanced?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: Are the timing onsets aligned on LH and RH?
+  level: criterion
+  definition: Question about performance quality that teachers answer in text and rate.
+  definition_verbatim: false
+  location: arXiv 2410.03139, Table 1
+  scale: 6-point
+- term: BLEU
+  level: metric
+  definition: BLEU (B-U) (an average of BLEU1, BLEU2, BLEU3 and BLEU4)
+  definition_verbatim: true
+  location: LLaQo paper (arXiv 2409.08795), Section IV
+- term: SPICE
+  level: metric
+  definition: Common NLP metric of semantic validity for open answers.
+  definition_verbatim: false
+  location: LLaQo paper (arXiv 2409.08795), Section IV
+- term: BERT-Score
+  level: metric
+  definition: Common NLP metric of semantic validity for open answers.
+  definition_verbatim: false
+  location: LLaQo paper (arXiv 2409.08795), Section IV
+- term: sentiment similarity (SS)
+  level: metric
+  definition: quantified by the cosine similarity of a 5-class sentiment vector between teachers’ feedback and model
+    output as given by a sentiment analysis model
+  definition_verbatim: true
+  location: LLaQo paper (arXiv 2409.08795), Section IV
+- term: mean absolute error (MAE)
+  level: metric
+  definition: measures the deviation from the predicted rating with the teacher rating
+  definition_verbatim: true
+  location: LLaQo paper (arXiv 2409.08795), Section IV
+- term: prompt following rate (PFR)
+  level: metric
+  definition: defines the ratio in which the model actually produced a numerical rating
+  definition_verbatim: true
+  location: LLaQo paper (arXiv 2409.08795), Section IV
+- term: relevance to the question
+  level: criterion
+  definition: Human rating of how relevant the model response is to the question.
+  definition_verbatim: false
+  location: Section IV-C
+  scale: 4-point
+- term: alignment with the performance content
+  level: criterion
+  definition: Human rating of how well the model response matches the performance audio.
+  definition_verbatim: false
+  location: Section IV-C
+  scale: 4-point
+notes: The dataset also has two open questions ("What's good about this performance?", "What's bad about this performance?").

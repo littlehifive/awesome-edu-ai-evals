@@ -1,0 +1,25 @@
+entry: physics-textbook-problems
+sources:
+- https://arxiv.org/abs/2506.00022
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Percentage of test-set answers judged correct against the ground truth.
+  definition_verbatim: false
+  location: Table 7
+  scale: '%'
+- term: Rule Acc
+  level: metric
+  definition: accuracies under rule-based and rule+model evaluation protocols
+  definition_verbatim: true
+  location: Table 7 caption
+- term: Hybrid Acc
+  level: metric
+  definition: Accuracy when answers the rule verifier rejects are re-checked by a fine-tuned model verifier;
+    an answer is incorrect only if both say so.
+  definition_verbatim: false
+  location: Section 3.3; Table 7
+  scale: '%'
+notes: The verifier itself (rule-verify plus physics-xVerify) is compared with other evaluators by accuracy
+  and time cost.

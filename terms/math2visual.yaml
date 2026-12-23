@@ -1,0 +1,46 @@
+entry: math2visual
+sources:
+- https://aclanthology.org/2025.findings-acl.586.pdf
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: criterion
+  definition: Accuracy measures how accurately the quantity of entities and relationships between entities
+    in the visual reflect the MWP.
+  definition_verbatim: true
+  location: Section 3.7
+  scale: 1-5
+- term: Completeness
+  level: criterion
+  definition: Completeness evaluates whether all elements necessary for solving the MWP — including entities,
+    quantities, mathematical relationships, and contextual cues that affect problem interpretation — are
+    present in the visual.
+  definition_verbatim: true
+  location: Section 3.7
+  scale: 1-5
+- term: Clarity
+  level: criterion
+  definition: Clarity measures how easily students can interpret the visual without confusion or ambiguity.
+  definition_verbatim: true
+  location: Section 3.7
+  scale: 1-5
+- term: Cognitive Load Optimization
+  level: criterion
+  definition: Cognitive Load Optimization assesses whether the visual minimizes unnecessary cognitive
+    load caused by distractions or redundant details that do not contribute to problem-solving.
+  definition_verbatim: true
+  location: Section 3.7
+  scale: 1-5
+- term: Logic Match Ratio
+  level: metric
+  definition: The proportion of generated VLs whose underlying logical structure — specifically, the set
+    of operations (e.g., addition, subtraction) and associated entity quantities — exactly matches the
+    annotated ground truth VLs.
+  definition_verbatim: false
+  location: Section 5
+- term: Edit Distance
+  level: metric
+  definition: The average distance between generated and ground-truth VL.
+  definition_verbatim: true
+  location: Section 5
+notes: Edit distance is Zhang-Shasha tree edit distance over the visual language (VL).

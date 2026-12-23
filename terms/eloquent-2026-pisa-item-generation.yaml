@@ -1,0 +1,131 @@
+entry: eloquent-2026-pisa-item-generation
+sources:
+- https://ceur-ws.org/Vol-4283/paper97.pdf
+extracted: '2026-12-23'
+terms:
+- term: Stimulus quality
+  level: criterion
+  parent: Text quality
+  definition: Is the stimulus natural, realistic, matching the reading situation and free from biased,
+    inappropriate or culturally-specific content?
+  definition_verbatim: true
+  location: Section 4, Table 4 and Appendix criteria list
+  scale: max 2 (expert, Table 4); 0-5 (LLM judge)
+- term: Question quality
+  level: criterion
+  parent: Text quality
+  definition: Is the question clear, concise and its requirements unambiguous?
+  definition_verbatim: true
+  location: Section 4, Table 4 and Appendix criteria list
+  scale: 0-5
+- term: Question-stimulus alignment
+  level: criterion
+  parent: Item function
+  definition: Is the question aligned with the stimulus?
+  definition_verbatim: true
+  location: Section 4, Table 4 and Appendix criteria list
+  scale: 0-3
+- term: Answerable
+  level: criterion
+  parent: Item function
+  definition: Can the question be answered using only the stimulus and no prior knowledge?
+  definition_verbatim: true
+  location: Section 4, Table 4 and Appendix criteria list
+  scale: 0-3
+- term: Non-Guessable
+  level: criterion
+  parent: Item function
+  definition: Can the question be answered without reading the stimulus? (0 = guessable)
+  definition_verbatim: true
+  location: Section 4, Table 4 and Appendix criteria list
+  scale: 0-3
+- term: Distractor quality
+  level: criterion
+  parent: Item function
+  definition: Are distractors plausible, clearly incorrect, and not easily eliminated?
+  definition_verbatim: true
+  location: Section 4, Table 4 and Appendix criteria list
+  scale: max 3 (expert, Table 4); 0-5 (LLM judge)
+- term: Correct cog. process
+  level: criterion
+  parent: Framework alignment
+  definition: Does the cognitive process label match the processes required?
+  definition_verbatim: true
+  location: Section 4, Table 4 and Appendix criteria list
+  scale: 0-1
+- term: Correct difficulty
+  level: criterion
+  parent: Framework alignment
+  definition: Are the questions & answers covering a diversity of difficulty?
+  definition_verbatim: true
+  location: Section 4, Table 4 and Appendix criteria list
+  scale: max 2 (expert, Table 4); 0-1 (LLM judge)
+- term: Diversity of items
+  level: criterion
+  parent: Testset
+  definition: Do the items cover diverse cognitive processes, difficulty levels, and reading situations?
+  definition_verbatim: true
+  location: Section 4, Table 4 and Appendix criteria list
+  scale: max 2 (expert, Table 4); 0-5 (LLM judge)
+- term: Distinct-n
+  level: metric
+  parent: Diversity
+  definition: Proportion of distinct n-grams; higher values indicate greater lexical diversity.
+  definition_verbatim: true
+  location: Section 4, Table 3
+- term: Self-BLEU
+  level: metric
+  parent: Diversity
+  definition: Average n-gram overlap between generated items; lower values indicate greater lexical diversity.
+  definition_verbatim: true
+  location: Section 4, Table 3
+- term: Mean pairwise cosine similarity
+  level: metric
+  parent: Diversity
+  definition: Average cosine similarity between sentence embeddings; lower values indicate greater semantic
+    diversity.
+  definition_verbatim: true
+  location: Section 4, Table 3
+- term: Flesch Reading Ease
+  level: metric
+  parent: Readability
+  definition: Readability score based on sentence length and syllables per word.
+  definition_verbatim: true
+  location: Section 4, Table 3
+- term: Flesch-Kincaid Grade Level
+  level: metric
+  parent: Readability
+  definition: Estimated grade level based on sentence length and syllables per word.
+  definition_verbatim: true
+  location: Section 4, Table 3
+- term: Gunning Fog Index
+  level: metric
+  parent: Readability
+  definition: Estimated reading difficulty based on sentence length and the proportion of polysyllabic
+    words.
+  definition_verbatim: true
+  location: Section 4, Table 3
+- term: Dale-Chall Readability
+  level: metric
+  parent: Readability
+  definition: Readability score based on sentence length and the proportion of words not included in a
+    list of familiar words.
+  definition_verbatim: true
+  location: Section 4, Table 3
+- term: Self-estimated difficulty labels
+  level: metric
+  parent: Estimated difficulty
+  definition: Distribution of difficulty levels assigned by the model to its own generated items in the
+    item metadata.
+  definition_verbatim: true
+  location: Section 4, Table 3
+- term: Artifact-based guessability score
+  level: metric
+  parent: Guessability
+  definition: Computed from artifact-solver accuracy as the best-performing solver’s accuracy above the
+    1/k chance level, over the position, length, and lexical-overlap solvers; lower values indicate lower
+    guessability.
+  definition_verbatim: true
+  location: Section 4, Table 3
+notes: Group names (parents) come from Tables 3, 4 and 9. Scale ranges differ between Table 4 and the
+  appendix list for some criteria.

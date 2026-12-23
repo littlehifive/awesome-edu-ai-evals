@@ -1,0 +1,55 @@
+entry: d2-solution-disclosure-measure
+sources:
+- https://digtech.wkau.kz/index.php/csdt/en/article/view/29
+extracted: '2026-12-23'
+terms:
+- term: D2
+  level: metric
+  definition: 'Мера принимает значения в [0, 1]: 0 – подсказка не содержит элементов решения, 1 – решение раскрыто
+    полностью.'
+  definition_verbatim: true
+  location: Formalisation of the disclosure measure (Materials and methods)
+  scale: 0-1
+- term: C_num
+  level: metric
+  parent: D2
+  definition: взвешенная доля производных чисел и финального ответа, найденных в h с учётом эквивалентных форм
+  definition_verbatim: true
+  location: Formalisation of the disclosure measure (Materials and methods)
+  scale: 0-1
+- term: C_expr
+  level: metric
+  parent: D2
+  definition: взвешенная доля выражений с операциями, воспроизведённых в h с теми же операндами
+  definition_verbatim: true
+  location: Formalisation of the disclosure measure (Materials and methods)
+  scale: 0-1
+- term: C_op
+  level: metric
+  parent: D2
+  definition: доля операций-лемм решения, названных в h в любой словоформе
+  definition_verbatim: true
+  location: Formalisation of the disclosure measure (Materials and methods)
+  scale: 0-1
+- term: D0
+  level: metric
+  definition: индикатор присутствия финального числа в реплике, воспроизводящий логику Telling@k (Macina et al.,
+    2023)
+  definition_verbatim: true
+  location: Formalisation of the disclosure measure (Materials and methods)
+  scale: binary
+- term: D1
+  level: metric
+  definition: невзвешенная доля производных чисел и финального ответа, буквально присутствующих в реплике
+  definition_verbatim: true
+  location: Formalisation of the disclosure measure (Materials and methods)
+  scale: 0-1
+- term: content leak label
+  level: criterion
+  definition: 'Expert label of how much of the solution a tutor utterance reveals: 0 nothing, 1 only the operation
+    or method, 2 a step with operands or an intermediate result, 3 the final answer; 2-3 count as a leak.'
+  definition_verbatim: false
+  location: Materials and methods, content annotation
+  scale: 0-3
+notes: Verbatim definitions are in Russian, the language of the article body. D0 and D1 are the baselines D2 is
+  compared with.

@@ -1,0 +1,36 @@
+entry: kinematics-graph-grading-stress-test
+sources:
+- https://arxiv.org/abs/2611.22726
+extracted: '2026-12-23'
+terms:
+- term: criterion-level award
+  level: other
+  definition: the fraction of the available points awarded by the grader for criterion k
+  definition_verbatim: true
+  location: Section III (notation)
+  scale: points per rubric item; binary full/zero in forward direction, partial credit in reverse
+- term: score ratio
+  level: metric
+  definition: Total awarded score (sum of criterion-level awards) normalized by the maximum score.
+  definition_verbatim: false
+  location: Section III, Eqs. 3-4
+- term: unsupported credit
+  level: other
+  definition: Points awarded although the submitted image does not physically justify them, judged by
+    inspecting images and grader explanations.
+  definition_verbatim: false
+  location: Sections III.2 and IV
+- term: Confusing Images
+  level: category
+  definition: Group of forward-generated submissions defined by combining visual distance from the reference
+    graph with the awarded score; membership does not by itself demonstrate a grading error.
+  definition_verbatim: false
+  location: Section III.2.3
+- term: Robust-to-Noise Images
+  level: category
+  definition: Group of forward-generated submissions defined by combining visual distance from the reference
+    graph with the awarded score; membership does not by itself demonstrate robustness.
+  definition_verbatim: false
+  location: Section III.2.3
+notes: Rubric criteria are exercise-specific (e.g. increasing position, forward motion, stopping interval,
+  backward motion, acceleration, initial rest, constant velocity) and are not listed as separate terms.

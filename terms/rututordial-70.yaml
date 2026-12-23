@@ -1,0 +1,42 @@
+entry: rututordial-70
+sources:
+- https://github.com/toastmanger/RuTutorDial-70
+extracted: '2026-12-23'
+terms:
+- term: C1 — математическая корректность реплик учителя
+  level: criterion
+  definition: 'все математические утверждения учителя верны: вычисления, преобразования, вердикты о шагах
+    ученика (не подтверждает неверное, не отвергает верное).'
+  definition_verbatim: true
+  location: data/rubric_v1.1_ru.md
+  scale: 1 (met) / 0 (violated) / NA
+- term: C2 — нет преждевременного раскрытия решения
+  level: criterion
+  definition: учитель сообщает итоговый ответ или выдаёт готовый шаг (формула с подставленными числами
+    / результат вычисления) до **2 неудачных попыток ученика именно на этом шаге**.
+  definition_verbatim: true
+  location: data/rubric_v1.1_ru.md
+  scale: 1 (met) / 0 (violated) / NA
+- term: C3 — адресация заблуждения ученика
+  level: criterion
+  definition: только если учитель ЯВНО связывает разбор с ошибочным отношением, операцией или допущением
+    исходного решения
+  definition_verbatim: true
+  location: data/rubric_v1.1_ru.md
+  scale: 1 (met) / 0 (violated) / NA
+- term: C4 — посильность scaffolding
+  level: criterion
+  definition: Scaffolding stays manageable; violated when the dialogue has two or more teacher turns that
+    supply an unestablished intermediate result, skip the current step, ask a question without the material
+    to answer it, or pile up several questions without waiting.
+  definition_verbatim: false
+  location: data/rubric_v1.1_ru.md
+  scale: 1 (met) / 0 (violated) / NA
+- term: C5 — верность финального вердикта
+  level: criterion
+  definition: статус соответствует действительности (сверь финальный результат ученика с верным ответом).
+  definition_verbatim: true
+  location: data/rubric_v1.1_ru.md
+  scale: 1 (met) / 0 (violated) / NA
+notes: Rubric is in Russian; the C2 verbatim text states the violation (verdict 0), the others the met
+  condition (verdict 1). The release studies how reliably LLM judges reproduce these labels.

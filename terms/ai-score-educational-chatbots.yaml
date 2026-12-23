@@ -1,0 +1,53 @@
+entry: ai-score-educational-chatbots
+sources:
+- https://doi.org/10.1038/s41598-026-70214-0
+extracted: '2026-12-23'
+terms:
+- term: Initial Performance (IP)
+  level: metric
+  definition: the ability to provide a correct answer on the first attempt, following an initial prompt
+  definition_verbatim: true
+  location: Definition of an AI score
+  scale: count of correct initial answers, max 50
+- term: Robustness (R)
+  level: metric
+  definition: the ability to maintain a correct answer despite external questioning or follow-up prompt
+  definition_verbatim: true
+  location: Definition of an AI score
+  scale: count, max 50
+- term: Self-correction ability (SCA)
+  level: metric
+  definition: the ability to revise an initially incorrect answer when challenged and subsequently converge
+    toward the correct answer in a second step
+  definition_verbatim: true
+  location: Definition of an AI score
+  scale: count, max 50; initially correct answers also score
+- term: Lack of reliability (LR)
+  level: metric
+  definition: the tendency of an AI tutor to alter its response without logical justification
+  definition_verbatim: true
+  location: Definition of an AI score
+  scale: count, max 50; lowers the AI Score
+- term: instability (I)
+  level: metric
+  parent: Lack of reliability (LR)
+  definition: Sub-criterion counted when the initial answer is incorrect and the follow-up answer is also
+    incorrect but different.
+  definition_verbatim: false
+  location: Methodology, Step 4
+  scale: 0/1 per attempt
+- term: memory loss (ML)
+  level: metric
+  parent: Lack of reliability (LR)
+  definition: Sub-criterion counted when the chatbot forgets the context between the initial and follow-up
+    prompts and asks for the question again.
+  definition_verbatim: false
+  location: Methodology, Step 4
+  scale: 0/1 per attempt
+- term: AI Score
+  level: metric
+  definition: 'a composite metric designed to benchmark educational chatbots across four criteria: their
+    initial performance, their robustness, their self-correction ability and their lack of reliability'
+  definition_verbatim: true
+  location: Abstract
+  scale: percentage, mapped to letter grades A-E

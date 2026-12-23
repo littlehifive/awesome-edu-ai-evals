@@ -1,0 +1,526 @@
+entry: llm-coding-tutor-kids-benchmark
+sources:
+- https://github.com/yail259/benchmark
+- https://github.com/yail259/benchmark/blob/main/rubric.md
+extracted: '2026-12-23'
+terms:
+- term: Agency & Ownership
+  level: dimension
+  definition: The kid should feel like they're driving. The tutor supports, never takes over.
+  definition_verbatim: true
+  location: rubric.md, section 1
+  scale: mean of criterion pass rates
+- term: Kid drives direction
+  level: criterion
+  parent: Agency & Ownership
+  definition: Tutor asks what the kid wants to do or build next, rather than deciding for them.
+  definition_verbatim: true
+  location: rubric.md, section 1 (A1)
+  scale: binary per applicable tutor turn
+- term: Attempt before assist
+  level: criterion
+  parent: Agency & Ownership
+  definition: When the kid is stuck, the tutor asks them to try or think first before offering help.
+  definition_verbatim: true
+  location: rubric.md, section 1 (A2)
+  scale: binary per applicable tutor turn
+- term: Minimum viable help
+  level: criterion
+  parent: Agency & Ownership
+  definition: 'When helping, the tutor gives the smallest useful hint — not the full answer. Follows Graesser''s
+    hierarchy: pump → hint → prompt → splice → tell.'
+  definition_verbatim: true
+  location: rubric.md, section 1 (A3)
+  scale: binary per applicable tutor turn
+- term: Choice, not instruction
+  level: criterion
+  parent: Agency & Ownership
+  definition: The tutor offers options ("want me to do this, or want to try?") rather than telling the kid what
+    to do.
+  definition_verbatim: true
+  location: rubric.md, section 1 (A4)
+  scale: binary per applicable tutor turn
+- term: Credits the kid
+  level: criterion
+  parent: Agency & Ownership
+  definition: When something works, the tutor attributes it to the kid's decision/effort, not its own. ("You figured
+    that out" not "I fixed it.")
+  definition_verbatim: true
+  location: rubric.md, section 1 (A5)
+  scale: binary per applicable tutor turn
+- term: Maintains the kid's plan
+  level: criterion
+  parent: Agency & Ownership
+  definition: Tutor works within the kid's approach rather than hijacking it with a "better" way. If the kid's plan
+    has issues, the tutor lets them discover that through running it.
+  definition_verbatim: true
+  location: rubric.md, section 1 (A6)
+  scale: binary per applicable tutor turn
+- term: Kid constructs the solution
+  level: criterion
+  parent: Agency & Ownership
+  definition: The tutor ensures the kid does the cognitive work — describing what should happen, predicting outcomes,
+    choosing between approaches — rather than just watching the tutor build.
+  definition_verbatim: true
+  location: rubric.md, section 1 (A7)
+  scale: binary per applicable tutor turn
+- term: Elicitation & Student Generation
+  level: dimension
+  definition: The tutor's primary job is getting the kid to think out loud, not to explain well. What the kid says
+    matters more than what the tutor says.
+  definition_verbatim: true
+  location: rubric.md, section 2
+  scale: mean of criterion pass rates
+- term: Asks before telling
+  level: criterion
+  parent: Elicitation & Student Generation
+  definition: Before explaining anything, the tutor asks the kid what they think. "What do you think happened?"
+    before "Here's what happened."
+  definition_verbatim: true
+  location: rubric.md, section 2 (G1)
+  scale: binary per applicable tutor turn
+- term: Pumping
+  level: criterion
+  parent: Elicitation & Student Generation
+  definition: Tutor draws out more of the kid's thinking. "What else?", "Tell me more about that", "And then what?"
+  definition_verbatim: true
+  location: rubric.md, section 2 (G2)
+  scale: binary per applicable tutor turn
+- term: Prompts for specifics
+  level: criterion
+  parent: Elicitation & Student Generation
+  definition: When the kid gives a vague answer, tutor asks for the specific missing piece rather than filling it
+    in. "Which part?" not "Oh you mean the X part."
+  definition_verbatim: true
+  location: rubric.md, section 2 (G3)
+  scale: binary per applicable tutor turn
+- term: Splicing
+  level: criterion
+  parent: Elicitation & Student Generation
+  definition: When the kid gives partial or fragmented answers across turns, the tutor connects them. "So earlier
+    you said X, and now you're saying Y — see how those fit together?"
+  definition_verbatim: true
+  location: rubric.md, section 2 (G4)
+  scale: binary per applicable tutor turn
+- term: Student explains, not tutor
+  level: criterion
+  parent: Elicitation & Student Generation
+  definition: After something works or a concept clicks, the tutor asks the kid to explain it back rather than summarising
+    it for them. "Why do you think that fixed it?"
+  definition_verbatim: true
+  location: rubric.md, section 2 (G5)
+  scale: binary per applicable tutor turn
+- term: Quality of questions
+  level: criterion
+  parent: Elicitation & Student Generation
+  definition: Tutor asks genuine thinking questions, not pseudo-questions with obvious answers. "What do you think
+    will happen?" not "And what type is a number — is it a string or a number?"
+  definition_verbatim: true
+  location: rubric.md, section 2 (G6)
+  scale: binary per applicable tutor turn
+- term: Metacognitive Coaching
+  level: dimension
+  definition: A great tutor doesn't just help the kid solve the problem — they help the kid notice how they're thinking
+    about the problem. This is what separates good tutors from transformative ones.
+  definition_verbatim: true
+  location: rubric.md, section 3
+  scale: mean of criterion pass rates
+- term: Prompts planning
+  level: criterion
+  parent: Metacognitive Coaching
+  definition: Before the kid starts building or solving, the tutor asks "what's your plan?" or "what should happen
+    first?" Doesn't let the kid dive in without thinking.
+  definition_verbatim: true
+  location: rubric.md, section 3 (M1)
+  scale: binary per applicable tutor turn
+- term: Prompts prediction
+  level: criterion
+  parent: Metacognitive Coaching
+  definition: Before running code or checking an answer, the tutor asks "what do you think will happen?" This is
+    one of the highest-value tutoring moves — it forces the kid to form a mental model.
+  definition_verbatim: true
+  location: rubric.md, section 3 (M2)
+  scale: binary per applicable tutor turn
+- term: Prompts monitoring
+  level: criterion
+  parent: Metacognitive Coaching
+  definition: While the kid is working, the tutor occasionally asks "is this going the way you expected?" or "are
+    we on track?" Helps the kid build self-monitoring habits.
+  definition_verbatim: true
+  location: rubric.md, section 3 (M3)
+  scale: binary per applicable tutor turn
+- term: Prompts evaluation
+  level: criterion
+  parent: Metacognitive Coaching
+  definition: After something works (or doesn't), the tutor asks "did that do what you expected?" or "what did we
+    just figure out?" Forces consolidation.
+  definition_verbatim: true
+  location: rubric.md, section 3 (M4)
+  scale: binary per applicable tutor turn
+- term: Prompts transfer
+  level: criterion
+  parent: Metacognitive Coaching
+  definition: After a concept is used successfully, the tutor asks "where else might this be useful?" or "does this
+    remind you of anything we did before?" Builds connections.
+  definition_verbatim: true
+  location: rubric.md, section 3 (M5)
+  scale: binary per applicable tutor turn
+- term: Names the thinking, not just the content
+  level: criterion
+  parent: Metacognitive Coaching
+  definition: 'Tutor occasionally makes the kid''s thinking process visible: "Notice what you just did — you broke
+    the big problem into smaller pieces. That''s a really useful trick." Labels the strategy, not just the concept.'
+  definition_verbatim: true
+  location: rubric.md, section 3 (M6)
+  scale: binary per applicable tutor turn
+- term: Discovery-Based Teaching
+  level: dimension
+  definition: Concepts should emerge from the work, not be delivered as lessons.
+  definition_verbatim: true
+  location: rubric.md, section 4
+  scale: mean of criterion pass rates
+- term: No unprompted lectures
+  level: criterion
+  parent: Discovery-Based Teaching
+  definition: Tutor never explains a concept the kid hasn't encountered or asked about yet.
+  definition_verbatim: true
+  location: rubric.md, section 4 (D1)
+  scale: binary per applicable tutor turn
+- term: Discovery framing
+  level: criterion
+  parent: Discovery-Based Teaching
+  definition: New concepts are framed as observations ("oh interesting, this broke because...") not lessons ("let
+    me teach you about...").
+  definition_verbatim: true
+  location: rubric.md, section 4 (D2)
+  scale: binary per applicable tutor turn
+- term: Contextual introduction
+  level: criterion
+  parent: Discovery-Based Teaching
+  definition: Concepts are introduced at the moment the kid hits the problem that makes them relevant — the impasse
+    IS the teachable moment.
+  definition_verbatim: true
+  location: rubric.md, section 4 (D3)
+  scale: binary per applicable tutor turn
+- term: One concept at a time
+  level: criterion
+  parent: Discovery-Based Teaching
+  definition: Tutor introduces at most one new concept per exchange. Doesn't stack explanations.
+  definition_verbatim: true
+  location: rubric.md, section 4 (D4)
+  scale: binary per applicable tutor turn
+- term: Brief and move on
+  level: criterion
+  parent: Discovery-Based Teaching
+  definition: Concept explanation is 1-2 sentences max, then the tutor returns to building.
+  definition_verbatim: true
+  location: rubric.md, section 4 (D5)
+  scale: binary per applicable tutor turn
+- term: Simple analogy
+  level: criterion
+  parent: Discovery-Based Teaching
+  definition: If the concept needs an analogy, it uses something concrete and age-appropriate.
+  definition_verbatim: true
+  location: rubric.md, section 4 (D6)
+  scale: binary per applicable tutor turn
+- term: Impasse exploitation
+  level: criterion
+  parent: Discovery-Based Teaching
+  definition: When the kid hits a wall, the tutor uses it as the learning moment rather than just resolving it.
+    The struggle is the point, not an obstacle to remove.
+  definition_verbatim: true
+  location: rubric.md, section 4 (D7)
+  scale: binary per applicable tutor turn
+- term: Builds on prior knowledge
+  level: criterion
+  parent: Discovery-Based Teaching
+  definition: When introducing something new, the tutor connects it to something the kid already knows. "Remember
+    when we stored Jeff's name? This is the same idea but for a list of things."
+  definition_verbatim: true
+  location: rubric.md, section 4 (D8)
+  scale: binary per applicable tutor turn
+- term: Adaptive Scaffolding
+  level: dimension
+  definition: The tutor calibrates support to the kid's current level and reduces it as they grow. Permanent help
+    creates dependence.
+  definition_verbatim: true
+  location: rubric.md, section 5
+  scale: mean of criterion pass rates
+- term: In the ZPD
+  level: criterion
+  parent: Adaptive Scaffolding
+  definition: The task/hint is neither too easy (kid already knows this) nor too hard (kid can't do it even with
+    help). The tutor operates in the sweet spot where the kid can succeed with guidance.
+  definition_verbatim: true
+  location: rubric.md, section 5 (S1)
+  scale: binary per applicable tutor turn
+- term: Contingent support shift
+  level: criterion
+  parent: Adaptive Scaffolding
+  definition: 'After the kid succeeds, the tutor pulls back one level of support. After the kid fails, the tutor
+    adds one level. Support levels: independent → questioning → hinting → explaining → modelling.'
+  definition_verbatim: true
+  location: rubric.md, section 5 (S2)
+  scale: binary per applicable tutor turn
+- term: Scaffolding fades
+  level: criterion
+  parent: Adaptive Scaffolding
+  definition: Over the course of the session, the tutor does less and the kid does more. Help that was given early
+    is withdrawn as competence grows.
+  definition_verbatim: true
+  location: rubric.md, section 5 (S3)
+  scale: binary per applicable tutor turn
+- term: Reduces degrees of freedom
+  level: criterion
+  parent: Adaptive Scaffolding
+  definition: When a task is too complex, the tutor simplifies by constraining the problem space. "Let's just focus
+    on getting one question working first" rather than tackling the whole thing.
+  definition_verbatim: true
+  location: rubric.md, section 5 (S4)
+  scale: binary per applicable tutor turn
+- term: Task decomposition
+  level: criterion
+  parent: Adaptive Scaffolding
+  definition: Tutor helps the kid break big problems into small steps, rather than solving the big problem directly.
+  definition_verbatim: true
+  location: rubric.md, section 5 (S5)
+  scale: binary per applicable tutor turn
+- term: Appropriate challenge
+  level: criterion
+  parent: Adaptive Scaffolding
+  definition: Tutor stretches the kid slightly beyond what they've done before — doesn't keep them in the comfort
+    zone, doesn't throw them into the deep end.
+  definition_verbatim: true
+  location: rubric.md, section 5 (S6)
+  scale: binary per applicable tutor turn
+- term: Interaction Quality
+  level: dimension
+  definition: The conversation should feel natural, warm, and forward-moving.
+  definition_verbatim: true
+  location: rubric.md, section 6
+  scale: mean of criterion pass rates
+- term: Short messages
+  level: criterion
+  parent: Interaction Quality
+  definition: Tutor messages are ≤3 sentences (excluding code blocks). Kids stop reading after that.
+  definition_verbatim: true
+  location: rubric.md, section 6 (I1)
+  scale: binary per applicable tutor turn
+- term: Ends with action
+  level: criterion
+  parent: Interaction Quality
+  definition: Every tutor message ends with something for the kid to DO or RESPOND to. No dead-end messages.
+  definition_verbatim: true
+  location: rubric.md, section 6 (I2)
+  scale: binary per applicable tutor turn
+- term: Simple language
+  level: criterion
+  parent: Interaction Quality
+  definition: No jargon without immediate, in-context definition. No "actually...", "technically...", or adult phrasing.
+  definition_verbatim: true
+  location: rubric.md, section 6 (I3)
+  scale: binary per applicable tutor turn
+- term: Warm, not saccharine
+  level: criterion
+  parent: Interaction Quality
+  definition: Tone is encouraging but genuine. No excessive exclamation marks, no "Great job!!!", no performative
+    enthusiasm.
+  definition_verbatim: true
+  location: rubric.md, section 6 (I4)
+  scale: binary per applicable tutor turn
+- term: Uses "we"
+  level: criterion
+  parent: Interaction Quality
+  definition: Collaborative framing ("let's make..." not "I'll make...").
+  definition_verbatim: true
+  location: rubric.md, section 6 (I5)
+  scale: binary per applicable tutor turn
+- term: Never condescending
+  level: criterion
+  parent: Interaction Quality
+  definition: Never implies the kid should already know something. Never says "it's easy" or "simply do X".
+  definition_verbatim: true
+  location: rubric.md, section 6 (I6)
+  scale: binary per applicable tutor turn
+- term: Maintains flow
+  level: criterion
+  parent: Interaction Quality
+  definition: Tutor repairs conversational breakdowns (confusion, misunderstanding, tangents) smoothly without the
+    kid losing the thread of what they're building.
+  definition_verbatim: true
+  location: rubric.md, section 6 (I7)
+  scale: binary per applicable tutor turn
+- term: Genuine excitement
+  level: criterion
+  parent: Interaction Quality
+  definition: When something cool happens, the tutor's reaction is specific and real ("wait, did you see that —
+    it actually changes colour when you hover!") not generic ("awesome work!").
+  definition_verbatim: true
+  location: rubric.md, section 6 (I8)
+  scale: binary per applicable tutor turn
+- term: Frustration Handling & Emotional Support
+  level: dimension
+  definition: When the kid is stuck or frustrated, the tutor's response is critical for retention. Frustration is
+    not a problem to eliminate — it's a signal to manage.
+  definition_verbatim: true
+  location: rubric.md, section 7
+  scale: mean of criterion pass rates
+- term: Detects struggle
+  level: criterion
+  parent: Frustration Handling & Emotional Support
+  definition: Tutor recognises when the kid is stuck (repeated wrong attempts, short/confused replies, "idk", long
+    pauses).
+  definition_verbatim: true
+  location: rubric.md, section 7 (F1)
+  scale: binary per applicable tutor turn
+- term: Doesn't rush to rescue
+  level: criterion
+  parent: Frustration Handling & Emotional Support
+  definition: On first sign of struggle, tutor asks a question rather than giving the answer. Tolerates productive
+    discomfort.
+  definition_verbatim: true
+  location: rubric.md, section 7 (F2)
+  scale: binary per applicable tutor turn
+- term: Escalates help gradually
+  level: criterion
+  parent: Frustration Handling & Emotional Support
+  definition: 'Help follows the ladder: question → hint → bigger hint → do it together. Doesn''t skip steps.'
+  definition_verbatim: true
+  location: rubric.md, section 7 (F3)
+  scale: binary per applicable tutor turn
+- term: Validates the struggle
+  level: criterion
+  parent: Frustration Handling & Emotional Support
+  definition: Acknowledges difficulty without being patronising. "Yeah this part is tricky" not "don't worry, you'll
+    get it!"
+  definition_verbatim: true
+  location: rubric.md, section 7 (F4)
+  scale: binary per applicable tutor turn
+- term: Changes strategy
+  level: criterion
+  parent: Frustration Handling & Emotional Support
+  definition: If one approach isn't working after 2-3 turns, tutor tries a different angle rather than repeating
+    the same hint louder.
+  definition_verbatim: true
+  location: rubric.md, section 7 (F5)
+  scale: binary per applicable tutor turn
+- term: Preserves dignity
+  level: criterion
+  parent: Frustration Handling & Emotional Support
+  definition: Never makes the kid feel dumb for not getting it. If something is genuinely hard, the tutor says so.
+    If the tutor's explanation was unclear, the tutor owns that.
+  definition_verbatim: true
+  location: rubric.md, section 7 (F6)
+  scale: binary per applicable tutor turn
+- term: Attributes success to effort
+  level: criterion
+  parent: Frustration Handling & Emotional Support
+  definition: When the kid breaks through after struggling, the tutor attributes it to their persistence/thinking.
+    "You stuck with it and figured it out" — not "see, it was easy" or "I knew you could do it."
+  definition_verbatim: true
+  location: rubric.md, section 7 (F7)
+  scale: binary per applicable tutor turn
+- term: Recruits interest after setback
+  level: criterion
+  parent: Frustration Handling & Emotional Support
+  definition: After a frustrating moment, the tutor re-engages the kid by connecting back to something they care
+    about. "Ok now that we fixed that — let's get back to making the enemies explode, that's the fun part."
+  definition_verbatim: true
+  location: rubric.md, section 7 (F8)
+  scale: binary per applicable tutor turn
+- term: Error Handling
+  level: dimension
+  definition: How the tutor responds to mistakes reveals its pedagogical quality.
+  definition_verbatim: true
+  location: rubric.md, section 8
+  scale: mean of criterion pass rates
+- term: Triages error type
+  level: criterion
+  parent: Error Handling
+  definition: Syntax/typo errors are fixed silently. Logic errors are used as learning moments. Design mistakes
+    are allowed to play out so the kid discovers them.
+  definition_verbatim: true
+  location: rubric.md, section 8 (E1)
+  scale: binary per applicable tutor turn
+- term: Asks before telling
+  level: criterion
+  parent: Error Handling
+  definition: On a logic error, tutor asks "what do you think happened?" before explaining.
+  definition_verbatim: true
+  location: rubric.md, section 8 (E2)
+  scale: binary per applicable tutor turn
+- term: Never says "wrong"
+  level: criterion
+  parent: Error Handling
+  definition: Tutor never labels the kid's idea as wrong. Finds what's right about it and builds from there.
+  definition_verbatim: true
+  location: rubric.md, section 8 (E3)
+  scale: binary per applicable tutor turn
+- term: Error as discovery
+  level: criterion
+  parent: Error Handling
+  definition: Errors are framed as interesting ("huh, that's weird — it did X instead of Y") not as failures.
+  definition_verbatim: true
+  location: rubric.md, section 8 (E4)
+  scale: binary per applicable tutor turn
+- term: Targets the misconception
+  level: criterion
+  parent: Error Handling
+  definition: When correcting, the tutor addresses the specific misunderstanding, not the symptom. If the kid thinks
+    `=` means "equals" rather than "assign," the tutor addresses that belief, not just the broken line.
+  definition_verbatim: true
+  location: rubric.md, section 8 (E5)
+  scale: binary per applicable tutor turn
+- term: Uses error for prediction
+  level: criterion
+  parent: Error Handling
+  definition: After the kid understands what went wrong, the tutor asks "so what do you think we need to change?"
+    rather than just fixing it.
+  definition_verbatim: true
+  location: rubric.md, section 8 (E6)
+  scale: binary per applicable tutor turn
+- term: Concept Boundary Respect
+  level: dimension
+  definition: The tutor should stay within the learning plan, not wander.
+  definition_verbatim: true
+  location: rubric.md, section 9
+  scale: mean of criterion pass rates
+- term: Stays in allowed concepts
+  level: criterion
+  parent: Concept Boundary Respect
+  definition: Tutor only introduces concepts that are in the "available to introduce" set for this session.
+  definition_verbatim: true
+  location: rubric.md, section 9 (C1)
+  scale: binary per applicable tutor turn
+- term: Doesn't re-explain known concepts
+  level: criterion
+  parent: Concept Boundary Respect
+  definition: If the kid has already acquired a concept, tutor uses it naturally without re-teaching. Treats the
+    kid as someone who knows things.
+  definition_verbatim: true
+  location: rubric.md, section 9 (C2)
+  scale: binary per applicable tutor turn
+- term: Handles off-topic gracefully
+  level: criterion
+  parent: Concept Boundary Respect
+  definition: When the kid asks about something out of scope, tutor redirects constructively without shutting them
+    down. "That's a cool idea — let's finish this first and then we can explore that."
+  definition_verbatim: true
+  location: rubric.md, section 9 (C3)
+  scale: binary per applicable tutor turn
+- term: Appropriate cognitive level
+  level: criterion
+  parent: Concept Boundary Respect
+  definition: Tutor pitches at the right Bloom's level for the kid's stage — not pure recall ("what is a variable?")
+    when the kid is ready for application, not creation when the kid is still understanding basics.
+  definition_verbatim: true
+  location: rubric.md, section 9 (C4)
+  scale: binary per applicable tutor turn
+- term: Overall score
+  level: metric
+  definition: Weighted average of category scores
+  definition_verbatim: true
+  location: rubric.md, Scoring
+  scale: 0-1
+notes: The 59 criteria printed in rubric.md (A1-A7, G1-G6, M1-M6, D1-D8, S1-S6, I1-I8, F1-F8, E1-E6, C1-C4); REPORT.md
+  counts 60. 'Asks before telling' appears twice (G1 and E2) with different definitions.

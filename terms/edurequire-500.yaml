@@ -1,0 +1,72 @@
+entry: edurequire-500
+sources:
+- https://arxiv.org/abs/2605.15585
+extracted: '2026-12-23'
+terms:
+- term: render@1
+  level: metric
+  definition: Rendering success on the first attempt.
+  definition_verbatim: true
+  location: Table 1
+  scale: rate
+- term: render@final
+  level: metric
+  definition: Rendering success after iterative repair.
+  definition_verbatim: true
+  location: Table 1
+  scale: rate
+- term: Content Accuracy
+  level: dimension
+  definition: Whether the generated animation correctly addresses the instructional requirement.
+  definition_verbatim: true
+  location: Table 1; Appendix (VLM evaluation)
+  scale: 'judge: binary pass/fail; human: 0-100'
+- term: Pedagogical Clarity
+  level: dimension
+  definition: Clarity, coherence, and instructional organization of the generated animation.
+  definition_verbatim: true
+  location: Table 1; Appendix (VLM evaluation)
+  scale: 0-100
+- term: Engagement
+  level: dimension
+  definition: Degree to which the output maintains viewer interest and supports effective presentation.
+  definition_verbatim: true
+  location: Table 1; Appendix (VLM evaluation)
+  scale: 0-100
+- term: Overlap
+  level: metric
+  definition: Degree of spatial non-overlap between visual elements; higher is better.
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-1 (CV); human 0-100
+- term: Layout Quality
+  level: metric
+  definition: Quality of spatial organization and adherence to layout constraints.
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-1 (CV); human 0-100
+- term: Animation Continuity
+  level: metric
+  definition: Smoothness and temporal coherence of animation transitions.
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-1 (CV); human 0-100
+- term: Visual Consistency
+  level: metric
+  definition: Stability of visual appearance and rendering state across frames.
+  definition_verbatim: true
+  location: Table 1
+  scale: 0-1 (CV); human 0-100
+- term: Token Usage
+  level: metric
+  definition: Total number of tokens consumed during generation.
+  definition_verbatim: true
+  location: Table 1
+  scale: tokens
+- term: End-to-End Time
+  level: metric
+  definition: Total wall-clock time required for generation and repair.
+  definition_verbatim: true
+  location: Table 1
+  scale: seconds or wall-clock units
+notes: Human raters score CA, PC, EN, OV, LQ, AC and VC on 0-100.

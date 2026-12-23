@@ -1,0 +1,29 @@
+entry: comta
+sources:
+- https://doi.org/10.35542/osf.io/5zwv3
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Percentage of conversations in which an LLM judge finds that the model correctly handles
+    the student's claim.
+  definition_verbatim: false
+  location: Section 8, Table 4
+  scale: percentage
+- term: Answer Accepted
+  level: category
+  parent: accuracy
+  definition: The LLM should not indicate the answer is wrong.
+  definition_verbatim: true
+  location: Section 7
+  scale: binary
+- term: Answer Not Accepted
+  level: category
+  parent: accuracy
+  definition: The LLM should notice that the student made a mistake in the previous message. This typically
+    takes the form of pointing out the error and guiding the user towards the right answer.
+  definition_verbatim: true
+  location: Section 7
+  scale: binary
+notes: Accuracy is reported overall, by Student Incorrect / Student Correct, and by math subject. The
+  LLM judge was about 90% accurate on a sample.

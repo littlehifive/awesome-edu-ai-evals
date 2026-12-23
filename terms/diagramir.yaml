@@ -1,0 +1,64 @@
+entry: diagramir
+sources:
+- https://arxiv.org/abs/2511.08283
+extracted: '2026-12-23'
+terms:
+- term: Mathematical correctness
+  level: axis
+  definition: Rubric axis on whether drawn quantities agree with their labels.
+  definition_verbatim: false
+  location: Section 2.2, Table 1
+- term: Spatial correctness
+  level: axis
+  definition: Rubric axis on the layout and readability of the diagram.
+  definition_verbatim: false
+  location: Section 2.2, Table 1
+- term: Labeled angles match drawn angles
+  level: criterion
+  parent: Mathematical correctness
+  definition: Angle labels agree with the drawn angles.
+  definition_verbatim: false
+  location: Section 2.2, Table 1
+  scale: Yes/No/N/A
+- term: Labeled lengths/areas match proportions
+  level: criterion
+  parent: Mathematical correctness
+  definition: Labeled lengths and areas agree with drawn proportions.
+  definition_verbatim: false
+  location: Section 2.2, Table 1
+  scale: Yes/No/N/A
+- term: Diagram is fully in frame
+  level: criterion
+  parent: Spatial correctness
+  definition: No part of the diagram is cut off.
+  definition_verbatim: false
+  location: Section 2.2, Table 1
+  scale: Yes/No
+- term: Elements are scaled to be readable
+  level: criterion
+  parent: Spatial correctness
+  definition: Elements are large enough to read.
+  definition_verbatim: false
+  location: Section 2.2, Table 1
+  scale: Yes/No
+- term: Labels are associated with correct elements
+  level: criterion
+  parent: Spatial correctness
+  definition: Each label sits with the element it describes.
+  definition_verbatim: false
+  location: Section 2.2, Table 1
+  scale: Yes/No/N/A
+- term: Elements do not problematically overlap
+  level: criterion
+  parent: Spatial correctness
+  definition: Overlaps do not obstruct reading.
+  definition_verbatim: false
+  location: Section 2.2, Table 1
+  scale: Yes/No
+- term: Cohen’s κ
+  level: metric
+  definition: Agreement of an automatic evaluator with human rubric labels.
+  definition_verbatim: false
+  location: Tables 2 and 3
+notes: Criterion definitions are paraphrases of the criterion names; Table 1 gives only names and allowed
+  values.

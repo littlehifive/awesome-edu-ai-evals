@@ -1,0 +1,53 @@
+entry: l2-writing-revision-multi-objective
+sources:
+- https://philarchive.org/rec/WANEAL-4
+- https://osf.io/v7zpc/
+extracted: '2026-12-23'
+terms:
+- term: Task response
+  level: criterion
+  definition: IELTS-style essay score column labeled 任务回应.
+  definition_verbatim: false
+  location: OSF osf.io/v7zpc open_data.zip, calibrated scores sheet
+  scale: 0-9
+- term: Coherence and cohesion
+  level: criterion
+  definition: IELTS-style essay score column labeled 连贯与衔接.
+  definition_verbatim: false
+  location: OSF osf.io/v7zpc open_data.zip, calibrated scores sheet
+  scale: 0-9
+- term: Lexical resource
+  level: criterion
+  definition: IELTS-style essay score column labeled 词汇资源.
+  definition_verbatim: false
+  location: OSF osf.io/v7zpc open_data.zip, calibrated scores sheet
+  scale: 0-9
+- term: Grammatical range and accuracy
+  level: criterion
+  definition: IELTS-style essay score column labeled 语法多样性与准确性.
+  definition_verbatim: false
+  location: OSF osf.io/v7zpc open_data.zip, calibrated scores sheet
+  scale: 0-9
+- term: Δ
+  level: metric
+  definition: Score gain, Δ = score_rewrite − score_orig.
+  definition_verbatim: true
+  location: OSF osf.io/v7zpc open_data.zip, indicator notes sheet
+- term: S
+  level: metric
+  definition: Semantic similarity (cosine) between rewrite and original using all-mpnet-base-v2 sentence embeddings.
+  definition_verbatim: true
+  location: OSF osf.io/v7zpc open_data.zip, indicator notes sheet
+  scale: about 0-1
+- term: D
+  level: metric
+  definition: 'Rewrite cost (depth), D. Objective: minimize D.'
+  definition_verbatim: true
+  location: OSF osf.io/v7zpc open_data.zip, indicator notes sheet
+  scale: 0-1
+- term: dist_ideal
+  level: metric
+  definition: Ideal-point distance on the normalized feasible set.
+  definition_verbatim: true
+  location: OSF osf.io/v7zpc open_data.zip, indicator notes sheet
+notes: D combines lexical, sentence-level and local-structure rewrite depth (weights 0.5, 0.3, 0.2). The full paper was not read.

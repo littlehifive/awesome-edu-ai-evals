@@ -1,0 +1,36 @@
+entry: iqraeval-2025
+sources:
+- https://aclanthology.org/2025.arabicnlp-sharedtasks.61/
+extracted: '2026-12-23'
+terms:
+- term: F1-score
+  level: metric
+  definition: the harmonic mean of Precision and Recall
+  definition_verbatim: true
+  location: Evaluation metrics section, Eq. 1-6
+- term: Precision
+  level: metric
+  definition: 'TR / (TR + FR): share of phonemes rejected as mispronounced that were actually mispronounced.'
+  definition_verbatim: false
+  location: Evaluation metrics section, Eq. 1-6
+- term: Recall
+  level: metric
+  definition: 'TR / (TR + FA) = 1 − FAR: share of mispronounced phonemes that are correctly rejected.'
+  definition_verbatim: false
+  location: Evaluation metrics section, Eq. 1-6
+- term: False Rejection Rate
+  level: metric
+  definition: FR / (TA + FR), where False Reject phones are actually correct but are incorrectly predicted as mispronunciations.
+  definition_verbatim: false
+  location: Evaluation metrics section, Eq. 1-6
+- term: False Acceptance Rate
+  level: metric
+  definition: FA / (FA + TR), where False Accept phones are actually mispronounced but misclassified as correct.
+  definition_verbatim: false
+  location: Evaluation metrics section, Eq. 1-6
+- term: Diagnosis Error Rate
+  level: metric
+  definition: 'ED / (CD + ED): share of correctly rejected mispronunciations whose predicted phone gets the diagnosis wrong.'
+  definition_verbatim: false
+  location: Evaluation metrics section, Eq. 1-6
+notes: Phoneme-level mispronunciation detection and diagnosis; counts are true/false accepts and rejects.

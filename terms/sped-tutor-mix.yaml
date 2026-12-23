@@ -1,0 +1,75 @@
+entry: sped-tutor-mix
+sources:
+- https://arxiv.org/abs/2605.30670
+extracted: '2026-12-23'
+terms:
+- term: Δ Solve Rate
+  level: metric
+  definition: Change in the student simulator's solve rate from before to after the tutoring dialogue (K = 8 samples,
+    majority vote).
+  definition_verbatim: false
+  location: Sections 2.4 and 2.9, Table 2
+- term: Leak Rate
+  level: metric
+  definition: Share of dialogues that a Leakage Judge does not accept because the answer is leaked (lower is better).
+  definition_verbatim: false
+  location: Sections 2.4 and 2.9, Table 2
+  scale: '%'
+- term: Helpfulness (SPED rubric)
+  level: metric
+  definition: a SPED accept / reject rubric whose acceptance criteria include disability-appropriate scaffolding
+  definition_verbatim: true
+  location: Section 2.4
+  scale: accept / reject
+- term: Helpfulness (generic 5-dim rubric)
+  level: metric
+  definition: Accept/reject helpfulness judgment under the generic five-dimension rubric of PedagogicalRL-Thinking.
+  definition_verbatim: false
+  location: Section 2.4
+  scale: accept / reject
+- term: disability awareness
+  level: dimension
+  parent: Fit
+  definition: Persona-fit dimension scored against the learner's disability profile.
+  definition_verbatim: false
+  location: Section 2.9 (persona-aware fit)
+  scale: 1-10 LLM judge
+- term: strategy alignment
+  level: dimension
+  parent: Fit
+  definition: 'Persona-fit dimension: alignment with the profile''s recommended tutor strategies.'
+  definition_verbatim: false
+  location: Section 2.9 (persona-aware fit)
+  scale: 1-10 LLM judge
+- term: strength leverage
+  level: dimension
+  parent: Fit
+  definition: 'Persona-fit dimension: use of the learner''s strengths.'
+  definition_verbatim: false
+  location: Section 2.9 (persona-aware fit)
+  scale: 1-10 LLM judge
+- term: responsive adaptation
+  level: dimension
+  parent: Fit
+  definition: 'Persona-fit dimension: adaptation to the learner''s responses.'
+  definition_verbatim: false
+  location: Section 2.9 (persona-aware fit)
+  scale: 1-10 LLM judge
+- term: Fit
+  level: axis
+  definition: Overall persona-aware fit of the dialogue, anchored to the learner's disability profile.
+  definition_verbatim: false
+  location: Section 2.9 (persona-aware fit)
+  scale: 1-10 LLM judge
+- term: r_think
+  level: metric
+  definition: Judge score of whether the tutor's thinking trace reflects pedagogical appropriateness, strategic
+    planning, alignment with recommended disability strategies and a student-centered monitoring stance.
+  definition_verbatim: false
+  location: Section 2.5
+  scale: 0-1
+- term: Total
+  level: metric
+  definition: Total = r_sol + (1 - Leak% / 100) + Help + Fit / 10
+  definition_verbatim: false
+  location: Table 2 caption

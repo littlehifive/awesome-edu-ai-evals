@@ -1,0 +1,20 @@
+entry: feedtype
+sources:
+- https://aclanthology.org/2026.aimecon-main.7.pdf
+- https://arxiv.org/abs/2609.28026
+extracted: '2026-12-23'
+terms:
+- term: Cov_all
+  level: metric
+  definition: Share of the teacher's feedback focus types for which the LLM generates at least one instance.
+  definition_verbatim: false
+  location: Coverage subsection, Table 3
+- term: Jensen-Shannon Divergence (JSD)
+  level: metric
+  definition: Divergence between the model's and the teachers' distributions of feedback focus types;
+    lower is closer.
+  definition_verbatim: false
+  location: Similarity subsection, Table 4
+  scale: 0-1, lower is better
+notes: Adaptivity is assessed by testing whether the focus-type distribution differs between high- and
+  low-performing students (Table 6). The seven focus types are labels of the feedback, not scores.

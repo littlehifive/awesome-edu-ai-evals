@@ -1,0 +1,15 @@
+entry: bluex-v2
+sources:
+- https://arxiv.org/abs/2606.22723
+extracted: '2026-12-23'
+terms:
+- term: rubric criteria score
+  level: metric
+  definition: Share of a subquestion's binary rubric criteria that the LLM judge marks as met, macro-averaged over
+    subquestions.
+  definition_verbatim: false
+  location: Section 4.2, Scoring
+  scale: 0-10
+notes: Criteria are item-specific binary checks (is_met) generated from the official expected answers, so they are
+  not listed. Scores are also broken down by subject and by six cognitive capability tags (PRK, TU, IU, MR, BK,
+  ML), which are item tags, not scoring criteria.

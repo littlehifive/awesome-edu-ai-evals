@@ -1,0 +1,17 @@
+entry: edugpt-grading-benchmark
+sources:
+- https://doi.org/10.6084/m9.figshare.31292422
+extracted: '2026-12-23'
+terms:
+- term: pairwise ranking consistency
+  level: metric
+  definition: Share of answer pairs the LLM grader ranks the same way human graders did.
+  definition_verbatim: false
+  location: figshare record description
+- term: weighted root mean square error (wRMSE)
+  level: metric
+  definition: Weighted root mean square error of the grader's normalized scores against human grades.
+  definition_verbatim: false
+  location: figshare record description
+  scale: lower is better
+notes: Paper is closed access and was not read. The paper's framework also judges generated content on accuracy, completeness and clarity, which are not part of this benchmark.

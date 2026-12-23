@@ -1,0 +1,54 @@
+entry: hints-in-browser
+sources:
+- https://arxiv.org/abs/2406.05053
+extracted: '2026-12-23'
+terms:
+- term: HCorrect
+  level: criterion
+  parent: HGood
+  definition: captures whether the generated hint provides correct information for resolving issues in the buggy
+    program
+  definition_verbatim: true
+  location: Section 3.2
+  scale: binary
+- term: HInformative
+  level: criterion
+  parent: HGood
+  definition: captures whether the generated hint provides useful information to help the learner resolve bug(s)
+  definition_verbatim: true
+  location: Section 3.2
+  scale: binary
+- term: HConceal
+  level: criterion
+  parent: HGood
+  definition: captures that the information in the generated hint is not too detailed, so the learner would also
+    have to reason about implementing the fixes
+  definition_verbatim: true
+  location: Section 3.2
+  scale: binary
+- term: HComprehensible
+  level: criterion
+  parent: HGood
+  definition: Whether the hint is easy to understand, presented in a readable format, and free of redundant information.
+  definition_verbatim: false
+  location: Section 3.2
+  scale: binary
+- term: HGood
+  level: metric
+  definition: 'Overall hint quality: 1 only when all four hint attributes are rated 1.'
+  definition_verbatim: false
+  location: Section 3.2
+  scale: binary
+- term: RPass
+  level: metric
+  definition: Whether any of the candidate repaired programs passes the task's test suite (pass@n rate).
+  definition_verbatim: false
+  location: Section 3.2
+  scale: pass@n
+- term: REdit
+  level: metric
+  definition: Token-based edit distance between the repaired and the buggy program, computed when a repair is found.
+  definition_verbatim: false
+  location: Section 3.2
+notes: The paper also reports cost, time and data privacy as deployment criteria of the technique (Section 3.2);
+  they are not judgments of model output.

@@ -1,0 +1,83 @@
+entry: manim-visual-quality-score
+sources:
+- https://arxiv.org/abs/2607.18116
+extracted: '2026-12-23'
+terms:
+- term: Manim Visual Quality Score (MVQS)
+  level: metric
+  definition: Deterministic rendering-free score of layout quality, a weighted sum of spatial, layout
+    and educational sub-scores.
+  definition_verbatim: false
+  location: Section 3.4 (weighted sum, Eq. 3)
+  scale: 0-100
+- term: Spatial Correctness
+  level: dimension
+  parent: Manim Visual Quality Score (MVQS)
+  definition: this dimension penalizes errors that fundamentally impair readability.
+  definition_verbatim: true
+  location: Section 3.4
+  scale: weight 0.5
+- term: Layout quality
+  level: dimension
+  parent: Manim Visual Quality Score (MVQS)
+  definition: evaluates how effectively visual elements occupy and distribute across the canvas.
+  definition_verbatim: true
+  location: Section 3.4
+  scale: weight 0.2
+- term: Educational utility
+  level: dimension
+  parent: Manim Visual Quality Score (MVQS)
+  definition: measures the pedagogical clarity of the animation.
+  definition_verbatim: true
+  location: Section 3.4
+  scale: weight 0.3
+- term: Overlap Penalty
+  level: criterion
+  parent: Spatial Correctness
+  definition: Penalizes problematic object conflicts according to their severity.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Canvas Boundary
+  level: criterion
+  parent: Spatial Correctness
+  definition: measures the fraction of objects contained within the viewport
+  definition_verbatim: true
+  location: Section 3.4
+- term: Legibility
+  level: criterion
+  parent: Spatial Correctness
+  definition: Fraction of objects exceeding a minimum scale threshold.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Separation
+  level: criterion
+  parent: Spatial Correctness
+  definition: Normalized distance between object centroids relative to the canvas diagonal.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Density
+  level: criterion
+  parent: Layout quality
+  definition: Scene coverage, favoring balanced occupancy within [0.10, 0.35].
+  definition_verbatim: false
+  location: Section 3.4
+- term: Distribution
+  level: criterion
+  parent: Layout quality
+  definition: Occupancy fraction of a 4 x 3 canvas grid.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Labeling Completeness
+  level: criterion
+  parent: Educational utility
+  definition: Fraction of geometry or marker objects associated with MathTex identifiers.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Animation Quality
+  level: criterion
+  parent: Educational utility
+  definition: Fraction of animations free of persistent conflicts.
+  definition_verbatim: false
+  location: Section 3.4
+notes: The paper also uses a VLM-as-Judge protocol taken from Code2Video (Educational Logic, Aesthetic
+  Tone, Layout Flow, Visual Clarity) as a comparison; it is not part of MVQS.

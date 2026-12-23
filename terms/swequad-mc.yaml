@@ -1,0 +1,103 @@
+entry: swequad-mc
+sources:
+- https://arxiv.org/abs/2108.03973
+extracted: '2026-12-23'
+terms:
+- term: DisRecall
+  level: metric
+  definition: Distractor recall.
+  definition_verbatim: true
+  location: Section 6.1
+  scale: percentage
+- term: AnyDisRefMatch
+  level: metric
+  definition: MCQ% with at least 1 DIS matching a reference one.
+  definition_verbatim: true
+  location: Section 6.1
+  scale: percentage
+- term: AnyDisInText
+  level: metric
+  definition: MCQ% with at least 1 DIS appearing in the base text.
+  definition_verbatim: true
+  location: Section 6.1
+  scale: percentage
+- term: KeyInDis
+  level: metric
+  definition: MCQ% with key being among DIS.
+  definition_verbatim: true
+  location: Section 6.1
+  scale: percentage
+- term: AnySameDis
+  level: metric
+  definition: MCQ% with ≥ 2 identical DIS.
+  definition_verbatim: true
+  location: Section 6.1
+  scale: percentage
+- term: AllSameDis
+  level: metric
+  definition: MCQ% with all identical DIS.
+  definition_verbatim: true
+  location: Section 6.1
+  scale: percentage
+- term: AnyDisRep
+  level: metric
+  definition: MCQ% with ≥ 1 DIS containing repetitive words contiguously.
+  definition_verbatim: true
+  location: Section 6.1
+  scale: percentage
+- term: AnyDisEmpty
+  level: metric
+  definition: MCQ% with ≥ 1 DIS being an empty string.
+  definition_verbatim: true
+  location: Section 6.1
+  scale: percentage
+- term: AnyDisFromTrainDis
+  level: metric
+  definition: MCQ% with at least 1 DIS matching with a distractor from training data, but not appearing
+    in the base text.
+  definition_verbatim: true
+  location: Section 6.1
+  scale: percentage
+- term: MeanNCPTK
+  level: metric
+  definition: Mea of NCPTK tree-kernel similarity between the syntax trees of distractors and keys.
+  definition_verbatim: false
+  location: Section 6.1
+- term: MedianNCPTK
+  level: metric
+  definition: Media of NCPTK tree-kernel similarity between the syntax trees of distractors and keys.
+  definition_verbatim: false
+  location: Section 6.1
+- term: ModeNCPTK
+  level: metric
+  definition: Mod of NCPTK tree-kernel similarity between the syntax trees of distractors and keys.
+  definition_verbatim: false
+  location: Section 6.1
+- term: Answerability without the text
+  level: other
+  definition: Whether students without the base text answer correctly more often than random choice would
+    predict.
+  definition_verbatim: false
+  location: Section 6.2.1
+  scale: number of correct answers
+- term: Distractor choice frequency
+  level: metric
+  definition: How often students choose each distractor; distractors chosen by under 5% are treated as
+    low-frequency.
+  definition_verbatim: false
+  location: Section 6.2.1
+  scale: percentage
+- term: Entropy
+  level: metric
+  definition: Entropy of the choice distribution over key and distractors, used to estimate whether a
+    question has a plausible distractor.
+  definition_verbatim: false
+  location: Section 6.2.1, Eq. 2
+- term: Suitability for testing reading comprehension
+  level: criterion
+  definition: Teachers select the generated distractors deemed suitable for testing reading comprehension
+    and give reasons for rejecting the others.
+  definition_verbatim: false
+  location: Section 6.2.2
+  scale: accept / reject
+notes: Appendix B lists further metrics (11-17) not in the proposed set.

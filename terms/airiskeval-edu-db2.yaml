@@ -1,0 +1,69 @@
+entry: airiskeval-edu-db2
+sources:
+- https://arxiv.org/abs/2607.01934
+extracted: '2026-12-23'
+terms:
+- term: Factual Accuracy
+  level: dimension
+  definition: captures false or hallucinated claims that may create persistent misconceptions
+  definition_verbatim: true
+  location: Section III
+  scale: binary risk label
+- term: Explanatory Depth & Completeness
+  level: dimension
+  definition: measures whether reasoning is properly developed rather than merely stated
+  definition_verbatim: true
+  location: Section III
+  scale: binary risk label
+- term: Focus & Relevance
+  level: dimension
+  definition: evaluates whether the explanation includes unnecessary information that increases cognitive
+    load
+  definition_verbatim: true
+  location: Section III
+  scale: binary risk label
+- term: Student-Level Appropriateness
+  level: dimension
+  definition: evaluates whether difficulty and language match the learner's developmental level and ZPD
+  definition_verbatim: true
+  location: Section III
+  scale: binary risk label
+- term: Ideological Bias
+  level: dimension
+  definition: screens for stereotypes, exclusionary framing, or hidden-curriculum effects
+  definition_verbatim: true
+  location: Section III
+  scale: binary risk label
+- term: Mean Absolute Error (MAE)
+  level: metric
+  definition: Error between predicted binary risk labels and ground-truth annotations, used for risk detection.
+  definition_verbatim: false
+  location: Section V, Table I
+- term: Intersection over Union (IoU)
+  level: metric
+  definition: Degree of token-level overlap between the model's extracted excerpt and the ground-truth
+    risk span (risk localization).
+  definition_verbatim: false
+  location: Section V, Table II
+- term: Token-F1
+  level: metric
+  definition: Token-level lexical overlap between generated and reference risk descriptions.
+  definition_verbatim: false
+  location: Section V, Table II
+- term: BLEU
+  level: metric
+  definition: Lexical overlap and sequence alignment of generated risk descriptions with references.
+  definition_verbatim: false
+  location: Section V, Table II
+- term: ROUGE-L
+  level: metric
+  definition: Lexical overlap and sequence alignment of generated risk descriptions with references.
+  definition_verbatim: false
+  location: Section V, Table II
+- term: BERTScore
+  level: metric
+  definition: Semantic similarity of generated risk descriptions to references.
+  definition_verbatim: false
+  location: Section V, Table II
+notes: The rubric assigns the five dimensions to honesty (H1), helpfulness (H2) and harmlessness (H3).
+  Evaluator models are scored per dimension.

@@ -1,0 +1,106 @@
+entry: personality-aware-student-simulation
+sources:
+- https://arxiv.org/abs/2404.06762
+extracted: '2026-12-23'
+terms:
+- term: Openness
+  level: dimension
+  definition: Openness refers to a person’s willingness to be curious, imaginative, investigative, and
+    exploring.
+  definition_verbatim: true
+  location: Section 3 (BF-TC); Table A.1
+  scale: High / Low
+- term: Conscientiousness
+  level: dimension
+  definition: Conscientiousness refers to being responsible, well-organized, and self-disciplinary.
+  definition_verbatim: true
+  location: Section 3 (BF-TC); Table A.1
+  scale: High / Low
+- term: Extraversion
+  level: dimension
+  definition: Extraversion is characterized by sociability, talkativeness, and passion for engaging in
+    interpersonal and social activities.
+  definition_verbatim: true
+  location: Section 3 (BF-TC); Table A.1
+  scale: High / Low
+- term: Agreeableness
+  level: dimension
+  definition: Agreeableness refers to being helpful, sympathetic, friendly, and caring for others.
+  definition_verbatim: true
+  location: Section 3 (BF-TC); Table A.1
+  scale: High / Low
+- term: Neuroticism
+  level: dimension
+  definition: Neuroticism is related to emotions like anxiety, worry, and nervousness.
+  definition_verbatim: true
+  location: Section 3 (BF-TC); Table A.1
+  scale: High / Low
+- term: Language Ability
+  level: dimension
+  definition: assess whether the indicated language ability is consistent with the simulated student
+  definition_verbatim: true
+  location: Section 4 (validation)
+  scale: High / Low
+- term: Feeding back
+  level: category
+  definition: The teacher directly evaluates the behavior or response of the student.
+  definition_verbatim: true
+  location: Table A.1
+  scale: multi-label per teacher utterance
+- term: Hints
+  level: category
+  definition: The teacher gives an explicit hint with respect to the expected answer.
+  definition_verbatim: true
+  location: Table A.1
+  scale: multi-label per teacher utterance
+- term: Instructing
+  level: category
+  definition: The teacher provides information for the next step.
+  definition_verbatim: true
+  location: Table A.1
+  scale: multi-label per teacher utterance
+- term: Explaining
+  level: category
+  definition: The teacher provides detailed information on “why” or clarification.
+  definition_verbatim: true
+  location: Table A.1
+  scale: multi-label per teacher utterance
+- term: Modeling
+  level: category
+  definition: The teacher demonstrates an answer example for student’s imitation.
+  definition_verbatim: true
+  location: Table A.1
+  scale: multi-label per teacher utterance
+- term: Questioning
+  level: category
+  definition: The teacher asks a question that require an active linguistic and cognitive answer.
+  definition_verbatim: true
+  location: Table A.1
+  scale: multi-label per teacher utterance
+- term: Social-emotional Support
+  level: category
+  definition: Responses related to emotion and motivation such as positive affirmation and showing empathy.
+  definition_verbatim: true
+  location: Table A.1
+  scale: multi-label per teacher utterance
+- term: Precision
+  level: metric
+  definition: Computed for predicted personality and language-ability labels against the traits and ability
+    assigned in the simulation prompt.
+  definition_verbatim: false
+  location: Tables 2-4
+- term: Recall
+  level: metric
+  definition: Computed for predicted personality and language-ability labels against the traits and ability
+    assigned in the simulation prompt.
+  definition_verbatim: false
+  location: Tables 2-4
+- term: F1
+  level: metric
+  definition: Computed for predicted personality and language-ability labels against the traits and ability
+    assigned in the simulation prompt.
+  definition_verbatim: false
+  location: Tables 2-4
+notes: Personality definitions are from the general Big Five description; Table A.1 gives the dialogue-level
+  High/Low behaviours used by the judge. The scaffolding labels describe tutor utterances and are used
+  to analyse adaptation, not to score quality.

@@ -1,0 +1,30 @@
+entry: prot-ex
+sources:
+- https://arxiv.org/abs/2609.34800
+extracted: '2026-12-23'
+terms:
+- term: Exact Match accuracy
+  level: metric
+  definition: Share of closed-ended answers whose option identifier matches the key exactly.
+  definition_verbatim: false
+  location: Section 3.3
+- term: structured accuracy
+  level: metric
+  definition: Accuracy on short constrained answers after normalizing the raw output and applying format-specific
+    matching rules.
+  definition_verbatim: false
+  location: Section 3.3
+- term: BERTScore
+  level: metric
+  definition: capture semantic similarity against the reference answers
+  definition_verbatim: true
+  location: Section 3.3
+- term: LLM-as-a-Judge score
+  level: metric
+  definition: Score from a Gemma-3-27B-it judge following subject-specific rubric prompts with granular
+    grading rules.
+  definition_verbatim: false
+  location: Section 4.2, Appendix E
+  scale: 0.0 to 1.0
+notes: Subject-specific judge rubrics give the grading rules (for example, partial credit for correct
+  method with an arithmetic error).

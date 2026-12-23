@@ -1,0 +1,38 @@
+entry: sla-lens
+sources:
+- https://arxiv.org/abs/2610.24259
+extracted: '2026-12-23'
+terms:
+- term: Hard Accuracy
+  level: metric
+  definition: Strict exact-match accuracy of the annotation labels.
+  definition_verbatim: false
+  location: Section 4.3 (metrics)
+- term: Soft Score
+  level: metric
+  definition: Hierarchical similarity score that treats annotation errors of different severity differently.
+  definition_verbatim: false
+  location: Section 4.3 (metrics)
+- term: Feedback F1
+  level: metric
+  definition: Feedback F1 measures detection of any F:* subtype
+  definition_verbatim: true
+  location: Section 4.3 (metrics)
+- term: Uptake/Repair F1
+  level: metric
+  definition: Uptake/Repair F1 evaluates the learner-response family ( R:S , R:IR , R:Ack , R:NR ).
+  definition_verbatim: true
+  location: Section 4.3 (metrics)
+- term: Error Detection F1
+  level: metric
+  definition: Error Detection F1 measures whether a learner row contains any error annotation, independently
+    of its subtype.
+  definition_verbatim: true
+  location: Section 4.3 (metrics)
+- term: Error Hard Accuracy
+  level: metric
+  definition: Exact agreement on the error_labels field.
+  definition_verbatim: false
+  location: Section 4.3 (metrics)
+notes: Labels follow a hierarchical, speaker-role-dependent schema (feedback, uptake, error types); subtypes
+  are not listed here.

@@ -1,0 +1,56 @@
+entry: scienceqa
+sources:
+- https://arxiv.org/abs/2209.09513
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Question answering accuracy against the correct option.
+  definition_verbatim: false
+  location: Evaluation metrics
+- term: BLEU-1
+  level: metric
+  definition: Automatic metric comparing generated lectures and explanations with the given ones.
+  definition_verbatim: false
+  location: Section on explanation evaluation, Table 4; annotator instructions in the appendix
+- term: BLEU-4
+  level: metric
+  definition: Automatic metric comparing generated lectures and explanations with the given ones.
+  definition_verbatim: false
+  location: Section on explanation evaluation, Table 4; annotator instructions in the appendix
+- term: ROUGE-L
+  level: metric
+  definition: Automatic metric comparing generated lectures and explanations with the given ones.
+  definition_verbatim: false
+  location: Section on explanation evaluation, Table 4; annotator instructions in the appendix
+- term: Similarity
+  level: metric
+  definition: The Similarity metric computes the cosine-similarity of semantic embeddings between two
+    sentences based on the Sentence-BERT network
+  definition_verbatim: true
+  location: Section on explanation evaluation, Table 4; annotator instructions in the appendix
+- term: Relevant
+  level: criterion
+  definition: A proposal is relevant if it talks about topics related to the question.
+  definition_verbatim: true
+  location: Section on explanation evaluation, Table 4; annotator instructions in the appendix
+  scale: binary
+- term: Correct
+  level: criterion
+  definition: A proposal is correct if it picks the correct answer and has a correct explanation.
+  definition_verbatim: true
+  location: Section on explanation evaluation, Table 4; annotator instructions in the appendix
+  scale: binary
+- term: Complete
+  level: criterion
+  definition: A proposal is complete if the explanation fully explains the answer.
+  definition_verbatim: true
+  location: Section on explanation evaluation, Table 4; annotator instructions in the appendix
+  scale: binary
+- term: Gold
+  level: metric
+  definition: a gold explanation refers to one that is relevant, correct, and complete.
+  definition_verbatim: true
+  location: Section on explanation evaluation, Table 4; annotator instructions in the appendix
+  scale: binary
+notes: Explanation quality terms are reported as percentages of explanations.

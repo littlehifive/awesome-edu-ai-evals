@@ -1,0 +1,136 @@
+entry: educational-diagram-evaluation
+sources:
+- https://arxiv.org/abs/2601.20476
+extracted: '2026-12-23'
+terms:
+- term: Logical Organization
+  level: dimension
+  definition: Weighted grade of the diagram's flow and structure (0.6), language clarity (0.3) and adherence
+    to flowchart conventions (0.1).
+  definition_verbatim: false
+  location: Section 4, Eq. 1; Figure 7
+  scale: 1-5
+- term: flow and structure
+  level: criterion
+  parent: Logical Organization
+  definition: Whether the diagram's flow and structure are logical and can be read easily.
+  definition_verbatim: false
+  location: Appendix, Figure 7
+  scale: 1-5
+- term: language clarity
+  level: criterion
+  parent: Logical Organization
+  definition: Whether the diagram's language is clear and free of grammar mistakes.
+  definition_verbatim: false
+  location: Appendix, Figure 7
+  scale: 1-5
+- term: adherence to flowchart conventions
+  level: criterion
+  parent: Logical Organization
+  definition: Whether the diagram respects widely accepted flowchart conventions.
+  definition_verbatim: false
+  location: Appendix, Figure 7
+  scale: 1-5
+- term: Connectivity
+  level: dimension
+  definition: A C_2 (connectivity) score is assigned holistically, based on the diagram’s uniformity and
+    cohesion across connections between its elements, e.g., the score is reduced for orphan nodes.
+  definition_verbatim: true
+  location: Section 4
+  scale: 1-5
+- term: Layout Aesthetic
+  level: dimension
+  definition: Grade set by how many of seven layout issues are present in the diagram.
+  definition_verbatim: false
+  location: Section 4, Eq. 2; Figure 7
+  scale: 1-5
+- term: excessive line crossings or bends
+  level: criterion
+  parent: Layout Aesthetic
+  definition: Presence or absence of this layout issue counts toward the Layout Aesthetic grade.
+  definition_verbatim: false
+  location: Section 4
+  scale: binary
+- term: elements being obscured
+  level: criterion
+  parent: Layout Aesthetic
+  definition: Presence or absence of this layout issue counts toward the Layout Aesthetic grade.
+  definition_verbatim: false
+  location: Section 4
+  scale: binary
+- term: elements being incomprehensible due to their colors, size, or shape
+  level: criterion
+  parent: Layout Aesthetic
+  definition: Presence or absence of this layout issue counts toward the Layout Aesthetic grade.
+  definition_verbatim: false
+  location: Section 4
+  scale: binary
+- term: asymmetry
+  level: criterion
+  parent: Layout Aesthetic
+  definition: Presence or absence of this layout issue counts toward the Layout Aesthetic grade.
+  definition_verbatim: false
+  location: Section 4
+  scale: binary
+- term: vertical and horizontal misalignment
+  level: criterion
+  parent: Layout Aesthetic
+  definition: Presence or absence of this layout issue counts toward the Layout Aesthetic grade.
+  definition_verbatim: false
+  location: Section 4
+  scale: binary
+- term: excessive width
+  level: criterion
+  parent: Layout Aesthetic
+  definition: Presence or absence of this layout issue counts toward the Layout Aesthetic grade.
+  definition_verbatim: false
+  location: Section 4
+  scale: binary
+- term: dishomogeneity in appearance
+  level: criterion
+  parent: Layout Aesthetic
+  definition: Presence or absence of this layout issue counts toward the Layout Aesthetic grade.
+  definition_verbatim: false
+  location: Section 4
+  scale: binary
+- term: factual hallucination (H_fact)
+  level: category
+  definition: Diagram content that is factually wrong; all experts discuss each case.
+  definition_verbatim: false
+  location: Section 4; Table 2
+  scale: binary
+- term: H_ae
+  level: category
+  definition: 'Faithfulness hallucination: failure to adhere to the layout instructions.'
+  definition_verbatim: false
+  location: Section 4; Table 2
+  scale: binary
+- term: H_log
+  level: category
+  definition: 'Faithfulness hallucination: logical inconsistency.'
+  definition_verbatim: false
+  location: Section 4; Table 2
+  scale: binary
+- term: H_c
+  level: category
+  definition: 'Faithfulness hallucination: inconsistency with the provided text context.'
+  definition_verbatim: false
+  location: Section 4; Table 2
+  scale: binary
+- term: G_r
+  level: metric
+  definition: G_r is the proportion of the diagrams that have scored above a 3 across all the evaluation
+    criteria and are free from hallucinations.
+  definition_verbatim: true
+  location: Table 2
+- term: Krippendorff’s α
+  level: metric
+  definition: Agreement of automated graders' scores with the human scores.
+  definition_verbatim: false
+  location: Section 4
+- term: Kendall’s W
+  level: metric
+  definition: Agreement of automated graders' scores with the human scores, for ordinal data.
+  definition_verbatim: false
+  location: Section 4
+notes: Krippendorff's alpha and Kendall's W are also used for inter-rater reliability.

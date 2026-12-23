@@ -1,0 +1,68 @@
+entry: induction-proof-autograding
+sources:
+- https://arxiv.org/abs/2406.10268
+extracted: '2026-12-23'
+terms:
+- term: Identifying the base case(s)
+  level: criterion
+  definition: 'Rubric point R1: whether the student''s induction proof correctly does this step (identifying the base case(s)).'
+  definition_verbatim: false
+  location: Section 3 (rubric point list)
+  scale: binary (original 0/1/2 collapsed to incorrect/correct)
+- term: Proving the base case(s)
+  level: criterion
+  definition: 'Rubric point R2: whether the student''s induction proof correctly does this step (proving the base case(s)).'
+  definition_verbatim: false
+  location: Section 3 (rubric point list)
+  scale: binary (original 0/1/2 collapsed to incorrect/correct)
+- term: Stating the inductive hypothesis
+  level: criterion
+  definition: 'Rubric point R3: whether the student''s induction proof correctly does this step (stating the inductive hypothesis).'
+  definition_verbatim: false
+  location: Section 3 (rubric point list)
+  scale: binary (original 0/1/2 collapsed to incorrect/correct)
+- term: Setting the bound of the inductive hypothesis
+  level: criterion
+  definition: 'Rubric point R4: whether the student''s induction proof correctly does this step (setting the bound of the inductive hypothesis).'
+  definition_verbatim: false
+  location: Section 3 (rubric point list)
+  scale: binary (original 0/1/2 collapsed to incorrect/correct)
+- term: Stating the goal of the inductive step
+  level: criterion
+  definition: 'Rubric point R5: whether the student''s induction proof correctly does this step (stating the goal of the inductive step).'
+  definition_verbatim: false
+  location: Section 3 (rubric point list)
+  scale: binary (original 0/1/2 collapsed to incorrect/correct)
+- term: Breaking down the inductive step
+  level: criterion
+  definition: 'Rubric point R6: whether the student''s induction proof correctly does this step (breaking down the inductive step).'
+  definition_verbatim: false
+  location: Section 3 (rubric point list)
+  scale: binary (original 0/1/2 collapsed to incorrect/correct)
+- term: Applying the inductive hypothesis
+  level: criterion
+  definition: 'Rubric point R7: whether the student''s induction proof correctly does this step (applying the inductive hypothesis).'
+  definition_verbatim: false
+  location: Section 3 (rubric point list)
+  scale: binary (original 0/1/2 collapsed to incorrect/correct)
+- term: Accuracy
+  level: metric
+  definition: Share of model (or human grader) labels matching the research team's ground-truth labels, per rubric point and overall.
+  definition_verbatim: false
+  location: Results, Tables 2-4
+- term: F1 score
+  level: metric
+  definition: F1 computed from true/false positives and negatives of grader predictions against ground-truth labels, per rubric point.
+  definition_verbatim: false
+  location: Results, Tables 3-4
+- term: RMSE
+  level: metric
+  definition: Root mean squared error between grader and ground-truth grades.
+  definition_verbatim: false
+  location: Table 2
+- term: Pearson's r
+  level: metric
+  definition: Pearson correlation between grader and ground-truth grades.
+  definition_verbatim: false
+  location: Table 2
+notes: Seven rubric points labeled per proof; accuracy and F1 are reported for each.

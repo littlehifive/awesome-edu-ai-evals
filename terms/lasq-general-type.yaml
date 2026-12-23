@@ -1,0 +1,30 @@
+entry: lasq-general-type
+sources:
+- https://arxiv.org/abs/2510.07912
+extracted: '2026-12-23'
+terms:
+- term: Mean Squared Error (MSE)
+  level: metric
+  definition: First, we adopt Mean Squared Error (MSE) to measure the difference between the predicted
+    score and the ground-truth score.
+  definition_verbatim: false
+  location: Section 4, Metrics
+- term: Accuracy (ACC)
+  level: metric
+  definition: Share of answers whose rounded predicted score equals the ground-truth score, after scores
+    are converted to binary labels.
+  definition_verbatim: false
+  location: Section 4, Metrics, Eq. 15
+- term: F1 score
+  level: metric
+  definition: the harmonic mean of precision and recall
+  definition_verbatim: true
+  location: Section 4, Metrics
+  scale: binary (score >= 0.5 is correct)
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: to measure agreement with human graders in an ordinal setting, we use Quadratic Weighted
+    Kappa (QWK)
+  definition_verbatim: true
+  location: Section 4, Metrics
+  scale: scores discretized into five levels 0.0-1.0

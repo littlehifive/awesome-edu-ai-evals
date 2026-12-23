@@ -1,0 +1,33 @@
+entry: multi-turn-classroom-dialogue
+sources:
+- https://doi.org/10.1145/3627673.3679108
+- https://github.com/ai4ed/MCD
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of dialogue segments whose mastery level is predicted correctly.
+  definition_verbatim: false
+  location: codes/utils/metrics_utils.py (repository)
+- term: Precision
+  level: metric
+  definition: Precision of mastery-level predictions, macro and weighted averages.
+  definition_verbatim: false
+  location: codes/utils/metrics_utils.py (repository)
+- term: Recall
+  level: metric
+  definition: Recall of mastery-level predictions, macro and weighted averages.
+  definition_verbatim: false
+  location: codes/utils/metrics_utils.py (repository)
+- term: F_meansure
+  level: metric
+  definition: F1 of mastery-level predictions, macro and weighted averages.
+  definition_verbatim: false
+  location: codes/utils/metrics_utils.py (repository)
+- term: AUC_Value
+  level: metric
+  definition: Area under the ROC curve.
+  definition_verbatim: false
+  location: codes/utils/metrics_utils.py (repository)
+notes: The paper (paywalled) was not read and the abstract names no metric; metric names come from the
+  repository code. The predicted labels are Apprentice, Understanding and Mastery.

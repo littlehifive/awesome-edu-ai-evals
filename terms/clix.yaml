@@ -1,0 +1,32 @@
+entry: clix
+sources:
+- https://arxiv.org/abs/2501.03191
+extracted: '2026-12-23'
+terms:
+- term: semantic similarity
+  level: metric
+  definition: Similarity of the generated explanation to the gold explanation, computed with a multilingual version of SBERT.
+  definition_verbatim: false
+  location: Section 5 (metrics)
+- term: BLEU
+  level: metric
+  definition: BLEU between generated and gold translated explanations (SacreBLEU).
+  definition_verbatim: false
+  location: Section 5 (metrics), Table 6
+- term: ROUGE-L
+  level: metric
+  definition: ROUGE-L between generated and gold translated explanations.
+  definition_verbatim: false
+  location: Section 5 (metrics), Table 6
+- term: Fluency
+  level: criterion
+  definition: Fluency, however, captures the level of familiarity with the language indicated by the model’s response.
+  definition_verbatim: true
+  location: Section 6 (human evaluation), Appendix B Table 10
+  scale: 1-5 Likert
+- term: Accuracy
+  level: criterion
+  definition: The accuracy measure captures the congruence between the generated explanation and the meaning of the idiom.
+  definition_verbatim: true
+  location: Section 6 (human evaluation), Appendix B Table 11
+  scale: 1-5 Likert

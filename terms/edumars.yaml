@@ -1,0 +1,84 @@
+entry: edumars
+sources:
+- https://aclanthology.org/2026.findings-acl.466/
+extracted: '2026-12-23'
+terms:
+- term: Spearman's Rank Correlation
+  level: metric
+  parent: Final Score Evaluation
+  definition: assesses monotonic consistency
+  definition_verbatim: true
+  location: Section 5 (metrics), Eq. 1
+- term: Normalized Mean Absolute Error (NMAE)
+  level: metric
+  parent: Final Score Evaluation
+  definition: measures absolute deviation relative to question difficulty
+  definition_verbatim: true
+  location: Section 5 (metrics), Eq. 2
+  scale: lower is better
+- term: Weighted F1
+  level: metric
+  parent: Final Score Evaluation
+  definition: Class-frequency-weighted F1 over the distinct final score values.
+  definition_verbatim: false
+  location: Section 5 (metrics), Eq. 3
+- term: Jaccard
+  level: metric
+  parent: Grading Process Evaluation
+  definition: Overlap between aligned predicted and ground-truth grading units (key step, rationale, score), penalizing hallucinated units.
+  definition_verbatim: false
+  location: Section 5 (metrics), Eq. 4
+- term: Recall
+  level: metric
+  parent: Grading Process Evaluation
+  definition: Share of ground-truth grading units matched by a predicted unit.
+  definition_verbatim: false
+  location: Section 5 (metrics), Eq. 5
+- term: F1
+  level: metric
+  parent: Grading Process Evaluation
+  definition: F1 over aligned predicted and ground-truth grading units (Process F1).
+  definition_verbatim: false
+  location: Section 5 (metrics)
+- term: Hallucinated Steps
+  level: category
+  definition: fabricating content absent from the context
+  definition_verbatim: true
+  location: Section 5.5
+- term: Misaligned Steps
+  level: category
+  definition: Steps drawn from the student response that fail to map to specific ground-truth entries.
+  definition_verbatim: false
+  location: Section 5.5
+- term: Rationale Mismatch
+  level: category
+  definition: providing incorrect justification for a correctly located step
+  definition_verbatim: true
+  location: Section 5.5
+- term: Scoring Deviation
+  level: category
+  definition: numerical discrepancies that occur only when the underlying rationale is valid
+  definition_verbatim: true
+  location: Section 5.5
+- term: Accuracy
+  level: dimension
+  parent: synthesized rubric quality
+  definition: Does the synthesized rubric correctly capture the logical constraints, conditions, and scoring logic of the expert rubric?
+  definition_verbatim: true
+  location: Appendix prompt, Section 5.4
+  scale: 1-5
+- term: Granularity
+  level: dimension
+  parent: synthesized rubric quality
+  definition: Does the synthesized rubric decompose the solution process into steps with a level of detail comparable to the expert rubric?
+  definition_verbatim: true
+  location: Appendix prompt, Section 5.4
+  scale: 1-5
+- term: Completeness
+  level: dimension
+  parent: synthesized rubric quality
+  definition: Does the synthesized rubric cover all essential grading points present in the expert rubric?
+  definition_verbatim: true
+  location: Appendix prompt, Section 5.4
+  scale: 1-5
+notes: The last three judge rubrics synthesized by the paper's RARG method, not the benchmark's grading task. Teacher-written item rubrics define per-item step scores.

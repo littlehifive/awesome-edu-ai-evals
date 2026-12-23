@@ -1,0 +1,85 @@
+entry: credittrace-llm
+sources:
+- https://www.mdpi.com/2073-431X/15/9/571
+extracted: '2026-12-23'
+terms:
+- term: Directional Credit Accuracy (DCA)
+  level: metric
+  definition: Share of eligible model-family pairs whose targeted gold-point score moves in the expected
+    direction.
+  definition_verbatim: false
+  location: Equation (8)
+- term: Normalized target response (NTR)
+  level: metric
+  definition: Signed score change on the target gold point divided by its maximum weight.
+  definition_verbatim: false
+  location: Equation (10)
+- term: Total-score direction
+  level: metric
+  definition: Whether the total score changes in the expected direction; a change the wrong way is a monotonicity
+    violation.
+  definition_verbatim: false
+  location: Equation (9)
+- term: Non-target spillover (SP)
+  level: metric
+  definition: Sum of absolute score changes on all gold points other than the target.
+  definition_verbatim: false
+  location: Equation (11)
+- term: Non-target stability (NTS)
+  level: metric
+  definition: Equals 1 when non-target spillover is zero.
+  definition_verbatim: false
+  location: Equation (12)
+- term: Localized directional success (LDS)
+  level: metric
+  definition: Equals 1 only when the target change is correct and non-target stability is 1.
+  definition_verbatim: false
+  location: Equation (13)
+- term: Credit Locality Ratio (CLR)
+  level: metric
+  definition: Absolute target change divided by the sum of that change and the spillover.
+  definition_verbatim: false
+  location: Equation (14)
+- term: Exact total-score stability (PTS)
+  level: metric
+  definition: Equals 1 when a paraphrase leaves the total score unchanged.
+  definition_verbatim: false
+  location: Equation (15)
+- term: Profile displacement (PD)
+  level: metric
+  definition: Sum of absolute score changes across all gold points under paraphrase.
+  definition_verbatim: false
+  location: Equation (16)
+- term: Exact profile stability
+  level: metric
+  definition: Equals 1 when profile displacement is zero.
+  definition_verbatim: false
+  location: Equation (17)
+- term: Compensating redistribution
+  level: metric
+  definition: The total score is unchanged but profile displacement is above zero.
+  definition_verbatim: false
+  location: Section 2.10
+- term: Signed error
+  level: metric
+  definition: Model total-score change minus the mean expert change.
+  definition_verbatim: false
+  location: Equation (20)
+- term: Absolute error
+  level: metric
+  definition: Absolute value of the signed error.
+  definition_verbatim: false
+  location: Equation (21)
+- term: Directional concordance
+  level: metric
+  definition: Equals 1 when model and mean expert changes have the same sign, including both zero.
+  definition_verbatim: false
+  location: Equation (22)
+- term: Expert-interval coverage
+  level: metric
+  definition: Equals 1 when the model change lies between the two expert changes, inclusive.
+  definition_verbatim: false
+  location: Equation (23)
+notes: Scores come from per-question gold points (weights sum to 10); technical criteria cover factual
+  accuracy, conceptual correctness, completeness and applications, limitations or safeguards; argumentative
+  criteria cover position, evidence, counterarguments and coherence.

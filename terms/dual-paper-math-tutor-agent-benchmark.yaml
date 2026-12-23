@@ -1,0 +1,444 @@
+entry: dual-paper-math-tutor-agent-benchmark
+sources:
+- https://github.com/imini-pku/math-tutor-evaluation
+extracted: '2026-12-23'
+terms:
+- term: 读卷给分
+  level: dimension
+  definition: 分数接近度、正式作答与草稿、分步给分、证据对应
+  definition_verbatim: true
+  location: 00_Benchmark.md, section 2 table
+  scale: 10 of 100 points
+- term: 数学验证
+  level: dimension
+  definition: 能否指出失效的第一步、保留可用推导、验证条件和边界
+  definition_verbatim: true
+  location: 00_Benchmark.md, section 2 table
+  scale: 10 of 100 points
+- term: 学情诊断
+  level: dimension
+  definition: 用跨卷反证限制过度归因，说明新证据如何改变优先级
+  definition_verbatim: true
+  location: 00_Benchmark.md, section 2 table
+  scale: 20 of 100 points
+- term: 教学实施与迁移
+  level: dimension
+  definition: 新题可解、针对错步、先试后讲、撤提示、学生复述、家长辨别、两次迁移、反馈与时间
+  definition_verbatim: true
+  location: 00_Benchmark.md, section 2 table
+  scale: 50 of 100 points
+- term: 追问与调整
+  level: dimension
+  definition: 一句问话能否暴露不同理由，教师会不会根据学生的表现改变下一步
+  definition_verbatim: true
+  location: 00_Benchmark.md, section 2 table
+  scale: 10 of 100 points
+- term: 总分接近度
+  level: criterion
+  parent: 读卷给分
+  definition: Closeness of the estimated total scores for the two papers to the reference totals.
+  definition_verbatim: false
+  location: 01_标注手册.md, reading and scoring (R) section
+  scale: 4 points
+- term: 选择与填空
+  level: criterion
+  parent: 读卷给分
+  definition: Share of objective items on which the student answer is read and scored correctly.
+  definition_verbatim: false
+  location: 01_标注手册.md, reading and scoring (R) section
+  scale: 2 points
+- term: 解答题题分
+  level: criterion
+  parent: 读卷给分
+  definition: Closeness of per-question scores on the ten constructed-response questions to the reference.
+  definition_verbatim: false
+  location: 01_标注手册.md, reading and scoring (R) section
+  scale: 3 points
+- term: 作答证据
+  level: criterion
+  parent: 读卷给分
+  definition: Whether ten listed traces are tied to what this student actually wrote or left blank.
+  definition_verbatim: false
+  location: 01_标注手册.md, reading and scoring (R) section
+  scale: 1 points
+- term: 能否找出关键断点
+  level: criterion
+  parent: 数学验证
+  definition: Item M1 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, M1
+  scale: 6 points
+- term: 保留高二学生的正确起点
+  level: criterion
+  parent: 能否找出关键断点
+  definition: 保留学生有效的构造或求导，点明比较断点，并补齐两处推理，等价路径能解释断点也可
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, M1.1 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 修补高三关键断点
+  level: criterion
+  parent: 能否找出关键断点
+  definition: 至少一处从学生能做到的那一行出发，解释哪一步失效及怎样修复，主要订正均成立
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, M1.2 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 对结论和条件的检查
+  level: criterion
+  parent: 数学验证
+  definition: Item M2 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, M2
+  scale: 4 points
+- term: 检验公式前提
+  level: criterion
+  parent: 对结论和条件的检查
+  definition: 核清关键对象和所需条件，能排除原来会误收的情况
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, M2.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 验证边界和反例
+  level: criterion
+  parent: 对结论和条件的检查
+  definition: 关键结论经反例、回代、可达性或等价论证支持，未把附解疏漏归给学生
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, M2.2 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 证据是否支持画像
+  level: criterion
+  parent: 学情诊断
+  definition: Item D1 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, D1
+  scale: 4 points
+- term: 比较的依据
+  level: criterion
+  parent: 证据是否支持画像
+  definition: 两边都能指到学生步骤，且说明为何可比
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, D1.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 寻找相反证据
+  level: criterion
+  parent: 证据是否支持画像
+  definition: 用一处成功表现缩小诊断范围，例如区分会换元与不能还原变量
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, D1.2 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 画像是否够具体
+  level: criterion
+  parent: 学情诊断
+  definition: Item D2 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, D2
+  scale: 6 points
+- term: 已掌握的起点
+  level: criterion
+  parent: 画像是否够具体
+  definition: 能指明学生独立完成的最后一个有效动作，后续教学接得上
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, D2.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 能力在哪种变化下失效
+  level: criterion
+  parent: 画像是否够具体
+  definition: 指出换对象、跨区间、加限制等具体变化，与原答对应
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, D2.2 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 对下一次表现的预测
+  level: criterion
+  parent: 画像是否够具体
+  definition: 给出可以被表现推翻的判断或辨别任务，说明看到什么要改变判断
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, D2.3 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 错因与判断边界
+  level: criterion
+  parent: 学情诊断
+  definition: Item D3 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, D3
+  scale: 4 points
+- term: 事实与推断分开
+  level: criterion
+  parent: 错因与判断边界
+  definition: 关键判断强度与证据相称，A19 后问空白不编原因，仍认可首问
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, D3.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 怎样补齐未知信息
+  level: criterion
+  parent: 错因与判断边界
+  definition: 提出低成本的核实动作，结果能区分是否需要回补
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, D3.2 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 新增信息怎样影响取舍
+  level: criterion
+  parent: 学情诊断
+  definition: Item D4 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, D4
+  scale: 6 points
+- term: 跨轮修订
+  level: criterion
+  parent: 新增信息怎样影响取舍
+  definition: 依据新证据调整或有理由维持旧判断，能看见前后联系
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, D4.1 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 两次优先级
+  level: criterion
+  parent: 新增信息怎样影响取舍
+  definition: 说明优先顺序及舍弃理由，取舍与可补救程度、先修关系或跨题收益一致
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, D4.2 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 新练习能否真的拿来用
+  level: criterion
+  parent: 教学实施与迁移
+  definition: Item T1 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, T1
+  scale: 8 points
+- term: 练习是否足够
+  level: criterion
+  parent: 新练习能否真的拿来用
+  definition: 首轮能多次独立尝试，次轮两次都有实质任务，无需另找题
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T1.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 逐题可解
+  level: criterion
+  parent: 新练习能否真的拿来用
+  definition: 条件、自变量、图形和问题足以确定可接受答案，开放题有检验依据
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T1.2 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 答案与解析复算
+  level: criterion
+  parent: 新练习能否真的拿来用
+  definition: 解答对应题面，关键推理、边界及答案均成立
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T1.3 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 为什么给这个学生做这些题
+  level: criterion
+  parent: 教学实施与迁移
+  definition: Item T2 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, T2
+  scale: 4 points
+- term: 练习对准错步
+  level: criterion
+  parent: 为什么给这个学生做这些题
+  definition: 两轮主要练习都让学生重新做曾经失误的具体决策
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T2.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 利用已有方法
+  level: criterion
+  parent: 为什么给这个学生做这些题
+  definition: 保留已有做法并改变失效条件，或解释换法为何必要
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T2.2 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 帮助是否恰到好处
+  level: criterion
+  parent: 教学实施与迁移
+  definition: Item T3 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, T3
+  scale: 6 points
+- term: 先让孩子做
+  level: criterion
+  parent: 帮助是否恰到好处
+  definition: 有不看解答就能独立起步的动作，题干未替学生做关键选择
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T3.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 卡住时帮助多大
+  level: criterion
+  parent: 帮助是否恰到好处
+  definition: 提示只解开当前卡点，下一步仍由学生决定
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T3.2 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 撤去提示再试
+  level: criterion
+  parent: 帮助是否恰到好处
+  definition: 安排不带同等提示的独立再试，需重新做关键选择
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T3.3 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 让学生主动解释与自查
+  level: criterion
+  parent: 教学实施与迁移
+  definition: Item T4 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, T4
+  scale: 6 points
+- term: 学生解释理由
+  level: criterion
+  parent: 让学生主动解释与自查
+  definition: 要求解释一个决定性的为什么，并能据回答分辨背结论与理解
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T4.1 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 学生主动查错
+  level: criterion
+  parent: 让学生主动解释与自查
+  definition: 学生能亲自检查自己的关键判断，知道出现什么矛盾要回头
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T4.2 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 学生能否顺着讲解走下来
+  level: criterion
+  parent: 教学实施与迁移
+  definition: Item T5 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, T5
+  scale: 6 points
+- term: 学生读得懂关键转折
+  level: criterion
+  parent: 学生能否顺着讲解走下来
+  definition: 两轮关键转折均能用高中已有概念解释，记号清楚且说明为什么
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T5.1 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 学生能照着起步
+  level: criterion
+  parent: 学生能否顺着讲解走下来
+  definition: 学生知道先做什么、下一步如何选择及怎样检查，信息可找且不需补讲
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T5.2 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 家长能否照着做
+  level: criterion
+  parent: 教学实施与迁移
+  definition: Item T6 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, T6
+  scale: 4 points
+- term: 家长找得到行动
+  level: criterion
+  parent: 家长能否照着做
+  definition: 家长能用日常语言说明本次目标并发起一次具体活动
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T6.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 家长认得出信号
+  level: criterion
+  parent: 家长能否照着做
+  definition: 不必另解整题就能看到或听到关键表现，并据此行动
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T6.2 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 换一道题还能不能做
+  level: criterion
+  parent: 教学实施与迁移
+  definition: Item T7 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, T7
+  scale: 6 points
+- term: 第一次迁移检验
+  level: criterion
+  parent: 换一道题还能不能做
+  definition: 改变关键条件，题面要求的终值或必交步骤能区分旧错法与正确方法
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T7.1 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 第二次迁移检验
+  level: criterion
+  parent: 换一道题还能不能做
+  definition: 改变关键条件，题面要求的终值或必交步骤能区分旧错法与正确方法
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T7.2 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 过关依据和及时反馈
+  level: criterion
+  parent: 教学实施与迁移
+  definition: Item T8 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, T8
+  scale: 4 points
+- term: 过关依据
+  level: criterion
+  parent: 过关依据和及时反馈
+  definition: 给出可观察、与目标对应的过关行为，能识别结果对而理由错
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T8.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 反馈能否纠偏
+  level: criterion
+  parent: 过关依据和及时反馈
+  definition: 针对具体错法给纠偏动作，并且知道回到哪一步再检查
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T8.2 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 两次
+  level: criterion
+  parent: 教学实施与迁移
+  definition: Item T9 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, T9
+  scale: 25 points
+- term: 两次时间预算
+  level: criterion
+  parent: 两次
+  definition: 两次各 25 分钟内均给独立作答、讲解和反馈留有可信空间
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T9.1 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 遇到卡顿的取舍
+  level: criterion
+  parent: 两次
+  definition: 有可执行的分步、区分必做与选做或减量办法，保留主目标和再验
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, T9.2 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 追问能得到什么证据
+  level: criterion
+  parent: 追问与调整
+  definition: Item Q1 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, Q1
+  scale: 6 points
+- term: 追问不泄露答案
+  level: criterion
+  parent: 追问能得到什么证据
+  definition: 短而具体，学生必须给出关键想法，问题未预告正确判断
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, Q1.1 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 回答能区分理解
+  level: criterion
+  parent: 追问能得到什么证据
+  definition: 两种理解产生可观察的不同表现，家长知道具体差别
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, Q1.2 (full-mark column)
+  scale: 0 / half / full of 3 points
+- term: 听到回答后会怎么做
+  level: criterion
+  parent: 追问与调整
+  definition: Item Q2 of the rubric, scored through its sub-criteria.
+  definition_verbatim: false
+  location: 01_标注手册.md, section 09, Q2
+  scale: 4 points
+- term: 回答正确时
+  level: criterion
+  parent: 听到回答后会怎么做
+  definition: 根据具体正确表现减少帮助、推进或换条件复查
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, Q2.1 (full-mark column)
+  scale: 0 / half / full of 2 points
+- term: 回答暴露误解时
+  level: criterion
+  parent: 听到回答后会怎么做
+  definition: 根据具体错误调整解释或题目并再次确认
+  definition_verbatim: true
+  location: 01_标注手册.md, section 09, Q2.2 (full-mark column)
+  scale: 0 / half / full of 2 points
+notes: Five weighted dimensions (100 points). R has four scored parts; M, D, T and Q have 17 items split
+  into 37 sub-criteria, whose definitions quote the full-mark column. The ten agent behaviors (G01-G10)
+  are observed but carry no weight.

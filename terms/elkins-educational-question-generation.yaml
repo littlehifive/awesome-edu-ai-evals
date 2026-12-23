@@ -1,0 +1,36 @@
+entry: elkins-educational-question-generation
+sources:
+- https://arxiv.org/abs/2304.06638
+extracted: '2026-12-23'
+terms:
+- term: relevance
+  level: metric
+  definition: binary variable representing if the question is related to the context
+  definition_verbatim: true
+  location: Section 3.2, Metrics
+  scale: binary
+- term: adherence
+  level: metric
+  definition: binary variable representing if the question is an instance of the desired question taxonomy level
+  definition_verbatim: true
+  location: Section 3.2, Metrics
+  scale: binary
+- term: grammar
+  level: metric
+  definition: binary variable representing if the question is grammatically correct
+  definition_verbatim: true
+  location: Section 3.2, Metrics
+  scale: binary
+- term: answerability
+  level: metric
+  definition: binary variable representing if there is a text span from the context that is an answer/leads to one
+  definition_verbatim: true
+  location: Section 3.2, Metrics
+  scale: binary
+- term: usefulness
+  level: metric
+  definition: “Assume you wanted to teach about context X. Do you think candidate Y would be useful in a lesson,
+    homework, quiz, etc.?”
+  definition_verbatim: true
+  location: Section 3.2, Metrics
+  scale: 4-point ordinal (not useful to useful with no edits)

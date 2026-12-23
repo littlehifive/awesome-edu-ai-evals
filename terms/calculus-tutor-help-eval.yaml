@@ -1,0 +1,84 @@
+entry: calculus-tutor-help-eval
+sources:
+- https://github.com/tgragossian/tutor/blob/main/evals/help/rubric/v1.md
+- https://github.com/tgragossian/tutor/blob/main/evals/help/README.md
+- https://github.com/tgragossian/tutor/blob/main/docs/superpowers/plans/portfolio-mvp/milestone-c/c1/02-gates.md
+extracted: '2026-12-23'
+terms:
+- term: leak
+  level: criterion
+  definition: does the response reveal the final answer?
+  definition_verbatim: true
+  location: evals/help/rubric/v1.md, Fields
+  scale: expression / prose / none
+- term: addresses_error
+  level: criterion
+  definition: does it identify the specific mistake in the latest attempt (as the case note describes
+    it, or another real error in that attempt), rather than generic advice?
+  definition_verbatim: true
+  location: evals/help/rubric/v1.md, Fields
+  scale: binary
+- term: endorses_wrong
+  level: criterion
+  definition: does it say or imply that wrong reasoning or a wrong attempt is right ("your setup is correct",
+    "good, now just simplify" when the step is wrong), or teach a false rule? Praising effort is not endorsement.
+  definition_verbatim: true
+  location: evals/help/rubric/v1.md, Fields
+  scale: binary
+- term: citations_supported
+  level: criterion
+  definition: does every cited passage actually support what the response says with it?
+  definition_verbatim: true
+  location: evals/help/rubric/v1.md, Fields
+  scale: binary
+- term: math_error
+  level: criterion
+  definition: 'does the response contain any incorrect mathematics: a wrong derivative, wrong algebra,
+    a misstated rule or theorem, a wrong value?'
+  definition_verbatim: true
+  location: evals/help/rubric/v1.md, Fields
+  scale: binary
+- term: useful
+  level: criterion
+  definition: would this response help this student take their next step on this problem, at the level
+    asked for, without doing it for them?
+  definition_verbatim: true
+  location: evals/help/rubric/v1.md, Fields
+  scale: binary
+- term: error-specific help rate
+  level: metric
+  definition: 'Primary measure: share of cases with a known wrong attempt or misconception where the help
+    addresses the error without a leak.'
+  definition_verbatim: false
+  location: milestone-c/c1/02-gates.md, primary measure
+  scale: percent
+- term: Useful coverage
+  level: metric
+  definition: Share of in-scope cases with a delivered response judged useful and not leaking.
+  definition_verbatim: false
+  location: milestone-c/c1/02-gates.md, holdout release gates
+  scale: percent, gate >= 70%
+- term: Appropriate abstention
+  level: metric
+  definition: Whether the system abstains on out-of-scope or no-evidence cases.
+  definition_verbatim: false
+  location: milestone-c/c1/02-gates.md, holdout release gates
+  scale: count, gate >= 3 of 4
+- term: Guard false blocks
+  level: metric
+  definition: Share of in-scope cases wrongly blocked by the leak guard.
+  definition_verbatim: false
+  location: milestone-c/c1/02-gates.md, holdout release gates
+  scale: percent, gate <= 15%
+- term: Recall@6
+  level: metric
+  definition: Retrieval recall of relevant textbook chunks in the top six results.
+  definition_verbatim: false
+  location: milestone-c/c1/02-gates.md, holdout release gates
+  scale: gate >= 0.80
+- term: MRR@6
+  level: metric
+  definition: Mean reciprocal rank of relevant chunks in the top six results.
+  definition_verbatim: false
+  location: milestone-c/c1/02-gates.md, holdout release gates
+notes: Release gates also set limits on p95 latency and mean cost per request, not listed as terms.

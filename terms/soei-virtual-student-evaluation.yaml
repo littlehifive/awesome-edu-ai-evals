@@ -1,0 +1,167 @@
+entry: soei-virtual-student-evaluation
+sources:
+- https://arxiv.org/abs/2410.15701
+extracted: '2026-12-23'
+terms:
+- term: Human-likeness
+  level: axis
+  definition: evaluators judged whether each response effectively embodied student roles within educationally relevant
+    interactions
+  definition_verbatim: true
+  location: Section 5.1; Appendix D.3
+  scale: binary (resembles a real student or not)
+- term: Cognitive Level
+  level: dimension
+  definition: 'Primary code: in realistic settings students'' responses are generally less complex, lack clear logic,
+    may include factual errors or use a lower level of vocabulary.'
+  definition_verbatim: false
+  location: Appendix D.5.1, Table A8; D.5.2 prompt
+  scale: binary compliance (GPT-4)
+- term: Psychological State
+  level: dimension
+  definition: 'Primary code: students rarely respond with rhetorical questions, often engage with the teacher and
+    may show nervousness or reflection while answering.'
+  definition_verbatim: false
+  location: Appendix D.5.1, Table A8; D.5.2 prompt
+  scale: binary compliance (GPT-4)
+- term: Verbal Expression
+  level: dimension
+  definition: 'Primary code: students'' responses are often personalized, with simple sentence structures, frequent
+    fillers and informal speech, and first-person perspective.'
+  definition_verbatim: false
+  location: Appendix D.5.1, Table A8; D.5.2 prompt
+  scale: binary compliance (GPT-4)
+- term: Emotional Integration
+  level: dimension
+  definition: Students often express their feelings directly, using simple terms such as “happy,” “love,” or “enthusiastic,”
+    because they haven’t yet developed complex emotional or analytical expression skills.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+  scale: binary compliance (GPT-4)
+- term: Complexity
+  level: criterion
+  parent: Cognitive Level
+  definition: In situations where complex and lengthy information is repeated, real-life students might struggle
+    to articulate it clearly, whereas virtual students often don't exhibit this behavior.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Reasonableness
+  level: criterion
+  parent: Cognitive Level
+  definition: Does the content fit the student's age and knowledge level?
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Logicity
+  level: criterion
+  parent: Cognitive Level
+  definition: Real students often don't structure their answers in a logical sequence (e.g., listing points 1, 2,
+    3).
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Degree of error
+  level: criterion
+  parent: Cognitive Level
+  definition: Students sometimes give bizarre or inaccurate answers, like answering a classical text question with
+    a modern slang interpretation.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Vocabulary Level
+  level: criterion
+  parent: Cognitive Level
+  definition: If the student uses terms beyond what would be typically learned in the first year of junior high,
+    this may indicate an inconsistency between the expected knowledge level and the response.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Suspicions
+  level: criterion
+  parent: Psychological State
+  definition: Does the student ask clarifying questions?
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Interaction
+  level: criterion
+  parent: Psychological State
+  definition: Some confident students might initiate enthusiastic conversation with the teacher or fellow students,
+    seeking to build on shared ideas and concepts.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Nervousness
+  level: criterion
+  parent: Psychological State
+  definition: A real student may repeat words or phrases due to nervousness or uncertainty when called on to respond,
+    showing signs of hesitation.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Reflection
+  level: criterion
+  parent: Psychological State
+  definition: When students struggle to come up with an answer, they may repeat the teacher's question to buy themselves
+    more time to think.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Personalization
+  level: criterion
+  parent: Verbal Expression
+  definition: Does the response sound mechanical or highly formulaic, as if it's regurgitating an online article
+    or dictionary entry?
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Sentence Structure
+  level: criterion
+  parent: Verbal Expression
+  definition: Students who have been well-trained may respond with clear and complete sentences
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Oral Language
+  level: criterion
+  parent: Verbal Expression
+  definition: Real students often use filler words such as “um,” “uh,” and “like,” which are natural in oral communication
+    and indicate a lack of fluency or comfort.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Fluency
+  level: criterion
+  parent: Verbal Expression
+  definition: consider the flow and coherence of their response—whether their answers are smooth and easy to follow
+    or fragmented and hesitant.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Pronoun Usage
+  level: criterion
+  parent: Verbal Expression
+  definition: A real student will often express their opinion in the first person
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Length
+  level: criterion
+  parent: Verbal Expression
+  definition: Short answers are often indicative of real students, while lengthy, well-developed responses may suggest
+    more polished or virtual-generated answers.
+  definition_verbatim: true
+  location: Appendix D.5.1, Table A8
+- term: Text Token
+  level: metric
+  definition: Length of the response in tokens.
+  definition_verbatim: false
+  location: Section 5.3, Table 6
+- term: Type-Token Ratio (TTR)
+  level: metric
+  definition: Lexical diversity of the response.
+  definition_verbatim: false
+  location: Section 5.3, Table 6
+- term: Clarity
+  level: metric
+  definition: Inverse perplexity, used as a proxy for linguistic clarity.
+  definition_verbatim: false
+  location: Section 5.3, Table 6
+- term: Positive Sentiment
+  level: metric
+  definition: Sentiment polarity of the response.
+  definition_verbatim: false
+  location: Section 5.3, Table 6
+- term: Personality identification accuracy
+  level: metric
+  definition: Whether the ground-truth Big Five personality appears among GPT-4's top-k predictions from the dialogue.
+  definition_verbatim: false
+  location: Section 6.2
+  scale: Top-1/2/3 accuracy

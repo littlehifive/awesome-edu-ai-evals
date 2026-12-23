@@ -1,0 +1,124 @@
+entry: rewired
+sources:
+- https://aclanthology.org/2025.codi-1.15/
+extracted: '2026-12-23'
+terms:
+- term: Function metrics
+  level: axis
+  definition: Function metrics assess the pedagogical structure of the dialogue.
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+- term: Form metrics
+  level: axis
+  definition: Form metrics evaluate linguistic and stylistic features of the explanation that impact cognitive
+    load and readability, such as lexical complexity or coherence.
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+- term: Check for prior knowledge (PK)
+  level: metric
+  parent: Function metrics
+  definition: The teacher inquires the student about prior knowledge, background, or what their interests
+    might be
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Mindfulness of common misconceptions (MI)
+  level: metric
+  parent: Function metrics
+  definition: The teacher addresses common misconceptions
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Rule-example structure (RE)
+  level: metric
+  parent: Function metrics
+  definition: The teacher states the abstract form of the concept being taught. Then, the teacher gives
+    some examples to assist in understanding
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Example-rule structure (ER)
+  level: metric
+  parent: Function metrics
+  definition: For procedural knowledge, the teacher first provides examples and then derives the general
+    rule from them
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Example/Analogy connection (EA)
+  level: metric
+  parent: Function metrics
+  definition: The teacher explains how parts of the analogy/example relate to the concept being explored
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Check for understanding (UN)
+  level: metric
+  parent: Function metrics
+  definition: The teacher tests the understanding of the student
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Minimal explanations (ME)
+  level: metric
+  parent: Form metrics
+  definition: Low cognitive load, e.g. avoid redundancies (verbosity) such as introducing named entities
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Lexical complexity (LC)
+  level: metric
+  parent: Form metrics
+  definition: The level of difficulty associated with any given word form by a particular individual or
+    group
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Synonym density (SD)
+  level: metric
+  parent: Form metrics
+  definition: Children are proven better aligned with consistent terminology; experts allow more synonyms
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Correlation to teaching model (TM)
+  level: metric
+  parent: Form metrics
+  definition: Correlation of teaching act order to prescribed teaching models
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Adaptation (AD)
+  level: metric
+  parent: Form metrics
+  definition: The teacher incorporates prior knowledge, misconceptions and interests and uses analogies
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Readability level (RL)
+  level: metric
+  parent: Form metrics
+  definition: Indicator of how difficult a passage is to understand
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Coherence (CO)
+  level: metric
+  parent: Form metrics
+  definition: How sentences relate to each other to create a logical and meaningful flow for the reader
+    or listener
+  definition_verbatim: true
+  location: Section 5, Tables 4-5
+  scale: 0-10 (GPT-4o prompt); 3-point Likert (annotators)
+- term: Macro-F1
+  level: metric
+  definition: F1 for labelling teaching acts in dialogue turns, averaged over acts (per-act micro-F1 also
+    reported).
+  definition_verbatim: false
+  location: Table 3
+- term: Span Alignment
+  level: metric
+  definition: How well the spans extracted by LLMs align with human-annotated spans.
+  definition_verbatim: false
+  location: Table 3
+notes: 13 IXQUISITE explanation-quality metrics plus the teaching-act labelling scores.

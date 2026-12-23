@@ -1,0 +1,47 @@
+entry: kotoba-tutor-eval
+sources:
+- https://huggingface.co/datasets/raihan-js/kotoba-tutor-eval
+- https://github.com/raihan-js/kotoba-tutor
+extracted: '2026-12-23'
+terms:
+- term: False-correction rate
+  level: metric
+  definition: fraction of the 150 correct rows flagged
+  definition_verbatim: false
+  location: results/prereg_m3.md, Metrics
+  scale: fraction, lower is better
+- term: Detection recall per error type
+  level: metric
+  definition: Fraction of injected rows where an error is detected and its type matches the gold type, reported per type.
+  definition_verbatim: false
+  location: results/prereg_m3.md, Metrics
+- term: Strict correction
+  level: metric
+  definition: correction == gold (exact string)
+  definition_verbatim: true
+  location: results/prereg_m3.md, Metrics
+- term: particle
+  level: category
+  parent: error type
+  definition: Rule-injected particle error.
+  definition_verbatim: false
+  location: dataset card
+- term: conjugation
+  level: category
+  parent: error type
+  definition: Rule-injected conjugation error.
+  definition_verbatim: false
+  location: dataset card
+- term: politeness
+  level: category
+  parent: error type
+  definition: Rule-injected politeness error.
+  definition_verbatim: false
+  location: dataset card
+- term: choice
+  level: category
+  parent: error type
+  definition: Rule-injected word-choice error.
+  definition_verbatim: false
+  location: dataset card
+notes: The preregistration also reports explanation proxies (non-empty, at most 80 characters) as pass rates only.

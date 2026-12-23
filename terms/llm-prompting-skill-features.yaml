@@ -1,0 +1,132 @@
+entry: llm-prompting-skill-features
+sources:
+- https://arxiv.org/abs/2503.02532
+extracted: '2026-12-23'
+terms:
+- term: Topic - concise
+  level: criterion
+  definition: cursorily description of the topic with few details
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Topic - broken down
+  level: criterion
+  definition: broken down description of the topic with details
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: 1 Goal
+  level: criterion
+  definition: description of exactly one countable distinct goal
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: 2 Goals
+  level: criterion
+  definition: description of exactly two countable distinct goals
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: '>2 Goals'
+  level: criterion
+  definition: description of more than two countable distinct goals
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: AI role play
+  level: criterion
+  definition: assigning a role to the language model and how it should be played
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Role form/context
+  level: criterion
+  definition: additional contextual information about the role of the language model, the user, or the environment
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Meta Process-related
+  level: criterion
+  definition: description of process information, e.g. repeat procedure, continue, etc.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Simple sentence structure
+  level: criterion
+  definition: usage of simple sentences, even if many
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Complex sentence structure
+  level: criterion
+  definition: complex sentence structure
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Act As Persona - Persona Pattern
+  level: criterion
+  definition: instructing the language model to act as a specific persona
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Provide Outputs - Persona Pattern
+  level: criterion
+  definition: 'instructing the language model about the expected output by using keywords like: teach, explain,
+    etc.'
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Pattern Order - Persona Pattern
+  level: criterion
+  definition: instructions about language model behavior before instructions about expected output
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Strict Separation Role Vs Output - Persona Pattern
+  level: criterion
+  definition: instructions about language model behavior before instructions about expected output and they are
+    separate statements divided by punctuation or conjunctions
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Ask Me Questions - Flipped Pattern
+  level: criterion
+  definition: instructing the language model to ask back questions
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Condition Stop - Flipped Pattern
+  level: criterion
+  definition: including a stop condition for the conversation with the language model until a condition is met or
+    a goal is achieved
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: Form-Flipped Pattern
+  level: criterion
+  definition: instructing the language model to answer in a specific form, e.g. ask me questions one at a time,
+    two at a time, etc.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary (present/absent)
+- term: accuracy
+  level: metric
+  definition: Share of correct present/absent decisions by a few-shot detector against annotators.
+  definition_verbatim: false
+  location: Tables 2 and 4
+- term: Macro F1-score
+  level: metric
+  definition: Macro-averaged F1 of the feature detectors.
+  definition_verbatim: false
+  location: Tables 5 and 8
+- term: Macro Precision
+  level: metric
+  definition: Macro-averaged precision of the feature detectors.
+  definition_verbatim: false
+  location: Tables 6 and 9
+- term: Macro Recall
+  level: metric
+  definition: Macro-averaged recall of the feature detectors.
+  definition_verbatim: false
+  location: Tables 7 and 10
+notes: The features describe learners' prompts; the metrics score the LLM detectors.

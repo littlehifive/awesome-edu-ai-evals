@@ -1,0 +1,156 @@
+entry: pedagogical-vla-evaluation
+sources:
+- https://arxiv.org/abs/2601.13876
+extracted: '2026-12-23'
+terms:
+- term: Task Execution
+  level: axis
+  definition: Group of human-rated robot task metrics (task success, protocol, efficiency, safety).
+  definition_verbatim: false
+  location: Table 2
+- term: Text Quality
+  level: axis
+  definition: Text quality is assessed by LLM-as-Judge on a 1-5 scale.
+  definition_verbatim: true
+  location: Section 3.2; Table 2
+- term: Usability
+  level: axis
+  definition: Teacher-rated usability of the robot demonstrations.
+  definition_verbatim: false
+  location: Table 2; Appendix F
+- term: Task Success
+  level: metric
+  parent: Task Execution
+  definition: Grip, placement and task-specific success, rated by human experts as accuracy.
+  definition_verbatim: false
+  location: Table 2
+  scale: accuracy %
+- term: Protocol
+  level: metric
+  parent: Task Execution
+  definition: Step order, condition compliance
+  definition_verbatim: true
+  location: Table 2
+  scale: accuracy %
+- term: Efficiency (Unnecessary action rate)
+  level: metric
+  parent: Task Execution
+  definition: Unnecessary action rate
+  definition_verbatim: true
+  location: Table 2
+  scale: '%, lower is better'
+- term: Safety (task execution)
+  level: metric
+  parent: Task Execution
+  definition: Collision, drop, jerk, human detection
+  definition_verbatim: true
+  location: Table 2
+  scale: '%'
+- term: Relevance
+  level: dimension
+  parent: Text Quality
+  definition: Relevance measures how accurately the text describes the current robot action
+  definition_verbatim: true
+  location: Appendix B
+  scale: 1-5 Likert
+- term: Pedagogical Value
+  level: dimension
+  parent: Text Quality
+  definition: Pedagogical Value evaluates the educational scaffolding quality
+  definition_verbatim: true
+  location: Appendix B
+  scale: 1-5 Likert
+- term: Safety Communication
+  level: dimension
+  parent: Text Quality
+  definition: Safety Communication assesses hazard awareness and guidance
+  definition_verbatim: true
+  location: Appendix B
+  scale: 1-5 Likert
+- term: Fluency
+  level: dimension
+  parent: Text Quality
+  definition: Fluency measures grammatical correctness and readability.
+  definition_verbatim: true
+  location: Appendix B
+  scale: 1-5 Likert
+- term: Effectiveness
+  level: dimension
+  parent: Usability
+  definition: task completion quality
+  definition_verbatim: true
+  location: Appendix F, Table 21
+  scale: 1-5 Likert
+- term: Efficiency
+  level: dimension
+  parent: Usability
+  definition: time and resource usage
+  definition_verbatim: true
+  location: Appendix F, Table 21
+  scale: 1-5 Likert
+- term: Safety
+  level: dimension
+  parent: Usability
+  definition: hazard prevention
+  definition_verbatim: true
+  location: Appendix F, Table 21
+  scale: 1-5 Likert
+- term: Sustainability
+  level: dimension
+  parent: Usability
+  definition: reusability across classes
+  definition_verbatim: true
+  location: Appendix F, Table 21
+  scale: 1-5 Likert
+- term: Enjoyment
+  level: dimension
+  parent: Usability
+  definition: student engagement potential
+  definition_verbatim: true
+  location: Appendix F, Table 21
+  scale: 1-5 Likert
+- term: Accuracy and Reliability
+  level: category
+  parent: Usability
+  definition: assesses whether teachers perceive the robot as performing procedures correctly and consistently.
+  definition_verbatim: true
+  location: Appendix E (teacher survey instrument)
+  scale: 1-5 agreement
+- term: Educational Value
+  level: category
+  parent: Usability
+  definition: evaluates whether the robot contributes meaningfully to instruction.
+  definition_verbatim: true
+  location: Appendix E (teacher survey instrument)
+  scale: 1-5 agreement
+- term: Efficiency
+  level: category
+  parent: Usability
+  definition: measures perceived time and effort savings.
+  definition_verbatim: true
+  location: Appendix E (teacher survey instrument)
+  scale: 1-5 agreement
+- term: Safety
+  level: category
+  parent: Usability
+  definition: addresses concerns about student protection during robot operation.
+  definition_verbatim: true
+  location: Appendix E (teacher survey instrument)
+  scale: 1-5 agreement
+- term: Classroom Integration
+  level: category
+  parent: Usability
+  definition: Survey dimension on practical deployment in class, such as teacher attention and classroom
+    flow (items 14-16).
+  definition_verbatim: false
+  location: Appendix E (teacher survey instrument)
+  scale: 1-5 agreement
+- term: Interest and Adoption
+  level: category
+  parent: Usability
+  definition: Survey dimension on teacher and student interest and willingness to adopt (items 17-20).
+  definition_verbatim: false
+  location: Appendix E (teacher survey instrument)
+  scale: 1-5 agreement
+notes: 'The paper is inconsistent on usability: results use five dimensions (ISO 9241-11 based), while
+  the 20-item survey instrument is organised into six; both sets are listed, the survey''s as level category.'

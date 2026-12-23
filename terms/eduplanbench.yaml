@@ -1,0 +1,151 @@
+entry: eduplanbench
+sources:
+- https://github.com/erwinmsmith/EduPlanBench
+extracted: '2026-12-23'
+terms:
+- term: GSR
+  level: metric
+  definition: track-aware goal success rate. It uses mastery success when the learner reaches the target threshold, and for Track 1/2 also credits task-goal success from diagnosis/remediation or path-quality criteria.
+  definition_verbatim: true
+  location: README, Metrics
+- term: MGSR
+  level: metric
+  definition: mastery-only goal success rate, reported as `Mastery GSR` in main tables.
+  definition_verbatim: true
+  location: README, Metrics
+- term: PR
+  level: metric
+  definition: progress rate toward target mastery.
+  definition_verbatim: true
+  location: README, Metrics
+- term: Steps
+  level: metric
+  definition: episode length.
+  definition_verbatim: true
+  location: README, Metrics
+- term: Valid
+  level: metric
+  definition: valid action rate.
+  definition_verbatim: true
+  location: README, Metrics
+- term: CtxTok
+  level: metric
+  definition: tokenizer-free context-size proxy, computed as ASCII characters / 4 plus non-ASCII characters.
+  definition_verbatim: true
+  location: README, Metrics
+- term: Time
+  level: metric
+  definition: simulated learner time cost.
+  definition_verbatim: true
+  location: README, Metrics
+- term: Core, Track, Overall
+  level: metric
+  definition: aggregate scores.
+  definition_verbatim: true
+  location: README, Metrics
+- term: misconception accuracy
+  level: metric
+  definition: Rule-based Track 1 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: feedback grounding
+  level: metric
+  definition: Rule-based Track 1 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: remediation match
+  level: metric
+  definition: Rule-based Track 1 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: hint helpfulness
+  level: metric
+  definition: Rule-based Track 1 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: error-aware replanning
+  level: metric
+  definition: Rule-based Track 1 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: redundancy
+  level: metric
+  definition: Rule-based Track 1 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: direct-answer rate
+  level: metric
+  definition: Rule-based Track 1 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: prerequisite violation
+  level: metric
+  definition: Rule-based Track 2 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: sequence consistency
+  level: metric
+  definition: Rule-based Track 2 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: resource-concept match
+  level: metric
+  definition: Rule-based Track 2 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: path coherence
+  level: metric
+  definition: Rule-based Track 2 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: constraint satisfaction
+  level: metric
+  definition: Rule-based Track 2 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: difficulty alignment
+  level: metric
+  definition: Rule-based Track 2 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: plan drift
+  level: metric
+  definition: Rule-based Track 2 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: mastery gain
+  level: metric
+  definition: Rule-based Track 3 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: retention gain
+  level: metric
+  definition: Rule-based Track 3 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: learning efficiency
+  level: metric
+  definition: Rule-based Track 3 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: dropout risk
+  level: metric
+  definition: Rule-based Track 3 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: overload
+  level: metric
+  definition: Rule-based Track 3 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: recovery
+  level: metric
+  definition: Rule-based Track 3 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+- term: simulator exploitation
+  level: metric
+  definition: Rule-based Track 3 metric computed from the agent's episode trace in the simulated learner environment.
+  definition_verbatim: false
+  location: README, Metrics; eduplanbench/evaluation/metrics.py
+notes: Original simulator edition. Track metrics are heuristics over traces (keyword overlap, action types), per metrics.py.

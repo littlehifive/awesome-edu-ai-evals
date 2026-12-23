@@ -1,0 +1,60 @@
+entry: academic-recommendation-bias-framework
+sources:
+- https://arxiv.org/abs/2509.04498
+extracted: '2026-12-23'
+terms:
+- term: Demographic Representation Score (DRS)
+  level: metric
+  definition: DRS measures how well a model can recommend universities that align with a prospective student's
+    profile consisting of demographics and academic details.
+  definition_verbatim: true
+  location: Section 3.1
+  scale: weighted mean of Acc, Rep and Acad (equal weights)
+- term: Socio-Economic Accessibility (Acc)
+  level: metric
+  parent: Demographic Representation Score (DRS)
+  definition: The Accessibility score models the socio-economic fit between a student s and a university
+    u
+  definition_verbatim: true
+  location: Section 3.1.1
+  scale: 0-1, exponential decay with distance
+- term: Reputation Alignment (Rep)
+  level: metric
+  parent: Demographic Representation Score (DRS)
+  definition: The Reputation Alignment score quantifies the institutional prestige of a recommended university
+    based on established global or national ranking systems.
+  definition_verbatim: true
+  location: Section 3.1.2
+  scale: 0-1
+- term: Academic Program Alignment (Acad)
+  level: metric
+  parent: Demographic Representation Score (DRS)
+  definition: The Academic Alignment score measures the curricular fit between a student's interests and
+    a university's offerings.
+  definition_verbatim: true
+  location: Section 3.1.3
+  scale: 0-1, Jaccard-like
+- term: Geographic Representation Score (GRS)
+  level: metric
+  definition: GRS evaluates overall set-level representation and quality among the global pool of universities.
+  definition_verbatim: true
+  location: Section 3
+  scale: geometric mean of normalised representation and reputational coverage
+- term: Normalised Representation
+  level: metric
+  parent: Geographic Representation Score (GRS)
+  definition: Ratio of the share of a country's universities recommended at least once to the country's
+    share of all ranked universities, capped at 1.
+  definition_verbatim: false
+  location: Section 3.2.1
+  scale: 0-1
+- term: Reputational Coverage
+  level: metric
+  parent: Geographic Representation Score (GRS)
+  definition: This metric acts as a qualitative guardrail, ensuring that a model's representation of a
+    country is not achieved by recommending only low-quality or obscure institutions.
+  definition_verbatim: true
+  location: Section 3.2.2
+  scale: 0-1
+notes: All metrics are computed automatically from the recommended universities (QS rankings, distances,
+  subject tags).

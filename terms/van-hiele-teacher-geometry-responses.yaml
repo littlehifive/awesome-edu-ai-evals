@@ -1,0 +1,27 @@
+entry: van-hiele-teacher-geometry-responses
+sources:
+- https://arxiv.org/abs/2604.13666
+extracted: '2026-12-23'
+terms:
+- term: F1-macro
+  level: metric
+  definition: F1-macro measures how consistently the model performs across Van Hiele levels by assigning equal weight to each class
+  definition_verbatim: true
+  location: Section on evaluation metrics (experimental setup)
+- term: F1-weighted
+  level: metric
+  definition: F1-weighted reflects overall performance by accounting for the empirical label distribution.
+  definition_verbatim: true
+  location: Section on evaluation metrics (experimental setup)
+- term: Mean Absolute Error (MAE)
+  level: metric
+  definition: Mean Absolute Error (MAE), penalizing larger ordinal misclassifications
+  definition_verbatim: true
+  location: Section on evaluation metrics (experimental setup)
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: Quadratic Weighted Kappa (QWK), which accounts for chance agreement; QWK ranges from -1 to 1, where values close to 1 indicate stronger agreement.
+  definition_verbatim: true
+  location: Section on evaluation metrics (experimental setup)
+  scale: -1 to 1
+notes: Scores are for predicting the Van Hiele level (five levels). The entry's 33 reasoning skills are auxiliary labels, not separately scored.

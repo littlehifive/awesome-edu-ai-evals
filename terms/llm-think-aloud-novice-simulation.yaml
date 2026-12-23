@@ -1,0 +1,67 @@
+entry: llm-think-aloud-novice-simulation
+sources:
+- https://arxiv.org/abs/2602.01015
+extracted: '2026-12-23'
+terms:
+- term: cosine similarity
+  level: metric
+  definition: Similarity of MiniLM sentence embeddings of the model continuation and the learner's actual
+    utterance.
+  definition_verbatim: false
+  location: Section 2 (methods); Section 3
+- term: local coherence
+  level: metric
+  definition: Similarity between the context and the model continuation compared with that between the
+    context and the human utterance.
+  definition_verbatim: false
+  location: Section 2 (methods); Section 3
+- term: response length
+  level: metric
+  definition: Length of the generated utterance compared with learner utterances.
+  definition_verbatim: false
+  location: Figure 1
+- term: mean sentence length
+  level: metric
+  definition: Average sentence length of the generated utterance.
+  definition_verbatim: false
+  location: Figure 1
+- term: type-token ratio
+  level: metric
+  definition: the number of unique word forms divided by the total number of words in a response
+  definition_verbatim: true
+  location: Figure 1 discussion
+- term: calibration bias
+  level: metric
+  definition: Gap between the model's predicted and the observed learner step success.
+  definition_verbatim: false
+  location: Section 3.2, Table 1
+- term: Accuracy
+  level: metric
+  definition: Share of step-correctness predictions that match tutor logs.
+  definition_verbatim: false
+  location: Table 1
+- term: Precision
+  level: metric
+  definition: Precision of step-correctness predictions.
+  definition_verbatim: false
+  location: Table 1
+- term: Recall
+  level: metric
+  definition: Recall of step-correctness predictions.
+  definition_verbatim: false
+  location: Table 1
+- term: F1
+  level: metric
+  definition: F1 of step-correctness predictions.
+  definition_verbatim: false
+  location: Table 1
+- term: ROC AUC
+  level: metric
+  definition: Discrimination of continuous predicted success probabilities.
+  definition_verbatim: false
+  location: Table 1
+- term: point-biserial correlation
+  level: metric
+  definition: Correlation between predicted probabilities and observed outcomes.
+  definition_verbatim: false
+  location: Section 3.2

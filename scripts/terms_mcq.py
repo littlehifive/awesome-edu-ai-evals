@@ -34,7 +34,9 @@ def main() -> None:
         links = e.get("links", {})
         source = (links.get("paper") or (f"https://arxiv.org/abs/{links['arxiv']}" if links.get("arxiv") else None)
                   or (f"https://doi.org/{links['doi']}" if links.get("doi") else None)
-                  or links.get("dataset") or links.get("code") or links.get("website") or f"entries/{eid}.yaml")
+                  or links.get("dataset")
+                  or (f"https://huggingface.co/datasets/{links['huggingface'][0]}" if links.get("huggingface") else None)
+                  or links.get("code") or links.get("report") or links.get("website") or f"entries/{eid}.yaml")
         doc = {
             "entry": eid,
             "sources": [source],

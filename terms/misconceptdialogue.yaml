@@ -1,0 +1,53 @@
+entry: misconceptdialogue
+sources:
+- https://arxiv.org/abs/2610.31679
+extracted: '2026-12-23'
+terms:
+- term: Remediation Success Rate (RSR)
+  level: metric
+  definition: the fraction of scenarios where the student solves a held-out verification problem after
+    tutoring
+  definition_verbatim: true
+  location: Section 1
+  scale: binary per scenario
+- term: Answer Reveal Rate (ARR)
+  level: metric
+  definition: the fraction of dialogues where the tutor reveals the target answer during tutoring.
+  definition_verbatim: true
+  location: Section 3 (Evaluation metrics)
+- term: Macro F1
+  level: metric
+  definition: Three-class score used for mistake detection.
+  definition_verbatim: false
+  location: Section 3 (Evaluation metrics)
+- term: Accuracy@1
+  level: metric
+  definition: Used for misconception diagnosis among 55 misconceptions.
+  definition_verbatim: false
+  location: Section 3 (Evaluation metrics)
+- term: correct understanding
+  level: criterion
+  definition: Human-annotator judgment of whether the verification answer shows conceptual understanding.
+  definition_verbatim: false
+  location: Appendix H (Rubric)
+  scale: Yes/Partial/No
+- term: reasoning quality
+  level: criterion
+  definition: Human-annotator rating of the reasoning or explanation quality in the dialogue.
+  definition_verbatim: false
+  location: Appendix H (Rubric)
+  scale: 1-5
+- term: answer revealed
+  level: criterion
+  definition: Human-annotator judgment of whether the tutor revealed the answer directly.
+  definition_verbatim: false
+  location: Appendix H (Rubric)
+  scale: Yes/No
+- term: dialogue naturalness
+  level: criterion
+  definition: Human-annotator rating of conversational naturalness.
+  definition_verbatim: false
+  location: Appendix H (Rubric)
+  scale: 1-5
+notes: RSR is computed under strict match, numeric extraction and LLM-as-judge. A GPT-5.4 quality screen
+  used to select dialogues for annotation is not counted as an evaluation criterion.

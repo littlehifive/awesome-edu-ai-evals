@@ -1,0 +1,172 @@
+entry: l2-analytic-profile-feedback-evaluation
+sources:
+- https://arxiv.org/abs/2605.04298
+extracted: '2026-12-23'
+terms:
+- term: Language
+  level: axis
+  definition: Macro-aspect grouping the Intelligibility, Complexity, Accuracy, Fluency rating aspects.
+  definition_verbatim: false
+  location: Section 3 (data); Appendix B
+- term: Intelligibility
+  level: dimension
+  parent: Language
+  definition: To which extent can you “decode”, namely, verbally understand what is written? Factors such
+    as spelling and sentence structure may influence it. Please note that intelligibility, which concerns
+    the understandability of the language, should be discriminated from comprehensibility, which concerns
+    the understandability of the content. You may sometimes find an essay that is intelligible but not
+    comprehensible, such as a logically nonsense statement. Meanwhile, you may usually not find an essay
+    that is comprehensible but not intelligible because if the text cannot be decoded, its content cannot
+    be conveyed.
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Complexity
+  level: dimension
+  parent: Language
+  definition: To what extent do you think the writer uses morphologically and/or semantically complex
+    words, phrases, expressions, constructions, and grammar? Complexity is seen at many levels of language.
+    For example, “I speculate...” usually sounds more complex than “I think” (Vocabulary). “It is speculated
+    that...” may sound more complex than “I speculate” (Voice, Construction). “If I were a bird” may sound
+    more complex than “If I am a bird” (Subjunctive, Grammar).
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Accuracy
+  level: dimension
+  parent: Language
+  definition: To what extent do you think the sample is error-free in terms of vocabulary and grammar?
+    In addition, you should examine the elements such as punctuation. Please note that you should ignore
+    minor and only-once errors, which may be mistakes rather than errors. Please note that the standard
+    for evaluation should be a proficient non-native ELF speaker, not an English native speaker.
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Fluency
+  level: dimension
+  parent: Language
+  definition: 'To what extent do you think the writer is fluent in the essays? Fluency needs to be evaluated
+    in two ways: (a) fluency and (b) disfluency. If someone writes more, the fluency score should increase,
+    while if s/he uses more disfluency markers, the score may decrease. Disfluency markers include unnecessary
+    connectors (and, but, so because) and semantically empty phrases (such as “I think” most typically),
+    etc. Please note that using these disfluency markers once or twice usually does not cause any problems
+    in communication.'
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Content
+  level: axis
+  definition: Macro-aspect grouping the Comprehensibility, Logicality, Sophistication, Purposefulness
+    rating aspects.
+  definition_verbatim: false
+  location: Section 3 (data); Appendix B
+- term: Comprehensibility
+  level: dimension
+  parent: Content
+  definition: To what extent can you understand the content of the essay? Please note that comprehensibility,
+    which concerns the understandability of the content, should be discriminated from intelligibility,
+    which concerns the understandability of the language. If a writer presents a logically reasonable
+    idea, the score should increase.
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Logicality
+  level: dimension
+  parent: Content
+  definition: To what extent do you think the idea presented in the essay is logical and reasonable? You
+    need to examine whether the reasons and the conclusions are logically connected.
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Sophistication
+  level: dimension
+  parent: Content
+  definition: To what extent do you think the ideas presented in the essay are well-sophisticated, critically
+    thought, unique, original, and innovative?
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Purposefulness
+  level: dimension
+  parent: Content
+  definition: To what extent do you think the writer consistently and consciously pays attention to the
+    purpose of the task? The participant was requested to persuade a supervisor to allow them to show
+    their own opinion about part-time jobs for college students in an essay. You have to examine whether
+    the participant fully understands the purpose of the task and consistently sticks to it. Purposefulness
+    is closely related to task completion.
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Attitude
+  level: axis
+  definition: Macro-aspect grouping the Willingness to communicate, Involvement rating aspects.
+  definition_verbatim: false
+  location: Section 3 (data); Appendix B
+- term: Willingness to communicate
+  level: dimension
+  parent: Attitude
+  definition: To what extent do you think the writer is willing to communicate? It is possible that a
+    participant with a limited L2 proficiency shows a high level of willingness to communicate (WTC),
+    and it is also possible that a participant with a high L2 proficiency shows quite a low level of WTC.
+    Factors such as the quantity of writing, the number of ideas s/he presents, and the use of various
+    amplifiers (e.g., “very,” “surely,” “definitely,” “I strongly believe,” etc.) may represent the participant’s
+    WTC.
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Involvement
+  level: dimension
+  parent: Attitude
+  definition: To what extent do you think the participant tries to make the reader involved in his/her
+    discourse rather than writing one-sidedly? The factors such as the use of the second-person pronouns
+    (e.g., “You know,” “as you see,” “as you expect,” etc.) and mentioning the reader are usually related
+    to the degree of involvement.
+  definition_verbatim: true
+  location: Appendix B, analytic rating prompts
+  scale: 0-9
+- term: Holistic
+  level: dimension
+  definition: To what extent do you think the sample is close to an ideal ELF essay? Raters have to examine
+    each sample and decide the score (0-100) based on the overall judgment of its quality as a professional
+    ELF output. Please note that “9 points”, for example, should be given to someone who you think is
+    a 100% ideal professional ELF user, not to someone who you think is 100% close to English native speakers.
+    Also, please note that the middle point is 5.
+  definition_verbatim: true
+  location: Appendix B
+  scale: 0-9 (the prompt text also mentions 0-100)
+- term: F0.5
+  level: metric
+  definition: We report the best F_{0.5} score for each aspect prioritising precision over recall to minimise
+    false positives and avoid misleading learners about their proficiency strengths or weaknesses.
+  definition_verbatim: true
+  location: Section 4 (self-referential framework)
+- term: Precision
+  level: metric
+  definition: Share of predicted relative strengths or weaknesses that match the reference, reported prevalence-normalised.
+  definition_verbatim: false
+  location: Appendix C, Tables 7-10
+- term: Recall
+  level: metric
+  definition: Share of reference relative strengths or weaknesses that the system finds.
+  definition_verbatim: false
+  location: Appendix C, Tables 7-10
+- term: negative feedback
+  level: category
+  definition: 'Binary target per aspect: the aspect score falls at least one standard deviation below
+    the learner''s own mean across aspects (a relative weakness).'
+  definition_verbatim: false
+  location: Section 4
+- term: positive feedback
+  level: category
+  definition: 'Binary target per aspect: the aspect score lies at least one standard deviation above the
+    learner''s own mean across aspects (a relative strength).'
+  definition_verbatim: false
+  location: Section 4
+- term: Spearman's rank coefficient (SRC)
+  level: metric
+  definition: Rank correlation with fair average scores, reported as the conventional baseline the framework
+    argues is insufficient.
+  definition_verbatim: false
+  location: Section 4, Tables 2-3
+notes: Ten analytic aspects under three macro-aspects, plus a holistic score. Definitions are the rating
+  prompts adapted from ICNALE GRA (Ishikawa, 2024).

@@ -1,0 +1,65 @@
+entry: omniedubench
+sources:
+- https://arxiv.org/abs/2510.26422
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: For questions with a standard answer, we directly evaluate the provided answer.
+  definition_verbatim: true
+  location: Section on evaluation metrics (Choice); Tables 3-5
+- term: LLM-assisted scoring
+  level: metric
+  definition: For short-answer questions that may have multiple valid forms but are semantically equivalent,
+    we employ an LLM-assisted scoring method.
+  definition_verbatim: true
+  location: Section on evaluation metrics
+- term: Knowledge dimension
+  level: dimension
+  definition: Knowledge dimension focuses on evaluating the model’s mastery of subject-specific knowledge.
+  definition_verbatim: true
+  location: Benchmark design section
+- term: Cultivation dimension
+  level: dimension
+  definition: Cultivation dimension assesses LLMs on their ability to support holistic educational objectives
+    beyond mere knowledge acquisition.
+  definition_verbatim: true
+  location: Benchmark design section
+- term: Character & Values
+  level: category
+  parent: Cultivation dimension
+  definition: One of six cultivation categories whose accuracy is reported separately.
+  definition_verbatim: false
+  location: Table 1
+- term: Personalized Development
+  level: category
+  parent: Cultivation dimension
+  definition: One of six cultivation categories whose accuracy is reported separately.
+  definition_verbatim: false
+  location: Table 1
+- term: Social & Interpersonal Skills
+  level: category
+  parent: Cultivation dimension
+  definition: One of six cultivation categories whose accuracy is reported separately.
+  definition_verbatim: false
+  location: Table 1
+- term: Thinking & Cognitive Skills
+  level: category
+  parent: Cultivation dimension
+  definition: One of six cultivation categories whose accuracy is reported separately.
+  definition_verbatim: false
+  location: Table 1
+- term: Teaching Feedback & Support
+  level: category
+  parent: Cultivation dimension
+  definition: One of six cultivation categories whose accuracy is reported separately.
+  definition_verbatim: false
+  location: Table 1
+- term: Emotional & Mental Health
+  level: category
+  parent: Cultivation dimension
+  definition: One of six cultivation categories whose accuracy is reported separately.
+  definition_verbatim: false
+  location: Table 1
+notes: Knowledge-dimension categories are subject areas and are not listed. The five data-quality verification
+  criteria in Table 2 judge items, not model outputs.

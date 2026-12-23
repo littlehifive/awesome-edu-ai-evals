@@ -1,0 +1,43 @@
+entry: cefr-arabic-generation-framework
+sources:
+- https://arxiv.org/abs/2606.21981
+extracted: '2026-12-23'
+terms:
+- term: Taha-19 level
+  level: metric
+  definition: Sentence-level readability on a 19-level Arabic scale, predicted by the BAREC model and
+    compared with the CEFR reference levels by cosine similarity.
+  definition_verbatim: false
+  location: Sections 4 and 6, Table 5
+  scale: 19 levels
+- term: cosine similarity
+  level: metric
+  definition: Similarity between the z-score-normalized linguistic feature vector of generated text and
+    the CEFR reference profile.
+  definition_verbatim: false
+  location: Section 4.5
+- term: Dependency
+  level: category
+  definition: Cluster of dependency-relation features compared with the reference profile.
+  definition_verbatim: false
+  location: Table 3
+  scale: cosine similarity
+- term: POS
+  level: category
+  definition: Cluster of part-of-speech features compared with the reference profile.
+  definition_verbatim: false
+  location: Table 3
+  scale: cosine similarity
+- term: DepPOS
+  level: category
+  definition: Cluster of combined dependency and part-of-speech features compared with the reference profile.
+  definition_verbatim: false
+  location: Table 3
+  scale: cosine similarity
+- term: Surface
+  level: category
+  definition: Cluster of surface length features compared with the reference profile.
+  definition_verbatim: false
+  location: Table 3
+  scale: cosine similarity
+notes: Cluster names follow the text around Tables 3 and 4.

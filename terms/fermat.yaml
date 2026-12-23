@@ -1,0 +1,33 @@
+entry: fermat
+sources:
+- https://arxiv.org/abs/2501.07244
+extracted: '2026-12-23'
+terms:
+- term: Error Detection
+  level: dimension
+  definition: Core task scoring whether the model judges correctly if a handwritten solution contains
+    an error.
+  definition_verbatim: false
+  location: Section 4; Table 3
+- term: Error Localization
+  level: dimension
+  definition: Core task scoring whether the model locates the error in the handwritten solution.
+  definition_verbatim: false
+  location: Section 4; Table 3
+- term: Error Correction
+  level: dimension
+  definition: Core task scoring whether the model produces a corrected solution.
+  definition_verbatim: false
+  location: Section 4; Table 3
+- term: Balanced Accuracy (BACC)
+  level: metric
+  parent: Error Detection
+  definition: Metrics include Balanced Accuracy (BACC) for error detection
+  definition_verbatim: true
+  location: Section 4; Table 3
+- term: Accuracy (ACC)
+  level: metric
+  definition: Accuracy (ACC) for error localization and correction.
+  definition_verbatim: true
+  location: Section 4; Table 3
+  scale: judged by a GPT-4o evaluator LLM

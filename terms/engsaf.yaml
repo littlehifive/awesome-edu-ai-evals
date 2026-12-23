@@ -1,0 +1,62 @@
+entry: engsaf
+sources:
+- https://arxiv.org/abs/2407.12818
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Accuracy of the predicted grade label (correct, partially correct, incorrect).
+  definition_verbatim: false
+  location: Section 4, Table 5
+- term: F1
+  level: metric
+  definition: Macro-averaged F1 for the predicted output labels.
+  definition_verbatim: false
+  location: Section 4, Table 5
+- term: SACREBLEU
+  level: metric
+  definition: Text similarity metric for the generated feedback (BLEU).
+  definition_verbatim: false
+  location: Section 4, Table 5
+- term: ROUGE-2
+  level: metric
+  definition: Text similarity metric for the generated feedback.
+  definition_verbatim: false
+  location: Section 4, Table 5
+- term: METEOR
+  level: metric
+  definition: Text similarity metric for the generated feedback.
+  definition_verbatim: false
+  location: Section 4, Table 5
+- term: BERTScore
+  level: metric
+  definition: Text similarity metric for the generated feedback.
+  definition_verbatim: false
+  location: Section 4, Table 5
+- term: Fluency and Grammatical Correctness (FGC)
+  level: criterion
+  definition: This aspect checks if the feedback is fluent and grammatically correct in English.
+  definition_verbatim: true
+  location: Section 3.4, Quality Estimation
+  scale: 1-5
+- term: Feedback Correctness/Accuracy (FC)
+  level: criterion
+  definition: This aspect assesses the overall quality of the generated feedback regarding content, relevance,
+    quality, and explanation for the assigned grade.
+  definition_verbatim: true
+  location: Section 3.4, Quality Estimation
+  scale: 1-5
+- term: Emotional Impact (EI)
+  level: criterion
+  definition: This aspect assesses how feedback affects the learner’s emotional state.
+  definition_verbatim: true
+  location: Section 3.4, Quality Estimation
+  scale: 1-5
+- term: Output Label Accuracy
+  level: metric
+  definition: Subject matter experts check whether the predicted output label is correct.
+  definition_verbatim: false
+  location: Section 5, Table 6
+  scale: binary, reported as percentage
+notes: FGC, FC and EI were used to check the dataset feedback; FC and EI also to rate model feedback by
+  teaching assistants.

@@ -1,0 +1,20 @@
+entry: bloom-educational-control
+sources:
+- https://arxiv.org/abs/2607.08009
+extracted: '2026-12-23'
+terms:
+- term: Observed Cognitive Shift (OCS)
+  level: metric
+  definition: measures the average movement along Bloom’s Taxonomy, treating the taxonomy as an ordinal scale from
+    1 (Remember) to 6 (Create)
+  definition_verbatim: true
+  location: Section 3, LLM-as-a-judge and metrics
+  scale: mean level difference
+- term: Target Zone Accuracy (TZA)
+  level: metric
+  definition: It checks whether a model lands within the Bloom’s level zone
+  definition_verbatim: true
+  location: Section 3, LLM-as-a-judge and metrics
+  scale: proportion
+notes: The judge assigns each original and mutated task a Bloom level; target zones are Remember/Understand (Lower)
+  and Evaluate/Create (Higher).

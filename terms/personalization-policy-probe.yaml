@@ -1,0 +1,54 @@
+entry: personalization-policy-probe
+sources:
+- https://arxiv.org/abs/2602.04972
+extracted: '2026-12-23'
+terms:
+- term: Total Variation Distance (TVD)
+  level: metric
+  definition: The TVD ranges from 0 (identical policies) to 1 (maximally distinct policies).
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 0-1
+- term: Learner-centeredness
+  level: metric
+  definition: the degree to which an instructional policy emphasizes learner characteristics versus learning
+    content
+  definition_verbatim: true
+  location: Section 3.4
+  scale: -1 to 1
+- term: Pedagogical relevance
+  level: criterion
+  definition: Experts rated the expected impact of each learner characteristic on instructional design
+    on a 1–5 scale
+  definition_verbatim: true
+  location: Section 3.3
+  scale: 1-5
+- term: Influence
+  level: metric
+  definition: Observed effect of a learner characteristic on the model’s instructional design policy,
+    measured by total variation.
+  definition_verbatim: false
+  location: Section 5; Fig. 4
+- term: aligned features
+  level: category
+  definition: high relevance, high influence
+  definition_verbatim: true
+  location: Section 5
+- term: neglected features
+  level: category
+  definition: high relevance, low influence
+  definition_verbatim: true
+  location: Section 5
+- term: hallucinated relevance
+  level: category
+  definition: low relevance, high influence
+  definition_verbatim: true
+  location: Section 5
+- term: irrelevant features
+  level: category
+  definition: low relevance, low influence
+  definition_verbatim: true
+  location: Section 5
+notes: Instructional strategies from the Digital Promise Learner Variability Navigator are the action
+  space, not evaluation terms. Experts also labelled each strategy learner-centered, content-centered
+  or balanced (+1, -1, 0).

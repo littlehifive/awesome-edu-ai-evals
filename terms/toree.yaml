@@ -1,0 +1,60 @@
+entry: toree
+sources:
+- https://aclanthology.org/2024.findings-acl.342/
+extracted: '2026-12-23'
+terms:
+- term: Topic relevance
+  level: dimension
+  definition: Topic relevance of an essay requires that the composition not only revolves around a clear
+    theme but also its content aligns with the requirements of essay prompt
+  definition_verbatim: true
+  location: Section 1
+  scale: 5 levels (Excellent, Good, Fair, Passable, Failed)
+- term: Precision
+  level: metric
+  definition: Precision of the predicted topic relevance level (Task 1).
+  definition_verbatim: false
+  location: Section 5.1
+- term: Recall
+  level: metric
+  definition: Recall of the predicted topic relevance level (Task 1).
+  definition_verbatim: false
+  location: Section 5.1
+- term: Weighted-F1
+  level: metric
+  definition: Weighted F1 of the predicted topic relevance level (Task 1).
+  definition_verbatim: false
+  location: Section 5.1
+- term: BLEU-4
+  level: metric
+  definition: Automatic score of generated comments against the annotated comment (Task 2).
+  definition_verbatim: false
+  location: Section 5.1
+- term: ROUGE-1
+  level: metric
+  definition: Automatic score of generated comments against the annotated comment (Task 2).
+  definition_verbatim: false
+  location: Table 4
+- term: ROUGE-2
+  level: metric
+  definition: Automatic score of generated comments against the annotated comment (Task 2).
+  definition_verbatim: false
+  location: Table 4
+- term: ROUGE-L
+  level: metric
+  definition: Automatic score of generated comments against the annotated comment (Task 2).
+  definition_verbatim: false
+  location: Table 4
+- term: BERTscore
+  level: metric
+  definition: Automatic score of generated comments against the annotated comment (Task 2).
+  definition_verbatim: false
+  location: Section 5.1
+- term: Win/Tie/Lose
+  level: metric
+  definition: They evaluate pairs of comments for identical compositions, rendering a result of Win/Tie/Lose
+    for each pair and the final result is obtained through majority vote.
+  definition_verbatim: true
+  location: Section 5.1
+  scale: Win / Tie / Lose
+notes: The five relevance levels are the labels of one dimension; their criteria are in Appendix C.1.

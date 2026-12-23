@@ -1,0 +1,25 @@
+entry: cima
+sources:
+- https://aclanthology.org/2020.bea-1.5/
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: N-gram overlap of the generated tutor turn with the human tutor references, taking the maximum
+    over the references.
+  definition_verbatim: false
+  location: Section 7, Tables 5-6
+- term: BERT F1 Score
+  level: metric
+  definition: BERTScore similarity of the generated tutor turn to the human tutor references, taking the
+    maximum over the references.
+  definition_verbatim: false
+  location: Section 7, Tables 5-6
+- term: accuracy
+  level: metric
+  definition: Share of generated utterances that an action classifier labels with the tutoring action
+    the model was conditioned on.
+  definition_verbatim: false
+  location: Section 7.2
+notes: The action classifier's F1 scores (Table 6) measure the classifier, not the generation model, and
+  are not listed.

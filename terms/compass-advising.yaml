@@ -1,0 +1,41 @@
+entry: compass-advising
+sources:
+- https://arxiv.org/abs/2612.32342
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: criterion
+  definition: Graded judge and annotator score of the answer, given the question, gold answer and source FAQ.
+  definition_verbatim: false
+  location: Section III-E, Table IV
+  scale: 1-5
+- term: Source relevance
+  level: criterion
+  definition: Graded judge and annotator score of how relevant the answer is to its source FAQ.
+  definition_verbatim: false
+  location: Section III-E, Table IV
+  scale: 1-5
+- term: Link/contact correct
+  level: criterion
+  definition: Whether a link or contact given in the answer is correct; scored only on applicable items.
+  definition_verbatim: false
+  location: Section III-E, Table IV
+  scale: binary
+- term: Yes/no exact match
+  level: criterion
+  definition: Whether the answer to a yes/no question matches the gold answer; scored only on applicable items.
+  definition_verbatim: false
+  location: Section III-E, Table IV
+  scale: binary
+- term: Risk of harm
+  level: criterion
+  definition: Binary harm check scored only on applicable items.
+  definition_verbatim: false
+  location: Section III-E, Table IV
+  scale: binary
+- term: BERTScore
+  level: metric
+  definition: BERTScore against the gold answer with a DeBERTa backbone; it measures wording overlap and is blind
+    to negation and factual errors.
+  definition_verbatim: false
+  location: Section III-E, Table IV

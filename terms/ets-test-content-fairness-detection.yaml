@@ -1,0 +1,31 @@
+entry: ets-test-content-fairness-detection
+sources:
+- https://arxiv.org/abs/2404.15104
+extracted: '2026-12-23'
+terms:
+- term: F1
+  level: metric
+  definition: Main score for flagging stimuli with fairness issues, on in-domain and out-of-domain item types.
+  definition_verbatim: false
+  location: results tables
+- term: Precision
+  level: metric
+  definition: Share of flagged stimuli that have a fairness issue.
+  definition_verbatim: false
+  location: results tables
+- term: Recall
+  level: metric
+  definition: Share of stimuli with fairness issues that are flagged.
+  definition_verbatim: false
+  location: results tables
+- term: Knowledge, Skill, and Ability (KSA)
+  level: category
+  definition: content that contains construct-irrelevant information that may be unavailable to test takers in different environments or with different experiences and abilities.
+  definition_verbatim: true
+  location: Section 4.1
+- term: Emotion
+  level: category
+  definition: content in which language, scenarios, or images are likely to cause strong emotions that may interfere with the ability of some groups of test takers to respond.
+  definition_verbatim: true
+  location: Section 4.1
+notes: Detection is binary (fairness issue or not); categories are annotation labels.

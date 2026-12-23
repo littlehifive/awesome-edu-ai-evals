@@ -1,0 +1,21 @@
+entry: simulated-expert-evaluation
+sources:
+- https://arxiv.org/abs/2403.02795
+extracted: '2026-12-23'
+terms:
+- term: post-test score
+  level: metric
+  definition: one LM (the optimizer) generates new instructional materials, and another LM (the evaluator)
+    evaluates these materials by predicting students’ learning outcomes (e.g., post-test scores)
+  definition_verbatim: true
+  location: Section 1; Section 3
+  scale: predicted probability of solving each post-test problem
+- term: human preferences
+  level: other
+  definition: We also ask human teachers to compare worksheets generated from different stages of optimization
+    and find a significant correlation between the evaluator LM’s judgments and human preferences.
+  definition_verbatim: true
+  location: Section 1; human teacher evaluation
+  scale: pairwise comparison
+notes: 'No rubric: materials are judged by predicted learning gains. Replication of the Expertise Reversal
+  and Variability effects validates the judge.'

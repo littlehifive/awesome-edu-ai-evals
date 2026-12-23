@@ -1,0 +1,52 @@
+entry: mathwell-human-annotations
+sources:
+- https://arxiv.org/abs/2402.15861
+extracted: '2026-12-23'
+terms:
+- term: Solvability
+  level: criterion
+  definition: questions are possible to solve and have one correct answer
+  definition_verbatim: true
+  location: Section 3, Human Evaluation Criteria
+  scale: binary
+- term: Accuracy
+  level: criterion
+  definition: generated answers must be correct
+  definition_verbatim: true
+  location: Section 3, Human Evaluation Criteria
+  scale: binary
+- term: Appropriateness
+  level: criterion
+  definition: MWPs should be questions teachers would feel comfortable giving to K-8 students
+  definition_verbatim: true
+  location: Section 3, Human Evaluation Criteria
+  scale: binary
+- term: MaC
+  level: metric
+  definition: Ideal MWPs are accurate, solvable, and appropriate, thereby meeting all criteria. We refer to such
+    problems as MaC.
+  definition_verbatim: true
+  location: Section 3, Human Evaluation Criteria
+  scale: share of problems meeting all criteria
+- term: Flesch-Kincaid Grade Level (FKGL)
+  level: metric
+  definition: FKGL is a function of the total words, sentences, and syllables in a text, and the score represents
+    a U.S. grade level
+  definition_verbatim: true
+  location: Section 3, Automatic Evaluation Criteria
+  scale: US grade level
+- term: average token length
+  level: metric
+  definition: Average token length of each word problem.
+  definition_verbatim: false
+  location: Section 3, Automatic Evaluation Criteria
+- term: Perplexity (PPL)
+  level: metric
+  definition: Lower PPL implies better outputs and we calculate PPL using Llama-2 (70B).
+  definition_verbatim: true
+  location: Section 3
+- term: BERTScore
+  level: metric
+  definition: to compute the semantic similarity of our synthetic MWPs and compare it to existing datasets
+  definition_verbatim: true
+  location: Section 3

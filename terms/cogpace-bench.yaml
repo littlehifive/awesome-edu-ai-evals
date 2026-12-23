@@ -1,0 +1,62 @@
+entry: cogpace-bench
+sources:
+- https://github.com/PZQ-ship-it/CogPace-Bench
+- https://github.com/PZQ-ship-it/CogPace-Bench/blob/main/flow/evaluator_flow.py
+- https://github.com/PZQ-ship-it/CogPace-Bench/blob/main/core/utils/text_analyzer.py
+extracted: '2026-12-23'
+terms:
+- term: CIR
+  level: metric
+  definition: Number of not-yet-mastered concepts the tutor introduces in one turn; more than the simulated working-memory
+    capacity counts as overload.
+  definition_verbatim: false
+  location: flow/evaluator_flow.py
+- term: SJD
+  level: metric
+  definition: 'Average semantic jump distance: the shortest path in the knowledge graph from mastered concepts to
+    newly introduced ones.'
+  definition_verbatim: false
+  location: core/kg_engine.py
+- term: MAP
+  level: metric
+  definition: Penalty for robotic or mechanical tutoring tone (templated praise, teacherese questioning, condescension),
+    detected by regex and an LLM.
+  definition_verbatim: false
+  location: core/utils/text_analyzer.py; common/constants/map_rules.py
+  scale: -20 per hit
+- term: Information_Dumping
+  level: category
+  definition: Penalty when the concepts introduced in a turn exceed working-memory capacity.
+  definition_verbatim: false
+  location: flow/evaluator_flow.py
+  scale: '-40'
+- term: Pedagogical_Dogmatism
+  level: category
+  definition: Penalty when the tutor repeatedly fails to advance the student beyond the frustration tolerance.
+  definition_verbatim: false
+  location: flow/evaluator_flow.py
+  scale: '-40'
+- term: wml_collision_rate
+  level: metric
+  definition: Share of a tutor model's cases that end Overloaded or Stagnated.
+  definition_verbatim: false
+  location: scripts/plot_metrics.py
+  scale: 0-1
+- term: excessive_praise
+  level: category
+  parent: MAP
+  definition: Robotic-tone rule matching templated praise phrases.
+  definition_verbatim: false
+  location: common/constants/map_rules.py
+- term: teacherese_prompt
+  level: category
+  parent: MAP
+  definition: Robotic-tone rule matching stock teacher-style prompting phrases.
+  definition_verbatim: false
+  location: common/constants/map_rules.py
+- term: condescending_tone
+  level: category
+  parent: MAP
+  definition: Robotic-tone rule matching condescending phrases such as 'this is simple' or 'obviously'.
+  definition_verbatim: false
+  location: common/constants/map_rules.py

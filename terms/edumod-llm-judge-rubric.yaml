@@ -1,0 +1,26 @@
+entry: edumod-llm-judge-rubric
+sources:
+- https://arxiv.org/abs/2511.21742
+extracted: '2026-12-23'
+terms:
+- term: Factuality
+  level: criterion
+  definition: Evaluates the correctness of the information provided in the LLM-written response.
+  definition_verbatim: true
+  location: Section 3; Appendix A.2
+  scale: 1-5
+- term: Relevance
+  level: criterion
+  definition: Evaluates the degree to which the LLM-written response is pertinent or related to the given
+    student question and course.
+  definition_verbatim: true
+  location: Section 3; Appendix A.2
+  scale: 1-5
+- term: Style
+  level: criterion
+  definition: Evaluates the degree to which the coherence, length, and the use of solutions, hints, and
+    examples in the LLM-written response are appropriate for the given student question.
+  definition_verbatim: true
+  location: Section 3; Appendix A.2
+  scale: 1-3
+notes: Judge-TA alignment is measured by exact match and MAE.

@@ -1,0 +1,158 @@
+entry: srl-scaffold-evaluation-rubrics
+sources:
+- https://arxiv.org/abs/2508.05929
+extracted: '2026-12-23'
+terms:
+- term: Supported SRL processes
+  level: axis
+  definition: Which self-regulated learning processes (COPES-based process library) a scaffold mentions.
+  definition_verbatim: false
+  location: Section 3.2; Appendix F.1, Table 12
+  scale: presence per process
+- term: Table_Of_Content
+  level: category
+  parent: Supported SRL processes
+  definition: Learners check the table of content
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Try_Out_Tools
+  level: category
+  parent: Supported SRL processes
+  definition: Learners quickly (less than 3 seconds) open and close tools for the first time without using them.
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Task_Overview / Task_Requirement / Learning_Goal / Rubric (first time)
+  level: category
+  parent: Supported SRL processes
+  definition: For the first time that learners open task overview/requirement or learning goal or rubric page to
+    read about what the task is about
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Page_Navigation
+  level: category
+  parent: Supported SRL processes
+  definition: Learners navigate through several pages (stay less than 6 seconds)
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Open_Planner
+  level: category
+  parent: Supported SRL processes
+  definition: Learners open the planner tool and read or think about their plans
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Read_Annotation / Delete_Annotation
+  level: category
+  parent: Supported SRL processes
+  definition: Learners click on or delete their annotations or open the annotation tool to read their notes or highlights
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Create_Highlight
+  level: category
+  parent: Supported SRL processes
+  definition: Learners create highlights on the reading materials
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Timer
+  level: category
+  parent: Supported SRL processes
+  definition: Learners click and check the time left using timer tool
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Task_Overview / Task_Requirement / Learning_Goal (after the first time)
+  level: category
+  parent: Supported SRL processes
+  definition: Again that learners open task overview/requirement or learning goal or rubric page to read about what
+    the task is about
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Pastetext_Essay
+  level: category
+  parent: Supported SRL processes
+  definition: Learners copy and paste materials from reading content to the essay window
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Write_Essay_Rehearsing
+  level: category
+  parent: Supported SRL processes
+  definition: Learners open the essay and write to rehearse materials from reading
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Write_Essay_Translating
+  level: category
+  parent: Supported SRL processes
+  definition: Learners open the essay and write to translate materials from reading
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Search_Annotation
+  level: category
+  parent: Supported SRL processes
+  definition: Learners use search annotation tool to search and check their annotations
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Create_Note
+  level: category
+  parent: Supported SRL processes
+  definition: Learners create notes and write
+  definition_verbatim: true
+  location: Appendix F.1, Table 12
+  scale: assigned if the scaffold mentions it
+- term: Hallucination
+  level: criterion
+  definition: apparent hallucination errors that conflicted with the requirements stated in the original prompt
+  definition_verbatim: true
+  location: Section 3.3; Appendix F.2
+  scale: binary
+- term: relevance
+  level: criterion
+  definition: Quality aspect named in the judge prompt for comparing two scaffolds.
+  definition_verbatim: false
+  location: Section 3.3 (quality evaluation)
+  scale: pairwise preference (LLM judge)
+- term: clarity
+  level: criterion
+  definition: Quality aspect named in the judge prompt for comparing two scaffolds.
+  definition_verbatim: false
+  location: Section 3.3 (quality evaluation)
+  scale: pairwise preference (LLM judge)
+- term: consistency
+  level: criterion
+  definition: Quality aspect named in the judge prompt for comparing two scaffolds.
+  definition_verbatim: false
+  location: Section 3.3 (quality evaluation)
+  scale: pairwise preference (LLM judge)
+- term: alignment with the SRL processes
+  level: criterion
+  definition: 'Quality aspect named in the judge prompt: how well the scaffold aligns with the targeted SRL processes.'
+  definition_verbatim: false
+  location: Section 3.3 (quality evaluation)
+  scale: pairwise preference (LLM judge)
+- term: accuracy
+  level: metric
+  definition: Agreement of an LLM judge or parser with the human expert labels, as accuracy.
+  definition_verbatim: false
+  location: Section 4, Table 4
+- term: Cohen's kappa
+  level: metric
+  definition: Chance-corrected agreement with the human expert labels.
+  definition_verbatim: false
+  location: Section 4
+- term: win rate
+  level: metric
+  definition: How often an LLM judge does not prefer a scaffold that humans labelled as hallucinated.
+  definition_verbatim: false
+  location: Fig. 5
+notes: 'Appendix F.2 lists four kinds of instruction violations counted as hallucination: naming process codes such
+  as O.T.2, reading O.T.2 as text translation, giving writing suggestions, and not writing a single paragraph.'

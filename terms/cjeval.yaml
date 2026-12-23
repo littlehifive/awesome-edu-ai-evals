@@ -1,0 +1,49 @@
+entry: cjeval
+sources:
+- https://arxiv.org/abs/2409.16202
+extracted: '2026-12-23'
+terms:
+- term: Precision
+  level: metric
+  definition: Precision of the knowledge concepts predicted for a question (knowledge concept tagging).
+  definition_verbatim: false
+  location: Section 4 (evaluation metrics)
+- term: Recall
+  level: metric
+  definition: Recall of the knowledge concepts predicted for a question (knowledge concept tagging).
+  definition_verbatim: false
+  location: Section 4 (evaluation metrics)
+- term: F1-score
+  level: metric
+  definition: Harmonic mean of precision and recall for knowledge concept tagging.
+  definition_verbatim: false
+  location: Section 4 (evaluation metrics)
+- term: Tolerant Accuracy (TAcc)
+  level: metric
+  definition: we use "Tolerant Accuracy" (TAcc) as the evaluation metric instead of Mean Square Error (MSE), because small errors within one level are not perceptually significant to the users.
+  definition_verbatim: true
+  location: Section 4 (evaluation metrics)
+  scale: binary per item (predicted difficulty within one level)
+- term: Acc
+  level: metric
+  definition: 'Share of questions answered correctly: full regular-expression match for multiple-choice and true/false questions, GPT-4 judgement for fill-in-the-blank and application questions.'
+  definition_verbatim: false
+  location: Section 4 (evaluation metrics)
+- term: GPT-K
+  level: metric
+  definition: Proportion of generated questions that GPT-4o judges to include all required knowledge concepts.
+  definition_verbatim: false
+  location: Section 4 (evaluation metrics)
+  scale: binary
+- term: GPT-D
+  level: metric
+  definition: Proportion of generated questions that GPT-4o judges to meet the required difficulty level.
+  definition_verbatim: false
+  location: Section 4 (evaluation metrics)
+  scale: binary
+- term: EduScore
+  level: metric
+  definition: EduScore, a comprehensive metric designed to reflect the performance within the educational system
+  definition_verbatim: true
+  location: Table 2 and Section 4.2
+  scale: 0.4 x QA Acc + 0.2 x (KCT F1 + QDP TAcc + mean of GPT-K and GPT-D)

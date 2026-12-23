@@ -1,0 +1,106 @@
+entry: book2dial-dialogue-quality-criteria
+sources:
+- https://aclanthology.org/2024.findings-acl.578/
+- https://arxiv.org/abs/2403.03307
+extracted: '2026-12-23'
+terms:
+- term: Answer Relevance
+  level: criterion
+  definition: Answer Relevance measures how directly related the answer is to the question in each QA pair in the
+    dialogue.
+  definition_verbatim: true
+  location: Section 3.2.1
+  scale: yes/no per QA pair (human); automatic metrics
+- term: BF1(q_t, a_t)
+  level: metric
+  parent: Answer Relevance
+  definition: BERTScore F1 between each question and its answer.
+  definition_verbatim: false
+  location: Section 3.2 and Table 5
+- term: QuestEval
+  level: metric
+  parent: Answer Relevance
+  definition: Question-generation and answering consistency between question and answer.
+  definition_verbatim: false
+  location: Section 3.2 and Table 5
+- term: Uptake
+  level: metric
+  parent: Answer Relevance
+  definition: Dependence of the teacher's response on the student's utterance.
+  definition_verbatim: false
+  location: Section 3.2 and Table 5
+- term: Coherence
+  level: criterion
+  definition: Coherence measures whether QA pairs in the dialogue form a logical and smooth whole, rather than independent
+    QA pairs.
+  definition_verbatim: true
+  location: Section 3.2.2
+  scale: yes/no per QA pair (human); automatic metrics
+- term: BF1(q_t, a_<t)
+  level: metric
+  parent: Coherence
+  definition: BERTScore F1 of the question against all previous answers.
+  definition_verbatim: false
+  location: Section 3.2 and Table 5
+- term: BF1(q_t, a_(t-1))
+  level: metric
+  parent: Coherence
+  definition: BERTScore F1 of the question against the previous answer.
+  definition_verbatim: false
+  location: Section 3.2 and Table 5
+- term: Informativeness
+  level: criterion
+  definition: Informativeness evaluates the amount of new information introduced by each student-teacher interaction
+    in the dialogue.
+  definition_verbatim: true
+  location: Section 3.2.3
+  scale: yes/no per QA pair (human); automatic metrics
+- term: 1 - Overlap(a_t, a_<t)
+  level: metric
+  parent: Informativeness
+  definition: One minus the token intersection over union of the current and previous answers.
+  definition_verbatim: false
+  location: Section 3.2 and Table 5
+- term: Groundedness
+  level: criterion
+  definition: This criterion assesses the amount of information from the textbook incorporated into the dialogue.
+  definition_verbatim: true
+  location: Section 3.2.4
+  scale: yes/no per QA pair (human); automatic metrics
+- term: Density
+  level: metric
+  parent: Groundedness
+  definition: Average length of text spans copied from the textbook into the dialogue.
+  definition_verbatim: false
+  location: Section 3.2 and Table 5
+- term: Coverage
+  level: metric
+  parent: Groundedness
+  definition: Proportion of dialogue words originating from the textbook.
+  definition_verbatim: false
+  location: Section 3.2 and Table 5
+- term: Answerability
+  level: criterion
+  definition: Answerability measures whether the student’s question is answerable given the textbook content.
+  definition_verbatim: true
+  location: Section 3.2.5
+  scale: yes/no per QA pair (human); automatic metrics
+- term: Factual Consistency
+  level: criterion
+  definition: Factual Consistency measures whether the answer correctly responds to the student’s question.
+  definition_verbatim: true
+  location: Section 3.2.6
+  scale: yes/no per QA pair (human); automatic metrics
+- term: QFactScore
+  level: metric
+  parent: Factual Consistency
+  definition: Weighted similarity between the answer predicted by a QA model, the original answer and the question.
+  definition_verbatim: false
+  location: Section 3.2 and Table 5
+- term: Specificity
+  level: criterion
+  definition: Specificity assesses whether the question is specific, rather than general.
+  definition_verbatim: true
+  location: Section 3.2.7
+  scale: yes/no per QA pair (human); automatic metrics
+notes: Seven criteria; Specificity has only human judgments.

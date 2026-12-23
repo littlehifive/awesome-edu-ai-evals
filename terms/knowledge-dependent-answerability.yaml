@@ -1,0 +1,51 @@
+entry: knowledge-dependent-answerability
+sources:
+- https://arxiv.org/abs/2211.11902
+extracted: '2026-12-23'
+terms:
+- term: Knowledge Dependent Answerability (KDA)
+  level: metric
+  definition: we propose to measure Knowledge Dependent Answerability (KDA). In particular, for each MCQ,
+    we measure the proportion of students who answer the question correctly when they know the target
+    fact being tested.
+  definition_verbatim: true
+  location: Section 3
+- term: KDAdisc
+  level: metric
+  definition: Version of KDA that uses pretrained language models as solvers, with binary correctness
+    from the highest-logit option.
+  definition_verbatim: false
+  location: Section 3.2, Eq. 2
+- term: KDAcont
+  level: metric
+  definition: weighted average of correctness probability across models, weighted by each model’s probability
+    of incorrect response without being shown the target fact
+  definition_verbatim: true
+  location: Section 3.2
+- term: Likert score
+  level: criterion
+  definition: whether they would use the given MCQ to be used in a classroom to test the fact
+  definition_verbatim: true
+  location: Section 4.3
+  scale: 4-point (1 Strong Reject to 4 Strong Accept)
+- term: low readability
+  level: category
+  definition: Reason a teacher could choose for rating a question unsatisfactory.
+  definition_verbatim: false
+  location: Section 4.3
+- term: multiple answers
+  level: category
+  definition: Reason a teacher could choose for rating a question unsatisfactory.
+  definition_verbatim: false
+  location: Section 4.3
+- term: wrong answer
+  level: category
+  definition: Reason a teacher could choose for rating a question unsatisfactory.
+  definition_verbatim: false
+  location: Section 4.3
+- term: irrelevancy
+  level: category
+  definition: Reason a teacher could choose for rating a question unsatisfactory.
+  definition_verbatim: false
+  location: Section 4.3
+notes: BLEU, ROUGE and METEOR appear only as baselines compared with KDA.

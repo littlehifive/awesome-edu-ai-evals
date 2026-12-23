@@ -1,0 +1,53 @@
+entry: pedbench
+sources:
+- https://arxiv.org/abs/2610.20830
+extracted: '2026-12-23'
+terms:
+- term: phoneme error rate (PER)
+  level: metric
+  definition: Corpus-level unit-cost Levenshtein distance between uttered and predicted phoneme sequences
+    divided by the number of reference phonemes.
+  definition_verbatim: false
+  location: Section 3.3; Appendix C and D
+- term: phonetic feature error rate (PFER)
+  level: metric
+  definition: an edit distance whose substitution cost is the articulatory-feature distance between phonemes
+  definition_verbatim: true
+  location: Section 3.3; Appendix C and D
+- term: false rejection rate (FRR)
+  level: metric
+  definition: FRR measures how often correctly pronounced phones are incorrectly flagged
+  definition_verbatim: true
+  location: Section 3.3; Appendix C and D
+- term: false acceptance rate (FAR)
+  level: metric
+  definition: FAR measures how often actual phonetic errors are incorrectly accepted as canonical.
+  definition_verbatim: true
+  location: Section 3.3; Appendix C and D
+- term: diagnostic error rate (DER)
+  level: metric
+  definition: 'DER captures all incorrect detection and diagnosis outcomes: false rejections, false acceptances,
+    and correctly detected errors assigned the wrong realized phone.'
+  definition_verbatim: true
+  location: Section 3.3; Appendix C and D
+- term: diagnosis-weighted (DW) precision
+  level: metric
+  definition: Standard MDD precision and recall put TR in the numerator; the diagnosis-weighted versions
+    use CD, so a model gets credit only when it also names the phone the speaker produced.
+  definition_verbatim: true
+  location: Section 3.3; Appendix C and D
+- term: diagnosis-weighted (DW) recall
+  level: metric
+  definition: MDD recall that counts only correct diagnoses, not mere detections, in the numerator.
+  definition_verbatim: false
+  location: Section 3.3; Appendix C and D
+- term: diagnosis-weighted (DW) F1
+  level: metric
+  definition: F1 from diagnosis-weighted precision and recall.
+  definition_verbatim: false
+  location: Section 3.3; Appendix C and D
+- term: F1
+  level: metric
+  definition: Standard mispronunciation detection F1, crediting detection even when the diagnosis is wrong.
+  definition_verbatim: false
+  location: Sections 3.3 and 5

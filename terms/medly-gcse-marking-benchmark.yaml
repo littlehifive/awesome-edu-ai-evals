@@ -1,0 +1,18 @@
+entry: medly-gcse-marking-benchmark
+sources:
+- https://arxiv.org/abs/2606.24973
+extracted: '2026-12-23'
+terms:
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: agreement is measured with Quadratic Weighted Kappa (QWK), computed per question and then
+    averaged across questions weighted by each question's maximum mark
+  definition_verbatim: true
+  location: Section 3
+- term: signed marking bias
+  level: metric
+  definition: mean(predicted − consensus) as a fraction of the maximum mark, where consensus is the two-examiner
+    mean (positive = lenient, negative = harsh)
+  definition_verbatim: false
+  location: Section 3
+notes: Headline comparison is model-examiner QWK (R_A) minus examiner-examiner QWK (R_H).

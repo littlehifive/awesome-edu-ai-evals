@@ -1,0 +1,49 @@
+entry: mmtutorbench
+sources:
+- https://arxiv.org/abs/2510.23477
+extracted: '2026-12-23'
+terms:
+- term: Brevity
+  level: dimension
+  definition: Assesses whether the response is concise yet sufficient, avoiding redundancy while maintaining
+    coverage comparable to the reference.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary 0/1
+- term: Coherence
+  level: dimension
+  definition: Assesses whether the response is logically consistent, factually accurate, and free of contradictions,
+    relative to the reference.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary 0/1
+- term: Insight Discovery
+  level: dimension
+  definition: Examines whether the response identifies the key structure or observation required at this
+    stage, consistent with R_insight.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary 0/1
+- term: Operation Formulation
+  level: dimension
+  definition: Evaluates whether the response proposes the appropriate next conceptual operation, as indicated
+    by R_form.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary 0/1
+- term: Operation Execution
+  level: dimension
+  definition: Evaluates whether the response correctly and transparently performs the intended operation,
+    as defined in R_exec.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary 0/1
+- term: Solution Scope Control
+  level: dimension
+  definition: Checks whether the response remains focused on the current step, without advancing beyond
+    R_insight, R_form, R_exec.
+  definition_verbatim: true
+  location: Table 2
+  scale: binary 0/1
+notes: Dimensions are grouped as General and Specific; four have problem-specific 1/0 conditions per item.
+  The score is the sum (max 6).

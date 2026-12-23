@@ -1,0 +1,44 @@
+entry: readability-controlled-text-modification
+sources:
+- https://arxiv.org/abs/2309.12551
+extracted: '2026-12-23'
+terms:
+- term: Spearman’s rank correlation coefficient
+  level: metric
+  definition: Rank correlation between the measured readability of the 8 paraphrases and their target
+    readability levels.
+  definition_verbatim: false
+  location: Section 4.2
+- term: rmse
+  level: metric
+  definition: root mean square error (rmse) between the actual and target readability scores of the paraphrases
+  definition_verbatim: true
+  location: Section 4.2
+- term: classification accuracy
+  level: metric
+  definition: Share of paraphrases whose measured readability falls within the target level's range.
+  definition_verbatim: false
+  location: Section 4.2
+- term: Pearson’s correlation coefficient (pcc)
+  level: metric
+  definition: Correlation between source and generated text readability for each target class; 0 is ideal.
+  definition_verbatim: false
+  location: Section 4.2
+- term: linear regression
+  level: metric
+  definition: Regression y = ax + b of generated on source readability per target class; the gradient
+    a should approach 0.
+  definition_verbatim: false
+  location: Section 4.2
+- term: self-WER
+  level: metric
+  definition: Word error rate between source and generated text, measuring lexical divergence.
+  definition_verbatim: false
+  location: Section 4.2
+- term: BERTScore
+  level: metric
+  definition: BERTScore compares the semantic similarity of the source and paraphrase by calculating the
+    pairwise cosine similarities between pre-computed BERT (Kenton and Toutanova, 2019) token embeddings
+    of each of the texts.
+  definition_verbatim: true
+  location: Section 4.2

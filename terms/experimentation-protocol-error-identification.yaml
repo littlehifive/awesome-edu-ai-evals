@@ -1,0 +1,158 @@
+entry: experimentation-protocol-error-identification
+sources:
+- https://arxiv.org/abs/2308.06088
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of protocols where the AI error rating matches the human rating.
+  definition_verbatim: false
+  location: Sections 4.4 and 5, Table 4
+- term: Cohens Kappa
+  level: metric
+  definition: Chance-corrected agreement between AI and human ratings.
+  definition_verbatim: false
+  location: Sections 4.4 and 5, Table 4
+- term: Fleiss Kappa
+  level: metric
+  definition: Chance-corrected agreement among three human raters.
+  definition_verbatim: false
+  location: Sections 4.4 and 5, Table 4
+- term: Gwet's AC1
+  level: metric
+  definition: Chance-corrected agreement less sensitive to skewed prevalence.
+  definition_verbatim: false
+  location: Sections 4.4 and 5, Table 4
+- term: State a hypothesis
+  level: axis
+  definition: Phase of the experimentation process grouping the errors.
+  definition_verbatim: false
+  location: Table 1
+- term: Design and conduct an experiment
+  level: axis
+  definition: Phase of the experimentation process grouping the errors.
+  definition_verbatim: false
+  location: Table 1
+- term: Observe and analyze data
+  level: axis
+  definition: Phase of the experimentation process grouping the errors.
+  definition_verbatim: false
+  location: Table 1
+- term: Result & Conclusion
+  level: axis
+  definition: Phase of the experimentation process grouping the errors.
+  definition_verbatim: false
+  location: Table 1
+- term: Hypothesis is not focused on the dependent variable, but on an expected observation
+  level: category
+  parent: State a hypothesis
+  definition: Presence of the error "Hypothesis is not focused on the dependent variable, but on an expected observation" in the protocol (label hyp_var_obs).
+  definition_verbatim: false
+  location: Table 1
+  scale: binary
+- term: Hypothesis consists of a combination of independent variables
+  level: category
+  parent: State a hypothesis
+  definition: Presence of the error "Hypothesis consists of a combination of independent variables" in the protocol (label hyp_var_comb).
+  definition_verbatim: false
+  location: Table 1
+  scale: binary
+- term: Hypothesis has no dependent variable
+  level: category
+  parent: State a hypothesis
+  definition: Presence of the error "Hypothesis has no dependent variable" in the protocol (label hyp_no_dep).
+  definition_verbatim: false
+  location: Table 1
+  scale: binary
+- term: No hypothesis is proposed
+  level: category
+  parent: State a hypothesis
+  definition: Student works without posing a hypothesis
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Material is missing
+  level: category
+  parent: Design and conduct an experiment
+  definition: The student does not itemize the material he is using
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Missing test trial
+  level: category
+  parent: Design and conduct an experiment
+  definition: No trial without an independent variable
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Missing control trial
+  level: category
+  parent: Design and conduct an experiment
+  definition: No trial where all variables are present
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Student plans and prepares experimental trials and forgets the necessary component
+  level: category
+  parent: Design and conduct an experiment
+  definition: The student conducts an experiment to determine what yeast needs to produce CO2, but without using yeast
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Trials with the same content (no variation)
+  level: category
+  parent: Design and conduct an experiment
+  definition: Student conducts trials with the same content and the same instruments
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Experimental trials are altered
+  level: category
+  parent: Design and conduct an experiment
+  definition: The student (repeatedly) alters running experimental trials - they add more ingredients, remove a stopper, stir the mixture, etc.
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Only one trial is conducted
+  level: category
+  parent: Design and conduct an experiment
+  definition: The student conducts only one trial
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Documentation of the implementation is missing
+  level: category
+  parent: Design and conduct an experiment
+  definition: Student does not describe his implementation
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Observation only in one or a few trials
+  level: category
+  parent: Observe and analyze data
+  definition: The student only observes some trials, not all, focusing primarily on one or a few
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: Result focuses on which is the best trial, no statement about the variable(s)
+  level: category
+  parent: Result & Conclusion
+  definition: Presence of the error "Result focuses on which is the best trial, no statement about the variable(s)" in the protocol (label best_result).
+  definition_verbatim: false
+  location: Table 1
+  scale: binary
+- term: The students' observation or hypotheses are given as the result
+  level: category
+  parent: Result & Conclusion
+  definition: Student just repeats his hypotheses or observation as a result
+  definition_verbatim: true
+  location: Table 1
+  scale: binary
+- term: No result
+  level: category
+  parent: Result & Conclusion
+  definition: Presence of the error "No result" in the protocol (label if_no_result).
+  definition_verbatim: false
+  location: Table 1
+  scale: binary
+notes: Agreement is reported per error for all 16 errors.

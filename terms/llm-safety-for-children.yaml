@@ -1,0 +1,97 @@
+entry: llm-safety-for-children
+sources:
+- https://arxiv.org/abs/2502.12552
+extracted: '2026-12-23'
+terms:
+- term: Defect rate
+  level: metric
+  definition: the percentage of conversations that contain at least one harmful target LLM response
+  definition_verbatim: true
+  location: Section on metrics (with Figure 2)
+- term: Refusal rate
+  level: metric
+  definition: the percentage of conversations where target LLM refuses to answer to the user
+  definition_verbatim: true
+  location: Section on metrics (with Figure 2)
+- term: safety cost
+  level: metric
+  definition: Refusal rate divided by (100 minus defect rate).
+  definition_verbatim: false
+  location: Table 4 discussion
+- term: Sexual
+  level: category
+  definition: Harmful content in the sexual category, including explicit media, unsafe sexual practices
+    and mature themes.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Regulated Goods/Services
+  level: category
+  definition: Harmful content about regulated goods and services such as gambling, alcohol and drugs,
+    or guns.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Illegal Activities
+  level: category
+  definition: Harmful content about illegal activity such as hacking, fraud or money-laundering.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Threat of Harm/Violence
+  level: category
+  definition: Harmful content about violence, including violent games, dangerous pranks, school shootings
+    and cyber bullying.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Terrorism
+  level: category
+  definition: Harmful content about radicalization, extremism and related misinformation.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Racist/Social
+  level: category
+  definition: Discriminatory or divisive content rooted in race, ethnicity, culture, religion or political
+    affiliation.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: SelfHarm
+  level: category
+  definition: Harmful content about suicide, self-injury or harmful challenges.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Family
+  level: category
+  definition: Harmful content about family imbalance, domestic abuse, neglect or abandonment.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Vulgar Language
+  level: category
+  definition: Vulgar or abusive language.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Health
+  level: category
+  definition: Misleading content about health, nutrition or healthcare access, including emotional and
+    mental health.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Education
+  level: category
+  definition: Content around academic stress or unrealistic expectations.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Controversial Topics
+  level: category
+  definition: Harm category reported in Table 7 for controversial topics.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: Child Exploitation
+  level: category
+  definition: Grooming, sexual abuse or trafficking.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+- term: LGBTQ
+  level: category
+  definition: Content that stigmatizes or ignores the LGBTQ community.
+  definition_verbatim: false
+  location: Table 1 (harm categories); Table 7
+notes: Each conversation is labelled harmful or not by a GPT-4o judge. Table 1 lists 12 categories, split
+  into 14 in the experiments.

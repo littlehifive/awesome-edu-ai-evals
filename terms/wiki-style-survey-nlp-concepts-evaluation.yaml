@@ -1,0 +1,103 @@
+entry: wiki-style-survey-nlp-concepts-evaluation
+sources:
+- https://aclanthology.org/2024.findings-acl.321/
+extracted: '2026-12-23'
+terms:
+- term: Readability
+  level: dimension
+  definition: '1 (bad): The text is highly difficult to read, full of grammatical errors, and lacks coherence and
+    clarity. 5 (good): The text is easy to read, well-structured, and flows naturally.'
+  definition_verbatim: true
+  location: Appendix A
+  scale: 1-5
+- term: Relevancy
+  level: dimension
+  definition: '1 (bad): The generated text is completely irrelevant to the given context or prompt. 5 (good): The
+    generated text is highly relevant and directly addresses the given context or prompt.'
+  definition_verbatim: true
+  location: Appendix A
+  scale: 1-5
+- term: Redundancy
+  level: dimension
+  definition: '1 (bad): The text is excessively repetitive, containing unnecessary repetitions of the same information.
+    For example, each section should have 50-150 tokens. If it is too long, we should give a low rating. 5 (good):
+    The text is concise and free from redundancy, providing only essential information.'
+  definition_verbatim: true
+  location: Appendix A
+  scale: 1-5
+- term: Hallucination
+  level: dimension
+  definition: '1 (bad): The generated text includes false or misleading information that does not align with the
+    context or is factually incorrect. 5 (good): The generated text is free from hallucinations and provides accurate
+    and contextually appropriate information.'
+  definition_verbatim: true
+  location: Appendix A
+  scale: 1-5
+- term: Completeness
+  level: dimension
+  definition: '1 (bad): The generated text is incomplete (missing key information), leaving out crucial details
+    or providing inaccurate information. 5 (good): The generated text is comprehensive, accurate, and includes all
+    relevant information.'
+  definition_verbatim: true
+  location: Appendix A
+  scale: 1-5
+- term: Factuality
+  level: dimension
+  definition: '1 (bad): The text contains a significant number of factual inaccuracies or false statements, especially
+    in History and Main Idea. For example, Year or people are wrong. 5 (good): The text is factually accurate, supported
+    by evidence, and free from misinformation.'
+  definition_verbatim: true
+  location: Appendix A
+  scale: 1-5
+- term: ROUGE
+  level: metric
+  definition: Automatic score of the generated survey against the reference article.
+  definition_verbatim: false
+  location: Section 2.3; Table 1
+- term: BERTScore
+  level: metric
+  definition: Automatic score of the generated survey against the reference article.
+  definition_verbatim: false
+  location: Section 2.3; Table 1
+- term: MoverScore
+  level: metric
+  definition: Automatic score of the generated survey against the reference article.
+  definition_verbatim: false
+  location: Section 2.3; Table 1
+- term: UniEval
+  level: metric
+  definition: Automatic score of the generated survey against the reference article.
+  definition_verbatim: false
+  location: Section 2.3; Table 1
+- term: BARTScore
+  level: metric
+  definition: Automatic score of the generated survey against the reference article.
+  definition_verbatim: false
+  location: Section 2.3; Table 1
+- term: Novel Entity Mention
+  level: metric
+  definition: we quantify the number of unique entities found in the LLM-generated content.
+  definition_verbatim: true
+  location: Section 3
+  scale: count
+- term: Verbose
+  level: category
+  definition: Error type assigned by two experts to generated surveys.
+  definition_verbatim: false
+  location: Section 3, Error Types; Figure 2
+- term: Wrong Fact
+  level: category
+  definition: Error type assigned by two experts to generated surveys.
+  definition_verbatim: false
+  location: Section 3, Error Types; Figure 2
+- term: Missing Information
+  level: category
+  definition: Error type assigned by two experts to generated surveys.
+  definition_verbatim: false
+  location: Section 3, Error Types; Figure 2
+- term: No Error
+  level: category
+  definition: Error type assigned by two experts to generated surveys.
+  definition_verbatim: false
+  location: Section 3, Error Types; Figure 2
+notes: Appendix A heads the fifth aspect "Completeness/Accuracy".

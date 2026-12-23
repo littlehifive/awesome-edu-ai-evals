@@ -1,0 +1,22 @@
+entry: education-dialogue
+sources:
+- https://arxiv.org/abs/2405.14655
+extracted: '2026-12-23'
+terms:
+- term: good interaction between a teacher and student
+  level: other
+  definition: A good interaction between a teacher and student is characterized by several key elements
+    other than whether the student was able to understand the topic. The teacher should present information
+    clearly and enthusiastically, encouraging questions and active participation. Students should feel
+    comfortable asking for clarification, offering their own insights, and respectfully challenging ideas.
+  definition_verbatim: true
+  location: Appendix, preference judge prompt
+  scale: pairwise (1 or 2)
+- term: average preference
+  level: metric
+  definition: Share of side-by-side comparisons in which the prompted preference model prefers the conversations
+    of one method over another.
+  definition_verbatim: false
+  location: Section 6, Tables 1-2
+  scale: 0-1
+notes: The single criterion is applied as a whole by a prompted LLM judge (Flan-T5 XL or Gemini Ultra).

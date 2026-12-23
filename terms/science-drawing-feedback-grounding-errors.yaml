@@ -1,0 +1,39 @@
+entry: science-drawing-feedback-grounding-errors
+sources:
+- https://arxiv.org/abs/2604.26957
+extracted: '2026-12-23'
+terms:
+- term: Object mismatch
+  level: category
+  definition: Feedback references an object that is not present in the drawing (false positive) when the
+    object identity is unambiguous.
+  definition_verbatim: true
+  location: Coding scheme section
+  scale: binary
+- term: Attribute mismatch
+  level: category
+  definition: Feedback assigns an attribute (e.g., color, size, state) that contradicts the drawing.
+  definition_verbatim: true
+  location: Coding scheme section
+  scale: binary
+- term: Relation mismatch
+  level: category
+  definition: Feedback asserts a spatial or relational structure (e.g., directionality, containment, proximity,
+    causal arrow meaning) that contradicts the drawing.
+  definition_verbatim: true
+  location: Coding scheme section
+  scale: binary
+- term: False absence
+  level: category
+  definition: Feedback explicitly states that an element is missing or instructs the student to add an
+    element when that element is already present in the drawing.
+  definition_verbatim: true
+  location: Coding scheme section
+  scale: binary
+- term: Any flaw
+  level: metric
+  definition: A feedback was classified as flawed if at least one error type (E1–E4) was present.
+  definition_verbatim: true
+  location: Coding scheme section
+  scale: binary
+notes: E1-E3 are contradiction errors, E4 is false absence.

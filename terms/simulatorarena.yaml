@@ -1,0 +1,74 @@
+entry: simulatorarena
+sources:
+- https://arxiv.org/abs/2510.05444
+extracted: '2026-12-23'
+terms:
+- term: interaction quality
+  level: dimension
+  definition: interaction quality, which reflects how the conversation feels
+  definition_verbatim: true
+  location: Section 4.2; App. B.3
+  scale: 1-10 (1=very poor, 10=excellent)
+- term: outcome quality
+  level: dimension
+  definition: outcome quality, which measures how well the assistant completes the user’s task
+  definition_verbatim: true
+  location: Section 4.2
+- term: document quality
+  level: criterion
+  parent: outcome quality
+  definition: User or rater score of the final document in the document creation task.
+  definition_verbatim: false
+  location: Section 3 (Step 3); Section 4.2
+  scale: 1-10
+- term: final answer correctness
+  level: criterion
+  parent: outcome quality
+  definition: Whether the user (or simulator) reaches the correct final answer to the math problem after
+    tutoring (Correct Rate).
+  definition_verbatim: false
+  location: Section 4.2; Table 4
+  scale: binary
+- term: writing style
+  level: dimension
+  definition: Similarity of simulated messages to real user messages in writing style, judged by GPT-4o.
+  definition_verbatim: false
+  location: Section 4.1
+  scale: 1-5 Likert (5 = nearly indistinguishable from real user messages)
+- term: interaction style
+  level: dimension
+  definition: Similarity of simulated messages to real user messages in interaction style, judged by GPT-4o.
+  definition_verbatim: false
+  location: Section 4.1
+  scale: 1-5 Likert (5 = nearly indistinguishable from real user messages)
+- term: Turing Test
+  level: metric
+  definition: We present two conversations to the evaluator, one between a real user and the AI, and one
+    between a simulated user and the AI, and ask them to identify which involved the real user. An ideal
+    result is a 50% accuracy (i.e., random guess)
+  definition_verbatim: true
+  location: Section 4.1
+  scale: identification accuracy
+- term: Spearman's ρ
+  level: metric
+  definition: Primary correlation between rater-on-simulator and human ratings of assistant performance.
+  definition_verbatim: false
+  location: Section 4.2
+- term: Pearson's r
+  level: metric
+  definition: Secondary correlation between simulator-based and human ratings.
+  definition_verbatim: false
+  location: Section 4.2; App. D
+- term: Kendall's τ
+  level: metric
+  definition: Secondary correlation between simulator-based and human ratings.
+  definition_verbatim: false
+  location: Section 4.2; App. D
+- term: Macro F1
+  level: metric
+  definition: we compare final answer correctness—i.e., if the human user answers correctly, does the
+    simulator as well—and report Macro F1, the average of F1 scores on correct and incorrect classes
+  definition_verbatim: true
+  location: Section 4.2
+notes: Interaction rating bands (very poor to very good) are defined in App. B.3. Users could also give
+  thumbs up/down per response.

@@ -1,0 +1,52 @@
+entry: sketch2feedback-fbd10-circuit10
+sources:
+- https://arxiv.org/abs/2602.18520
+extracted: '2026-12-23'
+terms:
+- term: F1
+  level: metric
+  definition: Macro and micro F1 (with precision and recall, per error type) for detecting injected diagram
+    errors.
+  definition_verbatim: false
+  location: Section 5.1
+- term: precision
+  level: metric
+  definition: Precision of error detection, per error type.
+  definition_verbatim: false
+  location: Section 5.1
+- term: recall
+  level: metric
+  definition: Recall of error detection, per error type.
+  definition_verbatim: false
+  location: Section 5.1
+- term: Correctness
+  level: criterion
+  definition: does feedback identify the actual error?
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 1-5
+- term: Actionability
+  level: criterion
+  definition: does feedback suggest a fix a novice can follow?
+  definition_verbatim: true
+  location: Section 3.4
+  scale: 1-5
+- term: Hallucination
+  level: metric
+  definition: fraction of predicted errors absent from ground truth (lower is better)
+  definition_verbatim: true
+  location: Section 5.1
+  scale: rate
+- term: expected calibration error (ECE)
+  level: metric
+  definition: Calibration of predictions, measured as expected calibration error.
+  definition_verbatim: false
+  location: Section 5.1
+- term: latency
+  level: metric
+  definition: Efficiency in milliseconds per image.
+  definition_verbatim: false
+  location: Section 5.1
+  scale: ms/image
+notes: The text read scores correctness and actionability with keyword-based heuristics; per the entry,
+  the arXiv abstract describes an LLM judge instead.

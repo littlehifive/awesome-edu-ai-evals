@@ -1,0 +1,57 @@
+entry: personalized-math-problem-validators
+sources:
+- https://arxiv.org/abs/2604.05160
+extracted: '2026-12-23'
+terms:
+- term: Solvability
+  level: criterion
+  definition: The solvability validator agent solves the problem to verify mathematical consistency with
+    the original and checks answer-set validity (i.e., the correct option is present in multiple-choice
+    items).
+  definition_verbatim: true
+  location: Section 3.2
+  scale: pass/fail
+- term: Realism
+  level: criterion
+  definition: The realism validator agent checks whether quantities, units, and contextual details mentioned
+    in the candidate problem p̂ are plausible within the target topic t (e.g., ensuring sports scores
+    and time intervals fall within realistic ranges).
+  definition_verbatim: true
+  location: Section 3.2
+  scale: pass/fail
+- term: Readability
+  level: criterion
+  definition: The readability validator agent checks whether vocabulary, sentence complexity, and overall
+    linguistic difficulty align with the original problem p and grade reading level g
+  definition_verbatim: true
+  location: Section 3.2
+  scale: pass/fail
+- term: Authenticity
+  level: criterion
+  definition: The authenticity validator agent checks whether the personalized context is age-appropriate
+    and relatable to middle school learners.
+  definition_verbatim: true
+  location: Section 3.2
+  scale: pass/fail
+- term: Agent failures
+  level: metric
+  definition: Number of outputs failing a validator at each refinement iteration.
+  definition_verbatim: false
+  location: Section 4, Figure 2
+- term: Fleiss’ κ
+  level: metric
+  definition: inter-annotator agreement across the three annotators
+  definition_verbatim: true
+  location: Table 3
+- term: Accuracy
+  level: metric
+  definition: percentage of time the labels match
+  definition_verbatim: true
+  location: Section 4, Table 3
+- term: Cohen’s κ
+  level: metric
+  definition: Agreement between the human majority pass/fail label and the validator agent output.
+  definition_verbatim: false
+  location: Table 3
+notes: Human annotators labelled realism, readability and authenticity with the validator rubric; solvability
+  was excluded from human labelling.

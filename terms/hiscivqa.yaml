@@ -1,0 +1,55 @@
+entry: hiscivqa
+sources:
+- https://arxiv.org/abs/2509.16628
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: Text-overlap metric used for initial evaluation.
+  definition_verbatim: false
+  location: Section 4.4.2
+- term: ROUGE
+  level: metric
+  definition: Text-overlap metric used for initial evaluation (ROUGE-1, ROUGE-2 and ROUGE-L reported).
+  definition_verbatim: false
+  location: Section 4.4.2
+- term: METEOR
+  level: metric
+  definition: Text-overlap metric used for initial evaluation.
+  definition_verbatim: false
+  location: Section 4.4.2
+- term: BERTScore
+  level: metric
+  definition: Embedding-based similarity metric named for initial evaluation.
+  definition_verbatim: false
+  location: Section 4.4.2
+- term: Final Answer Accuracy
+  level: metric
+  definition: a binary metric evaluating the model’s numerical response within a 2-3% margin of error
+  definition_verbatim: true
+  location: Section 4.4.2
+  scale: binary
+- term: Intermediate Steps Score
+  level: metric
+  definition: checks the accuracy of intermediate steps against ground-truth answers using GPT-4, with exact matches
+    increasing the correct count
+  definition_verbatim: true
+  location: Section 4.4.2
+- term: Conceptual Similarity Score
+  level: metric
+  definition: based on cosine similarities of SBERT embeddings between the model’s and ground truth’s concept statements,
+    evaluates conceptual alignment in scientific Q&A
+  definition_verbatim: true
+  location: Section 4.4.2
+- term: accuracy
+  level: metric
+  definition: Whether the model selects the correct option on multiple-choice questions.
+  definition_verbatim: false
+  location: Section 4.4.2
+- term: binary n-gram overlap
+  level: metric
+  definition: Score for factual questions, supplemented by human annotator verification.
+  definition_verbatim: false
+  location: Section 4.4.2
+  scale: binary
+notes: The three custom scores are combined with type-specific weights (Equations 9-10).

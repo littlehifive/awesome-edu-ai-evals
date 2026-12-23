@@ -1,0 +1,55 @@
+entry: longtutor
+sources:
+- https://aclanthology.org/2026.acl-long.1371/
+extracted: '2026-12-23'
+terms:
+- term: Semantic Accuracy (SA)
+  level: metric
+  definition: Exact match or an LLM judgement that the answer preserves the core meaning of the gold evidence.
+  definition_verbatim: false
+  location: Section 3.2; Appendix G
+- term: Macro-F1 Score
+  level: metric
+  definition: Mean of per-class F1 for the cognitive-state diagnosis classes.
+  definition_verbatim: false
+  location: Section 3.2; Appendix G
+- term: Accuracy
+  level: metric
+  definition: Accuracy of cognitive-state diagnosis, reported alongside Macro-F1.
+  definition_verbatim: false
+  location: Section 3.2
+- term: ROUGE-L
+  level: metric
+  definition: Supplementary lexical overlap of the teaching response with the reference.
+  definition_verbatim: false
+  location: Section 3.2
+- term: History Utilization
+  level: dimension
+  definition: measures how effectively the model leverages the student’s learning history
+  definition_verbatim: true
+  location: Section 3.2 and Appendix H (judge prompt)
+  scale: 1-5
+- term: Strategy Alignment
+  level: dimension
+  definition: assesses whether the feedback adheres to the diagnosed teaching strategy
+  definition_verbatim: true
+  location: Section 3.2 and Appendix H (judge prompt)
+  scale: 1-5
+- term: Coherence
+  level: dimension
+  definition: evaluates the logical structure and linguistic clarity of the response
+  definition_verbatim: true
+  location: Section 3.2 and Appendix H (judge prompt)
+  scale: 1-5
+- term: Appropriateness
+  level: dimension
+  definition: examines whether the difficulty are appropriate
+  definition_verbatim: true
+  location: Section 3.2 and Appendix H (judge prompt)
+  scale: 1-5
+- term: Teaching Score
+  level: metric
+  definition: Mean of the four judge dimension scores.
+  definition_verbatim: false
+  location: Appendix G
+  scale: 1-5

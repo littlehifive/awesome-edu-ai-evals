@@ -1,0 +1,57 @@
+entry: eqgeval
+sources:
+- https://arxiv.org/abs/2506.00963
+extracted: '2026-12-23'
+terms:
+- term: Solvability
+  level: metric
+  definition: Solvability as a fundamental requirement that the generated problems must have valid solutions
+  definition_verbatim: true
+  location: Section 3, Appendix A.4
+  scale: binary, majority vote
+- term: Pass Rate
+  level: metric
+  definition: Pass Rate measuring the proportion of generated problems that meet the educational objectives
+  definition_verbatim: true
+  location: Section 3, Appendix A.4
+  scale: binary per question
+- term: Win Rate
+  level: metric
+  definition: we present educational objectives and two problems to DeepSeek-V3 evaluators, asking them
+    to determine which problem better serves the intended purpose
+  definition_verbatim: true
+  location: Section 3, Appendix A.4
+  scale: pairwise against gold question
+- term: BLEU
+  level: metric
+  definition: Natural language generation metric for text quality.
+  definition_verbatim: false
+  location: Section 5, Table 1
+- term: METEOR
+  level: metric
+  definition: Natural language generation metric for text quality.
+  definition_verbatim: false
+  location: Section 5, Table 1
+- term: ROUGE-L
+  level: metric
+  definition: Natural language generation metric for text quality.
+  definition_verbatim: false
+  location: Section 5, Table 1
+- term: BERTScore
+  level: metric
+  definition: Natural language generation metric for text quality.
+  definition_verbatim: false
+  location: Section 5, Table 1
+- term: Clarity
+  level: criterion
+  definition: whether the questions are easily readable and understandable
+  definition_verbatim: true
+  location: Section 5, human evaluation
+  scale: 0-2
+- term: Human-rated Win Rate
+  level: metric
+  definition: Evaluators compare the quality of generated questions against the gold-standard questions.
+  definition_verbatim: false
+  location: Section 5, human evaluation
+notes: 'The paper calls the human clarity metric both Fluency and Clarity. Pass Rate checks each annotated
+  objective: Concept, Core Quality, Core Ability, Bloom Level and Context.'

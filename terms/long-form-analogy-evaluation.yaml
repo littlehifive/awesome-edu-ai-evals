@@ -1,0 +1,50 @@
+entry: long-form-analogy-evaluation
+sources:
+- https://aclanthology.org/2024.inlg-genchal.1/
+extracted: '2026-12-23'
+terms:
+- term: Target concept comprehensiveness
+  level: criterion
+  definition: Whether the analogy covers the most important details to explain the target concept.
+  definition_verbatim: true
+  location: Section 2 and Appendix A (rating instructions)
+  scale: 1-4 ordinal
+- term: Accessibility
+  level: criterion
+  definition: Whether the analogy is familiar and easily understandable by learner.
+  definition_verbatim: true
+  location: Section 2 and Appendix A (rating instructions)
+  scale: 1-3 ordinal
+- term: Source Accuracy
+  level: criterion
+  definition: Truthfulness of all facts pertaining to source concept.
+  definition_verbatim: true
+  location: Section 2 and Appendix A (rating instructions)
+  scale: 1-4 ordinal, with N/A if missing
+- term: Target Accuracy
+  level: criterion
+  definition: Truthfulness of all facts pertaining to target concept.
+  definition_verbatim: true
+  location: Section 2 and Appendix A (rating instructions)
+  scale: 1-4 ordinal, with N/A if missing
+- term: Mapping soundness
+  level: criterion
+  definition: Whether the similarity between source and target is logically sound
+  definition_verbatim: true
+  location: Section 2 and Appendix A (rating instructions)
+  scale: 1-4 ordinal
+- term: Coherence
+  level: criterion
+  definition: Whether the whole analogy is cohesive
+  definition_verbatim: true
+  location: Section 2 and Appendix A (rating instructions)
+  scale: 1-4 ordinal
+- term: Repetition
+  level: criterion
+  definition: Whether the same sentence is repeated or same source concept is repeated for another target
+    concept within the analogy
+  definition_verbatim: true
+  location: Section 2 and Appendix A (rating instructions)
+  scale: 1-4 ordinal
+notes: Automatic metrics proposed by participants would be compared with these ratings (Kendall's tau-b,
+  pairwise accuracy, Krippendorff's alpha, mean squared error).

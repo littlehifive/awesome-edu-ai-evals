@@ -1,0 +1,44 @@
+entry: romanian-grade8-national-evaluation-rolang
+sources:
+- https://doi.org/10.47810/clib.26.10
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Percentage of correct answers on short answer, fill-in-the-blank, true/false and multiple
+    choice questions.
+  definition_verbatim: false
+  location: Section 3 (end) and Section 4
+- term: completion grade
+  level: metric
+  definition: Percentage of the available points for a question type obtained by the student model.
+  definition_verbatim: false
+  location: Section 4.1
+  scale: percentage of points
+- term: official test grade
+  level: metric
+  definition: the official test grade (on a scale from 1 to 10)
+  definition_verbatim: true
+  location: Section 4.1
+  scale: 1-10
+- term: grammatical accuracy
+  level: criterion
+  definition: Language criterion named in the marking guidelines for composition questions.
+  definition_verbatim: false
+  location: Section 3 (answer key)
+  scale: points per rubric item
+- term: spelling
+  level: criterion
+  definition: Language criterion named in the marking guidelines for composition questions.
+  definition_verbatim: false
+  location: Section 3 (answer key)
+  scale: points per rubric item
+- term: clarity of expression
+  level: criterion
+  definition: Language criterion named in the marking guidelines for composition questions.
+  definition_verbatim: false
+  location: Section 3 (answer key)
+  scale: points per rubric item
+notes: Composition answers are scored by an LLM judge with official item-specific point allocations (e.g.
+  stating the answer, justification, staying within the word limit); those item-specific points are not
+  listed.

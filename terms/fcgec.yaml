@@ -1,0 +1,40 @@
+entry: fcgec
+sources:
+- https://aclanthology.org/2022.findings-emnlp.137.pdf
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of correct predictions in the error detection and error type identification tasks.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Precision
+  level: metric
+  definition: Precision in the detection and type identification tasks; for correction, computed over
+    character-level edits merged into spans (MuCGEC).
+  definition_verbatim: false
+  location: Section 4.1
+- term: Recall
+  level: metric
+  definition: Recall in the detection and type identification tasks; for correction, computed over character-level
+    edits merged into spans (MuCGEC).
+  definition_verbatim: false
+  location: Section 4.1
+- term: Macro F1
+  level: metric
+  definition: Macro-averaged F1 over classes in the error detection and error type identification tasks.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Exact Match
+  level: metric
+  definition: Exact Match metric is obtained by calculating the percentage of corrected sentences for
+    model outputs that exactly matched with the golden references.
+  definition_verbatim: true
+  location: Section 4.1
+- term: F0.5
+  level: metric
+  definition: Edit-level score comparing the edits of model outputs with each golden reference, taking
+    the highest.
+  definition_verbatim: false
+  location: Section 4.1
+notes: 'Three tasks: error detection, error type identification, correction.'

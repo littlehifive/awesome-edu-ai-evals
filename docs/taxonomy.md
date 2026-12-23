@@ -12,7 +12,7 @@ A construct is a quality of a model's output or behavior that evaluations judge 
 
 ## Proposer
 
-Lens: learning sciences and educational measurement. Read `search/work/cluster_digest.txt` in full (a compact view of `taxonomy/clusters.yaml`; regenerate it with `uv run scripts/cluster_terms.py`). Clusters are ordered by how many entries use them, and those spanning two or more entries matter most. Skim the singleton clusters for qualities the larger ones miss. Look up a cluster's full term list in `taxonomy/clusters.yaml` or `taxonomy/terms.jsonl` (grep by cluster id) when the digest isn't enough.
+Lens: learning sciences and educational measurement. Read `search/work/cluster_digest_compact.txt` in full (a compact view of `taxonomy/clusters.yaml`, written by `uv run scripts/cluster_terms.py`; `search/work/cluster_digest.txt` has two definitions for every multi-entry cluster). Clusters are ordered by how many entries use them, and those spanning two or more entries matter most. Skim the singleton clusters for qualities the larger ones miss. Look up a cluster's full term list in `taxonomy/clusters.yaml` or `taxonomy/terms.jsonl` (grep by cluster id) when the digest isn't enough.
 
 Write `taxonomy/proposal.yaml`:
 
@@ -34,7 +34,7 @@ Aim for 40 to 80 constructs in 8 to 12 domains. Every cluster spanning three or 
 
 ## Challenger
 
-Lens: a teacher in a low-resource public school: large mixed-ability classes, few devices (often one shared phone), learners whose home language differs from the language of instruction, and a national curriculum and exams. Read `taxonomy/proposal.yaml` and `search/work/cluster_digest.txt` (grep `taxonomy/terms.jsonl` by cluster id for detail).
+Lens: a teacher in a low-resource public school: large mixed-ability classes, few devices (often one shared phone), learners whose home language differs from the language of instruction, and a national curriculum and exams. Read `taxonomy/proposal.yaml` and `search/work/cluster_digest_compact.txt` (grep `taxonomy/terms.jsonl` by cluster id for detail).
 
 Write `taxonomy/challenge.md`, one section per objection:
 

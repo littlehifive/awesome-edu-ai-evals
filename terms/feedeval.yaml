@@ -1,0 +1,37 @@
+entry: feedeval
+sources:
+- https://arxiv.org/abs/2601.04574
+extracted: '2026-12-23'
+terms:
+- term: Specificity
+  level: dimension
+  definition: Feedback includes explicit references to relevant parts of the student’s essay.
+  definition_verbatim: true
+  location: Section 3 (dimension definitions)
+- term: Helpfulness
+  level: dimension
+  definition: Feedback provides actionable guidance that supports the student’s improvement.
+  definition_verbatim: true
+  location: Section 3 (dimension definitions)
+- term: Validity
+  level: dimension
+  definition: Feedback accurately diagnoses the quality of the student’s essay based on the rubric score
+    descriptions.
+  definition_verbatim: true
+  location: Section 3 (dimension definitions)
+- term: faithfulness
+  level: metric
+  parent: Specificity
+  definition: the proportion of feedback sentences that reference the essay
+  definition_verbatim: true
+  location: Section 3.2.1
+  scale: proportion
+- term: coverage
+  level: metric
+  parent: Specificity
+  definition: the proportion of essay sentences referenced by the feedback
+  definition_verbatim: true
+  location: Section 3.2.1
+  scale: proportion
+notes: Specificity is defined as the F1 score of faithfulness and coverage. Accuracy and F1 are also reported,
+  for the evaluators themselves.

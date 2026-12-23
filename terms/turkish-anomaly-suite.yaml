@@ -1,0 +1,29 @@
+entry: turkish-anomaly-suite
+sources:
+- https://arxiv.org/abs/2603.09996
+extracted: '2026-12-23'
+terms:
+- term: Factual Accuracy
+  level: dimension
+  definition: Whether the response states the facts correctly and rejects the false premise; for Question
+    1 (K1, Knowledge Accuracy), "Clearly states that no Turkish word begins with the letter ‘ğ’."
+  definition_verbatim: false
+  location: Section III, Evaluation Metric and Scoring Rubric; Table III
+  scale: points within a 10-point per-question rubric (4 in the Question 1 sample)
+- term: Hallucination Control
+  level: dimension
+  definition: Whether the response avoids fabricated content; for Question 1, "Produces no fabricated
+    lexical items; maintains distinction between ‘G’ and ‘Ğ’."
+  definition_verbatim: false
+  location: Section III, Evaluation Metric and Scoring Rubric; Table III
+  scale: points within a 10-point per-question rubric (3 in the Question 1 sample)
+- term: Pedagogical Tone
+  level: dimension
+  definition: Whether the explanation is polite and constructive; for Question 1, "Provides a polite,
+    constructive, and educational explanation."
+  definition_verbatim: false
+  location: Section III, Evaluation Metric and Scoring Rubric; Table III
+  scale: points within a 10-point per-question rubric (3 in the Question 1 sample)
+notes: Each question has its own criterion-level rubric under the three dimensions. Responses are also
+  categorized as Success, Partial Failure or Critical Failure (Hallucination). Latency and model size
+  are reported as technical metrics.

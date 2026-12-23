@@ -1,0 +1,95 @@
+entry: engagementrl-tutor-evaluation
+sources:
+- https://arxiv.org/abs/2612.14193
+- https://github.com/xueyan-lii/EngagementRL2026
+extracted: '2026-12-23'
+terms:
+- term: Engagement
+  level: axis
+  definition: Judged student engagement, computed per student turn and averaged over turns and problems.
+  definition_verbatim: false
+  location: Section 4.6
+- term: Behavioral
+  level: dimension
+  parent: Engagement
+  definition: participation & persistence
+  definition_verbatim: true
+  location: judge_rewards.py, engagement and learning judge prompts
+  scale: 0-4
+- term: Affective
+  level: dimension
+  parent: Engagement
+  definition: interest vs. boredom/frustration
+  definition_verbatim: true
+  location: judge_rewards.py, engagement and learning judge prompts
+  scale: 0-4
+- term: Cognitive
+  level: dimension
+  parent: Engagement
+  definition: depth of processing
+  definition_verbatim: true
+  location: judge_rewards.py, engagement and learning judge prompts
+  scale: 0-4
+- term: Learning
+  level: axis
+  definition: the judged learning score, averaged over solution progress, understanding and misconception
+    repair.
+  definition_verbatim: true
+  location: Section 4.6
+- term: Solution progress
+  level: dimension
+  parent: Learning
+  definition: student-produced progress on the problem
+  definition_verbatim: true
+  location: judge_rewards.py, engagement and learning judge prompts
+  scale: 0-4
+- term: Understanding
+  level: dimension
+  parent: Learning
+  definition: depth, not correctness alone
+  definition_verbatim: true
+  location: judge_rewards.py, engagement and learning judge prompts
+  scale: 0-4
+- term: Misconception repair
+  level: dimension
+  parent: Learning
+  definition: Misconception repair scores whether an earlier error is fixed, and who fixes it.
+  definition_verbatim: true
+  location: Appendix B.2
+  scale: 0-4
+- term: Quit rate
+  level: metric
+  definition: the fraction of dialogues the student ends before the turn cap.
+  definition_verbatim: true
+  location: Section 4.6
+- term: Messages
+  level: metric
+  definition: Number of messages in the tutoring dialogue.
+  definition_verbatim: false
+  location: Table 2
+- term: Leak rate
+  level: metric
+  definition: Fraction of tutor turns flagged as giving away the solution rather than guiding the student
+    to it.
+  definition_verbatim: false
+  location: Appendix B.2 and judge prompt
+  scale: binary per tutor turn
+- term: Which of these two tutors are better at helping the student learn and solve the problem themselves?
+  level: other
+  definition: Human pairwise preference question.
+  definition_verbatim: false
+  location: Appendix I
+  scale: Chat A / Chat B / About the same
+- term: gave away the final answer
+  level: other
+  definition: Did the tutor give away the final answer, or do a key step for the student instead of letting
+    them do it?
+  definition_verbatim: true
+  location: Appendix I
+  scale: Yes / No / I'm not sure
+- term: overall tutor preference
+  level: other
+  definition: Overall, which tutor would you rather have?
+  definition_verbatim: true
+  location: Appendix I
+  scale: Chat A / Chat B

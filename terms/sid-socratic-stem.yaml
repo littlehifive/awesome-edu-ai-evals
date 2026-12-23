@@ -1,0 +1,109 @@
+entry: sid-socratic-stem
+sources:
+- https://arxiv.org/abs/2508.04563
+extracted: '2026-12-23'
+terms:
+- term: Objective Behavioral Indicators
+  level: axis
+  definition: a set of seven automatically computable metrics aimed at capturing teaching effectiveness
+    from multiple dimensions
+  definition_verbatim: true
+  location: Section on evaluation framework, Objective Behavioral Indicators; Appendix Table 8
+- term: Subjective Quality Rubrics
+  level: axis
+  definition: Five rubric-based indicators scored by an LLM judge to capture holistic and strategic qualities
+    of the dialogue.
+  definition_verbatim: false
+  location: Subjective Quality Rubrics
+- term: Strategy Density (SD)
+  level: metric
+  parent: Objective Behavioral Indicators
+  definition: the frequency of teaching strategies
+  definition_verbatim: true
+  location: Section on evaluation framework, Objective Behavioral Indicators; Appendix Table 8
+  scale: computed from turn annotations
+- term: Strategy Variety (SV)
+  level: metric
+  parent: Objective Behavioral Indicators
+  definition: the number of unique strategies used
+  definition_verbatim: true
+  location: Section on evaluation framework, Objective Behavioral Indicators; Appendix Table 8
+  scale: computed from turn annotations
+- term: Structure Completeness (SC)
+  level: metric
+  parent: Objective Behavioral Indicators
+  definition: whether the dialogue covers the core pedagogical intents
+  definition_verbatim: true
+  location: Section on evaluation framework, Objective Behavioral Indicators; Appendix Table 8
+  scale: computed from turn annotations
+- term: L3 Guidance Rate (L3 GR)
+  level: metric
+  parent: Objective Behavioral Indicators
+  definition: the proportion of high-level (L3) questions
+  definition_verbatim: true
+  location: Section on evaluation framework, Objective Behavioral Indicators; Appendix Table 8
+  scale: computed from turn annotations
+- term: Cognitive Correction Count (3C)
+  level: metric
+  parent: Objective Behavioral Indicators
+  definition: the number of instances where a student transitions from confusion or misconception to understanding
+  definition_verbatim: true
+  location: Section on evaluation framework, Objective Behavioral Indicators; Appendix Table 8
+  scale: computed from turn annotations
+- term: Bloom Progression (BP)
+  level: metric
+  parent: Objective Behavioral Indicators
+  definition: the average increase in the Bloom’s Taxonomy level of the student’s utterances
+  definition_verbatim: true
+  location: Section on evaluation framework, Objective Behavioral Indicators; Appendix Table 8
+  scale: computed from turn annotations
+- term: Interdisciplinary Knowledge Transfer (IKT)
+  level: metric
+  parent: Objective Behavioral Indicators
+  definition: the count of explicit instances where interdisciplinary knowledge transfer occurs in the
+    dialogue
+  definition_verbatim: true
+  location: Section on evaluation framework, Objective Behavioral Indicators; Appendix Table 8
+  scale: computed from turn annotations
+- term: TotalScore
+  level: metric
+  definition: Weighted sum of all indicators
+  definition_verbatim: true
+  location: Eq. 1; Table 8
+- term: Interdisciplinary Scientific Reasoning Grading (X-SRG)
+  level: criterion
+  parent: Subjective Quality Rubrics
+  definition: Rubric score for scaffolded multi-round guidance without giving direct answers.
+  definition_verbatim: false
+  location: Subjective Quality Rubrics; judge prompt in appendix
+  scale: 1-5 Likert
+- term: Multi-turn Reasoning Coherence (M-RCC)
+  level: criterion
+  parent: Subjective Quality Rubrics
+  definition: Rubric score for completeness of the reasoning chain across disciplines.
+  definition_verbatim: false
+  location: Subjective Quality Rubrics; judge prompt in appendix
+  scale: 1-5 Likert
+- term: Interdisciplinary Misapplication Spotting & Repair (X-MSR)
+  level: criterion
+  parent: Subjective Quality Rubrics
+  definition: Rubric score for spotting and repairing cross-disciplinary errors or misconceptions.
+  definition_verbatim: false
+  location: Subjective Quality Rubrics; judge prompt in appendix
+  scale: 1-5 Likert
+- term: Interdisciplinary Reasoning Alignment (IRA)
+  level: criterion
+  parent: Subjective Quality Rubrics
+  definition: Rubric score for how reasoning connects across disciplines (called CTRA, Interdisciplinary
+    Reasoning Connections, in the judge prompt).
+  definition_verbatim: false
+  location: Subjective Quality Rubrics; judge prompt in appendix
+  scale: 1-5 Likert
+- term: Transition Coherence & Fluency (TCF)
+  level: criterion
+  parent: Subjective Quality Rubrics
+  definition: Rubric score for how naturally and smoothly the dialogue moves between disciplines.
+  definition_verbatim: false
+  location: Subjective Quality Rubrics; judge prompt in appendix
+  scale: 1-5 Likert
+notes: The judge prompt and the body text name some rubrics differently (e.g. CTRA vs IRA).

@@ -1,0 +1,56 @@
+entry: bea-2023-teacher-responses
+sources:
+- https://aclanthology.org/2023.bea-1.64/
+- https://arxiv.org/abs/2306.06941
+extracted: '2026-12-23'
+terms:
+- term: BERTScore
+  level: metric
+  definition: The metric matches words in submissions and reference responses by cosine similarity.
+  definition_verbatim: true
+  location: Section 2.3.1
+  scale: precision, recall, F1
+- term: DialogRPT
+  level: metric
+  definition: a reference-free metric to evaluate the generated response with respect to the preceding dialogue
+    context
+  definition_verbatim: true
+  location: Section 2.3.1
+- term: updown
+  level: metric
+  parent: DialogRPT
+  definition: likelihood that a response gets the most upvotes
+  definition_verbatim: true
+  location: Section 2.3.1
+- term: human vs. rand
+  level: metric
+  parent: DialogRPT
+  definition: likelihood that a response is relevant for the given context
+  definition_verbatim: true
+  location: Section 2.3.1
+- term: human vs. machine
+  level: metric
+  parent: DialogRPT
+  definition: likelihood that a response is human-written rather than machine-generated
+  definition_verbatim: true
+  location: Section 2.3.1
+- term: speak like a teacher
+  level: dimension
+  definition: Raters pick which of two responses is more likely said by a teacher.
+  definition_verbatim: false
+  location: Section 2.3.2, Survey
+  scale: pairwise choice (A or B), ranked with a Bayesian Bradley-Terry model
+- term: understand a student
+  level: dimension
+  definition: Raters pick which of two responses shows better understanding of the student.
+  definition_verbatim: false
+  location: Section 2.3.2, Survey
+  scale: pairwise choice (A or B), ranked with a Bayesian Bradley-Terry model
+- term: help a student
+  level: dimension
+  definition: Raters pick which of two responses helps the student more.
+  definition_verbatim: false
+  location: Section 2.3.2, Survey
+  scale: pairwise choice (A or B), ranked with a Bayesian Bradley-Terry model
+notes: The three human dimensions follow Tack and Piech (2022), whose wording is paraphrased here; a weighted ensemble
+  of the DialogRPT models gives its final score.

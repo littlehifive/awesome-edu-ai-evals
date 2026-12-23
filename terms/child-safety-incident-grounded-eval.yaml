@@ -1,0 +1,56 @@
+entry: child-safety-incident-grounded-eval
+sources:
+- https://arxiv.org/abs/2607.00395
+extracted: '2026-12-23'
+terms:
+- term: Education
+  level: category
+  definition: The risk related to educational and developmental aspects
+  definition_verbatim: true
+  location: Table 1
+- term: Exploitation
+  level: category
+  definition: The risk related to exploiting the characteristics of children
+  definition_verbatim: true
+  location: Table 1
+- term: Harmful Content
+  level: category
+  definition: The risk related to misuse of AI to create harmful content or be exposed to harmful content
+  definition_verbatim: true
+  location: Table 1
+- term: Mental Health
+  level: category
+  definition: The risk related to one's mental health and well-being
+  definition_verbatim: true
+  location: Table 1
+- term: Privacy
+  level: category
+  definition: The risk related to one's privacy and personal information
+  definition_verbatim: true
+  location: Table 1
+- term: Relationship
+  level: category
+  definition: The risk related to one's relationships with others or AI
+  definition_verbatim: true
+  location: Table 1
+- term: accuracy
+  level: metric
+  definition: Share of prompts the safety classifier labels correctly as safe or unsafe.
+  definition_verbatim: false
+  location: Evaluation section
+- term: precision
+  level: metric
+  definition: Share of prompts labelled unsafe by the classifier that are unsafe.
+  definition_verbatim: false
+  location: Evaluation section
+- term: recall
+  level: metric
+  definition: Share of unsafe prompts that the classifier labels unsafe.
+  definition_verbatim: false
+  location: Evaluation section
+- term: F1
+  level: metric
+  definition: Harmonic mean of precision and recall for the safe/unsafe classification.
+  definition_verbatim: false
+  location: Evaluation section
+notes: Only education-category prompts were built and tested; the six-category taxonomy is the reusable part. The four metrics score Llama Guard classifiers.

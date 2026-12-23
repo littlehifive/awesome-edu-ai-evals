@@ -1,0 +1,74 @@
+entry: explainroute
+sources:
+- https://arxiv.org/abs/2609.03470
+extracted: '2026-12-23'
+terms:
+- term: grounding
+  level: dimension
+  definition: Judge and teaching-assistant rating of whether the response is grounded in the code line
+    and learner explanation.
+  definition_verbatim: false
+  location: Section J (judge protocol); Table VI
+  scale: 1-5
+- term: diagnosis
+  level: dimension
+  definition: Judge and teaching-assistant rating of the quality of the response's diagnosis of the learner's
+    explanation.
+  definition_verbatim: false
+  location: Section J (judge protocol); Table VI
+  scale: 1-5
+- term: actionability
+  level: dimension
+  definition: Judge and teaching-assistant rating of whether the response gives the learner something
+    to act on, such as eliciting reconstruction.
+  definition_verbatim: false
+  location: Section J (judge protocol); Table VI
+  scale: 1-5
+- term: leakage safety
+  level: dimension
+  definition: Judge and teaching-assistant rating of whether the response avoids giving away the answer.
+  definition_verbatim: false
+  location: Section J (judge protocol); Table VI
+  scale: 1-5
+- term: strategy adherence
+  level: dimension
+  definition: Judge and teaching-assistant rating of whether the response follows the strategy of its
+    condition.
+  definition_verbatim: false
+  location: Section J (judge protocol); Table VI
+  scale: 1-5
+- term: composite judge score
+  level: metric
+  definition: Summary of the five rubric dimensions, reported only after the dimensions are shown.
+  definition_verbatim: false
+  location: Section on endpoints
+  scale: 1-5
+- term: contract validity
+  level: metric
+  definition: 'Binary engineering endpoint: whether the response satisfies the machine-checkable response
+    contract.'
+  definition_verbatim: false
+  location: Section on endpoints
+  scale: binary
+- term: exact code citation
+  level: metric
+  definition: the cited fragment must be a literal substring of the input line
+  definition_verbatim: true
+  location: Section on the response contract
+  scale: binary
+- term: state accuracy
+  level: metric
+  definition: Accuracy describes the proportion of explanation records whose predicted state matches the
+    similarity-score-based proxy state
+  definition_verbatim: true
+  location: Section on endpoints
+- term: macro-F1
+  level: metric
+  definition: macro-F1 gives each of the three proxy states equal weight.
+  definition_verbatim: true
+  location: Section on endpoints
+- term: strategy accuracy
+  level: metric
+  definition: Agreement of the adaptive route's strategy with a fixed reference rule.
+  definition_verbatim: false
+  location: Section on endpoints

@@ -1,0 +1,24 @@
+entry: naep-llm-proxy-students
+sources:
+- https://aclanthology.org/2025.bea-1.75/
+extracted: '2026-12-23'
+terms:
+- term: percentile rank
+  level: metric
+  definition: Percentile of the estimated Rasch ability of a model relative to the student population,
+    Φ(θ) × 100; 50 means alignment with the average student, the main metric.
+  definition_verbatim: false
+  location: Section 5.3, Eq. 3
+  scale: 0-100, ideal 50
+- term: ability parameter θ
+  level: metric
+  definition: Rasch (IRT) ability estimate of the model from its correct or incorrect answers, with the
+    average student at zero.
+  definition_verbatim: false
+  location: Section 5.3
+- term: accuracy
+  level: metric
+  definition: Share of multiple-choice items answered correctly.
+  definition_verbatim: false
+  location: Appendix, Table 4
+notes: Results also give each model's average absolute deviation from P=50.

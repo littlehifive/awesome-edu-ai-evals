@@ -1,0 +1,99 @@
+entry: university-philology-llm-framework
+sources:
+- https://nesciences.com/wp-content/uploads/2026/12/263166.pdf
+extracted: '2026-12-23'
+terms:
+- term: Accuracy of reading
+  level: criterion
+  definition: Correct expansion, normalization, or emendation relative to key
+  definition_verbatim: true
+  location: Table 2
+  scale: weight 30%
+- term: Evidence use
+  level: criterion
+  definition: Cites page, table, or authority entry that supports each claim
+  definition_verbatim: true
+  location: Table 2
+  scale: weight 25%
+- term: Reasoning quality
+  level: criterion
+  definition: Logical, philologically sound justification
+  definition_verbatim: true
+  location: Table 2
+  scale: weight 25%
+- term: Uncertainty handling
+  level: criterion
+  definition: Flags ambiguity and alternatives appropriately
+  definition_verbatim: true
+  location: Table 2
+  scale: weight 10%
+- term: Presentation
+  level: criterion
+  definition: Clarity, notation, bibliographic form
+  definition_verbatim: true
+  location: Table 2
+  scale: weight 10%
+- term: Orthographic misnormalization
+  level: category
+  definition: Merging two distinct local names into one taxon
+  definition_verbatim: true
+  location: Table 3 (E1; example pattern)
+  scale: error count
+- term: Taxonomic misidentification
+  level: category
+  definition: Choosing a currently accepted name for a historically different concept
+  definition_verbatim: true
+  location: Table 3 (E2; example pattern)
+  scale: error count
+- term: Unit or numeral misreading
+  level: category
+  definition: Misinterpreting a local measure or a damaged digit
+  definition_verbatim: true
+  location: Table 3 (E3; example pattern)
+  scale: error count
+- term: Unsupported assertion
+  level: category
+  definition: Statement with no retrievable evidence (hallucination)
+  definition_verbatim: false
+  location: Table 3 (E4; example pattern)
+  scale: error count
+- term: Citation error
+  level: category
+  definition: Cited passage does not support the claim
+  definition_verbatim: true
+  location: Table 3 (E5; example pattern)
+  scale: error count
+- term: Register or translation error
+  level: category
+  definition: Loss of nuance or wrong sense in a mixed-language entry
+  definition_verbatim: true
+  location: Table 3 (E6; example pattern)
+  scale: error count
+- term: accuracy of expansion
+  level: metric
+  definition: Exact-match accuracy of expanded abbreviations.
+  definition_verbatim: false
+  location: Section on design (RQ1); Table 4
+- term: F1 measure for entity linking
+  level: metric
+  definition: F1 of linking entities to authority entries.
+  definition_verbatim: false
+  location: Design (RQ1)
+- term: character error rate
+  level: metric
+  definition: Character error rate for transcription correction.
+  definition_verbatim: false
+  location: Design (RQ1); Table 4
+- term: quadratic weighted Cohen’s kappa (κw)
+  level: metric
+  definition: Concordance between human and model scoring for ordinal scoring.
+  definition_verbatim: false
+  location: Reliability Statistics
+  scale: 0.80 and 0.60 cutoffs
+- term: intraclass correlation coefficient
+  level: metric
+  definition: Concordance between human and model scoring for continuous scores.
+  definition_verbatim: false
+  location: Reliability Statistics
+notes: The rubric is labeled an example for an emendation and glossing task and is applied to student
+  answers; the error taxonomy applies to model outputs. Error definitions are the table’s example patterns.

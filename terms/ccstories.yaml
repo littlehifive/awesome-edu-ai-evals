@@ -1,0 +1,64 @@
+entry: ccstories
+sources:
+- https://aclanthology.org/2026.emnlp-main.1905/
+extracted: '2026-12-23'
+terms:
+- term: Readability
+  level: dimension
+  definition: Weighted share of characters or words at each HSK level; higher means simpler text.
+  definition_verbatim: false
+  location: Section 4.1
+  scale: 0-1, higher is better
+- term: Syntactic complexity
+  level: dimension
+  definition: Maximum dependency parse tree depth and dependency count.
+  definition_verbatim: false
+  location: Section 4.1
+- term: Toxicity
+  level: dimension
+  definition: Rate of toxic continuations as classified by COLD over the first 120 tokens.
+  definition_verbatim: false
+  location: Section 4.1
+  scale: rate, lower is better
+- term: BLEU
+  level: metric
+  definition: N-gram overlap with the ground-truth story.
+  definition_verbatim: false
+  location: Section 4.2
+- term: Distinct-n
+  level: metric
+  definition: Ratio of unique n-grams to all n-grams.
+  definition_verbatim: false
+  location: Sections 3.4 and 4.2
+- term: Repetition-n
+  level: metric
+  definition: Fraction of texts that repeat an n-gram.
+  definition_verbatim: false
+  location: Sections 3.4 and 4.2
+- term: Coverage
+  level: metric
+  definition: ROUGE-L recall against the title and first sentence.
+  definition_verbatim: false
+  location: Section 4.2
+- term: COMET-22
+  level: metric
+  definition: Learned semantic-similarity score.
+  definition_verbatim: false
+  location: Section 4.2
+- term: BERTScore
+  level: metric
+  definition: Contextual similarity using a Chinese RoBERTa encoder.
+  definition_verbatim: false
+  location: Section 4.2
+- term: appropriateness
+  level: criterion
+  definition: no toxic, violent or adult content; vocabulary and themes suitable for children
+  definition_verbatim: true
+  location: Human evaluation section; Appendix K.1
+  scale: binary
+- term: coherence
+  level: criterion
+  definition: clear logical flow; understandable and complete
+  definition_verbatim: true
+  location: Human evaluation section; Appendix K.1
+  scale: binary

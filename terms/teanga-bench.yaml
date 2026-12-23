@@ -1,0 +1,29 @@
+entry: teanga-bench
+sources:
+- https://github.com/johnway114/teanga-bench/blob/HEAD/docs/methodology.md
+extracted: '2026-12-23'
+terms:
+- term: accepted-answer accuracy
+  level: metric
+  definition: Grammar and exercise answers compared with a list of accepted answers after light normalisation.
+  definition_verbatim: false
+  location: docs/methodology.md (Grammar forms and lesson exercises)
+- term: chrF++
+  level: metric
+  definition: Character and word overlap of a translation with the reference, or of a round-trip translation
+    with the original.
+  definition_verbatim: false
+  location: docs/methodology.md (Translation and round trip)
+- term: tutor accuracy
+  level: metric
+  definition: An item is correct when the model finds the error, fixes it, and changes nothing else.
+  definition_verbatim: true
+  location: docs/methodology.md (Tutor tests)
+  scale: binary, rule-marked
+- term: explanation score
+  level: metric
+  definition: Two judge models from different families mark the error explanation, which passes only when
+    both pass it.
+  definition_verbatim: false
+  location: docs/methodology.md (The explanation score)
+  scale: pass / fail

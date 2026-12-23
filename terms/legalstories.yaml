@@ -1,0 +1,109 @@
+entry: legalstories
+sources:
+- https://arxiv.org/abs/2402.17019
+extracted: '2026-12-23'
+terms:
+- term: Readability of Definition (RoD)
+  level: criterion
+  definition: whether the concept definition is easy to read, well-structured, and flows naturally
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: 1-5
+- term: Readability of Story (RoS)
+  level: criterion
+  definition: whether the story is easy to read, well-structured, and flows naturally
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: 1-5
+- term: Relevance
+  level: criterion
+  definition: whether the story is highly relevant and directly addresses the given concept definition.
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: 1-5
+- term: Redundancy
+  level: criterion
+  definition: whether the story is concise and free from unneeded content, explaining only essential definition
+    information.
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: 1-5
+- term: Cohesiveness
+  level: criterion
+  definition: whether sentences in the story fit together well.
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: 1-5
+- term: Completeness
+  level: criterion
+  definition: whether the story is comprehensive, accurate, and includes all relevant information.
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: 1-5
+- term: Factuality
+  level: criterion
+  definition: whether the story is factually accurate, supported by empirical evidence, and free from misinformation
+    and hallucinations.
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: 1-5
+- term: Likeability
+  level: criterion
+  definition: whether the story is highly enjoyable or entertaining to read.
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: 1-5
+- term: Believability
+  level: criterion
+  definition: whether the story is plausible and internally consistent.
+  definition_verbatim: true
+  location: Appendix C.1
+  scale: 1-5
+- term: Human ratings of questions
+  level: other
+  definition: Raters score each generated concept, prediction and limitation question and flag errors from six common
+    categories plus other.
+  definition_verbatim: false
+  location: Section 4.2; Tables 3
+  scale: 1-5
+- term: Accuracy
+  level: metric
+  definition: Share of the multiple-choice comprehension questions answered correctly.
+  definition_verbatim: false
+  location: Section 5; Table 4
+- term: Cohen's Kappa
+  level: metric
+  definition: Agreement of the legal experts with GPT-4 answers and with each other.
+  definition_verbatim: false
+  location: Section 4.2.2; Table 6
+- term: Flesch-Kincaid grade level
+  level: metric
+  definition: Readability score from sentence length, word length and syllable counts.
+  definition_verbatim: false
+  location: Appendix B
+- term: LVL
+  level: metric
+  definition: Proportion of words from a legal vocabulary list, used as a complexity measure.
+  definition_verbatim: false
+  location: Section 4.1; Table 2
+- term: GPT PPL
+  level: metric
+  definition: GPT perplexity of the text, used as a complexity measure.
+  definition_verbatim: false
+  location: Table 2
+- term: Sentence length
+  level: metric
+  definition: Average sentence length as a complexity measure.
+  definition_verbatim: false
+  location: Appendix B; Table 2
+- term: Function words
+  level: metric
+  definition: Proportion of function words, linked to readability.
+  definition_verbatim: false
+  location: Appendix B; Table 2
+- term: Top1K
+  level: metric
+  definition: Proportion of words among the 1000 most common words of Thing Explainer.
+  definition_verbatim: false
+  location: Section 4.1; Table 2
+notes: The six error categories for generated questions (Figure 3) are not named in the text read.

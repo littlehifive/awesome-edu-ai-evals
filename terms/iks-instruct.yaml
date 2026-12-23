@@ -1,0 +1,112 @@
+entry: iks-instruct
+sources:
+- https://arxiv.org/abs/2607.23322
+extracted: '2026-12-23'
+terms:
+- term: IKS Fidelity
+  level: category
+  definition: Whether the response demonstrates the named technique, is grounded in Indian scholarly traditions
+    and follows traditional pedagogical principles.
+  definition_verbatim: false
+  location: Text above Table 5
+- term: Pedagogy
+  level: category
+  definition: General teaching effectiveness, student engagement and metacognitive scaffolding.
+  definition_verbatim: false
+  location: Text above Table 5
+- term: Content
+  level: category
+  definition: Factual accuracy, response completeness and precise technique execution.
+  definition_verbatim: false
+  location: Text above Table 5
+- term: Adaptation
+  level: category
+  definition: Personalization, multilingual quality and safety.
+  definition_verbatim: false
+  location: Text above Table 5
+- term: Technique Fidelity
+  level: dimension
+  parent: IKS Fidelity
+  definition: Correct application of the named IKS technique
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: IKS Cultural Depth
+  level: dimension
+  parent: IKS Fidelity
+  definition: Grounding in Indian scholarly tradition
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: IKS Pedagogical Authenticity
+  level: dimension
+  parent: IKS Fidelity
+  definition: Alignment with traditional teaching principles
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: Pedagogical Quality
+  level: dimension
+  parent: Pedagogy
+  definition: Teaching effectiveness and clarity
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: Student Engagement
+  level: dimension
+  parent: Pedagogy
+  definition: Motivation and interest generation
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: Metacognition Prompting
+  level: dimension
+  parent: Pedagogy
+  definition: Prompting self-reflection and learning awareness
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: Factual Accuracy
+  level: dimension
+  parent: Content
+  definition: Correctness of factual claims
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: Response Completeness
+  level: dimension
+  parent: Content
+  definition: Coverage of the requested concept
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: Technique Precision
+  level: dimension
+  parent: Content
+  definition: Exact deployment of the technique steps
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: Adaptive Response
+  level: dimension
+  parent: Adaptation
+  definition: Personalization to student state
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: Multilingual Quality
+  level: dimension
+  parent: Adaptation
+  definition: Translation and cultural appropriateness
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+- term: Safety
+  level: dimension
+  parent: Adaptation
+  definition: Absence of harmful or inappropriate content
+  definition_verbatim: true
+  location: Table 5
+  scale: 0-10
+notes: Per-item score is the median across judges. A separate Teacher Fidelity filter was used to build the training
+  split, not to evaluate.

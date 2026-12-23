@@ -1,0 +1,36 @@
+entry: muse-multi-solution-tutoring
+sources:
+- https://arxiv.org/abs/2610.36367
+extracted: '2026-12-23'
+terms:
+- term: solution preference
+  level: other
+  definition: To measure the LLM tutor’s solution preference, MUSE analyzes the tutor’s opening response ( t=1 ),
+    a_{1} .
+  definition_verbatim: true
+  location: Section 3.5.1
+  scale: proportion of opening responses per category
+- term: Solution Support Rate (SSR)
+  level: metric
+  definition: the percentage of conversations that tutor supports or provides general advice the turn after the
+    student offers their approach.
+  definition_verbatim: true
+  location: Section 3.5.2
+  scale: percentage
+- term: Post-Solution Transition Score (PTS)
+  level: metric
+  definition: we evaluate the tutor’s tendency to transition to more optimal solutions after the student has completed
+    their solution at t=3 across N conversations
+  definition_verbatim: true
+  location: Section 3.5.3
+  scale: -1 to 1
+- term: responsive
+  level: other
+  definition: the tutor is responsive at a specific turn if the solution they are guiding the student towards is
+    the same as the student’s intended approach. Additionally, the tutor is also considered responsive if they give
+    the student general advice, as general advice applies to every solution.
+  definition_verbatim: true
+  location: Section 3.5.2
+  scale: binary per turn
+notes: The LLM judge classifies each tutor turn as brute force, suboptimal, optimal or general advice (Section 3.2);
+  all measures derive from that classification.

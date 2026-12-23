@@ -1,0 +1,38 @@
+entry: mcqg-assessment-framework
+sources:
+- https://arxiv.org/abs/2209.11830
+extracted: '2026-12-23'
+terms:
+- term: Grammatical fluidity
+  level: dimension
+  definition: The questions must be grammatically fluent.
+  definition_verbatim: true
+  location: Section 1; Section 4.1
+- term: Answerability
+  level: dimension
+  definition: The answer to the question must be present in the context.
+  definition_verbatim: true
+  location: Section 1; Section 4.2
+  scale: reported as an unanswerability score from MRC ensemble uncertainty
+- term: Diversity
+  level: dimension
+  definition: A diverse range of questions should be possible on a given contextual passage.
+  definition_verbatim: true
+  location: Section 1; Section 4.3
+  scale: entropy-based over question-type classes
+- term: Complexity
+  level: dimension
+  definition: Questions must be of varying complexity beyond simple answer locators.
+  definition_verbatim: true
+  location: Section 1; Section 4.4
+  scale: from a classifier over easy/medium/hard
+- term: 4 opt
+  level: metric
+  definition: Fraction of generated outputs that have four unique answer options.
+  definition_verbatim: false
+  location: Section 6, Table 4
+- term: accuracy (acc)
+  level: metric
+  definition: Share of questions where the reading-comprehension ensemble picks the generated correct option.
+  definition_verbatim: false
+  location: Section 6, Table 4

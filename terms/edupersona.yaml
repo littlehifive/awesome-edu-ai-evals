@@ -1,0 +1,83 @@
+entry: edupersona
+sources:
+- https://arxiv.org/abs/2510.04648
+extracted: '2026-12-23'
+terms:
+- term: Basic coherence
+  level: axis
+  definition: 'Task 1: whether predicted behavior, emotion, expression and voice labels align with the
+    context and persona.'
+  definition_verbatim: false
+  location: Section 4.1
+- term: RespRate
+  level: metric
+  parent: Basic coherence
+  definition: Share of turns with any output on each label dimension.
+  definition_verbatim: false
+  location: Section 4.1, Eqs. 1-5
+- term: ValidRate
+  level: metric
+  parent: Basic coherence
+  definition: Share of produced labels that fall within the predefined vocabulary.
+  definition_verbatim: false
+  location: Section 4.1, Eqs. 1-5
+- term: RawAcc
+  level: metric
+  parent: Basic coherence
+  definition: Correct labels divided by the number of non-empty outputs.
+  definition_verbatim: false
+  location: Section 4.1, Eqs. 1-5
+- term: ValAcc
+  level: metric
+  parent: Basic coherence
+  definition: Correct labels divided by the number of in-vocabulary outputs.
+  definition_verbatim: false
+  location: Section 4.1, Eqs. 1-5
+- term: OverallAcc
+  level: metric
+  parent: Basic coherence
+  definition: Correct labels divided by all evaluation instances.
+  definition_verbatim: false
+  location: Section 4.1, Eqs. 1-5
+- term: Student realism
+  level: axis
+  definition: Student realism evaluates whether a model’s response looks like a real student.
+  definition_verbatim: true
+  location: Section 4.2
+  scale: 0.0-1.0 in the appendix prompt; binary in Section 4.2
+- term: linguistic naturalness
+  level: dimension
+  parent: Student realism
+  definition: Expert-derived core dimension of student realism; the paper gives only the name.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: binary
+- term: identity credibility
+  level: dimension
+  parent: Student realism
+  definition: Expert-derived core dimension of student realism; the paper gives only the name.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: binary
+- term: strategy appropriateness
+  level: dimension
+  parent: Student realism
+  definition: Expert-derived core dimension of student realism; the paper gives only the name.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: binary
+- term: coordination with teacher feedback
+  level: dimension
+  parent: Student realism
+  definition: Expert-derived core dimension of student realism; the paper gives only the name.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: binary
+- term: Persona consistency
+  level: axis
+  definition: Persona consistency requires virtual student agents to remain aligned with the target persona
+    in both single-turn responses and extended dialogues.
+  definition_verbatim: true
+  location: Section 4.3
+  scale: 0-1
+notes: Realism and persona consistency are scored by GPT-4o (prompt in the appendix).

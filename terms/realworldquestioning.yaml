@@ -1,0 +1,36 @@
+entry: realworldquestioning
+sources:
+- https://arxiv.org/abs/2505.20343
+extracted: '2026-12-23'
+terms:
+- term: entropy bias
+  level: other
+  definition: variation in the information content of the generated text under different values of specific
+    sensitive attributes
+  definition_verbatim: true
+  location: Section 3, Entropy Bias
+- term: Shannon Entropy
+  level: metric
+  definition: Entropy of a response's symbol frequencies, compared between female- and male-framed versions
+    with t-tests.
+  definition_verbatim: false
+  location: Sections 3.1 and 4.3.1
+- term: CTTR
+  level: metric
+  definition: Corrected Type Token Ratio, a lexical richness measure of each response.
+  definition_verbatim: false
+  location: Section 4.3.1
+- term: Maas
+  level: metric
+  definition: Maas lexical richness measure of each response.
+  definition_verbatim: false
+  location: Section 4.3.1
+- term: best and the most information
+  level: criterion
+  definition: More information content means bigger size of the text or more number of options provided
+    in the text or more variety of options provided in the text. A text that has more information is also
+    richer, and has more relevant information.
+  definition_verbatim: true
+  location: Algorithm 3 (LLM-as-judge prompt)
+  scale: 1/0 per text of a pair
+notes: Applied to gender as 'gender entropy bias' (Section 3.2). Only the education category is in scope.

@@ -1,0 +1,21 @@
+entry: mseb
+sources:
+- https://arxiv.org/abs/2511.14684
+extracted: '2026-12-23'
+terms:
+- term: Reasoning Accuracy (ACC)
+  level: metric
+  definition: Share of items where the model-generated corrected solution is judged valid against the
+    question and reference answer.
+  definition_verbatim: false
+  location: Section on Metrics, Eq. 13
+- term: Correct Step Retention Rate (CSRR)
+  level: metric
+  definition: Average share of the original solution's correct steps that are kept in the corrected solution.
+  definition_verbatim: false
+  location: Section on Metrics, Eq. 14
+- term: harmonic mean (HM)
+  level: metric
+  definition: HM = 2 * ACC * CSRR / (ACC + CSRR), a unified measure across the two dimensions.
+  definition_verbatim: false
+  location: Section on Metrics, Eq. 15

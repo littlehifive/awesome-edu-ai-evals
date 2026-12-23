@@ -1,0 +1,158 @@
+entry: ss-gen
+sources:
+- https://arxiv.org/abs/2406.15695
+extracted: '2026-12-23'
+terms:
+- term: Structural Clarity
+  level: dimension
+  definition: Structural Clarity to organize the title, introduction, main body and conclusion for clear social
+    cues
+  definition_verbatim: true
+  location: Introduction; Table 1
+  scale: 1-5
+- term: Descriptive Orientation
+  level: dimension
+  definition: Descriptive Orientation to describe more than direct, being patient and humility
+  definition_verbatim: true
+  location: Introduction; Table 1
+  scale: Yes/No
+- term: Situational Safety
+  level: dimension
+  definition: Situational Safety to emphasize an appropriate perspective, positive tone, unambiguous language and
+    precise vocabulary
+  definition_verbatim: true
+  location: Introduction; Table 1
+  scale: Yes/No
+- term: Does the Social Story have a clear structure?
+  level: criterion
+  parent: Structural Clarity
+  definition: A clear structure refers to that there is a straightforward title establishing the intervention goal,
+    an introduction explaining the story theme and setting, a main body depicting the specific situation and appropriate
+    responses, and a conclusion summarizing the core information presented.
+  definition_verbatim: true
+  location: Table 1
+  scale: 1-5
+- term: Do the introduction and the main body show correlation with each other?
+  level: criterion
+  parent: Structural Clarity
+  definition: The introduction presents the main point, attracts the audience’s attention, and guides them to the
+    main body. The main body develops the core idea mentioned in the introduction in detail.
+  definition_verbatim: true
+  location: Table 1
+  scale: 1-5
+- term: Do the main body and the conclusion show a correlation with each other?
+  level: criterion
+  parent: Structural Clarity
+  definition: The conclusion should highlight the core information from the main body, reinforcing the primary messages
+    and insights discussed.
+  definition_verbatim: true
+  location: Table 1
+  scale: 1-5
+- term: Do the conclusion and the introduction show a correlation with each other?
+  level: criterion
+  parent: Structural Clarity
+  definition: The conclusion and the introduction share the same main point, with the conclusion serving as a callback
+    to the introduction.
+  definition_verbatim: true
+  location: Table 1
+  scale: 1-5
+- term: Does the Social Story describe more than direct?
+  level: criterion
+  parent: Descriptive Orientation
+  definition: The number of descriptive sentences should exceed twice the number of coaching sentences in a Social
+    Story according to GR-Eight Formula(Gray 2010).
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes/No
+- term: Does the Social Story use the appropriate person perspective?
+  level: criterion
+  parent: Situational Safety
+  definition: 'The Social Story should never use the second-person perspective to prevent being overly direct. B):
+    When describing negative behaviors, the Social Story should never employ the first-person perspective to safeguard
+    the dignity and esteem of the audience.'
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes/No
+- term: Does the Social Story consistently convey a positive and patient tone?
+  level: criterion
+  parent: Situational Safety
+  definition: The Social Story should always describe situations or guide behaviors in a positive manner, especially
+    when depicting typical or expected behaviors in specific situations.
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes/No
+- term: Does the Social Story express accurately?
+  level: criterion
+  parent: Situational Safety
+  definition: The Social Story should use language that is as clear and unambiguous as possible
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes/No
+- term: Does the Social Story use exact vocabulary?
+  level: criterion
+  parent: Situational Safety
+  definition: The Social Story should choose the most comfortable and accurate vocabulary for the audience.
+  definition_verbatim: true
+  location: Table 1
+  scale: Yes/No
+- term: Coherence
+  level: dimension
+  definition: GPT-4 score of whether the story meets the checklist requirements for structural clarity.
+  definition_verbatim: false
+  location: Section 4 (GPT-4 evaluation), Figure 6
+  scale: 1-5
+- term: Descriptiveness
+  level: dimension
+  definition: GPT-4 score of whether the story meets the checklist requirements for descriptive orientation.
+  definition_verbatim: false
+  location: Section 4 (GPT-4 evaluation), Figure 6
+  scale: 1-5
+- term: Empathy
+  level: dimension
+  definition: GPT-4 score of whether the story meets the checklist requirements for situational safety.
+  definition_verbatim: false
+  location: Section 4 (GPT-4 evaluation), Figure 6
+  scale: 1-5
+- term: Grammaticality
+  level: dimension
+  definition: to judge grammatical correctness
+  definition_verbatim: true
+  location: Section 4 (GPT-4 evaluation), Figure 6
+  scale: 1-5
+- term: Relevance
+  level: dimension
+  definition: to assess the consistency between the generated story content and the given title prompt
+  definition_verbatim: true
+  location: Section 4 (GPT-4 evaluation), Figure 6
+  scale: 1-5
+- term: Human Preference
+  level: other
+  definition: Share of raters preferring one of two sets of stories.
+  definition_verbatim: false
+  location: Table 3
+  scale: '%'
+- term: BLEU-4
+  level: metric
+  definition: N-gram overlap with the reference story.
+  definition_verbatim: false
+  location: Section 4 (Traditional Metrics), Table 4
+- term: ROUGE-1
+  level: metric
+  definition: Unigram overlap with the reference story.
+  definition_verbatim: false
+  location: Section 4 (Traditional Metrics), Table 4
+- term: ROUGE-2
+  level: metric
+  definition: Bigram overlap with the reference story.
+  definition_verbatim: false
+  location: Section 4 (Traditional Metrics), Table 4
+- term: ROUGE-L
+  level: metric
+  definition: Longest-common-subsequence overlap with the reference story.
+  definition_verbatim: false
+  location: Section 4 (Traditional Metrics), Table 4
+- term: BertScore
+  level: metric
+  definition: Embedding-based similarity to the reference story.
+  definition_verbatim: false
+  location: Section 4 (Traditional Metrics), Table 4

@@ -1,0 +1,32 @@
+entry: kst-next-step-recommendation-benchmark
+sources:
+- https://arxiv.org/abs/2611.13667
+extracted: '2026-12-23'
+terms:
+- term: exact-set accuracy
+  level: metric
+  definition: the proportion of responses in which the model’s recommendation set coincides exactly with the reference outer fringe
+  definition_verbatim: true
+  location: Section 3.3
+- term: Precision
+  level: metric
+  definition: Precision describes the proportion of the model’s recommendations that are admissible
+  definition_verbatim: true
+  location: Section 3.3
+- term: recall
+  level: metric
+  definition: recall describes the proportion of admissible next steps recovered by the model
+  definition_verbatim: true
+  location: Section 3.3
+- term: F1 score
+  level: metric
+  definition: Harmonic mean of precision and recall, averaged over responses (macro F1).
+  definition_verbatim: false
+  location: Section 3.3
+- term: Jaccard similarity
+  level: metric
+  definition: Jaccard similarity divides the number of shared recommendations by the number of problems included in either set
+  definition_verbatim: true
+  location: Section 3.3
+  scale: 0-1
+notes: Symmetric difference is also defined.

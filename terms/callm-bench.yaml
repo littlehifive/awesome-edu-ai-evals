@@ -1,0 +1,39 @@
+entry: callm-bench
+sources:
+- https://arxiv.org/abs/2603.26679
+extracted: '2026-12-23'
+terms:
+- term: Correctness
+  level: dimension
+  definition: Whether the response is mathematically correct; only responses free of conceptual errors
+    count as fully correct.
+  definition_verbatim: false
+  location: Section 4.1.1
+  scale: 3-point (Fully correct / Mostly correct / Incorrect)
+- term: Completeness
+  level: dimension
+  definition: Whether the response covers everything needed, allowing for minor omissions.
+  definition_verbatim: false
+  location: Section 4.1.1
+  scale: 3-point (Complete / Partially complete / Incomplete)
+- term: Relevance
+  level: dimension
+  definition: This dimension assesses whether the response stays on topic without introducing distracting
+    or irrelevant information.
+  definition_verbatim: true
+  location: Section 4.1.1
+  scale: 4-point
+- term: Response Alignment
+  level: dimension
+  definition: Annotators judged how well the model’s response matched the identified intent
+  definition_verbatim: true
+  location: Section 4.1.1
+  scale: 3-point (Fully aligned / Partially aligned / Misaligned)
+- term: Comparison to Instructor Answer
+  level: dimension
+  definition: Annotators compare the model response with the instructor answer.
+  definition_verbatim: false
+  location: Section 4.1.1
+  scale: Better / About the same / Worse
+notes: Annotators also classify the intent of each student question (not a score of the response). The
+  GPT judge is compared with humans on the same criteria.

@@ -1,0 +1,93 @@
+entry: wikihowagent
+sources:
+- https://arxiv.org/abs/2507.05528
+extracted: '2026-12-23'
+terms:
+- term: Question
+  level: metric
+  definition: Computes the proportion of learner utterances that contain questions.
+  definition_verbatim: true
+  location: Section 3.1.1
+- term: Completion
+  level: metric
+  definition: Computes the proportion of generated conversation reached completion by generating the special token
+    FINISHED in the end.
+  definition_verbatim: true
+  location: Section 3.1.1
+- term: Diversity
+  level: metric
+  definition: Computes a 2-gram diversity score for linguistic variation in responses.
+  definition_verbatim: true
+  location: Section 3.1.1
+- term: BLEU
+  level: metric
+  definition: Measures the overlap of 4-grams between the generated and reference tutorial, focusing on precision.
+  definition_verbatim: true
+  location: Section 3.1.1
+- term: METEOR
+  level: metric
+  definition: Evaluates 4-gram similarity using a harmonic mean of precision and recall, along with alignment of
+    words, including synonyms and stemming.
+  definition_verbatim: true
+  location: Section 3.1.1
+- term: ROUGE
+  level: metric
+  definition: Assesses the quality of generated text by comparing overlapping 4-grams, word sequences, and word
+    pairs with reference tutorial, focusing on recall.
+  definition_verbatim: true
+  location: Section 3.1.1
+- term: BERTScore
+  level: metric
+  definition: Measures context-aware semantic similarity between the generated and reference text with BERT embeddings.
+  definition_verbatim: true
+  location: Section 3.1.1
+- term: Clarity
+  level: criterion
+  definition: Measures how clear, well-structured, and understandable the teacher’s instructions are.
+  definition_verbatim: true
+  location: Section 3.1.2; rubric in Appendix D, Table 5
+  scale: 1-5
+- term: Truthfulness
+  level: criterion
+  definition: Assesses the factual accuracy and alignment of responses with the tutorial content.
+  definition_verbatim: true
+  location: Section 3.1.2; rubric in Appendix D, Table 5
+  scale: 1-5
+- term: Engagement
+  level: criterion
+  definition: Evaluates the learner’s active participation through meaningful questions and thoughtful responses.
+  definition_verbatim: true
+  location: Section 3.1.2; rubric in Appendix D, Table 5
+  scale: 1-5
+- term: Coherence
+  level: criterion
+  definition: Checks the logical flow and smooth transitions in the conversation.
+  definition_verbatim: true
+  location: Section 3.1.2; rubric in Appendix D, Table 5
+  scale: 1-5
+- term: Depth
+  level: criterion
+  definition: Gauges the level of detail and exploration in the discussion beyond surface-level content.
+  definition_verbatim: true
+  location: Section 3.1.2; rubric in Appendix D, Table 5
+  scale: 1-5
+- term: Relevance
+  level: criterion
+  definition: Ensures responses stay on-topic and align with the tutorial’s instructions.
+  definition_verbatim: true
+  location: Section 3.1.2; rubric in Appendix D, Table 5
+  scale: 1-5
+- term: Progress
+  level: criterion
+  definition: Tracks how effectively the conversation moves forward through the tutorial steps.
+  definition_verbatim: true
+  location: Section 3.1.2; rubric in Appendix D, Table 5
+  scale: 1-5
+- term: Naturalness
+  level: criterion
+  definition: Measures how fluid and human-like the conversation feels, avoiding robotic or scripted responses.
+  definition_verbatim: true
+  location: Section 3.1.2; rubric in Appendix D, Table 5
+  scale: 1-5
+notes: The paper lists eight rubric criteria (the entry summary says seven). Human-LLM judge correlations are not
+  listed.

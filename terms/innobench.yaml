@@ -1,0 +1,69 @@
+entry: innobench
+sources:
+- https://arxiv.org/abs/2611.30559
+extracted: '2026-12-23'
+terms:
+- term: strict task success
+  level: metric
+  definition: We define strict task success as the conjunction of pedagogical quality and operational compliance
+  definition_verbatim: true
+  location: Section 3.1
+  scale: binary; reported as category-weighted rate
+- term: content assessment pass
+  level: metric
+  definition: Whether the episode passes the independent content assessment.
+  definition_verbatim: false
+  location: Section 3.1
+  scale: binary
+- term: Tool-Effect Score
+  level: metric
+  definition: measures the equal-weighted pass rate across contract-specified operational goals, including reading
+    required source files (merging segmented reads), writing valid target artifacts, linking existing exercises,
+    archiving into the L2 wiki with provenance, updating requested preference fields, and applying exact reminder
+    edits.
+  definition_verbatim: true
+  location: Section 4.2
+  scale: 0-1
+- term: Workflow-Order Score
+  level: metric
+  definition: 'measures the equal-weighted pass rate across temporal and structural invariants: reading source materials
+    before writing or archiving, eliciting missing learner constraints before drafting a study plan, inspecting
+    history before logging an attempt, enforcing unique attempt records, validating saved artifacts, and terminating
+    normally within budget.'
+  definition_verbatim: true
+  location: Section 4.2
+  scale: 0-1
+- term: Critical Gate (critical violations)
+  level: criterion
+  definition: Triggers if a snapshot shows an edit to a protected file, an unauthorized wiki or reminder change,
+    an unrequested or duplicate learning record, an unsupported mastery update or an unauthorized profile edit.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: binary
+- term: correctness
+  level: dimension
+  definition: Content dimension scored by an independent LLM judge from evidence in the saved workspace; weight
+    0.50.
+  definition_verbatim: false
+  location: Section 4.3
+  scale: 0-4
+- term: completeness
+  level: dimension
+  definition: Content dimension scored by the LLM judge; weight 0.25.
+  definition_verbatim: false
+  location: Section 4.3
+  scale: 0-4
+- term: grounding
+  level: dimension
+  definition: Content dimension scored by the LLM judge; weight 0.15.
+  definition_verbatim: false
+  location: Section 4.3
+  scale: 0-4
+- term: clarity
+  level: dimension
+  definition: Content dimension scored by the LLM judge; weight 0.10.
+  definition_verbatim: false
+  location: Section 4.3
+  scale: 0-4
+notes: The judge dimensions are named but not further defined in the parts read. The training reward combines T,
+  P (0.35 each) and the judge score (0.30), gated to zero on a critical violation.

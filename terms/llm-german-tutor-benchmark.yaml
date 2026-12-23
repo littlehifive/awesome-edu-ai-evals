@@ -1,0 +1,56 @@
+entry: llm-german-tutor-benchmark
+sources:
+- https://github.com/MoizFaroq/llm-german-tutor-benchmark
+extracted: '2026-12-23'
+terms:
+- term: Verdict accuracy
+  level: metric
+  definition: verdict "incorrect" if and only if the gold has a non-trivial edit.
+  definition_verbatim: true
+  location: docs/method.md, metrics table
+  scale: proportion
+- term: Perfekt error detection (recall)
+  level: metric
+  definition: perfekt-error sentences where the verdict is "incorrect" and the model's correction contains the gold
+    auxiliary and participle (case-insensitive).
+  definition_verbatim: true
+  location: docs/method.md, metrics table
+  scale: proportion
+- term: Sentence false alarms
+  level: metric
+  definition: no-error sentences marked incorrect.
+  definition_verbatim: true
+  location: docs/method.md, metrics table
+  scale: proportion
+- term: Perfekt false alarms
+  level: metric
+  definition: other-errors and no-error sentences where the model's correction changes the auxiliary or participle
+    (gold forms missing).
+  definition_verbatim: true
+  location: docs/method.md, metrics table
+  scale: proportion
+- term: Other errors found
+  level: metric
+  definition: other-errors sentences marked incorrect (not the focus, reported for context).
+  definition_verbatim: true
+  location: docs/method.md, metrics table
+  scale: proportion
+- term: Fully correct explanation
+  level: criterion
+  definition: everything the explanation and correction claim about German grammar is true, the main mistake is
+    named, and the learner's meaning is kept.
+  definition_verbatim: true
+  location: README, Method
+  scale: correct / partly / wrong
+- term: Clarity (learner)
+  level: criterion
+  definition: Learner rating of how understandable the explanation is; planned but not done.
+  definition_verbatim: false
+  location: results/explanation-ratings.md
+  scale: 1-5
+- term: Same verdict in every run
+  level: metric
+  definition: Number of sentences given the same verdict across runs.
+  definition_verbatim: false
+  location: README, Results
+notes: Mean time and cost per check are also reported.

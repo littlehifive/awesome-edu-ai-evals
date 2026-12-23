@@ -1,0 +1,32 @@
+entry: ncert-rag-eval
+sources:
+- https://doi.org/10.1038/s41598-026-71757-y
+extracted: '2026-12-23'
+terms:
+- term: Recall
+  level: metric
+  definition: A recall value of 1 means that an NCERT gold chunk was recalled to answer each question.
+  definition_verbatim: true
+  location: Evaluation metrics section
+  scale: 0-1
+- term: Precision
+  level: metric
+  definition: Precision measures the fraction of retrieved chunks that are relevant NCERT evidence
+  definition_verbatim: true
+  location: Evaluation metrics section
+  scale: 0-1
+- term: Faithfulness
+  level: metric
+  definition: Faithfulness assesses whether the retrieved evidence is sufficient to derive a pedagogically correct
+    answer
+  definition_verbatim: true
+  location: Evaluation metrics section
+  scale: 0-1
+- term: factual and numerical correctness
+  level: criterion
+  definition: Each generated answer was manually checked by the authors against the gold NCERT chunk content for
+    factual and numerical correctness.
+  definition_verbatim: false
+  location: Generation-level pilot, Table 5
+  scale: correct / incorrect
+notes: Recall and Faithfulness are structurally identical under the single-tier annotation, as the paper notes.

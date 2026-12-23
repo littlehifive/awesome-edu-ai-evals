@@ -1,0 +1,60 @@
+entry: dgtr-chinese-learner-errors
+sources:
+- https://arxiv.org/abs/2612.02935
+extracted: '2026-12-23'
+terms:
+- term: Fleiss’ κ
+  level: metric
+  definition: Chance-corrected inter-annotator agreement among the model annotators.
+  definition_verbatim: false
+  location: Section 2 and Table 3
+- term: Krippendorff’s α
+  level: metric
+  definition: Chance-corrected agreement used where not every annotator assigns a label.
+  definition_verbatim: false
+  location: Section 2
+- term: observed agreement
+  level: metric
+  definition: the share of annotator pairs that agree
+  definition_verbatim: true
+  location: Section 2
+- term: Agreement with the expert consensus
+  level: metric
+  definition: Share of edits on which a model label (or the majority label) matches the experts' consensus
+    label.
+  definition_verbatim: false
+  location: Table 6
+- term: Cohen’s κ
+  level: metric
+  definition: Chance-corrected agreement between the two experts and with the consensus.
+  definition_verbatim: false
+  location: Table 6
+- term: Screening
+  level: category
+  definition: First decision that gives purely orthographic edits a separate label.
+  definition_verbatim: false
+  location: Method sections and results tables (Tables 3-6)
+- term: operation
+  level: dimension
+  definition: The operation is missing (M, the correction inserts a word), replacement (R), unnecessary
+    (U, the correction deletes a word), or word order (WO).
+  definition_verbatim: true
+  location: Annotation scheme section
+- term: domain
+  level: dimension
+  definition: The domain says whether the edit concerns the choice of a content word, the choice of a
+    function word, or the structure of the sentence.
+  definition_verbatim: true
+  location: Annotation scheme section
+- term: part of speech
+  level: dimension
+  definition: The part of speech is that of the edited word.
+  definition_verbatim: true
+  location: Annotation scheme section
+- term: extension
+  level: dimension
+  definition: The extension is optional and records a grammatical phenomenon such as aspect, modality,
+    negation, classifiers, or a special construction.
+  definition_verbatim: true
+  location: Annotation scheme section
+notes: Agreement is reported for each label layer and for the full label.

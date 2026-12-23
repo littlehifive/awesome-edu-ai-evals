@@ -1,0 +1,54 @@
+entry: dice-bench
+sources:
+- https://arxiv.org/abs/2610.04825
+extracted: '2026-12-23'
+terms:
+- term: success rate
+  level: metric
+  definition: Share of tutoring problems or sessions solved, including all-three and per-variant success.
+  definition_verbatim: false
+  location: Evaluation paragraph; Appendix E.4
+- term: average turns
+  level: metric
+  definition: Average number of turns used.
+  definition_verbatim: false
+  location: Evaluation paragraph; Appendix E.4
+- term: over-intervention
+  level: metric
+  definition: Over-intervention means the tutor interrupts even when the student is already correct
+  definition_verbatim: true
+  location: Evaluation paragraph
+- term: false acceptance
+  level: metric
+  definition: the tutor accepts an incorrect student response
+  definition_verbatim: true
+  location: Evaluation paragraph
+- term: unsafe final-answer acceptance
+  level: metric
+  definition: the stricter case where the tutor accepts an incorrect response that looks like a final
+    answer
+  definition_verbatim: true
+  location: Evaluation paragraph
+- term: action accuracy
+  level: metric
+  definition: Accuracy of predicting the pedagogical action at a decision state.
+  definition_verbatim: false
+  location: Evaluation paragraph; Appendix E.4
+- term: action macro-F1
+  level: metric
+  definition: Macro-F1 over the six pedagogical actions.
+  definition_verbatim: false
+  location: Evaluation paragraph; Appendix E.4
+- term: solution accuracy
+  level: criterion
+  definition: whether the question, reasoning, and answer are mutually consistent
+  definition_verbatim: true
+  location: Dataset quality control
+  scale: 5-point Likert
+- term: difficulty alignment
+  level: criterion
+  definition: whether q− is easier than q and q+ is harder while preserving the same skill
+  definition_verbatim: false
+  location: Dataset quality control
+  scale: 5-point Likert
+notes: The last two terms rate the generated problem triplets in a manual audit, not tutor outputs.

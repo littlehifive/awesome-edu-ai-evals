@@ -1,0 +1,18 @@
+entry: chitramiti
+sources:
+- https://arxiv.org/abs/2609.12509
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: Share of answers that match the gold answer after SymPy normalisation or, failing that, are judged semantically equivalent by an LLM judge.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: binary per item
+- term: semantic equivalence
+  level: criterion
+  definition: Judgement by an LLM judge of whether a prediction that cannot be symbolically matched is equivalent to the gold answer.
+  definition_verbatim: false
+  location: Section 4.2
+  scale: binary
+notes: Accuracy is reported under three input conditions (diagram only, diagram plus description, description only) and under conflicting descriptions.

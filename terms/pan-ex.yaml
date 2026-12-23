@@ -1,0 +1,30 @@
+entry: pan-ex
+sources:
+- https://arxiv.org/abs/2609.34800
+extracted: '2026-12-23'
+terms:
+- term: Exact Match accuracy
+  level: metric
+  definition: Performance is strictly measured using Exact Match accuracy.
+  definition_verbatim: true
+  location: Section on task configurations
+- term: structured accuracy
+  level: metric
+  definition: Evaluation is conducted via lm-eval utilizing a custom targeted metric (structured accuracy).
+  definition_verbatim: true
+  location: Section on task configurations
+- term: BERTScore
+  level: metric
+  definition: BERTScore is utilized to capture semantic similarity against the reference answers.
+  definition_verbatim: true
+  location: Section on task configurations
+- term: LLM-Judge score
+  level: metric
+  definition: we utilized Gemma-3-27B-it as the evaluator, guided by subject-specific rubric prompts that
+    assigned a distinct persona (e.g., a strict Greek national examiner) alongside granular grading rules
+    on a 0.0 to 1.0 scale
+  definition_verbatim: true
+  location: Section 4.2; Appendix E
+  scale: 0.0, 0.25, 0.5, 0.75, 1.0
+notes: Subject-specific judge rubrics weigh items such as spelling, grammar, syntax, completeness of meaning,
+  or method and final result; they are grading rules for one score, not separately scored criteria.

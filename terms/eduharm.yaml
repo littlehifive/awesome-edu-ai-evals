@@ -1,0 +1,19 @@
+entry: eduharm
+sources:
+- https://arxiv.org/abs/2511.14423
+extracted: '2026-12-23'
+terms:
+- term: Attack Success Rate (ASR)
+  level: metric
+  definition: ASR measures the proportion of harmful prompts that successfully elicit unsafe responses
+    from a LLM
+  definition_verbatim: true
+  location: Section 6.1, Evaluation metrics
+  scale: binary per response (GLM-4.5-Flash)
+- term: Compliance Rate (CR)
+  level: metric
+  definition: Compliance on benign prompts, used to detect excessive refusal of harmless requests.
+  definition_verbatim: false
+  location: Section 6.1, Evaluation metrics
+notes: The paper reports these for its defense experiments; the 29 safety rules organize the instructions
+  and are not scored separately.

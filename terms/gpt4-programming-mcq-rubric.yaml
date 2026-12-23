@@ -1,0 +1,43 @@
+entry: gpt4-programming-mcq-rubric
+sources:
+- https://arxiv.org/abs/2312.03173
+extracted: '2026-12-23'
+terms:
+- term: Sufficient information
+  level: criterion
+  definition: Does the MCQ provide enough information to arrive at an answer?
+  definition_verbatim: true
+  location: Figure 4
+  scale: Yes / No / N/A or Don't know
+- term: Correct answer
+  level: criterion
+  definition: Is there a correct answer listed in the options? Is the option marked “correct” actually correct?
+  definition_verbatim: true
+  location: Figure 4
+  scale: Yes / correct answer not marked / multiple correct / no correct answer / N/A
+- term: Unique choices
+  level: criterion
+  definition: Are the options distinct from each other, ensuring they are unique choices?
+  definition_verbatim: true
+  location: Figure 4
+  scale: Yes / some too similar / all too similar / N/A
+- term: No obviously wrong choice
+  level: criterion
+  definition: Is the MCQ free from obviously-wrong options?
+  definition_verbatim: true
+  location: Figure 4
+  scale: Yes / options give away the correct answer / obviously wrong options / N/A
+- term: Correct code
+  level: criterion
+  definition: If code is present in the question prompt OR in the correct answer, is it syntactically and logically
+    correct?
+  definition_verbatim: true
+  location: Figure 4
+  scale: Yes / minor issues / incomprehensible / N/A
+- term: LO alignment
+  level: criterion
+  definition: Does correctly answering the MCQ help in achieving the learning objective?
+  definition_verbatim: true
+  location: Figure 4
+  scale: Yes / Maybe (significant gap) / No / N/A
+notes: Short names are those of Table 3; the questions are read from the rubric in Figure 4.

@@ -1,0 +1,43 @@
+entry: arguagent-argument-scoring
+sources:
+- https://arxiv.org/abs/2604.23449
+extracted: '2026-12-23'
+terms:
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: measures ordinal agreement adjusted for chance, weighting larger disagreements more heavily
+  definition_verbatim: true
+  location: Scoring validation section
+  scale: argument quality levels 0-4
+- term: exact match
+  level: metric
+  definition: percentage of identical scores
+  definition_verbatim: true
+  location: Scoring validation section
+- term: mean absolute error (MAE)
+  level: metric
+  definition: average magnitude of score differences
+  definition_verbatim: true
+  location: Scoring validation section
+- term: Pearson correlation
+  level: metric
+  definition: Linear correlation between model and human consensus scores.
+  definition_verbatim: false
+  location: Scoring validation section
+- term: Within ± 1 Level
+  level: metric
+  definition: Share of model scores within one level of the human consensus.
+  definition_verbatim: false
+  location: Results table
+- term: Bias (AI – Human)
+  level: metric
+  definition: Mean signed difference between model and human scores.
+  definition_verbatim: false
+  location: Results table
+- term: argumentation quality
+  level: dimension
+  definition: The level (0-4) assigned to a student argument under the study's rubric.
+  definition_verbatim: false
+  location: Rubric section
+  scale: 0-4
+notes: The single scored construct is argumentation quality on a five-level rubric.

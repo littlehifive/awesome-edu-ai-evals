@@ -1,0 +1,22 @@
+entry: idealign
+sources:
+- https://arxiv.org/abs/2509.02855
+extracted: '2026-12-23'
+terms:
+- term: idea-level similarity
+  level: criterion
+  definition: Experts pick the most dissimilar of three annotations along a specified domain-relevant criterion,
+    e.g. what change to the student's writing is being recommended; choices are aggregated into pairwise similarity
+    scores.
+  definition_verbatim: false
+  location: Section 4.1
+  scale: pick-the-odd-one-out, aggregated to pairwise similarity
+- term: Spearman rank correlation
+  level: metric
+  definition: Correlation between the pair ranking from an automated measure and the ranking from expert judgments;
+    higher means better alignment.
+  definition_verbatim: false
+  location: Section 4.5, Table 2
+  scale: -1 to 1
+notes: The measures validated against experts (BLEU, embedding cosine similarity, topic-distribution divergence,
+  LLM-as-a-judge) are candidates under test rather than criteria.

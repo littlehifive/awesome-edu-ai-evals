@@ -1,0 +1,32 @@
+entry: enem-item-difficulty-benchmark
+sources:
+- https://arxiv.org/abs/2602.06631
+extracted: '2026-12-23'
+terms:
+- term: Root Mean Squared Error (RMSE)
+  level: metric
+  definition: Root mean squared difference between predicted and IRT-based difficulty.
+  definition_verbatim: false
+  location: Section 4.6
+  scale: 1-10 difficulty
+- term: Spearman rank correlation
+  level: metric
+  definition: Rank correlation between predicted and IRT-derived difficulty; the primary endpoint.
+  definition_verbatim: false
+  location: Section 4.6
+- term: MAE
+  level: metric
+  definition: Mean absolute difference between predicted and IRT-based difficulty.
+  definition_verbatim: false
+  location: Section 4.6
+- term: exact match (EM)
+  level: metric
+  definition: Share of predictions equal to the IRT-based difficulty level.
+  definition_verbatim: false
+  location: Section 4.6
+- term: within 1 accuracy (W1A)
+  level: metric
+  definition: Share of predictions within one level of the IRT-based difficulty.
+  definition_verbatim: false
+  location: Section 4.6
+notes: Also reports signed residual shifts across country cues (bias probe).

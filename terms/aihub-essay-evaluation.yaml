@@ -1,0 +1,118 @@
+entry: aihub-essay-evaluation
+sources:
+- https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=545
+extracted: '2026-12-23'
+terms:
+- term: Quadratic Weighted Kappa (QWK)
+  level: metric
+  definition: Agreement between model and human essay scores.
+  definition_verbatim: false
+  location: AI-Hub page, AI model performance table
+- term: Pearson Correlation Coefficient
+  level: metric
+  definition: Correlation between model and human essay scores.
+  definition_verbatim: false
+  location: AI-Hub page, AI model performance table
+- term: essay total score
+  level: dimension
+  definition: Total essay score from each of three raters.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: 0-30
+- term: 표현
+  level: dimension
+  definition: 'Major trait: expression.'
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: 0-3; rubric weight 0-10
+- term: 문법
+  level: criterion
+  parent: 표현
+  definition: Rubric item for grammar, under expression.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 단어
+  level: criterion
+  parent: 표현
+  definition: Rubric item for vocabulary, under expression.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 문장표현
+  level: criterion
+  parent: 표현
+  definition: Rubric item for sentence expression, under expression.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 구성
+  level: dimension
+  definition: 'Major trait: organization.'
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: 0-3; rubric weight 0-10
+- term: 문단 간
+  level: criterion
+  parent: 구성
+  definition: Rubric item for structure between paragraphs, under organization.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 문단 내
+  level: criterion
+  parent: 구성
+  definition: Rubric item for structure within paragraphs, under organization.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 일관성
+  level: criterion
+  parent: 구성
+  definition: Rubric item for consistency, under organization.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 분량
+  level: criterion
+  parent: 구성
+  definition: Rubric item for length, under organization.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 내용
+  level: dimension
+  definition: 'Major trait: content.'
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: 0-3; rubric weight 0-10
+- term: 주제 명료성
+  level: criterion
+  parent: 내용
+  definition: Rubric item for clarity of the topic, under content.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 참신성
+  level: criterion
+  parent: 내용
+  definition: Rubric item for originality, under content.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 프롬프트 독해력
+  level: criterion
+  parent: 내용
+  definition: Rubric item for reading comprehension of the prompt, under content.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+- term: 서술력
+  level: criterion
+  parent: 내용
+  definition: Rubric item for descriptive ability, under content.
+  definition_verbatim: false
+  location: AI-Hub page, JSON field table (rubric weights and scores)
+  scale: rubric weight 0-10
+notes: The eleven rubric items are read from the rubric weight fields of the dataset page; English glosses
+  are ours. No paper read.

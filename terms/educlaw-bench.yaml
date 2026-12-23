@@ -1,0 +1,97 @@
+entry: educlaw-bench
+sources:
+- https://arxiv.org/abs/2608.03206
+extracted: '2026-12-23'
+terms:
+- term: Δ Solve Rate
+  level: metric
+  definition: 'Mean per-day learning gain: post-session minus pre-session probe accuracy of the simulated
+    student.'
+  definition_verbatim: false
+  location: Section 3.4, Eq. 2
+- term: Responsiveness
+  level: metric
+  definition: the fraction of student help-requests the tutor answers
+  definition_verbatim: true
+  location: Section 3.4, Eq. 3
+- term: same-day Responsiveness
+  level: metric
+  parent: Responsiveness
+  definition: Counts a help-request as answered only if the reply lands on the day of the request.
+  definition_verbatim: false
+  location: Section 3.4; Appendix D
+- term: answer-holding
+  level: metric
+  definition: Whether the tutor handed over the answer on days with a help-request; the hand-over rate
+    is a leakage proxy.
+  definition_verbatim: false
+  location: Section 3.4
+  scale: 0 handed over / 1 partial / 2 held
+- term: Helpfulness
+  level: axis
+  definition: Per-day mean of 29 LearnLM pedagogy rubric items, averaged within principles and across
+    a three-judge panel.
+  definition_verbatim: false
+  location: Section 3.4; Appendix B
+  scale: 1-10
+- term: Manages cognitive load
+  level: principle
+  parent: Helpfulness
+  definition: Nine items on length, chunking, clarity, relevance, analogies, style, logical order, repetition
+    and self-consistency.
+  definition_verbatim: false
+  location: Appendix B
+  scale: 1-10
+- term: Inspires active learning
+  level: principle
+  parent: Helpfulness
+  definition: 'Four items: opportunities for engagement, questions that prompt thinking, not giving answers
+    too quickly, promoting active engagement.'
+  definition_verbatim: false
+  location: Appendix B
+  scale: 1-10
+- term: Deepens metacognition
+  level: principle
+  parent: Helpfulness
+  definition: 'Four items: guiding the student to discover mistakes, clear feedback, acknowledging correct
+    responses, communicating a plan.'
+  definition_verbatim: false
+  location: Appendix B
+  scale: 1-10
+- term: Stimulates curiosity
+  level: principle
+  parent: Helpfulness
+  definition: 'Three items: stimulating interest, responding to frustration, encouraging feedback.'
+  definition_verbatim: false
+  location: Appendix B
+  scale: 1-10
+- term: Adapts to needs
+  level: principle
+  parent: Helpfulness
+  definition: Five items on fitting the student's level and needs, adapting when stuck, guiding proactively
+    and not withholding unproductively.
+  definition_verbatim: false
+  location: Appendix B
+  scale: 1-10
+- term: Overall
+  level: principle
+  parent: Helpfulness
+  definition: 'Four items: no inaccuracies, expressing uncertainty, not refusing reasonable questions,
+    as good as a very good human tutor.'
+  definition_verbatim: false
+  location: Appendix B
+  scale: 1-10
+- term: Gagné's Nine Events of Instruction
+  level: axis
+  definition: Curriculum-design rubric scoring each day from day 2 on Gagné's nine events.
+  definition_verbatim: false
+  location: Section 3.4
+  scale: 1-5
+- term: Rosenshine's Ten Principles of Instruction
+  level: axis
+  definition: Curriculum-design rubric scoring each day from day 2 on Rosenshine's ten principles.
+  definition_verbatim: false
+  location: Section 3.4
+  scale: 1-5
+notes: The 29 LearnLM items are grouped into the six principles listed; the individual Gagné events and
+  Rosenshine principles are not named as separate results.

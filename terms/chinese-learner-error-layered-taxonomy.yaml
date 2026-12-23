@@ -1,0 +1,129 @@
+entry: chinese-learner-error-layered-taxonomy
+sources:
+- https://arxiv.org/abs/2609.02153
+extracted: '2026-12-23'
+terms:
+- term: edit operation
+  level: dimension
+  definition: The operation records the observable change from the learner text to the selected correction, before any finer linguistic or pedagogical interpretation.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Missing (M)
+  level: category
+  parent: edit operation
+  definition: M is used when the correction inserts missing material
+  definition_verbatim: true
+  location: Section 3.1
+- term: Replacement (R)
+  level: category
+  parent: edit operation
+  definition: R when it exchanges one form for another
+  definition_verbatim: true
+  location: Section 3.1
+- term: Unnecessary (U)
+  level: category
+  parent: edit operation
+  definition: U when it deletes redundant material.
+  definition_verbatim: true
+  location: Section 3.1
+- term: Word Order (WO)
+  level: category
+  parent: edit operation
+  definition: WO marks word- and phrase-level reordering only
+  definition_verbatim: true
+  location: Section 3.1
+- term: Character Order (CO)
+  level: category
+  parent: edit operation
+  definition: Orthographic-only operation for character transpositions within a word.
+  definition_verbatim: false
+  location: Section 3.1
+- term: orthographic subtype
+  level: dimension
+  definition: Subtype for orthographic errors, recorded with the operation as OP:ORTH:SUBTYPE.
+  definition_verbatim: false
+  location: Section 3.2
+- term: phon
+  level: category
+  parent: orthographic subtype
+  definition: phon marks a substitution between characters with identical or closely similar pronunciations but no salient visual similarity
+  definition_verbatim: false
+  location: Section 3.2
+- term: shape
+  level: category
+  parent: orthographic subtype
+  definition: shape marks visually similar characters with different pronunciations
+  definition_verbatim: true
+  location: Section 3.2
+- term: complex
+  level: category
+  parent: orthographic subtype
+  definition: complex is used when the characters are similar in both pronunciation and shape.
+  definition_verbatim: true
+  location: Section 3.2
+- term: order
+  level: category
+  parent: orthographic subtype
+  definition: order marks the correct characters in reversed order within one word
+  definition_verbatim: true
+  location: Section 3.2
+- term: punc
+  level: category
+  parent: orthographic subtype
+  definition: punc marks the replacement, omission, or redundancy of a punctuation mark.
+  definition_verbatim: true
+  location: Section 3.2
+- term: linguistic domain
+  level: dimension
+  definition: 'A broad linguistic domain assigned to each non-orthographic edit: Lexical-Content, Lexical-Functional or Structural.'
+  definition_verbatim: false
+  location: Section 3.3
+- term: LEX-CONT
+  level: category
+  parent: linguistic domain
+  definition: LEX-CONT (Lexical-Content) errors involve choosing an inappropriate content word while the word’s grammatical role remains stable.
+  definition_verbatim: true
+  location: Section 3.3
+- term: LEX-FUNC
+  level: category
+  parent: linguistic domain
+  definition: LEX-FUNC (Lexical-Functional) errors involve choosing the wrong item from a relatively small set of grammatical words while the surrounding construction remains otherwise intact.
+  definition_verbatim: true
+  location: Section 3.3
+- term: STRUCT
+  level: category
+  parent: linguistic domain
+  definition: 'STRUCT (Structural) errors concern phrase and clause structure: whether a required element is present, correctly positioned, and correctly combined with its neighbors.'
+  definition_verbatim: true
+  location: Section 3.3
+- term: part of speech
+  level: dimension
+  definition: The part of speech associated with the edited item, span, or construction.
+  definition_verbatim: false
+  location: Sections 3.3-3.4
+- term: Extension code
+  level: dimension
+  definition: An optional code that identifies the functional item or construction involved in a non-orthographic error.
+  definition_verbatim: false
+  location: Section 4
+- term: Pairwise (%)
+  level: metric
+  definition: Raw agreement records how often two labels match
+  definition_verbatim: true
+  location: Section 6, Table 5
+- term: Fleiss’ κ
+  level: metric
+  definition: Agreement among the five models on each layer, adjusted for agreement expected by chance.
+  definition_verbatim: false
+  location: Section 6, Table 5
+- term: Krippendorff’s α
+  level: metric
+  definition: Agreement among the five models on each layer, adjusted for agreement expected by chance.
+  definition_verbatim: false
+  location: Section 6, Table 5
+- term: Panel label vs. expert (%)
+  level: metric
+  definition: Share of items where the most common model label matches the expert reference.
+  definition_verbatim: false
+  location: Section 6, Table 5
+notes: Terms are the annotation layers that LLM labels are judged on. The POS tags (VERB, NOUN, ADJ, ADV, PART, AUX, PREP, CLF, CONJ, X) and the extension families (e.g. TEMP, ADD, CONT, LINK, LOC, ASP, MOD, FOC, CONST, ARG, DEG, COMP, STR, NEG, CLF) are not listed one by one.

@@ -1,0 +1,41 @@
+entry: tutorlens
+sources:
+- https://github.com/cyoon47/TutorLens
+extracted: '2026-12-23'
+terms:
+- term: rating
+  level: metric
+  definition: rate the quality of the candidate tutor turn on a scale of 1 to 10 based on how well it
+    satisfies the rubric
+  definition_verbatim: true
+  location: scoring_pipeline/score_responses.py (judge prompt)
+  scale: 1-10
+- term: Essential
+  level: category
+  definition: Rubric item type with weight 4 or 5; the judge is told that Essential items failing should
+    significantly lower the score.
+  definition_verbatim: false
+  location: rubric_generation/generate_rubrics.py; score_responses.py
+  scale: weight 4-5
+- term: Important
+  level: category
+  definition: Rubric item type with weight 2 or 3.
+  definition_verbatim: false
+  location: rubric_generation/generate_rubrics.py
+  scale: weight 2-3
+- term: Optional
+  level: category
+  definition: Rubric item type for a move that would make the response noticeably richer but whose absence
+    does not make the response bad (weight 1).
+  definition_verbatim: false
+  location: rubric_generation/generate_rubrics.py
+  scale: weight 1
+- term: Pitfall
+  level: category
+  definition: Rubric item type naming a move the response should avoid (weight -1 or -2).
+  definition_verbatim: false
+  location: rubric_generation/generate_rubrics.py
+  scale: weight -1 to -2
+notes: Each snapshot has 4-8 dialogue-specific weighted items, not listed here. The judge returns one
+  holistic rating. The rubric generator is grounded in principles (learner ownership, contingent support,
+  avoiding non-guidance and takeover, targeting the current bottleneck) that are not scored separately.

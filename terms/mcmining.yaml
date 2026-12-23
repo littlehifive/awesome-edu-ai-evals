@@ -1,0 +1,29 @@
+entry: mcmining
+sources:
+- https://arxiv.org/abs/2510.08827
+extracted: '2026-12-23'
+terms:
+- term: Precision
+  level: metric
+  definition: Share of predicted misconceptions that match the ground truth or are validated as novel by the LLM
+    judge.
+  definition_verbatim: false
+  location: Section 5.2 (MCMiner evaluation)
+- term: Recall
+  level: metric
+  definition: Share of ground-truth misconceptions that the model identifies.
+  definition_verbatim: false
+  location: Section 5.2 (MCMiner evaluation)
+- term: F1-Score
+  level: metric
+  definition: Harmonic mean of precision and recall on misconception matches.
+  definition_verbatim: false
+  location: Section 5.2 (MCMiner evaluation)
+- term: Accuracy
+  level: metric
+  definition: Share of correct outcomes, counting matched or validated misconceptions and correctly reported absence
+    of a misconception.
+  definition_verbatim: false
+  location: Section 5.2 (MCMiner evaluation)
+notes: True and false positives and negatives are decided by an LLM judge (semantic match plus validation of novel
+  misconceptions).

@@ -1,0 +1,21 @@
+entry: cerm
+sources:
+- https://zenodo.org/records/25016971
+extracted: '2026-12-23'
+terms:
+- term: Sensitivity
+  level: metric
+  definition: Sensitivity is the share of pairs whose score fell.
+  definition_verbatim: true
+  location: README, What the study does
+- term: mean_change
+  level: metric
+  definition: Mean of original score minus edited score over pairs.
+  definition_verbatim: false
+  location: code/v2/analyze_v3.py
+- term: SDM
+  level: metric
+  definition: Mean size of the score drop among pairs whose score fell.
+  definition_verbatim: false
+  location: code/v2/analyze_v3.py
+notes: Computed separately for removal edits (score should fall) and control edits (score should not).

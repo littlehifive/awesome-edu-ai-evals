@@ -1,0 +1,42 @@
+entry: sbrcs-reading-qg
+sources:
+- https://arxiv.org/abs/2204.02908
+extracted: '2026-12-23'
+terms:
+- term: BLEURT
+  level: metric
+  definition: BLEURT is a BERT-based model that uses multi-task learning to evaluate a generated text
+    by giving it a value mostly between 0.0 and 1.0.
+  definition_verbatim: true
+  location: Evaluation metrics section
+  scale: mostly 0.0-1.0
+- term: BLEU
+  level: metric
+  definition: Standard n-gram (1-4) overlap with the reference questions.
+  definition_verbatim: false
+  location: Evaluation metrics section; Table 2
+- term: Answerability
+  level: criterion
+  definition: Mechanical Turk rating of whether the generated question can be answered from the story.
+  definition_verbatim: false
+  location: Human evaluation, Table 4
+  scale: 1-5
+- term: Fluency
+  level: criterion
+  definition: Mechanical Turk rating of how fluent the generated question is.
+  definition_verbatim: false
+  location: Human evaluation, Table 4
+  scale: 1-5
+- term: Grammaticality
+  level: criterion
+  definition: Mechanical Turk rating of how grammatical the generated question is.
+  definition_verbatim: false
+  location: Human evaluation, Table 4
+  scale: 1-5
+- term: accuracy
+  level: metric
+  definition: Whether annotators assign the generated question the targeted comprehension skill.
+  definition_verbatim: false
+  location: Impact of Skill Name Token
+notes: Nine comprehension skills and the literal/inferential label are question labels, not listed as
+  terms.

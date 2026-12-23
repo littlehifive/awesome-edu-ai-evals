@@ -1,0 +1,43 @@
+entry: k12-bench
+sources:
+- https://arxiv.org/abs/2605.09635
+extracted: '2026-12-23'
+terms:
+- term: EM
+  level: metric
+  definition: exact match (per-instance all-or-nothing, averaged across instances)
+  definition_verbatim: true
+  location: Table 3 caption; Section 5.1
+  scale: '%'
+- term: F1
+  level: metric
+  definition: 'F1 is the instance-level (example-based) macro F1: we compute precision/recall/F1 on each instance’s option-label set, then average across instances.'
+  definition_verbatim: true
+  location: Table 3 caption; Section 5.1
+  scale: '%'
+- term: GROUND
+  level: category
+  definition: 'Knowledge Grounding: select the concepts or skills an exercise tests, or the exercises that assess a concept or skill.'
+  definition_verbatim: false
+  location: Section 4.1
+- term: PREREQ
+  level: category
+  definition: 'Prerequisite Reasoning: select a concept''s prerequisite closure or its most direct successors.'
+  definition_verbatim: false
+  location: Section 4.1
+- term: NEIGHBOR
+  level: category
+  definition: Neighbor Recommendation task family over related knowledge-graph entities.
+  definition_verbatim: false
+  location: Section 4.1
+- term: EVIDENCE
+  level: category
+  definition: 'Experiment Evidence Chain: select the experiments that verify a concept, or the concepts an experiment verifies.'
+  definition_verbatim: false
+  location: Section 4.1
+- term: LOCATE
+  level: category
+  definition: 'Cross-Chapter Indexing: select the chapters where an entity first appears, or a chapter''s prerequisite chapters.'
+  definition_verbatim: false
+  location: Section 4.1
+notes: EM and F1 are reported for each of the five task families and overall.

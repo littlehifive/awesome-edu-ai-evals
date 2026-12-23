@@ -1,0 +1,41 @@
+entry: int-bench
+sources:
+- https://arxiv.org/abs/2607.21306
+extracted: '2026-12-23'
+terms:
+- term: Intervention Frequency
+  level: metric
+  definition: The proportion of episodes where the teacher assists
+  definition_verbatim: true
+  location: Section 3.2
+- term: Intervention Timing
+  level: metric
+  definition: We define the absolute timing as the length of the reasoning trace (e.g., number of characters) revealed
+    before the intervention. The relative timing is the normalized point of intervention
+  definition_verbatim: true
+  location: Section 3.2
+  scale: relative timing 0-1; near 0 is early
+- term: Immediate Helpfulness
+  level: metric
+  definition: Average signed change in answer correctness following an intervention, over intervened episodes.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: -1 to 1
+- term: Generalization Helpfulness
+  level: metric
+  definition: Change in correctness on a variant problem with problem or intervention context relative to no context.
+  definition_verbatim: false
+  location: Section 3.5
+  scale: -1 to 1
+- term: functional role
+  level: dimension
+  definition: How the intervention supports the student.
+  definition_verbatim: false
+  location: Section 5.4, Table 1, Appendix C.3
+- term: solution leakage
+  level: dimension
+  definition: the extent to which the message directly discloses the solution
+  definition_verbatim: true
+  location: Section 5.4, Table 1, Appendix C.3
+notes: Functional role and solution leakage categorize intervention messages in the 30-question human comparison;
+  their categories are in Table 1 and Appendix C.3.

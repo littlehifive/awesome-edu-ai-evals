@@ -1,0 +1,55 @@
+entry: icnale-key-point-detection
+sources:
+- http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.146.pdf
+extracted: '2026-12-23'
+terms:
+- term: precision
+  level: metric
+  definition: the proportion of LLM-predicted spans found in the reference annotations
+  definition_verbatim: true
+  location: Section 4.2, Evaluation and Table 3
+- term: recall
+  level: metric
+  definition: the proportion of reference spans correctly identified by the models
+  definition_verbatim: true
+  location: Section 4.2, Evaluation and Table 3
+- term: F1 score
+  level: metric
+  definition: Calculated from precision and recall, under exact and partial span match.
+  definition_verbatim: false
+  location: Section 4.2, Evaluation and Table 3
+- term: accuracy
+  level: metric
+  definition: Used for position spans, position tags and clarity tags.
+  definition_verbatim: false
+  location: Section 4.2, Evaluation and Table 3
+- term: position
+  level: category
+  definition: 'Content element whose spans models must locate and label: position.'
+  definition_verbatim: false
+  location: Section 4.2, Evaluation and Table 3
+- term: claim
+  level: category
+  definition: 'Content element whose spans models must locate and label: claim.'
+  definition_verbatim: false
+  location: Section 4.2, Evaluation and Table 3
+- term: evidence
+  level: category
+  definition: 'Content element whose spans models must locate and label: evidence.'
+  definition_verbatim: false
+  location: Section 4.2, Evaluation and Table 3
+- term: rebuttal
+  level: category
+  definition: 'Content element whose spans models must locate and label: rebuttal.'
+  definition_verbatim: false
+  location: Section 4.2, Evaluation and Table 3
+- term: conclusion
+  level: category
+  definition: 'Content element whose spans models must locate and label: conclusion.'
+  definition_verbatim: false
+  location: Section 4.2, Evaluation and Table 3
+- term: clarity
+  level: dimension
+  definition: Label of how clearly a position or supporting element is expressed.
+  definition_verbatim: false
+  location: Figure 2, Tables 1-3

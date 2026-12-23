@@ -1,0 +1,39 @@
+entry: nl2scratch
+sources:
+- https://arxiv.org/abs/2606.22061
+extracted: '2026-12-23'
+terms:
+- term: exact match (EM)
+  level: metric
+  definition: Exact agreement between the generated and reference Scratch program.
+  definition_verbatim: false
+  location: Metrics paragraph
+- term: token-level F1
+  level: metric
+  definition: Token overlap between generated and reference program.
+  definition_verbatim: false
+  location: Metrics paragraph
+- term: parse success (PS)
+  level: metric
+  definition: Whether the generated program is valid for the Scratch parser.
+  definition_verbatim: false
+  location: Metrics paragraph
+- term: SAC
+  level: metric
+  definition: a slot-level measure of semantic agreement.
+  definition_verbatim: true
+  location: Section 3.2, Eq. 1; Metrics paragraph
+  scale: 0-1; reported as Avg, = 100%, >= 85%
+- term: SACnl
+  level: metric
+  parent: SAC
+  definition: SACnl evaluates alignment between a generated program and its input natural-language description
+  definition_verbatim: true
+  location: Metrics paragraph
+- term: SACref
+  level: metric
+  parent: SAC
+  definition: Slot-level semantic alignment between the generated program and the reference program.
+  definition_verbatim: false
+  location: Metrics paragraph
+notes: SAC slots include event types, actions, control-flow constructs, numeric arguments and named entities.

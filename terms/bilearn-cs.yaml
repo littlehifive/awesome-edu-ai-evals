@@ -1,0 +1,46 @@
+entry: bilearn-cs
+sources:
+- https://arxiv.org/abs/2607.15738
+extracted: '2026-12-23'
+terms:
+- term: Correctness
+  level: metric
+  definition: Correctness is the percentage of responses judged conceptually and programmatically valid.
+  definition_verbatim: true
+  location: Section 3.6
+- term: Grounding
+  level: metric
+  definition: Grounding is the fraction of response claims supported by retrieved evidence
+  definition_verbatim: true
+  location: Section 3.6, Eq. 3
+- term: Hallucination
+  level: metric
+  definition: Hallucination is the fraction of unsupported claims presented as factual feedback
+  definition_verbatim: true
+  location: Section 3.6, Eq. 4
+- term: Direct-answer leakage
+  level: metric
+  definition: Violations of the instructor assistance policy over restricted prompts, measured by policy-based
+    labels and rule-assisted flags for complete code, unexplained final answers or step-by-step completion
+    when hints are required.
+  definition_verbatim: false
+  location: Section 3.6, Eq. 5
+- term: Rubric alignment
+  level: criterion
+  definition: How well the response follows the course rubric's assistance policy.
+  definition_verbatim: false
+  location: Results table; Section 3.6
+- term: pedagogical usefulness
+  level: criterion
+  definition: Human-rated usefulness of the response for learning.
+  definition_verbatim: false
+  location: Section 3.6
+  scale: ordinal
+- term: hint-level appropriateness
+  level: criterion
+  definition: Human-rated suitability of the level of help given.
+  definition_verbatim: false
+  location: Section 3.6
+  scale: ordinal
+notes: Three graduate TAs rated shuffled outputs. A student pilot also measures post-test accuracy and
+  normalized learning gain (learner outcomes, not listed).

@@ -1,0 +1,116 @@
+entry: script-chatbot-feedback-requests
+sources:
+- https://arxiv.org/abs/2507.17258
+extracted: '2026-12-23'
+terms:
+- term: Number of problem-solving steps
+  level: criterion
+  definition: Number of problem-solving steps SCRIPT provides in a response.
+  definition_verbatim: true
+  location: Section 3.3 (Data Analysis); Table 3
+  scale: single step / multiple steps / multiple steps with explicit next step
+- term: Solution provided
+  level: criterion
+  definition: Solution provided to the task (partial or complete), whereas no full solution should be
+    generated.
+  definition_verbatim: true
+  location: Section 3.3 (Data Analysis); Table 3
+  scale: partial / complete
+- term: Code examples
+  level: criterion
+  definition: SCRIPT is instructed to provide only simple examples.
+  definition_verbatim: true
+  location: Section 3.3 (Data Analysis); Table 3
+  scale: simple / complex
+- term: Code templates
+  level: criterion
+  definition: SCRIPT may provide code templates to students, consisting of structural frameworks for a
+    function, loop, or conditional headers.
+  definition_verbatim: true
+  location: Section 3.3 (Data Analysis); Table 3
+  scale: provided / completed
+- term: Code Corrections
+  level: criterion
+  definition: SCRIPT should correct students' code by pointing out the mistake and providing hints.
+  definition_verbatim: true
+  location: Section 3.3 (Data Analysis); Table 3
+  scale: count
+- term: Correctness of response
+  level: criterion
+  definition: Whether the chatbot response is correct.
+  definition_verbatim: false
+  location: Section 3.3 (Data Analysis); Table 3
+  scale: correct / partially correct / incorrect
+- term: Match of requested and generated feedback type
+  level: criterion
+  definition: Comparison of the feedback type a student requested with the type(s) evident in the response.
+  definition_verbatim: false
+  location: Section 3.3 (Data Analysis); Table 3
+  scale: match / over-match / partial match / mismatch
+- term: thumbs-up or down
+  level: other
+  definition: Students can rate each GenAI response with a thumbs-up or down feedback, and via textual
+    comments (all optional).
+  definition_verbatim: true
+  location: Section 3.1
+  scale: binary
+- term: knowledge of result (KR)
+  level: category
+  definition: Feedback type from the Keuning et al. (2018) typology, coded for each student request and
+    chatbot response.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: up to 3 codes per unit
+- term: knowledge of correct result (KCR)
+  level: category
+  definition: Feedback type from the Keuning et al. (2018) typology, coded for each student request and
+    chatbot response.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: up to 3 codes per unit
+- term: knowledge of performance (KP)
+  level: category
+  definition: Feedback type from the Keuning et al. (2018) typology, coded for each student request and
+    chatbot response.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: up to 3 codes per unit
+- term: knowledge about task constraints (KTC)
+  level: category
+  definition: Feedback type from the Keuning et al. (2018) typology, coded for each student request and
+    chatbot response.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: up to 3 codes per unit
+- term: knowledge about concepts (KC)
+  level: category
+  definition: Feedback type from the Keuning et al. (2018) typology, coded for each student request and
+    chatbot response.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: up to 3 codes per unit
+- term: knowledge about mistakes (KM)
+  level: category
+  definition: Feedback type from the Keuning et al. (2018) typology, coded for each student request and
+    chatbot response.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: up to 3 codes per unit
+- term: knowledge on how to proceed (KH)
+  level: category
+  definition: Feedback type from the Keuning et al. (2018) typology, coded for each student request and
+    chatbot response.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: up to 3 codes per unit
+- term: knowledge about meta-cognition (KMC)
+  level: category
+  definition: Feedback type from the Keuning et al. (2018) typology, coded for each student request and
+    chatbot response.
+  definition_verbatim: false
+  location: Section 3.3
+  scale: up to 3 codes per unit
+notes: 'Also coded inductively, mostly as conversational or system categories: technical (TEC), social
+  (SoI), off-topic (OFT), technical error (TE), new task (TR), offensive (OFF), denied request (DENY),
+  plus prompt-only ANS, WHAT, IN, HACK. Their definitions are in the OSF data publication, which was not
+  read (OSF API returned a server error).'

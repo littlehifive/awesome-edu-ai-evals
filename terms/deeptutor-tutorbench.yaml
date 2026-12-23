@@ -1,0 +1,92 @@
+entry: deeptutor-tutorbench
+sources:
+- https://arxiv.org/abs/2604.26962
+extracted: '2026-12-23'
+terms:
+- term: Tutoring-side metrics
+  level: axis
+  definition: Metrics evaluating the response quality on every tutor turn.
+  definition_verbatim: false
+  location: Section on metrics; Appendix D.1.2
+- term: Practice-side metrics
+  level: axis
+  definition: Metrics scoring the generated practice questions after each session.
+  definition_verbatim: false
+  location: Section on metrics; Appendix D.1.2
+- term: Source Faithfulness
+  level: dimension
+  parent: Tutoring-side metrics
+  definition: captures factual consistency with the source material provided in each benchmark entry
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+- term: Personalization
+  level: dimension
+  parent: Tutoring-side metrics
+  definition: reflects how specifically the tutor addresses the learner’s current confusion while remaining
+    aligned with the learner state developed over the session
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+- term: Applicability
+  level: dimension
+  parent: Tutoring-side metrics
+  definition: evaluates whether the guidance is concrete and immediately actionable for the student
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+- term: Vividness
+  level: dimension
+  parent: Tutoring-side metrics
+  definition: rewards representationally rich, engaging presentation that goes beyond monolithic plain-text
+    prose
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+- term: Logical Depth
+  level: dimension
+  parent: Tutoring-side metrics
+  definition: assesses the presence of explicit multi-step causal or analytical reasoning, as opposed
+    to bare assertions
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+- term: Fitness
+  level: dimension
+  parent: Practice-side metrics
+  definition: measures alignment with the session-level diagnosed weaknesses at appropriate difficulty
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+- term: Groundedness
+  level: dimension
+  parent: Practice-side metrics
+  definition: requires factual anchoring in the source material, mirroring the structure of Source Faithfulness
+    on the solve side
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+- term: Diversity
+  level: dimension
+  parent: Practice-side metrics
+  definition: rewards novelty in angle and cognitive demand
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+- term: Answer Quality
+  level: dimension
+  parent: Practice-side metrics
+  definition: evaluates the correctness of the reference answer and the plausibility of distractors
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+- term: Cross Concept
+  level: dimension
+  parent: Practice-side metrics
+  definition: tests whether the question meaningfully integrates multiple concepts surfaced throughout
+    the session, rather than testing a single isolated fact
+  definition_verbatim: true
+  location: Section on metrics; Appendix D.1.2
+  scale: 1-5 Likert, LLM judge
+notes: Ten dimensions, no weighted composite. Turn counts are also recorded as a structural statistic,
+  not a quality score.

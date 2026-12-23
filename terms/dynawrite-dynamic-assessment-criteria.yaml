@@ -1,0 +1,49 @@
+entry: dynawrite-dynamic-assessment-criteria
+sources:
+- https://arxiv.org/abs/2505.00931
+extracted: '2026-12-23'
+terms:
+- term: Consistency
+  level: criterion
+  definition: the feedback focuses on the same error throughout all four feedback iterations in the event
+    more than one error exists.
+  definition_verbatim: true
+  location: Section IV-B
+  scale: binary
+- term: Gradation
+  level: criterion
+  definition: the feedback gradually becomes more explicit.
+  definition_verbatim: true
+  location: Section IV-B
+  scale: binary
+- term: Resolution
+  level: criterion
+  definition: where necessary the fourth iteration resolves the target error and improves the sentence.
+  definition_verbatim: true
+  location: Section IV-B
+  scale: binary
+- term: usable
+  level: other
+  definition: When all three of these criteria were met, the feedback was evaluated as usable; when any
+    of these three were absent, it was judged unusable.
+  definition_verbatim: true
+  location: Section IV-B
+  scale: usable / unusable
+- term: precision
+  level: metric
+  definition: Classification precision of grammatical error detection against two authors' labels.
+  definition_verbatim: false
+  location: Section IV-A, Table 7
+- term: recall
+  level: metric
+  definition: Classification recall of grammatical error detection against two authors' labels.
+  definition_verbatim: false
+  location: Section IV-A, Table 7
+- term: F1 score
+  level: metric
+  definition: Harmonic mean of precision and recall for grammatical error detection.
+  definition_verbatim: false
+  location: Section IV-A, Table 7
+notes: Table 2 gives a four-level explicitness scale for hints (Implicit Hint, Probing Question, Error
+  location, Explicit Correction); it describes hint levels, not scored criteria. Response-time measures
+  of the platform are left out.

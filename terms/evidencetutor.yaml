@@ -1,0 +1,57 @@
+entry: evidencetutor
+sources:
+- https://zenodo.org/records/24436658
+extracted: '2026-12-23'
+terms:
+- term: Mistake Identification
+  level: dimension
+  definition: Has the tutor identified a mistake in a student's response?
+  definition_verbatim: true
+  location: new_testset annotation guideline (v2.1), release archive
+  scale: Yes / To some extent / No
+- term: Mistake Location
+  level: dimension
+  definition: Does the tutor's response accurately point to a genuine mistake and its location?
+  definition_verbatim: true
+  location: new_testset annotation guideline (v2.1), release archive
+  scale: Yes / To some extent / No
+- term: pairwise accuracy
+  level: metric
+  definition: Percentage of reply pairs within a dialogue that a scorer orders in agreement with the human
+    labels, computed separately for Mistake Location and Mistake Identification.
+  definition_verbatim: false
+  location: analysis outputs (t11_eval.md)
+  scale: percent
+- term: context accuracy
+  level: metric
+  definition: Diagnostic score reported as 'ctx' on seen and held-out items, for whether a scorer gets
+    crossed cases right per context.
+  definition_verbatim: false
+  location: results/extracted_results/runs/stage2/TABLE.md
+  scale: percent
+- term: joint accuracy
+  level: metric
+  definition: 'Diagnostic score reported as ''joint'' on seen and held-out items: the scorer must be right
+    for both student solutions of a crossed pair.'
+  definition_verbatim: false
+  location: results/extracted_results/runs/stage2/TABLE.md
+  scale: percent
+- term: Invariance pass
+  level: metric
+  definition: Share of meaning-preserving perturbations under which the scorer keeps its judgement.
+  definition_verbatim: false
+  location: results/extracted_results/runs/stage2/TABLE.md
+  scale: percent
+- term: Perturbation flip rate
+  level: metric
+  definition: Percentage of meaning-preserving perturbations that change the scorer's judgement.
+  definition_verbatim: false
+  location: results/extracted_results/runs/stage2/TABLE.md
+  scale: percent (lower is better)
+- term: Move-error control
+  level: metric
+  definition: Control score reported per scorer alongside the diagnostic.
+  definition_verbatim: false
+  location: results/extracted_results/runs/stage2/TABLE.md
+  scale: percent
+notes: Metric definitions are inferred from the result tables and record page; the paper was not available.

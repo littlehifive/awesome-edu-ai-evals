@@ -1,0 +1,76 @@
+entry: litteratia
+sources:
+- https://hal.science/hal-05843852v2
+- https://github.com/mi-1000/LitteratIA_Evaluation
+extracted: '2026-12-23'
+terms:
+- term: Correct
+  level: criterion
+  parent: Surface-level
+  definition: The response is factually and logically accurate
+  definition_verbatim: true
+  location: Section 3.3
+  scale: binary label
+- term: Relevant
+  level: criterion
+  parent: Surface-level
+  definition: The response addresses the question’s request and context
+  definition_verbatim: true
+  location: Section 3.3
+  scale: binary label
+- term: Concise
+  level: criterion
+  parent: Surface-level
+  definition: The response gets to the point without unnecessary detail
+  definition_verbatim: true
+  location: Section 3.3
+  scale: binary label
+- term: Complete
+  level: criterion
+  parent: Higher-order
+  definition: The response does not leave out important parts of the answer
+  definition_verbatim: true
+  location: Section 3.3
+  scale: binary label
+- term: Thought-provoking
+  level: criterion
+  parent: Higher-order
+  definition: The response supports reflection with prompts or hints
+  definition_verbatim: true
+  location: Section 3.3
+  scale: binary label
+- term: Understandable
+  level: criterion
+  parent: Higher-order
+  definition: The response uses the right language with adapted level and tone.
+  definition_verbatim: true
+  location: Section 3.3
+  scale: binary label
+- term: Likert rating
+  level: other
+  definition: 1-5 rating supporting the choice of the preferred answer of a pair.
+  definition_verbatim: false
+  location: Section 3.4
+  scale: 1-5 Likert
+- term: Preferred answer
+  level: other
+  definition: Pairwise choice of the better of two LLM answers, or a tie.
+  definition_verbatim: false
+  location: Section 3.4
+  scale: pairwise, tie allowed
+- term: Gwet's AC1
+  level: metric
+  definition: Chance-corrected agreement between annotator groups or judges on labels and preferences.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Raw agreement
+  level: metric
+  definition: Percentage of items on which two annotators agree.
+  definition_verbatim: false
+  location: Section 3.4
+- term: Krippendorff's α
+  level: metric
+  definition: Agreement among teachers on ratings and labels.
+  definition_verbatim: false
+  location: Section 3.4
+notes: Surface-level and higher-order are the source's grouping of the six labels.

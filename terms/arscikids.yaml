@@ -1,0 +1,120 @@
+entry: arscikids
+sources:
+- https://arxiv.org/abs/2611.01191
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-1
+  level: metric
+  definition: Unigram overlap between generated and reference text.
+  definition_verbatim: false
+  location: Automatic evaluation, result tables
+- term: ROUGE-2
+  level: metric
+  definition: Bigram overlap between generated and reference text.
+  definition_verbatim: false
+  location: Automatic evaluation, result tables
+- term: ROUGE-L
+  level: metric
+  definition: Longest-common-subsequence overlap between generated and reference text.
+  definition_verbatim: false
+  location: Automatic evaluation, result tables
+- term: BLEU
+  level: metric
+  definition: N-gram precision of generated text against the reference.
+  definition_verbatim: false
+  location: Automatic evaluation, result tables
+- term: answer accuracy
+  level: metric
+  definition: Share of generated multiple-choice questions whose selected answer letter is correct.
+  definition_verbatim: false
+  location: Table 4
+- term: Scientific Experiments Generation
+  level: axis
+  definition: Human-scored task of generating a science experiment; its score is the average of the criteria.
+  definition_verbatim: false
+  location: Section VII, human evaluation criteria
+- term: Factual Accuracy
+  level: criterion
+  parent: Scientific Experiments Generation
+  definition: is the experiment scientifically sound, allowing pedagogical simplification?
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+- term: Structural Integrity
+  level: criterion
+  parent: Scientific Experiments Generation
+  definition: 'Does the output contain the required five sections: Goal, Tools, Steps, Observations, and Conclusion?'
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+- term: Logical Coherence
+  level: criterion
+  parent: Scientific Experiments Generation
+  definition: Are the sections logically connected to each other?
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+- term: Practical Value
+  level: criterion
+  parent: Scientific Experiments Generation
+  definition: Can the experiment actually be performed at the target grade level?
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+- term: Language Fluency
+  level: criterion
+  parent: Scientific Experiments Generation
+  definition: Does the output read as natural Arabic, free of English words, code, HTML, or stray symbols?
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+- term: Overall
+  level: metric
+  parent: Scientific Experiments Generation
+  definition: The Overall column reports the average of the five raw scores.
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+- term: MCQ Generation
+  level: axis
+  definition: Human-scored task of generating a multiple-choice question; its score is the average of the criteria.
+  definition_verbatim: false
+  location: Section VII, human evaluation criteria
+- term: Question
+  level: criterion
+  parent: MCQ Generation
+  definition: The output starts with “السؤال” word with the question content.
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+  scale: count of passing outputs
+- term: 4 Options
+  level: criterion
+  parent: MCQ Generation
+  definition: There are four distinct answers options labelled as أ/ب/ج/د
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+  scale: count of passing outputs
+- term: No Duplicated
+  level: criterion
+  parent: MCQ Generation
+  definition: Options are not lexically identical
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+  scale: count of passing outputs
+- term: Only Arabic
+  level: criterion
+  parent: MCQ Generation
+  definition: Generated question and answer option are all pure Arabic with no English words or code
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+  scale: count of passing outputs
+- term: Content Quality
+  level: criterion
+  parent: MCQ Generation
+  definition: The question is relevant, the correct answer is among the options, distractors are plausible, and
+    no hallucinated facts.
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+  scale: count of passing outputs
+- term: Score
+  level: metric
+  parent: MCQ Generation
+  definition: The Score column is the average of the five raw fractions.
+  definition_verbatim: true
+  location: Section VII, human evaluation criteria
+  scale: percentage
+notes: Who did the human evaluation is not stated; 50 samples per tuning run.

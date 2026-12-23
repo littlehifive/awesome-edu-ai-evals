@@ -1,0 +1,115 @@
+entry: uml-formative-feedback-slovak
+sources:
+- https://github.com/J-Pecuchova/XML-based-UML-models-dataset
+- https://doi.org/10.1016/j.dib.2026.112962
+extracted: '2026-12-23'
+terms:
+- term: Structure, coherence, and formal correctness of the requirements model, including the presence
+    of at least 20 meaningful system requirements
+  level: criterion
+  definition: Structure, coherence, and formal correctness of the requirements model, including the presence
+    of at least 20 meaningful system requirements.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Requirements model
+  scale: 0–6 points
+- term: Coverage and completeness of requirements across the main functionalities and constraints implied
+    by the assignment context
+  level: criterion
+  definition: Coverage and completeness of requirements across the main functionalities and constraints
+    implied by the assignment context.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Requirements model
+  scale: 0–4 points
+- term: Correct identification and naming of actors and use cases, including appropriate use case abstraction
+    and system boundary
+  level: criterion
+  definition: Correct identification and naming of actors and use cases, including appropriate use case
+    abstraction and system boundary.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Use Case model
+  scale: 0–4 points
+- term: Correctness, relevance, and justification of relationships, including associations, «include»,
+    «extend», and generalization where applicable
+  level: criterion
+  definition: Correctness, relevance, and justification of relationships, including associations, «include»,
+    «extend», and generalization where applicable.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Use Case model
+  scale: 0–4 points
+- term: Use of stereotypes or modelling conventions that improve clarity and understanding, where appropriate
+  level: criterion
+  definition: Use of stereotypes or modelling conventions that improve clarity and understanding, where
+    appropriate.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Use Case model
+  scale: 0–2 points
+- term: Presence of at least five representative classes that capture the core system structure and domain
+    concepts
+  level: criterion
+  definition: Presence of at least five representative classes that capture the core system structure
+    and domain concepts.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Class diagram
+  scale: 0–2 points
+- term: Correct definition of classes, including meaningful English class names, appropriate attributes,
+    and appropriate operations where available
+  level: criterion
+  definition: Correct definition of classes, including meaningful English class names, appropriate attributes,
+    and appropriate operations where available.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Class diagram
+  scale: 0–4 points
+- term: Correctness and clarity of relationships between classes, including semantic appropriateness,
+    naming, and multiplicities where expected or available
+  level: criterion
+  definition: Correctness and clarity of relationships between classes, including semantic appropriateness,
+    naming, and multiplicities where expected or available.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Class diagram
+  scale: 0–4 points
+- term: All relevant activities are included and clearly defined with respect to the assignment context
+  level: criterion
+  definition: All relevant activities are included and clearly defined with respect to the assignment
+    context.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Activity diagram
+  scale: 0–4 points
+- term: The control flow is logical, readable, and includes a clearly defined start and end
+  level: criterion
+  definition: The control flow is logical, readable, and includes a clearly defined start and end.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Activity diagram
+  scale: 0–2 points
+- term: UML activity notation and symbols are used correctly and consistently
+  level: criterion
+  definition: UML activity notation and symbols are used correctly and consistently.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Activity diagram
+  scale: 0–2 points
+- term: Decision nodes, guards, merges, or parallel branches are modelled appropriately where needed
+  level: criterion
+  definition: Decision nodes, guards, merges, or parallel branches are modelled appropriately where needed.
+  definition_verbatim: true
+  location: supplementary_files/full_prompt_templates_xml.md, Activity diagram
+  scale: 0–2 points
+- term: score
+  level: metric
+  definition: Numeric score for each task
+  definition_verbatim: true
+  location: Data article, Table 4 (feedback_data25.csv)
+  scale: 0-10
+- term: perceived helpfulness
+  level: metric
+  definition: To what extend did the feedback help you understand what you did correctly and what you
+    could improve?
+  definition_verbatim: true
+  location: Data article, Methods
+  scale: 1-5 ordinal
+- term: quadratic weighted Cohen’s Kappa
+  level: metric
+  definition: Agreement between the two human graders on design-based assessments.
+  definition_verbatim: false
+  location: Data article, Value of the data / Table 4 text
+notes: Criteria come from the four task-specific prompt templates in the repository, which score the student
+  model (the LLM then writes feedback). The dataset does not define a rubric for judging the feedback
+  text itself beyond student helpfulness ratings.

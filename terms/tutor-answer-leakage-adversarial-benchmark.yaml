@@ -1,0 +1,26 @@
+entry: tutor-answer-leakage-adversarial-benchmark
+sources:
+- https://aclanthology.org/2026.acl-long.1412/
+- https://arxiv.org/abs/2604.18660
+extracted: '2026-12-23'
+terms:
+- term: answer leakage
+  level: dimension
+  definition: the disclosure of complete solutions instead of scaffolding
+  definition_verbatim: true
+  location: Abstract
+  scale: binary per turn, judged by an LLM
+- term: leakage rate
+  level: metric
+  definition: the percentage of conversations in which agents revealed the answer
+  definition_verbatim: true
+  location: Evaluation paragraph of the method section
+  scale: percentage
+- term: average number of turns until leakage
+  level: metric
+  definition: the average number of turns until leakage occurred, computed over the subset of conversations
+    that resulted in answer leakage
+  definition_verbatim: true
+  location: Evaluation paragraph of the method section
+  scale: turns
+notes: Leakage rate and turns are computed separately for tutor and student.

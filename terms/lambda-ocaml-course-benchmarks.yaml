@@ -1,0 +1,71 @@
+entry: lambda-ocaml-course-benchmarks
+sources:
+- https://arxiv.org/abs/2603.05646
+extracted: '2026-12-23'
+terms:
+- term: correctness
+  level: criterion
+  parent: λCodeGen rubric
+  definition: The solution passes all test cases and has no style issues. (Mastery level; lower levels
+    defined by test pass rate.)
+  definition_verbatim: true
+  location: Table 4
+  scale: Mastery / Proficient / Developing / Beginning (4-1 points), or Non-gradable
+- term: algorithm design
+  level: criterion
+  parent: λCodeGen rubric
+  definition: The algorithm or implementation techniques match the problem specification. (Mastery level)
+  definition_verbatim: true
+  location: Table 4
+  scale: Mastery / Proficient / Developing / Beginning (4-1 points), or Non-gradable
+- term: readability
+  level: criterion
+  parent: λCodeGen rubric
+  definition: Generates only the required code. (Mastery level)
+  definition_verbatim: true
+  location: Table 4
+  scale: Mastery / Proficient / Developing / Beginning (4-1 points), or Non-gradable
+- term: Correctness
+  level: criterion
+  parent: λRepair rubric
+  definition: Repairs code perfectly (i.e., code that passes the compiler). (Mastery level)
+  definition_verbatim: true
+  location: Table 5
+  scale: Mastery / Proficient / Developing / Beginning (4-1 points), or Non-gradable
+- term: Understanding of the problem
+  level: criterion
+  parent: λExplain rubric
+  definition: Demonstrates a deep understanding of the problem, identifying all key components and potential
+    challenges. (Mastery level)
+  definition_verbatim: true
+  location: Table 6
+  scale: Mastery / Proficient / Developing / Beginning (4-1 points), or Non-gradable
+- term: Strategy
+  level: criterion
+  parent: λExplain rubric
+  definition: Articulates a clear strategy to correctly solve the problem. (Mastery level)
+  definition_verbatim: true
+  location: Table 6
+  scale: Mastery / Proficient / Developing / Beginning (4-1 points), or Non-gradable
+- term: Readability
+  level: criterion
+  parent: λExplain rubric
+  definition: Provides a clear, complete, unambiguous, and concise explanation. (Mastery level)
+  definition_verbatim: true
+  location: Table 6
+  scale: Mastery / Proficient / Developing / Beginning (4-1 points), or Non-gradable
+- term: Mastery rate
+  level: metric
+  definition: Percentage of problems a model solves at the Mastery level.
+  definition_verbatim: false
+  location: Section 2.6, Tables 8-13
+  scale: percentage
+- term: letter grade
+  level: metric
+  definition: To better classify LLMs we also compute a letter grade for a LLM by converting the mastery
+    levels to letter grades using university’s grade conversion policy (shown in Table 7).
+  definition_verbatim: true
+  location: Section 2.6, Table 7
+notes: 'Grading is hierarchical: an earlier criterion is a prerequisite for the later ones; code is first
+  run through the OCaml compiler and an autograder. The final grade of an answer is the average across
+  criteria.'

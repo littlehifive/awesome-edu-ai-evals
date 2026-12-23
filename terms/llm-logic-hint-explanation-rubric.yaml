@@ -1,0 +1,46 @@
+entry: llm-logic-hint-explanation-rubric
+sources:
+- https://arxiv.org/abs/2505.04736
+extracted: '2026-12-23'
+terms:
+- term: Consistency
+  level: criterion
+  definition: Does the hint follow the tutor’s domain rules and align with the student’s current proof state?
+  definition_verbatim: true
+  location: Table 1
+  scale: 1-4, 4 best
+- term: Clarity
+  level: criterion
+  definition: Is the hint clearly written and free of irrelevant or excessive details?
+  definition_verbatim: true
+  location: Table 1
+  scale: 1-4, 4 best
+- term: Justification
+  level: criterion
+  definition: Does the hint provide a rationale or reasoning for why the next step was suggested?
+  definition_verbatim: true
+  location: Table 1
+  scale: 1-4, 4 best
+- term: Subgoaling
+  level: criterion
+  definition: Does the hint provide a larger context (without giving away the full solution) explaining how the
+    step will help work on other statements?
+  definition_verbatim: true
+  location: Table 1
+  scale: 1-4, 4 best
+- term: accuracy
+  level: metric
+  definition: Share of generated proof steps or hints that the logic checker verifies as correct.
+  definition_verbatim: false
+  location: Sections 3-4; Table 2
+- term: Spearman correlation
+  level: metric
+  definition: Agreement between raters (human-human and human-LLM) on each criterion.
+  definition_verbatim: false
+  location: Table 4
+- term: Quadratic Weighted Cohen’s Kappa
+  level: metric
+  definition: Chance-corrected agreement between raters on each criterion.
+  definition_verbatim: false
+  location: Table 4
+notes: Table 1 names the fourth criterion 'Subgoal'; the results call it subgoaling.

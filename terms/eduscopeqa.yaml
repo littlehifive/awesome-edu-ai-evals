@@ -1,0 +1,36 @@
+entry: eduscopeqa
+sources:
+- https://arxiv.org/abs/2509.07846
+extracted: '2026-12-23'
+terms:
+- term: Comprehensiveness
+  level: criterion
+  definition: Does the answer cover all relevant points and facets of the question?
+  definition_verbatim: true
+  location: Section III, evaluation criteria
+  scale: 'pairwise LLM judge: better or tie, aggregated as win rate'
+- term: Directness
+  level: criterion
+  definition: Is the answer succinct, and to the point without unnecessary digression?
+  definition_verbatim: true
+  location: Section III, evaluation criteria
+  scale: 'pairwise LLM judge: better or tie, aggregated as win rate'
+- term: Faithfulness
+  level: criterion
+  definition: Is the answer faithful to the ground truth?
+  definition_verbatim: true
+  location: Section III, evaluation criteria
+  scale: 'pairwise LLM judge: better or tie, aggregated as win rate'
+- term: Learnability
+  level: criterion
+  definition: How well does the answer help a student learn or understand the topic? This criterion covers clarity
+    of explanation, quality of reasoning, and pedagogical value.
+  definition_verbatim: true
+  location: Section III, evaluation criteria
+  scale: 'pairwise LLM judge: better or tie, aggregated as win rate'
+- term: Win Rate
+  level: metric
+  definition: Wins plus ties of a system over all its pairwise comparisons on a criterion, from 0 to 1.
+  definition_verbatim: false
+  location: Section III, evaluation criteria
+  scale: 0-1

@@ -1,0 +1,33 @@
+entry: osb-note
+sources:
+- https://www.jidmis.org/index.php/jidmis/article/view/5633
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-1 recall
+  level: metric
+  definition: Unigram recall of the generated extractive summary against the section's author-written
+    summary.
+  definition_verbatim: false
+  location: Abstract
+- term: concept coverage
+  level: metric
+  definition: Share of the section's key concepts that the generated summary covers.
+  definition_verbatim: false
+  location: Abstract
+- term: term F1
+  level: metric
+  definition: F1 of the key terms in the generated concept table against the section glossary.
+  definition_verbatim: false
+  location: Abstract
+- term: recall
+  level: metric
+  definition: Recall of glossary key terms by the concept identification step.
+  definition_verbatim: false
+  location: Abstract
+- term: row retention
+  level: metric
+  definition: Share of concept-table rows retained in tabulation.
+  definition_verbatim: false
+  location: Abstract
+notes: Read from the abstract only. The abstract also reports the share of an LLM's definitions and summary
+  sentences that are ungrounded in the source, and runtime per section.

@@ -1,0 +1,39 @@
+entry: proficiency-control-task
+sources:
+- https://arxiv.org/abs/2406.03030
+extracted: '2026-12-23'
+terms:
+- term: ControlError
+  level: metric
+  definition: measures how close the generated text is to the target proficiency
+  definition_verbatim: true
+  location: Introduction and Section 3
+  scale: squared difference in CEFR level
+- term: QualityScore
+  level: metric
+  definition: measures relevance of the text to the instructions
+  definition_verbatim: true
+  location: Introduction and Section 3
+- term: Cost
+  level: metric
+  definition: measures the resource-intensiveness of the approach
+  definition_verbatim: true
+  location: Introduction and Section 3
+  scale: FLOPs
+- term: Consistency
+  level: criterion
+  parent: QualityScore
+  definition: This measures how consistent the generated story is with the plot summary in the prompt.
+  definition_verbatim: true
+  location: Appendix, human evaluation instructions
+  scale: 1-5
+- term: Language Score
+  level: criterion
+  parent: QualityScore
+  definition: This measures how fluent the story is in terms of correct use of English grammar and sentences.
+    It does NOT measure how complex or proficient the writing is.
+  definition_verbatim: true
+  location: Appendix, human evaluation instructions
+  scale: 1-5
+notes: ControlError uses an automatic CEFR scorer; QualityScore is rated by GPT-4 and checked against
+  human ratings.

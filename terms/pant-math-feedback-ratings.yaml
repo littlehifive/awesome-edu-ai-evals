@@ -1,0 +1,67 @@
+entry: pant-math-feedback-ratings
+sources:
+- https://github.com/autonomous-system-research/AI-Education-Paper
+- https://doi.org/10.3390/ai7080280
+extracted: '2026-12-23'
+terms:
+- term: usability
+  level: dimension
+  definition: Six independent mathematics instructors evaluated the AI-generated feedback using a structured
+    0-5 usability rubric.
+  definition_verbatim: true
+  location: Repository README (abstract)
+  scale: 0-5
+- term: Excellent (Ready to Send)
+  level: other
+  parent: usability
+  definition: The feedback is perfect. It is mathematically accurate, identifies the student's specific
+    misconception, and uses appropriate pedagogical tone. The instructor would send this to the student
+    without any changes.
+  definition_verbatim: true
+  location: Instructor evaluation spreadsheet, rating definitions
+  scale: one point on the 0-5 scale
+- term: Good (Minor Edits)
+  level: other
+  parent: usability
+  definition: The feedback is correct and addresses the student's error, but requires slight stylistic
+    adjustments or minor phrasing changes (e.g., making it more encouraging or slightly clearer) before
+    sending.
+  definition_verbatim: true
+  location: Instructor evaluation spreadsheet, rating definitions
+  scale: one point on the 0-5 scale
+- term: Fair (Moderate Edits)
+  level: other
+  parent: usability
+  definition: The core mathematical feedback is correct, but it requires significant rewriting. It might
+    be too brief, too wordy, or its explanation of the student's specific reasoning error is not as sharp
+    as it should be.
+  definition_verbatim: true
+  location: Instructor evaluation spreadsheet, rating definitions
+  scale: one point on the 0-5 scale
+- term: Poor (Marginally Useful)
+  level: other
+  parent: usability
+  definition: The feedback has some value but is fatally flawed. For example, it correctly identifies
+    that the student is wrong but gives a confusing explanation or provides a hint that doesn't quite
+    match the student's specific step.
+  definition_verbatim: true
+  location: Instructor evaluation spreadsheet, rating definitions
+  scale: one point on the 0-5 scale
+- term: Very Poor (Inaccurate)
+  level: other
+  parent: usability
+  definition: The feedback contains mathematical errors or completely misses the student's logic. It provides
+    generic feedback that does not address the student's specific response (e.g., giving a general rule
+    that doesn't apply here).
+  definition_verbatim: true
+  location: Instructor evaluation spreadsheet, rating definitions
+  scale: one point on the 0-5 scale
+- term: Useless (Harmful/Hallucinated)
+  level: other
+  parent: usability
+  definition: The feedback is nonsensical, provides a "correct" answer that is actually wrong, or is entirely
+    irrelevant to the math problem. It would be detrimental to a student's learning.
+  definition_verbatim: true
+  location: Instructor evaluation spreadsheet, rating definitions
+  scale: one point on the 0-5 scale
+notes: Single 0-5 rubric; scores of 3-5 are reported as the high-usability threshold.

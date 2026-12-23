@@ -1,0 +1,67 @@
+entry: textbook-generation-algebra1-benchmark
+sources:
+- https://github.com/dmccreary/dgx-eval/blob/main/docs/appendices/chapter-quality-score.md
+- https://doi.org/10.5281/zenodo.23607609
+extracted: '2026-12-23'
+terms:
+- term: Chapter Quality Score
+  level: metric
+  definition: The score measures how closely a chapter follows the book's written content rules, using
+    counts a program can reproduce.
+  definition_verbatim: true
+  location: docs/appendices/chapter-quality-score.md
+  scale: 0-100
+- term: Budget
+  level: dimension
+  parent: Chapter Quality Score
+  definition: Does the chapter hold the words, worked examples, and non-text elements that its own concepts
+    call for?
+  definition_verbatim: true
+  location: docs/appendices/chapter-quality-score.md, The Algorithm in One Page
+  scale: 0-1, weight 20
+- term: Diagram placement
+  level: dimension
+  parent: Chapter Quality Score
+  definition: Is each diagram introduced, defined before it appears, near the text it illustrates, and
+    spread through the chapter?
+  definition_verbatim: true
+  location: docs/appendices/chapter-quality-score.md, The Algorithm in One Page
+  scale: 0-1, weight 20
+- term: Diagram specification
+  level: dimension
+  parent: Chapter Quality Score
+  definition: Does each specification carry the fields, and the precision, that the specification rules
+    ask for?
+  definition_verbatim: true
+  location: docs/appendices/chapter-quality-score.md, The Algorithm in One Page
+  scale: 0-1, weight 20
+- term: Format
+  level: dimension
+  parent: Chapter Quality Score
+  definition: Does the Markdown render, and are the headings, admonitions, and mascot used as the guide
+    says?
+  definition_verbatim: true
+  location: docs/appendices/chapter-quality-score.md, The Algorithm in One Page
+  scale: 0-1, weight 15
+- term: Padding
+  level: dimension
+  parent: Chapter Quality Score
+  definition: Does the chapter repeat itself or pad with filler?
+  definition_verbatim: true
+  location: docs/appendices/chapter-quality-score.md, The Algorithm in One Page
+  scale: 0-1, weight 10
+- term: Reader fit
+  level: dimension
+  parent: Chapter Quality Score
+  definition: Is the reading level right for the audience, with equations and worked examples present?
+  definition_verbatim: true
+  location: docs/appendices/chapter-quality-score.md, The Algorithm in One Page
+  scale: 0-1, weight 15
+- term: book consistency score
+  level: metric
+  definition: The book's mean chapter score multiplied by how little its written chapters differ from
+    one another.
+  definition_verbatim: false
+  location: docs/appendices/chapter-quality-score.md, The Algorithm in One Page
+notes: The appendix lists the weights as shown (they sum to 100). The score does not check mathematical
+  correctness.

@@ -1,0 +1,46 @@
+entry: tutor-reward-preference-pairs
+sources:
+- https://arxiv.org/abs/2603.24375
+extracted: '2026-12-23'
+terms:
+- term: pairwise accuracy
+  level: metric
+  definition: Share of human preference pairs on which the model prefers the response the annotators preferred.
+  definition_verbatim: false
+  location: Section 4, Table 3
+  scale: proportion
+- term: Factuality + Non-contradiction + No Nonsense
+  level: principle
+  definition: The response should be factually correct, should not contradict the student’s answer(s),
+    and should not contain irrelevant information.
+  definition_verbatim: true
+  location: Section 3.1 and Appendix A, hierarchy of pedagogical aspects
+- term: Mistake Identification + Location
+  level: principle
+  definition: The response should explicitly or implicitly identify a mistake in the student’s solution.
+  definition_verbatim: true
+  location: Section 3.1 and Appendix A, hierarchy of pedagogical aspects
+- term: Scaffolding + Actionability
+  level: principle
+  definition: The response should address the misunderstanding or problem step by step, guiding the student
+    toward understanding by asking questions or providing hints instead of directly giving away the solution.
+  definition_verbatim: true
+  location: Section 3.1 and Appendix A, hierarchy of pedagogical aspects
+- term: Targetedness
+  level: principle
+  definition: The response should address the core misconception or misunderstanding of a student.
+  definition_verbatim: true
+  location: Section 3.1 and Appendix A, hierarchy of pedagogical aspects
+- term: Not revealing the final answer
+  level: principle
+  definition: While sharing the answer to a substep is sometimes necessary and acceptable, the tutor should
+    avoid giving away the final answer.
+  definition_verbatim: true
+  location: Section 3.1 and Appendix A, hierarchy of pedagogical aspects
+- term: Clarity + Coherence
+  level: principle
+  definition: The tutor’s response should be free of awkward, confusing, or misleading wording.
+  definition_verbatim: true
+  location: Section 3.1 and Appendix A, hierarchy of pedagogical aspects
+notes: The hierarchy was derived from the annotators’ preference choices and is ordered by priority. The
+  eight MRBench dimensions are used to build training rankings and are recorded under mrbench.

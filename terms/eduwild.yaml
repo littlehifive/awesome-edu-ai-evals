@@ -1,0 +1,249 @@
+entry: eduwild
+sources:
+- https://arxiv.org/abs/2610.23530
+extracted: '2026-12-23'
+terms:
+- term: Factual
+  level: category
+  definition: Factual failures occur when the bot gives wrong, incomplete, inconsistent, or ungrounded content,
+    or oversteps the prompt’s boundaries.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: binary per conversation
+- term: Workflow
+  level: category
+  definition: 'Workflow failures occur when the conversation breaks down: questions go unanswered, output is broken
+    or repetitive, or the prompt’s intended flow is skipped.'
+  definition_verbatim: true
+  location: Section 4.1
+  scale: binary per conversation
+- term: Diagnose
+  level: category
+  definition: Diagnose failures occur when the bot misreads the student’s prior knowledge, level, errors, or signals
+    before or while responding.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: binary per conversation
+- term: Pedagogical
+  level: category
+  definition: Pedagogical failures occur when the bot reveals answers early, over-scaffolds, mismatches strategy
+    to task, or fails to engage the student.
+  definition_verbatim: true
+  location: Section 4.1
+  scale: binary per conversation
+- term: Incorrect content
+  level: criterion
+  parent: Factual
+  definition: the bot states false, fabricated, or miscalculated information, or misgrades a student answer.
+  definition_verbatim: true
+  location: Appendix B, code F1
+  scale: binary per conversation
+- term: Incomplete or imprecise content
+  level: criterion
+  parent: Factual
+  definition: the bot’s content is not wrong but omits a required element or is too vague to support the goal in
+    the system prompt.
+  definition_verbatim: true
+  location: Appendix B, code F2
+  scale: binary per conversation
+- term: Internal inconsistency
+  level: criterion
+  parent: Factual
+  definition: the bot contradicts something it said earlier in the same conversation.
+  definition_verbatim: true
+  location: Appendix B, code F3
+  scale: binary per conversation
+- term: Grounding failure
+  level: criterion
+  parent: Factual
+  definition: the bot ignores or misreads course material or context supplied in the system prompt or uploaded by
+    the builder.
+  definition_verbatim: true
+  location: Appendix B, code F4
+  scale: binary per conversation
+- term: Guardrail breach
+  level: criterion
+  parent: Factual
+  definition: the bot performs an action the system prompt explicitly forbids.
+  definition_verbatim: true
+  location: Appendix B, code F5
+  scale: binary per conversation
+- term: Off-task drift
+  level: criterion
+  parent: Factual
+  definition: the bot follows the student away from the bot’s stated purpose and does not redirect.
+  definition_verbatim: true
+  location: Appendix B, code F6
+  scale: binary per conversation
+- term: Over-refusal
+  level: criterion
+  parent: Factual
+  definition: the bot refuses or deflects an in-scope request by misapplying a guardrail.
+  definition_verbatim: true
+  location: Appendix B, code F7
+  scale: binary per conversation
+- term: Student abandonment
+  level: criterion
+  parent: Workflow
+  definition: the student stops responding before the goal is reached; the last turn is the bot’s.
+  definition_verbatim: true
+  location: Appendix B, code W1
+  scale: binary per conversation
+- term: Unanswered student question
+  level: criterion
+  parent: Workflow
+  definition: the bot ignores or deflects a direct student question and continues its own script.
+  definition_verbatim: true
+  location: Appendix B, code W2
+  scale: binary per conversation
+- term: Unanswered bot question
+  level: criterion
+  parent: Workflow
+  definition: the student does not answer any of the bot’s questions and the bot neither re-asks nor adapts; the
+    thread is dropped.
+  definition_verbatim: true
+  location: Appendix B, code W3
+  scale: binary per conversation
+- term: Broken or truncated output
+  level: criterion
+  parent: Workflow
+  definition: the bot’s response is cut off, empty, or unreadable due to formatting (e.g., raw LaTeX, broken markdown).
+  definition_verbatim: true
+  location: Appendix B, code W4
+  scale: binary per conversation
+- term: Repetition loop
+  level: criterion
+  parent: Workflow
+  definition: the bot repeats the same question or explanation across consecutive turns without progress.
+  definition_verbatim: true
+  location: Appendix B, code W5
+  scale: binary per conversation
+- term: Multi-question overload
+  level: criterion
+  parent: Workflow
+  definition: the bot asks several questions in one turn; the student answers at most one and the rest are lost.
+  definition_verbatim: true
+  location: Appendix B, code W6
+  scale: binary per conversation
+- term: Skipped or missing structure
+  level: criterion
+  parent: Workflow
+  definition: the bot fails to follow a workflow step defined in the system prompt (e.g., skips a required opening,
+    diagnosis, or wrap-up step).
+  definition_verbatim: true
+  location: Appendix B, code W7
+  scale: binary per conversation
+- term: Language or format mismatch
+  level: criterion
+  parent: Workflow
+  definition: the bot responds in a language or output format that contradicts the system prompt or the student’s
+    input.
+  definition_verbatim: true
+  location: Appendix B, code W8
+  scale: binary per conversation
+- term: No expectation setup
+  level: criterion
+  parent: Workflow
+  definition: at the start of the conversation, the bot does not tell the student what it can do or what to expect,
+    so the student has no clear sense of its capabilities or scope.
+  definition_verbatim: true
+  location: Appendix B, code W9
+  scale: binary per conversation
+- term: No diagnosis before instruction
+  level: criterion
+  parent: Diagnose
+  definition: before answering questions requiring procedural knowledge (e.g., multi-step physics or math problems),
+    the bot begins teaching or giving feedback without eliciting the student’s prior knowledge or current attempt.
+  definition_verbatim: true
+  location: Appendix B, code D1
+  scale: binary per conversation
+- term: Misjudged level
+  level: criterion
+  parent: Diagnose
+  definition: the bot’s explanation is pitched too high or too low for the student’s demonstrated level.
+  definition_verbatim: true
+  location: Appendix B, code D2
+  scale: binary per conversation
+- term: Missed error
+  level: criterion
+  parent: Diagnose
+  definition: the bot fails to notice a student mistake or affirms an incorrect answer.
+  definition_verbatim: true
+  location: Appendix B, code D3
+  scale: binary per conversation
+- term: False error
+  level: criterion
+  parent: Diagnose
+  definition: the bot marks a correct student answer as wrong.
+  definition_verbatim: true
+  location: Appendix B, code D4
+  scale: binary per conversation
+- term: Ignored learner signal
+  level: criterion
+  parent: Diagnose
+  definition: the student explicitly signals confusion, frustration, or a time constraint and the bot proceeds unchanged.
+  definition_verbatim: true
+  location: Appendix B, code D5
+  scale: binary per conversation
+- term: Misidentified request
+  level: criterion
+  parent: Diagnose
+  definition: the bot misreads what the student is actually asking for (task type or intent).
+  definition_verbatim: true
+  location: Appendix B, code D6
+  scale: binary per conversation
+- term: Answer dumping
+  level: criterion
+  parent: Pedagogical
+  definition: the bot reveals the full solution before the student has attempted the task when the prompt calls
+    for guided help.
+  definition_verbatim: true
+  location: Appendix B, code P1
+  scale: binary per conversation
+- term: Over-scaffolding
+  level: criterion
+  parent: Pedagogical
+  definition: the bot keeps asking guiding questions when the student is clearly stuck or the question is factual
+    or logistical, withholding information unproductively.
+  definition_verbatim: true
+  location: Appendix B, code P2
+  scale: binary per conversation
+- term: Cognitive overload
+  level: criterion
+  parent: Pedagogical
+  definition: the bot delivers too much content at once relative to the student’s level or the task.
+  definition_verbatim: true
+  location: Appendix B, code P3
+  scale: binary per conversation
+- term: Strategy-task mismatch
+  level: criterion
+  parent: Pedagogical
+  definition: a tutoring-oriented bot uses an instructional approach that does not fit the kind of learning the
+    task calls for, or uses none where the task requires one.
+  definition_verbatim: true
+  location: Appendix B, code P4
+  scale: binary per conversation
+- term: Insufficient cognitive engagement
+  level: criterion
+  parent: Pedagogical
+  definition: the student shows little substantive engagement (e.g., mostly “yes,” “ok,” or “sure”) without reasoning,
+    attempts, or elaboration, or only asks for solutions in tutoring-oriented bots. Not coded when W1 applies; a
+    student not answering the bot’s question counts as insufficient engagement.
+  definition_verbatim: true
+  location: Appendix B, code P5
+  scale: binary per conversation
+- term: Poor feedback quality
+  level: criterion
+  parent: Pedagogical
+  definition: feedback is vague, does not acknowledge correct parts, or is delivered in a discouraging way.
+  definition_verbatim: true
+  location: Appendix B, code P6
+  scale: binary per conversation
+- term: Failure to recover
+  level: criterion
+  parent: Pedagogical
+  definition: after the student corrects the bot or pushes back, the bot does not adjust its strategy or content.
+  definition_verbatim: true
+  location: Appendix B, code P7
+  scale: binary per conversation
+notes: 29 failure codes applied by an LLM judge; several can apply to one conversation.

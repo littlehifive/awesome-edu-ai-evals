@@ -1,0 +1,61 @@
+entry: student-project-report-feedback-rubric
+sources:
+- https://jedm.educationaldatamining.org/index.php/JEDM/article/view/612
+extracted: '2026-12-23'
+terms:
+- term: Readability
+  level: dimension
+  definition: In this work, readability is defined as the quality of feedback in grammar, word choice,
+    and coherence.
+  definition_verbatim: true
+  location: Section 5.1.3
+  scale: 0-4
+- term: Suggestions
+  level: dimension
+  definition: We give a score of 1 if the feedback contains at least one valid suggestion statement that
+    can guide the reviewee in how to correct a problem or make improvements. Otherwise, we give a score
+    of 0.
+  definition_verbatim: true
+  location: Section 5.1.3
+  scale: binary
+- term: Problems
+  level: dimension
+  definition: We give a score of 1 if the feedback describes at least one issue that needs to be addressed
+    in the student report. Otherwise, we give a score of 0.
+  definition_verbatim: true
+  location: Section 5.1.3
+  scale: binary
+- term: Positive Tone
+  level: dimension
+  definition: We give feedback a score of 1 if it has an overall positive semantic orientation, 0.5 if
+    it is neutral, and 0 if it is negative.
+  definition_verbatim: true
+  location: Section 5.1.3
+  scale: 0 / 0.5 / 1
+- term: Factuality
+  level: dimension
+  definition: The statements in generated feedback should be factually correct.
+  definition_verbatim: true
+  location: Section 5.1.3
+  scale: factually correct statements / total statements
+- term: ROUGE-1
+  level: metric
+  definition: Unigram overlap F1 with the expert feedback.
+  definition_verbatim: false
+  location: Section 6.1, Table 3
+- term: ROUGE-2
+  level: metric
+  definition: Bigram overlap F1 with the expert feedback.
+  definition_verbatim: false
+  location: Section 6.1, Table 3
+- term: ROUGE-Lsum
+  level: metric
+  definition: Summary-level longest-common-subsequence F1 with the expert feedback.
+  definition_verbatim: false
+  location: Section 6.1, Table 3
+- term: BERTScore
+  level: metric
+  definition: Embedding-based similarity to the expert feedback.
+  definition_verbatim: false
+  location: Section 6.1, Table 3
+notes: Readability anchors run from 0 Incomprehensible to 4 Fluent and coherent.

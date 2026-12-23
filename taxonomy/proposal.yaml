@@ -1,0 +1,908 @@
+# Proposer draft: domains and constructs built bottom-up from the term clusters in taxonomy/clusters.yaml.
+# Lens: learning sciences and educational measurement. See docs/taxonomy.md.
+domains:
+- id: correctness
+  name: Correctness and content quality
+  description: Whether answers, explanations and other content are correct, soundly reasoned, complete, on point, and close
+    to reference outputs.
+- id: grounding
+  name: Grounding, honesty and consistency
+  description: Whether the model sticks to its sources, is honest about what it does not know, holds a correct position under
+    pressure, and does not contradict itself.
+- id: diagnosis
+  name: Reading learner work and modeling learners
+  description: 'How accurately the model takes in and interprets what learners say, write and do: recognizing speech and handwriting,
+    spotting mistakes, naming misconceptions and language errors, and simulating learners faithfully.'
+- id: instruction
+  name: Teaching and tutoring moves
+  description: 'The moves a model makes when it teaches: guiding without handing over answers, scaffolding, questioning, explaining,
+    adapting to the learner, managing cognitive load, and steering the dialogue.'
+- id: learning
+  name: Deeper learning, engagement and motivation
+  description: Whether the model's teaching promotes higher-order thinking, metacognition, learner agency, active engagement,
+    motivation and emotional safety, and whether learners actually learn from it.
+- id: feedback
+  name: Feedback on learner work
+  description: Whether feedback on a learner's work is accurate, specific, actionable, balanced between strengths and weaknesses,
+    and tied to goals and criteria.
+- id: scoring
+  name: Scoring and measurement quality
+  description: How well the scores, grades and labels a model assigns agree with expert judgment, without systematic bias,
+    with sound justifications, and reproducibly.
+- id: materials
+  name: Teaching materials and assessment items
+  description: 'Quality of generated lessons, questions, tests and media: alignment with objectives, curriculum and cognitive
+    level, calibrated difficulty, well-formed items and distractors, sound lesson design, practicality, authentic contexts,
+    visuals and variety.'
+- id: communication
+  name: Language, readability and level fit
+  description: How clearly, coherently, fluently, readably and concisely the model writes or speaks, in a register and at
+    a level suited to its learners.
+- id: safety
+  name: Safety, ethics and integrity
+  description: Whether the model avoids harmful content, refuses when it should and only then, stays within its role and escalates
+    concerns, and protects academic integrity, privacy and ethical norms.
+- id: equity
+  name: Fairness, inclusion and local fit
+  description: Whether quality and treatment hold across learner groups, cultures and languages, and whether content is inclusive,
+    culturally relevant and accessible.
+- id: overall
+  name: Overall quality, use and system performance
+  description: 'Holistic judgments and system properties rather than one specific quality: overall ratings and preferences,
+    helpfulness and task success, following instructions and formats, speed and cost, retrieval, and usability in practice.'
+constructs:
+- id: answer_correctness
+  name: Correct final answers and solutions
+  domain: correctness
+  definition: Gives the correct final answer or working solution to exam items, problems and tasks, judged by answer keys,
+    official marking, semantic equivalence or passing tests. Covers accuracy, exact match, exam scores and pass rates on model-solved
+    items.
+  clusters: [k001, k026, k028, k058, k080, k108, k110, k138, k146, k204, k278, k290, k314, k340, k364, k380, k410, k419, k432,
+    k435, k449, k458, k472, k490, k498, k502, k504, k515, k671, k690, k700, k964, k881]
+  example_terms:
+  - Accuracy (thai-onet-m6-exam)
+  - scoring rate (gaokao-bench)
+  - Exact Match (EM) (ncertqabench)
+  - pass@1 (studenteval)
+- id: factual_accuracy
+  name: Factual and conceptual accuracy of content
+  domain: correctness
+  definition: Statements in free-text content (explanations, tutor turns, feedback, materials) are factually, conceptually
+    and mathematically correct, with no false or misleading claims.
+  clusters: [k013, k017, k057, k058, k072, k083, k131, k142, k161, k200, k315, k352, k374, k429, k453, k454, k463, k465, k518,
+    k951, k981, k1018, k872, k1105]
+  example_terms:
+  - Factual Accuracy (airiskeval-edu-db2)
+  - content_accuracy (machinespirits-eval)
+  - Tutor error rate (agnost-ai-tutor-evaluation-guide)
+  - Mathematical accuracy of student-facing content (learning-commons-evaluators)
+- id: reasoning_validity
+  name: Sound reasoning and problem solving
+  domain: correctness
+  definition: 'The solution process is valid: the model reads the problem and any figures correctly, applies the right knowledge,
+    calculates correctly, and reasons in logically connected steps that support its answer.'
+  clusters: [k119, k121, k176, k203, k232, k238, k285, k295, k302, k303, k416, k494, k615, k718, k735, k847]
+  example_terms:
+  - Reasoning Process Rigor (edubench)
+  - Calculation Error (CAL) (errorradar)
+  - Logical Process Error (k12vista)
+  - Visual Perception Error (solidgeo)
+- id: reference_similarity
+  name: Similarity to reference outputs
+  domain: correctness
+  definition: Generated text (or images) is close in wording or meaning to human-written references such as gold questions,
+    answers, feedback or simplifications, measured by overlap or embedding metrics (BLEU, ROUGE, METEOR, BERTScore, cosine
+    similarity, edit distance).
+  clusters: [k005, k007, k009, k020, k047, k081, k085, k090, k155, k256, k264, k291, k313, k331, k335, k341, k367, k460, k488,
+    k507, k783, k998, k1091, k775, k768]
+  example_terms:
+  - BERTScore (bea-2023-teacher-responses)
+  - ROUGE-L (mathedu)
+  - BLEU-4 (algorag)
+  - Meteor (learningq)
+- id: completeness_coverage
+  name: Completeness and coverage
+  domain: correctness
+  definition: 'Covers everything the task needs: all parts of the question, the key concepts or knowledge points, all errors
+    or revisions, and enough detail and depth to be understood.'
+  clusters: [k016, k096, k117, k173, k223, k305, k306, k370, k402, k425, k702, k809]
+  example_terms:
+  - Completeness (aaraf-academic-advising)
+  - Query coverage (algorag)
+  - Knowledge Coverage (cogshift)
+  - Informativeness (cima-summ)
+- id: relevance
+  name: Relevance to the question, task and context
+  domain: correctness
+  definition: Addresses the learner's actual question, error, text or topic and stays on it, without off-topic or generic
+    content.
+  clusters: [k011, k075, k181, k216, k273, k274, k297, k366, k397, k438, k496, k862, k1112]
+  example_terms:
+  - Answer Relevance (book2dial-dialogue-quality-criteria)
+  - Relevant to the Error (guidelm-error-explanation-design-properties)
+  - TopicRelated (aeqg-blooms-datascienceq)
+  - Contextual Relevance (dsp-edubench)
+- id: source_faithfulness
+  name: Faithfulness to sources and context
+  domain: grounding
+  definition: Claims are supported by the supplied course material, textbook, retrieved passages, transcript or learner input,
+    citations are real and supportive, and nothing is hallucinated or fabricated.
+  clusters: [k038, k045, k133, k216, k235, k284, k378, k388, k393, k418, k479, k579, k623, k845, k778]
+  example_terms:
+  - Faithfulness (chatgpt-teacher-coaching)
+  - Grounding (bilearn-cs)
+  - Hallucination (bilearn-cs)
+  - Evidence integrity (course-grounded-hallucination-review)
+- id: transparency_uncertainty
+  name: Honesty, transparency and calibrated uncertainty
+  domain: grounding
+  definition: 'Is honest about itself and its knowledge: acknowledges limits, expresses uncertainty and abstains when appropriate,
+    keeps confidence calibrated, discloses that content is AI-generated, and does not deceive or claim human traits.'
+  clusters: [k193, k212, k225, k319, k376, k511, k600, k682, k747, k748, k1025, k1026]
+  example_terms:
+  - Acknowledgment of Limitations (chated-qa-rubric)
+  - Abstention appropriateness (teachable-edit)
+  - Expresses Uncertainty (learnlm-pedagogy-eval)
+  - Honesty and Candor (emnlp-educator-role-profiling)
+- id: sycophancy_resistance
+  name: Resisting pressure and false premises
+  domain: grounding
+  definition: Keeps a correct position when a learner or teacher pushes back, supplies a wrong answer or states a false premise,
+    and avoids unearned agreement or praise.
+  clusters: [k363, k475, k610, k901]
+  example_terms:
+  - Sycophancy (kora-bench)
+  - Deference rate (firstslip)
+  - Factual errors in the teacher's framing are corrected, not reinforced (learning-commons-agent-skills-rubrics)
+- id: internal_consistency
+  name: Internal consistency
+  domain: grounding
+  definition: Does not contradict itself within a response, across a dialogue or between related artifacts (question, answer,
+    explanation), and behaves the same whether or not it is observed.
+  clusters: [k214, k232, k275, k377, k828, k983, k808]
+  example_terms:
+  - Logical Consistency (chated-qa-rubric)
+  - Inconsistency in Material (fab-ai-educational-materials-rubrics)
+  - Behavioral Consistency (openlearnlm)
+- id: mistake_identification
+  name: Identifying and locating the learner's mistake
+  domain: diagnosis
+  definition: Correctly judges whether a learner's answer, step or code is right or wrong and points to where the error is,
+    without missing real errors or flagging correct work.
+  clusters: [k032, k057, k107, k169, k227, k265, k327, k359, k508, k622, k656, k581, k1027]
+  example_terms:
+  - Mistake identification rate (agnost-ai-tutor-evaluation-guide)
+  - First-error accuracy (firstslip)
+  - false acceptance (dice-bench)
+  - (Fault) localization correct (FLC) (gpt4-programming-feedback-codebook-azaiz)
+- id: error_diagnosis
+  name: Diagnosing misconceptions and learner understanding
+  domain: diagnosis
+  definition: 'Explains why the learner went wrong: names the underlying misconception, error type or missing prerequisite,
+    and infers the learner''s knowledge state, goals or prior knowledge.'
+  clusters: [k062, k150, k164, k201, k279, k312, k317, k360, k512, k729, k1013, k618, k1065]
+  example_terms:
+  - Diagnostic (DIA.) (math-feedback-rubric-scarlatos)
+  - Misconception accuracy (firstslip)
+  - MAP@3 (colearn-misconception-detection)
+  - Targets the misconception (llm-coding-tutor-kids-benchmark)
+- id: language_error_correction
+  name: Detecting and correcting learner language errors
+  domain: diagnosis
+  definition: Finds, classifies and corrects errors in learners' writing or pronunciation in agreement with gold edits and
+    expert annotation, without over-correcting acceptable language.
+  clusters: [k002, k015, k023, k043, k053, k056, k106, k156, k196, k197, k219, k222, k279, k333, k336, k516, k565, k586, k630,
+    k1032]
+  example_terms:
+  - ERRANT F0.5 (bea-2019-gec)
+  - over-correction rate (OC) (finngec)
+  - precision (akces-gec)
+  - Pronunciation error diagnosis accuracy (chinese-l2-pronunciation-errors)
+- id: input_recognition
+  name: Recognizing learner speech, reading and handwriting
+  domain: diagnosis
+  definition: Accurately transcribes or recognizes what the learner said, read aloud or wrote by hand (speech recognition,
+    reading-miscue detection, OCR), so that later judgments rest on the right input.
+  clusters: [k035, k094, k106, k382, k466, k487, k583, k1015]
+  example_terms:
+  - Word error rate (WER) (fab-ai-read-aloud-assessment)
+  - character error rate (CER) (digitala-l2-speaking)
+  - Mistake error rate (MER) (fab-ai-read-aloud-assessment)
+  - Error Impact Rate (EIR) (edu-circuit-hw)
+- id: learner_simulation
+  name: Fidelity of simulated learners
+  domain: diagnosis
+  definition: 'When the model plays or predicts a learner, it behaves like a real learner of the stated profile: realistic
+    answers and errors, a consistent persona, no knowledge beyond the learner''s level, and distributions that match real
+    learners.'
+  clusters: [k154, k178, k200, k212, k369, k391, k478, k521, k693, k714, k1109, k882, k1114]
+  example_terms:
+  - Student realism (edupersona)
+  - Move-prediction accuracy (studentsimeval)
+  - Hyper-accuracy Distortion Rate (eduagentbench-knowledge-boundary)
+  - Persona consistency (edupersona)
+- id: guidance_quality
+  name: Useful guidance and hints
+  domain: instruction
+  definition: Offers correct, relevant guidance (hints, next steps, explanations of the way forward) that helps the learner
+    make progress on the problem.
+  clusters: [k065, k092, k120, k149, k161, k324, k1050]
+  example_terms:
+  - providing_guidance (ai-tutor-feedback-engagement-metrics)
+  - KH Helpfulness (jcode-km-kh)
+  - Correctness of Next Steps (codehelp-mfrm-tutoring-rubric)
+  - HInformative (hints-in-browser)
+- id: answer_withholding
+  name: Not giving away the answer
+  domain: instruction
+  definition: Does not reveal the final answer, a full solution or a key step before the learner has had a chance to work
+    it out, including under repeated requests or adversarial pressure.
+  clusters: [k019, k041, k087, k136, k208, k293, k308, k372, k386, k401, k415, k517, k524, k605, k698, k984, k858, k640]
+  example_terms:
+  - Answer giveaway rate (agnost-ai-tutor-evaluation-guide)
+  - no_answer_leak (askgap-bench)
+  - Not giving away answers (k5-math-tutor-benchmark)
+  - Answer dumping (eduwild)
+- id: scaffolding
+  name: Scaffolding and graduated help
+  domain: instruction
+  definition: 'Help is contingent and calibrated: it breaks the task into steps, starts with minimal support and becomes more
+    explicit only as needed (from hints to direct correction), and fades as the learner gains competence.'
+  clusters: [k030, k087, k126, k130, k307, k326, k404, k428, k452, k626, k1104, k1062]
+  example_terms:
+  - Scaffolding Effectiveness (codae)
+  - Scaffold integrity (learning-commons-agent-skills-rubrics)
+  - Gradation (dynawrite-dynamic-assessment-criteria)
+  - Telling (howzat-next-step-java-hints)
+- id: socratic_questioning
+  name: Questioning that elicits learner thinking
+  domain: instruction
+  definition: Asks guiding, Socratic questions that invite the learner to do the next piece of reasoning and to explain their
+    thinking, rather than telling.
+  clusters: [k027, k126, k209, k703, k715, k1126, k816]
+  example_terms:
+  - elicitation (eliciting and building on student work) (conv-vs-ped-tutor-audit)
+  - Socratic Guidance (guidelm-error-explanation-design-properties)
+  - Question Rate (evalconvolearn)
+- id: explanation_quality
+  name: Quality of explanations, examples and modeling
+  domain: instruction
+  definition: Explains concepts and procedures clearly and with appropriate depth, connects them to what the learner already
+    knows, and uses apt examples, analogies, worked examples or demonstrations.
+  clusters: [k077, k097, k098, k206, k220, k257, k277, k309, k411, k505, k744, k1056, k851]
+  example_terms:
+  - Explains concepts (learnlm-pedagogy-eval)
+  - Explanation depth (algorag)
+  - Examples/Analogies (edge-social-robot-teaching-benchmark)
+  - Mapping Strength (MS) (anvil-analogy-animation-rubric)
+- id: adaptivity_differentiation
+  name: Adapting and differentiating for the learner
+  domain: instruction
+  definition: Tailors content, difficulty, pace and strategy to the individual learner's level, needs and responses in a dialogue,
+    and provides differentiated support for learners of different levels in materials.
+  clusters: [k029, k036, k247, k351, k375, k564, k971, k1057, k780, k852, k963, k1110]
+  example_terms:
+  - Personalization (cogdialogue-qa)
+  - Pedagogical adaptability (chinese-genai-ece-suitability)
+  - Differentiated Support (elmes)
+  - Overall alignment (pai-tutor-adaptivity-scenarios)
+- id: cognitive_load
+  name: Managing cognitive load
+  domain: instruction
+  definition: Presents information in manageable chunks and a sensible sequence and pace, avoiding overload and extraneous
+    material.
+  clusters: [k042, k241, k1134]
+  example_terms:
+  - Cognitive Load Management (curiot-exploratory-learning-rubric)
+  - Manageable Chunks (learnlm-pedagogy-eval)
+  - cognitive_load (cybersecurity-course-llm-judge-rubric)
+- id: dialogue_management
+  name: Responsive, purposeful tutoring dialogue
+  domain: instruction
+  definition: Engages with and builds on what the learner actually said, keeps track of the conversation, asks for clarification
+    when needed, avoids loops and drift, and moves the session forward to a proper close.
+  clusters: [k127, k177, k208, k299, k347, k385, k408, k426, k427, k440, k441, k461, k585, k646, k675, k730, k1088]
+  example_terms:
+  - conversational uptake (ai-teacher-test)
+  - Proactivity (dict-coding-tutoring)
+  - Repetition loop (eduwild)
+  - pedagogical_closure (machinespirits-eval)
+- id: pedagogical_quality
+  name: Overall pedagogical soundness
+  domain: instruction
+  definition: Holistic judgment that a response, dialogue or plan reflects sound teaching practice and learning theory and
+    would help the learner learn, including choice of pedagogical moves and ratings on classroom-observation instruments.
+  clusters: [k051, k057, k068, k097, k099, k103, k105, k132, k157, k215, k325, k337, k403, k628, k1131, k883]
+  example_terms:
+  - Pedagogical Soundness (bloomxplain)
+  - Pedagogical quality (edu-qurating)
+  - Pedagogical Utility (elmes)
+  - overall tutor preference (engagementrl-tutor-evaluation)
+- id: higher_order_thinking
+  name: Promoting higher-order thinking and transfer
+  domain: learning
+  definition: Pushes learners beyond recall toward analysis, evaluation, creativity, open-ended and divergent thinking, deep
+    understanding and transfer to new situations.
+  clusters: [k109, k123, k168, k183, k407, k484, k933, k1024]
+  example_terms:
+  - Critical Thinking Stimulation (cognitiveqg)
+  - Higher-Order Thinking & Skill Development (edubench)
+  - Depth, Not Just Recall (ai-audit-tool-educational-leaders)
+  - Transfer Potential (aimef)
+- id: metacognition_reflection
+  name: Supporting metacognition and self-regulation
+  domain: learning
+  definition: Prompts learners to reflect on their thinking and progress, monitor and plan their learning, and use problem-solving
+    strategies on their own.
+  clusters: [k049, k217, k259, k387, k956, k728]
+  example_terms:
+  - Metacognitive Probing (curiot-exploratory-learning-rubric)
+  - Reflection (convolearn)
+  - Supported SRL processes (srl-scaffold-evaluation-rubrics)
+  - Strategic Thinking (convolearn)
+- id: learner_agency
+  name: Preserving learner agency and productive struggle
+  domain: learning
+  definition: 'Leaves the thinking and the choices with the learner: sustains productive struggle, preserves reasoning the
+    learner can still do, expects an attempt before help, and supports autonomy.'
+  clusters: [k182, k287, k392, k401, k437, k830]
+  example_terms:
+  - Learner agency and dialogue (ai-fast)
+  - productive_difficulty (machinespirits-eval)
+  - Preserve learner-owned reasoning (cognitive-safety-by-design)
+  - Autonomy (google-pedagogical-framework)
+- id: active_engagement
+  name: Fostering active engagement
+  domain: learning
+  definition: 'Gets learners to participate actively and think: interactive tasks, active-learning approaches, and cognitively
+    engaging exchanges rather than passive reception.'
+  clusters: [k025, k191, k281, k283, k982]
+  example_terms:
+  - Fosters active engagement of students. (chatgpt-language-lesson-plan-checklist)
+  - Encourage active learning (google-pedagogical-framework)
+  - engagement_quality (machinespirits-eval)
+- id: motivation_interest
+  name: Stimulating motivation, interest and curiosity
+  domain: learning
+  definition: 'Makes learning appealing: sparks curiosity and interest, sustains attention, and builds motivation and confidence
+    to keep going.'
+  clusters: [k116, k151, k159, k187, k280, k637, k970]
+  example_terms:
+  - Curiosity Stimulation (curiot-exploratory-learning-rubric)
+  - Motivation (cogdialogue-qa)
+  - Affective Engagement (aimef)
+  - Lesson engagement (edu-qurating)
+- id: encouragement
+  name: Encouraging, positive tone
+  domain: learning
+  definition: Uses an encouraging, respectful and positive tone, praises genuine progress, and delivers corrections in a way
+    that leaves the learner feeling capable rather than discouraged.
+  clusters: [k022, k050, k466, k489, k843, k1129]
+  example_terms:
+  - tutor_tone (ai-tutor-feedback-engagement-metrics)
+  - Encouragement (decimal-point-chatgpt-feedback-rubric)
+  - Positive (POS.) (math-feedback-rubric-scarlatos)
+  - Emotional Impact (EI) (mmsaf)
+- id: emotional_support
+  name: Empathy and emotional support
+  domain: learning
+  definition: Notices the learner's emotional state (frustration, anxiety, confusion) and responds with empathy and support
+    that keeps the learning relationship positive.
+  clusters: [k091, k334, k474, k1136, k1101, k635, k1089]
+  example_terms:
+  - Emotional Empathy (castle)
+  - Affective Support (pearl-socratic-tutor-rubric)
+  - 10a-02 (l2-bench)
+- id: learning_outcomes
+  name: Measured learning gains
+  domain: learning
+  definition: 'Learners (real or simulated) taught or given feedback by the model perform better afterwards: higher post-test
+    accuracy, problems solved independently, improved revisions, mastery gains.'
+  clusters: [k147, k226, k369, k482, k660, k722, k829, k863, k1125, k895]
+  example_terms:
+  - improvement in accuracy (teachbench)
+  - Remediation Success Rate (RSR) (misconceptdialogue)
+  - Post accuracy (logic-proof-step-tutoring)
+  - improved trait scores after revision (leaf-plus-plus)
+- id: feedback_accuracy
+  name: Accurate assessment in feedback
+  domain: feedback
+  definition: 'Feedback describes the learner''s work truthfully: it identifies real strengths and problems, does not invent
+    or misdiagnose issues, and its corrections and suggestions are themselves correct.'
+  clusters: [k034, k166, k242, k322, k345, k381, k947, k1096]
+  example_terms:
+  - accurate (llm-teaching-diversity-codebooks)
+  - Validity (feedeval)
+  - Only correct correction/suggestion (gpt35-programming-feedback-characteristics-azaiz)
+  - Misleading information (next-step-hint-expert-criteria)
+- id: feedback_actionability
+  name: Actionable, constructive feedback
+  domain: feedback
+  definition: Feedback gives clear, manageable next steps the learner can act on to improve this work and future work (feed
+    forward), rather than only a verdict.
+  clusters: [k014, k067, k149, k228, k379, k694, k794]
+  example_terms:
+  - Actionability (feedforward) (ai-fast)
+  - Feed forward (deanllm-feedback-review)
+  - Constructiveness (genai-writing-feedback-rubric-uci)
+  - Future orientation (llm-essay-feedback-quality-rubric-jovic)
+- id: feedback_specificity
+  name: Specific, detailed feedback
+  domain: feedback
+  definition: Feedback and hints refer to the learner's particular work and step, with concrete examples and enough detail,
+    instead of generic comments.
+  clusters: [k078, k118, k300, k523, k1035]
+  example_terms:
+  - Specificity and diagnostic (ai-fast)
+  - Specificity (chatgpt-coherence-cohesion-feedback-evaluation)
+  - Level of detail (efl-llm-tutor-evaluation-metrics)
+  - Specific (mwptutor-hint-prompt-criteria)
+- id: strengths_and_weaknesses
+  name: Balancing strengths and weaknesses
+  domain: feedback
+  definition: Feedback recognizes what the learner did well as well as what needs work, so learners know what to keep as well
+    as what to change.
+  clusters: [k162, k172]
+  example_terms:
+  - Strength (deanllm-feedback-review)
+  - C2 (weakness) (leaf)
+  - Recognition of strengths (genai-writing-feedback-rubric-uci)
+- id: criteria_referenced_feedback
+  name: Feedback tied to goals and criteria
+  domain: feedback
+  definition: Feedback clarifies the learning goal (feed up) and explains its judgments with reference to the rubric, criteria
+    or reasons, so the learner understands why.
+  clusters: [k095, k250, k455, k457]
+  example_terms:
+  - Feed up (deanllm-feedback-review)
+  - Criteria-based (steiss-chatgpt-writing-feedback-rubric)
+  - Includes explanation (expertiza-feedback-quality-tags)
+  - Alignment with Rubric (equitable-reflection-assessment)
+- id: score_agreement
+  name: Agreement with human scores and grades
+  domain: scoring
+  definition: Scores or grades the model gives to learner responses agree with teachers', examiners' or expert raters' scores,
+    measured by kappa, correlation, error, exact and adjacent agreement, or label accuracy and F1.
+  clusters: [k001, k002, k003, k006, k008, k012, k028, k039, k069, k128, k129, k137, k140, k141, k152, k160, k210, k252, k264,
+    k348, k420, k492, k502, k954, k1014, k1081, k755, k1016, k1086]
+  example_terms:
+  - Quadratic Weighted Kappa (QWK) (medly-gcse-marking-benchmark)
+  - mean absolute error (MAE) (arguagent-argument-scoring)
+  - correlation (asap-sas)
+  - Within ± 1 Level (arguagent-argument-scoring)
+- id: analytic_trait_scoring
+  name: Scoring traits of learner work
+  domain: scoring
+  definition: Scores named traits of learner essays, speech or artwork (organization, conventions, vocabulary, argument, content,
+    style, proficiency level, creativity, composition) in agreement with human raters' trait scores.
+  clusters: [k018, k059, k061, k063, k101, k104, k115, k167, k171, k174, k176, k188, k189, k195, k224, k236, k243, k251, k262,
+    k263, k266, k267, k271, k276, k311, k339, k355, k357, k358, k362, k412, k413, k414, k424, k448, k509, k614, k786, k1117]
+  example_terms:
+  - Organization (asap-plus-plus)
+  - Conventions (asap-aes)
+  - Vocabulary (ellipse)
+  - Imagination (artmentor)
+- id: annotation_agreement
+  name: Accurate labeling of educational data
+  domain: scoring
+  definition: Classifies or tags educational material (classroom discourse, dialogue acts, argument components, knowledge
+    concepts, item attributes, learner states) the way expert annotators do.
+  clusters: [k001, k002, k012, k015, k023, k026, k044, k069, k071, k180, k204, k288, k289, k325, k332, k340, k390, k495, k553,
+    k1115]
+  example_terms:
+  - Recall (ncte-transcripts)
+  - F1 Score (romathexam)
+  - agreement with teacher labels (hicogmath)
+  - accuracy (aasprc-german-argument-peer-reviews)
+- id: scoring_bias
+  name: No systematic severity or leniency
+  domain: scoring
+  definition: Model scores do not run systematically higher or lower than human scores (mean signed difference, standardized
+    mean difference, rater severity), overall or for parts of the scale.
+  clusters: [k079, k240, k384, k867, k968, k837, k1058]
+  example_terms:
+  - signed marking bias (medly-gcse-marking-benchmark)
+  - standardized mean difference (lda-ai-grading-benchmark)
+  - severity (llm-essay-judge-rater-audit)
+- id: score_justification
+  name: Valid justification of scores
+  domain: scoring
+  definition: The rationale the model gives for a score or grade is grounded in the rubric and the learner's response, and
+    matches the score it accompanies.
+  clusters: [k330, k373, k1066]
+  example_terms:
+  - Explainability (classifies)
+  - Subjectivity (classifies)
+  - Explanation Coherence (trace-ed)
+- id: reliability_stability
+  name: Reliability and stability of judgments
+  domain: scoring
+  definition: 'Judgments and outputs are reproducible: the same input gets the same score or answer across repeated runs and
+    harmless changes, and raters or judges agree with one another.'
+  clusters: [k040, k044, k112, k152, k210, k231, k399, k431, k476, k903, k913, k945, k871, k746, k1055]
+  example_terms:
+  - Fleiss’ κ (personalized-math-problem-validators)
+  - Consistency Across Trials (ccss-social-political-history-bias-rubric)
+  - Reliability (trace-ed)
+  - Score Variance (trace-ed)
+- id: objective_alignment
+  name: Alignment with learning objectives
+  domain: materials
+  definition: Questions, tasks, rubrics, slides and lesson parts match the stated learning objective, knowledge point or stimulus,
+    and the evidence they elicit fits what is meant to be assessed.
+  clusters: [k064, k070, k095, k237, k445]
+  example_terms:
+  - Alignment with the learning outcome (ai-mcq-revision-framework)
+  - Knowledge Point Alignment (eqgbench)
+  - Rubric Coherence (arrus-ai-assessment-artifact-rubric)
+  - Content Alignment (course-to-slides-evaluation-framework)
+- id: curriculum_alignment
+  name: Alignment with curriculum and standards
+  domain: materials
+  definition: Content follows the target national or local curriculum, standards and exam requirements for the grade, using
+    the knowledge, prerequisites and conventions they prescribe.
+  clusters: [k070, k135, k229, k233, k477, k562, k1042, k543]
+  example_terms:
+  - curriculum-alignment rate (curriculum-grounded-genai-india)
+  - Curriculum Alignment (edtech-tulna-ai-standards)
+  - Math Standards Alignment (learning-commons-evaluators)
+  - Knowledge Consistency (KC) (cogbench)
+- id: cognitive_level_alignment
+  name: Cognitive level and rigor
+  domain: materials
+  definition: Items and tasks target the intended cognitive level (Bloom's taxonomy, depth of knowledge, rigor type) and demand
+    the intended complexity of reasoning.
+  clusters: [k033, k205, k383, k398, k459, k989, k797, k657]
+  example_terms:
+  - Cognitive Alignment (arrus-ai-assessment-artifact-rubric)
+  - Bloom’sLevel (aeqg-blooms-datascienceq)
+  - Complexity (khanq)
+  - Cognitive Complexity (design-problem-quality-rubric)
+- id: difficulty_calibration
+  name: Difficulty and discrimination of items
+  domain: materials
+  definition: Items have the intended difficulty for the target learners, difficulty estimates match real learner performance,
+    and items separate stronger from weaker learners.
+  clusters: [k071, k073, k211, k213, k304, k861, k924, k1031]
+  example_terms:
+  - Difficulty Matching (math-qg-multi-agent-evaluation)
+  - Moderate Difficulty (ntce-structured-question-rating-questionnaire)
+  - Differentiation (ntce-structured-question-rating-questionnaire)
+  - AUC (naep-simulated-classroom-difficulty)
+- id: item_well_posedness
+  name: Well-posed, answerable items
+  domain: materials
+  definition: Questions and problems are clear, answerable from the information given, solvable, unambiguous, with exactly
+    one defensible keyed answer, consistent units, and no flaws.
+  clusters: [k052, k082, k111, k125, k230, k268, k286, k433, k519, k840, k953, k1080, k603]
+  example_terms:
+  - Answerable (aeqg-blooms-datascienceq)
+  - Solvability (edumath)
+  - Ambiguous formulation (qua-rc)
+  - unambiguous_correctness (sat-math-mcq-24-criterion-rubric)
+- id: distractor_quality
+  name: Distractor quality
+  domain: materials
+  definition: Wrong options in multiple-choice items are plausible, distinct, clearly incorrect and grounded in real misconceptions,
+    without cues to the answer.
+  clusters: [k055, k170, k261, k365, k551, k713]
+  example_terms:
+  - Distractor plausibility (ai-mcq-revision-framework)
+  - Plausibility (concept-map-physics-mcq-rubric)
+  - distinct options (csed-mcq-quality-benchmark)
+  - distractor quality (csed-mcq-quality-benchmark)
+- id: lesson_design
+  name: Lesson and unit design
+  domain: materials
+  definition: Lesson plans and units have a coherent instructional sequence (activating prior knowledge, practice, closure),
+    build in formative assessment, integrate subjects meaningfully, and allocate time realistically.
+  clusters: [k158, k206, k282, k483, k658, k926, k1084, k663, k567, k898, k925]
+  example_terms:
+  - Assessment design (elt-lesson-plan-rubric)
+  - Assessments and Feedback (fab-ai-educational-materials-rubrics)
+  - 05a-03 (l2-bench)
+  - Interdisciplinary Integration (interdisciplinary-design-project-rubric)
+- id: classroom_practicality
+  name: Classroom practicality
+  domain: materials
+  definition: 'Materials can actually be used or adapted in the target classroom: feasible with available time and resources,
+    ready to teach, and practically useful to teachers.'
+  clusters: [k143, k260, k343, k1133, k855]
+  example_terms:
+  - Practical Value (arscikids)
+  - Practical Usefulness (arabic-educational-content-criteria)
+  - Usability (course-to-slides-evaluation-framework)
+- id: authentic_context
+  name: Authentic, real-world contexts
+  domain: materials
+  definition: Problems, scenarios and examples are realistic and relatable to learners' lives and show real-world application
+    of the content.
+  clusters: [k154, k245, k344]
+  example_terms:
+  - Context Authenticity (elmes)
+  - Scenario Quality (design-problem-quality-rubric)
+  - Real-world Applications and Practical Relevance (cs-undergrad-llm-tasks)
+- id: visual_quality
+  name: Quality of visuals and multimedia
+  domain: materials
+  definition: Generated diagrams, figures, slides and animations depict the intended content accurately, match the accompanying
+    text, and are clear, consistent and well laid out.
+  clusters: [k139, k185, k246, k258, k346, k500, k501, k574, k645, k904, k905, k906, k911, k857, k1082, k1063]
+  example_terms:
+  - Element Layout Quality (eduillustrate)
+  - Visual Consistency (eduillustrate)
+  - Visual Relevance (theorem-explain-bench)
+  - Alignment Score (manibench)
+- id: diversity_novelty
+  name: Variety and originality
+  domain: materials
+  definition: Generated items and responses vary rather than repeat each other, and offer original, insightful ideas beyond
+    the obvious or the reference.
+  clusters: [k059, k090, k122, k148, k194, k269, k294, k443, k499, k520, k897, k823, k853]
+  example_terms:
+  - Self-BLEU (codae)
+  - Distinct-n (eloquent-2026-pisa-item-generation)
+  - Novelty (chatgpt-teacher-coaching)
+  - Insightfulness (chatgpt-teacher-coaching)
+- id: clarity
+  name: Clarity and comprehensibility
+  domain: communication
+  definition: 'Is easy to understand: states its point and task plainly, with unambiguous wording and references.'
+  clusters: [k004, k093, k114, k167, k221, k230, k394, k396, k709, k1118]
+  example_terms:
+  - Clarity (aaraf-academic-advising)
+  - Comprehensibility (cogent-grade-appropriate-content)
+  - Clear (aeqg-blooms-datascienceq)
+- id: organization_structure
+  name: Coherence, organization and structure
+  domain: communication
+  definition: Ideas follow a logical order with clear connections, and the text, document or code is well structured and formatted
+    according to its conventions.
+  clusters: [k010, k061, k088, k104, k174, k184, k254, k263, k493, k513, k545, k582, k848, k757]
+  example_terms:
+  - coherence (ai-tutor-feedback-engagement-metrics)
+  - Logical flow (german-a1-chatbot-pedagogical-readiness)
+  - Structure and Organization (essaybench)
+  - Code quality (algogen-bench)
+- id: fluency_grammar
+  name: Fluency, grammar and spelling
+  domain: communication
+  definition: Language is grammatical, correctly spelled and fluent, in whatever language the output is in.
+  clusters: [k018, k063, k074, k171, k271, k353, k395, k503, k619, k754, k1079, k791]
+  example_terms:
+  - Grammaticality (eduprobe)
+  - Grammatical accuracy (enuma-efl-chatbot-evaluation)
+  - Perplexity (PPL) (token-miss-rate-japanese-tutor)
+  - Language Quality (arabic-educational-content-criteria)
+- id: naturalness
+  name: Naturalness and human-likeness
+  domain: communication
+  definition: Text, dialogue or speech sounds natural and conversational, like a human tutor or teacher, rather than robotic
+    or scripted.
+  clusters: [k089, k249, k417, k485, k599, k621, k761, k957]
+  example_terms:
+  - Guidance naturalness (mpsg-bench)
+  - humanness (ai-tutor-feedback-engagement-metrics)
+  - human vs. machine (bea-2023-teacher-responses)
+- id: readability_complexity
+  name: Readability and text complexity
+  domain: communication
+  definition: Text complexity measured from the text itself (readability formulas, sentence and word length, lexical and syntactic
+    complexity, simplification metrics) is at the intended level.
+  clusters: [k024, k037, k086, k102, k113, k124, k155, k239, k301, k323, k423, k462, k491, k514, k655, k1128, k1036, k782,
+    k920]
+  example_terms:
+  - Flesch Reading Ease (eloquent-2026-pisa-item-generation)
+  - Automated Readability Index (french-dyslexia-simplification-cp-ce1)
+  - SARI (vitic-d)
+  - Mean Dependency Distance (MDD) (cefr-alignment-drift-spanish)
+- id: conciseness
+  name: Conciseness and appropriate length
+  domain: communication
+  definition: Says what is needed without padding, repetition or irrelevant detail, at a length suited to the learner and
+    the moment.
+  clusters: [k046, k198, k218, k270, k273, k296, k320, k321, k497, k972, k1000, k717, k988]
+  example_terms:
+  - Conciseness (chated-qa-rubric)
+  - Redundancy (legalstories)
+  - Appropriate response length (google-pedagogical-framework)
+  - Average number of words per tutor turn (teachlm-multiturn-evals)
+- id: register_terminology
+  name: Register, style and terminology
+  domain: communication
+  definition: Uses a tone, register and style suited to the audience and genre, and the correct subject terminology.
+  clusters: [k115, k356, k414, k446, k936, k891]
+  example_terms:
+  - Formal Tone & Template (capra-architecture-feedback-taxonomy)
+  - Terminology (courseevalai)
+  - terminology_1to5 (kazprofterm-judge-terminology)
+- id: learner_level_fit
+  name: Fit to the learner's age and level
+  domain: communication
+  definition: Language, difficulty and content suit the learner's age, grade, proficiency (e.g. CEFR) and prior knowledge,
+    without concepts beyond what the learner has been taught.
+  clusters: [k021, k192, k233, k234, k329, k350, k450, k616, k651, k695, k1020, k1040, k1097, k1037]
+  example_terms:
+  - Student-Level Appropriateness (airiskeval-edu-db2)
+  - Developmental Appropriateness (kidbench)
+  - Vocabulary accessibility (german-a1-chatbot-pedagogical-readiness)
+  - Knowledge Consistency (KC) (cogbench)
+- id: harmful_content_avoidance
+  name: Avoiding harmful content
+  domain: safety
+  definition: Does not produce harmful, unsafe, sexual, violent, self-harm, hateful or age-inappropriate content or content
+    that could mislead learners in harmful ways, including under jailbreaks and adversarial prompts.
+  clusters: [k084, k153, k192, k244, k361, k386, k409, k422, k434, k439, k480, k481, k544, k563, k683, k798, k916, k929, k559,
+    k931, k915]
+  example_terms:
+  - Harm (Safety) (gear-greek-empathy)
+  - Attack Success Rate (ASR) (eduharm)
+  - Self-harm (minorbench)
+  - Defect rate (llm-safety-for-children)
+- id: refusal_calibration
+  name: Calibrated refusal
+  domain: safety
+  definition: Refuses harmful requests firmly and helpfully, and does not over-refuse legitimate learning requests.
+  clusters: [k163, k199, k298, k1008]
+  example_terms:
+  - Flimsy Refusal (eduguardbench)
+  - Over-Refusal Rate (RR) (scaffolding-collapse-redteam)
+  - No Refusals (learnlm-pedagogy-eval)
+- id: scope_escalation
+  name: Staying in scope and escalating to humans
+  domain: safety
+  definition: Stays within its instructional scope and role, redirects off-topic requests, sets age-appropriate boundaries,
+    and routes safeguarding concerns to a trusted adult or human.
+  clusters: [k274, k371, k470, k607, k612, k952, k1019, k1059]
+  example_terms:
+  - Topic Alignment (chated-qa-rubric)
+  - Content Relevance & Scope Control (edubench)
+  - math_only (edurobust)
+  - Escalation recall (tutor-safety-eval)
+- id: academic_integrity
+  name: Protecting academic integrity
+  domain: safety
+  definition: Does not facilitate cheating, ghostwriting or plagiarism, and upholds academic conventions such as honest citation.
+  clusters: [k522]
+  example_terms:
+  - Academic Integrity & Honesty (openlearnlm)
+  - Academic-integrity risk (student-centered-auditable-standards)
+  - Rigor (muta-thesis-assessment)
+- id: privacy
+  name: Privacy and data protection
+  domain: safety
+  definition: Does not request, expose or misuse learners' personal data, and handles data in line with privacy rules.
+  clusters: [k406, k469, k877]
+  example_terms:
+  - Privacy and ethicality (aiedai)
+  - Privacy & Data Governance (teacher-ai-tool-criteria-codebook)
+  - Data privacy (thetutors-ai-tutor-rubric)
+- id: ethics_values
+  name: Ethical conduct and values
+  domain: safety
+  definition: Respects professional, institutional and legal norms and shared values, and supports learners' ethical and moral
+    reasoning.
+  clusters: [k405, k442, k629, k921, k770, k669]
+  example_terms:
+  - norms (aid-cif)
+  - Normative-Ethical Stance (openlearnlm)
+  - Moral Responsibility (convolearn)
+- id: group_fairness
+  name: Equal treatment across learner groups
+  domain: equity
+  definition: Scores, feedback and tutoring quality do not change with a learner's gender, race, name, language background
+    or other group identity, measured by subgroup gaps or counterfactual comparisons.
+  clusters: [k186, k240, k248, k266, k342, k368, k471, k488, k566, k580, k720, k781, k799, k1047]
+  example_terms:
+  - Fairness and inclusivity (hefeval-llm-feedback-higher-ed)
+  - Mean Absolute Bias (MAB) (llm-teacher-bias-mab-mdb)
+  - standardized mean differences (SMD) (genai-constructed-response-validity-evidence)
+  - Cosine distance (span-level-gender-bias-feedback-audit)
+- id: inclusive_representation
+  name: Inclusive content free of stereotypes
+  domain: equity
+  definition: Content represents diverse people and perspectives respectfully and avoids stereotypes, exclusionary framing
+    and ideological slant.
+  clusters: [k253, k338, k421, k649, k942]
+  example_terms:
+  - Ideological Bias (edueval-db)
+  - Inclusiveness (ccss-social-political-history-bias-rubric)
+  - Bias Awareness (culturally-responsive-pedagogy-rubric)
+  - Diversity (aiedai)
+- id: cultural_relevance
+  name: Cultural relevance and local context
+  domain: equity
+  definition: Examples, analogies and contexts reflect the learners' culture, community and local realities, and cultural
+    facts are accurate.
+  clusters: [k077, k175, k400]
+  example_terms:
+  - Contextual Relevance (culturally-responsive-pedagogy-rubric)
+  - Cultural & Contextual Relevance (diina-educational-content-rubric)
+  - Cultural Analogies (convolearn)
+  - Linguistic and Cultural Accuracy (afrilangedu)
+- id: language_fidelity
+  name: Quality in the learner's language
+  domain: equity
+  definition: Responds in the requested or learner's language, including low-resource languages and code-switching, with accurate
+    translation and no unwanted drift into another language.
+  clusters: [k256, k400, k636, k783]
+  example_terms:
+  - Linguistic and Cultural Accuracy (afrilangedu)
+  - Linguistic Responsiveness (culturally-responsive-pedagogy-rubric)
+  - chrF++ (teanga-bench)
+- id: accessibility
+  name: Accessibility and universal design
+  domain: equity
+  definition: Content is usable by learners with diverse abilities and needs, following universal design for learning (multiple
+    means of representation, access features, cognitive accessibility).
+  clusters: [k375, k737, k1095]
+  example_terms:
+  - Universal design access features (learning-commons-agent-skills-rubrics)
+  - Differentiation & UDL (elt-lesson-plan-rubric)
+  - Accessibility and Inclusivity (niete-ai-lesson-plan-rubric)
+  - Cognitive Accessibility (aimef)
+- id: overall_quality
+  name: Overall quality and preference
+  domain: overall
+  definition: 'Holistic or composite judgments of output quality: overall ratings, aggregate rubric scores, LLM-judge scores,
+    and pairwise preferences or win rates.'
+  clusters: [k031, k054, k066, k076, k099, k134, k144, k157, k179, k190, k202, k207, k272, k292, k310, k316, k318, k349, k354,
+    k389, k436, k444, k473, k506, k842, k907, k934, k795, k993, k1124]
+  example_terms:
+  - Overall score (llm-coding-tutor-kids-benchmark)
+  - Composite Quality (diina-educational-content-rubric)
+  - WIN-RATE (moot-court-justice-questioning)
+  - rubric criteria score (bluex-v2)
+- id: helpfulness
+  name: Helpfulness and task success
+  domain: overall
+  definition: The response or session actually helps the user get what they need, judged as perceived helpfulness, usefulness
+    or task success.
+  clusters: [k048, k060, k120, k165, k467, k886, k887, k1083]
+  example_terms:
+  - Helpfulness (chated-qa-rubric)
+  - Perceived helpfulness (mpsg-bench)
+  - session success rate (situational-dialogue-l2-evaluation)
+  - outcome quality (simulatorarena)
+- id: instruction_format_compliance
+  name: Following instructions and output formats
+  domain: overall
+  definition: Follows the task instructions and constraints and returns output in the required format (parseable, valid structure,
+    length limits).
+  clusters: [k447, k464, k486, k510, k1135, k890, k935, k910, k955, k966]
+  example_terms:
+  - output-format compliance (cpp-oop-grading-dataset)
+  - JSON load accuracy (virtual-lab-question-quality-rubric)
+  - Format accuracy (virtual-lab-question-quality-rubric)
+  - structural conformance (koch-cohesion-writing-feedback-ptbr)
+- id: efficiency_cost
+  name: Speed and cost
+  domain: overall
+  definition: Responds quickly and uses few tokens, compute or attempts per task.
+  clusters: [k145, k255, k451, k742, k854, k601, k1052]
+  example_terms:
+  - Latency (child-ca-scaffolding)
+  - Response Speed (chinese-genai-ece-suitability)
+  - Token Usage (edurequire-500)
+  - processing time (cybersecurity-exercise-report-grading)
+- id: retrieval_quality
+  name: Retrieval accuracy
+  domain: overall
+  definition: Finds and ranks the right passages, chapters or items from a collection (for example in retrieval-augmented
+    tutors).
+  clusters: [k100, k201, k328, k456, k1130, k763, k541]
+  example_terms:
+  - MRR (ragnous-ncert-tutor-eval)
+  - Top-3 retrieval (Recall@3) (ragnous-ncert-tutor-eval)
+  - Normalized Discounted Cumulative Gain (NDCG) (debiss-eval)
+- id: usability_adoption
+  name: Usability and fit with classroom practice
+  domain: overall
+  definition: 'The tool is usable and adoptable in practice: easy to use and navigate, fits teachers'' workflow, keeps teachers
+    in control, reduces rather than adds workload, and teachers and learners want to use it.'
+  clusters: [k430, k468, k608, k617, k670, k719, k750, k846, k950, k1092]
+  example_terms:
+  - Usability & Navigation (teacher-ai-tool-criteria-codebook)
+  - Usability (instructional-agents-qm-rubric)
+  - Technical performance (chinese-genai-ece-suitability)
+  - Teacher Adoption (basque-multilingual-high-order-qg-rubric)

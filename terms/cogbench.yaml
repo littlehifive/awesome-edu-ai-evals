@@ -1,0 +1,41 @@
+entry: cogbench
+sources:
+- https://aclanthology.org/2026.findings-acl.1068/
+extracted: '2026-12-23'
+terms:
+- term: ACC
+  level: metric
+  definition: 'Standard answer accuracy: whether the final answer is correct.'
+  definition_verbatim: false
+  location: Section 2.3; Table 1
+- term: Cognitive Accuracy (CA)
+  level: metric
+  definition: CA measures the proportion of responses that are both answer-correct and cognitively aligned.
+  definition_verbatim: true
+  location: Section 2.3, Equation 3
+- term: Knowledge Consistency (KC)
+  level: metric
+  definition: KC quantifies how well a model’s solution adheres to the curriculum-prescribed knowledge at a given
+    grade level.
+  definition_verbatim: true
+  location: Section 2.3
+- term: Knowledge Divergence (KD)
+  level: metric
+  definition: KD measures the extent to which a model differentiates its knowledge usage across cognitive levels.
+  definition_verbatim: true
+  location: Section 2.3
+  scale: 0-1, average pairwise Jaccard distance
+- term: Consistency
+  level: dimension
+  definition: Evaluates whether the knowledge level employed by LLMs in answering pedagogical questions aligns with
+    the cognitive levels of students.
+  definition_verbatim: true
+  location: Section 3.5, Table 3 (human evaluation)
+  scale: 0-5
+- term: Diversity
+  level: dimension
+  definition: Evaluates whether the knowledge used by LLMs when answering pedagogical questions varies according
+    to the cognitive level of the students.
+  definition_verbatim: true
+  location: Section 3.5, Table 3 (human evaluation)
+  scale: 0-5

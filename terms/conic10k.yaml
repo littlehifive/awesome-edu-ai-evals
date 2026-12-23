@@ -1,0 +1,35 @@
+entry: conic10k
+sources:
+- https://arxiv.org/abs/2311.05113
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: metric
+  definition: The accuracy is the proportion of the problems that have a one-to-one match between all
+    sentences in the prediction and the ground truth.
+  definition_verbatim: true
+  location: Section 4.4.1
+- term: micro-F1
+  level: metric
+  definition: F1 computed from overall precision (matched sentences over all predicted sentences) and
+    overall recall (matched sentences over all gold sentences).
+  definition_verbatim: false
+  location: Section 4.4.1
+- term: macro-F1
+  level: metric
+  definition: Mean over problems of the F1 score of each problem.
+  definition_verbatim: false
+  location: Section 4.4.1
+- term: '# Syntax Err.'
+  level: metric
+  definition: Number of predicted formal representations with syntax errors.
+  definition_verbatim: false
+  location: Table 6
+  scale: count
+- term: MathQA accuracy
+  level: metric
+  definition: Share of answers that human evaluators judge correct.
+  definition_verbatim: false
+  location: Section 4.4.2
+  scale: binary per answer
+notes: The first four apply to semantic parsing; MathQA correctness is judged by humans.

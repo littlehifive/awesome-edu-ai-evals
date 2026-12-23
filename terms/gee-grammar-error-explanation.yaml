@@ -1,0 +1,52 @@
+entry: gee-grammar-error-explanation
+sources:
+- https://arxiv.org/abs/2311.09517
+extracted: '2026-12-23'
+terms:
+- term: recall
+  level: metric
+  definition: Share of gold atomic edits that the model output recovers.
+  definition_verbatim: false
+  location: Sections 3 and 6.1, Tables 3-4
+- term: precision
+  level: metric
+  definition: Share of model-extracted edits that are gold atomic edits.
+  definition_verbatim: false
+  location: Sections 3 and 6.1, Tables 3-4
+- term: F1
+  level: metric
+  definition: Harmonic mean of edit precision and recall.
+  definition_verbatim: false
+  location: Sections 3 and 6.1, Tables 3-4
+- term: Fully correct
+  level: metric
+  definition: Share of explanations whose edit description, edit reason and error type are all correct,
+    as judged by language teachers.
+  definition_verbatim: false
+  location: Section 6.2, Tables 5-6
+  scale: percentage of explanations
+- term: Hallucinated error
+  level: category
+  definition: an error in an explanation that does not exist in the source sentence.
+  definition_verbatim: true
+  location: Section 6.2.1
+  scale: count
+- term: Missing error
+  level: category
+  definition: a true error in the source sentence, which is edited in the target sentence but not explained.
+  definition_verbatim: true
+  location: Section 6.2.1
+  scale: count
+- term: Wrong error explanation
+  level: category
+  definition: wrong edit description, wrong edit reason, or both.
+  definition_verbatim: true
+  location: Section 6.2.1
+  scale: count
+- term: Wrong error type
+  level: category
+  definition: an error type that is not related to the explained error.
+  definition_verbatim: true
+  location: Section 6.2.1
+  scale: count
+notes: Tables 5-6 split wrong explanations into wrong edit description and wrong edit reason.

@@ -1,0 +1,38 @@
+entry: prolex
+sources:
+- https://arxiv.org/abs/2401.11356
+extracted: '2026-12-23'
+terms:
+- term: precision (P^k)
+  level: metric
+  definition: Acceptable substitutes in the system's top k divided by the number of substitutes in the
+    top k.
+  definition_verbatim: false
+  location: Section 5.2
+- term: recall (R^k)
+  level: metric
+  definition: Acceptable substitutes in the system's top k divided by min(k, number of acceptable substitutes).
+  definition_verbatim: false
+  location: Section 5.2
+- term: F-score (F^k)
+  level: metric
+  definition: F^k is calculated as the harmonic mean of P^k and R^k.
+  definition_verbatim: true
+  location: Section 5.2
+- term: P_p^k
+  level: metric
+  definition: Precision at k against the proficiency-oriented substitutes only.
+  definition_verbatim: false
+  location: Section 5.2
+- term: R_p^k
+  level: metric
+  definition: Recall at k against the proficiency-oriented substitutes only.
+  definition_verbatim: false
+  location: Section 5.2
+- term: F_p^k
+  level: metric
+  definition: Harmonic mean of P_p^k and R_p^k.
+  definition_verbatim: false
+  location: Section 5.2
+notes: Reported mainly at k=10, in soft (lemmatized) and hard (exact) settings. Appropriateness and proficiency
+  are the two aspects the metrics measure.

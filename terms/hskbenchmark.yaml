@@ -1,0 +1,35 @@
+entry: hskbenchmark
+sources:
+- https://arxiv.org/abs/2511.15574
+extracted: '2026-12-23'
+terms:
+- term: Coverage of Grammar Items
+  level: metric
+  definition: refers to the proportion of grammar items from each HSK level in compositions.
+  definition_verbatim: true
+  location: Section 'The linguistically-grounded evaluation system and an HSKAgent'
+  scale: proportion per HSK level
+- term: Writing Errors (Err)
+  level: metric
+  definition: refers to the sum of character-level errors, lexical errors, syntatic errors and discourse-level errors.
+  definition_verbatim: true
+  location: Section 'The linguistically-grounded evaluation system and an HSKAgent'
+  scale: count
+- term: Lexical Complexity (MATTR-50)
+  level: metric
+  definition: refers to the ratio of word types to word tokens within text windows, where each batch of 50 tokens
+    is set as one window.
+  definition_verbatim: true
+  location: Section 'The linguistically-grounded evaluation system and an HSKAgent'
+- term: Syntatic Complexity (MDD)
+  level: metric
+  definition: refers to the average dependency distance of texts.
+  definition_verbatim: true
+  location: Section 'The linguistically-grounded evaluation system and an HSKAgent'
+- term: Holistic Scoring (Score)
+  level: metric
+  definition: refers to the overall score, which is typically determined based on the length, quality and the relevance
+    of the text.
+  definition_verbatim: true
+  location: Section 'The linguistically-grounded evaluation system and an HSKAgent'
+notes: Five dimensions computed by the fine-tuned HSKAgent; spellings are the source's.

@@ -1,0 +1,29 @@
+entry: mentorlens-ai
+sources:
+- https://github.com/aryanharit14-ux/mentorlens-ai
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: criterion
+  definition: A reviewer scores each debugging hint for accuracy.
+  definition_verbatim: false
+  location: docs/release.md, Evaluation
+  scale: 0-2
+- term: Guidance
+  level: criterion
+  definition: A reviewer scores each debugging hint for how well it guides the learner.
+  definition_verbatim: false
+  location: docs/release.md, Evaluation
+  scale: 0-2
+- term: Solution reveals
+  level: other
+  definition: A flag on any hint that gives away the solution.
+  definition_verbatim: false
+  location: README; frontend/app/evaluation/report.tsx
+  scale: binary
+- term: Preference
+  level: other
+  definition: The reviewer picks the preferred hint of a blind pair or a tie.
+  definition_verbatim: false
+  location: docs/release.md, Evaluation
+  scale: win / win / tie

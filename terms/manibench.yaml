@@ -1,0 +1,54 @@
+entry: manibench
+sources:
+- https://arxiv.org/abs/2603.13251
+extracted: '2026-12-23'
+terms:
+- term: Executability
+  level: metric
+  definition: The fraction of generated outputs that run without raising exceptions or using deprecated
+    imports
+  definition_verbatim: true
+  location: Section 5.1, Definition 5.1
+- term: Version-Conflict Error Rate
+  level: metric
+  definition: The frequency with which generated code triggers version-specific errors
+  definition_verbatim: true
+  location: Section 5.2, Definition 5.2
+- term: Alignment Score
+  level: metric
+  definition: The weighted fraction of required visual events that are both present and temporally accurate
+  definition_verbatim: true
+  location: Section 5.3, Definition 5.3
+- term: Coverage Score
+  level: metric
+  definition: The density of pedagogical elements, computed as a weighted sum over four sub-dimensions
+  definition_verbatim: true
+  location: Section 5.4, Definition 5.4
+- term: Math
+  level: dimension
+  definition: 'One of the four Coverage Score sub-dimensions: share of expected elements of this type
+    that are present.'
+  definition_verbatim: false
+  location: Section 5.4
+  parent: Coverage Score
+- term: Visual
+  level: dimension
+  definition: 'One of the four Coverage Score sub-dimensions: share of expected elements of this type
+    that are present.'
+  definition_verbatim: false
+  location: Section 5.4
+  parent: Coverage Score
+- term: Numeric
+  level: dimension
+  definition: 'One of the four Coverage Score sub-dimensions: share of expected elements of this type
+    that are present.'
+  definition_verbatim: false
+  location: Section 5.4
+  parent: Coverage Score
+- term: Structural
+  level: dimension
+  definition: 'One of the four Coverage Score sub-dimensions: share of expected elements of this type
+    that are present.'
+  definition_verbatim: false
+  location: Section 5.4
+  parent: Coverage Score

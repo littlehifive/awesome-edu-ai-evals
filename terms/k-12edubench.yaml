@@ -1,0 +1,65 @@
+entry: k-12edubench
+sources:
+- https://ojs.aaai.org/index.php/AAAI/article/view/40744
+- https://github.com/shida-edu4ai/K-12EduBench
+extracted: '2026-12-23'
+terms:
+- term: subject-level knowledge ability (θ)
+  level: axis
+  definition: Latent ability estimated by a per-subject three-parameter item response theory model on objective
+    questions.
+  definition_verbatim: false
+  location: Method section
+- term: subject-specific problem-solving ability (ρ)
+  level: axis
+  definition: Process-based score of solutions to subjective questions, judged by an LLM against reference processes.
+  definition_verbatim: false
+  location: Method section
+- term: Effectiveness
+  level: dimension
+  parent: subject-specific problem-solving ability (ρ)
+  definition: captures problem representation and operator application, i.e., whether the process addresses the
+    core subproblems and applies correct solution steps toward a_si, as compared to the reference process r_si.
+  definition_verbatim: true
+  location: Evaluation methodology (problem-solving dimensions)
+  scale: 1-10 in five bands (code/evaluate_solution_process.py)
+- term: Factuality
+  level: dimension
+  parent: subject-specific problem-solving ability (ρ)
+  definition: evaluates operator selection and current-state evaluation by checking that each step is factually
+    accurate, grounded in the given question q_si, and free of contradictions or misuse of domain knowledge.
+  definition_verbatim: true
+  location: Evaluation methodology (problem-solving dimensions)
+  scale: 1-10 in five bands (code/evaluate_solution_process.py)
+- term: Pragmatism
+  level: dimension
+  parent: subject-specific problem-solving ability (ρ)
+  definition: measures efficiency and relevance of the chosen steps—whether the model avoids unnecessary detours
+    and uses appropriate strategies to reach the correct answer a_si.
+  definition_verbatim: true
+  location: Evaluation methodology (problem-solving dimensions)
+  scale: 1-10 in five bands (code/evaluate_solution_process.py)
+- term: Coherence
+  level: dimension
+  parent: subject-specific problem-solving ability (ρ)
+  definition: assesses the logical flow across steps, ensuring smooth transitions, no unjustified leaps, and an
+    internally consistent reasoning chain.
+  definition_verbatim: true
+  location: Evaluation methodology (problem-solving dimensions)
+  scale: 1-10 in five bands (code/evaluate_solution_process.py)
+- term: educational goal cognition ability (ε)
+  level: axis
+  definition: Mean absolute error of the model's Bloom level classification of each question; lower is better.
+  definition_verbatim: false
+  location: Method section
+- term: composite ability score (Λ)
+  level: metric
+  definition: Mean of the normalized θ, ρ and negated ε for each subject.
+  definition_verbatim: false
+  location: Method section
+- term: answer accuracy (ACC)
+  level: metric
+  definition: Share of questions answered correctly.
+  definition_verbatim: false
+  location: Results
+notes: θ, ρ and ε are min-max normalized before averaging.

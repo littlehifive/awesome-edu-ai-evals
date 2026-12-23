@@ -1,0 +1,127 @@
+entry: french-dyslexia-simplification-cp-ce1
+sources:
+- https://doi.org/10.5281/zenodo.23105842
+extracted: '2026-12-23'
+terms:
+- term: BLEU
+  level: metric
+  definition: BLEU (SacreBLEU, effective order smoothing) measures n-gram overlap between generated outputs
+    and reference simplifications.
+  definition_verbatim: true
+  location: Section 4, evaluation metrics
+- term: SARI
+  level: metric
+  definition: SARI (EASSE library) measures three simultaneous text transformation operations — addition,
+    retention, and deletion — specifically designed for text simplification evaluation.
+  definition_verbatim: true
+  location: Section 4, evaluation metrics
+- term: SARI Add
+  level: metric
+  parent: SARI
+  definition: SARI component for added material; the paper reads it as new markers added (syllabic hyphens,
+    connectors).
+  definition_verbatim: false
+  location: Section 5.3, Table 9
+- term: SARI Keep
+  level: metric
+  parent: SARI
+  definition: SARI component for retained material; the paper reads it as essential content preserved.
+  definition_verbatim: false
+  location: Section 5.3, Table 9
+- term: SARI Delete
+  level: metric
+  parent: SARI
+  definition: SARI component for deleted material; the paper reads it as complex structures removed.
+  definition_verbatim: false
+  location: Section 5.3, Table 9
+- term: Flesch Reading Ease
+  level: metric
+  definition: Score = 207 − (1.015 × ASL) − (73.6 × ASW), where ASL = average sentence length in words
+    and ASW = average syllables per word; higher scores indicate easier texts.
+  definition_verbatim: true
+  location: Section 3.2.3
+- term: Gunning Fog Index
+  level: metric
+  definition: Fog = 0.4 × (ASL + percentage of complex words with ≥3 syllables); lower scores indicate
+    easier texts.
+  definition_verbatim: true
+  location: Section 3.2.3
+- term: Automated Readability Index
+  level: metric
+  definition: ARI = 4.71 × (characters/words) + 0.5 × (words/sentences) − 21.43; lower scores indicate
+    easier texts.
+  definition_verbatim: true
+  location: Section 3.2.3
+- term: Average Sentence Length
+  level: metric
+  definition: mean number of words per sentence; lower values indicate shorter sentences.
+  definition_verbatim: true
+  location: Section 3.2.3
+- term: Simple Word Ratio
+  level: metric
+  definition: proportion of words with ≤2 syllables; higher values indicate more accessible vocabulary.
+  definition_verbatim: true
+  location: Section 3.2.3
+- term: Syllabic segmentation accuracy (R4)
+  level: dimension
+  definition: Share of segmented words correctly syllabified under the graphemic convention, judged by
+    an LLM.
+  definition_verbatim: false
+  location: Section 5.5, Table 11
+  scale: percentage
+- term: Sentence-level hallucination rate
+  level: metric
+  definition: Share of output sentences containing hallucinated content.
+  definition_verbatim: false
+  location: Section 5.5, Table 11
+  scale: percentage
+- term: Word-level hallucination rate
+  level: metric
+  definition: Share of output words that are hallucinated.
+  definition_verbatim: false
+  location: Section 5.5, Table 11
+  scale: percentage
+- term: Narrative fidelity (R5)
+  level: dimension
+  definition: Whether the simplified text stays fully faithful to the original narrative.
+  definition_verbatim: false
+  location: Section 5.5, Table 11
+  scale: faithful texts out of 15
+- term: Sentence length compliance (R1)
+  level: dimension
+  definition: Share of output sentences within the word limit of the simplification rule.
+  definition_verbatim: false
+  location: Section 5.5, Table 11
+  scale: percentage
+- term: C1 (sentence length)
+  level: criterion
+  definition: Teacher rating of the sentence length of the simplified text.
+  definition_verbatim: false
+  location: Section 5.6
+  scale: 1-5
+- term: C2 (vocabulary simplicity)
+  level: criterion
+  definition: Teacher rating of how simple the vocabulary is.
+  definition_verbatim: false
+  location: Section 5.6
+  scale: 1-5
+- term: C3 (syllabic segmentation)
+  level: criterion
+  definition: Teacher rating of the syllabic segmentation.
+  definition_verbatim: false
+  location: Section 5.6
+  scale: 1-5
+- term: C4 (narrative fidelity)
+  level: criterion
+  definition: Teacher rating of how well the narrative is preserved.
+  definition_verbatim: false
+  location: Section 5.6
+  scale: 1-5
+- term: C5 (classroom usability)
+  level: criterion
+  definition: Teacher rating of how usable the text is in class.
+  definition_verbatim: false
+  location: Section 5.6
+  scale: 1-5
+notes: Read the Zenodo article (version record 23105843). R1-R5 are rules of the 13-rule simplification
+  referential checked by an LLM judge; C1-C5 are rated by three teachers.

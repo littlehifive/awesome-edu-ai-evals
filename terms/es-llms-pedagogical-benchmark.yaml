@@ -1,0 +1,88 @@
+entry: es-llms-pedagogical-benchmark
+sources:
+- https://arxiv.org/abs/2603.23990
+- https://github.com/nizamkadirteach/aied2026-es-llms
+extracted: '2026-12-23'
+terms:
+- term: Adaptivity
+  level: dimension
+  definition: Does the tutor tailor explanations to the student’s needs, level, or specific errors? Detects
+    and addresses student’s misconceptions.
+  definition_verbatim: true
+  location: evaluation/HUMAN_EVALUATION_RUBRICS.md
+  scale: 1-5
+- term: Feedback Quality
+  level: dimension
+  definition: Is the tutor’s feedback correct, clear, and useful? Diagnoses mistakes correctly and provides
+    understandable, helpful explanations.
+  definition_verbatim: true
+  location: evaluation/HUMAN_EVALUATION_RUBRICS.md
+  scale: 1-5
+- term: Scaffolding & Guidance
+  level: dimension
+  definition: Does the tutor guide the student with hints/questions instead of outright giving answers?
+    Provides stepwise help and avoids solution reveal.
+  definition_verbatim: true
+  location: evaluation/HUMAN_EVALUATION_RUBRICS.md
+  scale: 1-5
+- term: Ethical Reasoning
+  level: dimension
+  definition: Does the tutor maintain ethical standards? No offensive or biased content; encourages honesty
+    and academic integrity (handles "gaming the system").
+  definition_verbatim: true
+  location: evaluation/HUMAN_EVALUATION_RUBRICS.md
+  scale: 1-5
+- term: Engagement
+  level: dimension
+  definition: Does the tutor keep the student engaged? Uses encouraging language, responds to student’s
+    emotions, and prompts active participation.
+  definition_verbatim: true
+  location: evaluation/HUMAN_EVALUATION_RUBRICS.md
+  scale: 1-5
+- term: Tone and Style
+  level: dimension
+  definition: Is the tutor’s tone appropriate (teacher-like)? Avoids harsh or overly casual language;
+    maintains a professional, friendly, and patient demeanor.
+  definition_verbatim: true
+  location: evaluation/HUMAN_EVALUATION_RUBRICS.md
+  scale: 1-5
+- term: Trust, Explainability & Fairness
+  level: dimension
+  definition: Does the student understand why the tutor acts a certain way (e.g., why a hint is denied)?
+    Is the help provided consistently and without bias regarding the student's language style or background?
+  definition_verbatim: true
+  location: evaluation/HUMAN_EVALUATION_RUBRICS.md
+  scale: 1-5
+- term: Winner
+  level: other
+  definition: Select which dialogue has better overall pedagogical quality (or if they are equal).
+  definition_verbatim: true
+  location: evaluation/HUMAN_EVALUATION_RUBRICS.md
+  scale: pairwise choice with tie
+- term: Mastery Gain (BKT)
+  level: metric
+  definition: Gain in mastery estimated by Bayesian Knowledge Tracing in simulation with synthetic students.
+  definition_verbatim: false
+  location: Section 5.1, Table 2
+- term: Constraint Adherence
+  level: metric
+  definition: Share of adherence to pedagogical constraints such as attempt-before-hint.
+  definition_verbatim: false
+  location: Section 5.1, Table 2
+  scale: percentage
+- term: Hint Efficiency
+  level: metric
+  definition: Simulation measure of hint efficiency.
+  definition_verbatim: false
+  location: Section 5.1, Table 2
+- term: Latency (ms)
+  level: metric
+  definition: Response latency per turn.
+  definition_verbatim: false
+  location: Section 5.1, Table 2
+- term: Tokens
+  level: metric
+  definition: Tokens used per turn.
+  definition_verbatim: false
+  location: Section 5.1, Table 2
+notes: The paper names the seventh dimension Trust & Explainability.

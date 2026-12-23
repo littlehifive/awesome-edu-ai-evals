@@ -1,0 +1,64 @@
+entry: tib-av-100
+sources:
+- http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.170.pdf
+extracted: '2026-12-23'
+terms:
+- term: Error-free
+  level: category
+  definition: label questions that do not contain errors.
+  definition_verbatim: true
+  location: Section 4.1, Table 1
+- term: Does not fit the text
+  level: category
+  definition: The question cannot be answered due to missing information in the text, or is irrelevant
+    or off-topic.
+  definition_verbatim: false
+  location: Section 4.1, Table 1
+- term: Can’t be understood without reference to the text
+  level: category
+  definition: Can’t be understood without reference to the text
+  definition_verbatim: true
+  location: Section 4.1, Table 1
+- term: Nonsensical
+  level: category
+  definition: The question makes no sense; named in Table 1 without further definition.
+  definition_verbatim: false
+  location: Section 4.1, Table 1
+- term: Asks for more than one thing or is vague
+  level: category
+  definition: Asks for more than one thing or is vague
+  definition_verbatim: true
+  location: Section 4.1, Table 1
+- term: Unnatural or wrong phrasing
+  level: category
+  definition: Grammatically incorrect, unnecessarily long, wrong pronoun, wrong question word or unusual
+    wording.
+  definition_verbatim: false
+  location: Section 4.1, Table 1
+- term: Other error
+  level: category
+  definition: to include labels for questions that contain errors not covered by the ten categories
+  definition_verbatim: true
+  location: Section 4.1, Table 1
+- term: accuracy
+  level: metric
+  definition: Share of the error labels a classifier or GPT-5 predicts correctly against the annotator.
+  definition_verbatim: false
+  location: Section 5
+- term: precision
+  level: metric
+  definition: Per-class precision of predicted error labels.
+  definition_verbatim: false
+  location: Section 5
+- term: recall
+  level: metric
+  definition: Per-class recall of predicted error labels.
+  definition_verbatim: false
+  location: Section 5
+- term: F1
+  level: metric
+  definition: Per-class and weighted-average F1 of predicted error labels.
+  definition_verbatim: false
+  location: Section 5
+notes: Text chunks are also labelled good or bad as a basis for asking a question; that judges the source
+  text, not model output.

@@ -1,0 +1,81 @@
+entry: aeqg-blooms-datascienceq
+sources:
+- https://arxiv.org/abs/2408.04394
+extracted: '2026-12-23'
+terms:
+- term: Understandable
+  level: criterion
+  definition: Could you understand what the question is asking?
+  definition_verbatim: true
+  location: Table 2 (nine-item rubric)
+  scale: yes/no
+- term: TopicRelated
+  level: criterion
+  definition: Is the question related to the topic given in the prompt?
+  definition_verbatim: true
+  location: Table 2 (nine-item rubric)
+  scale: yes/no
+- term: Grammatical
+  level: criterion
+  definition: Is the question grammatically well-formed?
+  definition_verbatim: true
+  location: Table 2 (nine-item rubric)
+  scale: yes/no
+- term: Clear
+  level: criterion
+  definition: Is it clear what the question asks for?
+  definition_verbatim: true
+  location: Table 2 (nine-item rubric)
+  scale: yes/more_or_less/no
+- term: Rephrase
+  level: criterion
+  definition: Could you rephrase the question to make it clearer and error-free?
+  definition_verbatim: true
+  location: Table 2 (nine-item rubric)
+  scale: yes/no
+- term: Answerable
+  level: criterion
+  definition: Can students answer the question with the information or context provided within?
+  definition_verbatim: true
+  location: Table 2 (nine-item rubric)
+  scale: yes/no
+- term: Central
+  level: criterion
+  definition: Do you think being able to answer the question is important to work on the topic given in
+    the prompt?
+  definition_verbatim: true
+  location: Table 2 (nine-item rubric)
+  scale: yes/no
+- term: WouldYouUseIt
+  level: criterion
+  definition: If you were a teacher teaching the course topic would you use this question or the rephrased
+    version in the course?
+  definition_verbatim: true
+  location: Table 2 (nine-item rubric)
+  scale: yes/maybe/no
+- term: Bloom’sLevel
+  level: criterion
+  definition: What is the Bloom’s skill associated with the question?
+  definition_verbatim: true
+  location: Table 2 (nine-item rubric)
+  scale: remember, understand, apply, analyze, evaluate, create
+- term: High Quality
+  level: metric
+  definition: Share of questions meeting the rubric conditions for high quality from both experts.
+  definition_verbatim: false
+  location: Sections 2.3 and 3
+  scale: percentage
+- term: skill
+  level: metric
+  definition: skill is measured as the percentage of “High Quality” questions judged by experts to be
+    at the same Bloom’s taxonomy levels as the one given in the prompt to the LLM
+  definition_verbatim: true
+  location: Section 3
+  scale: percentage
+- term: PINC
+  level: metric
+  definition: Paraphrase In N-gram Changes score, used as a diversity measure of the questions a model
+    generates for one Bloom level across topics.
+  definition_verbatim: false
+  location: Section on automated evaluation, Equation 1
+  scale: 0-1, higher is more diverse

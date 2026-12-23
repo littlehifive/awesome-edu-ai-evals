@@ -1,0 +1,19 @@
+entry: pisa-bench
+sources:
+- https://arxiv.org/abs/2510.24792
+extracted: '2026-12-23'
+terms:
+- term: Accuracy
+  level: metric
+  definition: Share of free-form answers that a GPT-4 judge finds to match the extracted gold reference.
+  definition_verbatim: false
+  location: Section 4, Evaluation Protocol
+  scale: binary per item
+- term: PISA score (estimated)
+  level: metric
+  definition: An approximate PISA-equivalent score from a Rasch model over the items with official PISA
+    difficulty parameters.
+  definition_verbatim: false
+  location: Appendix C
+notes: COMET-KIWI and GEMBA-MQM are used only to validate the translations, not to score models, so they
+  are not listed.

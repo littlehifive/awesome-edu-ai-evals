@@ -1,0 +1,13 @@
+entry: greek-georgian-science-rag
+sources:
+- https://zenodo.org/records/20747385
+extracted: '2026-12-23'
+terms:
+- term: factual correctness
+  level: criterion
+  definition: Score the candidate answer for factual correctness on a 5-point Likert scale
+  definition_verbatim: true
+  location: 08_score_answers.py, judge system prompt
+  scale: 1-5 (1 = factually incorrect, 5 = factually correct and complete)
+notes: Two LLM judges score each answer; empty or UNANSWERABLE answers are scored 1 without a judge call. The paper
+  was not available.

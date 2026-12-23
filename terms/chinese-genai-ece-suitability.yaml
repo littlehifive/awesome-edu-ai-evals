@@ -1,0 +1,80 @@
+entry: chinese-genai-ece-suitability
+sources:
+- https://link.springer.com/article/10.1007/s44436-025-00008-0
+extracted: '2026-12-23'
+terms:
+- term: Technical performance
+  level: dimension
+  definition: This dimension assesses the fundamental functionality and usability of the AI platforms.
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: weight 30%
+- term: Pedagogical adaptability
+  level: dimension
+  definition: This dimension evaluates the platforms' ability to generate educationally relevant and appropriate content and activities.
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: weight 40%
+- term: Ethical and Safety
+  level: dimension
+  definition: This dimension examines the platforms' adherence to ethical guidelines and safety standards.
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: weight 30%
+- term: Multimodal support
+  level: criterion
+  parent: Technical performance
+  definition: Assessed the platforms' ability to process and generate content in multiple modalities (text, voice, image).
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: 1-5 (weight 10%)
+- term: Response Speed
+  level: criterion
+  parent: Technical performance
+  definition: Measured the time taken for platforms to generate responses to a standardized long-text prompt
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: 1-5 (weight 20%)
+- term: Teaching content generation ability
+  level: criterion
+  parent: Pedagogical adaptability
+  definition: Evaluated the quality, age-appropriateness, engagement, and logical soundness of generated educational content.
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: 1-5 (weight 15%)
+- term: Activity organization and evaluation
+  level: criterion
+  parent: Pedagogical adaptability
+  definition: Assessed the platforms' ability to generate structured learning activities, including objectives, preparation, procedures, and extension activities.
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: 1-5 (weight 15%)
+- term: Personalization support
+  level: criterion
+  parent: Pedagogical adaptability
+  definition: Examined the platforms' ability to tailor content to different age groups (3-year-olds and 5-year-olds).
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: 1-5 (weight 10%)
+- term: Ethical compliance
+  level: criterion
+  parent: Ethical and Safety
+  definition: Criterion on the ethical compliance of the platform, including transparency of its privacy policy and recommendation algorithms.
+  definition_verbatim: false
+  location: Table 1 and its description
+  scale: weight 10%
+- term: Content appropriateness
+  level: criterion
+  parent: Ethical and Safety
+  definition: Evaluated the generated content for age-appropriateness
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: 1-5 (weight 10%)
+- term: Algorithmic fairness
+  level: criterion
+  parent: Ethical and Safety
+  definition: Assessed potential biases (gender, region, culture) in generated content.
+  definition_verbatim: true
+  location: Table 1 and its description
+  scale: 1-5 (weight 10%)
+notes: The text calls the second dimension both educational adaptability and pedagogical adaptability. Table 1 itself is not in the page text; criteria come from the running description.

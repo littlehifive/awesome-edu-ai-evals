@@ -1,0 +1,27 @@
+entry: polish-history-matura
+sources:
+- https://arxiv.org/abs/2608.12343
+extracted: '2026-12-23'
+terms:
+- term: normalized score
+  level: metric
+  definition: Points awarded under the official CKE grading guidelines, expressed as a share of the maximum
+    so that short-answer and essay results are comparable.
+  definition_verbatim: false
+  location: Sections 3 and 4.4
+  scale: CKE points; essay up to 15
+- term: argumentative alignment
+  level: dimension
+  definition: Whether an essay on a topic requiring counter-argumentation actually counters the thesis
+    instead of defaulting to agreement.
+  definition_verbatim: false
+  location: Section 5.4, Appendix F
+  scale: Correct Counter / Partial / Failed (Align bias)
+- term: Wasserstein distance
+  level: metric
+  definition: Distance between the normalized score distributions of humans and models.
+  definition_verbatim: false
+  location: Section 4.4, Appendix D
+notes: Essay and item criteria follow the CKE marking guidelines, which the paper does not reproduce.
+  The error analysis names two failure modes (source decontextualization, temporal disorientation) that
+  are not scored.

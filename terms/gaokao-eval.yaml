@@ -1,0 +1,37 @@
+entry: gaokao-eval
+sources:
+- https://arxiv.org/abs/2412.10056
+extracted: '2026-12-23'
+terms:
+- term: scoring rate
+  level: metric
+  definition: Share of available points a model earns on questions, as graded by Gaokao examiners.
+  definition_verbatim: false
+  location: Sections 2.2 and 3.3
+  scale: points per question
+- term: Total Score
+  level: metric
+  definition: Summed exam score of a model on a paper, used to rank models (for example Science Total
+    Score).
+  definition_verbatim: false
+  location: Section 3.1, Figure 4
+  scale: points
+- term: Semi Difficulty-Invariant Scoring Distribution
+  level: other
+  definition: the lack of significant correlation between question difficulty and the scoring rate of
+    language models
+  definition_verbatim: true
+  location: Section 3.2
+- term: variance of scoring rates
+  level: metric
+  definition: Variance of a model's scoring rates on questions within a narrow difficulty range.
+  definition_verbatim: false
+  location: Section 3.2, Equation 3
+- term: Inconsistent Score Rate (ISR)
+  level: metric
+  definition: Share of a subject-model pair's scores lying more than one standard deviation from their
+    mean.
+  definition_verbatim: false
+  location: Section 3.4, Equation 4
+notes: Question difficulty is rated with a hybrid of manual annotation and Elo; it describes items rather
+  than model output. Grading guidelines for examiners are not itemized in the passages read.

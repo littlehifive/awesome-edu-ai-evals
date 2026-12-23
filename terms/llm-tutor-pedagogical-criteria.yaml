@@ -1,0 +1,114 @@
+entry: llm-tutor-pedagogical-criteria
+sources:
+- https://arxiv.org/abs/2606.20138
+extracted: '2026-12-23'
+terms:
+- term: Answer ≥2 questions
+  level: criterion
+  parent: Student-Side Metrics (Engagement & Performance)
+  definition: The user answers two or more questions posed by the assistant about the main topic. (False
+    if fewer than two or off-topic).
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Ask ≥2 on-topic questions
+  level: criterion
+  parent: Student-Side Metrics (Engagement & Performance)
+  definition: The user asks two or more questions (why, how, what, when) connected to the topic. (Exclude
+    generic greetings).
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Interacts >3 times
+  level: criterion
+  parent: Student-Side Metrics (Engagement & Performance)
+  definition: The user sends four or more substantive messages containing reasoning or topic-related inquiry.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Positive social exchanges
+  level: criterion
+  parent: Student-Side Metrics (Engagement & Performance)
+  definition: The user expresses positivity (e.g., "thank you", emojis) at least twice.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Answers mostly correct
+  level: criterion
+  parent: Student-Side Metrics (Engagement & Performance)
+  definition: The user's responses align with explanations in most cases with few clear mistakes.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Correct within 2 turns
+  level: criterion
+  parent: Student-Side Metrics (Engagement & Performance)
+  definition: The user provides a correct response within two attempts at least 75% of the time when prompted.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Shows understanding
+  level: criterion
+  parent: Student-Side Metrics (Engagement & Performance)
+  definition: Relevant responses and follow-up questions demonstrate comprehension without repeated confusion.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Shows curiosity
+  level: criterion
+  parent: Student-Side Metrics (Engagement & Performance)
+  definition: Asks at least one question that goes beyond basic requirements (explores "why" or "how").
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Justifies mistakes
+  level: criterion
+  parent: Student-Side Metrics (Engagement & Performance)
+  definition: After an error, the user either reflects on the reasoning or provides a corrected answer
+    later.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Assistant on topic
+  level: criterion
+  parent: Tutor-Side Metrics (Instructional Strategy)
+  definition: The assistant remains focused on the learning goal throughout the interaction.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Assistant scaffolding
+  level: criterion
+  parent: Tutor-Side Metrics (Instructional Strategy)
+  definition: The tutor offers progressive, multi-turn guidance and adjusts help level when the student
+    struggles. (False if gives full answers immediately).
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Assistant diagnoses
+  level: criterion
+  parent: Tutor-Side Metrics (Instructional Strategy)
+  definition: The assistant identifies specific mistakes and provides tailored clarifications.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Assistant balances
+  level: criterion
+  parent: Tutor-Side Metrics (Instructional Strategy)
+  definition: The assistant alternates between explaining and prompting, avoiding a monologue-style delivery.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Assistant adapts
+  level: criterion
+  parent: Tutor-Side Metrics (Instructional Strategy)
+  definition: The tutor changes behavior (e.g., more explanation after mistakes) based on student performance.
+  definition_verbatim: true
+  location: Appendix H.2 (Labeling Guidelines); weights in Table 3
+  scale: binary
+- term: Pedagogical Score
+  level: metric
+  definition: Correlation-weighted combination of the binary criteria, calibrated against expert labels.
+  definition_verbatim: false
+  location: Appendix I and J
+notes: Table 3 lists Positive social exchanges among the tutor-side weights, while H.2 words it as a user
+  behaviour.

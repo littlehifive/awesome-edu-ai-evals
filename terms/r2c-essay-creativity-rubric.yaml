@@ -1,0 +1,131 @@
+entry: r2c-essay-creativity-rubric
+sources:
+- https://aclanthology.org/2025.findings-naacl.292/
+extracted: '2026-12-23'
+terms:
+- term: Content (C)
+  level: dimension
+  definition: Rubric category grouping the Content traits.
+  definition_verbatim: false
+  location: Table 1 (rubric)
+- term: Novelty of ideas and content (C1)
+  level: criterion
+  parent: Content (C)
+  definition: The idea is ingenious. The argument or evidence is fresh and novel.
+  definition_verbatim: true
+  location: Table 1 (rubric)
+  scale: 1-5
+- term: Richness of content (C2)
+  level: criterion
+  parent: Content (C)
+  definition: The content is varied, including diverse evidence and examples. The content is specific.
+  definition_verbatim: true
+  location: Table 1 (rubric)
+  scale: 1-5
+- term: Logicality of content (C3)
+  level: criterion
+  parent: Content (C)
+  definition: The evidence is valid and reasonable. The author responds appropriately, taking into account
+    expected counter arguments.
+  definition_verbatim: true
+  location: Table 1 (rubric)
+  scale: 1-5
+- term: Organization (O)
+  level: dimension
+  definition: Rubric category grouping the Organization traits.
+  definition_verbatim: false
+  location: Table 1 (rubric)
+- term: Originality of structure (O1)
+  level: criterion
+  parent: Organization (O)
+  definition: The narrative approach is unique. The introduction and conclusion have been impressively
+    structured.
+  definition_verbatim: true
+  location: Table 1 (rubric)
+  scale: 1-5
+- term: Cohesiveness of structure (O2)
+  level: criterion
+  parent: Organization (O)
+  definition: Paragraphs are well separated, and the structure is systematic. The text flows smoothly
+    and is cohesive.
+  definition_verbatim: true
+  location: Table 1 (rubric)
+  scale: 1-5
+- term: Expression (E)
+  level: dimension
+  definition: Rubric category grouping the Expression traits.
+  definition_verbatim: false
+  location: Table 1 (rubric)
+- term: Originality of expression (E1)
+  level: criterion
+  parent: Expression (E)
+  definition: The expression is original and not clichéd, featuring creative metaphors, witty quotations,
+    and literary expressions.
+  definition_verbatim: true
+  location: Table 1 (rubric)
+  scale: 1-5
+- term: Appropriateness of expression (E2)
+  level: criterion
+  parent: Expression (E)
+  definition: The author uses accurate and objective words that fit the grammar.
+  definition_verbatim: true
+  location: Table 1 (rubric)
+  scale: 1-5
+- term: Author’s voice (V)
+  level: dimension
+  definition: Rubric category grouping the Author’s voice traits.
+  definition_verbatim: false
+  location: Table 1 (rubric)
+- term: Perspective and personality (V1)
+  level: criterion
+  parent: Author’s voice (V)
+  definition: The author’s new perspective on the topic is revealed. The author’s personality is revealed
+    through their writing style and other elements.
+  definition_verbatim: true
+  location: Table 1 (rubric)
+  scale: 1-5
+- term: Readers’ response (R)
+  level: dimension
+  definition: Rubric category grouping the Readers’ response traits.
+  definition_verbatim: false
+  location: Table 1 (rubric)
+- term: Fun and persuasiveness (R1)
+  level: criterion
+  parent: Readers’ response (R)
+  definition: The writing is fun and interesting. The author’s argument is persuasive and the reader is
+    impressed.
+  definition_verbatim: true
+  location: Table 1 (rubric)
+  scale: 1-5
+- term: Creativity score
+  level: other
+  definition: Average of the nine trait scores.
+  definition_verbatim: false
+  location: Table 1 (rubric)
+  scale: average of 1-5 traits
+- term: Accuracy
+  level: metric
+  definition: Share of essays whose predicted creativity class matches the human-scored label.
+  definition_verbatim: false
+  location: Section 5, results tables
+- term: Precision
+  level: metric
+  definition: Precision of predicted creativity classes against human labels.
+  definition_verbatim: false
+  location: Section 5, results tables
+- term: Recall
+  level: metric
+  definition: Recall of predicted creativity classes against human labels.
+  definition_verbatim: false
+  location: Section 5, results tables
+- term: F1-score
+  level: metric
+  definition: F1 of predicted creativity classes against human labels.
+  definition_verbatim: false
+  location: Section 5, results tables
+- term: QWK
+  level: metric
+  definition: Quadratic weighted kappa between predicted and human creativity scores.
+  definition_verbatim: false
+  location: Section 5, results tables
+notes: Five categories, nine traits. The metrics are for models that predict the creativity scores.

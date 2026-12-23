@@ -1,0 +1,76 @@
+entry: eduagentqg-mathchoice-mathblank
+sources:
+- https://arxiv.org/abs/2511.11635
+extracted: '2026-12-23'
+terms:
+- term: Diversity
+  level: dimension
+  definition: These metrics capture lexical and semantic variation across questions generated for the
+    same educational objective.
+  definition_verbatim: true
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: Goal Consistency
+  level: dimension
+  definition: We employ an LLM-as-judge paradigm to evaluate whether each generated question meets the
+    designated educational goal, including knowledge, difficulty level, competence, and solvability.
+  definition_verbatim: true
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: Win Rate
+  level: metric
+  definition: For each question pair, the metric records whether the generated question is favored over
+    the gold-standard in terms of clarity, answer correctness, and pedagogical appropriateness.
+  definition_verbatim: true
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: BLEU
+  level: metric
+  parent: Diversity
+  definition: Text similarity metric used to measure variation among generated questions; lower is more
+    diverse.
+  definition_verbatim: false
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: METEOR
+  level: metric
+  parent: Diversity
+  definition: Text similarity metric used to measure variation among generated questions; lower is more
+    diverse.
+  definition_verbatim: false
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: ROUGE-L
+  level: metric
+  parent: Diversity
+  definition: Text similarity metric used to measure variation among generated questions; lower is more
+    diverse.
+  definition_verbatim: false
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: BertScore
+  level: metric
+  parent: Diversity
+  definition: Text similarity metric used to measure variation among generated questions; lower is more
+    diverse.
+  definition_verbatim: false
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: Knowledge
+  level: criterion
+  parent: Goal Consistency
+  definition: Whether the question matches the target knowledge concepts.
+  definition_verbatim: false
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: Difficulty
+  level: criterion
+  parent: Goal Consistency
+  definition: Whether the difficulty suits the target level and grade.
+  definition_verbatim: false
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: Competence
+  level: criterion
+  parent: Goal Consistency
+  definition: Whether the question embodies the specified core competency.
+  definition_verbatim: false
+  location: arXiv 2511.11635, Evaluation Metrics
+- term: Solvability
+  level: criterion
+  parent: Goal Consistency
+  definition: Whether the question is complete and solvable.
+  definition_verbatim: false
+  location: arXiv 2511.11635, Evaluation Metrics
+notes: Three math-education researchers also judged consistency and win rate on a sample.

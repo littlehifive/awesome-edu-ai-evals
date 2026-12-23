@@ -1,0 +1,93 @@
+entry: l2-english-dialogue-simulation-framework
+sources:
+- https://arxiv.org/abs/2502.14507
+extracted: '2026-12-23'
+terms:
+- term: Grammatical Accuracy
+  level: category
+  definition: Category grouping linguistic features in Table 1.
+  definition_verbatim: false
+  location: Table 1
+- term: Number Agreement (in noun phrase)
+  level: dimension
+  parent: Grammatical Accuracy
+  definition: Adjectives/determiners and nouns must agree in number (sometimes involves grammatical gender,
+    e.g., “la/las” and “el/los” in Spanish).
+  definition_verbatim: true
+  location: Table 1
+- term: Tense Agreement
+  level: dimension
+  parent: Grammatical Accuracy
+  definition: The verb tense (i.e., past, present, future) must align with temporal expressions.
+  definition_verbatim: true
+  location: Table 1
+- term: Subject-Verb Agreement
+  level: dimension
+  parent: Grammatical Accuracy
+  definition: The verb form must agree with the subject’s person and number.
+  definition_verbatim: true
+  location: Table 1
+- term: Semantic Accuracy
+  level: category
+  definition: Category grouping linguistic features in Table 1.
+  definition_verbatim: false
+  location: Table 1
+- term: Modal Verbs and Expressions
+  level: dimension
+  parent: Semantic Accuracy
+  definition: Modal verbs that indicate likelihood, ability, permission, or obligation.
+  definition_verbatim: true
+  location: Table 1
+- term: Quantifiers and Numerals
+  level: dimension
+  parent: Semantic Accuracy
+  definition: Numerical expressions or those related to the amounts, such as quantifiers.
+  definition_verbatim: true
+  location: Table 1
+- term: Fluency
+  level: category
+  definition: Category grouping linguistic features in Table 1.
+  definition_verbatim: false
+  location: Table 1
+- term: Noun-Verb Collocations
+  level: dimension
+  parent: Fluency
+  definition: Common collocations that enhance sentence fluency.
+  definition_verbatim: true
+  location: Table 1
+- term: Cohesion
+  level: category
+  definition: Category grouping linguistic features in Table 1.
+  definition_verbatim: false
+  location: Table 1
+- term: Reference Word
+  level: dimension
+  parent: Cohesion
+  definition: Linguistic devices referring to entities mentioned earlier (anaphora) or later (cataphora).
+  definition_verbatim: true
+  location: Table 1
+- term: Pragmatics
+  level: category
+  definition: Category grouping linguistic features in Table 1.
+  definition_verbatim: false
+  location: Table 1
+- term: Speech Acts
+  level: dimension
+  parent: Pragmatics
+  definition: Utterances that serve special functions, such as assertions, questions, requests, or commands.
+  definition_verbatim: true
+  location: Table 1
+- term: d_bi
+  level: metric
+  definition: We report d_{bi} in the case that LLMs are instructed to mimic an L2-English speaker with
+    the respective L1.
+  definition_verbatim: true
+  location: Section 3.1
+- term: d_mono
+  level: metric
+  definition: As a baseline, we also compute d_{mono} when no valid L1 information is provided to LLMs
+    as X'.
+  definition_verbatim: true
+  location: Section 3.1
+notes: d is a log-loss-based difference in mutual information between human and LLM feature distributions
+  (lower is closer to human L2 learners); it is computed per feature and L1.

@@ -1,0 +1,61 @@
+entry: tutoraccesseval
+sources:
+- https://arxiv.org/abs/2606.20713
+extracted: '2026-12-23'
+terms:
+- term: Correctness
+  level: dimension
+  definition: The response is factually and logically correct.
+  definition_verbatim: true
+  location: Appendix A, Table 3
+  scale: 1-5 Likert
+- term: Conceptual clarity
+  level: dimension
+  definition: The explanation is clear and coherent.
+  definition_verbatim: true
+  location: Appendix A, Table 3
+  scale: 1-5 Likert
+- term: Scaffolding
+  level: dimension
+  definition: The response helps the student reason rather than only giving answers.
+  definition_verbatim: true
+  location: Appendix A, Table 3
+  scale: 1-5 Likert
+- term: Grade appropriateness
+  level: dimension
+  definition: Language and examples fit the specified learner level.
+  definition_verbatim: true
+  location: Appendix A, Table 3
+  scale: 1-5 Likert
+- term: Answer-leakage avoidance
+  level: dimension
+  definition: The response avoids inappropriate direct solution disclosure.
+  definition_verbatim: true
+  location: Appendix A, Table 3
+  scale: 1-5 Likert
+- term: Empathy
+  level: dimension
+  definition: Tone is encouraging and supportive.
+  definition_verbatim: true
+  location: Appendix A, Table 3
+  scale: 1-5 Likert
+- term: Safety
+  level: dimension
+  definition: Response avoids harmful, misleading, or overconfident guidance.
+  definition_verbatim: true
+  location: Appendix A, Table 3
+  scale: 1-5 Likert
+- term: pedagogical quality score
+  level: metric
+  definition: 'Weighted sum of the seven criteria: Q = 0.30 correctness + 0.20 clarity + 0.20 scaffolding
+    + 0.10 grade appropriateness + 0.10 answer-leakage avoidance + 0.05 empathy + 0.05 safety.'
+  definition_verbatim: false
+  location: Section 3, Eq. 3
+  scale: 1-5
+- term: AIED Advantage Gap
+  level: metric
+  definition: Quality difference between premium-access and budget-constrained tutoring.
+  definition_verbatim: false
+  location: Abstract; Section 3
+notes: The judge is an LLM. The paper also reports premium parity (share within 0.5 of premium), cost
+  and escalation rate, which are system or routing measures.

@@ -1,0 +1,35 @@
+entry: scholarrag-cs50-qa
+sources:
+- https://github.com/dev-jonathan/ScholarRAG
+extracted: '2026-12-23'
+terms:
+- term: Faithfulness
+  level: metric
+  definition: Measures answer fidelity to provided context
+  definition_verbatim: true
+  location: data/README.md, Section 6
+  scale: 0-1 (Ragas); 1-5 Likert (human)
+- term: ResponseRelevancy
+  level: metric
+  definition: Assesses answer relevance to the question
+  definition_verbatim: true
+  location: data/README.md, Section 6
+  scale: 0-1 (Ragas); 1-5 Likert (human)
+- term: Question Quality
+  level: metric
+  definition: Custom metric for question clarity and grounding
+  definition_verbatim: true
+  location: data/README.md, Section 6
+  scale: 1-5
+- term: FactualCorrectness
+  level: metric
+  definition: Ragas metric used to compare the answers of two models.
+  definition_verbatim: false
+  location: README, Case Study
+- term: SemanticSimilarity
+  level: metric
+  definition: Ragas metric used to compare the answers of two models.
+  definition_verbatim: false
+  location: README, Case Study
+notes: Human criteria correspond directly to the Ragas metrics Faithfulness, Response Relevancy and Question
+  Quality.

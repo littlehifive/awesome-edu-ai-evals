@@ -1,0 +1,23 @@
+entry: multi-physics
+sources:
+- https://arxiv.org/abs/2509.15839
+extracted: '2026-12-23'
+terms:
+- term: Accuracy (ACC)
+  level: metric
+  definition: The overall model accuracy, ACC_total, is the average score across all questions
+  definition_verbatim: true
+  location: Section 2.2
+  scale: 1 exact / 0.5 subset / 0
+- term: Average Step Accuracy (ASA)
+  level: metric
+  definition: the model's overall reasoning ability is quantified by the Average Step Accuracy (ASA),
+    which is the arithmetic mean of the step accuracies across all questions in the total set Q
+  definition_verbatim: true
+  location: Section 2.2
+  scale: binary per reasoning step, LLM judge
+- term: Average Step Count (ASC)
+  level: metric
+  definition: the arithmetic mean of the number of steps of problems in the dataset
+  definition_verbatim: true
+  location: Section 2.2

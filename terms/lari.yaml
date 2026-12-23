@@ -1,0 +1,41 @@
+entry: lari
+sources:
+- https://aclanthology.org/2026.propor-1.110/
+- https://huggingface.co/datasets/jjuliar/plndataset
+- https://doi.org/10.5753/stil.2026.26566
+extracted: '2026-12-23'
+terms:
+- term: context
+  level: dimension
+  definition: Human rating of the textbook context of each trio (field nota_contexto).
+  definition_verbatim: false
+  location: Section 3.4; dataset card
+  scale: 1-5 Likert
+- term: question
+  level: dimension
+  definition: Human rating of the model-generated question (field nota_pergunta).
+  definition_verbatim: false
+  location: Section 3.4; dataset card
+  scale: 1-5 Likert
+- term: answer
+  level: dimension
+  definition: Human rating of the model-generated answer (field nota_resposta).
+  definition_verbatim: false
+  location: Section 3.4; dataset card
+  scale: 1-5 Likert
+- term: overall quality of the question and answer
+  level: criterion
+  definition: Final eliminatory question on whether the question and answer are adequate and coherent
+    (field adequacao_geral).
+  definition_verbatim: false
+  location: Section 3.4
+  scale: pass/fail (eliminatory)
+- term: BERTScore
+  level: metric
+  definition: Automatic similarity metric used by the later STIL study (Mota et al. 2026) on LARI questions
+    scored 5.
+  definition_verbatim: false
+  location: Mota et al., STIL 2026, as recorded in the entry notes
+notes: The dataset paper defines no model scoring method; the ratings were used to validate the data.
+  BERTScore and an LLM judge come from the STIL study, known here only from the entry notes (its judge
+  criteria were not read).

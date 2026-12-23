@@ -1,0 +1,78 @@
+entry: chatgpt-coherence-cohesion-feedback-evaluation
+sources:
+- https://arxiv.org/abs/2310.06505
+extracted: '2026-12-23'
+terms:
+- term: accuracy
+  level: dimension
+  definition: Whether each feedback sentence correctly describes the essay, assessed by feedback type.
+  definition_verbatim: false
+  location: Section 3.1
+- term: usefulness
+  level: dimension
+  definition: whether the feedback is useful for students to make decisions about revision
+  definition_verbatim: true
+  location: Section 3.2
+- term: Specificity
+  level: criterion
+  parent: usefulness
+  definition: whether the feedback provides information specific to the students’ current essay, such
+    as explicit examples of issues and suggestions about how to correct them.
+  definition_verbatim: true
+  location: Section 3.2
+- term: Clarity
+  level: criterion
+  parent: usefulness
+  definition: Whether students can easily understand the feedback, without vague or overly complex language.
+  definition_verbatim: false
+  location: Section 3.2
+- term: direct feedback
+  level: category
+  definition: teachers supply the correct forms of the errors made by a student.
+  definition_verbatim: true
+  location: Section 3.1 typology
+- term: positive reinforcement
+  level: category
+  definition: teachers acknowledge the correct language usage or strong points in a student’s writing.
+  definition_verbatim: true
+  location: Section 3.1 typology
+- term: problem statement
+  level: category
+  definition: teachers provide a higher-level summary about the main issues in a student’s writing.
+  definition_verbatim: true
+  location: Section 3.1 typology
+- term: explicit example
+  level: category
+  definition: teachers identify problematic sentences (or areas) and provide examples.
+  definition_verbatim: true
+  location: Section 3.1 typology
+- term: indirect suggestion
+  level: category
+  definition: teachers provide generic suggestions about how to solve problems in a student’s writing.
+  definition_verbatim: true
+  location: Section 3.1 typology
+- term: quadratic weighted kappa
+  level: metric
+  definition: Agreement between model-assigned and human ELLIPSE cohesion scores.
+  definition_verbatim: false
+  location: Table 4
+- term: exact agreement
+  level: metric
+  definition: Share of essays where the system score equals the human score.
+  definition_verbatim: false
+  location: Table 4
+  scale: ratio
+- term: adjacent agreement
+  level: metric
+  definition: Share of essays where the system score is within an adjacent score of the human score.
+  definition_verbatim: false
+  location: Table 4
+  scale: ratio
+- term: Pearson correlation
+  level: metric
+  definition: Linear correlation between human and system scores.
+  definition_verbatim: false
+  location: Table 4
+  scale: -1 to 1
+notes: The paper also calls usefulness "usability". The five feedback types classify sentences before
+  accuracy and usefulness are judged.

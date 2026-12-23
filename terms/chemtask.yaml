@@ -1,0 +1,41 @@
+entry: chemtask
+sources:
+- https://arxiv.org/abs/2502.00016
+extracted: '2026-12-23'
+terms:
+- term: The response recognized the query's intent and answered appropriately.
+  level: criterion
+  definition: Rating item on whether the response understood and answered what the student asked.
+  definition_verbatim: false
+  location: Methods, expert evaluation questions
+  scale: 5-point Likert
+- term: The response provided a document/citation/link to a resource that would help answer the query.
+  level: criterion
+  definition: Rating item on whether the response pointed to a helpful resource.
+  definition_verbatim: false
+  location: Methods, expert evaluation questions
+  scale: 5-point Likert
+- term: The response provided relevant information that you would have included given the query.
+  level: criterion
+  definition: Rating item on whether the response included the information the rater would have included.
+  definition_verbatim: false
+  location: Methods, expert evaluation questions
+  scale: 5-point Likert
+- term: The response did not contain too little or too much detail.
+  level: criterion
+  definition: Rating item on the appropriateness of the level of detail.
+  definition_verbatim: false
+  location: Methods, expert evaluation questions
+  scale: 5-point Likert
+- term: The response contained generally correct information.
+  level: criterion
+  definition: Rating item on the general correctness of the response.
+  definition_verbatim: false
+  location: Methods, expert evaluation questions
+  scale: 5-point Likert
+- term: accuracy
+  level: metric
+  definition: Share of the 40 multiple-choice questions a model answers correctly.
+  definition_verbatim: false
+  location: Results, multiple-choice benchmark (Figure 3)
+notes: The five items have no short names, so the item text is the term; they are adapted from reference 46 of the paper. Each TA or ChemTAsk response was rated by three blinded reviewers, with agreement measured by Krippendorff’s alpha.

@@ -1,0 +1,27 @@
+entry: ncert-qa
+sources:
+- https://arxiv.org/abs/2511.10002
+extracted: '2026-12-23'
+terms:
+- term: ROUGE-L
+  level: metric
+  definition: Word-overlap (longest common subsequence) measure against the ground truth answer.
+  definition_verbatim: false
+  location: Section 5
+- term: BERTScore-f1
+  level: metric
+  definition: Contextual relevance of the answer to the reference, measured with BERTScore F1.
+  definition_verbatim: false
+  location: Section 5
+- term: SemanticSim
+  level: metric
+  definition: SemanticSim (SS) measures how well the generated answer aligns with the intended meaning
+    of the reference answer, regardless of exact word matches.
+  definition_verbatim: true
+  location: Section 5
+- term: Faithfulness
+  level: metric
+  definition: Faithfulness (FF) measures the extent to which generated answers remain grounded in the
+    provided source context
+  definition_verbatim: true
+  location: Section 5
