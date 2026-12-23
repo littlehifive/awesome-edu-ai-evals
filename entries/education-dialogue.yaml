@@ -1,0 +1,36 @@
+id: education-dialogue
+name: Education Dialogue
+kind: benchmark
+year: 2024
+summary: 47,234 Gemini Ultra-generated teacher-student conversations (7,234 for testing) on assigned topics with stated learning and teaching preferences; a teacher model converses with a simulated student and is compared pairwise by a prompted LLM using instructions that define a good learning interaction.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2405.14655
+  arxiv: "2405.14655"
+  doi: 10.52202/079017-3779
+  code: https://github.com/google-research-datasets/Education-Dialogue-Dataset
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [industry_lab]
+  item_provenance: [llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 47,234 conversations (40,000 train, 7,234 test)
+provenance:
+  records: [r_00d86c65f6, r_c61100300c]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Read paper excerpts and the dataset README. The environment was built for multi-turn reinforcement learning research; the preference judge (Flan-T5 XL or Gemini Ultra) stands for human preference and the authors say the target is alignment with the LLM judge, not with people. Topics are described as science, history and similar. No license file seen in the repo. Lead country is the company headquarters (Google); the excerpts give no per-author location."

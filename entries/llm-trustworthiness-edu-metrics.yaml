@@ -1,0 +1,49 @@
+id: llm-trustworthiness-edu-metrics
+name: Trustworthiness metrics for LLMs in education
+kind: eval_framework
+year: 2026
+summary: Five metrics with 20 measures (truthfulness, diplomacy, disposition, learning method, response quality) co-designed with learning engineers to flag problems in LLM tutor replies in an intelligent textbook, tested with 12 learning engineers comparing response pairs.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2608.04006
+  arxiv: '2608.04006'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Responses were generated for 30 student summaries and chatbot conversations from deployments of a digital textbook.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - real_user_queries
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - trained_scorer
+  rated_responses: false
+  modality:
+  - text
+  size: 5 metrics, 20 measures; tested on responses for 30 student summaries
+provenance:
+  records:
+  - r_b95b9fce1f
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read in part. The authors say the raw tournament dataset cannot be shared because it contains real student responses; no code link found. The study's rubric mentions adult learners but gives no ISCED level. Measures are computed with lexicons and models such as an NLI-tuned DeBERTa-v3-large. Item language assumed English.

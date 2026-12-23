@@ -1,0 +1,48 @@
+id: manufacturing-safety-chatbot-benchmark
+name: Manufacturing Safety Training Q&A Benchmark
+kind: benchmark
+year: 2025
+summary: 153 expert-reviewed question and gold-answer pairs on safe operation of a manual mill, a CNC lathe and a collaborative robot, for safety-training chatbots, scored by an LLM judge for correctness.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2511.11847
+  arxiv: '2511.11847'
+  doi: 10.1016/j.mfglet.2026.07.012
+  code: https://github.com/fmegahed/safety_rag_evaluation
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - other_subject
+  education_levels:
+  - adult_vocational
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 153 QA pairs (60 cobot, 51 lathe, 42 mill)
+provenance:
+  records:
+  - r_c78578db3a
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Questions come from machine manuals and safety regulations; USA origin is inferred from those documents and the authors' setting. A test split and a synthetic QA file are also in the repository.

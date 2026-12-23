@@ -56,6 +56,12 @@ its GitHub repo, a blog post or report about it.
    paper its card cites. Check that a dataset belongs to the benchmark before listing it in `links`,
    and note strays in `provenance.notes`.
 
+   A one-off study that rates model outputs on a few named criteria is an `eval_framework` entry
+   only when it defines them for reuse: each criterion has a definition or score levels, and the
+   paper presents the rubric as a contribution or prints it in full (a table or appendix). Criteria
+   that are only named ("rated for accuracy, clarity and relevance on a 1-5 scale") make it
+   `study_no_release`; flag it when the line is close.
+
    Be careful with datasets in languages other than English and from low- and middle-income
    countries: a public question, dialogue or student-work dataset with a test split, or one the
    paper evaluates models on, is a benchmark even if it was built mainly for training.
@@ -94,7 +100,8 @@ its GitHub repo, a blog post or report about it.
    ```
 
    `decision` is `entry` (new file), `merged` (added to an existing entry; give its `entry_id`), or
-   `exclude` (give the `reason` code and a few words). Set `needs_review: true`, with a one-line
+   `exclude` (give the `reason` code and a few words). A candidate that holds two or more distinct
+   benchmarks gets one line per entry, all with the same `cid`. Set `needs_review: true`, with a one-line
    `review_note`, whenever you are unsure: an exclusion of a public dataset in a language other than
    English or from a low- or middle-income country, a `too_thin` or `not_found` call, a scope edge
    case, or facts you couldn't check. Review agents read every flagged decision.
