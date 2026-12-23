@@ -1,0 +1,39 @@
+id: mathdial
+name: MathDial
+kind: benchmark
+year: 2023
+summary: 2,861 English one-to-one math tutoring dialogues in which 91 teachers recruited on Prolific tutored an LLM-simulated sixth-grade student holding a sampled wrong solution to a GSM8K word problem, with teacher-move labels; tutor response generation is scored with sBLEU, BERTScore, uptake, expert ratings, and success and telling rates against a simulated student.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2023.findings-emnlp.372/
+  arxiv: "2305.14536"
+  doi: 10.18653/v1/2023.findings-emnlp.372
+  huggingface: [eth-nlped/mathdial]
+  code: https://github.com/eth-nlped/mathdial
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Tutor turns were written online by 91 Prolific teachers whose nationalities are, in order, mostly UK, then USA, Canada, Australia, India and Germany (Section 3.1); the paper gives nationality without counts or place of residence. Student turns are LLM-generated and the problems come from GSM8K, whose origin the paper doesn't state.
+  rater_countries: [GBR, USA, CAN, AUS, IND, DEU]
+  localization: native
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [role_play, llm_generated, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, annotator_rating, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: 2,861 dialogues (2,262 train, 599 test; 14,197 teacher-student utterance pairs)
+provenance:
+  records: [r_b481417639]
+  extracted: 2026-12-22
+  read_full_text: true
+  confidence: high
+  notes: "Counts from Table 1 (2,861 dialogues, 14,197 dialogic pairs) and the repo README; the 2,262/599 train/test split is from the Hugging Face dataset viewer, and Section 5.1 describes an 80/20 split whose test set has seen and unseen problems. Student confusions are the most frequent wrong answer among 50 ChatGPT (gpt-3.5-turbo) samples per GSM8K problem, and student turns come from InstructGPT (text-davinci-003) grounded in six student profiles from Booth et al. 2017 (Sections 3.2-3.3, Appendix B-C). rater_countries are the teachers' nationalities (they wrote the reference tutor turns, teacher-move labels and post-dialogue ratings); the three expert annotators of the human evaluation (Section 6.3, 50 responses each, coherence, correctness, equitable tutoring) have no stated location. The paper frames the student as a sixth grader (Section 4.1, Appendix D.3) while the repo README's questionnaire fields say 7th grade, so primary and lower_secondary are both listed. Interactive evaluation (Section 6.4) has a tutor model teach an InstructGPT student and reports Success@k and Telling@k. License CC BY 4.0 from the repo README badge and the HF card (no LICENSE file); the BEA 2025 shared-task Findings paper describes MathDial as CC BY-SA 4.0, which conflicts with the repo. Education level is lower_secondary by the schema's grade rule (sixth grade in the paper, seventh in the README)."

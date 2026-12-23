@@ -1,0 +1,278 @@
+# Every search query, by track. The search scripts read this file, and search/log.csv records the
+# hit count for each query on each run. Scope and the reasons for each track are in docs/plan.md.
+
+since: "2019-01-01"
+
+# Reusable OpenAlex boolean fragments, referenced below as {llm}, {edu}, ...
+terms:
+  llm: '("large language model" OR "large language models" OR LLM OR LLMs OR chatbot OR chatbots OR "conversational agent" OR "conversational agents" OR GPT OR ChatGPT OR "generative AI" OR "generative artificial intelligence" OR "foundation model" OR "foundation models" OR "language model" OR "language models")'
+  # Not "instruction" (instruction tuning) or "curriculum" (curriculum learning): both mostly match ML papers.
+  edu: '(education OR educational OR student OR students OR learner OR learners OR teacher OR teachers OR tutor OR tutors OR tutoring OR classroom OR school OR schools OR pedagogy OR pedagogical OR instructional OR "K-12")'
+  bench_title: '(benchmark OR benchmarks OR benchmarking OR dataset OR datasets OR corpus OR "evaluation framework" OR rubric OR "test set" OR leaderboard OR "shared task")'
+  bench: '(benchmark OR benchmarks OR dataset OR datasets OR corpus OR "evaluation framework" OR rubric OR "test set" OR leaderboard OR "shared task")'
+  lmic: '(Africa OR African OR India OR Indian OR Nigeria OR Kenya OR Ghana OR Uganda OR Ethiopia OR "South Africa" OR Pakistan OR Bangladesh OR Nepal OR Indonesia OR Philippines OR Vietnam OR Brazil OR Mexico OR "Latin America" OR "low-resource" OR "low- and middle-income" OR LMIC OR LMICs OR "global south" OR "developing countries" OR "resource-constrained" OR "under-resourced" OR "mother tongue" OR multilingual)'
+
+openalex:
+  # title: OpenAlex title.search; text: title_and_abstract.search. Both apply.
+  keyword:
+    - id: oa-core
+      title: "{bench_title}"
+      text: "{llm} AND {edu}"
+    - id: oa-frameworks
+      title: '(framework OR rubric OR checklist OR taxonomy OR "human evaluation" OR criteria OR dimensions)'
+      text: '{llm} AND {edu} AND ("evaluation framework" OR "assessment framework" OR "evaluation rubric" OR "evaluation criteria" OR "human evaluation" OR "evaluation dimensions" OR "pedagogical quality" OR "pedagogical ability")'
+    - id: oa-tutoring
+      title: '(benchmark OR dataset OR evaluation OR evaluating OR framework OR rubric OR tutor OR tutoring OR pedagogical)'
+      text: '{llm} AND (tutor OR tutors OR tutoring OR "intelligent tutoring" OR Socratic OR scaffolding OR misconception OR misconceptions OR "mistake remediation" OR "simulated student" OR "simulated students" OR "teacher moves" OR "pedagogical dialogue") AND {bench}'
+    - id: oa-grading
+      title: '(benchmark OR dataset OR corpus OR evaluation OR evaluating OR scoring OR grading OR feedback)'
+      text: '{llm} AND ("automated essay scoring" OR "automatic essay scoring" OR "essay scoring" OR "short answer grading" OR "short-answer grading" OR "automated grading" OR "automatic grading" OR "automated scoring" OR "automated feedback" OR "formative feedback" OR "feedback on student" OR "student writing" OR "student responses" OR "student answers") AND {bench}'
+    - id: oa-materials
+      title: '(benchmark OR dataset OR evaluation OR evaluating OR framework OR rubric OR quality)'
+      text: '{llm} AND {edu} AND ("question generation" OR "item generation" OR "test item" OR "lesson plan" OR "lesson plans" OR "lesson planning" OR "educational content" OR "learning materials" OR "instructional materials" OR "reading level" OR "text simplification" OR "curriculum alignment" OR "worksheet" OR "quiz generation") AND {bench}'
+    - id: oa-teachers
+      title: '(benchmark OR dataset OR evaluation OR evaluating OR framework OR rubric OR coaching OR feedback)'
+      text: '{llm} AND ("teacher feedback" OR "feedback to teachers" OR "instructional coaching" OR "classroom discourse" OR "classroom transcripts" OR "teaching practice" OR "teacher assistant" OR "teaching assistant" OR "pedagogical knowledge" OR "pedagogical content knowledge" OR "teacher certification" OR "teacher education") AND {bench}'
+    - id: oa-exams
+      title: '(exam OR exams OR examination OR examinations OR "high school" OR "middle school" OR "primary school" OR "elementary school" OR "K-12" OR curriculum OR textbook OR Gaokao OR "school-level")'
+      text: '{llm} AND {bench} AND (exam OR exams OR examination OR examinations OR school OR curriculum OR textbook OR "K-12" OR grade)'
+    - id: oa-multilingual
+      title: '(multilingual OR cross-lingual OR Chinese OR Arabic OR Spanish OR Portuguese OR French OR Hindi OR Swahili OR Indonesian OR Vietnamese OR Korean OR Japanese OR Turkish OR Persian OR Urdu OR Bengali OR Thai OR Russian OR German OR Italian OR Polish OR Yoruba OR Amharic OR Hausa OR Filipino)'
+      text: '{llm} AND {edu} AND {bench} AND (exam OR examination OR school OR curriculum OR tutoring OR essay OR students OR questions)'
+    - id: oa-lmic
+      title: '(benchmark OR dataset OR evaluation OR evaluating OR framework OR tutor OR tutoring OR Africa OR African OR India OR Indian OR "low-resource" OR multilingual)'
+      text: '{llm} AND {edu} AND {bench} AND {lmic}'
+    - id: oa-safety
+      title: '(benchmark OR dataset OR evaluation OR evaluating OR framework OR "red teaming" OR safety OR bias OR fairness)'
+      text: '{llm} AND {edu} AND {bench} AND (safety OR harm OR harmful OR "age-appropriate" OR children OR minors OR bias OR fairness OR "red teaming" OR jailbreak OR hallucination OR misinformation)'
+    - id: oa-voice
+      title: '(benchmark OR dataset OR evaluation OR evaluating OR speech OR voice OR spoken OR reading OR pronunciation)'
+      text: '(voice OR speech OR spoken OR audio OR "oral reading" OR "reading aloud" OR "reading fluency" OR pronunciation OR "speaking practice") AND ({llm} OR "speech recognition" OR ASR) AND {edu} AND {bench}'
+    - id: oa-multimodal
+      title: '(benchmark OR dataset OR evaluation OR evaluating OR multimodal OR handwritten OR diagram OR visual)'
+      text: '("vision language model" OR "vision-language" OR multimodal OR "multi-modal" OR handwritten OR diagram OR diagrams) AND {llm} AND {edu} AND {bench}'
+    - id: oa-surveys
+      title: '(survey OR review OR "scoping review" OR "systematic review" OR overview)'
+      text: '{llm} AND {edu} AND (benchmark OR benchmarks OR "evaluation framework" OR "evaluation frameworks" OR "evaluation metrics" OR "evaluation methods" OR "evaluating large language models")'
+
+  # Anchor benchmarks: every work citing any version of these is retrieved, restricted to works whose
+  # title or abstract matches citing_filter (or the anchor's own citing_filter). Versions are found by
+  # exact title match, plus any listed DOIs.
+  citing_filter: "{bench}"
+  anchors:
+    - id: mathdial
+      titles: ["MathDial: A Dialogue Tutoring Dataset with Rich Pedagogical Properties Grounded in Math Reasoning Problems"]
+    - id: cima
+      titles: ["CIMA: A Large Open Access Dialogue Dataset for Tutoring"]
+    - id: mrbench
+      titles: ["Unifying AI Tutor Evaluation: An Evaluation Taxonomy for Pedagogical Ability Assessment of LLM-Powered AI Tutors"]
+    - id: bea2025
+      titles: ["Findings of the BEA 2025 Shared Task on Pedagogical Ability Assessment of AI-powered Tutors"]
+    - id: tutoreval
+      titles: ["Language Models as Science Tutors"]
+    - id: mathtutorbench
+      titles: ["MathTutorBench: A Benchmark for Measuring Open-ended Pedagogical Capabilities of LLM Tutors"]
+    - id: pedagogy-benchmark
+      titles: ["Benchmarking the Pedagogical Knowledge of Large Language Models"]
+      dois: ["10.48550/arxiv.2506.18710"]
+    - id: learnlm
+      titles: ["Towards Responsible Development of Generative AI for Education: An Evaluation-Driven Approach", "LearnLM: Improving Gemini for Learning"]
+    - id: persuade
+      titles: ["A large-scale corpus for assessing written argumentation: PERSUADE 2.0", "The persuasive essays for rating, selecting, and understanding argumentative and discourse elements (PERSUADE) corpus 1.0"]
+      dois: ["10.1016/j.asw.2024.100865", "10.1016/j.asw.2022.100667"]
+      citing_filter: "{llm}"
+    - id: asap2
+      titles: ["A large-scale corpus for assessing source-based writing quality: ASAP 2.0"]
+      dois: ["10.1016/j.asw.2025.100954"]
+      citing_filter: "{llm}"
+    - id: m3exam
+      titles: ["M3Exam: A Multilingual, Multimodal, Multilevel Benchmark for Examining Large Language Models"]
+    - id: exams
+      titles: ["EXAMS: A Multi-Subject High School Examinations Dataset for Cross-Lingual and Multilingual Question Answering"]
+    - id: ncte
+      titles: ["The NCTE Transcripts: A Dataset of Elementary Math Classroom Transcripts", "Is ChatGPT a Good Teacher Coach? Measuring Zero-Shot Performance For Scoring and Providing Actionable Insights on Classroom Instruction"]
+    - id: edubench
+      titles: ["EduBench: A Comprehensive Benchmarking Dataset for Evaluating Large Language Models in Diverse Educational Scenarios"]
+    - id: e-eval
+      titles: ["E-EVAL: A Comprehensive Chinese K-12 Education Evaluation Benchmark for Large Language Models"]
+    - id: semeval2013-asag
+      titles: ["SemEval-2013 Task 7: The Joint Student Response Analysis and 8th Recognizing Textual Entailment Challenge"]
+      citing_filter: "{llm}"
+
+arxiv:
+  # arXiv's own API (scripts/search_arxiv.py): every abstract matching the boolean query, not a top
+  # hundred. arXiv stems terms (tutor matches tutoring) and has no wildcards.
+  page_size: 500
+  lists:
+    llm: ["large language model", "large language models", LLM, LLMs, chatbot, chatbots, "conversational agent", GPT, ChatGPT, "generative AI", "foundation model", "language model", "language models", "vision-language model"]
+    edu: [education, educational, student, students, learner, learners, teacher, teachers, tutor, tutors, tutoring, classroom, school, pedagogy, pedagogical, "K-12"]
+    # Words that signal an education task when the abstract has no word from `edu`. Not grading,
+    # scaffolding or curricula: on arXiv they mostly match ML methods.
+    assess: [essay, essays, "short answer", "automated scoring", "lesson plan", textbook, homework, misconception, misconceptions, Socratic]
+    asr: ["speech recognition", ASR]
+    child: [children, child]
+    reading: [reading, literacy, fluency]
+  queries:
+    - {id: ax-core, all: [llm, edu]}
+    - {id: ax-core-title, all: [llm], title: [edu], not: [edu]}
+    - {id: ax-assess, all: [llm, assess], not: [edu]}
+    - {id: ax-reading-asr, all: [asr, child, reading]}
+
+paperclip:
+  # arXiv, plus the abstracts corpus, which includes Crossref-indexed education journals.
+  # paperclip allows 30 searches a day, so a run keeps the searches already cached and skips the
+  # rest; the arxiv track above covers arXiv exhaustively, and OpenAlex covers the journals.
+  sources: [arxiv, abstracts]
+  limit: 100
+  queries:
+    - {id: pc-tutor-bench, q: "benchmark for evaluating the pedagogical abilities of large language model tutors"}
+    - {id: pc-tutoring-dialogue, q: "tutoring dialogue dataset for evaluating language models"}
+    - {id: pc-socratic, q: "evaluating Socratic questioning and scaffolding by large language model tutors"}
+    - {id: pc-misconception, q: "benchmark for diagnosing student misconceptions with large language models"}
+    - {id: pc-remediation, q: "evaluating how AI tutors respond to student mistakes"}
+    - {id: pc-simulated-student, q: "simulated students for evaluating AI tutors"}
+    - {id: pc-tutor-framework, q: "framework or rubric for evaluating the quality of AI tutors"}
+    - {id: pc-feedback-rubric, q: "rubric for evaluating the quality of LLM-generated feedback to students"}
+    - {id: pc-feedback-data, q: "dataset for evaluating automated feedback on student work with large language models"}
+    - {id: pc-aes, q: "automated essay scoring with large language models benchmark dataset"}
+    - {id: pc-asag, q: "short answer grading dataset for evaluating large language models"}
+    - {id: pc-math-grading, q: "grading student math solutions with large language models dataset"}
+    - {id: pc-programming-feedback, q: "evaluating LLM-generated hints and feedback for programming students"}
+    - {id: pc-question-gen, q: "evaluation of educational question generation by large language models"}
+    - {id: pc-lesson-plan, q: "evaluating lesson plans generated by large language models"}
+    - {id: pc-teacher-coaching, q: "large language models giving feedback to teachers on classroom instruction"}
+    - {id: pc-classroom-transcripts, q: "classroom discourse transcript dataset for evaluating language models"}
+    - {id: pc-pedagogical-knowledge, q: "pedagogical knowledge benchmark for large language models from teacher exams"}
+    - {id: pc-k12-exam, q: "K-12 school exam benchmark for large language models"}
+    - {id: pc-national-exam, q: "national school-leaving examination benchmark for large language models in a non-English language"}
+    - {id: pc-chinese-edu, q: "Chinese K-12 education benchmark for large language models"}
+    - {id: pc-multilingual-exam, q: "multilingual high school exam question benchmark for large language models"}
+    - {id: pc-africa-edu, q: "African languages education benchmark for large language models"}
+    - {id: pc-india-edu, q: "Indian school curriculum benchmark for large language models"}
+    - {id: pc-lmic-edu, q: "evaluating AI tutors or teacher assistants in low- and middle-income countries"}
+    - {id: pc-low-resource-edu, q: "educational question answering dataset in a low-resource language for evaluating LLMs"}
+    - {id: pc-curriculum-alignment, q: "evaluating curriculum alignment of AI-generated educational content"}
+    - {id: pc-readability, q: "evaluating large language models at adapting texts to students' reading levels"}
+    - {id: pc-child-safety, q: "safety benchmark for large language models used by children and students"}
+    - {id: pc-edu-bias, q: "bias and fairness of large language models in educational assessment and feedback"}
+    - {id: pc-student-questions, q: "dataset of real student questions to an AI teaching assistant"}
+    - {id: pc-explanations, q: "evaluating explanations generated by large language models for students"}
+    - {id: pc-deployed-logs, q: "conversation logs from a deployed AI tutor used to evaluate model responses"}
+    - {id: pc-voice-tutor, q: "evaluating spoken or voice-based AI tutors"}
+    - {id: pc-reading-asr, q: "speech recognition benchmark for children's oral reading assessment"}
+    - {id: pc-language-learning, q: "evaluating large language models for second language learning and tutoring"}
+    - {id: pc-multimodal-edu, q: "benchmark for grading handwritten student work with vision language models"}
+    - {id: pc-teacher-assistant, q: "evaluating AI teaching assistants that help teachers plan and teach"}
+    - {id: pc-learning-science, q: "evaluating whether generative AI follows learning science principles"}
+    - {id: pc-survey-edu, q: "survey of benchmarks for large language models in education"}
+    - {id: pc-review-edu, q: "systematic review of how large language models are evaluated in education"}
+
+hf:
+  # Hugging Face dataset search matches dataset IDs. Results are kept only if the ID, tags, or card
+  # description match both keep_regex and domain_regex.
+  terms: [education, educational, edu, tutor, tutoring, teacher, teaching, student, pedagog, classroom, school, k12, essay, grading, feedback, exam, gaokao, misconception, lesson, socratic, curriculum, mathdial, asap, persuade]
+  keep_regex: '(bench|eval|exam|leaderboard|rubric|judge|red.?team|safety|test.?set|score|scoring|grad(e|ing))'
+  domain_regex: '(educat|tutor|teach|student|pedagog|classroom|school|essay|k.?12|gaokao|curricul|lesson|homework|misconcept|learner|socratic)'
+
+github:
+  # GitHub repository search (name, description, README).
+  queries:
+    - {id: gh-edu-benchmark, q: "education llm benchmark"}
+    - {id: gh-edu-eval, q: "educational llm evaluation"}
+    - {id: gh-tutor-eval, q: "ai tutor evaluation"}
+    - {id: gh-tutoring-benchmark, q: "tutoring llm benchmark"}
+    - {id: gh-pedagogy, q: "pedagogical llm evaluation"}
+    - {id: gh-essay-llm, q: "essay scoring llm"}
+    - {id: gh-grading-benchmark, q: "automated grading llm benchmark"}
+    - {id: gh-question-gen, q: "educational question generation evaluation"}
+    - {id: gh-k12, q: "k12 llm benchmark"}
+    - {id: gh-teacher, q: "teacher llm benchmark"}
+    - {id: gh-feedback, q: "student feedback llm evaluation"}
+
+grey:
+  # The grey-literature sweep (docs/grey.md). Claude agents visit each organization's research,
+  # blog and publications pages and run the web queries, then record finds in search/grey/.
+  # Limits: 5 tool calls per organization or query, about 300 in all; one hop of snowballing, at
+  # most 15 organizations added (each added one is logged in search/grey/log-*.jsonl with the find
+  # that led to it).
+  orgs:
+    # Implementers, global
+    - {id: org-khan-academy, name: Khan Academy, site: khanacademy.org}
+    - {id: org-eedi, name: Eedi, site: eedi.com}
+    - {id: org-duolingo, name: Duolingo, site: duolingo.com}
+    - {id: org-carnegie-learning, name: Carnegie Learning, site: carnegielearning.com}
+    - {id: org-quill, name: Quill.org, site: quill.org}
+    - {id: org-ck12, name: CK-12 Foundation, site: ck12.org}
+    - {id: org-amira, name: Amira Learning, site: amiralearning.com}
+    - {id: org-teachfx, name: TeachFX, site: teachfx.com}
+    - {id: org-magicschool, name: MagicSchool, site: magicschool.ai}
+    # Implementers, LMIC
+    - {id: org-rising, name: Rising Academies (Rori), site: risingacademies.com}
+    - {id: org-rocket-learning, name: Rocket Learning, site: rocketlearning.org}
+    - {id: org-pratham, name: Pratham, site: pratham.org}
+    - {id: org-sikshana, name: Sikshana Foundation (Shiksha Copilot), site: sikshana.org}
+    - {id: org-wadhwani-ai, name: Wadhwani AI, site: wadhwaniai.org}
+    - {id: org-convegenius, name: ConveGenius, site: convegenius.ai}
+    - {id: org-csf, name: Central Square Foundation, site: centralsquarefoundation.org}
+    - {id: org-siyavula, name: Siyavula, site: siyavula.com}
+    - {id: org-youth-impact, name: Youth Impact, site: youth-impact.org}
+    - {id: org-m-shule, name: M-Shule, site: m-shule.com}
+    - {id: org-eneza, name: Eneza Education, site: enezaeducation.com}
+    - {id: org-eidu, name: EIDU, site: eidu.com}
+    - {id: org-newglobe, name: NewGlobe, site: newglobe.education}
+    - {id: org-imagine-worldwide, name: Imagine Worldwide, site: imagineworldwide.org}
+    - {id: org-learning-equality, name: Learning Equality, site: learningequality.org}
+    # AI labs
+    - {id: org-google-learnlm, name: Google (LearnLM), site: google.com}
+    - {id: org-openai-edu, name: OpenAI, site: openai.com}
+    - {id: org-anthropic-edu, name: Anthropic, site: anthropic.com}
+    - {id: org-msr, name: Microsoft Research, site: microsoft.com}
+    # Assessors and research groups
+    - {id: org-common-sense, name: Common Sense Media, site: commonsensemedia.org}
+    - {id: org-digital-promise, name: Digital Promise, site: digitalpromise.org}
+    - {id: org-iste, name: ISTE, site: iste.org}
+    - {id: org-edtech-hub, name: EdTech Hub, site: edtechhub.org}
+    - {id: org-learning-agency, name: The Learning Agency, site: the-learning-agency.com}
+    - {id: org-leanlab, name: Leanlab Education, site: leanlabeducation.org}
+    - {id: org-ai-for-education, name: AI for Education, site: ai-for-education.org}
+    - {id: org-scale-stanford, name: Stanford SCALE, site: scale.stanford.edu}
+    - {id: org-levi, name: Learning Engineering Virtual Institute, site: learning-engineering-virtual-institute.org}
+    # Funders and multilaterals
+    - {id: org-gates, name: Gates Foundation, site: gatesfoundation.org}
+    - {id: org-jacobs, name: Jacobs Foundation, site: jacobsfoundation.org}
+    - {id: org-unesco, name: UNESCO, site: unesco.org}
+    - {id: org-unicef, name: UNICEF, site: unicef.org}
+    - {id: org-world-bank, name: World Bank, site: worldbank.org}
+    - {id: org-jpal, name: J-PAL, site: povertyactionlab.org}
+    - {id: org-gpe, name: Global Partnership for Education, site: globalpartnership.org}
+    - {id: org-idinsight, name: IDinsight, site: idinsight.org}
+    # Snowball, one hop: organizations that finds from the batches above pointed to (batch g6).
+    - {id: org-learning-commons, name: Learning Commons, site: learningcommons.org, via: "g1, g4, g5: public evaluators and rubrics funded with Quill, MagicSchool, Leanlab"}
+    - {id: org-fab-ai, name: Fab AI, site: fab-ai.org, via: "g1, g2, g3, g5: LMIC education benchmarks page; may be the team behind AI for Education"}
+    - {id: org-scale-ai, name: Scale AI, site: scale.com, via: "g3: TutorBench"}
+    - {id: org-ai2, name: Allen Institute for AI, site: allenai.org, via: "g5: TutorMoments"}
+    - {id: org-oak, name: Oak National Academy, site: thenational.academy, via: "g4: Oak auto-evaluation of lesson plans, cited by AI for Education"}
+    - {id: org-instruction-partners, name: Instruction Partners, site: instructionpartners.org, via: "g5: review of 20 AI tools for instructional quality"}
+    - {id: org-edtech-tulna, name: EdTech Tulna, site: edtechtulna.org, via: "g2: standards for AI-powered solutions"}
+    - {id: org-lua-vision, name: LUA Vision, site: lua.vision, via: "g3: Portuguese education benchmarks"}
+  web:
+    - {id: web-tutor-rubric, q: "AI tutor evaluation rubric pedagogy criteria"}
+    - {id: web-tutor-evals-blog, q: "how we evaluate our AI tutor LLM evals blog"}
+    - {id: web-teacher-tool-evals, q: "evaluating AI lesson planning tool for teachers rubric"}
+    - {id: web-feedback-evals, q: "evaluating AI feedback on student writing benchmark"}
+    - {id: web-grading-evals, q: "LLM grading accuracy compared with teachers dataset released"}
+    - {id: web-edtech-benchmark, q: "edtech AI benchmark released dataset education"}
+    - {id: web-child-safety, q: "AI risk assessment framework children education chatbots"}
+    - {id: web-africa-tutor, q: "AI tutor evaluation Africa WhatsApp chatbot learning"}
+    - {id: web-india-tutor, q: "AI tutor evaluation India vernacular language students"}
+    - {id: web-latam-tutor, q: "evaluación tutor inteligencia artificial educación benchmark"}
+    - {id: web-curriculum-alignment, q: "curriculum-aligned AI evaluation national curriculum LLM"}
+    - {id: web-lmic-teacher-ai, q: "teacher AI assistant low-income countries evaluation results"}
+    - {id: web-reading-asr, q: "oral reading fluency speech recognition children evaluation dataset"}
+    - {id: web-math-tutor-eval, q: "math tutoring chatbot evaluation framework pedagogical quality"}
+    - {id: web-competition, q: "education AI competition dataset LLM tutoring feedback"}
+    - {id: web-pedagogy-leaderboard, q: "pedagogy leaderboard large language models"}
+    - {id: web-multilingual-edu, q: "multilingual education LLM evaluation low-resource languages students"}
+    - {id: web-parents-ai, q: "AI chatbot for parents early childhood learning evaluation"}
+    - {id: web-learning-science-evals, q: "learning science based evaluation of generative AI tutors"}
+    - {id: web-funder-evals, q: "funder AI in education evaluation framework benchmarks"}

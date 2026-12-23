@@ -1,0 +1,92 @@
+id: m3exam
+name: M3Exam
+kind: benchmark
+year: 2023
+summary: 12,317 multiple-choice questions in nine languages from official primary, middle and high school graduation exams in nine countries (2,816 need images to solve), scored by answer accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2306.05179
+  arxiv: "2306.05179"
+  doi: 10.52202/075280-0240
+  dataset: https://cutt.ly/m3exam-data
+  code: https://github.com/DAMO-NLP-SG/M3Exam
+license: CC-BY-NC-SA
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese, Italian, Portuguese, Vietnamese, Thai, Swahili, Afrikaans, Javanese]
+  item_origin_countries: [USA, CHN, ITA, BRA, VNM, THA, KEN, ZAF, IDN]
+  item_origin_note: One country per language (Table 1), 435 exam papers in all; Table 5 names the exams. Swahili (Kenya) and Javanese (Indonesia) have primary and middle levels only.
+  localization: native
+  lead_institution_countries: [SGP]
+  curricula:
+    - New York State Testing Program (grades 5 and 8)
+    - New York High School Regents Examinations
+    - Beijing Admission Examination for Junior High Schools
+    - Beijing Senior High School Entrance Examination
+    - China National College Entrance Examination (NCEE)
+    - Italy state exams (grades 5, 8 and 10)
+    - Brazil Encceja (primary education, grade 9)
+    - Brazil ENEM
+    - Vietnam Secondary Graduation Exam
+    - Vietnam National High School Graduation Exam
+    - Thailand O-NET (grades 6, 9 and 12)
+    - Kenya National Examinations Board Primary School Education Assessment (KPSE)
+    - Kenya Certificate of Primary Education (KCPE)
+    - South Africa Provincial Examinations (Intermediate and Senior Phase)
+    - South Africa National Senior Certificate
+    - Indonesia end-of-semester (UAS) and school final exams
+  subsets:
+    - name: English, USA (2,738 questions, 795 with images)
+      languages: [English]
+      countries: [USA]
+      localization: native
+    - name: Chinese, China (1,164 questions, 453 with images)
+      languages: [Mandarin Chinese]
+      countries: [CHN]
+      localization: native
+    - name: Italian, Italy (1,236 questions, 407 with images)
+      languages: [Italian]
+      countries: [ITA]
+      localization: native
+    - name: Portuguese, Brazil (1,385 questions, 472 with images)
+      languages: [Portuguese]
+      countries: [BRA]
+      localization: native
+    - name: Vietnamese, Vietnam (1,933 questions, 116 with images)
+      languages: [Vietnamese]
+      countries: [VNM]
+      localization: native
+    - name: Thai, Thailand (2,595 questions, 401 with images)
+      languages: [Thai]
+      countries: [THA]
+      localization: native
+    - name: Swahili, Kenya (438 questions, 4 with images)
+      languages: [Swahili]
+      countries: [KEN]
+      localization: native
+    - name: Afrikaans, South Africa (446 questions, 163 with images)
+      languages: [Afrikaans]
+      countries: [ZAF]
+      localization: native
+    - name: Javanese, Indonesia (382 questions, 5 with images)
+      languages: [Javanese]
+      countries: [IDN]
+      localization: native
+origin:
+  builder_types: [industry_lab]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: 12,317 questions (9,501 text-only, 2,816 with images) from 435 exam papers
+provenance:
+  records: [r_19b096d0c9]
+  extracted: 2026-12-22
+  read_full_text: true
+  confidence: high
+  notes: Per-language counts are the row totals of Table 1 (text-only / with images), which sum to 12,317. By level, low (primary graduation, grade 5-6) has 1,819 / 496, mid (grade 8-9) 2,812 / 1,027 and high (grade 10-12) 4,870 / 1,293. Exam names come from Table 5, recorded as the paper gives them in English. Brazil's mid-level exam (Encceja) is a youth and adult competency certification at primary-education level, but it is coded with the other grade-9 exams. Native speakers from each country collected the papers, and per-language annotators fixed OCR errors, added context passages, converted equations to LaTeX and marked images with placeholders (Sec. 2.2-2.3); annotators' locations are not stated, so rater_countries is omitted. Questions fall into four subject groups (language, math, social science, natural science); three per subject, level and language are held out as dev data. Scoring takes the first letter of the output and compares it with the key (accuracy; Sec. 3.2). License - App. A.1.3 says "CC BY-NC-SA License" with no version, and the GitHub repo has no license file, so no version number is recorded. Access - the README links a download (cutt.ly/m3exam-data) of an encrypted zip whose password is printed in the README, so it is open without approval. Venue - NeurIPS 2023 (Advances in Neural Information Processing Systems 36, per Crossref for the DOI). Lead country - first and last authors are at DAMO Academy, Alibaba Group, which the paper does not place; the releasing GitHub org (DAMO-NLP-SG, "Language Technology Lab at Alibaba DAMO Academy") lists Singapore. Middle authors are interns from CUHK and SUTD. intended_users is unspecified because the paper presents M3Exam as a test of LLM general intelligence, not of an educational tool. Table 2 also gives each country's conventional passing score (40% to 60%) as a reference point.
