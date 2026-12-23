@@ -1,0 +1,49 @@
+id: embrace
+name: EMBRACE
+kind: benchmark
+year: 2023
+summary: 3,498 English multiple-choice reading comprehension questions on 1,045 texts, the RACE high-school test set from Chinese school English exams, re-annotated with difficulty scores, supporting text spans and a high-quality subset for evaluating question answering and generation.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2305.08433
+  arxiv: '2305.08433'
+  code: https://github.com/dkalpakchi/EMBRACE
+  report: https://zenodo.org/record/7930730
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - SWE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - reading_literacy
+  - language_learning
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 3,498 questions on 1,045 texts
+provenance:
+  records:
+  - r_3f3fc91e2d
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Items are the RACE-H test set (Lai et al. 2017), which has no catalog entry; the new annotations are released in four JSONL files. The paper tests no generative model; mcq_exact_match is inferred from the answer keys. Annotation was done mostly by the first author, who has EFL teaching experience. Code and visualisations were on a roadmap and not in the repository. MIT is the repository license; RACE has its own terms, not checked.

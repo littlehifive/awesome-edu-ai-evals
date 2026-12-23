@@ -1,0 +1,36 @@
+id: verifier-grounded-logic-feedback
+name: Verifier-Grounded Logic Proof Feedback Set
+kind: benchmark
+year: 2026
+summary: 600 propositional-logic proof steps from a university logic tutor, balanced over correct steps and three error types, on which models diagnose the error (macro-F1) and their tutoring feedback is scored 0 to 2 on a five-dimension rubric by LLM judges.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2609.22553
+  arxiv: "2609.22553"
+  code: https://github.com/anonymouspaper64-debug/eacl_2026
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: De-identified logs from an undergraduate propositional-logic tutor; the excerpts read do not name the country.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: preprint
+facets:
+  subjects: [computer_science, math]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 600 proof-action instances (150 per class)
+provenance:
+  records: [r_edf868d26a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Reference diagnoses come from a symbolic verifier, checked by two annotators on 100 instances (agreement with the verifier 95% and 92%). The anonymized repository holds the 600-item set and SFT splits but no model outputs or human ratings; it has no license. Rubric dimensions: rationale faithfulness, non-revelation, pedagogical appropriateness, diagnostic correctness (Table 2). The same research group's logic tutor underlies kg-logic-tutor-feedback and logic-proof-step-tutoring, with different item sets."

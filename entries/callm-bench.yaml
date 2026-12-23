@@ -1,0 +1,56 @@
+id: callm-bench
+name: CaLlmBench
+kind: benchmark
+year: 2025
+summary: 150 representative student questions from a university Calculus I course forum, with lecture context and instructor answers in French and English translation (plus a 40-question development set), on which model answers are rated for correctness, relevance, completeness, intent alignment and comparison with the instructor answer by instructors or a GPT judge.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2603.26679
+  arxiv: '2603.26679'
+  doi: 10.1145/3772318.3791236
+  huggingface:
+  - Jeremmmyyyyy/CaLlmSet
+  code: https://github.com/botafogo-EPFL/CaLlm_pub
+license: null
+open_data: gated
+geography:
+  item_languages:
+  - French
+  - English
+  item_origin_countries:
+  - CHE
+  item_origin_note: Questions posted to the course portal of a Calculus I course at EPFL (botafogo.epfl.ch), taught in French.
+  rater_countries:
+  - CHE
+  localization: mixed
+  lead_institution_countries:
+  - CHE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - web_forum
+  - educator_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - educator_rating
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 150 test questions (plus 40 development questions)
+provenance:
+  records:
+  - r_d9a0a1c5bc
+  - r_361c79c891
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Read the arXiv paper excerpts, the GitHub README, data and evaluation READMEs, judge prompts and the Hugging Face dataset metadata. The Hugging Face dataset needs manual approval; its files were not opened. No data license is stated. The questions are English translations of French originals by GPT-4o; both are in the dataset. The paper's automated evaluation names GPT-o4-mini, the repository says gpt-4o-mini. Judge prompts score on levels such as 0-2 for correctness. The repository says human evaluation results are not released. Rater country is inferred from annotators being instructors of this course. Year is the dataset repository's creation (2025-04). The CHI '26 version is the DOI.

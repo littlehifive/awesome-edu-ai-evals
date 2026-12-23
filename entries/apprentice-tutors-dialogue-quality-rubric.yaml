@@ -1,0 +1,32 @@
+id: apprentice-tutors-dialogue-quality-rubric
+name: Math tutoring dialogue quality rubric (Gupta et al.)
+kind: eval_framework
+year: 2025
+summary: A rubric with four score levels on five criteria (clarity of explanation, feedback, scaffolded support, problem-solving strategies, encouragement) for rating LLM tutoring dialogues on college algebra problems, used with a separate check of mathematical correctness.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2503.16460', arxiv: '2503.16460', doi: 10.1007/978-3-031-98414-3_23}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [annotator_rating, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 5 criteria, 4 levels each; applied to 150 dialogues (30 problems, 5 models)
+provenance:
+  records: [r_50ea84c3e3]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Table 1 (read on arXiv HTML) has five criteria, while the running text names three aspects (correctness, scaffolding, instructional alignment) and treats totals above 10 as good quality. Two reviewers rated independently (Cohen's kappa about 0.85). The paper also tests LLMs on 110 problems generated from the Apprentice Tutors platform; the authors promise to release code and data on acceptance, but no link was found. Item language inferred from the paper.

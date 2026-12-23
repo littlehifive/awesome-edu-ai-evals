@@ -1,0 +1,50 @@
+id: edudata
+name: EduData
+kind: benchmark
+year: 2025
+summary: 98,000 Chinese high-school single-choice questions from mock and college-entrance examinations in seven subjects (14,000 each), scored by accuracy against the answer key.
+readme_section: multilingual_regional
+links:
+  paper: https://ojs.aaai.org/index.php/AAAI/article/download/39300/43261
+  huggingface:
+  - guoyx18/EduData
+  - wxqfree/EduData
+  code: https://github.com/Guoyxustc/CASS
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: '98,000 questions (paper split: 10,000 train and 4,000 test per subject)'
+provenance:
+  records:
+  - r_0a7a16cda0
+  - r_0b1b89ea37
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Built mainly to study training-data selection (CASS), with per-subject test splits used to evaluate models (Experimental Setup, Table 1). The released EduData.json merges the splits and has no split field. The paper says items with images or incomplete solutions were removed. wxqfree/EduData holds a byte-identical EduData.json. Year is the Hugging Face upload (2025-11); the paper is AAAI 2026. builder_types counts the iFLYTEK Research co-author.

@@ -1,0 +1,33 @@
+id: tutoring-difficulty-alignment
+name: Trajectory-based difficulty alignment for language tutoring
+kind: eval_framework
+year: 2026
+summary: Framework that labels each exercise in an English tutoring chat as under-, optimally or over-challenging from the following turns (attempts, errors, confusion, tutor scaffolding), validated on 1,566 human-tutor exercises from the Teacher-Student Chatroom Corpus and proposed for judging LLM-generated exercises.
+readme_section: frameworks
+links: {paper: 'https://aclanthology.org/2026.bea-1.46/', doi: 10.18653/v1/2026.bea-1.46}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Exercises come from TSCC v2 online lessons (2 teachers, 12 students with various first languages); the paper gives no location.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [human_teaching_transcripts, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [lower_secondary, adult_vocational]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 3 alignment states; 1,566 exercises, 157 annotated by hand
+provenance:
+  records: [r_48a8160c4b]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: No generative model's tutoring was evaluated; LLMs only annotate (GPT-4.1 picks exercises, GPT-5.2 labels turns). Authors' exercise set and annotations are not stated as released; prompts are in Appendix C. Education levels come from student ages 12 to 40 (Table 1), outside school.

@@ -1,0 +1,48 @@
+id: aurora-advising
+name: Aurora Advising Evaluation Suite
+kind: benchmark
+year: 2026
+summary: 20 English academic advising queries from simulated university students (term scheduling, degree roadmaps, skill-aligned and out-of-scope requests) with reference answers, scored by cosine similarity and course-level precision, recall and F1.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2602.17999
+  arxiv: '2602.17999'
+  doi: 10.1145/3748522.3779850
+  code: https://github.com/Damrl-lab/Aurora
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Program data come from an unnamed institutional catalog; student profiles are synthetic.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 20 advising queries
+provenance:
+  records:
+  - r_e122f006bd
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The released file backend/evaluation/Ground_Truth.xlsx has the 20 queries with a response column (llm_response) used as the reference; its wording looks model-drafted, while the paper says two senior students in advisor roles wrote the expert reference answers. No license file in the repo. The catalog's institution is not named (authors are mainly at Florida International University). Two simulated users cover the queries (CS degree and CS minor).

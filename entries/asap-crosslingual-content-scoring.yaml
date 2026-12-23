@@ -1,0 +1,33 @@
+id: asap-crosslingual-content-scoring
+name: Crosslingual ASAP Content Scoring
+kind: benchmark
+year: 2023
+summary: Short answers to three ASAP science prompts in German, English, French, Spanish and Chinese, scored by two raters each, used to score content-scoring models within and across languages by quadratically weighted kappa.
+readme_section: assessment_feedback
+links: {paper: 'https://link.springer.com/article/10.1007/s40593-023-00370-1', doi: 10.1007/s40593-023-00370-1, code: 'https://github.com/andreahorbach/CrosslingualScoring'}
+license: null
+open_data: open
+geography:
+  item_languages: [German, English, French, Spanish, Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Spanish and English answers come from Amazon Mechanical Turk workers, mostly in the US and (Spanish) Venezuela by self-report; French mostly from France and the USA; German crowdsourced; Chinese from high school students in grades 9-12, country not stated in this paper.
+  localization: translated
+  lead_institution_countries: [DEU]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, learner_written, student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: about 4,400 newly collected or added-language answers in 5 languages (repository files), plus the original ASAP answers for the three prompts and machine translations
+provenance:
+  records: [r_8a91e4d640]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Prompts 1, 2 and 10 of ASAP-SAS (which has no catalog entry). German (Horbach et al. 2018) and Chinese (Ding et al. 2020) sets were released earlier; English, French and Spanish are new here. File line counts: German 903, English 906, French 672, Spanish 1,015, Chinese 942. Crowdworkers stand in for students except in the Chinese and original sets. Scored by two native speakers per language (the English set by two German native speakers); their location isn''t stated. The paper evaluates multilingual transformer classifiers, no generative model. No license in the repository (the article is CC BY 4.0). Education level follows the grade 9-12 and ASAP high school population.'

@@ -1,0 +1,37 @@
+id: doom-russian-olympiads
+name: "DOoM: Difficult Olympiads of Math"
+kind: benchmark
+year: 2024
+summary: Mathematics and physics problems in Russian from school textbooks, state exams, school olympiads and university entrance olympiads, scored by matching the model's final answer to a reference.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2509.23529
+  arxiv: "2509.23529"
+  huggingface: [Vikhrmodels/russian_math, Vikhrmodels/russian_physics]
+  code: https://github.com/VikhrModels/DOoM
+  website: https://huggingface.co/spaces/Vikhrmodels/DOoM-lb
+license: Apache-2.0
+open_data: gated
+geography:
+  item_languages: [Russian]
+  item_origin_countries: [RUS]
+  localization: native
+  lead_institution_countries: [RUS]
+origin:
+  builder_types: [academic, research_or_funder]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [math, science]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 199 math and 98 physics problems on the Hugging Face cards
+provenance:
+  records: [r_6761197750]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Year is the creation date of the two Hugging Face datasets (July 2024); the repository dates from April 2025 and the paper from September 2025 (v2 read). Item counts come from the card metadata; the paper gives the split as 62.1% math and 37.9% physics, which does not match 199/98. The repository code loads these two datasets. The datasets are gated (automatic approval) with a non-commercial-use checkbox although the cards state Apache-2.0; files were not opened. The paper also mentions university coursework problems, but its source tables list only olympiads and entrance exams plus school textbooks and state exams, so higher_education is not listed; grades 8 to 11 appear in the examples. Country RUS is taken from the named sources (All-Russian Olympiad, MSU, MIPT, HSE)."

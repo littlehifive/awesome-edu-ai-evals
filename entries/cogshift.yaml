@@ -1,0 +1,32 @@
+id: cogshift
+name: CogShift question-generation evaluation
+kind: benchmark
+year: 2026
+summary: Expert exemplar questions in computer science, K-12 math and social science, each with a knowledge unit and Bloom level, from which models generate new questions that LLM judges score for usability, Bloom-level consistency, cognitive shift and knowledge coverage.
+readme_section: teaching_materials
+links: {paper: 'https://arxiv.org/abs/2606.18257', arxiv: '2606.18257', doi: 10.1145/3770854.3785686, code: 'https://github.com/wmm228/LLM-Eval'}
+license: null
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN, USA]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [educator_written, adapted_dataset, exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science, math, social_studies]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,404 computer science, 438 K-12 math and 100 social science exemplar questions
+provenance:
+  records: [r_b7b21b2201]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Repository (no license) holds the computer science and math files and model outputs; the 100-item social science subset was not seen there. Mandarin Chinese is from the math spreadsheet in the repository, which the paper does not state; item origin is not stated. Levels follow 'K-12' for math; the computer science level is not stated. LLM judges (GPT-3.5, GPT-4o-mini, GPT-4.1-mini, majority vote); experts checked the automatic rubric on social science.

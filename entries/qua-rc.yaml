@@ -1,0 +1,36 @@
+id: qua-rc
+name: QUA-RC
+kind: benchmark
+year: 2023
+summary: "About 900 Ukrainian multiple-choice reading comprehension questions on 62 excerpts from Ukraine's national university-admission language tests, written by the authors or drafted by GPT-3 and hand-corrected, with answer keys."
+readme_section: multilingual_regional
+links:
+  paper: https://nejlt.ep.liu.se/article/view/4939
+  doi: 10.3384/nejlt.2000-1533.2023.4939
+  code: https://github.com/dkalpakchi/QUA-RC
+license: MIT
+open_data: open
+geography:
+  item_languages: [Ukrainian]
+  item_origin_countries: [UKR]
+  localization: native
+  lead_institution_countries: [SWE]
+  curricula: ["External Independent Evaluation (ZNO)"]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, researcher_written, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [upper_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [mcq_exact_match, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 926 questions on 62 text excerpts
+provenance:
+  records: [r_82225f1ca6]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Only the texts come from the 2007-2021 ZNO Ukrainian language and literature tests; the questions are new. The paper reports 926 questions (43 kept unchanged from GPT-3); the released quarc.json has 62 texts and 925 questions. mcq_exact_match is inferred from the answer keys (the paper offers the set for training or evaluating question generation and answering models). annotator_rating refers to the paper's manual categorisation of GPT-3 generated questions by the two authors, one with a teaching background. License from the GitHub repository."

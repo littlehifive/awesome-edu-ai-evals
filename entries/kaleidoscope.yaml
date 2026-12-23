@@ -1,0 +1,37 @@
+id: kaleidoscope
+name: Kaleidoscope
+kind: benchmark
+year: 2025
+summary: "20,911 four-option exam questions in 18 languages from 18 countries, 11,459 of them needing an image, scored by exact-match accuracy; school, university-entrance and competition exams form the bulk, alongside university, professional, civil-service and driving-licence exams."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2504.07072
+  arxiv: "2504.07072"
+  doi: 10.48550/arxiv.2504.07072
+  huggingface: [CohereLabs/kaleidoscope]
+  website: http://cohere.com/research/kaleidoscope
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Arabic, Bengali, Croatian, Dutch, English, French, German, Hindi, Hungarian, Lithuanian, Nepali, Persian, Portuguese, Russian, Serbian, Spanish, Telugu, Ukrainian]
+  item_origin_countries: [ARG, BEL, BGD, BRA, COL, DEU, EGY, ESP, FRA, IND, IRN, LTU, NLD, NPL, RUS, SRB, UKR, USA]
+  localization: native
+  lead_institution_countries: [DNK, CAN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: "20,911 questions (11,459 with images); about 11,900 labeled high school, international or standardized competition, national olympiad or Lithuanian graduation exam, and 6,131 labeled undergraduate (largely entrance exams)"
+provenance:
+  records: [r_d4ab8f00af]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Level, country and file counts tallied from the Hugging Face parquet metadata (columns level, country, language, file_name). Out-of-scope parts inside the release: driver licence (685), Indian and Nepali government exams (501), Indian SSC exams labeled Graduate Level (985), Spanish medical and Bangladeshi civil-service exams labeled Professional (628) and 39 Bangladeshi driving-test items labeled National Exams. International/Standardized (6,225) is mostly Kangaroo competition papers, with some Indian olympiads and 36 SAT items. Undergraduate Level (6,131) is largely entrance exams (Brazil, Belgium, India); the German (722) and Ukrainian (800) files in it were not identified. Nepali and Spain appear only or partly in out-of-scope parts. The primary level follows from the Kangaroo and school-stage files, not from an explicit statement in the paper. Lead countries: first author at the University of Copenhagen, last author at Cohere For AI (headquarters country). License from the Hugging Face card; the paper says each exam also carries its own license field, often Unknown. Year is the arXiv release; published at ICLR 2026."

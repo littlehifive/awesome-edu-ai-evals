@@ -1,0 +1,36 @@
+id: german-peer-review-bias-corpus
+name: German educational peer-review corpus (Bias at a Second Glance)
+kind: benchmark
+year: 2022
+summary: 9,165 German peer reviews of business models written by university master's students from 2015 to 2019, some with the recipient's 7-point ratings of helpfulness, quality, identification of critical aspects and constructiveness, used with German WEAT tests to audit bias in the corpus and in German language models.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2209.10335
+  arxiv: "2209.10335"
+  code: https://github.com/epfl-ml4ed/bias-at-a-second-glance
+license: custom
+open_data: gated
+geography:
+  item_languages: [German]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Collected at a university in the German-speaking area of Europe; the country is not named.
+  localization: native
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 9,165 peer reviews from 610 reviewers
+provenance:
+  records: [r_e9a3f34bd5]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Data files are obtained through a Google Form and released under a non-commercial license (repository data/README.md); the MIT LICENSE of the repository covers the code. Ratings were collected for subsets of the reviews. The paper measures bias with Word Embedding Association Tests on GloVe, BERT, T5 and GPT-2 before and after fine-tuning; it does not score a generative model's judgments against the ratings. COLING 2022 venue from the repository README. The ratings are of student-written reviews, not model responses."

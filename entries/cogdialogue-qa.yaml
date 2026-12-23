@@ -1,0 +1,33 @@
+id: cogdialogue-qa
+name: CogDialogue-QA
+kind: benchmark
+year: 2026
+summary: Chinese simulated secondary-school STEM tutoring dialogues (23,209 teacher-student turns, 10% for testing) built from a knowledge graph of learning objectives, with tutor replies scored by ROUGE, BLEU and a nine-dimension tutoring rubric judged by GPT-4o.
+readme_section: tutoring
+links: {paper: 'https://aclanthology.org/2026.findings-acl.639/', doi: 10.18653/v1/2026.findings-acl.639, code: 'https://github.com/KCAIED/CogNet-KG'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: LLM-simulated dialogues built on learning objectives for Chinese-language secondary school subjects; the passages read do not name the curriculum's country.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science, social_studies]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 23,209 teacher-student turns (90/10 train/test split)
+provenance:
+  records: [r_7122eb78ac]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The abstract and README say the dataset is released, but knowledge4dialogue.zip (checked 2026-12-23) holds 7,920 knowledge-graph relation records with info, head, tail, sim and self fields and no dialogues, so open_data is unknown. Rubric dimensions: clarity, expression, coherence, constructiveness, diagnosis, guidance, feedback, personalization, motivation, each on 5 points; four experts rated 100 test samples (ICC 0.61 to 0.81). Social studies reflects the geography items. No license stated.'

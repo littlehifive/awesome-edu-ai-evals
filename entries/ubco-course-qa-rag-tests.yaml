@@ -1,0 +1,36 @@
+id: ubco-course-qa-rag-tests
+name: LLM Benchmark in Education (UBCO course Q&A tests)
+kind: benchmark
+year: 2024
+summary: About 250 questions with expected answers about four university computer science courses (content, assignments, exams and administration), used to test a retrieval-augmented course assistant with similarity metrics and LLM-judged RAG metrics.
+readme_section: learner_qa
+links:
+  paper: https://doi.org/10.1145/3641554.3701917
+  doi: 10.1145/3641554.3701917
+  code: https://github.com/ubco-db/LLM_education_benchmark
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [CAN]
+  item_origin_note: Questions about courses COSC 111, 121, 304 and 404; the repository belongs to the ubco-db organization (University of British Columbia Okanagan).
+  localization: native
+  lead_institution_countries: [CAN]
+origin:
+  builder_types: [academic]
+  item_provenance: [researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 249 questions with expected answers, plus sets of similar-question variants
+provenance:
+  records: [r_1d5dc6bdb1]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: "Facts from the repository files (test/RAGtesting). The linked SIGCSE TS 2025 paper (Wang and Lawrence) is assumed to be the one the README refers to; only its abstract was read because dl.acm.org refused the automated request. Course documents needed for the retrieval setting are marked confidential and are not released. Who wrote the questions is not stated beyond 'human generated'; some read like student messages. No license file."

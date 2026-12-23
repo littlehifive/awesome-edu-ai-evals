@@ -1,0 +1,33 @@
+id: khanmigo-tutoring-quality-metrics
+name: Khanmigo tutoring quality metrics
+kind: eval_framework
+year: 2026
+summary: Khan Academy's metrics for its K-12 AI tutor, including LLM judges for cognitive engagement, math errors and giving away the answer (calibrated against human experts, prompts published), live measures such as next-item correctness, and small offline test sets that are not released.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2608.11259', arxiv: '2608.11259', doi: 10.1007/978-3-032-29755-6_14, website: 'https://sites.google.com/khanacademy.org/aied2026supplementalmaterial/home'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Offline sets are samples of Khanmigo production conversations; user countries are not stated.
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [implementer]
+  item_provenance: [real_user_queries]
+  venue: peer_reviewed
+facets:
+  subjects: [any_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, real_user_data, automatic_metric, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 3 published LLM judges; offline sets of 63 and 794 items (not released)
+provenance:
+  records: [r_69957af5a4]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'The judge prompts are on the supplemental site; no license stated there. Offline sets (answer giveaway 63, Tutor Me input classification 794) are not released. Judge agreement with humans: cognitive engagement F1 0.83, math error F1 0.61, answer giveaway F1 0.77. Published in AIED 2026 (LNCS 16582).'

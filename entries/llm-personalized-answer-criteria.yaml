@@ -1,0 +1,48 @@
+id: llm-personalized-answer-criteria
+name: LLM-Driven Personalized Answer evaluation criteria
+kind: eval_framework
+year: 2025
+summary: Five criteria (coverage, detail, style and coding consistency, correctness) for judging which of two LLM answers to a learner's StackExchange question better matches the answer the learner accepted, in programming and English learning.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2506.10829
+  arxiv: '2506.10829'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - DEU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - web_forum
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 6,573 questions (3,379 Python, 1,630 JavaScript, 1,564 English learning), not released
+provenance:
+  records:
+  - r_e9928c13ee
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper says it developed a framework and a dataset for validating personalized answers, but gives no release link for the dataset (only the public StackExchange dumps it drew on), so this is recorded as a framework. The criteria are one line each, used by GPT-4o in pairwise comparisons; human experts (at least two per domain) chose between pairs on 100 questions per domain. Item language is inferred from the StackExchange sites.

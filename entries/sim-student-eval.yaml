@@ -1,0 +1,32 @@
+id: sim-student-eval
+name: Simulated student evaluation on Eedi tutoring dialogues
+kind: benchmark
+year: 2026
+summary: Real online math tutoring dialogues from Eedi in which a model must produce the next student turn, scored against the real turn with automated measures of dialogue act, correctness, errors, knowledge acquisition, language and the tutor response it induces.
+readme_section: tutoring
+links: {paper: 'https://aclanthology.org/2026.acl-long.1960/', arxiv: '2601.04025', doi: 10.18653/v1/2026.acl-long.1960, code: 'https://github.com/umass-ml4ed/sim-student-eval'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [USA, GBR]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [human_teaching_transcripts, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric, trained_scorer, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 382 test dialogues (1,529 train)
+provenance:
+  records: [r_f0adb1ce1d]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Dialogues are from Question-Anchored Tutoring Dialogues 2k (Eedi). The repo''s data/annotated/eedi holds train, validation and test CSVs with dialogues and GPT-4.1 labels. The repo''s MIT LICENSE says it does not apply to the dataset, and no dataset license was found. Human evaluation used math teachers or tutors from the US or UK (190 turns); those ratings were not found in the release. The student country is not stated. Lead institutions: UMass Amherst (first and last authors) and Eedi (UK).'

@@ -1,0 +1,53 @@
+id: storiza-corpus
+name: Storiza Corpus
+kind: benchmark
+year: 2026
+summary: 320 oral reading recordings by 63 US children in grades 1 to 3 reading GPT-4o mini-generated, phonics-aligned stories, manually time-aligned, transcribed and labeled with 10 categories of reading errors that system outputs can be checked against.
+readme_section: voice
+links:
+  paper: https://aclanthology.org/2026.conll-main.35/
+  doi: 10.18653/v1/2026.conll-main.35
+  dataset: https://osf.io/v9hw4/overview?view_only=1517f470096a418f8f1b018a2a511cfe
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+  rater_countries:
+  - USA
+  curricula:
+  - UFLI Foundations
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - primary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - voice
+  - text
+  size: 320 recordings (about 9 hours, 33,612 words) from 63 children; 239 recordings cleared for audio release
+provenance:
+  records:
+  - r_48b56e28ed
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Paper gives the OSF link for story texts, time alignments, transcriptions and error annotations of the full dataset; the OSF API returned a server error, so the files were not checked. Audio for 239 recordings (parental consent) 'will be deposited' with the Linguistic Data Consortium and was not available as of the paper. No model is evaluated in the paper; automatic_metric is inferred (agreement with the human labels), and no generative model was tested. rater_countries is inferred from annotators being linguistics students at the University of Florida. A kindergarten-level subset (20 stories) is in the data although the abstract says grades 1-3.

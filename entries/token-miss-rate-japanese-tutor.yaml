@@ -1,0 +1,50 @@
+id: token-miss-rate-japanese-tutor
+name: Token Miss Rate (ChatLingual beginner conversation difficulty evaluation)
+kind: eval_framework
+year: 2025
+summary: A protocol for judging whether an LLM conversation partner keeps to a beginner's Japanese level, using Token Miss Rate (the share of tokens above the learner's JLPT level) on simulated tutor-student dialogues and on voice chats with six university learners who marked what they did not understand.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2506.04072
+  arxiv: '2506.04072'
+  doi: 10.18653/v1/2026.findings-eacl.47
+  code: https://github.com/EmmaJin0210/ChatLingual
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Japanese
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - learner_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - simulated_learner
+  - human_role_play
+  rated_responses: true
+  modality:
+  - text
+  size: 15 simulated dialogues per method (3 per JLPT level); 24 user-study transcripts from 6 learners
+provenance:
+  records:
+  - r_71cc505c76
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Latest arXiv title: ''Toward Beginner-Friendly LLMs for Language Learning: Controlling Difficulty in Conversation''. The repository holds topic prompts, vocabulary lists, the TMR script, evaluation logs and user-study transcripts with learners'' Likert ratings and marked tokens; its README still says ''Code release coming soon''. License is the repository''s. Item origin is that of the learner transcripts (University of Pennsylvania).'

@@ -1,0 +1,35 @@
+id: ace-rlhf-competition-socratic-debugging
+name: ACE-RLHF Competition-Level Socratic Debugging Benchmark
+kind: benchmark
+year: 2025
+summary: Socratic student-instructor debugging conversations for 30 competition-level programming problems from Codeforces and ICPC, on which LLM feedback is scored by similarity of turns to the references and by computer science students using the tutor live.
+readme_section: tutoring
+adapted_from: [socratic-debugging-benchmark]
+links:
+  paper: https://arxiv.org/abs/2504.04657
+  arxiv: "2504.04657"
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, researcher_written]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, human_role_play]
+  rated_responses: false
+  modality: [text]
+  size: 30 competition-level problems with three to four turn Socratic conversations
+provenance:
+  records: [r_7bed5b8270]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "No release link for the proposed benchmark was found in the paper (its two GitHub footnotes point to earlier work). Turns are scored by precision, recall and F1 from a bipartite matching over BLEU-4, CodeBLEU, ROUGE-L and BERT similarity; 10 undergraduate and graduate CS students did the manual evaluation. The paper also evaluates on the earlier Socratic Debugging Benchmark, whose structure it follows; the new problems are different. Who wrote the reference turns is not stated beyond the authors."

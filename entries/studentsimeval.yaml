@@ -1,0 +1,33 @@
+id: studentsimeval
+name: StudentSimEval
+kind: benchmark
+year: 2026
+summary: A protocol for per-student simulators over 60 real learners in chess, second-language English writing and math, scoring on held-out records how well a simulator matches each student's responses and updates them after tutor guidance.
+readme_section: tutoring
+adapted_from: [foundationalassist]
+links: {paper: 'https://arxiv.org/abs/2609.01591', arxiv: '2609.01591', doi: 10.48550/arxiv.2609.01591, code: 'https://github.com/microsoft/studentsim', website: 'https://microsoft.github.io/StudentSim/', report: 'https://www.microsoft.com/en-us/research/blog/simulating-student-learning-for-better-ai-tutoring/'}
+license: null
+open_data: gated
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [student_work, llm_generated, adapted_dataset]
+  venue: preprint
+facets:
+  subjects: [math, language_learning, other_subject]
+  education_levels: [lower_secondary, adult_vocational]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, mcq_exact_match, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: 60 students (30 chess, 15 English writing, 15 math) with per-student held-out records
+provenance:
+  records: [r_cf31decff5, r_068187d370]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: What is judged is the student simulator. Code is MIT. L2 (EFCAMDAT) and math (FoundationalASSIST) records must be rebuilt from extracts that need provider agreements; chess records are to be released but the data/chess README says the upload has not landed, so open_data is gated. Math level (middle school) is from the repository README; adult_vocational is an inference for EFCAMDAT adult online English learners. Chess is other_subject.

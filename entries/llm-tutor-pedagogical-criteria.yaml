@@ -1,0 +1,51 @@
+id: llm-tutor-pedagogical-criteria
+name: Subject-aware tutoring 14-criterion pedagogical evaluator
+kind: eval_framework
+year: 2026
+summary: 14 binary criteria for judging a whole tutor-student chat, eight on the student (engagement, correctness, curiosity) and six on the tutor (scaffolding, diagnosis, adaptation), scored by an LLM and weighted by correlation with expert labels; built for LLM tutoring of Dutch high-school students.
+readme_section: frameworks
+links:
+  paper: https://doi.org/10.18653/2026.emnlp-industry.24
+  doi: 10.18653/2026.emnlp-industry.24
+  arxiv: '2606.20138'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - Dutch
+  - English
+  item_origin_countries:
+  - NLD
+  item_origin_note: Evaluated conversations are with Dutch high-school students and simulated students.
+  localization: native
+  lead_institution_countries:
+  - NLD
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - simulated_learner
+  - real_user_data
+  modality:
+  - text
+  size: 14 binary criteria
+  rated_responses: false
+provenance:
+  records:
+  - r_bf167c2e52
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Criteria, evaluator prompt and weights are printed in Appendix H and I. Weights come from Pearson correlation with expert labels on 138 sessions; experts'' location is not stated. No dataset or code link was seen. Real-world test: 656 conversations from 359 students. item_languages: the students are Dutch and the simulator uses Dutch-English code-switching; the criteria are printed in English. FutureWhiz is coded industry_lab.'

@@ -1,0 +1,64 @@
+id: imageclef-2025-multimodal-reasoning
+name: ImageCLEF 2025 Multimodal Reasoning test set
+kind: benchmark
+year: 2025
+summary: 3,565 new multiple-choice school exam questions in 13 languages, given to vision-language models as images of the whole question and scored by accuracy; the test set of the ImageCLEF 2025 shared task, extending EXAMS-V.
+readme_section: multilingual_regional
+adapted_from:
+- exams-v
+links:
+  paper: https://ceur-ws.org/Vol-4038/paper_174.pdf
+  huggingface:
+  - MBZUAI/EXAMS-V
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Mandarin Chinese
+  - German
+  - Arabic
+  - Polish
+  - Hungarian
+  - Bulgarian
+  - Croatian
+  - Serbian
+  - Italian
+  - Urdu
+  - Kazakh
+  - Spanish
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - BGR
+  - ARE
+  item_origin_note: Questions come from annual school exam PDFs found online (Kazakh ones scanned from textbooks); the overview paper gives no country per language.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  modality:
+  - text
+  - image
+  size: 3,565 test questions
+  rated_responses: false
+provenance:
+  records:
+  - r_9edefe63e2
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Test-set counts and grades 9 to 12 from Table 2 of the overview. The train and validation portions are the original EXAMS-V (see exams-v); only the new test questions are described here. The MBZUAI/EXAMS-V card shows a test split of 3,565 rows and states no license. CEUR working notes.

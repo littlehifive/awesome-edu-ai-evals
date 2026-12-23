@@ -1,0 +1,38 @@
+id: cquae
+name: CQuAE
+kind: benchmark
+year: 2024
+summary: French questions with written answers on secondary-school history, geography, science and civics course texts, written by annotators (some with teaching experience), with a 512-item test split on which model answers are scored by ROUGE, BERTScore and a GPT judge.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2024.jeptalnrecital-taln.4/
+  doi: 10.1016/j.datak.2024.102305
+  huggingface: [LsTam/CQuAE]
+  code: https://gitlab.lisn.upsaclay.fr/gerald/cquae
+  report: https://hal.science/hal-05242257
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [French]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Source texts come from the French textbook site lelivrescolaire.fr and filtered French Wikipedia articles; the sources do not say where the annotators who wrote the questions were.
+  localization: native
+  lead_institution_countries: [FRA]
+origin:
+  builder_types: [academic]
+  item_provenance: [researcher_written, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [social_studies, science]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 10,431 pairs (v1 train), 7,156 (v2 train), 512 validation, 512 test
+provenance:
+  records: [r_5251132a7a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Read the JEP-TALN 2024 French paper, the Hugging Face card and the journal version's HAL abstract (the journal text, DOI 10.1016/j.datak.2024.102305, was not read; it also studies question generation). The record is the journal version. About 20 annotators without teaching experience and 6 with it wrote the items. Split sizes are from the paper's Table 5 and the card. The GitLab link comes from the paper and was not opened. Separate Hugging Face datasets hold the source documents (LsTam/CQuAE_documents) and a GPT-4 synthetic extension (LsTam/CQuAE_synthetic)."

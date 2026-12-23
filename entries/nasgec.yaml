@@ -1,0 +1,35 @@
+id: nasgec
+name: NaSGEC
+kind: benchmark
+year: 2023
+summary: 12,500 Chinese sentences by native writers with multiple reference corrections for grammatical error correction, including 7,000 from ungrammatical-sentence exam questions and 1,500 from undergraduate theses (plus 4,000 from social media), scored with character-level precision, recall and F0.5.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2023.findings-acl.630/
+  doi: 10.18653/v1/2023.findings-acl.630
+  code: https://github.com/SUDA-LA/CGECData
+license: custom
+open_data: open
+geography:
+  item_languages: [Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions, student_work, web_forum]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [unspecified]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 12,500 sentences (7,000 exam, 1,500 thesis, 4,000 social media)
+provenance:
+  records: [r_071a2714e4]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "In-scope parts are the exam and thesis domains (8,500 sentences); the social-media domain (WeChat public accounts, coded web_forum for lack of a closer value) is not educational. The exam subset is downloadable directly; thesis and media subsets need a signed agreement. The data sharing agreement limits use to non-commercial research by universities and institutes; the repository LICENSE is MIT. The paper also links https://github.com/HillZhang1999/NaSGEC. Baselines are sequence-to-sequence and sequence-to-edit models, not prompted generative models. The exam domain shares its source type with FCGEC; later repository versions clean data leakage."

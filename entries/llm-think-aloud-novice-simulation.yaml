@@ -1,0 +1,50 @@
+id: llm-think-aloud-novice-simulation
+name: Think-aloud novice simulation evaluation
+kind: benchmark
+year: 2026
+summary: 630 step-level student think-aloud utterances from chemistry intelligent tutoring systems, used to test whether an LLM can continue a learner's reasoning like a novice and predict step success, scored by embedding similarity, linguistic measures and calibration against tutor logs.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2602.01015
+  arxiv: '2602.01015'
+  dataset: https://pslcdatashop.web.cmu.edu/DatasetInfo?datasetId=5371
+  code: https://anonymous.4open.science/r/llm-thinkaloud-15C6/README.md
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: The think-aloud data come from an earlier study; the paper does not state where the students were.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  venue: preprint
+facets:
+  subjects:
+  - science
+  education_levels:
+  - unspecified
+  intended_users:
+  - unspecified
+  eval_methods:
+  - automatic_metric
+  - real_user_data
+  modality:
+  - text
+  size: 630 think-aloud utterances
+  rated_responses: false
+provenance:
+  records:
+  - r_f7ad387c85
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Simulated-learner evaluation. The data predate the paper (its reference 3, on DataShop, which the paper calls open-source); DataShop access terms and the code repository (bot check) were not checked, so open_data is unknown. The reusable part is the protocol plus the released analysis code; the paper frames it as a benchmark for novice-like reasoning but does not package a new dataset. English is inferred from the quoted utterances.

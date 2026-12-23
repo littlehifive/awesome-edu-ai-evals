@@ -1,0 +1,49 @@
+id: hakembench-education
+name: HakemBench (education track)
+kind: benchmark
+year: 2026
+summary: 320 Turkish exam-style questions with LLM-written student answers, on which a model picks the answer's quality on a four-level scale and the question's school subject among eight, scored for macro F1, calibration and selective automation against mostly AI-made gold labels.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2610.02293
+  arxiv: '2610.02293'
+  huggingface:
+  - ufakai/HakemBench
+  code: https://github.com/ufakai/hakembench
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Turkish
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Items were written by LLMs in Turkish to the lab's briefs; the sources name no country of origin or curriculum.
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 320 items, 640 questions (320 four-level grading, 320 subject choice) in the education track
+provenance:
+  records:
+  - r_84cff34174
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Only the education track (egitim) of this seven-track decision benchmark is in scope; the other tracks (fact-check, guardrails, legal, moderation, spam, customer support) are not. Counts from the dataset card, the paper's Table 1 and data/v1.0/items.jsonl. Gold for grading comes from AI passes by one model family and is not human-verified. Subjects are Turkish language, mathematics, physics, chemistry, biology, history, geography and philosophy. ufak AI's country is not stated. Education level is not stated.

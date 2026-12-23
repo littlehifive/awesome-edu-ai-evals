@@ -1,0 +1,35 @@
+id: ets-test-content-fairness-detection
+name: ETS fairness detection dataset for generated test content
+kind: benchmark
+year: 2024
+summary: "601 GPT-4-generated English proficiency test stimuli that content reviewers rejected, labeled by content development experts for construct-irrelevant knowledge or emotion fairness issues; models flag unfair content and are scored by F1 on in-domain and unseen item types."
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2404.15104
+  arxiv: "2404.15104"
+  doi: 10.48550/arxiv.2404.15104
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [research_or_funder, academic]
+  item_provenance: [llm_generated]
+  venue: preprint
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 601 annotated stimuli over seven item types (about 19.6% with fairness issues)
+provenance:
+  records: [r_8c6102672c]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The paper's release link https://github.com/EducationalTestingService/fairness-detection returned 404 on 2026-12-23, so open_data is unknown and rated_responses is false although the labels are on generated content. The paper gives both 601 and 620 samples; 601 matches Table 1. Teacher as intended user stands for test developers."

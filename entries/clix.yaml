@@ -1,0 +1,33 @@
+id: clix
+name: CLIX
+kind: benchmark
+year: 2025
+summary: English idiomatic expressions with explanations in English, Spanish and German for language learners (628 in the open EPIE-ME set and 6,218 in Oxford-ME, available on request), scored with automatic metrics and native-speaker ratings of fluency and accuracy.
+readme_section: teaching_materials
+links: {paper: 'https://aclanthology.org/2025.findings-acl.233/', arxiv: '2501.03191', doi: 10.18653/v1/2025.findings-acl.233, code: 'https://github.com/blast-cu/CLIX'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English, Spanish, German]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Idioms come from the EPIE corpus and the Oxford Dictionary of Idioms, 4th edition; non-English explanations are Google translations, manually corrected for the test sets.
+  localization: translated
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 'EPIE-ME: 628 idioms (200 test); Oxford-ME: 6,218 idioms (933 test)'
+provenance:
+  records: [r_2ce8bf38d7]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper says data and code are at https://github.com/blast-cu/CLIX, but the repository holds only a README (checked 2026-12-23) saying files are expected in mid July, so open_data is unknown. Oxford-ME cannot be published because of copyright and is offered on request. Human ratings use 1 to 5 fluency and accuracy rubrics (Appendix B) with two annotators per language, computational linguists. item_provenance curriculum_textbook stands for the dictionary source.

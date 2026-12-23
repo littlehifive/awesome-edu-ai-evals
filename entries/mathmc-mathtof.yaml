@@ -1,0 +1,49 @@
+id: mathmc-mathtof
+name: MathMC and MathToF
+kind: benchmark
+year: 2024
+summary: 1,000 multiple-choice and 1,000 true-or-false Chinese elementary-school math questions (grades 1 to 6, mostly 4 to 6), each with an answer and explanation, filtered from seed questions and scored by answer accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2410.08068
+  arxiv: '2410.08068'
+  code: https://github.com/SallyTan13/Teaching-Inspired-Prompting
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - HKG
+  - CHN
+  item_origin_note: Seed questions are described as elementary-school level; the paper does not name their source or country.
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - unknown
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  modality:
+  - text
+  size: 2,000 questions (1,000 multiple choice, 1,000 true or false)
+  rated_responses: false
+provenance:
+  records:
+  - r_735be4d3ce
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper (Section 3) filtered and proofread 4,000 seed questions of each type down to 1,000 each and does not say where the seeds came from; the textbook and workbook sourcing in its appendix refers to the prompting databases, not explicitly to these sets. Counted in scope as school-level math questions (the explanations read like a school question bank, an inference). The repo data folder holds 1,000 JSON files per set; no license file.

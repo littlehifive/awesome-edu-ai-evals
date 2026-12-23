@@ -1,0 +1,49 @@
+id: indo-bloom
+name: Indo-Bloom
+kind: benchmark
+year: 2026
+summary: Indonesian question-answer-context triplets for Bloom-level controlled question generation; the preprint tests LLMs on classifying 50 expert-verified samples as remembering (C1) or understanding (C2), alongside a 2,768-item heuristically labeled corpus.
+readme_section: teaching_materials
+links:
+  paper: https://doi.org/10.36227/techrxiv.177220024.48567886/v1
+  doi: 10.36227/techrxiv.177220024.48567886/v1
+  huggingface:
+  - Firmansyah-Ibrahim/indo-bloom-corpus
+  code: https://github.com/Firmansyah-Ibrahim/indo-bloom-aqg
+license: CC-BY-SA-4.0
+open_data: unknown
+geography:
+  item_languages:
+  - Indonesian
+  item_origin_countries:
+  - UNKNOWN
+  localization: mixed
+  lead_institution_countries:
+  - IDN
+  item_origin_note: The silver corpus draws on SQuAD-ID (translated), TyDiQA-ID (native) and IDK-MRC.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - pedagogy
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  modality:
+  - text
+  size: 50 expert-verified evaluation samples; 2,768 heuristically labeled triplets
+  rated_responses: false
+provenance:
+  records:
+  - r_b728a8a4ff
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: low
+  notes: Only the abstract and Hugging Face cards were read; TechRxiv blocks automated access. The 50 expert-verified samples were not found, hence open_data unknown. The public silver corpus (CC BY-SA 4.0) has no test split and unvalidated heuristic labels. intended_users is inferred.

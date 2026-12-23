@@ -1,0 +1,38 @@
+id: neuropiano
+name: NeuroPiano
+kind: benchmark
+year: 2024
+summary: 104 audio recordings of piano technique exercises by 39 advanced students with 2,255 question-answer pairs, in Japanese with English translation, in which professional pianists comment on and rate 12 aspects of each performance on a 6-point scale; audio language models are scored against the teachers' text and ratings.
+readme_section: voice
+links:
+  paper: https://arxiv.org/abs/2409.08795
+  arxiv: "2409.08795"
+  doi: 10.1109/ICASSP49660.2025.10890522
+  huggingface: [anusfoil/NeuroPiano-data]
+  code: https://github.com/anusfoil/LLaQo
+license: MIT
+open_data: open
+geography:
+  item_languages: [Japanese, English]
+  item_origin_countries: [JPN]
+  item_origin_note: On-site recordings from the Music Excellence Project at Sony CSL, Tokyo, of students of the NeuroPiano Academy; answers were written in Japanese and translated into English with DeepL and manual correction.
+  localization: native
+  lead_institution_countries: [GBR, JPN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [student_work, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, annotator_rating, educator_rating]
+  rated_responses: false
+  modality: [voice, text]
+  size: 104 recordings, 2,255 audio-question-answer pairs
+provenance:
+  records: [r_23a8d62713]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Introduced in the LLaQo paper (ICASSP 2025), which splits NeuroPiano in half for training and evaluation; the dataset analysis is arXiv 2410.03139 (ISMIR 2024 late-breaking demo), which gives the counts (2,255 pairs; the Hugging Face viewer lists 2,265 rows, 1,167 train and 1,098 eval). Objective scoring uses BLEU, SPICE, BERTScore, sentiment similarity, MAE and prompt-following rate; in the subjective test 20 music students and teachers rated model responses, hence both annotator_rating and educator_rating. Model ratings are not in the release. Rater location is not stated. Builder type industry_lab stands for Sony Computer Science Laboratories. License from the dataset card. The paper excerpts read cover the main sections."

@@ -1,0 +1,35 @@
+id: turkish-high-school-biology-qa
+name: Turkish High School Biology QA Dataset
+kind: benchmark
+year: 2026
+summary: "Turkish high-school biology question-answer pairs synthesized with GPT-4 from Khan Academy video transcripts and written content, with model answers scored by ROUGE-type metrics, an LLM judge and human evaluation."
+readme_section: learner_qa
+links:
+  paper: https://doi.org/10.1109/siu71813.2026.11636688
+  doi: 10.1109/siu71813.2026.11636688
+license: null
+open_data: unknown
+geography:
+  item_languages: [Turkish]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Source material is Khan Academy content within the high-school curriculum; the abstract names no country.
+  localization: unknown
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: not stated in the abstract
+provenance:
+  records: [r_d2478018de]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: low
+  notes: "Only the abstract was read. No release was found (a Hugging Face dataset search for 'turkish biology' returned nothing matching), and size, split and license are unknown. The dataset was built mainly to fine-tune Gemma-3 1B. The abstract does not say who did the human evaluation (annotator_rating assumed). Builder type and institution countries were not checked."

@@ -1,0 +1,34 @@
+id: lexile-leveled-text-generation
+name: Leveled-Text Generation (Lexile) Benchmark
+kind: benchmark
+year: 2024
+summary: Task of rewriting articles from language-learning books to a target Lexile readability level (1,700 test pairs, 100 used in the paper), scored on Lexile error, match and direction accuracy and on meaning preservation.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2406.12787
+  arxiv: "2406.12787"
+license: null
+open_data: closed
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [implementer, academic]
+  item_provenance: [curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [reading_literacy, language_learning]
+  education_levels: [unspecified]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 33,370 text pairs from 1,690 article sets (29,990 train, 1,680 validation, 1,700 test)
+provenance:
+  records: [r_d3615d11b8]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Kept as a benchmark because the paper presents it as a first benchmark for the task with stated size and construction; no release or release plan is given. Read from the bundle's full-text excerpts. The paper does not state the language of the articles or their country. Scoring uses the Lexile Analyzer, BERTScore, sentence-embedding similarity and normalized edit distance; the authors also inspected 10 samples by hand."

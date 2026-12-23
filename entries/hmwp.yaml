@@ -1,0 +1,36 @@
+id: hmwp
+name: HMWP (Hybrid Math Word Problems)
+kind: benchmark
+year: 2020
+summary: "5,491 Chinese math word problems drawn from a K-12 problem bank, labeled with equations and answers and mixing single-unknown linear, two-unknown linear and non-linear problems; solvers are scored by answer accuracy."
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2020.emnlp-main.309/
+  doi: 10.18653/v1/2020.emnlp-main.309
+  code: https://github.com/QinJinghui/SAU-Solver
+license: null
+open_data: open
+geography:
+  item_languages: [Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: "The paper says each sample comes from a Chinese K12 math word problem bank; the bank is not named."
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 5,491 problems (2,955 one-unknown linear, 1,636 two-unknown linear, 900 one-unknown non-linear)
+provenance:
+  records: [r_deae8675a9]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "No generative LLM was tested (2020 tree-decoder solvers, 5-fold cross-validation). Table 1 of the paper prints 5,470 problems while the text and hmwp.json give 5,491. Data is in the repository under dataset/hmwp; no license file seen. item_provenance is the nearest category (school problem bank). intended_users is inferred."

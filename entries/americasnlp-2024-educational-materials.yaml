@@ -1,0 +1,89 @@
+id: americasnlp-2024-educational-materials
+name: AmericasNLP 2024 Shared Task on Educational Materials for Indigenous Languages
+kind: benchmark
+year: 2024
+summary: 2,675 sentence-transformation examples in Bribri, Yucatec Maya and Guarani for building grammar
+  exercises for language learners, where a system rewrites a sentence to carry a requested change such
+  as negation or tense, scored by exact accuracy, BLEU and chrF.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2024.americasnlp-1.27/
+  doi: 10.18653/v1/2024.americasnlp-1.27
+  code: https://github.com/AmericasNLP/americasnlp2024
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Bribri
+  - Yucatec Maya
+  - Guarani
+  item_origin_countries:
+  - CRI
+  - MEX
+  - PRY
+  item_origin_note: Bribri sentences come from textbooks, a grammar and a treebank of the language spoken
+    in Costa Rica; Maya phrases were produced in Yucatan, Mexico; the Guarani task uses the Paraguayan
+    variety.
+  localization: native
+  lead_institution_countries:
+  - URY
+  - USA
+  subsets:
+  - name: Bribri
+    languages:
+    - Bribri
+    countries:
+    - CRI
+    localization: native
+    size: 1,001 examples (480 test)
+  - name: Maya
+    languages:
+    - Yucatec Maya
+    countries:
+    - MEX
+    localization: native
+    size: 1,053 examples (310 test)
+  - name: Guarani
+    languages:
+    - Guarani
+    countries:
+    - PRY
+    localization: native
+    size: 621 examples (364 test)
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - researcher_written
+  - programmatic
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 2,675 examples (309/212/480 Bribri, 594/149/310 Maya, 178/79/364 Guarani train/dev/test)
+provenance:
+  records:
+  - r_36bb0d16ca
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Counts from Table 1; the test files in the repository have 480, 310 and 364 rows. Train and dev
+    files carry target sentences; the test files have an empty Target column, so test references are not
+    in that repository (ST2_EducationalMaterials/data). No license file seen. Seven teams submitted 22
+    systems, several using LLMs; exact accuracy is the main metric (Section 3, Table 2). Guarani sentences
+    come from the Jojajovai corpus, Common Voice and a grammar-based generator; Maya phrases were written
+    by native-speaking scholarship recipients, partly for an earlier Duolingo request. Lead countries
+    are Universidad de la Republica (first author) and Amazon (last author, affiliation given without
+    a location; headquarters used).

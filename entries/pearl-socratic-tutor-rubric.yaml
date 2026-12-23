@@ -1,0 +1,50 @@
+id: pearl-socratic-tutor-rubric
+name: PEARL Socratic tutoring evaluation
+kind: eval_framework
+year: 2026
+summary: An eight-dimension rubric (accuracy, answer leakage, completion, cognitive load, Socratic guidance, metacognition, adaptivity, affective support) applied by an LLM judge to multi-turn math tutoring dialogues with a controllable simulated student, with blind teacher comparisons.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2605.29582
+  arxiv: '2605.29582'
+  code: https://github.com/JingMog/PEARL
+license: Apache-2.0
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - not_applicable
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - simulated_learner
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 8 dimensions
+provenance:
+  records:
+  - r_88ee80fedd
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: A tutor-training method paper; the entry is its evaluation rubric, defined in Appendix E and applied to many tutors. The authors say they plan to release the 300-pair teacher preference set and annotations; no release was seen. Evaluation problems come from GSM8K, MATH-500, MathTutorBench and MathDial (levels as the paper labels GSM8K and MATH-500). License is the repo README badge. Item language inferred from those English sources.

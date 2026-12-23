@@ -1,0 +1,49 @@
+id: asag-aphorisms-spanish
+name: ASAG-Aphorisms_Spanish
+kind: benchmark
+year: 2021
+summary: 3,772 short answers in Spanish from 199 undergraduates at a Colombian university to 20 reading-comprehension questions on aphorisms, each scored 0-5 and correct or wrong by two language teachers, for checking automatic graders by correlation and error.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.1007/s10639-023-11890-7
+  doi: 10.1007/s10639-023-11890-7
+  code: https://github.com/imardini98/ASAG-Aphorisms_Spanish
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Spanish
+  - English
+  item_origin_countries:
+  - COL
+  localization: native
+  lead_institution_countries:
+  - COL
+  item_origin_note: Answers were collected at Universidad del Norte, Colombia, in May 2021. The repo also holds an English version of the file.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3,772 answers to 20 questions
+provenance:
+  records:
+  - r_4d6795f881
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Year is the GitHub upload (June 2021); the paper appeared in 2023. No license file in the repo (the article itself is CC BY 4.0). The English CSV appears to be a translation of the Spanish data; how it was made was not checked. The paper evaluates BERT and Skip-Thought regressors with Pearson correlation and RMSE; no generative model was tested. The two graders' country is inferred nowhere, so rater_countries is omitted.

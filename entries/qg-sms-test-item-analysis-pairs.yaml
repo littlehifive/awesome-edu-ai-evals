@@ -1,0 +1,32 @@
+id: qg-sms-test-item-analysis-pairs
+name: QG-SMS test item analysis question pairs
+kind: benchmark
+year: 2025
+summary: Pairs of quiz questions (477 from EduAgent and 255 from DBE-KT) differing in topic coverage, difficulty, discrimination or distractor efficiency as measured from student responses, on which question-generation evaluators are scored by whether they pick the right question.
+readme_section: teaching_materials
+links: {paper: 'https://arxiv.org/abs/2503.05888', arxiv: '2503.05888', code: 'https://github.com/bnguyen5/qg-sms'}
+license: null
+open_data: closed
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, programmatic]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 732 question pairs (477 EduAgent, 255 DBE-KT)
+provenance:
+  extracted: '2026-12-23'
+  records: [r_598c761e42]
+  read_full_text: true
+  confidence: medium
+  notes: The pairs are not released as files; the repository has the preprocessing script that builds them from EduAgent and DBE-KT and a sample-question file, so open_data is closed. The appendix gives 286 DBE-KT and 217 EduAgent pairs for the topic coverage setting, which does not match a simple reading of the main-text totals of 255 and 477. EduAgent lectures target a general audience; higher_education is judged from DBE-KT's university database course. No license file. A human annotation study on the pairs is reported but not released.

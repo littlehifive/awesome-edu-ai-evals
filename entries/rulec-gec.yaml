@@ -1,0 +1,48 @@
+id: rulec-gec
+name: RULEC-GEC (Russian learner grammar correction corpus)
+kind: benchmark
+year: 2019
+summary: 12,480 sentences from university essays by foreign learners and heritage speakers of Russian in the United States, corrected and error-tagged by two native speakers, with grammar correction scored by F0.5 against the corrections.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/Q19-1001/
+  doi: 10.1162/tacl_a_00251
+  code: https://github.com/arozovskaya/RULEC-GEC
+license: CC-BY-SA-4.0
+open_data: gated
+geography:
+  item_languages:
+  - Russian
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - writing
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 12,480 sentences (206,258 words, 13,047 corrections), split into train, dev and test
+provenance:
+  records:
+  - r_90cf75efad
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Sentences are a subset of the Russian Learner Corpus of Academic Writing (RULEC). The corpus is sent after a signed user agreement is emailed (repository README), hence gated; the README states CC BY-SA 4.0 and the agreement itself was not read. Split files are described in the README. Annotator location is not stated. The paper tested classifier and machine translation correction systems, no generative model. The GitHub repository dates from 2018; year is the TACL publication.

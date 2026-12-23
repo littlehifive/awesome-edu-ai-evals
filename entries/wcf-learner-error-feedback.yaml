@@ -1,0 +1,34 @@
+id: wcf-learner-error-feedback
+name: Learner Error and Written Corrective Feedback Annotation Dataset
+kind: benchmark
+year: 2025
+summary: 456 English learner sentences (CEFR A1-C2) from the EXPECT corpus annotated with error type, generalizability and human-written direct or hint feedback, plus 2,312 English-teacher ratings of human and LLM-generated feedback comments on relevance, factuality, comprehensibility and overall quality.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2508.06810', arxiv: '2508.06810', doi: 10.1007/978-3-031-98459-4_21, code: 'https://github.com/coynestevencharles/annotating-errors-wcf'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [JPN, ARE]
+  rater_countries: [JPN]
+  item_origin_note: Sentences come from EXPECT, built on the Write&Improve+LOCNESS corpus; the sources read don't say where the writers were.
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, student_work, researcher_written, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [educator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 456 annotated learner sentences; 2,312 teacher ratings of feedback comments
+provenance:
+  records: [r_b12d679a73]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Venue AIED 2025 (LNCS 15880). Four raters with at least 7 years of English teaching, not co-authors, at the first author's university (Tohoku), so rater_countries is JPN by inference from their affiliation. The 456 feedback comments were written by two annotators with English teaching experience who are co-authors. The test split has 197 usable instances. No license file or statement found in the repo.

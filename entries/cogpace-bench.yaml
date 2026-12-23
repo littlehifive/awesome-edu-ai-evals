@@ -1,0 +1,50 @@
+id: cogpace-bench
+name: CogPace-Bench
+kind: benchmark
+year: 2026
+summary: 125 Chinese tutoring scenarios (120 generated math and physics cases and 5 hand-written ones) in which an LLM tutor works with a simulated student with set knowledge gaps and working-memory limits, scored on pacing, over-disclosure and mechanical or dogmatic tutoring language.
+readme_section: tutoring
+links:
+  code: https://github.com/PZQ-ship-it/CogPace-Bench
+  website: https://github.com/PZQ-ship-it/CogPace-Bench
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - llm_generated
+  - researcher_written
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 125 scenarios (120 generated, 5 hand-written)
+provenance:
+  records:
+  - r_290c9cec2d
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'No paper; facts from the repository README, file tree, sample cases and scripts. The README calls it a prototype. Counts from the file tree: 30 cases each for quadratic inequalities, derivatives and monotonicity (high school math), pressure and buoyancy, and Newton''s second law (junior secondary physics). llm_generated is taken from scripts/generate_testcases.py, which drafts cases with an LLM; the sample case read looks templated. The repository link is the GitHub one in the record.'

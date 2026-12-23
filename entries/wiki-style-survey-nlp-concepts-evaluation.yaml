@@ -1,0 +1,32 @@
+id: wiki-style-survey-nlp-concepts-evaluation
+name: Wikipedia-Style Survey Generation Evaluation (EDULLM)
+kind: eval_framework
+year: 2024
+summary: A six-aspect, 1-to-5 human and LLM rating guide (readability, relevancy, redundancy, hallucination, completeness, factuality), with automatic metrics against Surfer100 reference articles, for LLM-written explanatory surveys on 99 NLP concepts meant as educational material.
+readme_section: frameworks
+links: {paper: 'https://aclanthology.org/2024.findings-acl.321/', doi: 10.18653/v1/2024.findings-acl.321, code: 'https://github.com/astridesa/EDULLM'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [JPN]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [annotator_rating, rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 6 criteria; applied to surveys on 99 topics
+provenance:
+  records: [r_1dbe6cb773]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Criteria with 1 and 5 anchors are printed in Appendix A. The repo releases only the LLM-generated surveys (no ratings); the reference articles are the earlier Surfer100 set. Human raters were NLP specialists. Education level is inferred from the NLP-concept topics. Lead country from the University of Tokyo affiliations of the first and last authors.

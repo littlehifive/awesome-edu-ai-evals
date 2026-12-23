@@ -1,0 +1,36 @@
+id: sinhala-tamil-english-mwp
+name: MWP-Dataset (English-Sinhala-Tamil math word problems)
+kind: benchmark
+year: 2022
+summary: 7,370 math word problems, each in English, Sinhala and Tamil (3,160 simple, 4,210 algebraic), for testing models that generate a problem from its opening words, scored by BLEU, ROUGE and tutor-correction time.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2022.inlg-main.12/
+  doi: 10.18653/v1/2022.inlg-main.12
+  huggingface: [NLPC-UOM/MWP_Dataset]
+license: MIT
+open_data: open
+geography:
+  item_languages: [English, Sinhala, Tamil]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: English problems extend Liyanage and Ranathunga (2020) with Dolphin18K and allArith; mathematics tutors translated them into Sinhala and Tamil. The paper names no source country for the problems.
+  localization: translated
+  lead_institution_countries: [LKA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 7,370 problems per language (22,110 lines across three languages)
+provenance:
+  records: [r_521ed21667]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Sizes counted from the six files. The Hugging Face files have no train/test split; the paper splits them itself. The correction-time and error analysis used 5 university students, not tutors. Rater country not stated."

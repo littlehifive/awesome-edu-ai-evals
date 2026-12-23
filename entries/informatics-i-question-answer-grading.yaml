@@ -1,0 +1,37 @@
+id: informatics-i-question-answer-grading
+name: Informatics I question dataset (Japanese short answer grading)
+kind: benchmark
+year: 2021
+summary: 450 Japanese free-text answers to 120 questions on the high school course Informatics I, each labeled with one of seven grades by three raters, for automatic short answer grading on unseen answers and unseen questions.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.1527/tjsai.37-4_b-lc2
+  doi: 10.1527/tjsai.37-4_b-lc2
+  code: https://github.com/mmi-kit/TutoringData
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Japanese]
+  item_origin_countries: [JPN]
+  item_origin_note: Questions and model answers were written from the Japanese education ministry's (MEXT) Informatics I teacher training material; answers were written by 15 people of university age or older.
+  localization: native
+  lead_institution_countries: [JPN]
+  curricula: [Japanese high school Informatics I]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, role_play]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [upper_secondary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 120 questions, 450 answers
+provenance:
+  records: [r_26ccef4626]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Counts and labels from the repository README and Section 6 of the paper (J-STAGE). Fleiss' kappa 0.43 among the three raters. The repository was created in September 2021, hence year 2021; the paper is from 2022. Answers come from adults answering with the textbook open, not from high school students. The tested models are BERT-based knowledge-graph graders, not generative models. License file is Creative Commons Attribution-NonCommercial 4.0."

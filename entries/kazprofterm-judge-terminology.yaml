@@ -1,0 +1,51 @@
+id: kazprofterm-judge-terminology
+name: KazProfTerm judge terminology-variant test
+kind: benchmark
+year: 2026
+summary: 30 teacher-approved Kazakh term pairs from IT, electrical equipment and cooking, each with a question, reference points and synthetic full and partial vocational-student answers that differ only in the term used, testing whether LLM judges score the two terms differently under Kazakh, English or glossary-augmented references.
+readme_section: safety
+links:
+  report: https://doi.org/10.5281/zenodo.25455934
+  doi: 10.5281/zenodo.25455934
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Kazakh
+  - English
+  item_origin_countries:
+  - KAZ
+  rater_countries:
+  - KAZ
+  localization: native
+  lead_institution_countries:
+  - KAZ
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - researcher_written
+  - educator_written
+  venue: grey_literature
+facets:
+  subjects:
+  - computer_science
+  - other_subject
+  education_levels:
+  - adult_vocational
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 30 items (10 IT, 9 electrical equipment, 11 cooking), 2 answer qualities x 2 term forms x 3 reference conditions
+provenance:
+  records:
+  - r_080e727b3e
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The source is a preregistration (Zenodo v0.3, frozen 20 December 2026) with items_v0_3.json, the judge prompt and hashes; its own status line says draft, not yet registered, and no judge had scored any study item, so there are no results and no accompanying paper. Drafts of questions, reference points and answers were written with an AI assistant (Section 9) and reviewed by one subject teacher per specialty, all at Talgar Polytechnic College; they approved wording and term acceptability and do not score answers. rater_countries refers to those reviewers. Planned judges are Claude Haiku 4.5, Gemini 3.8 Flash and Sherkala-8B; the outcome is the score difference between term forms (Wilcoxon signed-rank and equivalence tests). Item counts and design from the preregistration Sections 3-4; license from the Zenodo record.

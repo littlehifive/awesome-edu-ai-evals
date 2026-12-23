@@ -1,0 +1,50 @@
+id: grafe-essay-feedback-metrics
+name: GRAFE structure-aware essay feedback metrics
+kind: eval_framework
+year: 2026
+summary: Three 1-5 LLM-judge criteria for essay feedback (structure-aware diagnosis, structure-grounded actionability and structural faithfulness), applied to feedback on ASAP++ essays against structural graphs and expert-revised reference feedback for 320 essays.
+readme_section: frameworks
+adapted_from:
+- asap-plus-plus
+links:
+  paper: https://aclanthology.org/2026.emnlp-main.1055/
+  doi: 10.18653/2026.emnlp-main.1055
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: The paper applies the criteria to ASAP++ essays (ASAP-AES US state writing assessments, see asap-aes).
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3 criteria on a 1-5 scale; expert-calibrated set of 320 essays (not released)
+provenance:
+  records:
+  - r_61d219317d
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The judge prompts are printed in Appendix E. No release link for the graph-augmented dataset or the 320-essay evaluation set was found in the paper. Three annotators with English teaching experience revised the reference feedback (Fleiss' kappa 0.68 on structural flaw identification); their location is not stated. The paper also reports QWK on trait scores and BERTScore against the reference feedback. Education levels are those of the ASAP essays.

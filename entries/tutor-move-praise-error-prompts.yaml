@@ -1,0 +1,50 @@
+id: tutor-move-praise-error-prompts
+name: LLM assessment of tutor moves (praise and responding to errors)
+kind: eval_framework
+year: 2025
+summary: LLM prompts and human coding rules for judging whether college-student remote tutors praised effort and responded to middle-school students' math errors well, validated on 50 real tutoring transcripts coded by two researchers.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2506.17410
+  arxiv: '2506.17410'
+  doi: 10.1007/978-3-032-03873-9_35
+  code: https://github.com/conradborchers/real-tutor-moves-ectel25
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - pedagogy
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - annotator_rating
+  - real_user_data
+  rated_responses: false
+  modality:
+  - text
+  size: 2 tutor moves; validated on 50 transcripts (not released)
+provenance:
+  records:
+  - r_0b774e6b0f
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The model role is assessing human tutors. The repository holds prompt PDFs, an appendix and an R script, and no transcripts or license. Coders were two expert researchers. An earlier study from the same team as tutor-training-to-practice-rubrics, which extends to six moves.

@@ -1,0 +1,53 @@
+id: timss-vlm-adaptivity-rubric
+name: Learner model-based adaptivity rubric (TIMSS)
+kind: benchmark
+year: 2026
+summary: Ten TIMSS 2019 and 2023 grade 4 and 8 math items paired with simulated learner profiles under four context conditions, with vision-language model answers rated by learning-sciences experts on a yes/no rubric for adaptivity, correctness and quality.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2605.16011
+  arxiv: '2605.16011'
+  doi: 10.48550/arXiv.2605.16011
+  code: https://github.com/Michaelyya/Adaptive-LLMs
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - CAN
+  curricula:
+  - TIMSS
+  - Common Core State Standards
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - researcher_written
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 10 questions x 6 learner profiles x 4 context conditions
+provenance:
+  records:
+  - r_9dfac81a20
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The repository lists question images and prompts; no annotation files were seen, so rated_responses is false. No license file; the authors used TIMSS items with IEA permission, which may not extend to reuse. Four experts trained in the Learning Sciences rated responses; agreement kappa 0.87 on a 120-response subset.

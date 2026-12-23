@@ -1,0 +1,50 @@
+id: chemtask
+name: ChemTAsk biological chemistry Q&A benchmark
+kind: benchmark
+year: 2025
+summary: Real student queries from a graduate biological chemistry course at Penn, with blinded three-rater scores on five criteria for 50 of them answered by human TAs and by a RAG assistant, plus 40 author-written multiple-choice questions for comparing models.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2502.00016
+  arxiv: '2502.00016'
+  code: https://github.com/ejp-lab/EJPLab_Computational_Projects/tree/master/TAsk
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - real_user_queries
+  - researcher_written
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - annotator_rating
+  - mcq_exact_match
+  modality:
+  - text
+  size: 50 rated student queries (TA and ChemTAsk responses, 3 ratings each); 40 multiple-choice questions
+  rated_responses: true
+provenance:
+  records:
+  - r_671e6472c5
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper links a ChemTAsk folder; the repository now holds it as TAsk, with Deidentified_Reviewer_Scores.csv, Deidentified_Student_Interactions.csv and Multiple_Choice_Questions.csv (file list and first rows checked, rows not counted). The MCQs alone would be a bare knowledge test; the entry rests on the rated student Q&A. Raters were 14 people who had passed a graduate biological chemistry class; the five 5-point Likert items are adapted from the paper's reference 46. Paper reports 233 student interactions. License is the repository-level MIT license.

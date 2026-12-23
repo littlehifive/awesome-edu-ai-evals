@@ -1,0 +1,51 @@
+id: misconceptdialogue
+name: MisconceptDialogue
+kind: benchmark
+year: 2026
+summary: 106 algebra misconception scenarios, part from an existing benchmark and part GPT-5.4 variants, in which an LLM tutor teaches an LLM-simulated student for five turns and is scored on whether the student then solves a held-out problem, using exact match, numeric extraction and LLM judges calibrated on human labels.
+readme_section: tutoring
+adapted_from:
+- mae-algebra-misconceptions
+links:
+  paper: https://arxiv.org/abs/2610.31679
+  arxiv: '2610.31679'
+  doi: 10.18653/2026.aacl-long.112
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - research_or_funder
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 106 scenarios (36 factual, 34 procedural, 36 conceptual); 2,250 tutoring dialogues in the main experiment
+provenance:
+  records:
+  - r_2f5d5c9f10
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: No release link for the scenario bank, dialogues or code was found in the paper. Scenarios instantiate the 55 misconceptions of the Math Misconceptions Benchmark (Otero et al. 2025); 53% are existing benchmark items and 47% GPT-5.4 variants. Detection and diagnosis experiments reuse BEA 2025, MathDial, Bridge and that benchmark. 200 dialogues were labeled by three human annotators for judge calibration. Lead institution is ETRI (with UST). School level is not stated. Languages inferred as English from the prompts and source sets.

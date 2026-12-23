@@ -1,0 +1,37 @@
+id: quranic-audio-dataset
+name: Quranic Audio Dataset (non-Arabic reciters)
+kind: benchmark
+year: 2024
+summary: About 7,000 audio recordings of Quran verses recited by 1,287 app users in more than 11 non-Arabic countries, of which 1,166 are labeled by crowd annotators or experts in six categories (such as correct or incorrect pronunciation), for building tools that check learners' recitation.
+readme_section: voice
+links:
+  paper: https://arxiv.org/abs/2405.02675
+  arxiv: "2405.02675"
+  doi: 10.1016/j.procs.2024.09.404
+  huggingface: [RetaSy/quranic_audio_dataset]
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Arabic]
+  item_origin_countries: [DEU, USA, RUS, KAZ, GBR, NLD, ESP, AUT, CHE, SEN, UZB]
+  item_origin_note: Countries of the majority of reciters, as listed in Section IV.A of the paper; the verses are from the Quran.
+  localization: native
+  lead_institution_countries: [RUS]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [voice, text]
+  size: about 7,000 recitations (6,828 in the Hugging Face split), 1,166 labeled
+provenance:
+  records: [r_9b4396eb5e]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: high
+  notes: "No generative model was tested and the paper defines no model benchmark or test split; eval_methods is inferred from the labels (match against the consensus label). Labels: correct, incorrect, not related to Quran, not matching the verse, multiple verses, incomplete. Crowd accuracy 0.77, Krippendorff's alpha 0.63, agreement of the aggregation algorithm with experts 0.89 on 50 tasks. Annotator locations are not stated."

@@ -1,0 +1,36 @@
+id: phonics-story-generation-framework
+name: Zero Shot Phonics evaluation framework
+kind: eval_framework
+year: 2026
+summary: Twelve automated metrics (phonics alignment, age of acquisition, readability, and LLM-judged coherence and cohesion) for phonics stories generated for early readers from 16 prompts, released with 39,096 scored stories from six LLMs.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2026.bea-1.61/
+  doi: 10.48448/b0ax-1h30
+  huggingface: [monicamanlises/zero-shot-phonics]
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [PHL]
+  curricula: [Letters and Sounds]
+origin:
+  builder_types: [academic]
+  item_provenance: [researcher_written, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [early_childhood, primary]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 16 prompts, 12 metrics; 8,688 outputs (39,096 stories)
+provenance:
+  records: [r_d5678f347b]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: ACL Anthology PDF (BEA 2026) and the Hugging Face card and file list read. License is from the card. Coherence and cohesion are judged by Claude-Haiku-4.5; the paper reports no expert or classroom evaluation. Ages 4-6 mapped to early_childhood and primary. The doi is the Underline record.

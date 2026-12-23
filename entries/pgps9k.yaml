@@ -1,0 +1,40 @@
+id: pgps9k
+name: PGPS9K
+kind: benchmark
+year: 2023
+summary: 9,022 plane geometry problems with 4,000 diagrams, drawn from five grade 6-12 mathematics textbooks and Geometry3K, with diagram annotations and solution programs; solvers are scored on numerical-answer and solution-program accuracy (completion, choice and top-3).
+readme_section: knowledge_exam
+adapted_from: [geometry3k]
+links:
+  paper: https://www.ijcai.org/proceedings/2023/376
+  arxiv: "2302.11097"
+  doi: 10.24963/ijcai.2023/376
+  huggingface: [PeijieWang/PGPS9K]
+  code: https://github.com/mingliangzhang2018/PGPS
+  website: https://nlpr.ia.ac.cn/databases/CASIA-PGPS9K/index.html
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The textbooks come from mathematics curriculum websites (the paper footnotes mheducation.com); their country is not stated. 2,891 problems come from Geometry3K.
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, government]
+  item_provenance: [curriculum_textbook, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: 9,022 problems, 4,000 diagrams (test split of 589 or 1,000)
+provenance:
+  records: [r_78ddf43c25]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The paper evaluates neural and symbolic solvers only; no generative model was tested in it. The zip on Hugging Face has a password that the GitHub README publishes, so it is counted as open. MIT is the license on the Hugging Face card and the GitHub repository. Built at CASIA (Chinese Academy of Sciences, recorded as academic and government)."

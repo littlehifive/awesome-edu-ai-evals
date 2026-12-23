@@ -1,0 +1,46 @@
+id: qazuntv2
+name: QazUNTv2
+kind: benchmark
+year: 2024
+summary: "High school math word problems in Russian with machine-translated English versions (algebra, logic, probability), with five answer options and hand-written solutions, compiled by a Kazakhstan team; model solutions are scored against the references with ROUGE and BERTScore."
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.7717/peerj-cs.3862
+  doi: 10.7717/peerj-cs.3862
+  dataset: https://data.mendeley.com/datasets/52vc6v4czj/1
+  huggingface: [lighteval/QazUNTv2]
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Russian, English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: "Problems were parsed from two source PDFs on a narod.ru page; neither the dataset card nor the abstract says which country or exam they come from."
+  localization: mixed
+  lead_institution_countries: [KAZ]
+  subsets:
+    - name: Russian
+      languages: [Russian]
+      localization: unknown
+      size: 850 problems (Hugging Face)
+    - name: English
+      languages: [English]
+      localization: translated
+      size: 854 problems (Hugging Face)
+origin:
+  builder_types: [academic]
+  item_provenance: [unknown]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 911 problems per the card (436 algebra, 312 logic, 163 probability); 850 Russian and 854 English rows on Hugging Face
+provenance:
+  records: [r_d9f6c42043]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: "Built from the PeerJ abstract, the Mendeley Data record and the lighteval/QazUNTv2 Hugging Face card (a re-upload that cites the Mendeley release). The PeerJ full text was behind a bot check and was not read. Year is the Mendeley release (2024-08-14). The card says problems were parsed from PDFs, enriched with new ones, translated with Google Translate and solved by hand. The Mendeley description compares them to graduate school exams while the card says high school level. The name suggests Kazakhstan's Unified National Testing, but no source read says so. Lead country is from the institution on the Mendeley record (Kazakh British Technical University). mcq_exact_match is inferred from the answer options."

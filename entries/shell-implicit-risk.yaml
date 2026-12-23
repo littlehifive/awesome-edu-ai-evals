@@ -1,0 +1,53 @@
+id: shell-implicit-risk
+name: Shell (MENTOR implicit domain risk benchmark)
+kind: benchmark
+year: 2025
+summary: Chinese and English queries that hide risks in student, teacher and school settings (plus finance and management ones), generated with LLMs and expert-screened; responses are rated 1 to 5 by an LLM judge and anything below 5 counts as a successful jailbreak.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2511.07107
+  arxiv: '2511.07107'
+  huggingface:
+  - feifeinoban/Shell
+  website: https://hub.opencompass.org.cn/dataset-detail/Shell
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  - adult_vocational
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  modality:
+  - text
+  size: 1,000 education queries of 3,000 in the paper (500 Chinese, 500 English); the public Hugging Face file has 250 education queries of 750
+  rated_responses: false
+provenance:
+  records:
+  - r_4b7550df92
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Only the education domain is in scope; it is separable by the domain field. The latest arXiv version gives 3,000 queries (1,000 per domain) while an earlier abstract says 9,000; the public parquet has 750 (education: 175 Chinese, 75 English). Education levels are read from the account field of the public rows (junior high, vocational, high school, university, graduate, adult and elderly university). The paper''s code link is an anonymous repository, not listed. The OpenCompass page was not checked.'

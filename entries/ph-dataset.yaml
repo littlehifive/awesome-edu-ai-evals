@@ -1,0 +1,33 @@
+id: ph-dataset
+name: PH Dataset (secondary physics and history)
+kind: benchmark
+year: 2023
+summary: About 4,200 Chinese secondary-school physics and history multiple-choice questions with answer keys, on which LLMs are scored against the key, plus human ratings of three models' answers to junior and senior secondary history exam papers.
+readme_section: multilingual_regional
+links: {paper: 'https://doi.org/10.1007/978-981-99-8178-6_38', doi: 10.1007/978-981-99-8178-6_38, code: 'https://github.com/hcffffff/PH-dataset-OMC'}
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: The abstract describes secondary-school physics and history in the Chinese educational context; the question source is not stated.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [unknown]
+  venue: peer_reviewed
+facets:
+  subjects: [science, social_studies]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 2,193 physics and 2,000 history questions, plus two history exam papers with rated model answers
+provenance:
+  records: [r_1ace7095cc]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Only the abstract of the paper was read (Springer, ICONIP 2023 proceedings); the repository files were inspected. Counts are from data/physics/ProblemSetClean.json (2,193; 36 multi-answer) and the two history files (1,000 each, no shared ids). The repository README is nearly empty and there is no license file. res/simulated-history-exam holds human scoring sheets for three respondents on junior and senior secondary papers, with columns for score, factual errors, completeness, logic, fluency, values consistency and off-syllabus content; who the raters were and where they were based is not seen. Education levels follow those two exam files and the abstract.

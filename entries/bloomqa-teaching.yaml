@@ -1,0 +1,46 @@
+id: bloomqa-teaching
+name: BloomQA Teach-QA
+kind: benchmark
+year: 2026
+summary: 20,000 LLM-generated five-option multiple-choice questions (with 4,987 instructor-expert dialogues) built from teaching practices in Lang's Small Teaching, asking which practice a teaching scenario violates at four Bloom levels, scored by answer-key accuracy.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2601.20253
+  arxiv: '2601.20253'
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - curriculum_textbook
+  venue: preprint
+facets:
+  subjects:
+  - pedagogy
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 20,000 MCQs from 5,000 scenarios; 4,987 dialogues (teaching domain); 2,400 MCQs sampled for the reported evaluation
+provenance:
+  records:
+  - r_7b806f865a
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper also builds Diet and Caregiving sets, which are health domains and left out here. No release link found, so open_data is unknown. Counts from Table 2, which gives 36 teaching practices while Section 3.1 says 42; whether the 2,400-item quiz set is per domain or in total is not clear. Items are English as printed in the paper. The higher_education level is inferred from the source book and the instructor profiles and user study (higher-education instructors). Three experts reviewed 50 scenarios per domain; their location isn't stated. The dialogues are mainly used as fine-tuning data.

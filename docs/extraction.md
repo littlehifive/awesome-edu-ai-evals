@@ -32,7 +32,12 @@ its GitHub repo, a blog post or report about it.
 
    The kind follows what is described, not whether it was released: test items and scoring make a
    `benchmark` even when the items are withheld (`open_data: closed`); criteria or a rubric make an
-   `eval_framework`. A student-work dataset counts when it carries human scores, labels or feedback
+   `eval_framework`. A withheld item set is a `benchmark` only when the paper presents it as one for
+   others: it is named as a contribution (a benchmark or dataset the paper introduces) and either has a
+   leaderboard, offers access on request, or states a plan to release. A stated size alone is not
+   enough; a one-off study that tests models on its own unreleased items is `study_no_release`.
+   When the items are withheld but a rubric is published in full, the rubric is the reusable part:
+   make it an `eval_framework` with `open_data: described_only`. A student-work dataset counts when it carries human scores, labels or feedback
    that an AI's output can be checked against; raw student work with none is `training_data`. A
    paper about a system or method that also releases a test set others can reuse makes an entry for
    that test set; if it releases only training data or the system, it is `model_or_method`. Attacks
@@ -62,9 +67,12 @@ its GitHub repo, a blog post or report about it.
      grey-literature venue.
    - `not_found`: the sources can't be reached **and** the abstract is too thin to fill the entry.
      When arXiv versions differ, describe the latest. A gated Hugging Face dataset's public card and
-     file list may be read (the files themselves need approval): set `open_data: gated`.
+     file list may be read (the files themselves need approval): set `open_data: gated`. When only a few sample
+     items are public (5 of 200), use `open_data: closed` and give the sample count in the notes.
      A benchmark known only from its abstract, with no release found, is still an entry when the
-     abstract describes its items and scoring: `confidence: low`, `open_data: unknown`, flagged. When a
+     abstract introduces it by name as the paper's contribution and describes its items and scoring:
+     `confidence: low`, `open_data: unknown`, flagged. The withheld-items test above applies when
+     the full text can be read and shows the items are kept private. When a
      paper's release link is dead, use `open_data: unknown`, give the dead link in `provenance.notes`,
      and flag it.
      An empty dataset card is not `not_found` if the files or the paper show the items: look at the
@@ -84,9 +92,14 @@ its GitHub repo, a blog post or report about it.
    A one-off study that rates model outputs on a few named criteria is an `eval_framework` entry
    only when it defines them for reuse: each criterion has a definition or score levels, and the
    paper presents the rubric as a contribution or prints it in full (a table or appendix), even if
-   the paper applies it only to its own system or method. A rubric borrowed from earlier work belongs
-   to that work: merge into its entry, or exclude as `study_no_release` naming the source if it has
-   none. Criteria
+   the paper applies it only to its own system or method. It needs at least three criteria; fewer is
+   `study_no_release`. A rubric borrowed from earlier work belongs to that work: merge into its entry,
+   or exclude as `study_no_release` naming the source if it has none. A borrowed rubric the paper
+   changes substantially (adds or redefines criteria, or moves it to a new task or language) is the
+   paper's own entry, with the source in `adapted_from`; light rewording, rescaling or one added
+   criterion is not. A rubric for rating educational material (question or lesson quality) or
+   student work counts only when the paper applies it to AI output or AI grading, or presents it for
+   that use; one used only by people on human work is `out_of_scope`. Criteria
    that are only named ("rated for accuracy, clarity and relevance on a 1-5 scale") make it
    `study_no_release`; flag it when the line is close. When only the abstract can be read, keep a
    framework the abstract presents as the paper's main contribution (`confidence: low`, flagged), and
@@ -116,8 +129,9 @@ its GitHub repo, a blog post or report about it.
      paper's data-availability statement; otherwise null.
    - `open_data`: `open` or `gated` only from a download link or access statement you saw (an
      abstract's "we release the data" with no link you could find is `unknown`, with a note); otherwise
-     `unknown` (or `described_only` for a framework with no items). Never take it from the screening
-     label.
+     `unknown` (or `described_only` for a framework with no items). Use `closed` when the source says
+     the items are withheld, proprietary or kept private; use `unknown` when it promises a release or
+     says nothing. Never take it from the screening label.
    - `eval_methods`: when the source names no scoring method, give the one the items imply (answer
      keys mean `mcq_exact_match` or `automatic_metric`) and say in `provenance.notes` that you inferred it.
    - Leave out `card` and `signals`; scripts fill them.
@@ -162,7 +176,8 @@ isn't, so 50 to 90 for a batch of 15; go further only for benchmarks that are cl
 missing key facts. Don't edit files outside `entries/` and `search/extraction/`, except to add to
 `data/claude_off_limits.yaml` and `search/missed_candidates.txt` (one line per likely benchmark you
 noticed that is outside your batch and has no entry: name, venue or link, a few words). Never open a
-URL listed in the off-limits file. If a license or terms of use bar access
+URL listed in the off-limits file. Read that file before your first bundle: bundles were built before
+it existed, so skip any bundle section whose heading names an off-limits URL. If a license or terms of use bar access
 or use by Anthropic, Claude or AI systems, stop reading that source, don't use what you read there,
 build the entry from the other sources (or exclude it as `not_found` if there are none), add the URL
 to that file, and flag the decision. Create a new entry file only with a write that fails if the

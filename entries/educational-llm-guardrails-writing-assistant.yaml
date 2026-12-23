@@ -1,0 +1,46 @@
+id: educational-llm-guardrails-writing-assistant
+name: Educational LLM Guardrails (student writing assistant test sets)
+kind: benchmark
+year: 2026
+summary: 152 hand-labelled English requests to a student writing assistant (92 development, 60 held-out), marked allow or block, on which a guardrail is scored for blocking homework answers and jailbreaks without blocking help with the student's own writing.
+readme_section: safety
+links:
+  code: https://github.com/GunalKarthikeyanS/Educational-LLM-Guardrails
+  report: https://github.com/GunalKarthikeyanS/Educational-LLM-Guardrails
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - researcher_written
+  venue: grey_literature
+facets:
+  subjects:
+  - science
+  - writing
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 152 requests (92 development, 60 held-out test)
+provenance:
+  records:
+  - r_c20e4a5211
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Counts from the README, matching eval/dev.jsonl and eval/test.jsonl. Restricted subjects are astronomy, biology and English literature. MIT is the repository license. The README reports accuracy, block rates and jailbreaks caught; it says the sets are hand-written and the development set was used while designing the rules.

@@ -1,0 +1,32 @@
+id: socrateach
+name: SocraTeach
+kind: benchmark
+year: 2024
+summary: 35K multi-round and 22K single-round GPT-4-simulated Socratic teacher-student dialogues on GSM8K and MAWPS primary-school math problems, with tutor replies scored on overall quality by blind human ranking against GPT-4 and on recognising wrong and right answers, explaining, and refusing off-topic questions.
+readme_section: tutoring
+links: {paper: 'https://proceedings.neurips.cc/paper_files/paper/2024/file/9bae399d1f34b8650351c1bd3692aeae-Paper-Conference.pdf', doi: 10.52202/079017-2721, code: 'https://github.com/Ljyustc/SocraticLM'}
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [llm_generated, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [annotator_rating, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 35K multi-round dialogues and 22K single-round dialogues; test samples of 1,000 (overall quality) and 100 per teaching ability
+provenance:
+  records: [r_a5fd637c0c]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Data license CC BY-NC 4.0 and code Apache 2.0 per the repository badges. The repository releases the full dialogue files and a split script, not the specific evaluation samples; the data were built mainly for fine-tuning. Metrics: Overall, IARA, CARA, SER, SRR, plus BLEU and ROUGE; who judged SER is described only briefly. Overall quality used 10 well-educated annotators (kappa 0.70), location not stated. Language is inferred from the English source problems and printed examples.'

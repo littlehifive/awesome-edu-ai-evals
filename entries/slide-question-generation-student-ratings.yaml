@@ -1,0 +1,33 @@
+id: slide-question-generation-student-ratings
+name: Slide-based question generation rating criteria
+kind: eval_framework
+year: 2024
+summary: Five criteria (clarity, relevance, difficulty, slide relation, question-answer alignment), rated 1 to 5 with rater confidence, for questions that LLMs generate from university lecture slides, applied by computer science students.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2407.20578', arxiv: '2407.20578', doi: 10.1007/978-3-031-72312-4_18, code: 'https://github.com/limu-research/2024-ectel-qg'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [JPN]
+  localization: native
+  lead_institution_countries: [JPN]
+  rater_countries: [JPN]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 5 criteria
+provenance:
+  records: [r_80731c5d4e]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: ECTEL 2024. The definitions are printed in Section 2.3 and build on earlier metrics; the paper's main contribution is a model comparison. The repository (MIT) holds the generation pipeline; no rated question set was seen. 246 questions from 21 Kyushu University Pattern Recognition slides were rated by 46 students.

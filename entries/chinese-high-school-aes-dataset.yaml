@@ -1,0 +1,50 @@
+id: chinese-high-school-aes-dataset
+name: AES-Dataset (Chinese high school essays)
+kind: benchmark
+year: 2020
+summary: 300 essays by Chinese high school students with their topic instructions and a score each, for
+  automated essay scoring measured by quadratic weighted kappa, normalized RMSE and Pearson and Spearman
+  correlation.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.1088/1742-6596/1631/1/012036
+  doi: 10.1088/1742-6596/1631/1/012036
+  code: https://github.com/declan-haojin/AES-Dataset
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  modality:
+  - text
+  size: 300 essays
+  rated_responses: false
+provenance:
+  records:
+  - r_8e96986ecc
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: No generative model was tested; the paper trains a BERT and Bi-LSTM scorer with 5-fold cross-validation.
+    Scores are in scores.txt; the repository says the rating is subjective and does not describe who rated
+    or on what rubric. The essay files were not checked one by one; the score list has 300 lines.

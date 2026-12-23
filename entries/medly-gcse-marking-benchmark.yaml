@@ -1,0 +1,37 @@
+id: medly-gcse-marking-benchmark
+name: Medly GCSE Marking Benchmark
+kind: benchmark
+year: 2026
+summary: Real student answers to GCSE mock exam questions marked independently by two examiners, with a public subset of 480 answers (240 typed English essays, 240 handwritten maths responses) across 20 questions, on which LLM markers are scored by quadratic weighted kappa against each examiner.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2606.24973
+  arxiv: "2606.24973"
+  code: https://github.com/medlyai/medly-marking-benchmark
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GBR]
+  item_origin_note: Answers to Medly's own mock examinations modelled on GCSE papers, the national exams of England, Wales and Northern Ireland.
+  localization: native
+  lead_institution_countries: [GBR]
+  curricula: [GCSE]
+origin:
+  builder_types: [implementer]
+  item_provenance: [student_work]
+  venue: preprint
+facets:
+  subjects: [writing, math]
+  education_levels: [upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 480 public answers to 20 questions (full study 32,534 answers to 328 questions)
+provenance:
+  records: [r_8b36569939]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The full study covers English Language, Maths, Biology, Chemistry and Physics; only the English and Maths subset is released (repo README), so subjects and size describe the release. The paper does not say where students or examiners were; item origin follows the GCSE exam. The paper gives no institution location; London headquarters of Medly AI from a UCL news page and company listings found by web search."

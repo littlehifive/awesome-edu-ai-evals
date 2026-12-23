@@ -1,0 +1,36 @@
+id: banglageo
+name: BanglaGeo
+kind: benchmark
+year: 2026
+summary: 9,693 Bangla geometry problems (multiple choice, open-answer and true/false, 1,114 with diagrams) built from Bangladeshi textbooks, guidebooks and question banks for classes 7 to 12, scored by exact-match accuracy, with human ratings of errors on a diagram sample.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2612.24448
+  arxiv: "2612.24448"
+license: null
+open_data: unknown
+geography:
+  item_languages: [Bengali]
+  item_origin_countries: [BGD]
+  item_origin_note: Problems from Bangladesh National Curriculum and Textbook Board textbooks, question banks and guidebooks from Panjeree Publications; over half of the items are augmented variants.
+  localization: native
+  lead_institution_countries: [BGD]
+  curricula: [Bangladesh NCTB]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, exam_questions, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text, image]
+  size: 9,693 problems (8,579 text-only, 1,114 diagram-based)
+provenance:
+  records: [r_4128258cfe]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Not yet released: the paper says the data will be made available on acceptance under CC BY-SA 4.0, so license is null and open_data unknown. 3,596 problems come from textbooks and guidebooks and 6,097 from augmentation (format conversion, with distractors written by Claude Opus 5.5). Reported evaluations use 100 problems per text task and 87 diagram problems. 18 Bangla-fluent undergraduates rated 144 responses on four dimensions."

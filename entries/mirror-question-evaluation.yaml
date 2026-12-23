@@ -1,0 +1,33 @@
+id: mirror-question-evaluation
+name: MIRROR
+kind: eval_framework
+year: 2024
+summary: A protocol in which LLMs score generated open-ended educational questions from 1 to 5 on grammaticality, appropriateness, relevance, novelty and complexity, revised using another model's listed strengths and flaws, and checked against ratings by three educators.
+readme_section: frameworks
+adapted_from: [eduprobe]
+links: {paper: 'https://arxiv.org/abs/2410.12893', arxiv: '2410.12893', doi: 10.48550/arxiv.2410.12893}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [IND]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science, social_studies]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [rubric_llm_judge, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 5 criteria; applied to questions from 1,000 EduProbe and 500 SciQ contexts
+provenance:
+  records: [r_b285eca672, r_c3b1d13351]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Criteria definitions are printed in the judge prompts. Contexts come from EduProbe and SciQ; the generated questions (GPT-3.5 Turbo), ratings and code have no release link. Educator agreement: Fleiss'' kappa 0.45 to 0.67. Venue is taken from the screening record (PMLR); the paper''s countries of item origin and school level are not stated. Languages assumed English from the printed items and prompts. r_c3b1d13351 (STRIVE, arXiv 2504.05693) is the same authors'' version of this protocol with the same five criteria, using 1,000 EduProbe and 1,000 SciQ contexts and 16 Upwork educators.'

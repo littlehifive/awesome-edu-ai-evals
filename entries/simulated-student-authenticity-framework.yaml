@@ -1,0 +1,48 @@
+id: simulated-student-authenticity-framework
+name: Simulated-student authenticity framework (Cognition and Language)
+kind: eval_framework
+year: 2026
+summary: Coding framework for judging whether an LLM playing a fifth-grade fraction learner sounds authentic to pre-service teachers, with binary judgments on Cognition (knowledge scope, logical consistency, explanation level, uncertainty) and Language (student-like tone, no formal or formulaic wording).
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2604.04361
+  arxiv: '2604.04361'
+  doi: 10.1007/978-3-032-29770-9_23
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: The framework was derived from interactions of pre-service teachers at a US public university with a simulated student.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  intended_users:
+  - teacher
+  eval_methods:
+  - educator_rating
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 2 dimensions (Cognition, Language) with sub-codes
+provenance:
+  records:
+  - r_531c406b21
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Criteria as described in Section 3.2; Appendix A code descriptions are on OSF (https://osf.io/5nv6u/?view_only=a0f57da0ddc746c58d1156fccb24d211), which returned server errors and was not read, so the sub-code definitions and whether any coded data are released are unchecked. Two researchers with mathematics teaching experience built the codes from 40 inauthentic interactions and coded generated responses (0/1); no inter-rater agreement is reported. The same framework prompts a GPT-4o evaluator agent and a GPT-5.2 reflector inside the generation pipelines. Text or voice interaction was possible in the simulation; only text is coded here. English is inferred from the quoted dialogue.

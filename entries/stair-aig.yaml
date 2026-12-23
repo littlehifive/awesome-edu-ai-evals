@@ -1,0 +1,32 @@
+id: stair-aig
+name: STAIR-AIG
+kind: eval_framework
+year: 2025
+summary: A human-in-the-loop review framework in which experts and LLM judges rate the passage, question, answer choices and overall quality of AI-generated critical-thinking assessment items on a three-point scale, alongside automatic readability measures.
+readme_section: frameworks
+links: {paper: 'https://aclanthology.org/2025.bea-1.69/', doi: 10.18653/v1/2025.bea-1.69}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: unknown
+  lead_institution_countries: [KOR]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [educator_rating, rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 3-point scale over 4 item components; applied to 24 items (18 multiple choice, 6 fill-in-the-blank)
+provenance:
+  records: [r_a7346db64f]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Critical thinking (MACAT PACIER framework) is recorded as other_subject. The 24 items are not released. Judge prompts are in Appendix A. One human expert and four OpenAI models rated; the expert location is not stated. MACAT International (GBR) co-developed the tool.

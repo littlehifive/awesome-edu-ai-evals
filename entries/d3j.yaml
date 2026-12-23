@@ -1,0 +1,50 @@
+id: d3j
+name: D3J (Japanese learner's dictionary definition generation)
+kind: benchmark
+year: 2026
+summary: 325 Japanese headwords with 546 lexically simple reference sense definitions written with a professional lexicographer, on which models generate learner's-dictionary definitions scored by an LLM judge on truthfulness, coverage, sense specificity and guideline compliance.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2601.01842
+  arxiv: '2601.01842'
+  huggingface:
+  - yusuke196/d3j
+  code: https://github.com/Yusuke196/dictionary-gen
+license: CC-BY-SA-4.0
+open_data: gated
+geography:
+  item_languages:
+  - Japanese
+  item_origin_countries:
+  - JPN
+  localization: native
+  lead_institution_countries:
+  - JPN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 325 headwords, 546 senses (250 test, 75 demonstration)
+provenance:
+  records:
+  - r_384490320f
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Accepted to TACL per the arXiv comment. Hugging Face access is auto-approved on agreeing not to post the data on the open web. LLM judge agreement with three annotators: Kendall''s tau 0.631 on the average score, below 0.4 on truthfulness and sense specificity.'

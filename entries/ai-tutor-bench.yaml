@@ -1,0 +1,47 @@
+id: ai-tutor-bench
+name: AI Tutor Bench
+kind: benchmark
+year: 2026
+summary: German tutoring scenarios (30 single-turn cases and two multi-turn learning paths, 161 planned cells in the v5 offline suite) testing whether a tutor diagnoses the obstacle, picks a fitting move, avoids giving away answers, checks understanding and returns to the goal, scored by deterministic text checks and a five-criterion 0-2 rubric.
+readme_section: tutoring
+links:
+  paper: https://github.com/dweigend/ai-tutor-bench/blob/main/docs/study-v45/paper.md
+  code: https://github.com/dweigend/ai-tutor-bench
+  website: https://dweigend.github.io/ai-tutor-bench/
+license: null
+open_data: open
+geography:
+  item_languages:
+  - German
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - researcher_written
+  venue: grey_literature
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 30 scenarios and 2 drift learning paths (161 planned cells)
+provenance:
+  records:
+  - r_74571a73f5
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read the README, rubric.json, scenario catalogs, suite code, third-party notices and the start of the v4.5 study page. The code is MIT, but the notices say that license makes no separate grant over benchmark data, so license is null. The repository says AI coding tools helped with fixtures, so some items may be LLM-drafted. Human calibration of the judges is open. The v4.5 study (LLM learners and LLM judges, a different matrix) cannot be reproduced with the v5 suite; rubric_llm_judge refers to the rubric and that study. No author location is given.

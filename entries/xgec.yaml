@@ -1,0 +1,59 @@
+id: xgec
+name: Explainable GEC (XGEC)
+kind: benchmark
+year: 2024
+summary: English learner sentences from NUCLE, CoNLL-2013 and CoNLL-2014 with their corrections and a
+  native speaker's written explanation of each edit; models explain the corrections, scored by BERTScore
+  against the references and by human validity and coverage ratings.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.63317/2ngirj447qyt
+  doi: 10.63317/2ngirj447qyt
+  code: https://github.com/kanekomasahiro/gec-explanation
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+  item_origin_note: Sentences come from earlier learner-English corpora; the paper does not say where
+    the writers were.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - writing
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  modality:
+  - text
+  size: 888 annotated texts (paper's count)
+  rated_responses: false
+provenance:
+  records:
+  - r_1bee173950
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper says 362 sampled texts from NUCLE and CoNLL-2013 and 444 from CoNLL-2014 with two annotators,
+    888 in total. The repository JSON files hold 180 (NUCLE), 96 (CoNLL-2013) and 581 entries in each
+    of the two CoNLL-2014 files, which does not match. Annotators were two native English speakers. The
+    human ratings of 200 generated explanations are not described as released. The repository states no
+    license; the source corpora have their own terms. The PDF read lists the authors as anonymous, so
+    lead_institution_countries is UNKNOWN.
