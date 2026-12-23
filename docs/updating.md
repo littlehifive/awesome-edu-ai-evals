@@ -50,6 +50,10 @@ or the normalized title), so a record keeps its ID across runs and the indexes b
    entry here goes to extraction even though screening dropped it. If misses cluster in one
    first-pass exclusion reason, re-screen that reason with
    `screen.py flex --stage strict --rescue <reason>`.
+   Then `screen.py flex --stage fulltext`: excluded records in `FULLTEXT_POOL` with open full text
+   get a second look with release-focused excerpts (the text goes into the shared source cache,
+   so bundles reuse it). Check it first with `--gold` and `screen.py agree --stage fulltext`, and
+   revise `FULLTEXT_POOL` from set C's misses.
 10. **Candidates.** `uv run scripts/candidates.py --round N`, with N one past the last round in
     `search/candidates.csv`. Records already grouped in an earlier round are skipped.
 11. **Source bundles.** `uv run scripts/bundles.py --round N` fetches each candidate's paper text,

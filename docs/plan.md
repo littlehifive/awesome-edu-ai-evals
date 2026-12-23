@@ -174,8 +174,9 @@ that needs tools or judgment.
 | Search, dedup | scripts |
 | Calibration set: about 200 records sampled from the search (LMIC and non-English oversampled), labelled by hand before any screening | Claude (main session) |
 | Screening pass 1 | OpenAI gpt-6-luna, Flex |
-| Screening pass 2 (strict) | gpt-6.1-terra if it agrees with gpt-6.1-sol on 95% or more of the calibration set, otherwise sol; Flex |
+| Screening pass 2 (strict) | gpt-6.1-terra if it agrees with gpt-6.1-sol on 95% or more of the calibration set, otherwise sol; Flex. Result: sol (terra agreed on 87.8% and kept fewer entries); see `docs/screening-decisions.md` |
 | Spot-check of about 200 exclusions | Claude agents |
+| Full-text check of exclusions with open full text, added after the spot-check found entries whose release only the full text shows | gpt-6.1-sol, Flex |
 | Source bundles: each candidate's paper, dataset card and README fetched once into a cache | script |
 | Extraction | Claude Sonnet agents, parallel waves |
 | Review of low-confidence, flagged and LMIC-excluded decisions | Claude Opus agents |

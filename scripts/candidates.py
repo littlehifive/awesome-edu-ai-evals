@@ -1,7 +1,7 @@
 """Group screened-in records into candidate entries for full-text extraction.
 
-Records whose strict screening decision is benchmark, eval_framework, or
-borderline (see screen.py), plus records hand-labelled as such in
+Records whose strict or full-text screening decision is benchmark,
+eval_framework, or borderline (see screen.py), plus records hand-labelled as such in
 search/calibration.csv whatever screening decided, are grouped when the
 screener gave them the same benchmark name (this folds dataset mirrors into
 their paper). Records already linked to an entry (provenance.records) are
@@ -72,7 +72,8 @@ def main() -> None:
     latest = latest_decisions()
     records = {r["id"]: r for r in read_jsonl(WORK / "records.jsonl")}
     keep = [rid for rid, row in latest.items()
-            if row["stage"] == "strict" and row["label"] in KEEP and rid in records and rid not in earlier]
+            if row["stage"] in ("strict", "fulltext") and row["label"] in KEEP and rid in records
+            and rid not in earlier]
     decision = {rid: latest[rid] for rid in keep}
     # Hand labels overrule screening: an entry found in a calibration sample goes on even if
     # screening dropped it.

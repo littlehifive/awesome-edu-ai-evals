@@ -1,9 +1,11 @@
 """Title/abstract screening through the OpenAI API, on the Flex tier.
 
-Two stages. `title_abstract` labels every record with a small model and keeps anything uncertain.
+Three stages. `title_abstract` labels every record with a small model and keeps anything uncertain.
 `strict` re-screens the records it kept (benchmark, eval_framework, borderline) with a larger model
-and a stricter prompt, so the full-text step only reads plausible entries. A record's decision is its
-strict label when it has one, else its title_abstract label.
+and a stricter prompt, so the full-text step only reads plausible entries. `fulltext` gives excluded
+records whose open full text can be fetched (FULLTEXT_POOL) a second look with release-focused
+excerpts, since many papers release their items or print their rubric without saying so in the
+abstract. A record's decision is its label from the latest stage that screened it (STAGE_RANK).
 
 Flex costs the same as the Batch API and returns in minutes, so it is the default. Nothing runs at
 the standard price. Every run is recorded in costs.csv, and a run that would pass the budget cap
@@ -43,6 +45,7 @@ import openai
 from openai import OpenAI
 
 import costs
+import sources
 from common import SEARCH, WORK, load_env, read_jsonl, write_jsonl
 
 RESULTS = WORK / "screen_results.jsonl"
@@ -115,6 +118,32 @@ A blog post, report, or program page counts as a benchmark or eval_framework whe
 
 The catalog lists resources that others can reuse. Missing a real one costs more than sending a doubtful record on to a reader who checks the full text, so when a record could hold such a resource and only the full text can tell, choose borderline. For any label other than exclude, set exclude_reason to "none". Give the benchmark or framework name if the record states one, otherwise an empty string. Keep the reason to one sentence."""
 
+FULLTEXT_INTRO = """You make a full-text check for awesome-edu-ai-evals, a catalog of reusable benchmarks and evaluation frameworks for generative AI in education. Earlier screeners excluded this record from its title and abstract alone. You now also see excerpts from its full text, chosen for statements about data release, where the test items come from, how outputs are scored, and rubrics. Decide again, from the title, abstract, and excerpts, whether it belongs in the catalog.
+
+Reading the excerpts: a statement that the test items, scored student work, annotated model outputs, or rubric are released (a GitHub, Hugging Face, Zenodo, OSF, or similar link to them, a data-availability statement, or "available on request") makes a study a benchmark or eval_framework under the rules below, even when the abstract says nothing about it. A link to code alone (a model, a training or grading pipeline) does not. A rubric, scale, codebook, or set of criteria for judging AI models' educational outputs that the paper sets out in full (criteria with definitions or score levels) is an eval_framework. Where the items come from decides exam and curriculum question sets: items collected from real school textbooks, workbooks, curricula, or school or national exams are in scope even when the paper calls itself a reasoning benchmark. If the excerpts show no release and no reusable rubric, a one-off study stays study_no_release."""
+
+SYSTEM_FULLTEXT = (FULLTEXT_INTRO + SYSTEM_STRICT[SYSTEM_STRICT.index("\n\n{scope}"):]).replace(
+    "The catalog lists resources that others can reuse. Missing a real one costs more than sending a doubtful record on to a reader who checks the full text, so when a record could hold such a resource and only the full text can tell, choose borderline.",
+    "The catalog lists resources that others can reuse. The excerpts are a selection, not the whole paper: use borderline only when they point to a release or a reusable rubric but don't settle it.")
+assert SYSTEM_FULLTEXT.count("use borderline only when they point") == 1
+
+# Excluded records that get the full-text check, by the stage and reason that excluded them. Chosen from
+# the exclusion spot-check (calibration set C, docs/screening-decisions.md).
+FULLTEXT_POOL = {("strict", "study_no_release"), ("strict", "out_of_scope_task"), ("strict", "training_data"),
+                 ("strict", "model_or_method"), ("title_abstract", "study_no_release"),
+                 ("title_abstract", "model_or_method")}
+FULLTEXT_CAP = 6000
+FULLTEXT_KEYWORDS = re.compile(
+    r"dataset|benchmark|corpus|release|available|github|hugging ?face|zenodo|osf\.io|figshare|download|"
+    r"licen[cs]e|rubric|criteri|scale|codebook|annotat|rater|expert|textbook|workbook|curricul|exam|grade|"
+    r"school|collect|item|question|test set|split|request", re.I)
+FULLTEXT_BOOST = re.compile(
+    r"github\.com|huggingface\.co|zenodo|osf\.io|figshare|publicly available|available at|"
+    r"available (up)?on (reasonable )?request|data availability|we release|will be released|are released|"
+    r"open-source|rubric|codebook|textbook|curricul|national exam", re.I)
+EXCERPTS: dict[str, str] = {}
+STAGE_RANK = {"title_abstract": 0, "strict": 1, "fulltext": 2}
+
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -133,10 +162,12 @@ STAGES = {
                        "system": SYSTEM.replace("{scope}", SCOPE), "out_tokens": 150},
     "strict": {"model": "gpt-6.1-sol", "prompt": "edu-strict-v2",
                "system": SYSTEM_STRICT.replace("{scope}", SCOPE), "out_tokens": 150},
+    "fulltext": {"model": "gpt-6.1-sol", "prompt": "edu-fulltext-v1",
+                 "system": SYSTEM_FULLTEXT.replace("{scope}", SCOPE), "out_tokens": 150},
 }
 
 
-def record_text(r: dict) -> str:
+def record_text(r: dict, stage: str = "title_abstract") -> str:
     tracks = r.get("tracks") or []
     if r["hf_ids"] and not r["doi"] and not r["arxiv_id"]:
         kind = "Hugging Face dataset card excerpt"
@@ -157,7 +188,40 @@ def record_text(r: dict) -> str:
     if tracks == ["grey"] and r.get("url"):
         lines.append(f"URL: {r['url']}")
     lines.append(f"{kind}: {(r['abstract'] or '(not available)')[:3000]}")
+    if stage == "fulltext":
+        lines.append("Full-text excerpts:\n" + EXCERPTS.get(r["id"], "(not available)"))
     return "\n".join(lines)
+
+
+def excerpts(r: dict) -> str:
+    """Release-focused excerpts of a record's open full text (paperclip, else arXiv HTML), or "".
+    The text goes through the shared source cache, so the bundles step reuses it."""
+    pids = ([r["paperclip_id"]] if r.get("paperclip_id") else []) + \
+           ([f"arx_{r['arxiv_id']}"] if r.get("arxiv_id") else [])
+    for pid in pids:
+        text = sources.paper(pid)
+        if not text and pid.startswith("arx_"):
+            text = sources.arxiv_html(pid[4:])
+        if text:
+            return sources.trim(text, FULLTEXT_CAP, FULLTEXT_KEYWORDS, FULLTEXT_BOOST, head=0)
+    return ""
+
+
+def with_excerpts(todo: list[dict], workers: int = 6) -> list[dict]:
+    """Fetch excerpts for the records (in parallel) and keep those that have them."""
+    need = [r for r in todo if r["id"] not in EXCERPTS]
+    with ThreadPoolExecutor(workers) as pool:
+        futures = {pool.submit(excerpts, r): r["id"] for r in need}
+        for i, fut in enumerate(as_completed(futures), 1):
+            try:
+                EXCERPTS[futures[fut]] = fut.result()
+            except Exception:  # an unreachable paper just stays excluded
+                EXCERPTS[futures[fut]] = ""
+            if i % 200 == 0:
+                print(f"  full text: {i}/{len(need)}", file=sys.stderr)
+    kept = [r for r in todo if EXCERPTS.get(r["id"])]
+    print(f"full text found for {len(kept)} of {len(todo)} records", file=sys.stderr)
+    return kept
 
 
 def request_body(r: dict, stage: str, model: str) -> dict:
@@ -166,7 +230,7 @@ def request_body(r: dict, stage: str, model: str) -> dict:
     return {
         "model": model,
         "messages": [{"role": "system", "content": STAGES[stage]["system"]},
-                     {"role": "user", "content": record_text(r)}],
+                     {"role": "user", "content": record_text(r, stage)}],
         "response_format": {"type": "json_schema",
                             "json_schema": {"name": "screen", "strict": True, "schema": SCHEMA}},
         "reasoning_effort": "low",
@@ -196,19 +260,19 @@ def decisions() -> list[dict]:
 
 
 def screened_ids(stage: str, model: str) -> set[str]:
-    """Records already screened at this stage with this model and prompt. A strict result also
-    counts for title_abstract, since a record only reaches the strict stage through it."""
+    """Records already screened at this stage with this model and prompt. A later stage's result
+    also counts for title_abstract, since a record only reaches a later stage through it."""
     done = set()
     for r in decisions():
         if r["stage"] == stage and r["model"] == model and r["prompt"] == STAGES[stage]["prompt"]:
             done.add(r["id"])
-        elif stage == "title_abstract" and r["stage"] == "strict":
+        elif stage == "title_abstract" and r["stage"] != "title_abstract":
             done.add(r["id"])
     return done
 
 
 def latest_decisions(model: dict[str, str] | None = None) -> dict[str, dict]:
-    """Each record's decision: its last strict result, else its last title_abstract result.
+    """Each record's decision: its last result from the latest stage that screened it (STAGE_RANK).
     model: {stage: model} to count only that model's results at a stage; by default the models in
     STAGES, so calibration runs of other models on the same records never decide anything."""
     model = chosen_models() if model is None else model
@@ -216,7 +280,8 @@ def latest_decisions(model: dict[str, str] | None = None) -> dict[str, dict]:
     for row in decisions():
         if model and row["stage"] in model and row["model"] != model[row["stage"]]:
             continue
-        if row["stage"] == "strict" or latest.get(row["id"], {}).get("stage") != "strict":
+        prev = latest.get(row["id"])
+        if prev is None or STAGE_RANK.get(row["stage"], 0) >= STAGE_RANK.get(prev["stage"], 0):
             latest[row["id"]] = row
     return latest
 
@@ -262,11 +327,17 @@ def select(args, stage: str, model: str) -> list[dict]:
     records = read_jsonl(args.input)
     if stage == "strict":
         # First-pass decisions only: a strict result from another model must not hide a record.
-        first = latest_decisions({"title_abstract": chosen_models()["title_abstract"], "strict": ""})
+        first = latest_decisions({"title_abstract": chosen_models()["title_abstract"], "strict": "",
+                                  "fulltext": ""})
         rescue = set(getattr(args, "rescue", []) or [])
         records = [r for r in records if r["id"] in first and (
             first[r["id"]]["label"] in KEEP
             or (first[r["id"]]["label"] == "exclude" and first[r["id"]]["exclude_reason"] in rescue))]
+    if stage == "fulltext":
+        dec = latest_decisions()
+        records = [r for r in records if r["id"] in dec and dec[r["id"]]["label"] == "exclude"
+                   and (dec[r["id"]]["stage"], dec[r["id"]]["exclude_reason"]) in FULLTEXT_POOL
+                   and (r.get("arxiv_id") or r.get("paperclip_id"))]
     batches = json.loads(BATCHES.read_text()) if BATCHES.exists() else []
     done = screened_ids(stage, model) | pending_ids(batches)
     todo = [r for r in records if r["id"] not in done]
@@ -284,13 +355,15 @@ def select(args, stage: str, model: str) -> list[dict]:
         todo = [r for r in todo if r["id"] in ids]
     if getattr(args, "limit", None):
         todo = todo[:args.limit]
+    if stage == "fulltext":
+        todo = with_excerpts(todo)
     return todo
 
 
 def project(todo: list[dict], stage: str, model: str, tier: str, allow_over: bool) -> None:
     system = STAGES[stage]["system"]
     sys_tokens = costs.estimate_tokens(system)
-    total = sum(sys_tokens + costs.estimate_tokens(record_text(r)) + 20 for r in todo)
+    total = sum(sys_tokens + costs.estimate_tokens(record_text(r, stage)) + 20 for r in todo)
     cached_share = (sys_tokens * len(todo) / total) if sys_tokens >= 1024 and total else 0.0
     # Assume the cache misses on the first requests of each worker; 80% of the fixed prompt cached.
     costs.guard(f"screen-{stage}", model, tier, len(todo), total, STAGES[stage]["out_tokens"] * len(todo),

@@ -47,5 +47,38 @@ one quick look in extraction; a wrongly dropped one is lost.
 
 ## Spot-check of exclusions
 
-Set C: half from what the strict pass dropped, half from first-pass exclusions with the reasons
-where entries hide (`RISKY_REASONS` in `scripts/calibration.py`). Results go here once labelled.
+Set C: 100 records from what the strict pass dropped and 100 from first-pass exclusions with the
+reasons where entries hide (`RISKY_REASONS` in `scripts/calibration.py`). Entries found, by the
+stage and reason that dropped them:
+
+| Dropped by | Reason | Entries found |
+|---|---|---|
+| strict | study_no_release | 6/22 |
+| strict | out_of_scope_task | 4/27 |
+| strict | training_data | 1/6 |
+| strict | model_or_method, other, not_education, and the rest | 0/45 |
+| first pass | study_no_release | 3/25 |
+| first pass | model_or_method | 2/39 |
+| first pass | other, training_data | 0/36 |
+
+So the strict pass misses more than set B suggested: 11 of 100 strict exclusions were entries (set B
+measured recall on the records its prompt was revised from, which flatters it). Most misses release
+their items or print their rubric where only the full text shows it; the out-of-scope ones are
+scope edges (a general child-safety benchmark, a mixed civil-service and teacher-exam set,
+university-level exam items) plus one real miss (FineMath, Chinese elementary textbook problems,
+read as a general reasoning benchmark). Half the misses have open full text (arXiv or paperclip);
+the rest are closed papers, several with no abstract anywhere.
+
+## Full-text check: gpt-6.1-sol, prompt edu-fulltext-v1
+
+For excluded records in `FULLTEXT_POOL` (the stage and reason pairs above that hid entries, plus
+strict model_or_method) that have open full text, the stage adds about 6,000 characters of
+release-focused excerpts (`sources.trim` with `FULLTEXT_KEYWORDS`) and asks again with the strict
+rules plus guidance on reading release statements, printed rubrics and item sources. Its result
+overrides the earlier stages.
+
+On the 75 calibration records in the pool with full text (9 labelled entries): recall 77.8% (7/9),
+precision 31.8%. The two it still drops are scope edges (general child safety; hint generation on
+an existing dataset). Many of its extra keeps are defensible (a named dataset of Ghanaian
+children's oral reading, full codebooks in appendices, data on request) and extraction decides
+them. Records with neither open full text nor an abstract stay as screened; that is the known gap.
