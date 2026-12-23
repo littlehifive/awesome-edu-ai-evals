@@ -1,0 +1,37 @@
+id: edu-eval-interactive-html
+name: Edu-Eval (interactive instructional content)
+kind: benchmark
+year: 2026
+summary: 226 Chinese K-12 prompts asking a model to generate interactive HTML teaching pages in mathematics, Chinese, English and physics, scored on code validity, subject and pedagogical consistency, visual quality and runtime interaction by automated and LLM or VLM checks.
+readme_section: teaching_materials
+links:
+  paper: https://doi.org/10.16383/j.aas.c260145
+  doi: 10.57760/sciencedb.43203
+  code: https://github.com/347s/ie-code-eval-pipeline
+  website: https://www.scidb.cn/s/nA3aIb
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [Chinese K-12 curricula]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science, reading_literacy, language_learning]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 226 task prompts (78 primary, 96 junior high, 52 high school)
+provenance:
+  records: [r_3676534c3c, r_1949ca11b9]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: Read the repo README, data README, scoring document and the Science Data Bank DOI record; the Acta Automatica Sinica paper was not read. CC BY 4.0 is from the DOI record; the GitHub copy says its data license is still to be confirmed. The manuscript's score weights differ from the code's (docs/SCORING.md). llm_generated for the prompts is a guess from 'transformed into generation instructions'.

@@ -1,0 +1,36 @@
+id: khmer-asag-benchmark
+name: Khmer Automatic Short-Answer Grading Benchmark
+kind: benchmark
+year: 2026
+summary: 1,184 real Khmer short answers from 203 students at two Cambodian high schools to 41 biology, history, geography and earth science exam questions, each scored by one teacher; grading models are scored by agreement with the teacher (quadratic weighted kappa, exact and within-one-point match).
+readme_section: assessment_feedback
+links:
+  huggingface: [phorknorak/khmer-asag-benchmark]
+  code: https://github.com/PhorkNorak/Explainable-AI-for-Automated-Grading-of-Khmer-Language-Short-Answer-Questions-in-Education
+  report: https://www.researchgate.net/publication/416039997_Explainable_AI_for_Automated_Grading_of_Khmer_Language_Short-Answer_Questions_in_Education
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Khmer]
+  item_origin_countries: [KHM]
+  localization: native
+  lead_institution_countries: [KHM]
+  rater_countries: [KHM]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, exam_questions]
+  venue: grey_literature
+facets:
+  subjects: [science, social_studies]
+  education_levels: [upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: '1,184 answers to 41 questions (curated subset: 909 answers to 36 questions)'
+provenance:
+  records: [r_dce38a98db]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: From the dataset card (version 1.0.1) and repository README; the final report PDF was not read. Undergraduate project at the Royal University of Phnom Penh. The reference answer is the highest-scoring student response, not an official key. The class 10C biology subset had inconsistent grading and is excluded in the curated file. The teacher's location is inferred from the Cambodian schools. Code is MIT, data CC BY-NC 4.0.

@@ -1,0 +1,32 @@
+id: indigec
+name: IndiGEC Corpus
+kind: benchmark
+year: 2025
+summary: 8,131 grammatical error correction sentence pairs with dev and test splits in Hindi (from Grade 5-10 students' notebooks), Bengali, Marathi and Tamil (from Wikipedia edits), scored by GLEU against the corrections.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2025.emnlp-main.1139/', doi: 10.18653/v1/2025.emnlp-main.1139, code: 'https://github.com/ujjwalsharmaIITB/IndiGEC'}
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages: [Hindi, Bengali, Marathi, Tamil]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [IND]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [writing, language_learning]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 8,131 sentence pairs (Hindi 2,199, Bengali 2,801, Marathi 2,260, Tamil 871)
+provenance:
+  records: [r_4836a31373]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Only the Hindi subset is student writing; Bengali, Marathi and Tamil pairs are Wikipedia revision edits checked by annotators (master's degrees in the languages, some high school teachers). The schema has no Wikipedia category, so those pairs are marked researcher_written (assembled and corrected by annotators). The schools' country is not stated. The models tested are trained sequence-to-sequence GEC systems, not LLMs. Education levels apply to the Hindi subset.

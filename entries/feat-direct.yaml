@@ -1,0 +1,32 @@
+id: feat-direct
+name: FEAT DIRECT feedback preference datasets
+kind: benchmark
+year: 2025
+summary: 'Preference data on teacher feedback to students'' answers in English reading-comprehension tutoring: human-ranked feedback candidates (DIRECT-Manual) and LLM-generated pairs (DIRECT-Generated), used to test feedback-ranking models against the rankings.'
+readme_section: tutoring
+links: {paper: 'https://aclanthology.org/2025.acl-short.45/', arxiv: '2506.19325', doi: 10.18653/v1/2025.acl-short.45, code: 'https://github.com/hyenee/FEAT'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [KOR]
+origin:
+  builder_types: [academic, research_or_funder]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, reading_literacy]
+  education_levels: [unspecified]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: DIRECT-Manual 5,025 train and 475 test feedback turns; DIRECT-Generated 3,996 train and 444 test
+provenance:
+  records: [r_6abec995c0]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: DIRECT-Manual is hosted at https://github.com/DIRECTDataset/DIRECTManual (its README calls the 475 split dev) and extends the DIRECT dialogue dataset; DIRECT-Generated builds scenarios from MCTest. Neither source has a catalog entry. Built mainly to train rankers; the tested ranking models are small LLMs. License line in both repo READMEs.

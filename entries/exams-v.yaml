@@ -1,0 +1,40 @@
+id: exams-v
+name: EXAMS-V
+kind: benchmark
+year: 2024
+summary: 20,932 multiple-choice school exam questions in 11 languages and 20 subjects, given to vision-language models as images of the whole question including figures and tables, scored by accuracy against the answer key.
+readme_section: multilingual_regional
+adapted_from: [exams]
+links:
+  paper: https://aclanthology.org/2024.acl-long.420/
+  arxiv: "2403.10378"
+  doi: 10.18653/v1/2024.acl-long.420
+  huggingface: [Rocktim/EXAMS-V, MBZUAI/EXAMS-V]
+  code: https://github.com/RocktimJyotiDas/EXAMS-V
+license: null
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese, French, German, Italian, Arabic, Polish, Hungarian, Bulgarian, Croatian, Serbian]
+  item_origin_countries: [BGR, CHN, IND, HRV, ARE, UNKNOWN]
+  item_origin_note: The questions extend the EXAMS dataset's official state examinations, with added Chinese (including Gaokao) and English (JEE Advanced, India) exams; Croatia and the United Arab Emirates are named for parallel-language sets and Bulgaria for Bulgarian items. The excerpts read do not give a country for every language.
+  localization: native
+  lead_institution_countries: [ARE, BGR]
+  curricula: [Gaokao, JEE Advanced]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: 20,932 questions (16,724 train, 4,208 test)
+provenance:
+  records: [r_2da61da4f2]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Counts and the split are from the paper (Section 3). The MBZUAI card's table now totals 24,856 questions and lists more languages (including Kazakh, Romanian, Russian, Slovak, Spanish and Urdu), a later expansion not reflected here. Grades 4 to 12 (Section 3.2); the paper says the Polish section holds professional exam questions. No license stated on the cards or repository. BGR is inferred from the language of the EXAMS source state exams."

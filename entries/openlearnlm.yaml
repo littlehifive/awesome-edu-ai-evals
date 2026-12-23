@@ -1,0 +1,38 @@
+id: openlearnlm
+name: OpenLearnLM Benchmark
+kind: benchmark
+year: 2026
+summary: About 124,000 English items covering curriculum and pedagogy multiple-choice questions, LLM-generated teaching, tutoring, assessment and counselling scenarios, and a small set of attitude and deception probes, scored by exact match and an LLM judge on 10-point rubrics.
+readme_section: learner_qa
+adapted_from: [pedagogy-benchmark]
+links:
+  paper: https://arxiv.org/abs/2601.13882
+  arxiv: '2601.13882'
+  doi: 10.48550/arxiv.2601.13882
+  huggingface: [blackdew/openlearnlm-benchmark]
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL, KOR, CHL, CHN]
+  localization: mixed
+  lead_institution_countries: [KOR, USA]
+  item_origin_note: Generated scenarios and GPQA are not tied to a country; pedagogy items come from Korean (KICE) and Chilean teacher exams and content items from a Chinese middle-school science set.
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, exam_questions, educator_written, adapted_dataset]
+  venue: preprint
+facets:
+  subjects: [multi_subject, pedagogy]
+  education_levels: [early_childhood, primary, lower_secondary, upper_secondary, higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 124,788 items (118,020 train, 6,770 test)
+provenance:
+  records: [r_4b07850d9b]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The paper does not link the Hugging Face dataset; it matches the source counts and the card names itself the OpenLearnLM Benchmark. The card labels the items English; its tags also list Korean. The Apache-2.0 card license covers the generated items; source sets keep their own terms (C-Eval CC BY-NC-SA, GPQA CC BY 4.0). The paper calls the content source C-Eval and the card CJ-Eval. Curricula named on the card: CCSS-M, NGSS, C3.'

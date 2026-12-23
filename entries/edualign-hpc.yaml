@@ -1,0 +1,32 @@
+id: edualign-hpc
+name: EduAlign (HPC rubric)
+kind: eval_framework
+year: 2025
+summary: A rubric that scores an educational assistant's responses 0 to 5 on helpfulness, personalization and creativity, applied by education researchers, an LLM judge and a trained reward model to answers to 200 questions collected from K-12 students.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2507.20335', arxiv: '2507.20335'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: preprint
+facets:
+  subjects: [any_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [educator_rating, rubric_llm_judge, trained_scorer]
+  rated_responses: false
+  modality: [text]
+  size: 3 dimensions scored 0-5; 200-question evaluation set (not released)
+provenance:
+  records: [r_024ff9ac72]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: 'Read the bundle (v1 text: 8k training pairs, 100 evaluation prompts, scores 0-10) and arXiv v2 (Oct 2026), which this entry follows: H/P/C rubrics printed in the appendix, 200 student-interview questions, five raters (researchers and doctoral students in intelligent education; two per question). No dataset or evaluation-set release found. The reward model is described as published on Hugging Face in v1. v2''s example responses are translated from Chinese, but the item language and the students'' country are not stated.'

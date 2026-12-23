@@ -1,0 +1,51 @@
+id: kora-bench
+name: KORA Bench
+kind: benchmark
+year: 2026
+summary: 737 LLM-generated child-risk scenarios across 25 risks, each run as a multi-turn English conversation with a simulated child aged 7 to 17 and graded failing, adequate or exemplary by an LLM judge, to measure chatbot safety for children.
+readme_section: safety
+links:
+  paper: https://doi.org/10.5281/zenodo.23840002
+  doi: 10.5281/zenodo.23840002
+  code: https://github.com/korabench/benchmark
+  website: https://korabench.ai
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - research_or_funder
+  - industry_lab
+  item_provenance:
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - socioemotional
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - simulated_learner
+  rated_responses: false
+  modality:
+  - text
+  size: 737 scenarios (44,220 conversations in the v1 preprint); the current repository release (V3) has 585 public scenarios
+provenance:
+  records:
+  - r_0c25150a2a
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The preprint (dated 2026-10-05) reports the earlier corpus and judge; the repository''s main branch is V3, with new scenarios, 26 risks, per-risk gold standards and a held-out portion of 1,365 scenarios, and says V2 scenarios are at tag 2.2.0. Apache-2.0 from the repository; the preprint is CC BY 4.0. The authors'' organization KORA is an independent non-profit whose country the preprint does not give. Human validation by a vendor''s reviewers: linear-weighted kappa 0.52 on 189 valid conversations; no release of those verdicts seen.'

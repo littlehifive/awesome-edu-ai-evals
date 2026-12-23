@@ -1,0 +1,33 @@
+id: edubench-ru
+name: EduBench-RU
+kind: benchmark
+year: 2026
+summary: 50 prompts on Russian K-12 teaching (lesson planning, explanations, teacher-copilot tasks, subject questions) and Chuvash language education, with model answers scored 1 to 4 on five or six criteria by a panel of LLM judges.
+readme_section: multilingual_regional
+links: {website: 'https://github.com/csylabs-org/edubench-ru', code: 'https://github.com/csylabs-org/edubench-ru'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [Russian, Chuvash]
+  item_origin_countries: [RUS]
+  curricula: [FGOS, OGE, EGE]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [researcher_written]
+  venue: grey_literature
+facets:
+  subjects: [multi_subject, pedagogy, language_learning]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [teacher, learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 50 prompts in 4 modules (15 Chuvash)
+provenance:
+  records: [r_e40bcabe35]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Read the README and data/prompts.json. The README mentions human and native-speaker validation but no human ratings were seen. Authors' affiliation and location are not stated, so builder_types is individual. Who wrote the prompts is not stated. No paper.

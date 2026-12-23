@@ -1,0 +1,37 @@
+id: k12vista
+name: K12Vista
+kind: benchmark
+year: 2025
+summary: "33,660 multimodal questions from Chinese primary to high school exams in math, physics, chemistry, biology and geography, with reference solution steps, scoring models on answers and reasoning steps with a process-evaluation model, plus K12-PEBench, 3,033 human-annotated model solutions for testing step-level judges."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2506.01676
+  arxiv: "2506.01676"
+  huggingface: [lipku1999/K12-Vista]
+  code: https://github.com/lichongod/K12Vista
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: Non-public school examinations used with the providers' authorization; the paper describes the benchmark as Chinese K12.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [math, science, social_studies]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, trained_scorer, rubric_llm_judge, automatic_metric]
+  rated_responses: true
+  modality: [text, image]
+  size: "33,660 questions (multiple choice, fill-in-blank, free response); K12-PEBench 3,033 annotated solutions"
+provenance:
+  records: [r_29cc245801]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The abstract says 33,000 questions; Table 2 gives 33,660. The K12-PEBench step annotations were made by ten undergraduate students (not educators), and K12-PEBench is part of this entry rather than a separate one. The dataset repository lipku1999/K12-Vista lists K12_Vista.jsonl, K12_PEMBench.jsonl and K12_PEM800K.jsonl (training data) and states no license. A separate upload, zhangtao00001/K12Vista, is not linked from the paper or repository."

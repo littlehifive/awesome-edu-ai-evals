@@ -1,0 +1,32 @@
+id: edueval-db
+name: EduEVAL-DB
+kind: benchmark
+year: 2026
+summary: 854 explanations of 139 K-12 ScienceQA questions, one human-teacher and six simulated teacher-role versions, labeled on five binary pedagogical risk dimensions and used to score LLM evaluators by mean absolute error.
+readme_section: teaching_materials
+links: {paper: 'https://ceur-ws.org/Vol-4268/GenAILA-paper6.pdf', arxiv: '2602.15531', doi: 10.48550/arxiv.2602.15531, code: 'https://github.com/BiDAlab/EduEVAL-DB'}
+license: custom
+open_data: gated
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [ESP]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science, reading_literacy, social_studies]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 854 explanations, 4,270 binary risk annotations
+provenance:
+  records: [r_ed84da3a77]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Download requires signing the license agreement in the repository. Labels are semi-automatic, with about 30% checked by two expert teachers. English is inferred from ScienceQA. Extended by AIriskEval-edu-db2.

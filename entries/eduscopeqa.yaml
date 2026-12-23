@@ -1,0 +1,32 @@
+id: eduscopeqa
+name: EduScopeQA
+kind: benchmark
+year: 2025
+summary: 3,176 GPT-4.1-generated specific, sectional and thematic questions over textbooks, novels, historical works and monographs, used to compare retrieval-augmented classroom question answering with a pairwise LLM judge on four criteria.
+readme_section: learner_qa
+links: {paper: 'https://arxiv.org/abs/2509.07846', arxiv: '2509.07846', code: 'https://github.com/Amay-J/EduScopeQA'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [science, social_studies, reading_literacy, computer_science]
+  education_levels: [upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 3,176 QA pairs in the paper; 2,405 in the repository
+provenance:
+  records: [r_68c7a72e75]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The repository releases History, Literature and Science (2,405 pairs) and a script to download the source texts; the computer science set from the paper is not in it. QA pairs were filtered by GPT-4.1, with no human validation described.

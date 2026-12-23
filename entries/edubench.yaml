@@ -1,0 +1,37 @@
+id: edubench
+name: EduBench
+kind: benchmark
+year: 2025
+summary: Over 4,000 GPT-4o-generated English and Chinese educational contexts across nine student and teacher scenarios, with model responses scored on 12 metrics by LLM judges and, for a 198-example test set, by a human annotator.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2026.acl-long.987/
+  arxiv: '2505.16160'
+  doi: 10.18653/v1/2026.acl-long.987
+  huggingface: [DirectionAI/EduBench]
+  code: https://github.com/ybai-nlp/edubench
+license: MIT
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary, higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [rubric_llm_judge, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: over 4,000 contexts; 198-example human-annotated test set
+provenance:
+  records: [r_69573eb07b]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Nine scenarios include Q&A, error correction, idea provision, personalized support, emotional support, question generation, grading, teaching material and content creation. The HF card says the human-annotated data is obtained by filling in a form and emailing the authors. One professional annotator rated. License MIT from the repo and HF card.

@@ -1,0 +1,57 @@
+id: hiw-100
+name: Homework in the Wild (HIW-100)
+kind: benchmark
+year: 2026
+summary: 100 homework problem groups, mostly Chinese-language K-12 mathematics, each pairing a student's photograph with the digital question-bank version, with image-specific reference answers and rubrics applied by a GPT-5.4 judge.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2612.13392
+  arxiv: '2612.13392'
+  huggingface:
+  - AllSpark-Research/HIW-100
+  code: https://github.com/AllSpark-Research/HIW-100
+license: CC-BY-NC-4.0
+open_data: gated
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+  item_origin_note: Photographs are sampled from an unnamed educational app's query corpus; the paper gives no country.
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - real_user_queries
+  - curriculum_textbook
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - reading_literacy
+  - science
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 100 problem pairs (220 clean and 230 photographed scoring units)
+provenance:
+  records:
+  - r_52b70b412f
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Subject mix: 73 math, 19 structured reading (Chinese), 3 physics, 5 university-level EE, CS or biology. Languages follow the dataset card tags (zh, en). The dataset is gated with automatic approval, so the card body was not read. Code is Apache 2.0, data CC BY-NC 4.0. The paper names no institution location for AllSpark Research.'

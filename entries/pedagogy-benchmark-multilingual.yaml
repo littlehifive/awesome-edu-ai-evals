@@ -1,0 +1,58 @@
+id: pedagogy-benchmark-multilingual
+name: Pedagogy Benchmark - Multilingual (Luganda and Nyankore)
+kind: benchmark
+year: 2025
+summary: Machine translations into Luganda and Nyankore of the 1,143 multiple-choice teaching-knowledge questions of The Pedagogy Benchmark (from Chilean teacher exams), scored against the answer key.
+readme_section: multilingual_regional
+adapted_from:
+- pedagogy-benchmark
+links:
+  website: https://huggingface.co/datasets/CraneAILabs/pedagogy-benchmark-multilingual
+  huggingface:
+  - CraneAILabs/pedagogy-benchmark-multilingual
+  - CraneAILabs/pedagogy-benchmark-nyankore
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Luganda
+  - Nyankore
+  item_origin_countries:
+  - CHL
+  localization: translated
+  lead_institution_countries:
+  - UNKNOWN
+  item_origin_note: Translated from the English version of Chile's ECEP teacher exam questions.
+  curricula:
+  - Chile ECEP teacher evaluation (Evaluación de Conocimientos Específicos y Pedagógicos)
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - adapted_dataset
+  - exam_questions
+  venue: grey_literature
+facets:
+  subjects:
+  - pedagogy
+  education_levels:
+  - early_childhood
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 1,143 questions per language (920 CDPK, 223 SEND)
+provenance:
+  records:
+  - r_388a147d9e
+  - r_a9a9ae0a5d
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: Dataset cards only. The multilingual repository was translated with Gemini 2.0 Flash, and the separate Nyankore repository with Sunbird Sunflower-32B, so the two Nyankore texts differ; both cards mention human validation on samples only. No model evaluation is reported; exact-match scoring is inferred from the correct_answer field. The cards say the original license is Apache 2.0, but the source entry records MIT with gated access. Scripts and parquet contents were not inspected.

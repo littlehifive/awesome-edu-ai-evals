@@ -1,0 +1,33 @@
+id: geovqa
+name: GeoVQA (GPSM4K)
+kind: benchmark
+year: 2024
+summary: About 2,000 geometry question-answer pairs with diagrams extracted from Indian grade 6-12 textbooks and past board papers, augmented with model-generated variants, with a 150-problem test set scored by LLM-judged final-answer accuracy and step-by-step correctness.
+readme_section: knowledge_exam
+links: {paper: 'https://arxiv.org/abs/2412.00846', arxiv: '2412.00846', doi: 10.1109/mipr62202.2024.00023, code: 'https://github.com/atharvamarathe/GeoVQA'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [IND]
+  localization: native
+  lead_institution_countries: [IND, SGP]
+  curricula: [CBSE, NCERT, Maharashtra Board]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, exam_questions, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 4,440 entries (about 1,440-2,157 original pairs plus augmentations); 150 test problems
+provenance:
+  records: [r_9c08fb281d, r_96d70c294c]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: 'GeoVQA (IEEE MIPR 2024, abstract only) and GPSM4K (arXiv 2412.00846, full text) are treated as one dataset: same team, same experiments, and a survey (arXiv 2507.11936) lists GeoVQA with 4,440 train/validation and 150 test items. The paper''s counts conflict (2,157 or 1,438 original; 5,340 or 4,440 augmented). The GitHub repository holds only a 112-question sample (class 10 heights and distances) and no license; the paper says the dataset will be made public.'

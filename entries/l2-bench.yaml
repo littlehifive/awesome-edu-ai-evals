@@ -1,0 +1,62 @@
+id: l2-bench
+name: L2-Bench
+kind: benchmark
+year: 2026
+summary: About 1,000 expert-reviewed English single-turn tasks on second-language teaching, materials design, feedback and assessment for learners from pre-primary to adult, each with weighted binary rubric criteria and a reference answer, scored by an LLM judge.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2607.08842
+  arxiv: '2607.08842'
+  doi: 10.1609/aies.v9i2.43189
+  huggingface:
+  - OUP/l2-bench
+  website: https://benchmarks.elt.edu.oup.com/
+license: CC-BY-SA-4.0
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  item_origin_note: Tasks are written with varied regional teaching contexts (Far East, South-East Asia, Middle East, Latin America, Europe, Africa).
+  localization: native
+  lead_institution_countries:
+  - GBR
+origin:
+  builder_types:
+  - implementer
+  - academic
+  item_provenance:
+  - llm_generated
+  - educator_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - pedagogy
+  education_levels:
+  - early_childhood
+  - primary
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  - adult_vocational
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 1,000 task-response pairs
+provenance:
+  records:
+  - r_20e321ff5a
+  - r_18976cb05d
+  - r_286e413706
+  - r_7a988d360c
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Hugging Face access is automatic gating (login). Related papers: the pilot methodology (arXiv 2603.20088), the AIES extended abstract and a workshop paper on the feedback competency (arXiv 2604.26145). Peer review refers to the AIES extended abstract and the workshop paper. 221 practitioners from 45 countries validated tasks and criteria (countries not listed). The judge agreed with the human majority at Cohen''s kappa 0.746; human raters'' Krippendorff alpha was 0.362. The paper says scored task-response pairs are open-sourced, but no human ratings of model responses were confirmed in the release, so rated_responses is false.'

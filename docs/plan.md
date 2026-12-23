@@ -85,6 +85,10 @@ apply from extraction on.
 - **Simulated learners.** Evaluations of LLMs playing students (for teacher training or tutor
   testing) count; the educational role is the simulated learner's. They count even when the items
   come from a general set such as GSM8K, since what is judged is the simulated learner.
+- **Teaching materials in other forms.** A model that turns a natural-language request into teaching
+  material in another form (a geometry diagram as code, slides, a worksheet layout) counts.
+- **Synthetic learner errors.** Items with simulated learner errors (made-up essays with planted
+  mistakes, generated misconceptions) count; record them as `llm_generated` or `programmatic`.
 - **Text simplification and readability.** In when aimed at learners: adapting learning materials
   to a grade or CEFR level, graded readers, explanations for students. General simplification
   (plain-language news, medical or legal text for adults) is out.

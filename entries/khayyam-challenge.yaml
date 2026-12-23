@@ -1,0 +1,38 @@
+id: khayyam-challenge
+name: Khayyam Challenge (PersianMMLU)
+kind: benchmark
+year: 2024
+summary: "20,192 original Persian four-choice questions in 38 tasks from Iranian primary to upper secondary school exams, including university entrance exam items, with difficulty, explanation and student response-rate metadata, scored by accuracy."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2404.06644
+  arxiv: "2404.06644"
+  doi: 10.52202/087200-0036
+  huggingface: [raia-center/khayyam-challenge]
+  code: https://github.com/raia-center/khayyam-challenge
+license: custom
+open_data: gated
+geography:
+  item_languages: [Persian]
+  item_origin_countries: [IRN]
+  item_origin_note: Questions from Kanoon Farhangi Amoozesh (an Iranian educational center) and Iran's national university entrance exam.
+  localization: native
+  lead_institution_countries: [IRN, QAT]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: "20,192 questions, 15,933 with human performance data"
+provenance:
+  records: [r_1f4cdd06da]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Published at COLM 2024. The usage agreement states a Creative Commons No Derivatives license, non-commercial academic research only; the Hugging Face dataset needs manual approval and its card was not readable without access. Lead countries are from the first author (Sharif University of Technology, Iran) and the corresponding authors (Iran and Qatar)."

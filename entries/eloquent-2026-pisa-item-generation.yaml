@@ -1,0 +1,53 @@
+id: eloquent-2026-pisa-item-generation
+name: ELOQUENT 2026 PISA Quiz Item Generation
+kind: eval_framework
+year: 2026
+summary: An evaluation of LLM-written PISA-style reading passages and multiple-choice items for 15-year-olds against nine criteria (such as question quality, answerability and distractor quality) scored by an OECD expert, LLM judges and automatic metrics, with 77 released PISA items as reference data.
+readme_section: frameworks
+links:
+  paper: https://ceur-ws.org/Vol-4283/paper97.pdf
+  code: https://github.com/eloquent-lab/eloquent-lab.github.io/tree/main/2026archive/task-pisa-generate-items
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - FRA
+  curricula:
+  - PISA reading literacy framework
+origin:
+  builder_types:
+  - academic
+  - multilateral
+  - industry_lab
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - educator_rating
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 9 criteria; 77 released PISA items in 16 units; 12 submitted runs, 60 items rated by the expert
+provenance:
+  records:
+  - r_ab3e1a869d
+  - r_33626f821d
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Kind is a judgment call: the reusable part is mainly the criteria, with inputs being topics rather than a fixed test set. No license file in the repository; the paper itself is CC BY 4.0.'

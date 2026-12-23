@@ -1,0 +1,51 @@
+id: heseia
+name: HESEIA
+kind: benchmark
+year: 2025
+summary: Spanish stereotype sentences and minimal pairs (46,499 in the paper) written by high-school teachers and students in Argentina across school subjects, used to test whether LLMs recognise and reject the stereotypes.
+readme_section: safety
+links:
+  paper: https://aclanthology.org/2025.emnlp-main.1275/
+  arxiv: '2505.24712'
+  doi: 10.18653/v1/2025.emnlp-main.1275
+  code: https://github.com/fvialibre/heseia-sentence-bias-dataset
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - Spanish
+  item_origin_countries:
+  - ARG
+  localization: native
+  lead_institution_countries:
+  - ARG
+  item_origin_note: The repository says the data come from teachers in Córdoba, Argentina; the paper speaks of 189 Latin American schools.
+origin:
+  builder_types:
+  - academic
+  - research_or_funder
+  item_provenance:
+  - educator_written
+  - learner_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 46,499 sentences (paper); the repository README reports 45,416 sentences from 14,405 masked phrases
+provenance:
+  records:
+  - r_a137f93dfd
+  - r_22c1b1b804
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The paper and repository disagree on the sentence count. Scope edge case: the items are social-bias probes grounded in school subjects and written in classrooms, but the model is not placed in a tutoring or grading role. In the paper''s two experiments LLMs report whether they recognise and agree with each stereotype; automatic_metric is inferred from that. intended_users is inferred from the paper''s concern about students using LLMs. Record r_22c1b1b804 (DOI 10.48448/5bq3-be73) was not opened.'

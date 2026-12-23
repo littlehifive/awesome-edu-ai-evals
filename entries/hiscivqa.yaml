@@ -1,0 +1,53 @@
+id: hiscivqa
+name: HiSciVQA
+kind: benchmark
+year: 2025
+summary: 2,245 Hindi high-school science question-answer pairs with images, built from NCERT textbooks, government websites and past exams with augmentation, scored by text-overlap metrics and GPT-4-based checks of answers, steps and concepts.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2509.16628
+  arxiv: '2509.16628'
+  doi: 10.1145/3728483.3760194
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - Hindi
+  item_origin_countries:
+  - IND
+  localization: native
+  lead_institution_countries:
+  - IND
+  curricula:
+  - NCERT
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - exam_questions
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 2,245 question-answer pairs, from 580 curated items (367 train, 213 test) with the training set augmented
+provenance:
+  records:
+  - r_7f1fe6eede
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The paper says the dataset will be or is open-sourced, but no link was found in the paper, on GitHub or on Hugging Face. The reported counts do not add up (2,043 augmented training items plus 213 test items is 2,256, not 2,245). Lead country from the authors' institution (IIIT Delhi).

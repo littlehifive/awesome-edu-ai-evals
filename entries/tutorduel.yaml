@@ -1,0 +1,37 @@
+id: tutorduel
+name: TutorDuel
+kind: benchmark
+year: 2026
+summary: A tutoring personalization benchmark of 8,400 test and development questions answered in six teaching styles by an LLM, with pairwise preferences of LLM-simulated students and reference utilities, on which online selection policies are scored by regret.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2610.17203
+  arxiv: '2610.17203'
+  huggingface: [romainpuech/tutorduel]
+  code: https://github.com/RoGy-Labs/tutorduel-code
+  website: https://rogy-labs.github.io/tutorduel/
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: preprint
+facets:
+  subjects: [math, science, computer_science, social_studies]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, simulated_learner]
+  rated_responses: true
+  modality: [text]
+  size: 8,400 questions, 50,400 tutor answers; five rosters of simulated students
+provenance:
+  records: [r_46e1339930]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: What is evaluated is a policy that chooses which tutor persona to show, not the generation itself. Human labels are 204 comparisons judged by two authors. Question count taken from the test answers file (8,400 questions, 50,400 answers); the dev file is additional and not counted. Subjects and higher-education level are inferred from sampled questions and student profiles.

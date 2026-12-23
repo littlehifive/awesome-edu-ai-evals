@@ -1,0 +1,50 @@
+id: eqg-race
+name: EQG-RACE
+kind: benchmark
+year: 2021
+summary: Examination-style question generation data built from RACE English reading exams for Chinese students, keeping 18,501 training, 1,035 development and 950 test specific-type questions with their passages and answers, scored with BLEU, ROUGE-L, METEOR and human ratings.
+readme_section: teaching_materials
+links:
+  paper: https://ojs.aaai.org/index.php/AAAI/article/view/17553
+  doi: 10.1609/aaai.v35i14.17553
+  code: https://github.com/jemmryx/EQG-RACE
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - reading_literacy
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 20,486 samples (18,501 train, 1,035 development, 950 test)
+provenance:
+  records:
+  - r_561b8978d0
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Derived from RACE (Lai et al. 2017) by removing cloze and general-style questions; RACE is collected from English exams for Chinese students. The paper's own model is a non-LLM graph network; no LLM was tested. Human evaluation is 100 samples rated by three annotators on fluency, relevancy and answerability. The repository holds the data archives and has no license file.

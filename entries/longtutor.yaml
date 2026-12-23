@@ -1,0 +1,33 @@
+id: longtutor
+name: LongTutor
+kind: benchmark
+year: 2026
+summary: Expert-annotated long-term learning histories from real primary-school math practice logs (1,000 gold samples, plus LLM-synthesized silver samples from math and MOOC logs) on which a model must retrieve evidence, diagnose why the student erred and write history-aware tutoring feedback, scored by semantic accuracy, F1 and an LLM judge rubric.
+readme_section: tutoring
+links: {paper: 'https://aclanthology.org/2026.acl-long.1371/', doi: 10.18653/v1/2026.acl-long.1371, code: 'https://github.com/liano3/LongTutor'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: Histories come from XES3G5M and MoocRadar; the paper describes them as Chinese educational histories.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, real_user_queries, llm_generated, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 4,166 student sequences (1,000 human-annotated gold, 3,166 LLM-annotated silver), about 21k test questions
+provenance:
+  records: [r_0e71017678]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Data license CC BY 4.0 and code MIT from the paper's dataset card appendix; files are in the GitHub repo. The paper's appendix lists Simplified Chinese and English as languages; the sampled gold annotations are Chinese, so only Chinese is recorded. The silver MoocRadar part (729 sequences, MOOC/STEM) is the reason for higher_education. Three experts with education degrees labeled the gold set (Cohen's kappa 0.90 on diagnosis labels); their location is not stated. The LLM judge agreed with human experts on 100 teaching responses (Spearman 0.87). real_user_queries refers to the real platform problem-solving logs, not messages to an AI.

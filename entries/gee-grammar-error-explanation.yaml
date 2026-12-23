@@ -1,0 +1,52 @@
+id: gee-grammar-error-explanation
+name: GEE (Grammar Error Explanation)
+kind: benchmark
+year: 2023
+summary: German and Chinese learner sentence pairs with gold atomic edits, for generating one-sentence explanations of each grammar error, with GPT-4 explanations judged by language teachers.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2311.09517
+  arxiv: '2311.09517'
+  doi: 10.18653/v1/2024.findings-naacl.49
+  code: https://github.com/Yixiao-Song/GEE-with-LLMs
+license: null
+open_data: open
+geography:
+  item_languages:
+  - German
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+  curricula:
+  - HSK
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - educator_rating
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: test sets of 50 German and 53 Chinese pairs for edit extraction; human-judged explanations for 692 German and 200 Chinese pairs
+provenance:
+  records:
+  - r_be498f71b2
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: German sentences come from the Falko and Merlin learner corpora, Chinese ones from CGED 2017 (HSK writing). The repository holds fine-tuning and test data for edit extraction and the raw teacher annotations, plus some English files not covered in the paper excerpts. No license file. Learners span CEFR A1 to C2 in German; no school level is stated.

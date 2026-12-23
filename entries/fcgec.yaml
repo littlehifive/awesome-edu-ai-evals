@@ -1,0 +1,32 @@
+id: fcgec
+name: FCGEC
+kind: benchmark
+year: 2022
+summary: 41,340 Chinese sentences, mainly from grammatical-error questions in primary to high school examinations plus news sentences, with multiple reference corrections and error types for detecting, classifying and correcting native-speaker grammar errors.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2022.findings-emnlp.137/', doi: 10.18653/v1/2022.findings-emnlp.137, code: 'https://github.com/xlxwalex/FCGEC', website: 'https://www.codabench.org/competitions/15596/'}
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 41,340 sentences (36,340 train, 2,000 validation, 3,000 test)
+provenance:
+  records: [r_5328c70ea9]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Part of the sentences are from news aggregator sites, not exams. Test labels are withheld and scored on a leaderboard. License is the repository's Apache-2.0; the paper's ethics statement commits to non-commercial research use. Baselines are BERT-family and Seq2Seq or edit models.

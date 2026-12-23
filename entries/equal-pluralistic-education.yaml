@@ -1,0 +1,49 @@
+id: equal-pluralistic-education
+name: EQUAL
+kind: benchmark
+year: 2026
+summary: 14,270 English samples (5,824 value-laden situations and 8,446 multiple-choice opinion questions, filtered for education relevance from six sources including Phi Delta Kappa polls) testing whether LLMs cover, adopt on request and match the population distribution of differing views.
+readme_section: safety
+links:
+  paper: https://aclanthology.org/2026.emnlp-main.1909/
+  doi: 10.18653/v1/2026.emnlp-main.1909
+  code: https://github.com/mdazizulaman/EQUAL
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - AUS
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 14,270 samples (728 Overton, 5,756 Steerable, 7,786 Distributional)
+provenance:
+  records:
+  - r_c31fa3afb9
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper says the data will be made openly available; the GitHub repository held only a README when checked (license 'will be added with the public release'). Overton is scored by NLI value coverage, Steerable by accuracy, Distributional by Jensen-Shannon distance; GPT-5.4 and human annotators compare responses. Sources include ValueKaleidoscope, OpinionQA, GlobalOpinionQA, Scruples and PDK polls, so country origin is mixed and not stated as a whole. The items are opinion questions about education rather than teaching tasks.

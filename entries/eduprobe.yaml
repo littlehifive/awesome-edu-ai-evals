@@ -1,0 +1,33 @@
+id: eduprobe
+name: EduProbe
+kind: benchmark
+year: 2023
+summary: 3,502 question-generation items (context, long and short prompt, reference question) annotated from Indian NCERT textbooks for grades 6 to 12 in history, geography, economics, environmental studies and science, with generated questions scored by ROUGE, METEOR, CHrF, BLEU, BERTScore and teacher and student ratings.
+readme_section: teaching_materials
+links: {paper: 'https://arxiv.org/abs/2312.01032', arxiv: '2312.01032', doi: 10.1145/3632754.3632755, code: 'https://github.com/my625/PromptQG'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [IND]
+  localization: native
+  lead_institution_countries: [IND]
+  curricula: [NCERT]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [social_studies, science]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, educator_rating, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 3,502 context-prompt-question quadruples
+provenance:
+  records: [r_8b5c60cf1e, r_bfa89722d3]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Items annotated by two graduate students. The repository Data.zip holds training CSVs only (2,803 rows in the long-prompt file); no test split was found there, and the README still says code and dataset are coming soon. No license file. Human evaluation by two high school teachers and three students on a 1-5 scale; their location is not stated. r_bfa89722d3 (arXiv 2405.11579) is the same authors' overview paper, which reuses EduProbe.

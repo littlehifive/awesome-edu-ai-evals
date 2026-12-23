@@ -1,36 +1,55 @@
 id: pblbench
-name: PBLBench
+name: PBLBench (Affective-PBLBench)
 kind: benchmark
 year: 2025
-summary: 500 university STEM project submissions (reports, images, slides, code and video) that multimodal models score on an expert-weighted rubric of twelve indicators and rank, compared with human experts' scores.
+summary: 500 university STEM project-based-learning submissions (reports, images, slides, code, video) that a multimodal model must score and rank against an expert-weighted rubric, compared with human experts' scores.
 readme_section: assessment_feedback
 links:
   paper: https://arxiv.org/abs/2505.17050
-  arxiv: "2505.17050"
+  arxiv: '2505.17050'
   doi: 10.1109/taffc.2026.3656971
   code: https://github.com/shuaizhao95/PBLBench
+license: null
 open_data: closed
 geography:
-  item_languages: [Chinese, English]
-  item_origin_countries: [UNKNOWN]
+  item_languages:
+  - Chinese
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
   item_origin_note: Student project submissions; the paper doesn't name the institutions or country.
-  localization: native
-  lead_institution_countries: [CHN, SGP]
+  lead_institution_countries:
+  - CHN
+  - SGP
 origin:
-  builder_types: [academic]
-  item_provenance: [student_work]
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
   venue: peer_reviewed
 facets:
-  subjects: [science, computer_science, math, other_subject]
-  education_levels: [higher_education]
-  intended_users: [teacher]
-  eval_methods: [automatic_metric]
+  subjects:
+  - science
+  - math
+  - computer_science
+  - other_subject
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
   rated_responses: false
-  modality: [text, image]
-  size: 500 projects
+  modality:
+  - text
+  - image
+  size: 500 student projects
 provenance:
-  records: [r_98d21ba355]
+  records:
+  - r_c75c795a23
+  - r_98d21ba355
   extracted: 2026-12-23
   read_full_text: true
-  confidence: high
-  notes: "Read from arXiv v2; the journal version (Affective-PBLBench, IEEE Transactions on Affective Computing), which adds a student affective-state branch, was not read. The PBL-STEM data is awaiting IRB review and not released (Appendix); the repo has only code. Weights come from an AHP exercise with ten experts. Videos were converted to summaries."
+  confidence: medium
+  notes: The paper's appendix says PBL-STEM will be released after IRB review; the GitHub repository holds only evaluation scripts (checked 2026-12-23). Items also include video, which the modality field does not cover. The rubric has four dimensions and twelve indicators weighted by ten experts with the Analytic Hierarchy Process. Where the projects were collected is not stated. The abstract says 'over 500' projects. The IEEE Transactions on Affective Computing version (2026), read as an abstract only, renames it Affective-PBLBench and adds a branch evaluating students' affective states for preliminary mental health screening.

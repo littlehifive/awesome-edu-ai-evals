@@ -1,0 +1,52 @@
+id: knowshiftqa
+name: KnowShiftQA
+kind: benchmark
+year: 2024
+summary: 3,005 English multiple-choice questions on physics, chemistry, biology, geography and history textbook passages whose facts and answers were deliberately altered, testing whether retrieval-augmented models answer from the textbook; scored by answer accuracy and retrieval recall.
+readme_section: knowledge_exam
+links:
+  paper: https://aclanthology.org/2025.acl-short.16/
+  arxiv: '2412.08985'
+  doi: 10.18653/v1/2025.acl-short.16
+  code: https://github.com/HKUST-KnowComp/KnowShiftQA
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Passages come from open-access textbooks (OpenStax physics, chemistry and biology; a Saylor Academy world regional geography course; an OER Commons world history course); the paper gives no country for them.
+  localization: native
+  lead_institution_countries:
+  - HKG
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - llm_generated
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  - social_studies
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3,005 questions over 2,205 textbook passages
+provenance:
+  records:
+  - r_a80f490aeb
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper's title says K-12 and its dataset description says middle-school curriculum, while the named sources include OpenStax Chemistry 2e and Biology 2e, which are college-level books; lower_secondary follows the paper's wording. Questions were drafted with Claude-3.5-Sonnet from knowledge-graph triplets and verified by postgraduate NLP students (location not stated; Appendix B). License MIT from the repository; the appendix lists the textbooks' own licenses (CC BY 4.0 and, for history, CC BY-NC).

@@ -1,0 +1,48 @@
+id: guideeval
+name: GuideEval
+kind: benchmark
+year: 2025
+summary: 5,177 evaluation samples built from 800 dialogues between learners and a Socratic tutoring platform on middle-school science problems, with paired learner states, on which an LLM judge scores how a model perceives the state, adapts instruction and asks guiding questions.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2508.06583
+  arxiv: '2508.06583'
+  doi: 10.18653/2026.findings-emnlp.1588
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - UNKNOWN
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: The platform is not disclosed.
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - real_user_queries
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 5,177 samples from 800 dialogues (5,124 turns)
+provenance:
+  records:
+  - r_a2d299d9aa
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: No download link was found in the paper. The sources don't state the dialogue language. GPT-4o-mini is the judge; agreement with human labels is 89-97% (Table 3). The human labels are not shown as released.

@@ -1,0 +1,52 @@
+id: edumuse
+name: EduMUSE
+kind: benchmark
+year: 2026
+summary: 40,971 exercises from 39 OpenStax undergraduate textbooks (15,297 with official solutions), with figures and the matching textbook subsection, used to test vision-language models' answers with and without instructional context.
+readme_section: knowledge_exam
+links:
+  paper: https://aclanthology.org/2026.bea-1.25/
+  doi: 10.18653/v1/2026.bea-1.25
+  huggingface:
+  - upb-nlp/EduMUSE
+  code: https://anonymous.4open.science/r/EduMUSE-1EF8/
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - ROU
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 40,971 exercises (15,297 with solutions; 7,195 multiple choice)
+provenance:
+  records:
+  - r_f603d6df4d
+  - r_2c34e2667e
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Counts from Section 3.3. Multiple-choice accuracy is the reported task test; subsections are chosen by solution likelihood under a vision-language model and are not human-verified.

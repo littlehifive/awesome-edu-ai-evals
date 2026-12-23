@@ -1,0 +1,54 @@
+id: gaokao-bench
+name: GAOKAO-Bench
+kind: benchmark
+year: 2023
+summary: 2,811 questions from China's national Gaokao papers of 2010-2022 across nine subjects (1,781 objective, 1,030 subjective), with objective items matched to answer keys and subjective answers graded by teachers or by an LLM judge using marking criteria.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2305.12474
+  arxiv: '2305.12474'
+  code: https://github.com/OpenLMLab/GAOKAO-Bench
+  huggingface:
+  - RUCAIBox/gaokao-bench
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  curricula:
+  - Gaokao
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  - educator_rating
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 2,811 questions
+provenance:
+  records:
+  - r_aea3d4588f
+  - r_2a13d07302
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Counts from Table 3; the running text of Section 2.2 swaps the objective and subjective totals. Two teachers graded each subjective response; those scores are not known to be released. License is from the GitHub repository. RUCAIBox/gaokao-bench is a third-party re-upload of the multiple-choice and related subsets (Apache-2.0 on its card). The authors also released a 2023 objective-question supplement (OpenMLLab/GAOKAO-Bench-2023).

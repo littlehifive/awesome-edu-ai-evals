@@ -1,0 +1,38 @@
+id: mmmc
+name: MMMC
+kind: benchmark
+year: 2025
+summary: 117 educational topics taken from 3Blue1Brown lecture videos in 13 areas of math and related fields (456 units with sub-clips), for which a model must produce a teaching video through code, scored by a vision-language-model judge on five aesthetic and accuracy criteria, code efficiency, and TeachQuiz, a quiz-based measure of how much an unlearned model recovers by watching.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2510.01174
+  arxiv: '2510.01174'
+  huggingface: [YanzheChen/MMMC]
+  code: https://github.com/showlab/Code2Video
+  website: https://showlab.github.io/Code2Video/
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Topics come from the 3Blue1Brown YouTube channel; the paper gives no country.
+  localization: native
+  lead_institution_countries: [SGP]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math, computer_science, science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 117 long-form videos and 339 sub-clips (456 units)
+provenance:
+  records: [r_ef3c0a2fb9]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Topic strings were extracted by an LLM from video titles and descriptions. License MIT is from the GitHub repository; the dataset card states none. A small human study (middle school and undergraduate volunteers) checks the automatic scores. Items are learning topics, not questions; the scored output is a video.

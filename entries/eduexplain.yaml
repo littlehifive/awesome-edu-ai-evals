@@ -1,0 +1,50 @@
+id: eduexplain
+name: EduExplain
+kind: benchmark
+year: 2026
+summary: 321 validated learner queries over 6,921 typed text and figure resources from Indian (NCERT) secondary science textbooks, with human-validated explanation sets and 741 reference storyboards; systems are scored on retrieving a sufficient resource set (GoldSet F1, concept coverage) and on structuring it into a timed plan.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2611.00802
+  arxiv: '2611.00802'
+  code: https://github.com/data-iitd/eduexplain
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - IND
+  localization: native
+  lead_institution_countries:
+  - IND
+  curricula:
+  - NCERT
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - science
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 321 queries, 6,921 resources, 741 reference storyboards (plus 992 unvalidated silver queries)
+provenance:
+  records:
+  - r_8094a06745
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Queries, proposed gold sets and storyboards are LLM-generated (Qwen2.5) and validated on samples by four annotators whose country and background aren't stated. The source says secondary-level textbooks; the released resource IDs show classes 10 to 12, so only upper_secondary is listed. Data files are in the GitHub repo; no license file.

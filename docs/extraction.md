@@ -33,7 +33,11 @@ its GitHub repo, a blog post or report about it.
    The kind follows what is described, not whether it was released: test items and scoring make a
    `benchmark` even when the items are withheld (`open_data: closed`); criteria or a rubric make an
    `eval_framework`. A student-work dataset counts when it carries human scores, labels or feedback
-   that an AI's output can be checked against; raw student work with none is `training_data`.
+   that an AI's output can be checked against; raw student work with none is `training_data`. A
+   paper about a system or method that also releases a test set others can reuse makes an entry for
+   that test set; if it releases only training data or the system, it is `model_or_method`. Attacks
+   and robustness tests on educational AI (adversarial essays against an AI grader, jailbreaks of a
+   tutor) count when they release the attack items or a reusable protocol.
 
    Otherwise exclude it, with one of these reasons:
    - `study_no_release`: a one-off evaluation that releases no reusable set or rubric.
@@ -49,6 +53,12 @@ its GitHub repo, a blog post or report about it.
      card or files**; or a web page that only says an evaluation happened, with no items, criteria
      or scoring described.
    - `not_found`: the sources can't be reached **and** the abstract is too thin to fill the entry.
+     When arXiv versions differ, describe the latest. A gated Hugging Face dataset's public card and
+     file list may be read (the files themselves need approval): set `open_data: gated`.
+     A benchmark known only from its abstract, with no release found, is still an entry when the
+     abstract describes its items and scoring: `confidence: low`, `open_data: unknown`, flagged. When a
+     paper's release link is dead, use `open_data: unknown`, give the dead link in `provenance.notes`,
+     and flag it.
      An empty dataset card is not `not_found` if the files or the paper show the items: look at the
      file listing (`curl -s https://huggingface.co/api/datasets/<id>/tree/main`) before excluding.
 
@@ -110,7 +120,9 @@ its GitHub repo, a blog post or report about it.
 
    `decision` is `entry` (new file), `merged` (added to an existing entry; give its `entry_id`), or
    `exclude` (give the `reason` code and a few words). A candidate that holds two or more distinct
-   benchmarks gets one line per entry, all with the same `cid`. Set `needs_review: true`, with a one-line
+   benchmarks gets one line per entry, all with the same `cid`. The validator then warns that those
+   entries share a paper ID; that is expected, so ignore it, and ignore warnings about entries that
+   aren't yours. Set `needs_review: true`, with a one-line
    `review_note`, whenever you are unsure: an exclusion of a public dataset in a language other than
    English or from a low- or middle-income country, a `too_thin` or `not_found` call, a scope edge
    case, or facts you couldn't check. Review agents read every flagged decision.
@@ -133,7 +145,15 @@ when it is large, so the batch fits in your context.
 
 Spend about three to five tool calls per candidate when the bundle is good, up to eight when it
 isn't, so 50 to 90 for a batch of 15; go further only for benchmarks that are clearly in scope and
-missing key facts. Don't edit files outside `entries/` and `search/extraction/`. Several agents
+missing key facts. Don't edit files outside `entries/` and `search/extraction/`, except to add to
+`data/claude_off_limits.yaml` and `search/missed_candidates.txt` (one line per likely benchmark you
+noticed that is outside your batch and has no entry: name, venue or link, a few words). Never open a
+URL listed in the off-limits file. If a license or terms of use bar access
+or use by Anthropic, Claude or AI systems, stop reading that source, don't use what you read there,
+build the entry from the other sources (or exclude it as `not_found` if there are none), add the URL
+to that file, and flag the decision. Create a new entry file only with a write that fails if the
+file exists (Python `open(path, "x")`); if it fails, another agent got there first: read that entry
+and merge into it rather than replacing it. Several agents
 run at once: put helper scripts and temporary files only in your own folder,
 `search/work/tmp/<batch>/` (for example `search/work/tmp/b042/`), never in a shared one. If a site
 blocks automated access (a login wall, a bot check, a rate limit), don't work around it with spoofed

@@ -1,0 +1,37 @@
+id: pheb
+name: PHEB (Portuguese High School Exams Benchmark)
+kind: benchmark
+year: 2026
+summary: 3,575 questions (1,819 multiple-choice, 1,756 open-ended with official grading rubrics) from Portuguese national high school exams of 2006 to 2023 in six subjects; multiple-choice items are scored by accuracy and open answers against the rubrics by human graders, with an LLM judge tested as a substitute.
+readme_section: multilingual_regional
+links:
+  paper: http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.367.pdf
+  doi: 10.63317/2o3fvueefvwj
+  huggingface: [amalia-llm/pt_exams]
+  code: https://github.com/AMALIA-LLM/pheb
+license: null
+open_data: open
+geography:
+  item_languages: [Portuguese]
+  item_origin_countries: [PRT]
+  localization: native
+  lead_institution_countries: [PRT]
+  curricula: [Portuguese national curriculum]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, educator_rating, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 3,575 questions (1,819 multiple-choice, 1,756 open-ended)
+provenance:
+  records: [r_99903112b8, r_8c7a8e75aa]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Read the LREC 2026 paper. Exams are from IAVE, Portugal's assessment institute. The Hugging Face dataset amalia-llm/pt_exams holds the multiple-choice set; the AMALIA technical report (arXiv 2603.26511) reuses it (about 1.8K multiple-choice and 1.8K open questions) and grades 336 Portuguese open questions with Gemini 2.5 Pro. No license on the dataset card or repository. Open answers were graded by three native European Portuguese speakers (two linguists, one biologist), not described as teachers, so educator_rating stands for domain-expert grading.

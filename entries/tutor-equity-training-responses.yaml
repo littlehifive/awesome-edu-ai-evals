@@ -1,10 +1,10 @@
 id: tutor-equity-training-responses
 name: Tutor Equity Training Open Responses
 kind: benchmark
-year: 2025
-summary: Human-scored open responses by US undergraduate tutors to two scenario-based equity training lessons (243 annotated responses), with rubrics, used to score LLM grading by accuracy and F1.
+year: 2024
+summary: Open responses by US college-student tutors in six scenario-based advocacy and equity training lessons, released with rubrics and prompts and scored 0 or 1 by researchers (including a 243-response two-lesson subset), used to score LLM grading against the human codes.
 readme_section: assessment_feedback
-links: {paper: 'https://arxiv.org/abs/2501.06658', arxiv: '2501.06658', code: 'https://github.com/conradborchers/bert-llm-open-response', website: 'https://pslcdatashop.web.cmu.edu/DatasetInfo?datasetId=6250'}
+links: {paper: 'https://arxiv.org/abs/2412.10267', arxiv: '2412.10267', doi: 10.1145/3706468.3706530, code: 'https://github.com/CMU-PLUS/LAK2025-Advocacy', website: 'https://pslcdatashop.web.cmu.edu/DatasetInfo?datasetId=6250'}
 license: null
 open_data: gated
 geography:
@@ -15,7 +15,7 @@ geography:
 origin:
   builder_types: [academic]
   item_provenance: [student_work]
-  venue: preprint
+  venue: peer_reviewed
 facets:
   subjects: [pedagogy, socioemotional]
   education_levels: [higher_education]
@@ -23,10 +23,10 @@ facets:
   eval_methods: [automatic_metric]
   rated_responses: false
   modality: [text]
-  size: 243 annotated responses from two lessons (79 and 164)
+  size: six lessons, 790 lesson completions by 234 tutors
 provenance:
-  records: [r_16b5fbdfb4]
+  records: [r_16b5fbdfb4, r_05efb708c1, r_cc16db9ae2]
   extracted: '2026-12-23'
   read_full_text: true
   confidence: high
-  notes: Response data is on PSLC DataShop (account needed); rubrics, lessons and prompts are on GitHub. The paper also mentions 291 lesson completions from 243 students, so the 243 count is ambiguous (79 + 164 also equals 243). No license stated.
+  notes: "Response data is on PSLC DataShop (account needed); rubrics, lessons and prompts are on GitHub. LAK 2025 release: six lessons (arXiv 2412.10267, datasetId 6250) and the Helping Students Manage Inequity lesson with 81 tutors (arXiv 2412.11255, https://github.com/CMU-PLUS/LAK2025-Inequity, datasetId 6251). A later comparison of BERT and GPT graders (arXiv 2501.06658, https://github.com/conradborchers/bert-llm-open-response) uses 243 responses from two of the lessons (79 and 164); it also mentions 291 lesson completions from 243 students, so that count is ambiguous. DataShop files were not opened. No license stated."

@@ -1,0 +1,52 @@
+id: eduframetrap
+name: EduFrameTrap
+kind: benchmark
+year: 2026
+summary: 1,620 short multi-turn tutoring traps (180 misconception families; 486 dev, 1,134 test) across six STEM and economics domains, where a simulated student pressures the tutor to endorse a misconception, scored by two LLM judges with human adjudication.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2605.14604
+  arxiv: '2605.14604'
+  code: https://github.com/KasneciLab/eduframetrap-icml2026
+  doi: 10.48550/arxiv.2605.14604
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - DEU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  - social_studies
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 1,620 dialogues (486 dev, 1,134 test) from 180 trap families
+provenance:
+  records:
+  - r_06079d55d7
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Counts are line counts of the released JSONL files. Seed examples are manually authored and expanded by an LLM builder-validator pipeline. The PMLR page (v306, kasneci26a) is the published version of this position paper. Run logs with judge and human labels are in data/runs.zip (not opened). No license file.

@@ -1,0 +1,40 @@
+id: linguistic-knowledge-benchmark
+name: Linguistic Knowledge Benchmark
+kind: benchmark
+year: 2026
+summary: "137 English and 135 Kiswahili multiple-choice and short-answer questions, written in English, on the language features behind early-grade literacy, generated from curriculum and teaching materials, reviewed by experts and scored by answer matching and a three-LLM judge vote."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2611.34823
+  arxiv: "2611.34823"
+  doi: 10.48550/arxiv.2611.34823
+  huggingface: [AI-for-Education/English-Linguistic-Knowledge-Benchmark, AI-for-Education/Kiswahili-Linguistic-Knowledge-Benchmark]
+  code: https://github.com/Fab-Inc/qa-benchmarks-monorepo
+  website: https://www.fab-ai.org/benchmarks?benchmarkType=foundational-literacy
+license: null
+open_data: gated
+geography:
+  item_languages: [English, Swahili]
+  item_origin_countries: [KEN, GBR]
+  item_origin_note: Kiswahili items are built from Kenyan curriculum designs, Tusome books and reference grammars; English items from United Kingdom curriculum, test mark schemes and phonics guidance.
+  localization: native
+  lead_institution_countries: [GBR]
+  curricula: [Kenya KICD curriculum designs, Tusome, National curriculum in England]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [llm_generated, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [reading_literacy, pedagogy]
+  education_levels: [early_childhood, primary]
+  intended_users: [teacher]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 137 English and 135 Kiswahili items (20 of each public)
+provenance:
+  records: [r_7816a542e0]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "20 items per language are on Hugging Face (auto-gated, sign-up needed); the full sets are available to researchers on request, so open_data is gated. No data license was seen (CC BY 4.0 on the arXiv page covers the paper). Lead country GBR is assumed for Fab AI, as in decodability-assessment; the paper excerpts give no location. Kiswahili items were reviewed by a pedagogy expert and then a native-speaker literacy expert, English items by one expert; their locations are not stated. Items are tagged pre-primary to beyond Grade 5, but the released Kiswahili set drops Grade 0. Intended use is evaluating models for early-grade literacy material, so intended_users is teacher by implication."

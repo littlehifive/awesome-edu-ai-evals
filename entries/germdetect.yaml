@@ -1,0 +1,32 @@
+id: germdetect
+name: GermDetect
+kind: benchmark
+year: 2025
+summary: Token-level verb placement error detection datasets for learners of Germanic languages (Afrikaans, German, Dutch, Faroese, Icelandic, Danish, Norwegian, Swedish), made by inducing errors into Universal Dependencies sentences and scored by F0.5.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2025.bea-1.59/', doi: 10.18653/v1/2025.bea-1.59, code: 'https://github.com/noahmanu/gerlangmod'}
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Afrikaans, German, Dutch, Faroese, Icelandic, Danish, Norwegian, Swedish]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [DEU]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, programmatic]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 275,166 sentences across splits (33,425 test), version 1.1
+provenance:
+  records: [r_1aafc5455e]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: 'Scope edge case: errors are synthetic, not from learners, and only mBERT classifiers were tested (no generative model). Sentence counts summed from the repository''s dataset_statistics_v1_1.txt. Version 1.0 had a phrase-order bug fixed in 1.1. License is the repository''s; source Universal Dependencies treebanks are CC BY 4.0.'

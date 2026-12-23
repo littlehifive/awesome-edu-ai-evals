@@ -1,0 +1,34 @@
+id: eduqs
+name: EduQS
+kind: benchmark
+year: 2025
+summary: Chinese multimodal K-12 questions (fill-in-the-blank, multiple-choice and open-ended, with images, answers and worked solutions) from middle and high school biology, chemistry, physics, history, geography and math, scored against the answer key.
+readme_section: multilingual_regional
+links:
+  huggingface: [chaosY/EduQS]
+  website: https://huggingface.co/datasets/chaosY/EduQS
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [unknown]
+  venue: grey_literature
+facets:
+  subjects: [multi_subject]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: about 600 released validation questions (12 files of 50 lines); card claims 52,056
+provenance:
+  records: [r_9a9dbc1b2c]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: low
+  notes: Dataset card only, no paper. The card describes 52,056 questions, but only a val split of 12 JSONL files (6 subjects x middle and high) with 50 lines each was found. The card gives no scoring protocol (answer keys are provided), no source for the questions and no country.

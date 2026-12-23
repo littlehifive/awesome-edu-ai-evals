@@ -1,0 +1,54 @@
+id: hskbenchmark
+name: HSKBenchmark
+kind: benchmark
+year: 2025
+summary: 30 writing topics from real HSK exams on which LLMs, tuned stage by stage to simulate learners of Chinese as a second language at HSK levels 3 to 6, are scored on grammar coverage, errors, lexical and syntactic complexity and holistic quality by automatic measures and a fine-tuned scorer.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2511.15574
+  arxiv: '2511.15574'
+  doi: 10.1609/aaai.v40i46.41303
+  code: https://github.com/CharlesYang030/HSKB
+  huggingface:
+  - CharlesYeung001/Curriculum_Tuning_Training_Data
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  curricula:
+  - HSK
+  - Chinese Proficiency Grading Standards for International Chinese Language Education
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - writing
+  education_levels:
+  - unspecified
+  intended_users:
+  - unspecified
+  eval_methods:
+  - trained_scorer
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 30 test writing topics (with level-based training data)
+provenance:
+  records:
+  - r_7aec9916cb
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Scope edge case: the model simulates second-language learners, with the stated aim of studying language acquisition rather than training teachers or testing tutors. Topics come from the HSK Dynamic Composition Corpus v2.0 (Beijing Language and Culture University). The Hugging Face dataset is the training data linked from the repository, not the test topics; its card was not read.'

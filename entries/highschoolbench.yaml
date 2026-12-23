@@ -1,0 +1,66 @@
+id: highschoolbench
+name: HighSchoolBench
+kind: benchmark
+year: 2026
+summary: 9,856 multiple-choice and open-ended questions, many with figures and tables, from 24 US-based national, international and state assessments and academic competitions for grades 9-12, scored by exact match for multiple choice and by answer-match and overlap metrics for open-ended answers.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2612.20086
+  arxiv: '2612.20086'
+  doi: 10.5281/zenodo.24169333
+  huggingface:
+  - SciKnowOrg/HighSchoolBench-MCQ
+  - SciKnowOrg/HighSchoolBench-OEQ
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - DEU
+  item_origin_note: US national and state assessments and US olympiads, plus international programmes such as the International Baccalaureate.
+  curricula:
+  - SAT
+  - PSAT
+  - Advanced Placement
+  - International Baccalaureate
+  - NAEP
+  - New York Regents
+  - MCAS
+  - Pennsylvania Keystone Exams
+  - STAAR
+  - Virginia Standards of Learning
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 9,856 questions (6,904 multiple-choice, 2,952 open-ended); about 80% reserved for testing
+provenance:
+  records:
+  - r_3bdca7d3ca
+  - r_72a0080ce6
+  - r_fcdc538ac4
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: License CC BY 4.0 is from the Zenodo record; the Hugging Face cards state none. The licenses of the underlying exam materials (for example College Board and IB) were not checked. Record r_72a0080ce6 (DOI 10.15488/22429) is a thesis from the same author on the same corpus; only its DOI metadata was seen.

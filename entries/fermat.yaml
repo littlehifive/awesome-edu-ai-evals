@@ -1,0 +1,38 @@
+id: fermat
+name: FERMAT
+kind: benchmark
+year: 2025
+summary: 2,244 photographed handwritten solutions to 609 grade 7-12 math problems with deliberately introduced errors, on which vision-language models are scored for detecting, localizing and correcting the errors against gold answers.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.18653/v1/2025.acl-long.720
+  arxiv: "2501.07244"
+  doi: 10.18653/v1/2025.acl-long.720
+  huggingface: [ai4bharat/FERMAT]
+  code: https://github.com/AI4Bharat/FERMAT
+license: CC-BY-4.0
+open_data: gated
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Problems were taken from widely used grade 7-12 math textbooks and competitive exams; the paper does not name the books, exams or countries in the text read.
+  localization: native
+  lead_institution_countries: [IND]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, exam_questions, llm_generated, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [image, text]
+  size: 2,244 handwritten solutions from 609 problems
+provenance:
+  records: [r_d2b613b5f2]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Errors were generated with GPT-4o under a manually designed perturbation taxonomy (computational, conceptual, notational, presentation, plus superficial changes) and hand-copied by 43 annotators; the solutions are not real student work. Error detection is scored by balanced accuracy, and a GPT-4o evaluator is used for other tasks. HF dataset is gated with automatic approval and tagged CC-BY-4.0; the code repository is MIT."

@@ -1,0 +1,38 @@
+id: coachme
+name: CoachMe figure skating and boxing datasets
+kind: benchmark
+year: 2025
+summary: Skeleton sequences of learners' figure skating jumps and boxing punches paired with coaches' written corrective instructions, on which models generate coaching feedback scored by text metrics, an LLM judge and coach ratings.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2025.acl-long.1413/
+  arxiv: "2509.11698"
+  doi: 10.18653/v1/2025.acl-long.1413
+  code: https://github.com/MotionXperts/CoachMe-Dataset
+  website: https://motionxperts.github.io/
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The sources do not say where the skating and boxing videos were recorded.
+  localization: unknown
+  lead_institution_countries: [TWN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, educator_written, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge, educator_rating]
+  rated_responses: false
+  modality: [image, text]
+  size: figure skating 177 training and 40 test videos; boxing 163 training and 41 test clips
+provenance:
+  records: [r_a222dbe771]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Scope edge case: physical-education coaching where the input is a motion skeleton taken from video (coded as image modality; no videos are released) and the output is instruction text. Video and clip counts from Table 1 of the paper; the dataset README counts 287/64 figure skating records (one per marked error interval) and adds a 2025 boxing set of 112/28 clips recorded after the paper. License from the dataset repository description (CC BY-NC 4.0). GPT-4o augmented the coach sentences. Item language checked in figure_skating/test.json (English coach sentences)."

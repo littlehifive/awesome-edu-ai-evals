@@ -1,0 +1,50 @@
+id: leaf
+name: LEAF
+kind: benchmark
+year: 2024
+summary: English learners' essays from the EssayForum website paired with an educational consultant's free-form written feedback (4,918 pairs in the released version), where generated essay feedback is scored with BERTScore, ROUGE and human ratings.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2024.naacl-short.36/
+  doi: 10.18653/v1/2024.naacl-short.36
+  code: https://github.com/shabnam-b/LEAF
+license: custom
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  - research_or_funder
+  item_provenance:
+  - student_work
+  - web_forum
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 4,918 essay-feedback pairs (500 test, 400 dev, 4,018 train)
+provenance:
+  records:
+  - r_68c642838b
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: 'Size and splits from the repository README (version 2, feedback from one consultant only); the paper reports about 6K pairs. Data use: the README says EssayForum allowed research use with attribution. The paper''s human evaluation used six evaluators with NLP or linguistics experience; their ratings were not seen in the release. Second and third authors are at Educational Testing Service.'

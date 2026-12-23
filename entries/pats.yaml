@@ -1,0 +1,53 @@
+id: pats
+name: PATS
+kind: benchmark
+year: 2026
+summary: Simulated English tutor-student dialogues about 10 stories and 10 pictures for third graders with 32 personality profiles, with expert teachers' pairwise preferences between tutoring methods on five dimensions such as motivation, engagement and empathy.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2601.08402
+  arxiv: '2601.08402'
+  code: https://github.com/donya-rooein/PATS
+  website: https://donya-rooein.github.io/PATS/demo.html
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - ITA
+  item_origin_note: Stories come from ourlittlejoys.com and pictures from freepik.com; dialogues are LLM-simulated. The personality profiles were chosen from a survey of students at a high school in Verona, Italy.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - reading_literacy
+  education_levels:
+  - primary
+  intended_users:
+  - learner
+  eval_methods:
+  - educator_rating
+  - rubric_llm_judge
+  - simulated_learner
+  rated_responses: true
+  modality:
+  - text
+  - image
+  size: 20 tasks (10 stories, 10 images), 32 personality profiles, 1,920 simulated dialogues; 40 dialogue pairs rated by teachers (120 annotations)
+provenance:
+  records:
+  - r_a1a0a6f99a
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Mainly a method paper (the PATS strategy selector and a taxonomy of 17 strategies), entered for the released dialogues and teacher preferences. The repository has 320 dialogues in each of six task files (three tutor variants by stories and images) and four annotation batches of 30 comparisons; the MIT license is from the repository. Venue is EACL 2026 per the README. Rater location is not stated. The private student chat logs are not released.

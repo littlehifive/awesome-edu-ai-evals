@@ -1,0 +1,38 @@
+id: livek12bench
+name: LiveK12Bench
+kind: benchmark
+year: 2026
+summary: "2,114 math, physics, chemistry and biology questions from 2026 Chinese high school exam papers, in Chinese and English with some diagrams, scored on final answers, LLM-judged reasoning errors, efficiency and a weighted mock-exam score."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2605.26781
+  arxiv: "2605.26781"
+  doi: 10.1007/978-3-032-36846-1_32
+  huggingface: [Shawn-wxh/livek12bench]
+  code: https://github.com/QQ-MM/LiveK12Bench
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [CHN]
+  item_origin_note: Chinese high school exam papers published in 2026; English versions are translations.
+  localization: mixed
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 2,114 questions (1,487 in the March 2026 batch, 627 in May 2026), each in Chinese and English
+provenance:
+  records: [r_a7f7b7ee5f]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Counts and CC BY-NC 4.0 license from the Hugging Face card. Full-page images for the image-only exam mode are available by email. The dataset is meant to grow with new exam papers. localization is mixed because the English splits are translations. Lead country from Tencent PCG and Zhejiang University."

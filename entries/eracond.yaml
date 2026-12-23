@@ -1,0 +1,50 @@
+id: eracond
+name: ErAConD
+kind: benchmark
+year: 2021
+summary: 186 English chatbot conversations by second-language speakers recruited on Mechanical Turk, with 1,735 learner turns corrected by annotators and errors graded by severity, for grammatical error correction scored with F0.5.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2022.naacl-main.5/
+  arxiv: '2112.08466'
+  doi: 10.18653/v1/2022.naacl-main.5
+  huggingface:
+  - xunyuan/eracond
+  code: https://github.com/yuanxun-yx/eracond
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - learner_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 186 dialogues, 1,735 user turns
+provenance:
+  records:
+  - r_b2a6d2ed03
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: No generative model was tested; the paper fine-tunes and evaluates the GECToR tagging model with 20% of dialogues as test set over five runs. Speakers are intermediate-or-better L2 English speakers who chatted with BlenderBot; their location is not stated. The two annotators were graduate-student native English speakers.

@@ -1,0 +1,37 @@
+id: iqraeval-2025
+name: Iqra’Eval 2025 (QuranMB)
+kind: benchmark
+year: 2025
+summary: 'Arabic Qur''anic recitation recordings (QuranMB test set: 98 verses read by 18 native Arabic speakers who deliberately produced specified pronunciation errors) for mispronunciation detection and diagnosis, scored on phoneme-level F1, precision, recall, false rejection, false acceptance and diagnosis error rates.'
+readme_section: voice
+links:
+  paper: https://aclanthology.org/2025.arabicnlp-sharedtasks.61/
+  doi: 10.18653/v1/2025.arabicnlp-sharedtasks.61
+  huggingface: [IqraEval/QuranMB.v2, IqraEval/test_references, IqraEval/Iqra_train, IqraEval/Iqra_TTS]
+  website: https://huggingface.co/spaces/IqraEval/Leaderboard
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Arabic]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Speakers are native Arabic speakers; where they were recorded isn't stated. The text is Qur'anic verses read in Modern Standard Arabic style.
+  localization: native
+  lead_institution_countries: [DEU, SAU]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [role_play, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, other_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [voice]
+  size: 'Test: 98 verses from 18 speakers, about 2.2 hours (1,642 clips on Hugging Face)'
+provenance:
+  records: [r_c2bab2c8e9]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Shared-task overview paper (Section 2). Errors were acted by speakers following on-screen instructions and the test set was annotated by three Arabic linguistic annotators; item_provenance role_play is the closest value. Participants' systems are speech models (Whisper, wav2vec2) predicting phonemes, not tutors. The Hugging Face test split of QuranMB.v2 holds audio only; reference phonemes are in IqraEval/test_references. License from the QuranMB.v2, Iqra_train and Iqra_TTS cards; test_references states none.

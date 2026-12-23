@@ -1,0 +1,37 @@
+id: intrex
+name: IntrEx
+kind: benchmark
+year: 2025
+summary: 7,118 turn-level and 5,801 sequence-level judgments by second-language learners of how interesting (and expected to be interesting) messages are in English teacher-student chat lessons, which models predict, scored by AC2 agreement with the human ratings.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2025.findings-emnlp.1191/
+  arxiv: '2509.06652'
+  doi: 10.18653/v1/2025.findings-emnlp.1191
+  huggingface: [XingweiT/IntrEx-turn, XingweiT/IntrEx-sequence]
+  code: https://github.com/Xingwei-Tan/IntrEx
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [GBR]
+origin:
+  builder_types: [academic]
+  item_provenance: [human_teaching_transcripts, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 7,118 turn-level and 5,801 sequence-level rating pairs over up to 260 lesson conversations
+provenance:
+  records: [r_85710dbc72]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Conversations are from the Teacher-Student Chatroom Corpus v2 (260 lessons, 2 teachers, 12 students); their country isn't stated. Raters were Prolific participants who learned English as a second language (location not stated), so rater_countries is omitted. Each item has three ratings. Turn-level annotations (64 conversations) are the test set, sequence-level (259 conversations) the training set.

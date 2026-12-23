@@ -1,0 +1,37 @@
+id: edu-1-0
+name: EDU 1.0 (Educational Due Diligence for Foundation Models)
+kind: benchmark
+year: 2026
+summary: 10,012 selected- and constructed-response items from teacher certification and recruitment exams in the United States (Praxis), China (NTCE) and India (KVS), scored by answer key or by a two-model LLM judge panel using rubrics.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2609.28484
+  arxiv: '2609.28484'
+  huggingface: [EDU-Foundation/EDU-1.0]
+  website: https://ecnu-innospark.github.io/EDU
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese, Hindi]
+  item_origin_countries: [USA, CHN, IND]
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [Praxis, NTCE, KVS teacher recruitment examinations]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [pedagogy, multi_subject]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 10,012 items in the paper (NTCE 4,688, KVS 3,421, Praxis 1,903); the public release has 5,392
+provenance:
+  records: [r_2b7fef0dc1, r_c5dbedb379]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The released Hugging Face set (5,392 items: China 1,793, US 1,898, India 1,701) is smaller than the paper''s and is described as items covering knowledge assessed by the three exams. The paper''s own data and code links (keqianli/EDU, ECNU-innoSpark/EDU) were not publicly reachable on 2026-12-23. Three education experts scored 500 constructed responses (Krippendorff alpha 0.898; judge panel Spearman 0.864, QWK 0.783). Levels are higher_education because the items test teacher candidates.'

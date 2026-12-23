@@ -1,0 +1,53 @@
+id: errorradar
+name: ErrorRadar
+kind: benchmark
+year: 2024
+summary: 2,500 multimodal primary and middle-school math problems with a student's wrong answer and solution steps from an education company's question bank, for locating the first wrong step and classifying the error, scored by accuracy.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2410.04509
+  arxiv: '2410.04509'
+  huggingface:
+  - ErrorRadar/ErrorRadar
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - implementer
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - student_work
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 2,500 problems
+provenance:
+  records:
+  - r_5eea1a6f75
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper says K-12; the released CSV labels study_level primary (1,180) or middle (1,320). Text in the CSV is English; images are linked by URL and their language was not surveyed, and the paper doesn't say whether the text was translated. The source is described only as 'a global educational organization' (the lead company is Squirrel AI; CHN is its headquarters, not given in the paper). Wrong answers are the most frequent incorrect answers; solution steps and labels come from about ten educational experts. Accepted to Findings of ACL 2026. No license on the dataset card. A third-party re-upload exists (HYUKI5/ErrorRadar__ErrorRadar).

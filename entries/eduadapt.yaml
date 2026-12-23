@@ -1,0 +1,38 @@
+id: eduadapt
+name: EduAdapt
+kind: benchmark
+year: 2025
+summary: 47,734 English science question-answer pairs (multiple choice and open-ended) labelled by grade band for grades 1 to 12, generated from Wikipedia, for testing whether LLM answers fit the grade level; open answers are scored by three LLM judges.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2510.17389
+  arxiv: '2510.17389'
+  doi: 10.18653/v1/2025.emnlp-main.1736
+  code: https://github.com/NaumanNaeem/EduAdapt
+  huggingface: [notefill/eduadapt]
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [ARE, CAN]
+  curricula: [Next Generation Science Standards]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science, computer_science, social_studies]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 47,734 QA pairs in train, development and test splits
+provenance:
+  records: [r_d421bab143, r_9b07fd6c62, r_f895e18afe]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Three Upwork reviewers with educational content backgrounds rated about 1,000 test pairs. License from the notefill/eduadapt card; that uploader was not confirmed to be an author. The GitHub repo states no license. Geography is one of the nine subjects.

@@ -1,0 +1,56 @@
+id: gaokao-eval
+name: GAOKAO-Eval
+kind: benchmark
+year: 2024
+summary: Full Chinese Gaokao papers across subjects and question types, including images, updated yearly, on which models released before the exam are tested and subjective answers are graded by 54 high school teachers.
+readme_section: knowledge_exam
+adapted_from:
+- gaokao-bench
+- gaokao-mm
+links:
+  paper: https://arxiv.org/abs/2412.10056
+  arxiv: '2412.10056'
+  code: https://github.com/open-compass/GAOKAO-Eval
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  curricula:
+  - Gaokao
+origin:
+  builder_types:
+  - industry_lab
+  - academic
+  item_provenance:
+  - exam_questions
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  - educator_rating
+  rated_responses: true
+  modality:
+  - text
+  - image
+  size: about 3,950 questions, about 490 new each year
+provenance:
+  records:
+  - r_9eec153e08
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Sizes from Table 1. The repository releases inference code, model answers with reference answers and teacher scores for the 2024 New Curriculum and National A papers; the question stems were not seen there (its README points to an external site), so open_data is unknown. rated_responses rests on the released grading results. Each question was scored by at least three teachers. No license file.

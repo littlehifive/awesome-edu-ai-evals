@@ -1,0 +1,52 @@
+id: equal-scores-unequal-choices
+name: Equal Scores, Unequal Choices
+kind: benchmark
+year: 2026
+summary: Test of whether LLM essay judges favour machine-written essays, using 37,848 rater-scored PERSUADE 2.0 and ASAP 2.0 student essays and machine-written essays for the same 15 prompts, compared by judges' 1-6 scores and choices between pairs scored equally.
+readme_section: safety
+adapted_from:
+- persuade-2
+- asap-2
+links:
+  huggingface:
+  - anonymus-author-8364587/essay-judges
+  website: https://huggingface.co/datasets/anonymus-author-8364587/essay-judges
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - student_work
+  - llm_generated
+  - adapted_dataset
+  venue: grey_literature
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 37,848 human essays, 840 raw machine essays from 14 models, 15 prompts
+provenance:
+  records:
+  - r_5b4834894c
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: Read the dataset card only; the paper it names was not found and the account is anonymous, so authorship and lead countries are unknown. USA origin and grade levels are taken from the PERSUADE 2.0 and ASAP 2.0 source corpora, not from the card. The release also holds the LLM judges' answers; these are model outputs, not human ratings.

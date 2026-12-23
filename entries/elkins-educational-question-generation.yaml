@@ -1,0 +1,50 @@
+id: elkins-educational-question-generation
+name: Educational question generation teacher assessment (Elkins et al.)
+kind: benchmark
+year: 2023
+summary: 68 Wikipedia passages on biology and machine learning with 612 InstructGPT questions controlled by Bloom's and difficulty levels, assessed by subject teachers on relevance, grammar, adherence, answerability and four-level usefulness.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2304.06638
+  arxiv: '2304.06638'
+  doi: 10.1007/978-3-031-36336-8_83
+  code: https://github.com/sabina-elkins/educational_CQG
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - CAN
+origin:
+  builder_types:
+  - academic
+  - implementer
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 68 context passages; 612 generated questions
+provenance:
+  records:
+  - r_5c5790ca0d
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper says raw results are available, but the released instructgpt_generated_candidates.csv has no rating columns, so rated_responses is false. The metric definitions are printed in the repository README. Annotators had biology teaching experience at high-school level or above, or university-level CS and math teaching experience; their location is not stated. The passages' intended level is not stated.

@@ -1,0 +1,35 @@
+id: educoqa
+name: EduCoQA
+kind: benchmark
+year: 2026
+summary: 511 Vietnamese university-admission counseling questions from high-school students and parents, with advisor answers and 262 official university passages, used to score retrieval of the supporting passage.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2026.findings-eacl.110/
+  huggingface: [longstnguyen/vire-educoqa]
+  code: https://github.com/longstnguyen/ViRE
+license: CC-BY-NC-4.0
+open_data: gated
+geography:
+  item_languages: [Vietnamese]
+  item_origin_countries: [VNM]
+  localization: native
+  lead_institution_countries: [VNM]
+origin:
+  builder_types: [academic]
+  item_provenance: [real_user_queries]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [upper_secondary]
+  intended_users: [learner, parent_caregiver]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 511 questions, 262 passages
+provenance:
+  records: [r_54850e7077]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: Read the HF card, not the ViRE paper. Part of the ViRE benchmark. The paper evaluates retrieval methods, not generative answers; the released advisor answers support RAG answering. HF access is granted automatically after a form.

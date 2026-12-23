@@ -1,0 +1,38 @@
+id: irlbench
+name: IRLBench
+kind: benchmark
+year: 2025
+summary: 1,700 long-form, partly multimodal questions with official marking schemes from twelve subjects of the 2024 Irish Leaving Certificate, in parallel English and Irish, with answers judged correct or incorrect by an LLM against the marking scheme and checked for Irish-language output.
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.1145/3770854.3785693
+  arxiv: '2505.13498'
+  doi: 10.1145/3770854.3785693
+  huggingface: [ReliableAI/IRLBench]
+  code: https://github.com/ReML-AI/IRLBench
+license: null
+open_data: open
+geography:
+  item_languages: [English, Irish]
+  item_origin_countries: [IRL]
+  localization: native
+  lead_institution_countries: [IRL]
+  curricula: [Irish Leaving Certificate]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 1,700 question and marking-scheme pairs (850 per language); 18.11% with images
+provenance:
+  records: [r_2936e05150]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Read the arXiv v1 preprint (May 2025), not the ACM version. Higher Level papers only; the Languages group is excluded. The judge is gemini-2.5-flash with a binary label (Section 3.3); no human validation of the judge is reported there. The Hugging Face card states no license. Question text and marking schemes were extracted by gemini-2.0-flash and checked by human annotators.

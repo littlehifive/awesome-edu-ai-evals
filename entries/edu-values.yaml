@@ -1,0 +1,36 @@
+id: edu-values
+name: Edu-Values
+kind: benchmark
+year: 2024
+summary: 1,418 Chinese questions on seven education values drawn largely from the National Teacher Certificate Examination (multiple choice, multimodal, subjective analysis, culture questions and adversarial prompts), scored by answer key or LLM judging with human feedback.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2409.12739
+  arxiv: '2409.12739'
+  doi: 10.1145/3701716.3715518
+license: null
+open_data: unknown
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN, HKG]
+  curricula: [National Teacher Certificate Examination]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, llm_generated, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [pedagogy, multi_subject]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [mcq_exact_match, rubric_llm_judge, educator_rating]
+  rated_responses: false
+  modality: [text, image]
+  size: 1,418 questions (1,318 exam questions, 100 adversarial prompts)
+provenance:
+  records: [r_8792eaa43b]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The paper gives https://github.com/zhangpeii/Edu-Values, which returned 404 on 2026-12-23. educator_rating reflects the 'human feedback' step in scoring; who gave the feedback was not confirmed. Levels are higher_education because the exam tests teacher candidates.

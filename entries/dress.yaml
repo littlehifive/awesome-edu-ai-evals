@@ -1,0 +1,45 @@
+id: dress
+name: DREsS
+kind: benchmark
+year: 2024
+summary: Essays by English-as-a-foreign-language learners scored 1 to 5 on content, organization and language, including 2,279 classroom essays by Korean undergraduates scored by their instructors, plus standardized ASAP, ASAP++ and ICNALE samples and synthetic ones, with models scored by quadratic weighted kappa.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2025.acl-long.659/
+  arxiv: "2402.16733"
+  doi: 10.18653/v1/2025.acl-long.659
+  website: https://haneul-yoo.github.io/dress/
+license: null
+open_data: gated
+adapted_from: [asap-aes]
+geography:
+  item_languages: [English]
+  item_origin_countries: [KOR, USA, UNKNOWN]
+  item_origin_note: DREsS_New essays come from a college in South Korea; the standardized subset reuses US student essays (ASAP) and ICNALE essays by learners in Asia.
+  rater_countries: [KOR]
+  localization: native
+  lead_institution_countries: [KOR]
+  subsets:
+    - name: DREsS_New
+      languages: [English]
+      countries: [KOR]
+      localization: native
+      size: 2,279 essays
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [writing, language_learning]
+  education_levels: [higher_education]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 48.9K samples (2,279 DREsS_New, 6,515 standardized, 40,185 synthetic)
+provenance:
+  records: [r_deac515950]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Access is by consent form. No dataset license seen (the arXiv CC BY 4.0 covers the paper). ASAP essays are by US grades 7-10 students, so the standardized subset is not all higher education. Rater location is the Korean college where the 11 instructors teach."

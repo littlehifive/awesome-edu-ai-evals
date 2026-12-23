@@ -1,0 +1,32 @@
+id: int-bench
+name: Int-Bench
+kind: benchmark
+year: 2026
+summary: 1,500 code debugging, math and brain-teaser problems on which an LLM teacher watches a simulated student reason and decides whether, when and how to intervene, scored on intervention frequency, timing and the effect on the student solving the problem and a related one.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2607.21306', arxiv: '2607.21306', doi: 10.48550/arxiv.2607.21306}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, web_forum, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math, computer_science, other_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,500 problems (500 per domain); 300 reference-variant pairs
+provenance:
+  records: [r_ce144295a0]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: No code or data link found on the arXiv page or HTML version, so open_data is unknown. Problems are sampled from DebugEval and MATH-500 and scraped from the Braingle puzzle site; variants are LLM-generated. The paper doesn't name the item language; English is inferred from the source sets. Human teachers (50 Prolific participants) are a comparison group, not raters.

@@ -1,0 +1,50 @@
+id: dist-retrieval-mcq
+name: Distractor reuse benchmark (dist-retrieval)
+kind: benchmark
+year: 2022
+summary: 298 multiple-choice questions for secondary school students in six subjects with their manually created distractors and a 77,000-item multilingual distractor pool, used to test models that suggest distractors, scored with automated ranking metrics and teacher ratings.
+readme_section: teaching_materials
+links:
+  paper: https://doi.org/10.1109/tlt.2022.3226523
+  doi: 10.1109/tlt.2022.3226523
+  code: https://github.com/semerekiros/dist-retrieval
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - Dutch
+  - English
+  - French
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - BEL
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - unknown
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 298 test questions (50 per subject, 48 for French); 77k distractor pool
+provenance:
+  records:
+  - r_d4d46a4f09
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: 'Only the abstract and repository were read. Subjects: English, French, natural sciences, history, biology and geography. Every question file tags items ''nl'', although sampled items in the English and French files mix in English and French. The sources read give no country for the questions. The models tested are retrieval and ranking models, not generative ones.'

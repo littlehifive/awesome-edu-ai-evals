@@ -1,0 +1,32 @@
+id: essayjudge
+name: EssayJudge
+kind: benchmark
+year: 2025
+summary: 1,054 English student essays on 125 topics (many with charts or images) from a K-12 education organization, scored 0-5 on ten lexical, sentence and discourse traits by two English-education experts, for testing multimodal LLM essay scoring by QWK.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2502.11916', arxiv: '2502.11916', doi: 10.18653/v1/2025.findings-acl.329, code: 'https://github.com/jsu360/EssayJudge'}
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [writing, language_learning]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 1,054 essays, 125 topics
+provenance:
+  records: [r_9bc8bd3acb]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper does not name the K-12 organization or its country. data.csv in the repo has 1,054 rows; Apache-2.0 is the repo license. Some prompts look like IELTS chart tasks, although the source only says K-12, so education levels follow that. exam_questions is inferred for the prompts.

@@ -1,0 +1,38 @@
+id: isd-agent-bench
+name: ISD-Agent-Bench
+kind: benchmark
+year: 2026
+summary: 25,795 generated instructional design scenarios (1,202 for testing) on which LLM agents produce ADDIE-model design outputs, scored by multiple LLM judges with a 13-item ADDIE rubric (70%) and a tool-use trajectory score (30%).
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2602.10620
+  arxiv: '2602.10620'
+  doi: 10.48550/arxiv.2602.10620
+  huggingface: [upstage-isd-agent/scenarios]
+  code: https://github.com/codingchild2424/isd-agent-benchmark
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English, Korean]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: Scenarios are generated from combinations of contextual variables and from research-paper abstracts.
+  localization: native
+  lead_institution_countries: [KOR]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [llm_generated, programmatic]
+  venue: preprint
+facets:
+  subjects: [multi_subject, pedagogy]
+  education_levels: [primary, lower_secondary, upper_secondary, higher_education, adult_vocational]
+  intended_users: [teacher]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 25,795 scenarios (24,593 train, 1,202 test)
+provenance:
+  records: [r_044caab97e]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper links an anonymous.4open.science repository, which returned a bot check and was not read. The GitHub repository (MIT, scenarios in English) and the Hugging Face dataset ISD-Bench-Ko (Apache-2.0, Korean; license recorded here) have the paper's counts but aren't linked from the paper text read. The paper reports results on 1,017 test scenarios but 1,202 test cases. Education levels follow the Context Matrix (elementary to adult learners). No human validation of the judges is reported in the parts read.

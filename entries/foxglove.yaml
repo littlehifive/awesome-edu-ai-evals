@@ -1,0 +1,39 @@
+id: foxglove
+name: FOXGLOVE
+kind: benchmark
+year: 2026
+summary: 2,340 sentence-anchored, goal-labeled and urgency-ranked feedback comments on 69 grade 12 argumentative essays from PERSUADE 2.0, written by 14 writing instructors and four LLMs under one protocol, with 1,430 expert quality ratings on a subset; model feedback is compared with instructors' on placement, language and rated quality.
+readme_section: assessment_feedback
+adapted_from: [persuade-2]
+links:
+  paper: https://arxiv.org/abs/2606.06271
+  arxiv: "2606.06271"
+  doi: 10.18653/2026.emnlp-main.781
+  code: https://github.com/yijunliu23/foxglove_data_release
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  item_origin_note: Essays are sampled from the PERSUADE 2.0 corpus of US student essays (country as recorded in the persuade-2 entry; the FOXGLOVE excerpts say only high school students).
+  rater_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, student_work, educator_written, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [upper_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [educator_rating, automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 69 essays, 2,340 feedback comments (696 instructor, 1,644 LLM), 1,430 quality ratings on 105 comments
+provenance:
+  records: [r_0c2aa684f3]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Ratings on seven dimensions (six for global comments) by two college English instructors at a US university; weighted kappa 0.36 sentence-level and 0.35 global. Instructor comments were paid work by trained writing instructors. rater_countries reflects the two quality raters."

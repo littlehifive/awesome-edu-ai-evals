@@ -1,0 +1,44 @@
+id: eduart-art-history
+name: EduArt
+kind: benchmark
+year: 2026
+summary: 871 art-history and visual questions in Italian and English, from a Zanichelli secondary-school exercise platform and US Advanced Placement Art History exams, in seven formats, scored by exact match, F1 and element accuracy.
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/2607.02007', arxiv: '2607.02007', doi: 10.48550/arxiv.2607.02007, code: 'https://github.com/llm-art/EduArt'}
+license: null
+open_data: closed
+geography:
+  item_languages: [Italian, English]
+  item_origin_countries: [ITA, USA]
+  curricula: [Advanced Placement Art History]
+  subsets:
+  - name: MyZanichelli
+    languages: [Italian]
+    countries: [ITA]
+    localization: native
+    size: 668 questions
+  - name: AP Art History 2013-2024
+    languages: [English]
+    countries: [USA]
+    localization: native
+    size: 203 multiple-choice questions
+  localization: native
+  lead_institution_countries: [ITA, DNK]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, exam_questions]
+  venue: preprint
+facets:
+  subjects: [other_subject]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 871 questions (436 with images)
+provenance:
+  records: [r_d31fd5e166]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The data availability statement says the items are copyrighted and cannot be redistributed; code, prompts and model outputs are released. The code link is the one the paper prints for prompts; the data statement gives an anonymous.4open.science mirror. Subject is art history.

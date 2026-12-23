@@ -1,0 +1,36 @@
+id: edueval-chinese-k12
+name: EduEval
+kind: benchmark
+year: 2025
+summary: Over 11,000 Chinese K-12 items in 24 task types (exam questions, classroom dialogue classification, essay scoring, question generation, teaching design and ethics scenarios), scored by accuracy, RMSE, ROUGE-L or GPT-based judging.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2512.00290
+  arxiv: '2512.00290'
+  code: https://github.com/Maerzs/E_edueval
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [Gaokao, Zhongkao]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, human_teaching_transcripts, student_work, educator_written, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [mcq_exact_match, automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: over 11,000 items, 24 task types
+provenance:
+  records: [r_fbe2f2cf2a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: License from the paper's release statement; the repo has no license file. Twelve educational experts took part in annotation. English is listed for the English subject items. A different benchmark from the two named Edu-Eval.

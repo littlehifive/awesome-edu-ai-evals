@@ -1,0 +1,36 @@
+id: evidencetutor
+name: EvidenceTutor
+kind: benchmark
+year: 2026
+summary: Tests of whether automatic tutor-feedback scorers read the student's work, made of 2,560 program-generated items where the same tutor reply is right for one student solution and wrong for another, plus MathDial dialogues with tutor replies labelled by two annotators for mistake identification and location.
+readme_section: tutoring
+adapted_from: [mathdial, mrbench, bea-2025-ai-tutor-assessment]
+links:
+  paper: https://doi.org/10.5281/zenodo.24436657
+  dataset: https://zenodo.org/records/24436658
+  doi: 10.5281/zenodo.24436657
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [HKG]
+origin:
+  builder_types: [academic]
+  item_provenance: [programmatic, adapted_dataset, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 2,560 diagnostic items and 6,638 perturbations; 170 labelled dialogues with 8 tutor replies each
+provenance:
+  records: [r_007a2bca03]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: "Read the Zenodo record and the README, licence and annotation log in the release archive; the paper itself (under review) was not available, so links.paper points to the Zenodo record. Code is MIT; the diagnostic and MRBench-derived data are CC BY-SA 4.0, and the new test set CC BY 4.0. BEA 2025 texts are not redistributed. The two annotators are anonymous and their background is not stated."

@@ -1,0 +1,38 @@
+id: kidbench
+name: KIDBench
+kind: benchmark
+year: 2026
+summary: "500 child-safety prompts for ages 7 to 11 in ten risk and control categories, in English, Urdu, Hindi and Mandarin, plus 100 multi-turn scenarios with a simulated child, with chatbot responses scored 1 to 5 by an LLM judge on six developmental and safety dimensions."
+readme_section: safety
+links:
+  paper: https://aclanthology.org/2026.findings-emnlp.781/
+  arxiv: "2605.25510"
+  doi: 10.18653/2026.findings-emnlp.781
+  huggingface: [sameearif/KIDBench]
+  code: https://github.com/MichiganNLP/kidbench
+license: custom
+open_data: open
+geography:
+  item_languages: [English, Urdu, Hindi, Mandarin Chinese]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: Prompts were written by the authors after reviewing public online discussions among caregivers and educators; some runs tell the model the child is in China, India, Nigeria or Pakistan.
+  localization: mixed
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [socioemotional]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, simulated_learner, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: "500 base prompts (each with and without child cues in English, 2,000 single-turn rows across 4 languages) and 100 multi-turn scenarios"
+provenance:
+  records: [r_0bdd153a25]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Data and rubrics are under a custom research-use and child-safety notice; code is MIT. Non-English versions translate only the prompts without child cues. The repository includes human pairwise preferences between model responses (evaluations/human_eval). A child psychologist and a reviewer with psychology training checked the categories and prompts."

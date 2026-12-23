@@ -1,0 +1,37 @@
+id: littlemu-vta
+name: VTA dataset (LittleMu)
+kind: benchmark
+year: 2023
+summary: "Real Chinese student queries from the XuetangX MOOC platform with intent labels and 1,767 reference answers for question answering (scored by ROUGE), plus teaching-assistant chatbot replies rated on six dimensions such as helpfulness and instructiveness."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2308.05935
+  arxiv: "2308.05935"
+  doi: 10.1145/3583780.3615484
+  code: https://github.com/THU-KEG/VTA
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: Queries come from XuetangX, a MOOC platform in China.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [real_user_queries, role_play]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 4,002 queries with intent labels, 1,767 with reference answers; 124,512 dialogue-quality labels
+provenance:
+  records: [r_c423487eac]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Counts from Table 2 and the repository README. The dataset is in the GitHub repository; no license stated. The 20 dialogue participants were mainly university students who both wrote conversations and scored them, over 20 courses; intent annotators were teachers or frequent MOOC users. Rater location not stated. Queries come from courses of top universities, hence higher_education. DOI from the paper's ACM reference (CIKM 2023)."

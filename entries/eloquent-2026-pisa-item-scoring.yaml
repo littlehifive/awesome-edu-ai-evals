@@ -1,0 +1,70 @@
+id: eloquent-2026-pisa-item-scoring
+name: ELOQUENT 2026 Sensemaking (PISA Quiz Item Scoring)
+kind: benchmark
+year: 2026
+summary: A short-answer grading test set in 13 European languages and 8 domains, including real PISA reading responses with rubrics, where models score answers against the source material with or without a rubric and are compared with human scores by quadratic weighted kappa.
+readme_section: assessment_feedback
+adapted_from:
+- eloquent-2025-sensemaking
+links:
+  paper: https://ceur-ws.org/Vol-4283/paper98.pdf
+license: null
+open_data: gated
+geography:
+  item_languages:
+  - English
+  - German
+  - Swedish
+  - Danish
+  - Hungarian
+  - Finnish
+  - Portuguese
+  - Romanian
+  - Czech
+  - Serbian
+  - Ukrainian
+  - Greek
+  - Irish
+  item_origin_countries:
+  - UNKNOWN
+  - CZE
+  - UKR
+  localization: mixed
+  lead_institution_countries:
+  - CZE
+  - FRA
+origin:
+  builder_types:
+  - academic
+  - multilateral
+  item_provenance:
+  - student_work
+  - exam_questions
+  - curriculum_textbook
+  - llm_generated
+  - researcher_written
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  - reading_literacy
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 13 languages, 8 domains; up to 500 sampled PISA responses per language, topped up to 1,000 with machine translations
+provenance:
+  records:
+  - r_eb4f11a2fb
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Access is inferred from the paper saying teams completed an extra registration to take part; no public download found, and the PISA responses were granted by the OECD. Some non-PISA responses are LLM-generated or machine-translated. The PISA countries are not listed.

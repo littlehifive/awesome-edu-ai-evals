@@ -1,0 +1,47 @@
+id: hilearners
+name: HiLearners
+kind: benchmark
+year: 2025
+summary: 2,500 Hindi sentences written by non-native speakers with English, Bengali or Dravidian first languages, corrected and error-typed by native Hindi linguists, on which correction models are scored with GLEU, precision, recall and F0.5.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2025.findings-ijcnlp.78/
+  doi: 10.18653/v1/2025.findings-ijcnlp.78
+  code: https://github.com/Souravakb24/HiLearners
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Hindi
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - IND
+  item_origin_note: Non-native Hindi speakers; the paper discusses Indian multilingual communities but does not say where the writers were.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - learner_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 2,500 learner sentences (24 error types); 5,500 synthetic sentences used for training
+provenance:
+  records:
+  - r_cc7cdf3b6b
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The title says spoken Hindi, but the data were gathered through structured writing tasks, so modality is text. The models evaluated are multilingual sequence-to-sequence models such as mT5 and mBART. The repository has data splits but no license; synthetic data are on request by email.
