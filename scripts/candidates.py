@@ -1,8 +1,11 @@
 """Group screened-in records into candidate entries for full-text extraction.
 
-Records whose strict screening decision is benchmark, eval_framework, or
-borderline (see screen.py) are grouped when the screener gave them the same
-benchmark name (this folds dataset mirrors into their paper).
+Records whose strict or full-text screening decision is benchmark,
+eval_framework, or borderline (see screen.py), plus records hand-labelled as such in
+search/calibration.csv whatever screening decided, are grouped when the
+screener gave them the same benchmark name (this folds dataset mirrors into
+their paper). Records already linked to an entry (provenance.records) are
+skipped.
 
 Extraction runs in rounds, so it can start before every record is screened.
 Round N takes the screened-in records that no earlier round included (as
@@ -24,9 +27,11 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-from common import SEARCH, WORK, read_jsonl, write_jsonl
+import yaml
+
+from common import ROOT, SEARCH, WORK, read_jsonl, write_jsonl
 from dedup import UnionFind
-from screen import KEEP, latest_decisions
+from screen import KEEP, gold_rows, latest_decisions
 
 GENERIC = {"", "benchmark", "dataset", "framework", "rubric", "evaluation framework", "corpus",
            "education benchmark", "educational benchmark", "educational dataset", "tutoring dataset",
@@ -60,15 +65,29 @@ def main() -> None:
                 if not r["cid"].startswith(f"r{args.round}-"):
                     earlier |= set(filter(None, r["records"].split(";")))
 
+    # Records an entry already cites (the anchors, or entries written by hand).
+    for path in sorted((ROOT / "entries").glob("*.yaml")):
+        earlier |= set((yaml.safe_load(path.read_text()).get("provenance") or {}).get("records") or [])
+
     latest = latest_decisions()
     records = {r["id"]: r for r in read_jsonl(WORK / "records.jsonl")}
     keep = [rid for rid, row in latest.items()
-            if row["stage"] == "strict" and row["label"] in KEEP and rid in records and rid not in earlier]
+            if row["stage"] in ("strict", "fulltext") and row["label"] in KEEP and rid in records
+            and rid not in earlier]
+    decision = {rid: latest[rid] for rid in keep}
+    # Hand labels overrule screening: an entry found in a calibration sample goes on even if
+    # screening dropped it.
+    for g in gold_rows():
+        rid = g["id"]
+        if g["gold_label"] in KEEP and rid in records and rid not in earlier and rid not in decision:
+            keep.append(rid)
+            decision[rid] = {"label": g["gold_label"], "name": "",
+                             "reason": "Hand label (screening dropped it): " + g["gold_reason"]}
 
     uf = UnionFind()
     for rid in keep:
         uf.find(rid)
-        n = norm_name(latest[rid]["name"])
+        n = norm_name(decision[rid]["name"])
         if len(n) >= 3:
             uf.union(rid, f"name:{n}")
     groups = defaultdict(list)
@@ -79,8 +98,8 @@ def main() -> None:
     candidates = []
     for members in groups.values():
         rows = [records[rid] for rid in members]
-        labels = Counter(latest[rid]["label"] for rid in members)
-        names = Counter(latest[rid]["name"] for rid in members if latest[rid]["name"])
+        labels = Counter(decision[rid]["label"] for rid in members)
+        names = Counter(decision[rid]["name"] for rid in members if decision[rid]["name"])
         # Papers first, then datasets and repos.
         rows.sort(key=lambda r: (not (r["doi"] or r["arxiv_id"]), -(r["cited_by"] or 0)))
         candidates.append({
@@ -88,7 +107,7 @@ def main() -> None:
             "labels": dict(labels),
             "best_label": min(labels, key=rank.get),
             "records": [{
-                "id": r["id"], "label": latest[r["id"]]["label"], "reason": latest[r["id"]]["reason"],
+                "id": r["id"], "label": decision[r["id"]]["label"], "reason": decision[r["id"]]["reason"],
                 "title": r["title"], "year": r["year"], "doi": r["doi"], "arxiv_id": r["arxiv_id"],
                 "pmcid": r["pmcid"], "paperclip_id": r["paperclip_id"], "url": r["url"],
                 "hf_ids": r["hf_ids"], "github_repos": r["github_repos"], "pages": r.get("pages") or [],

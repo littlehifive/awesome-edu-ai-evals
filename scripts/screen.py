@@ -1,9 +1,11 @@
 """Title/abstract screening through the OpenAI API, on the Flex tier.
 
-Two stages. `title_abstract` labels every record with a small model and keeps anything uncertain.
+Three stages. `title_abstract` labels every record with a small model and keeps anything uncertain.
 `strict` re-screens the records it kept (benchmark, eval_framework, borderline) with a larger model
-and a stricter prompt, so the full-text step only reads plausible entries. A record's decision is its
-strict label when it has one, else its title_abstract label.
+and a stricter prompt, so the full-text step only reads plausible entries. `fulltext` gives excluded
+records whose open full text can be fetched (FULLTEXT_POOL) a second look with release-focused
+excerpts, since many papers release their items or print their rubric without saying so in the
+abstract. A record's decision is its label from the latest stage that screened it (STAGE_RANK).
 
 Flex costs the same as the Batch API and returns in minutes, so it is the default. Nothing runs at
 the standard price. Every run is recorded in costs.csv, and a run that would pass the budget cap
@@ -43,6 +45,7 @@ import openai
 from openai import OpenAI
 
 import costs
+import sources
 from common import SEARCH, WORK, load_env, read_jsonl, write_jsonl
 
 RESULTS = WORK / "screen_results.jsonl"
@@ -54,7 +57,7 @@ LABELS = ["benchmark", "eval_framework", "related_guidance", "survey", "borderli
 EXCLUDE_REASONS = ["none", "out_of_scope_task", "not_education", "not_generative_ai", "study_no_release",
                    "user_or_impact_study", "training_data", "model_or_method", "other"]
 
-SCOPE = """Scope: a generative model (a large language model, chatbot, or speech or vision-language model) plays an educational role in natural language, in text or voice. It tutors or explains, gives feedback on or grades student work, generates or adapts learning materials and assessment items, answers learners' or teachers' questions, or helps teachers plan and teach. Users are learners from early childhood to adult, teachers, parents, or school leaders. In scope: pedagogical and tutoring dialogue benchmarks; tutoring and feedback quality; automated essay scoring and short-answer grading datasets used to evaluate language models; question, lesson, and learning-material generation; feedback to teachers on their teaching; safety and bias in student-facing use; question sets taken from real school, national school-leaving, curriculum or textbook, or teacher-certification sources; and frameworks or rubrics for judging any of these. Items may include images or audio when the task is educational (a diagram question, a photographed worksheet to grade, voice tutoring, speech recognition of children reading aloud for reading assessment).
+SCOPE = """Scope: a generative model (a large language model, chatbot, or speech or vision-language model) plays an educational role in natural language, in text or voice. It tutors or explains, gives feedback on or grades student work, generates or adapts learning materials and assessment items, answers learners' or teachers' questions, or helps teachers plan and teach. Users are learners from early childhood to adult, teachers, parents, or school leaders. In scope: pedagogical and tutoring dialogue benchmarks; tutoring and feedback quality; automated essay scoring and short-answer grading datasets used to evaluate language models; question, lesson, and learning-material generation; feedback to teachers on their teaching; diagnosing students' misconceptions or errors, even when framed as classification, when language models are evaluated on it; safety and bias in student-facing use; question sets taken from real school, national school-leaving, curriculum or textbook, or teacher-certification sources; and frameworks or rubrics for judging any of these. Items may include images or audio when the task is educational (a diagram question, a photographed worksheet to grade, voice tutoring, speech recognition of children reading aloud for reading assessment).
 
 Out of scope: educational data mining with no generative model (knowledge tracing, dropout prediction, learning analytics); detecting AI-written text or plagiarism; proctoring; general reasoning or knowledge benchmarks not built for education (GSM8K, MATH, MMLU, AGIEval, BIG-bench); university-entrance and professional exams outside education (LSAT, bar, GRE, and medical, nursing, or legal licensing exams); medical and health education; vision tasks with no educational output (handwriting OCR, diagram parsing); and video-lecture understanding."""
 
@@ -74,7 +77,7 @@ Labels:
   - not_generative_ai: classic machine learning or non-language AI.
   - study_no_release: a one-off evaluation of models that releases no reusable test set or rubric.
   - user_or_impact_study: a study of how students or teachers use or perceive an AI tool, or of its effect on learning, engagement, or grades (surveys, interviews, classroom pilots, A/B tests, randomized or quasi-experimental trials), rather than an evaluation of the model's outputs.
-  - training_data: training or instruction-tuning data not meant for evaluation.
+  - training_data: training or instruction-tuning data not meant for evaluation. A dataset in a language other than English, or from a low- or middle-income country, that is presented mainly for training but has a test split or is used to evaluate models is borderline, not training_data.
   - model_or_method: a new model, prompt, or method evaluated only on existing benchmarks, including essay scorers trained and tested on existing datasets.
   - other.
 
@@ -89,6 +92,8 @@ Examples:
 - "A rubric for rating the pedagogical quality of AI tutor responses": eval_framework.
 - "UNESCO guidance on generative AI in education and research": related_guidance.
 - "A benchmark of LLMs on US medical licensing exam questions": exclude, out_of_scope_task.
+- "A Kaggle competition on predicting the misconception behind students' wrong answers to diagnostic math questions": benchmark.
+- "Fine-tuning and preference data for a Yoruba and Hausa language tutor, with a held-out evaluation": borderline.
 
 When unsure whether to include or exclude, choose borderline: missing a real benchmark costs more than an extra look. A public question-answering, dialogue, or student-work dataset in a language other than English, or from a low- or middle-income country, is borderline rather than exclude when its use for evaluation is unclear. For any label other than exclude, set exclude_reason to "none". Give the benchmark or framework name if the record states one, otherwise an empty string. Keep the reason to one sentence."""
 
@@ -97,13 +102,13 @@ SYSTEM_STRICT = """You make the second, stricter screening pass for awesome-edu-
 {scope}
 
 Labels:
-- benchmark: the record introduces a new set of test items (questions, problems, tutoring or classroom dialogues, prompts, student essays or answers with human scores, or transcripts) with a way to score model outputs, for an in-scope task, and presents it as a reusable resource: it is named as a benchmark or dataset, or the record says it is released, public, or available on request, or the record is itself a Hugging Face dataset, GitHub repository, or published evaluation set. A paper that also proposes a model counts if it introduces such a test set. A public question-answering, dialogue, or student-work dataset for an in-scope task also counts when it has a test split or the record evaluates models on it, even if it is presented mainly for building systems; this matters most for datasets in languages other than English. If such a dataset is in a language other than English, or from a low- or middle-income country, and does not say whether it is used for evaluation, choose borderline rather than training_data. Exam and curriculum question sets count only when the items come from real K-12, national school-leaving, curriculum or textbook, or teacher-certification sources. Essay-scoring and short-answer grading datasets released before 2019 count only when the record uses them to evaluate a generative language model.
-- eval_framework: the record proposes a framework, rubric, taxonomy, scale, checklist, or set of criteria for judging AI models' educational outputs or behavior, meant for others to apply. A study that only applies an existing instrument (a readability formula, a generic Likert accuracy scale) does not count.
-- borderline: the record builds a substantial new test set or rubric (for example hundreds of items, several languages or countries, or a named set) but the abstract does not say whether it is released, so only the full text can tell. Do not use borderline as a default.
+- benchmark: the record introduces a new set of test items (questions, problems, tutoring or classroom dialogues, prompts, student essays or answers with human scores, or transcripts) with a way to score model outputs, for an in-scope task, and presents it as a reusable resource: it is named as a benchmark or dataset, or the record says it is released, public, or available on request, or the record is itself a Hugging Face dataset, GitHub repository, or published evaluation set. A paper that also proposes a model counts if it introduces such a test set. A public question-answering, dialogue, or student-work dataset for an in-scope task also counts when it has a test split or the record evaluates models on it, even if it is presented mainly for building systems; this matters most for datasets in languages other than English. If such a dataset is in a language other than English, or from a low- or middle-income country, choose borderline rather than training_data even when it is introduced as a training resource, unless the record says it has no evaluation use. A released dataset of student work (essays, short answers, solutions, spoken or read-aloud responses) with human scores counts even when the record tests no generative model. Exam and curriculum question sets count only when the items come from real K-12, national school-leaving, curriculum or textbook, or teacher-certification sources. Essay-scoring and short-answer grading datasets released before 2019 count only when the record uses them to evaluate a generative language model.
+- eval_framework: the record proposes a framework, rubric, taxonomy, scale, checklist, questionnaire, codebook, or evaluation protocol (for example blind comparisons of models by educators against stated teaching criteria) for judging AI models' educational outputs or behavior, and presents it for others to apply or describes it in enough detail to reuse. Substantially extending an existing framework counts. A study that only applies an existing instrument unchanged (a readability formula, a generic Likert accuracy scale) does not count.
+- borderline: only the full text or the repository can settle it. Use it when the record builds a new test set, annotated set of model outputs, or rubric for an in-scope task that is more than a handful of ad hoc questions (for example dozens of items with expert annotations, several languages, countries, or subjects, a named set, or a validated rubric) but does not say whether it is released; papers often release data without saying so in the abstract. Also use it for a dataset or repository record whose short description points to an evaluation set, harness, or rubric for an in-scope task but is too thin to judge. Do not use borderline when the record plainly gives no reusable resource.
 - survey: a survey, review, scoping review, or systematic review of benchmarks, datasets, or evaluation methods for language models in education. A review mainly about how AI is used in education or what it does to learning is exclude, user_or_impact_study.
 - related_guidance: governance guidance, policy, ethics principles, or procurement and reporting checklists for AI in education that do not define how to judge model outputs.
 - exclude, with exclude_reason:
-  - study_no_release: a one-off evaluation of chatbots (often ChatGPT, Gemini, or similar) on questions, essays, or tasks assembled for the study, such as "we asked ChatGPT to explain 40 physics problems and teachers rated the answers", with no sign the set is named, released, or meant for reuse. This is the most common exclusion.
+  - study_no_release: a one-off evaluation of chatbots (often ChatGPT, Gemini, or similar) on a small set of questions, essays, or tasks assembled for the study, or on existing materials, such as "we asked ChatGPT to explain 40 physics problems and teachers rated the answers", with no sign the set is named, released, or meant for reuse and nothing that makes a release likely. This is the most common exclusion.
   - user_or_impact_study: how students or teachers use or perceive an AI tool, or its effect on learning, engagement, or grades (surveys, interviews, classroom pilots, A/B tests, randomized or quasi-experimental trials).
   - model_or_method: a new model, prompt, or method evaluated only on existing benchmarks.
   - training_data: training or instruction-tuning data not meant for evaluation.
@@ -111,7 +116,33 @@ Labels:
 
 A blog post, report, or program page counts as a benchmark or eval_framework when it describes its items or rubric in enough detail for others to reuse or learn from (named criteria, item counts, how outputs are scored). A page that only says an organization evaluated its tool is exclude, study_no_release.
 
-Be strict: the catalog lists resources that others can reuse. For any label other than exclude, set exclude_reason to "none". Give the benchmark or framework name if the record states one, otherwise an empty string. Keep the reason to one sentence."""
+The catalog lists resources that others can reuse. Missing a real one costs more than sending a doubtful record on to a reader who checks the full text, so when a record could hold such a resource and only the full text can tell, choose borderline. For any label other than exclude, set exclude_reason to "none". Give the benchmark or framework name if the record states one, otherwise an empty string. Keep the reason to one sentence."""
+
+FULLTEXT_INTRO = """You make a full-text check for awesome-edu-ai-evals, a catalog of reusable benchmarks and evaluation frameworks for generative AI in education. Earlier screeners excluded this record from its title and abstract alone. You now also see excerpts from its full text, chosen for statements about data release, where the test items come from, how outputs are scored, and rubrics. Decide again, from the title, abstract, and excerpts, whether it belongs in the catalog.
+
+Reading the excerpts: a statement that the test items, scored student work, annotated model outputs, or rubric are released (a GitHub, Hugging Face, Zenodo, OSF, or similar link to them, a data-availability statement, or "available on request") makes a study a benchmark or eval_framework under the rules below, even when the abstract says nothing about it. A link to code alone (a model, a training or grading pipeline) does not. A rubric, scale, codebook, or set of criteria for judging AI models' educational outputs that the paper sets out in full (criteria with definitions or score levels) is an eval_framework. Where the items come from decides exam and curriculum question sets: items collected from real school textbooks, workbooks, curricula, or school or national exams are in scope even when the paper calls itself a reasoning benchmark. If the excerpts show no release and no reusable rubric, a one-off study stays study_no_release."""
+
+SYSTEM_FULLTEXT = (FULLTEXT_INTRO + SYSTEM_STRICT[SYSTEM_STRICT.index("\n\n{scope}"):]).replace(
+    "The catalog lists resources that others can reuse. Missing a real one costs more than sending a doubtful record on to a reader who checks the full text, so when a record could hold such a resource and only the full text can tell, choose borderline.",
+    "The catalog lists resources that others can reuse. The excerpts are a selection, not the whole paper: use borderline only when they point to a release or a reusable rubric but don't settle it.")
+assert SYSTEM_FULLTEXT.count("use borderline only when they point") == 1
+
+# Excluded records that get the full-text check, by the stage and reason that excluded them. Chosen from
+# the exclusion spot-check (calibration set C, docs/screening-decisions.md).
+FULLTEXT_POOL = {("strict", "study_no_release"), ("strict", "out_of_scope_task"), ("strict", "training_data"),
+                 ("strict", "model_or_method"), ("title_abstract", "study_no_release"),
+                 ("title_abstract", "model_or_method")}
+FULLTEXT_CAP = 6000
+FULLTEXT_KEYWORDS = re.compile(
+    r"dataset|benchmark|corpus|release|available|github|hugging ?face|zenodo|osf\.io|figshare|download|"
+    r"licen[cs]e|rubric|criteri|scale|codebook|annotat|rater|expert|textbook|workbook|curricul|exam|grade|"
+    r"school|collect|item|question|test set|split|request", re.I)
+FULLTEXT_BOOST = re.compile(
+    r"github\.com|huggingface\.co|zenodo|osf\.io|figshare|publicly available|available at|"
+    r"available (up)?on (reasonable )?request|data availability|we release|will be released|are released|"
+    r"open-source|rubric|codebook|textbook|curricul|national exam", re.I)
+EXCERPTS: dict[str, str] = {}
+STAGE_RANK = {"title_abstract": 0, "strict": 1, "fulltext": 2}
 
 SCHEMA = {
     "type": "object",
@@ -127,14 +158,16 @@ SCHEMA = {
 
 KEEP = {"benchmark", "eval_framework", "borderline"}
 STAGES = {
-    "title_abstract": {"model": "gpt-6-luna", "prompt": "edu-v1",
+    "title_abstract": {"model": "gpt-6-luna", "prompt": "edu-v2",
                        "system": SYSTEM.replace("{scope}", SCOPE), "out_tokens": 150},
-    "strict": {"model": "gpt-6.1-sol", "prompt": "edu-strict-v1",
+    "strict": {"model": "gpt-6.1-sol", "prompt": "edu-strict-v2",
                "system": SYSTEM_STRICT.replace("{scope}", SCOPE), "out_tokens": 150},
+    "fulltext": {"model": "gpt-6.1-sol", "prompt": "edu-fulltext-v1",
+                 "system": SYSTEM_FULLTEXT.replace("{scope}", SCOPE), "out_tokens": 150},
 }
 
 
-def record_text(r: dict) -> str:
+def record_text(r: dict, stage: str = "title_abstract") -> str:
     tracks = r.get("tracks") or []
     if r["hf_ids"] and not r["doi"] and not r["arxiv_id"]:
         kind = "Hugging Face dataset card excerpt"
@@ -155,7 +188,40 @@ def record_text(r: dict) -> str:
     if tracks == ["grey"] and r.get("url"):
         lines.append(f"URL: {r['url']}")
     lines.append(f"{kind}: {(r['abstract'] or '(not available)')[:3000]}")
+    if stage == "fulltext":
+        lines.append("Full-text excerpts:\n" + EXCERPTS.get(r["id"], "(not available)"))
     return "\n".join(lines)
+
+
+def excerpts(r: dict) -> str:
+    """Release-focused excerpts of a record's open full text (paperclip, else arXiv HTML), or "".
+    The text goes through the shared source cache, so the bundles step reuses it."""
+    pids = ([r["paperclip_id"]] if r.get("paperclip_id") else []) + \
+           ([f"arx_{r['arxiv_id']}"] if r.get("arxiv_id") else [])
+    for pid in pids:
+        text = sources.paper(pid)
+        if not text and pid.startswith("arx_"):
+            text = sources.arxiv_html(pid[4:])
+        if text:
+            return sources.trim(text, FULLTEXT_CAP, FULLTEXT_KEYWORDS, FULLTEXT_BOOST, head=0)
+    return ""
+
+
+def with_excerpts(todo: list[dict], workers: int = 6) -> list[dict]:
+    """Fetch excerpts for the records (in parallel) and keep those that have them."""
+    need = [r for r in todo if r["id"] not in EXCERPTS]
+    with ThreadPoolExecutor(workers) as pool:
+        futures = {pool.submit(excerpts, r): r["id"] for r in need}
+        for i, fut in enumerate(as_completed(futures), 1):
+            try:
+                EXCERPTS[futures[fut]] = fut.result()
+            except Exception:  # an unreachable paper just stays excluded
+                EXCERPTS[futures[fut]] = ""
+            if i % 200 == 0:
+                print(f"  full text: {i}/{len(need)}", file=sys.stderr)
+    kept = [r for r in todo if EXCERPTS.get(r["id"])]
+    print(f"full text found for {len(kept)} of {len(todo)} records", file=sys.stderr)
+    return kept
 
 
 def request_body(r: dict, stage: str, model: str) -> dict:
@@ -164,7 +230,7 @@ def request_body(r: dict, stage: str, model: str) -> dict:
     return {
         "model": model,
         "messages": [{"role": "system", "content": STAGES[stage]["system"]},
-                     {"role": "user", "content": record_text(r)}],
+                     {"role": "user", "content": record_text(r, stage)}],
         "response_format": {"type": "json_schema",
                             "json_schema": {"name": "screen", "strict": True, "schema": SCHEMA}},
         "reasoning_effort": "low",
@@ -194,19 +260,19 @@ def decisions() -> list[dict]:
 
 
 def screened_ids(stage: str, model: str) -> set[str]:
-    """Records already screened at this stage with this model and prompt. A strict result also
-    counts for title_abstract, since a record only reaches the strict stage through it."""
+    """Records already screened at this stage with this model and prompt. A later stage's result
+    also counts for title_abstract, since a record only reaches a later stage through it."""
     done = set()
     for r in decisions():
         if r["stage"] == stage and r["model"] == model and r["prompt"] == STAGES[stage]["prompt"]:
             done.add(r["id"])
-        elif stage == "title_abstract" and r["stage"] == "strict":
+        elif stage == "title_abstract" and r["stage"] != "title_abstract":
             done.add(r["id"])
     return done
 
 
 def latest_decisions(model: dict[str, str] | None = None) -> dict[str, dict]:
-    """Each record's decision: its last strict result, else its last title_abstract result.
+    """Each record's decision: its last result from the latest stage that screened it (STAGE_RANK).
     model: {stage: model} to count only that model's results at a stage; by default the models in
     STAGES, so calibration runs of other models on the same records never decide anything."""
     model = chosen_models() if model is None else model
@@ -214,7 +280,8 @@ def latest_decisions(model: dict[str, str] | None = None) -> dict[str, dict]:
     for row in decisions():
         if model and row["stage"] in model and row["model"] != model[row["stage"]]:
             continue
-        if row["stage"] == "strict" or latest.get(row["id"], {}).get("stage") != "strict":
+        prev = latest.get(row["id"])
+        if prev is None or STAGE_RANK.get(row["stage"], 0) >= STAGE_RANK.get(prev["stage"], 0):
             latest[row["id"]] = row
     return latest
 
@@ -259,12 +326,18 @@ def select(args, stage: str, model: str) -> list[dict]:
     and prompt, not in a running batch, and matching the filters."""
     records = read_jsonl(args.input)
     if stage == "strict":
-        first = {rid: row for rid, row in latest_decisions().items()
-                 if row["stage"] == "title_abstract"}
+        # First-pass decisions only: a strict result from another model must not hide a record.
+        first = latest_decisions({"title_abstract": chosen_models()["title_abstract"], "strict": "",
+                                  "fulltext": ""})
         rescue = set(getattr(args, "rescue", []) or [])
         records = [r for r in records if r["id"] in first and (
             first[r["id"]]["label"] in KEEP
             or (first[r["id"]]["label"] == "exclude" and first[r["id"]]["exclude_reason"] in rescue))]
+    if stage == "fulltext":
+        dec = latest_decisions()
+        records = [r for r in records if r["id"] in dec and dec[r["id"]]["label"] == "exclude"
+                   and (dec[r["id"]]["stage"], dec[r["id"]]["exclude_reason"]) in FULLTEXT_POOL
+                   and (r.get("arxiv_id") or r.get("paperclip_id"))]
     batches = json.loads(BATCHES.read_text()) if BATCHES.exists() else []
     done = screened_ids(stage, model) | pending_ids(batches)
     todo = [r for r in records if r["id"] not in done]
@@ -282,13 +355,15 @@ def select(args, stage: str, model: str) -> list[dict]:
         todo = [r for r in todo if r["id"] in ids]
     if getattr(args, "limit", None):
         todo = todo[:args.limit]
+    if stage == "fulltext":
+        todo = with_excerpts(todo)
     return todo
 
 
 def project(todo: list[dict], stage: str, model: str, tier: str, allow_over: bool) -> None:
     system = STAGES[stage]["system"]
     sys_tokens = costs.estimate_tokens(system)
-    total = sum(sys_tokens + costs.estimate_tokens(record_text(r)) + 20 for r in todo)
+    total = sum(sys_tokens + costs.estimate_tokens(record_text(r, stage)) + 20 for r in todo)
     cached_share = (sys_tokens * len(todo) / total) if sys_tokens >= 1024 and total else 0.0
     # Assume the cache misses on the first requests of each worker; 80% of the fixed prompt cached.
     costs.guard(f"screen-{stage}", model, tier, len(todo), total, STAGES[stage]["out_tokens"] * len(todo),
