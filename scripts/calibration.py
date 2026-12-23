@@ -7,8 +7,11 @@ the abstract is not enough:
   recall of real entries, so its prompt can be fixed before the full run.
 - B: a sample of records the first pass kept. Compares candidate strict-stage models with the labels
   and with each other, so the cheaper model is used only if it is as good.
-- C: a sample of excluded records (first pass and strict). Spot-checks what screening dropped;
-  any record labelled an entry here is sent on to extraction.
+- C: a sample of excluded records: half from what the strict pass dropped, half from first-pass
+  exclusions with the reasons where real entries hide (RISKY_REASONS; set A already measured the
+  first pass on a sample of everything). Estimates the miss rate of each, so a reason with misses
+  can be re-screened with `screen.py flex --stage strict --rescue <reason>`; any record labelled
+  an entry here is sent on to extraction.
 
 The labels live in search/calibration.csv (committed). `sample` adds unlabelled rows and writes the
 labelling batches to search/work/calibration/<set>-bNN.jsonl; agents write their labels to
@@ -47,6 +50,12 @@ LMIC = re.compile(r"\b(Africa|African|India|Indian|Nigeria|Kenya|Ghana|Uganda|Et
 TASK_QUERIES = {"oa-tutoring", "oa-grading", "oa-materials", "oa-teachers", "oa-frameworks",
                 "pc-tutor-bench", "pc-tutoring-dialogue", "pc-socratic", "pc-misconception",
                 "pc-remediation", "pc-simulated-student", "pc-tutor-framework", "pc-feedback-rubric"}
+# First-pass exclusion reasons that set C samples: the ones a real entry is likeliest to be given
+# (a release the abstract doesn't mention, a non-English dataset called training data, a method paper
+# that also builds a test set). The others (not_education, out_of_scope_task, not_generative_ai,
+# user_or_impact_study) were checked on set A's random and stratified samples.
+RISKY_REASONS = {"study_no_release", "training_data", "model_or_method", "other"}
+
 STRATA_A = [
     ("random", 60, lambda r: True),
     ("lmic_multilingual", 40, lambda r: bool(LMIC.search(f"{r['title'] or ''} {r['abstract'] or ''}"))),
@@ -96,10 +105,11 @@ def cmd_sample(args) -> None:
             take("first_pass_keep", args.n, pool)
         else:
             first = [r for r in records if decided.get(r["id"], {}).get("stage") == "title_abstract"
-                     and decided[r["id"]]["label"] not in KEEP]
+                     and decided[r["id"]]["label"] == "exclude"
+                     and decided[r["id"]]["exclude_reason"] in RISKY_REASONS]
             strict = [r for r in records if decided.get(r["id"], {}).get("stage") == "strict"
                       and decided[r["id"]]["label"] not in KEEP]
-            take("first_pass_exclude", args.n // 2, first)
+            take("first_pass_exclude_risky", args.n // 2, first)
             take("strict_exclude", args.n - args.n // 2, strict)
 
     if not picked:

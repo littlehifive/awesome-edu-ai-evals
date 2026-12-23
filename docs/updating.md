@@ -27,8 +27,8 @@ or the normalized title), so a record keeps its ID across runs and the indexes b
    batches as `docs/calibration.md` says; `calibration.py merge`. Then
    `uv run scripts/screen.py flex --stage title_abstract --gold --gold-set A` and
    `screen.py agree --stage title_abstract --gold-set A`. Fix the prompt (and bump its version in
-   `STAGES`) until recall of the labelled entries is high enough; record the decision in the
-   checkpoint report.
+   `STAGES`) until recall of the labelled entries is high enough; record the decision in
+   `docs/screening-decisions.md`.
 5. **Surveys first.** `screen.py flex --stage title_abstract --title-regex "survey|review|overview|landscape|systematic|scoping|state of"`,
    then `uv run scripts/search_survey_refs.py` and `dedup.py` again, so survey references join the
    one screening run.
@@ -41,10 +41,15 @@ or the normalized title), so a record keeps its ID across runs and the indexes b
 7. **Choose the strict model.** `calibration.py sample --set B`; label; merge. Run
    `screen.py flex --stage strict --gold --gold-set B --model <m>` for each candidate model and
    compare with `screen.py agree --stage strict --gold-set B --model <m> --vs-model <other>`. Set
-   the chosen model in `STAGES["strict"]` in `scripts/screen.py`.
+   the chosen model in `STAGES["strict"]` in `scripts/screen.py`. If you revise the prompt from set
+   B's misses, check it on set A (`--gold-set A`), which it wasn't tuned on. Aim for recall: a
+   doubtful record costs one look in extraction, a dropped entry is lost. Record the numbers in
+   `docs/screening-decisions.md`.
 8. **Strict pass.** `screen.py flex --stage strict`.
 9. **Spot-check exclusions.** `calibration.py sample --set C`; label; merge. A record labelled an
-   entry here goes to extraction even though screening dropped it.
+   entry here goes to extraction even though screening dropped it. If misses cluster in one
+   first-pass exclusion reason, re-screen that reason with
+   `screen.py flex --stage strict --rescue <reason>`.
 10. **Candidates.** `uv run scripts/candidates.py --round N`, with N one past the last round in
     `search/candidates.csv`. Records already grouped in an earlier round are skipped.
 11. **Source bundles.** `uv run scripts/bundles.py --round N` fetches each candidate's paper text,
