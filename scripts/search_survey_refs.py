@@ -12,13 +12,14 @@ from __future__ import annotations
 import sys
 
 from common import WORK, cached_get, load_queries, log_query, read_jsonl, write_jsonl
-from screen import RESULTS
+from screen import latest_decisions
 from search_openalex import API, OpenAlex, to_record
 
 
 def main() -> None:
     since_year = int(load_queries()["since"][:4])
-    surveys = {r["id"] for r in read_jsonl(RESULTS) if r["label"] == "survey"}
+    # Surveys as the chosen screening models decided (calibration runs of other models don't count).
+    surveys = {rid for rid, row in latest_decisions().items() if row["label"] == "survey"}
     records = [r for r in read_jsonl(WORK / "records.jsonl") if r["id"] in surveys]
     oa = OpenAlex()
 

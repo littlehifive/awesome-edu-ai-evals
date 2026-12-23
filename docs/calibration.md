@@ -35,7 +35,8 @@ that a study did release its items, label it `benchmark`.
 
 1. For each record, read `text`. If it settles the label, give it.
 2. Otherwise take at most two tool calls to check the source: the arXiv abstract page or paper
-   (`$PC` as in `docs/extraction.md`, or WebFetch), the Hugging Face card
+   (`$PC cat` as in `docs/extraction.md`, or WebFetch; never `$PC search`, which is capped at 30 a
+   day for the whole project), the Hugging Face card
    (`curl -s https://huggingface.co/datasets/<id>/raw/main/README.md | head -80`), the GitHub README
    (`gh api repos/<owner>/<repo>/readme -H "Accept: application/vnd.github.raw" | head -80`), or the
    page at `url`. Set `checked_source: true`.

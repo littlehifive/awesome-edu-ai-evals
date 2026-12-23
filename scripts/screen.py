@@ -54,7 +54,7 @@ LABELS = ["benchmark", "eval_framework", "related_guidance", "survey", "borderli
 EXCLUDE_REASONS = ["none", "out_of_scope_task", "not_education", "not_generative_ai", "study_no_release",
                    "user_or_impact_study", "training_data", "model_or_method", "other"]
 
-SCOPE = """Scope: a generative model (a large language model, chatbot, or speech or vision-language model) plays an educational role in natural language, in text or voice. It tutors or explains, gives feedback on or grades student work, generates or adapts learning materials and assessment items, answers learners' or teachers' questions, or helps teachers plan and teach. Users are learners from early childhood to adult, teachers, parents, or school leaders. In scope: pedagogical and tutoring dialogue benchmarks; tutoring and feedback quality; automated essay scoring and short-answer grading datasets used to evaluate language models; question, lesson, and learning-material generation; feedback to teachers on their teaching; safety and bias in student-facing use; question sets taken from real school, national school-leaving, curriculum or textbook, or teacher-certification sources; and frameworks or rubrics for judging any of these. Items may include images or audio when the task is educational (a diagram question, a photographed worksheet to grade, voice tutoring, speech recognition of children reading aloud for reading assessment).
+SCOPE = """Scope: a generative model (a large language model, chatbot, or speech or vision-language model) plays an educational role in natural language, in text or voice. It tutors or explains, gives feedback on or grades student work, generates or adapts learning materials and assessment items, answers learners' or teachers' questions, or helps teachers plan and teach. Users are learners from early childhood to adult, teachers, parents, or school leaders. In scope: pedagogical and tutoring dialogue benchmarks; tutoring and feedback quality; automated essay scoring and short-answer grading datasets used to evaluate language models; question, lesson, and learning-material generation; feedback to teachers on their teaching; diagnosing students' misconceptions or errors, even when framed as classification, when language models are evaluated on it; safety and bias in student-facing use; question sets taken from real school, national school-leaving, curriculum or textbook, or teacher-certification sources; and frameworks or rubrics for judging any of these. Items may include images or audio when the task is educational (a diagram question, a photographed worksheet to grade, voice tutoring, speech recognition of children reading aloud for reading assessment).
 
 Out of scope: educational data mining with no generative model (knowledge tracing, dropout prediction, learning analytics); detecting AI-written text or plagiarism; proctoring; general reasoning or knowledge benchmarks not built for education (GSM8K, MATH, MMLU, AGIEval, BIG-bench); university-entrance and professional exams outside education (LSAT, bar, GRE, and medical, nursing, or legal licensing exams); medical and health education; vision tasks with no educational output (handwriting OCR, diagram parsing); and video-lecture understanding."""
 
@@ -74,7 +74,7 @@ Labels:
   - not_generative_ai: classic machine learning or non-language AI.
   - study_no_release: a one-off evaluation of models that releases no reusable test set or rubric.
   - user_or_impact_study: a study of how students or teachers use or perceive an AI tool, or of its effect on learning, engagement, or grades (surveys, interviews, classroom pilots, A/B tests, randomized or quasi-experimental trials), rather than an evaluation of the model's outputs.
-  - training_data: training or instruction-tuning data not meant for evaluation.
+  - training_data: training or instruction-tuning data not meant for evaluation. A dataset in a language other than English, or from a low- or middle-income country, that is presented mainly for training but has a test split or is used to evaluate models is borderline, not training_data.
   - model_or_method: a new model, prompt, or method evaluated only on existing benchmarks, including essay scorers trained and tested on existing datasets.
   - other.
 
@@ -89,6 +89,8 @@ Examples:
 - "A rubric for rating the pedagogical quality of AI tutor responses": eval_framework.
 - "UNESCO guidance on generative AI in education and research": related_guidance.
 - "A benchmark of LLMs on US medical licensing exam questions": exclude, out_of_scope_task.
+- "A Kaggle competition on predicting the misconception behind students' wrong answers to diagnostic math questions": benchmark.
+- "Fine-tuning and preference data for a Yoruba and Hausa language tutor, with a held-out evaluation": borderline.
 
 When unsure whether to include or exclude, choose borderline: missing a real benchmark costs more than an extra look. A public question-answering, dialogue, or student-work dataset in a language other than English, or from a low- or middle-income country, is borderline rather than exclude when its use for evaluation is unclear. For any label other than exclude, set exclude_reason to "none". Give the benchmark or framework name if the record states one, otherwise an empty string. Keep the reason to one sentence."""
 
@@ -127,7 +129,7 @@ SCHEMA = {
 
 KEEP = {"benchmark", "eval_framework", "borderline"}
 STAGES = {
-    "title_abstract": {"model": "gpt-6-luna", "prompt": "edu-v1",
+    "title_abstract": {"model": "gpt-6-luna", "prompt": "edu-v2",
                        "system": SYSTEM.replace("{scope}", SCOPE), "out_tokens": 150},
     "strict": {"model": "gpt-6.1-sol", "prompt": "edu-strict-v1",
                "system": SYSTEM_STRICT.replace("{scope}", SCOPE), "out_tokens": 150},

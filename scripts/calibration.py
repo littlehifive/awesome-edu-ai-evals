@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import csv
 import random
+import re
 import sys
 
 from common import SEARCH, WORK, read_jsonl, write_jsonl
@@ -36,19 +37,24 @@ FIELDS = ["id", "set", "stratum", "title", "gold_label", "gold_reason", "checked
 LABEL_DIR = SEARCH / "calibration"
 BATCH_DIR = WORK / "calibration"
 
-# Set A strata: (name, how many, which records). LMIC and non-English queries, citation anchors and
-# dataset tracks are oversampled, so real entries are common enough to measure recall.
-LMIC_QUERIES = {"oa-lmic", "oa-multilingual", "pc-africa-edu", "pc-india-edu", "pc-lmic-edu",
-                "pc-low-resource-edu", "pc-national-exam", "pc-multilingual-exam", "pc-chinese-edu"}
+# Set A strata: (name, how many, which records). LMIC and non-English records, citation anchors,
+# task queries, dataset tracks and grey pages are oversampled, so real entries are common enough to
+# measure recall and every record type is tried.
+LMIC = re.compile(r"\b(Africa|African|India|Indian|Nigeria|Kenya|Ghana|Uganda|Ethiopia|Tanzania|Rwanda|"
+                  r"Malawi|Zambia|Pakistan|Bangladesh|Nepal|Indonesia|Philippines|Vietnam|Brazil|Mexico|"
+                  r"Latin America|Swahili|Hindi|Bengali|Yoruba|Hausa|Amharic|Urdu|low-resource|"
+                  r"low- and middle-income|LMICs?|global south|developing countr|multilingual)", re.I)
 TASK_QUERIES = {"oa-tutoring", "oa-grading", "oa-materials", "oa-teachers", "oa-frameworks",
-                "pc-tutor-bench", "pc-tutoring-dialogue", "pc-feedback-data", "pc-aes", "pc-asag",
-                "pc-question-gen", "pc-lesson-plan", "pc-teacher-coaching", "pc-tutor-framework"}
+                "pc-tutor-bench", "pc-tutoring-dialogue", "pc-socratic", "pc-misconception",
+                "pc-remediation", "pc-simulated-student", "pc-tutor-framework", "pc-feedback-rubric"}
 STRATA_A = [
     ("random", 60, lambda r: True),
-    ("lmic_multilingual", 40, lambda r: bool(LMIC_QUERIES & set(r["queries"]))),
+    ("lmic_multilingual", 40, lambda r: bool(LMIC.search(f"{r['title'] or ''} {r['abstract'] or ''}"))),
     ("anchor_citations", 35, lambda r: any(q.startswith("cites-") for q in r["queries"])),
     ("task_queries", 35, lambda r: bool(TASK_QUERIES & set(r["queries"]))),
     ("datasets_repos", 30, lambda r: "hf_github" in r["tracks"]),
+    ("grey", 15, lambda r: "grey" in r["tracks"]),
+    ("survey_refs", 15, lambda r: r["tracks"] == ["survey_refs"]),
 ]
 
 
