@@ -1,0 +1,52 @@
+id: prompt-based-difficulty-metrics
+name: Prompt-based Text Difficulty Metrics
+kind: eval_framework
+year: 2024
+summary: 63 yes-or-no LLM prompts about education level, linguistic complexity, topic and readability, derived from a user study, that feed a classifier of whether an educational text is at elementary, middle or high school level, tested on ScienceQA texts.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2405.09482
+  arxiv: '2405.09482'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Test texts are a ScienceQA subset; the paper cites the US K-12 grade system for its labels but states no item country.
+  rater_countries:
+  - CHE
+  localization: native
+  lead_institution_countries:
+  - ITA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - trained_scorer
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 63 prompt-based metrics; evaluated on 4,548 ScienceQA texts (3,638 train, 910 test)
+provenance:
+  records:
+  - r_d00fd685a4
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Metrics are listed in Appendix C; no code or data release link found. rater_countries reflects the user-study students at the University of Zurich who informed the metrics. The final output is a logistic regression over metric values, compared with 46 static metrics.

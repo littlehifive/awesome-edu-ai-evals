@@ -1,0 +1,35 @@
+id: sbrcs-reading-qg
+name: Story-based reading comprehension skills (SBRCS) question dataset
+kind: benchmark
+year: 2022
+summary: About 4,000 question-answer pairs written by teachers and graduate students for 726 English children's stories, each labeled with one of nine comprehension skills and as literal or inferential; models generate skill-targeted questions, scored with BLEURT, BLEU and human ratings.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2022.findings-acl.168/
+  arxiv: "2204.02908"
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Stories come from Project Gutenberg, a publishing house, a curriculum development foundation and two professional writers; no country is stated for them.
+  localization: native
+  lead_institution_countries: [CAN]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [primary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 726 stories, about 4,000 question-answer pairs, nine skills
+provenance:
+  records: [r_c5c164ceb5]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: high
+  notes: "Counts from Section 3 (25 writers: 18 teachers, 7 graduate students). Footnote 1 says the authors are working with their industrial partner (EyeRead) to publish the dataset, for research purposes only; no release link was found in the paper or the first author's GitHub repositories. Education level primary is inferred from young learners and children's stories; no grade is named. Human ratings by Mechanical Turk workers in English-speaking countries cover 110 story-question pairs and are not released."

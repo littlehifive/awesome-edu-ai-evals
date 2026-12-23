@@ -1,0 +1,39 @@
+id: asag2024
+name: ASAG2024
+kind: benchmark
+year: 2024
+summary: About 19,000 English question, student answer and human grade triplets from seven short-answer grading datasets, rescaled to 0-1, for scoring automated graders (including LLMs) by weighted RMSE.
+readme_section: assessment_feedback
+adapted_from: [mohler-asag]
+links:
+  paper: https://arxiv.org/abs/2409.18596
+  arxiv: '2409.18596'
+  doi: 10.1145/3649409.3691083
+  huggingface: [Meyerger/ASAG2024]
+  code: https://github.com/GeroVanMi/ASAG2024
+  report: https://arxiv.org/abs/2506.12066
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  lead_institution_countries: [CHE]
+  localization: unknown
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [science, computer_science, math]
+  education_levels: [upper_secondary, higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: about 19,000 question-answer-grade triplets from 7 datasets
+provenance:
+  records: [r_460f558d7e, r_df1eeb8d46]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Combines Beetle, CU-NLP, DigiKlausur, Mohler, SAF (English), SciEntsBank and Stita (Table 1); Mohler has its own entry. The HF card says the data source licenses apply, so license is null. The paper prints the dataset as Meyurger/ASAG2024; the working ID is Meyerger/ASAG2024. SIGCSE Virtual 2024 two-page paper.

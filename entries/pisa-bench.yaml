@@ -1,0 +1,36 @@
+id: pisa-bench
+name: PISA-Bench
+kind: benchmark
+year: 2025
+summary: 122 multimodal questions taken from released OECD PISA tests (2012 and earlier), each in English and five machine-translated, human-checked languages; an LLM judge compares vision-language models' answers with the key.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2510.24792
+  arxiv: '2510.24792'
+  huggingface: [PisaBench/pisa-bench]
+license: null
+open_data: open
+geography:
+  item_languages: [English, Spanish, German, Mandarin Chinese, French, Italian]
+  item_origin_countries: [GLOBAL]
+  localization: mixed
+  lead_institution_countries: [DEU]
+  curricula: [PISA]
+origin:
+  builder_types: [academic, research_or_funder]
+  item_provenance: [exam_questions, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math, science, reading_literacy]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 122 questions in each of 6 languages
+provenance:
+  records: [r_c405d6df39]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: PISA tests 15-year-olds, mapped to both secondary levels. llm_generated covers GPT-4o-added answer options and rephrasing and GPT-4 translation. The paper does not give the Chinese variety; the card says ZH. Authors are at Humboldt-Universitat zu Berlin and DFKI (research_or_funder). No license on the dataset card; the items are OECD material.

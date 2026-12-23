@@ -1,0 +1,48 @@
+id: peermathdial
+name: PeerMathDial
+kind: benchmark
+year: 2026
+summary: 55 transcribed English peer problem-solving dialogues (6,406 turns) from a US middle-school math summer camp with dialogue-act labels, used to test whether LLMs predict a student's next act (exact match on 100 sampled turns).
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2026.bea-1.47/
+  arxiv: '2606.21557'
+  doi: 10.18653/v1/2026.bea-1.47
+  code: https://github.com/Ziyu-Yao-NLP-Lab/PeerMathDial
+license: custom
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+  item_origin_note: Summer camp run by George Mason University for grades 6 to 8.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 55 dialogues, 6,406 turns from 27 students
+provenance:
+  records:
+  - r_8ff45c11c6
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Dialogue-act labels are LLM-assigned (GPT-5.4); two math education researchers checked a 100-turn sample. The sampled prediction items were not seen in the repository listing, so a user would have to draw their own. License is a custom non-commercial research license. Intended user (teachers and researchers using simulated students) is inferred. The project website named in the arXiv text returned 404.

@@ -1,0 +1,49 @@
+id: kg-logic-tutor-feedback
+name: KG-Grounded Logic Tutoring Feedback Benchmark
+kind: benchmark
+year: 2026
+summary: 516 propositional-logic proof states from tutoring-system logs of a US university discrete mathematics course, on which LLM feedback agents classify simulated student steps as optimal, valid-alternative or incorrect against a knowledge graph, with feedback rated on a four-dimension rubric.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2026.bea-1.56/
+  arxiv: '2605.16207'
+  doi: 10.18653/v1/2026.bea-1.56
+  code: https://github.com/tahreemm/BEA_2026
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 516 proof states (10,836 solution-feedback pairs in the study)
+provenance:
+  records:
+  - r_f16d6d7c39
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repository releases the proof states, proposition maps, prompts and pipeline code; the 10,836 generated solution-feedback pairs and the human ratings of 100 pairs per condition were not seen in it. Proof states come from logs of student work in a tutoring system, recorded here as human_teaching_transcripts for want of a closer code. No license in the repository.

@@ -1,0 +1,34 @@
+id: lda-ai-grading-benchmark
+name: AI Grading Benchmark (Learning Design Alliance)
+kind: benchmark
+adapted_from: [asap-2, mohler-asag, harmogen-r, ellipse]
+year: 2026
+summary: A grading benchmark in which language models mark 100 fixed public student answers per task (computer-science short answers, programs and essays) plus altered versions with known correct responses, scored for agreement with human raters, resistance to gaming, fairness, consistency and feedback behavior.
+readme_section: assessment_feedback
+links: {paper: 'https://doi.org/10.5281/zenodo.23825874', doi: 10.5281/zenodo.23825874, code: 'https://github.com/Learning-Design-Alliance/ai-grading-benchmark', website: 'https://benchmark.learningdesignalliance.org', report: 'https://reports.learningdesignalliance.org/ai-grading-benchmark-2026/1.0.0/report/'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English, Portuguese]
+  item_origin_countries: [USA, PRT, RUS, UNKNOWN]
+  item_origin_note: 'Corpora from several sources: ASAP 2.0 essays by US students, Mohler short answers from a US data-structures course, HARMOGEN-R programs from a University of Madeira course with answers in Portuguese (country from the harmogen-r entry, not the report). Secondary studies add Russian school-leaving math solutions, learner English speech and FLEURS speech in 18 languages.'
+  localization: mixed
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [adapted_dataset, student_work, programmatic]
+  venue: grey_literature
+facets:
+  subjects: [computer_science, writing]
+  education_levels: [lower_secondary, upper_secondary, higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, voice, image]
+  size: 100 items per board task (3 tasks) plus probe variants; 22 language models; side studies on speech, handwriting and video
+provenance:
+  records: [r_8bbcfd7363]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Zenodo report (CC BY 4.0, published October 2026), with the article, repository README and benchmark card. The MIT license covers the code; the corpora keep their own licenses (mostly CC BY 4.0, ELLIPSE CC BY-NC-SA 4.0) and are fetched by script rather than redistributed. Only parts of the article were read. The benchmark card (version 0.3, dated 2026-10-25) calls the repository private until launch; it was publicly readable on 2026-12-23. Side studies include laparoscopic training videos, a medical-training corpus. Research and writing were done with Claude Code, as the author states. rated_responses is false because the published model grades are model outputs, not human ratings of them.

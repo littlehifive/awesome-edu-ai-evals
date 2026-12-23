@@ -1,0 +1,36 @@
+id: cc-eval
+name: "CC-Eval v1.0"
+kind: benchmark
+year: 2026
+summary: "1,555 Chinese-language items (928 public) on six teaching-Chinese-as-a-second-language tasks (grade knowledge, error diagnosis, essay scoring, generation, culture and pragmatics, standards and pedagogy), scored by automatic scorers and an LLM rubric judge."
+readme_section: teaching_materials
+links:
+  paper: https://doi.org/10.3389/feduc.2026.2016555
+  doi: 10.3389/feduc.2026.2016555
+  code: https://github.com/yudongxing999/cc-eval
+license: MIT
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [GF 0025-2021]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, student_work, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, pedagogy]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [mcq_exact_match, automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: "1,555 items (928 public)"
+provenance:
+  records: [r_4c21eaa7c4]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The 627 items built on the licensed HSK Dynamic Composition Corpus are not redistributed. License MIT covers the code and original items; third-party standards and corpus text stay with their owners. Essay scoring uses human labels from the HSK corpus. No expert panel validated the items (stated by the author). educator_written stands for author-constructed prompts. The repository README also reports 8 open-weight models not in the paper's 11-model run."

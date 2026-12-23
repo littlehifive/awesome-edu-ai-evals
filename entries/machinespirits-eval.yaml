@@ -1,0 +1,51 @@
+id: machinespirits-eval
+name: machinespirits-eval
+kind: benchmark
+year: 2026
+summary: Scripted learner scenarios, including multi-turn ones with LLM-simulated learners, for testing AI tutor behaviour, scored by LLM judges on an eight-dimension pedagogical rubric.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2603.10450
+  arxiv: '2603.10450'
+  code: https://github.com/liammagee/machinespirits-eval
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Scenarios are built around course content (a university course, EPOL 479) and a separate elementary fractions set; no country is stated for the items.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - other_subject
+  education_levels:
+  - primary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - simulated_learner
+  rated_responses: false
+  modality:
+  - text
+  size: 30 scenarios in config/suggestion-scenarios.yaml, plus 5 elementary scenarios; 8-dimension tutor rubric
+provenance:
+  records:
+  - r_18b0ec743a
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: 'Scenario count is from the repository file in December 2026 and may differ from the count used in the paper; the elementary set of 5 is from the paper appendix commands. The repository has changed since the paper and holds many further configurations. Rubric v2.2 dimensions: perception quality, pedagogical craft, elicitation quality, adaptive responsiveness, recognition quality, productive difficulty, epistemic integrity, content accuracy. The paper says Claude Code built the tutor and evaluation with human prompting, so llm_generated is recorded for the items.'

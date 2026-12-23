@@ -1,0 +1,52 @@
+id: aes-counterfactual-rationale
+name: Linguistically-informed Counterfactuals for AES Rationale Alignment
+kind: benchmark
+year: 2024
+summary: TOEFL11 (1,100) and ELLIPSE (2,568) English-learner test essays, each with counterfactual versions that alter conventions, language complexity or organization, used to check whether automated essay scorers, including LLMs, change their scores and feedback as the rubric implies; agreement with human scores is reported with QWK and weighted F1.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2024.findings-emnlp.520/
+  arxiv: '2405.19433'
+  doi: 10.18653/v1/2024.findings-emnlp.520
+  code: https://github.com/YpLarryWang/beyond-agreement-aes-2024
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: TOEFL11 essays come from 2006-2007 TOEFL exams and ELLIPSE essays from 8th-12th grade English learners; the paper states no country for either.
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3,668 test essays (1,100 TOEFL11, 2,568 ELLIPSE), each with 8 kinds of counterfactual intervention
+provenance:
+  records:
+  - r_07a10a95c8
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Test-set and counterfactual file line counts checked in the repo (data/*/test.jsonl, data/*/cfact/). The repo states no license. TOEFL11 is an earlier corpus (Blanchard et al., 2013) that is normally distributed under license; the repo nonetheless includes its test essays. Feedback differences were compared by hand by the authors. Education levels follow ELLIPSE; the source gives no level for TOEFL11 takers.

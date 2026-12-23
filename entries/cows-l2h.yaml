@@ -1,0 +1,50 @@
+id: cows-l2h
+name: COWS-L2H
+kind: benchmark
+year: 2019
+summary: 5,383 essays in Spanish by second-language and heritage learners at a US university, many with instructor corrections and error annotations, used to score grammatical error correction with precision, recall and F0.5.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2020.lrec-1.894/
+  code: https://github.com/ucdaviscl/cowsl2h
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Spanish
+  item_origin_countries:
+  - USA
+  rater_countries:
+  - USA
+  - ESP
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - writing
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 5,383 essays (2,922 corrected, 2,498 error-annotated)
+provenance:
+  records:
+  - r_c6ef2344f3
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Data first uploaded to GitHub in March 2019. The LREC 2020 paper reports 3,516 essays collected and 1,695 public; the current counts come from the updated corpus paper in the repository (corpus_2.0_paper.pdf, an anonymized submission), and were not recounted from the files. Corrections and annotations are by graduate-level Spanish instructors at the US university and a partner university in Spain; annotator Cohen's kappa 0.62. The updated paper scores mT5 and BiLSTM correction models and mentions a 70/15/15 sentence-pair split. License is the repository's Apache-2.0; the LREC paper itself is CC-BY-NC.

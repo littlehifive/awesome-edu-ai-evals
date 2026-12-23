@@ -1,0 +1,37 @@
+id: inquizzitor-feedback-framework
+name: Inquizzitor scaffolding faithfulness framework
+kind: eval_framework
+year: 2025
+summary: Six scored constructs (zone of proximal development, self-efficacy, goal setting, readability, on-task, score consistency) for judging a formative-assessment agent's feedback to sixth-grade Earth Science students, with released rubrics and judge prompts.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2508.01503
+  arxiv: "2508.01503"
+  doi: 10.1609/aaai.v40i3.37154
+  code: https://github.com/claytoncohn/AAAI26_Appendices
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  item_origin_note: Data from 104 sixth-grade students at a public middle school in Nashville.
+  localization: native
+  lead_institution_countries: [USA]
+  curricula: [NGSS]
+origin:
+  builder_types: [academic]
+  item_provenance: [educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [science, computer_science]
+  education_levels: [lower_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 6 constructs; 3 formative assessments with rubrics
+provenance:
+  records: [r_aa9e5dcdb7]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The repository has grading and judge prompts, rubrics, code and a technical appendix; student responses and conversations are not released. No license. Judges (GPT-o3) were checked against two authors' consensus coding on 50 utterances per construct (weighted kappa 0.79 to 0.93). Grading of the assessments is scored by micro-F1 and quadratic weighted kappa. Fixup review (kind check): kept as eval_framework, since the paper does not present the withheld student data as a benchmark for others; open_data changed from open to described_only because the repository (code_and_data_appendix) holds the three assessment files, prompts, rubrics and notebooks but no items to score a model on."

@@ -1,0 +1,53 @@
+id: es-llms-pedagogical-benchmark
+name: ES-LLMs Pedagogical Safety Benchmark
+kind: benchmark
+year: 2026
+summary: 24 scripted middle school math tutoring scenarios built from ASSISTments 2017 interaction patterns (such as hint abuse and deep struggle), with a seven-dimension 1-5 pedagogy rubric applied by human experts and a panel of LLM judges.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2603.23990
+  arxiv: '2603.23990'
+  doi: 10.1007/978-3-032-29744-0_7
+  code: https://github.com/nizamkadirteach/aied2026-es-llms
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - SGP
+  curricula:
+  - Common Core State Standards for Mathematics
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - educator_rating
+  - rubric_llm_judge
+  - simulated_learner
+  rated_responses: true
+  modality:
+  - text
+  size: 24 scenarios; 6 human experts rated paired dialogues on 7 dimensions
+provenance:
+  records:
+  - r_3a241229e5
+  - r_360eb510bb
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Scenarios (Section 4.3) are anchored to ASSISTments 2017 problem IDs and CC-SSM skills; benchmark/scenarios_benchmark_24.json holds skill, cluster, pattern and problem ID only, and the problem text appears in the dialogues of the ratings file (examples/Consolidated_Master_Output.csv). That file holds six raters (teachers, teaching assistants and a researcher) scoring paired dialogues, so rated_responses is true. Rater location is not stated. License is MIT from the repository.

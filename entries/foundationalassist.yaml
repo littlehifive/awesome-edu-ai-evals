@@ -1,0 +1,38 @@
+id: foundationalassist
+name: FoundationalASSIST
+kind: benchmark
+year: 2026
+summary: 1.7 million ASSISTments math practice responses from 5,000 students, with full text of about 3,400 Common Core aligned problems, on which LLMs are scored on predicting students' correctness and exact answers and on judging item difficulty, discrimination and popular distractors.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2602.00070
+  arxiv: "2602.00070"
+  doi: 10.1007/978-3-032-29755-6_36
+  huggingface: [ASSISTments/FoundationalASSIST]
+license: CC-BY-NC-4.0
+open_data: gated
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Responses come from the ASSISTments platform from January 2019 to July 2024 on Illustrative Mathematics problems; the paper excerpts read do not say where the students are.
+  localization: native
+  lead_institution_countries: [USA]
+  curricula: [Common Core State Standards, Illustrative Mathematics]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [student_work, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric, mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: about 1.7 million interactions, 5,000 students, 3,400 problems (mostly grades 6-8, spanning 3-8)
+provenance:
+  records: [r_d3619e3327, r_b64e30fbcc]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Scope edge case: the dataset is also a knowledge-tracing resource; it is included because generative models are evaluated on predicting students' exact responses and on item properties. Review moved readme_section from assessment_feedback to teaching_materials (no student work is graded; the in-scope part is judging assessment-item difficulty, discrimination and distractors, as in other item-difficulty entries). HF dataset is gated with manual approval (CC BY-NC 4.0, responsible use guidelines). The Springer chapter (10.1007/978-3-032-29755-6_36) has a slightly different title and was not read."

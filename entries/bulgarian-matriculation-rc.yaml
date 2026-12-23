@@ -1,0 +1,52 @@
+id: bulgarian-matriculation-rc
+name: Bulgarian Matriculation Reading Comprehension (bg_rc)
+kind: benchmark
+year: 2019
+summary: 2,633 Bulgarian multiple-choice questions, 2,221 from twelfth-grade matriculation exams (biology, philosophy, geography, history) and 412 from online history quizzes, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/R19-1053/
+  arxiv: '1908.01519'
+  doi: 10.26615/978-954-452-056-4_053
+  code: https://github.com/mhardalov/bg-reason-BERT
+  dataset: https://github.com/mhardalov/bg-reason-BERT/blob/master/data/bg_rc-v1.0.json
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Bulgarian
+  item_origin_countries:
+  - BGR
+  localization: native
+  lead_institution_countries:
+  - BGR
+  - QAT
+  curricula:
+  - Bulgarian twelfth-grade matriculation exams
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - unknown
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 2,633 questions (2,221 exam, 412 online quiz)
+provenance:
+  records:
+  - r_7e5e2f89af
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Checked against the full paper (arXiv 1908.01519) at review: 2,221 questions from twelfth-grade matriculation exams created by the Bulgarian Ministry of Education in 2008-2019 (30 four-option questions per exam) and 412 history questions from online quizzes that the paper says were not created by educators, hence unknown in item_provenance; questions with pictures, ordering or calculations were filtered out. The contributions list says 2,636 questions; the abstract and conclusion say 2,633. The license is the repository's (Apache-2.0); the data has no separate one. The paper evaluated multilingual BERT with Wikipedia retrieval, not a generative model. Related to but distinct from the Bulgarian part of EXAMS."

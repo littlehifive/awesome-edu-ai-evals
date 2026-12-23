@@ -1,0 +1,49 @@
+id: ncte-transcripts
+name: NCTE Classroom Transcripts
+kind: benchmark
+year: 2022
+summary: 1,660 anonymized transcripts of US 4th and 5th grade math lessons with expert CLASS and MQI observation scores and turn-level discourse-move labels, against which model scoring of and feedback on teaching can be checked.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2023.bea-1.44/
+  arxiv: '2211.11772'
+  doi: 10.18653/v1/2023.bea-1.44
+  code: https://github.com/ddemszky/classroom-transcript-analysis
+  website: https://www.icpsr.umich.edu/web/ICPSR/studies/36095
+license: null
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: Lessons recorded 2010-2013 in four US school districts.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - pedagogy
+  education_levels:
+  - primary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1,660 lesson transcripts from 317 teachers
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list. Transcripts are shared through a request form; observation scores and other metadata are on ICPSR. The MIT license on the repository is taken to cover its code, so no dataset license is recorded. The paper tests trained classifiers, not generative models; later LLM evaluations reuse the data (for example chatgpt-teacher-coaching). Scoring against the human labels is inferred. Rater location is not stated.

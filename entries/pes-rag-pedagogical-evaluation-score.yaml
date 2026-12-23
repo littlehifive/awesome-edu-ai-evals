@@ -1,0 +1,32 @@
+id: pes-rag-pedagogical-evaluation-score
+name: PES (Pedagogical Evaluation Score) RAG evaluation framework
+kind: eval_framework
+year: 2026
+summary: An open-source framework for e-learning retrieval-augmented tutors whose composite score combines conversational uptake, linguistic adaptation and no-immediate-disclosure with state-dependent weights and a faithfulness gate, computed with automatic metrics, a BERT uptake model and an LLM judge.
+readme_section: frameworks
+links: {code: 'https://github.com/carmain01/polito-master-thesis-rag-eval', website: 'https://github.com/carmain01/polito-master-thesis-rag-eval'}
+license: MIT
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [ITA]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: grey_literature
+facets:
+  subjects: [any_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, trained_scorer, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: composite of 3 sub-metrics with a faithfulness gate
+provenance:
+  extracted: '2026-12-23'
+  records: [r_74586b1bb8]
+  read_full_text: false
+  confidence: medium
+  notes: Master's thesis repository at Politecnico di Torino; no thesis text was found in the repository. Read the README, src/rag_eval/metrics/pes.py and the script headers. The repo includes scripts that run PES on MRBench v3 and MathDial and compare it with human labels; results were not read. It also ships small synthetic question-answer files that are not a benchmark. Item language is inferred from the English prompts and examples. License is the repository's.

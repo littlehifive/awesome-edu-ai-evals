@@ -1,0 +1,38 @@
+id: invalsi-benchmarks
+name: Invalsi MATE, Invalsi ITA and Olimpiadi MATE
+kind: benchmark
+year: 2024
+summary: Italian math and language-understanding questions from the INVALSI national school tests (grades 1 to 13) and high school math olympiad questions, answered as multiple choice and scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2403.18697
+  arxiv: '2403.18697'
+  doi: 10.48550/arxiv.2403.18697
+  huggingface: [ai4text/Invalsi]
+  report: https://ceur-ws.org/Vol-3878/129_calamita_long.pdf
+license: null
+open_data: open
+geography:
+  item_languages: [Italian]
+  item_origin_countries: [ITA]
+  localization: native
+  lead_institution_countries: [ITA]
+  curricula: [INVALSI]
+origin:
+  builder_types: [academic, research_or_funder]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [math, reading_literacy]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: Invalsi MATE 420 questions, Invalsi ITA 1,279, Olimpiadi MATE 619
+provenance:
+  records: [r_8e2dd9b8db, r_96ffbb85d4, r_8455d78d82]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The Hugging Face repository holds Invalsi MATE (420 rows) and Invalsi ITA (1,279 rows) with no license on the card; no release of Olimpiadi MATE was found. Counts differ by version: 400 MATE questions are used in the CALAMITA evaluation (fill-the-gap excluded), and ITA is given as 1,264 (arXiv), 1,279 (CALAMITA abstract) and 1,117 used. Scoring is by the likelihood of each option. Builders are at ISTI-CNR, a public research institute.'

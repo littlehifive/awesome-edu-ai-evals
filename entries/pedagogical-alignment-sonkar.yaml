@@ -1,0 +1,48 @@
+id: pedagogical-alignment-sonkar
+name: Pedagogical Alignment scaffolding test set
+kind: benchmark
+year: 2024
+summary: GPT-4-generated student-tutor conversations on OpenStax college biology topics, on whose turns a tutor model is scored for accuracy and F1 in judging the student's answer, choosing a scaffolding action and tracking the subproblem, plus perplexity metrics comparing guiding with answer-giving replies.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2402.05000
+  arxiv: '2402.05000'
+  doi: 10.18653/v1/2024.findings-emnlp.797
+  code: https://github.com/luffycodes/Tutorbot-Spock
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 450 test conversations (3,701 QA pairs)
+provenance:
+  records:
+  - r_20f2d387e2
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Test counts are from Section 4.1. The repo ships bio-dataset-1/2/3/ppl JSON files (1,245, 566, 623 and 761 records) without a stated license; which records form the paper's test split was not matched. Labels are GPT-4's own, not human-checked.

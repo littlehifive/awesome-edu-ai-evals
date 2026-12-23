@@ -1,0 +1,37 @@
+id: cloth
+name: CLOTH
+kind: benchmark
+year: 2017
+summary: 99,433 multiple-choice cloze questions written by teachers for Chinese middle and high school English exams, scored by accuracy, and later used to evaluate generated distractors.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/1711.03225
+  arxiv: '1711.03225'
+  doi: 10.18653/v1/D18-1257
+  huggingface: [AndyChiang/cloth]
+  website: http://www.qizhexie.com/data/CLOTH_leaderboard.html
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [mcq_exact_match, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 99,433 questions (76,850 train, 11,067 validation, 11,516 test)
+provenance:
+  records: [r_78ae77ea1d]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Published at EMNLP 2018 (ACL Anthology D18-1257). Released before 2019; kept because later work trains and evaluates generative cloze distractor models on it (for example DualReward, arXiv 2507.11875, on the filtered CLOTH-F). The original paper tested no generative LLM beyond neural language model baselines. Split counts are from the third-party mirror AndyChiang/cloth, whose MIT tag is not the authors' license.

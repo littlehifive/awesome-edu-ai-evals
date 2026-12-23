@@ -1,0 +1,34 @@
+id: personality-aware-student-simulation
+name: Personality-aware student simulation validation framework (BF-TC)
+kind: eval_framework
+year: 2024
+summary: "Framework for checking LLM-simulated primary-school language learners in image-description tutoring: whether dialogues show the assigned language ability and Big Five-based personality traits, and which of seven scaffolding strategies the tutor uses in response."
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2024.emnlp-main.37/
+  arxiv: "2404.06762"
+  doi: 10.18653/v1/2024.emnlp-main.37
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [SGP]
+origin:
+  builder_types: [academic, government]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 5 personality traits, a high/low language-ability check and 7 scaffolding strategies
+provenance:
+  records: [r_e9153f140a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "GPT-4 does the validation labeling; precision, recall and F1 are computed against the assigned traits and ability. The seven scaffolding types follow earlier work (Wells 1999; van de Pol et al. 2010; Liu et al. 2024), and language ability follows the Narrative Assessment Protocol. The paper generated 500 dialogues from descriptions of 100 cartoon images with four LLMs; no release link was found. Lead institutions are NTU and A*STAR's I2R (A*STAR, a public research agency, recorded as government)."

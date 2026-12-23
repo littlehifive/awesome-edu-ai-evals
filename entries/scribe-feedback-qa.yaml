@@ -1,0 +1,36 @@
+id: scribe-feedback-qa
+name: SCRIBE student-feedback question benchmark
+kind: benchmark
+year: 2025
+summary: 384 test questions from and modeled on students' questions about MOOC feedback reports, answered with tool calls and scored by a human-aligned GPT judge on relevance, actionability, tool relevance, correctness, and spelling and grammar.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2510.26322
+  arxiv: '2510.26322'
+  code: https://github.com/epfl-ml4ed/SCRIBE
+  huggingface: [faresfawzi/SCRIBE]
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [learner_written, llm_generated]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, real_user_data]
+  rated_responses: false
+  modality: [text]
+  size: 384 test questions (192 from three MOOCs, 192 from a held-out MOOC)
+provenance:
+  records: [r_ee305574f6]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Test splits test_geo_va and test_ventures total 384 rows on the Hugging Face dataset viewer; license MIT from the card (the code repo has an MIT LICENSE). The judge rubric is in Appendix C (Cohen's kappa 0.818 between GPT-4.1 and annotators). The 108-student user study's ratings are not counted as released. real_user_data refers to that study.

@@ -1,0 +1,39 @@
+id: chatgpt-teacher-coaching
+name: Is ChatGPT a Good Teacher Coach (zero-shot teacher feedback tasks)
+kind: benchmark
+year: 2023
+summary: "Three coaching tasks on NCTE 4th and 5th grade US math lesson transcripts (scoring segments on CLASS and MQI items, naming highlights and missed opportunities, suggesting ways to elicit student reasoning), scored against observer ratings and by math teachers."
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2023.bea-1.53/
+  arxiv: "2306.03090"
+  doi: 10.18653/v1/2023.bea-1.53
+  huggingface: [rose-e-wang/zero-shot-teacher-feedback]
+  code: https://github.com/rosewang2008/zero-shot-teacher-feedback
+  website: https://rosewang2008.github.io/zero-shot-teacher-feedback/
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+  curricula: []
+origin:
+  builder_types: [academic]
+  item_provenance: [human_teaching_transcripts, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math, pedagogy]
+  education_levels: [primary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, educator_rating]
+  rated_responses: true
+  modality: [text]
+  size: "100 transcript segments for scoring; teacher ratings of 216 CLASS and 288 MQI highlight examples and 36 suggestions"
+provenance:
+  records: [r_57da3b50c1]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Two math teachers rated ChatGPT outputs. The release holds outcome scores and annotation data; the NCTE transcripts must be downloaded from the NCTE repository (github.com/ddemszky/classroom-transcript-analysis). The 100-segment count for Task A is from Section 4."

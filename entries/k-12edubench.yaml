@@ -1,0 +1,36 @@
+id: k-12edubench
+name: K-12EduBench
+kind: benchmark
+year: 2026
+summary: "3,259 K-12 exam questions (2,640 objective, 619 subjective) in nine subjects from a proprietary teaching-resource database, with answers, solution processes and Bloom cognitive levels, scoring models on knowledge ability (item response theory), solution process (LLM judge rubric) and cognitive-level classification."
+readme_section: multilingual_regional
+links:
+  paper: https://ojs.aaai.org/index.php/AAAI/article/view/40744
+  doi: 10.1609/aaai.v40i40.40744
+  code: https://github.com/shida-edu4ai/K-12EduBench
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The paper says the questions come from a proprietary database holding over 20 years of teaching resources and names no country.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: "3,259 questions (2,640 objective, 619 subjective), 701 knowledge points"
+provenance:
+  records: [r_be3ad00121]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Data is in the data folder of the GitHub repository, which states no license. Languages inferred from the repository example (Chinese) and the Chinese and English subjects. Solution processes were drafted by an LLM and revised by experts. The LLM judge (O3) correlated r=0.84 with graduate students on 90 questions."

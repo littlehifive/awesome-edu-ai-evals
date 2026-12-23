@@ -1,0 +1,35 @@
+id: psyscore-feedback-rubric
+name: PsyScore writing feedback rubric
+kind: eval_framework
+year: 2026
+summary: "A five-dimension, five-level rubric (adaptivity, actionability, specificity, accuracy, supportive tone) for judging AI feedback on student essays, applied by three English teaching experts to 80 ASAP++ essays, alongside pairwise LLM-judge comparison and simulated student revision."
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2606.20287
+  arxiv: "2606.20287"
+  doi: 10.18653/v1/2026.findings-acl.384
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [educator_rating, rubric_llm_judge, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: 5 dimensions, each with 5 described levels
+provenance:
+  records: [r_c5aa04bac1]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The rubric is printed in Appendix H, Table 15. The paper is mainly about an essay scorer and feedback generator; the rubric and the three-part feedback evaluation (Section 3.4) are applied to its own system. The LLM pairwise judges use only three criteria (specificity, actionability, pedagogical value; Appendix F). simulated_learner refers to an LLM student agent that revises an essay from the feedback, scored by the authors' trained scorer (not a multi-turn dialogue). Education levels are inferred from the ASAP essays behind ASAP++ (US grades 7-10), which the excerpts read don't state. Expert ratings are not released and the experts' location isn't stated."

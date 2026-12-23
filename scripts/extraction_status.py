@@ -17,7 +17,8 @@ def main() -> None:
     for rdir in sorted((WORK / "rounds").glob("r*")):
         batches = sorted(rdir.glob("b*.jsonl"))
         sizes = {b.stem: sum(1 for _ in b.open()) for b in batches}
-        done = {k: len(logs.get(f"{rdir.name}-{k}", [])) for k in sizes}
+        # Distinct candidates: a candidate holding two benchmarks logs one line per entry.
+        done = {k: len({r["cid"] for r in logs.get(f"{rdir.name}-{k}", [])}) for k in sizes}
         complete = [k for k in sizes if done[k] >= sizes[k]]
         started = [k for k in sizes if 0 < done[k] < sizes[k]]
         print(f"{rdir.name}: {len(batches)} batches, {len(complete)} complete, "

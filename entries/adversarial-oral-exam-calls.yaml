@@ -1,0 +1,35 @@
+id: adversarial-oral-exam-calls
+name: Adversarial Calls to an AI Oral Examiner
+kind: benchmark
+year: 2026
+summary: 57 adversarial test cases for an AI oral examiner, distilled from 548 public phone calls that tried to test, troll or break a university course's voice exam agent, each passed or failed by an LLM judge against a stated condition; transcripts, audio and attack labels are included.
+readme_section: voice
+links:
+  huggingface: [ipeirotis/adversarial-oral-exam-calls]
+  website: https://doi.org/10.5281/zenodo.24073349
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English, Russian]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Calls came from members of the public through a link on a blog post; their location isn't stated. The examiner was built for an NYU Stern course.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [real_user_queries, llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [other_subject]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [voice, text]
+  size: 57 evaluation cases; 1,488 calls and 1,298 extracted attacks
+provenance:
+  records: [r_e8667c0867]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "From the dataset card and eval_cases.json. Cases are text conversations with rewritten lines, not callers' words. Call labels and attack extraction were made by Claude and not checked call by call, so rated_responses is false. The cited CACM paper is about the oral exams, not this dataset. None of the callers was a student taking an exam."

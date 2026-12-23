@@ -1,0 +1,50 @@
+id: child-ca-scaffolding
+name: Child-CA Scaffolding Recipe Test Cases
+kind: benchmark
+year: 2025
+summary: 140 English child prompts in school, discovery and entertainment modes for grades 1, 5, 9 and 12, each with a gold scaffolded answer; replies are scored on similarity to it, readability and the number, depth and diversity of guiding questions.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2508.21209
+  arxiv: '2508.21209'
+  doi: 10.1145/3765284
+  code: https://github.com/explorailab/child-ca-scaffolding-recipe
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CAN
+  item_origin_note: Scaffolds are derived from a study with Brazilian children and some items are on Brazilian social sciences; who wrote the prompts and where is not stated.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - unknown
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 140 prompts with gold answers (1,200 simulated exchanges in the paper)
+provenance:
+  records:
+  - r_c496bfc0b8
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Count of 140 gold answers is from data/prompts/test_cases.json; the README says 60 school and discovery prompts and 20 entertainment prompts, and data/responses/responses.csv is essentially empty. License is the repository's MIT file. The arXiv manuscript says ACM Trans. Comput. Syst. with a placeholder DOI, while the record gives DOI 10.1145/3765284, so venue should be checked.

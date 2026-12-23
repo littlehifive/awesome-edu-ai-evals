@@ -1,0 +1,35 @@
+id: algogen-bench
+name: ALGOGEN-Bench
+kind: benchmark
+year: 2026
+summary: 200 LeetCode algorithm problems for which a model must generate an algorithm visualization for learners, scored by rendering success, LLM-judged algorithm correctness and automatic and rubric-based visual quality scores.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2605.12159
+  arxiv: "2605.12159"
+  code: https://github.com/MAC-AutoML/ALGOGEN-lab
+license: null
+open_data: unknown
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 200 tasks (38 easy, 123 medium, 39 hard) in six algorithm families
+provenance:
+  records: [r_f26335caf7]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "The paper's project page (algenlab.github.io/algogen) returned 404. The repository MAC-AutoML/ALGOGEN-lab holds the pipeline and 5 example tasks, not the 200-task set, and has no license. item_languages is read from one example task, whose instructions are in Chinese with an English problem statement. Items are sampled from LeetCode (curriculum_textbook is used for exercise bank). Metrics: success rate, a 0-100 LLM-judged correctness score, the Code2Video aesthetic scorer and the TheoremExplainAgent 0-5 rubric."

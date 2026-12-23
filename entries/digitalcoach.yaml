@@ -1,0 +1,38 @@
+id: digitalcoach
+name: DigitalCoach
+kind: benchmark
+year: 2026
+summary: "72 English expert-novice software coaching sessions (22,752 dialogue turns with screen recordings and input events) across five applications, with models scored on next coach utterances against the human ones, on expert ratings and in live coaching of learners."
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2606.31980
+  arxiv: "2606.31980"
+  doi: 10.18653/2026.emnlp-main.770
+  huggingface: [berkeley-hci/digital-coach]
+  website: https://project-digital-coach.vercel.app
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: 20 English-speaking software experts and 20 English-speaking novices recruited through professional networks and Upwork, coaching over Zoom; their location is not stated.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [human_teaching_transcripts]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [adult_vocational]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge, annotator_rating, human_role_play]
+  rated_responses: false
+  modality: [text, image]
+  size: 72 sessions (22,752 dialogue turns, 28.1 hours of recordings)
+provenance:
+  records: [r_34f9bad772]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The subject is using software (Figma, Blender, Onshape, FL Studio, Excel). Expert evaluators are software experts, recorded as annotator_rating. CLAIR (an LLM-judged similarity score, GPT-4.1) is recorded as rubric_llm_judge. Release of the expert ratings was not checked, so rated_responses is false."

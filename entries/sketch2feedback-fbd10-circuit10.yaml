@@ -1,0 +1,32 @@
+id: sketch2feedback-fbd10-circuit10
+name: FBD-10 and Circuit-10 (Sketch2Feedback)
+kind: benchmark
+year: 2026
+summary: Two synthetic sets of student-style diagrams with injected errors (free-body and circuit diagrams, 500 images each in the latest version) for detecting errors and writing feedback, scored by error F1, hallucination rate and judged correctness and actionability.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2602.18520', arxiv: '2602.18520'}
+license: null
+open_data: unknown
+geography:
+  item_languages: &id001 [UNKNOWN]
+  item_origin_countries: *id001
+  localization: unknown
+  lead_institution_countries: *id001
+origin:
+  builder_types: [individual]
+  item_provenance: [programmatic]
+  venue: preprint
+facets:
+  subjects: [science, other_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [image, text]
+  size: '500 FBD and 500 circuit images (version 1: 200 each)'
+provenance:
+  records: [r_003e6fde94]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The paper says code and datasets are released but no link was found. The full text in the source bundle describes 200 images per set with heuristic correctness and actionability scores; the abstract of arXiv v1 (the only version listed at review) gives 500 images per set, evaluation on 100 test samples per set, and an LLM judge, and says all code, datasets and evaluation scripts are released. The single author gives only an IEEE email, so affiliation and country are unknown. other_subject stands for electrical engineering.

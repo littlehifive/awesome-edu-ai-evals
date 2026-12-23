@@ -1,0 +1,38 @@
+id: habe-basque-c1-essays
+name: HABE-HiTZ Basque C1 essay dataset
+kind: benchmark
+year: 2025
+summary: "3,200 Basque essays from HABE's C1 certification exams with expert criterion scores, written feedback and error examples; models are scored on score agreement (quadratic weighted kappa), feedback consistency and expert checks of extracted errors."
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2512.08713
+  arxiv: "2512.08713"
+  doi: 10.63317/2vf49six8jhv
+  huggingface: [EkhiAzur/HABE-HiTZ_C1_Dataset]
+license: custom
+open_data: gated
+geography:
+  item_languages: [Basque]
+  item_origin_countries: [ESP]
+  rater_countries: [ESP]
+  localization: native
+  lead_institution_countries: [ESP]
+  curricula: [HABE C1 examination]
+origin:
+  builder_types: [academic, government]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [adult_vocational]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric, trained_scorer, educator_rating]
+  rated_responses: true
+  modality: [text]
+  size: "3,200 essays (2,600 train, 300 validation, 300 test)"
+provenance:
+  records: [r_ff8847dff6]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Gated on Hugging Face with manual approval and research-only terms; the card could not be read without access, so the license is recorded as custom. The repository's file list includes model generations and manual evaluation annotations. Essays were handwritten and OCR-digitized (character error rate 3.01%). The paper says scores are on an A to E scale (Figure 1 says A to D). government is listed because HABE, a Basque Government department, supplied and scored the essays. Rater country is inferred from HABE and the Basque organizations that wrote the feedback; the paper does not print a country."

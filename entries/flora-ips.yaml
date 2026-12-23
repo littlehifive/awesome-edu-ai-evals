@@ -1,0 +1,33 @@
+id: flora-ips
+name: FLoRA GenAI-Assisted Information Problem Solving Dataset
+kind: benchmark
+year: 2026
+summary: Data science project proposals by 275 postgraduate students at an Australian university, each with a tutor-assigned rubric score, released with the students' GPT-4o chatbot dialogues, writing logs and surveys.
+readme_section: assessment_feedback
+links: {paper: 'https://doi.org/10.1038/s41597-026-08054-w', arxiv: '2601.12718', doi: 10.1038/s41597-026-08054-w, dataset: 'https://doi.org/10.6084/m9.figshare.32321499', code: 'https://github.com/Xinyu-Li/FLoRA_Open_Data_IPS'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [AUS]
+  rater_countries: [AUS]
+  localization: native
+  lead_institution_countries: [AUS]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, real_user_queries]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 275 scored proposals with dialogue logs (3,560 annotated prompt-response pairs)
+provenance:
+  records: [r_2fba6370ce]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: In scope only as released student work with human scores; the paper defines no scoring task and tests no model as a grader. eval_methods records the original teaching-staff grading (five equally weighted rubric criteria, single marking); only the total score is described in the files. The abstract says 279 students, the Data Records and preprocessing sections say 275. rater_countries assumes course staff at the Australian university. The GitHub BSD-2-Clause license covers the repo; the data is CC BY 4.0 per the paper.

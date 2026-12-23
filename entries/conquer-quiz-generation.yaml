@@ -1,0 +1,36 @@
+id: conquer-quiz-generation
+name: ConQuer quiz generation questions
+kind: benchmark
+year: 2025
+summary: 447 GPT-4o-written student questions across 30 subject areas and three levels (primary school, high school, PhD), for which a model generates a set of three multiple-choice quizzes that an LLM judge scores from 1 to 5 on five dimensions and compares pairwise.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2025.naacl-srw.9/
+  arxiv: "2503.14662"
+  doi: 10.18653/v1/2025.naacl-srw.9
+  code: https://github.com/sofyc/ConQuer
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 447 student questions (30 subjects, 3 levels, up to 5 each)
+provenance:
+  records: [r_120bb10ba9]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The paper reports 450 questions (30 subjects, 3 levels, 5 each); the released questions.json counts 447. The question set and the judge script (evaluation.py, with the 1-5 level descriptions) are in the repository, which has no license file. Subject areas are taken from MMLU's subject list; the questions themselves are new. The paper's limitations note that no human ratings were used."

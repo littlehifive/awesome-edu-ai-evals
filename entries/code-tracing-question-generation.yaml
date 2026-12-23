@@ -1,0 +1,33 @@
+id: code-tracing-question-generation
+name: Code-Tracing Question Generation Dataset (Fan et al.)
+kind: benchmark
+year: 2023
+summary: 176 introductory Java code snippets with human-written tracing questions, mostly from the CSAwesome AP Computer Science A course, plus GPT-generated questions and ratings by four computer science graduate students with teaching experience, for judging LLM question generation.
+readme_section: teaching_materials
+links: {paper: 'https://aclanthology.org/2023.findings-emnlp.496/', arxiv: '2310.15317', doi: 10.18653/v1/2023.findings-emnlp.496, code: 'https://github.com/aysafanxm/llm_code_tracing_question_generation'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+  curricula: [AP Computer Science A]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [upper_secondary, higher_education]
+  intended_users: [teacher, learner]
+  eval_methods: [educator_rating, automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 176 code snippet and question pairs
+provenance:
+  records: [r_432601eed0]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: '158 questions from CSAwesome and 18 from YouTube videos (Section 3.2). Four evaluators each rated 44 pairs on relevance to learning objectives, clarity, difficulty and relevance to code (1-5); BLEU, ROUGE and BERTScore compare with the human question. Levels: the source course follows AP Computer Science A and the paper targets introductory programming courses. No license file seen.'

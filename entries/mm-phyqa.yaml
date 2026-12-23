@@ -1,0 +1,36 @@
+id: mm-phyqa
+name: MM-PhyQA
+kind: benchmark
+year: 2024
+summary: About 4,500 four-option multimodal high-school physics questions with diagrams and worked explanations (some 300 built from public Indian competitive-exam preparation resources, expanded with ChatGPT rephrasing and numeric variation), on which models' answers are scored by accuracy and their explanations by ROUGE against the reference.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2404.08704
+  arxiv: "2404.08704"
+  doi: 10.1007/978-981-97-2262-4_5
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [IND]
+  item_origin_note: Curated from publicly available resources for students preparing for competitive exams throughout India; topics follow Indian high-school physics curricula. The paper names no exam or website.
+  localization: native
+  lead_institution_countries: [IND]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: About 4,500 questions (about 300 originals plus ChatGPT-augmented variants), 85/15 train-test split; a chain-of-thought variant pairs each question with two related exemplars
+provenance:
+  records: [r_6e5b3a71fe]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in fixup review (earlier excluded as study_no_release). The full text (arXiv 2404.08704) names MM-PhyQA as the paper's first contribution and describes items, split and scoring, but has no release link, access offer or withholding statement; following the practice for named datasets on which the paper is silent about release, it is an entry with open_data unknown. The gated Hugging Face datasets mohit15/highschool-phyqa and highschool-phyqa-cot are not linked by the paper and an earlier review found no author overlap, so they are not listed. Items are four-option questions with an image, answer and step-by-step explanation (Sec. 3); augmentation changed numerical values (answers recomputed with Python functions) and rephrased questions with ChatGPT, with manual fixes. Scoring is accuracy on the chosen option and ROUGE-1/2/L on the explanation (Sec. 5). item_provenance curriculum_textbook stands for the exam-preparation resources the originals were drawn from. Authors are at IIIT Delhi. Venue is the PAKDD 2024 workshop proceedings (LNCS)."

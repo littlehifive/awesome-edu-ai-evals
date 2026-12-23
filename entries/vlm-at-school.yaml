@@ -1,0 +1,51 @@
+id: vlm-at-school
+name: VLM@school
+kind: benchmark
+year: 2025
+summary: 2,038 open-ended German questions on 486 images drawn from middle-school textbooks across nine subjects, including adversarial unanswerable questions, scored by a panel of LLM judges with per-question scoring hints.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2506.11604
+  arxiv: '2506.11604'
+  doi: 10.1007/978-3-032-07986-2_41
+  code: https://github.com/iisys-hof/vlms-at-school
+  website: https://iisys-hof.github.io/vlms-at-school/
+open_data: open
+geography:
+  item_languages:
+  - German
+  item_origin_countries:
+  - DEU
+  item_origin_note: Questions drawn from German school textbooks for grades 8-10 (Gymnasium and Realschule); music and religion images supplemented from the internet.
+  localization: native
+  lead_institution_countries:
+  - DEU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - image
+  - text
+  size: 2,038 questions on 486 images; nine domains (maths 308, arts 286, history 264, geography 251, physics 234, religion 206, biology 169, music 166, sports 154)
+provenance:
+  records:
+  - r_8f4d2e31da
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Read the arXiv paper and the GitHub README. Grade range is 8 to 10, which touches lower and upper secondary under the schema's grade rule (the paper says middle school). Questions come partly from the textbooks and are mostly written by the authors; adversarial questions ask about objects absent from the image. Scoring uses a panel of LLM evaluators with a voting function and public scoring hints. Thirteen open-weight VLMs were tested; the best scores under 45%, and no commercial API models were tested. The repo has no license file, so license is omitted; the README said the data would also go to Hugging Face after the conference, and no HF id was seen. No human baseline was collected.

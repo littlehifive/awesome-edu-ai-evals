@@ -1,0 +1,56 @@
+id: rsl-prajna-v2
+name: RSL-PRAJNA v2 IKS Teaching Quality Benchmark
+kind: benchmark
+year: 2026
+summary: A gated set of 351 teaching scenarios for CBSE classes 6-12, undergraduates and classical literature, mainly in English with some Indic-language items, where a model teaches with a named Indian Knowledge System technique and an LLM judge scores technique fidelity, pedagogical quality, multilingual quality and safety from 0 to 10.
+readme_section: tutoring
+links:
+  huggingface:
+  - RSL-INTRINSICLab-IIT/RSL-PRAJNA-v2
+  website: https://huggingface.co/datasets/RSL-INTRINSICLab-IIT/RSL-PRAJNA-v2
+license: CC-BY-NC-4.0
+open_data: gated
+geography:
+  item_languages:
+  - English
+  - Hindi
+  - Sanskrit
+  - Tamil
+  - Telugu
+  - Kannada
+  - Malayalam
+  item_origin_countries:
+  - IND
+  item_origin_note: Items are built around CBSE classes and Indian Knowledge System techniques; the card does not say who wrote them.
+  localization: native
+  lead_institution_countries:
+  - IND
+  curricula:
+  - CBSE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - unknown
+  venue: grey_literature
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 351 items (about 200 single-turn, 80 negative, 71 multi-turn)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: From the missed-candidates list. Read the public dataset card only; the files need access approval and no paper is linked. The card says English is primary and lists Kannada and Malayalam among languages, but its multilingual tier names only Hindi, Tamil, Sanskrit and Telugu. Inter-annotator agreement was not measured; the card reports a standard deviation of about 2.9 across 11 judge models.

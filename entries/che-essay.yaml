@@ -1,0 +1,37 @@
+id: che-essay
+name: CHE-Essay (Chinese exam argumentative essays)
+kind: benchmark
+year: 2024
+summary: 3,750 argumentative essay prompts from real and mock Chinese national college entrance exams (Gaokao), each paired with an essay found online, on which models write essays scored by a reference-guided GPT-4 judge (1 to 5) and three human raters for cogency, persuasiveness and reasonableness.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2024.findings-acl.731/
+  doi: 10.18653/v1/2024.findings-acl.731
+  code: https://github.com/HITSZ-HLT/AEG_DPE
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: Prompt-essay pairs downloaded from real and mock Gaokao papers on document-sharing websites; who wrote the paired essays is not stated.
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [Gaokao]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [rubric_llm_judge, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 3,750 prompt-essay pairs (average prompt 193 tokens, essay 961); the repository's sample_test.json has 100 items and the paper evaluates 50 random prompts
+provenance:
+  records: [r_3c8b194975]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Restored in fixup review (earlier excluded as out_of_scope in review rq-26) to apply one rule with essaybench: essay prompts taken from real school-leaving or university-entrance exams count as exam items answered by models, like other Gaokao sets. The paper is a method paper on argumentative essay generation (DPE planning) and builds three datasets; only CHE-Essay is in scope (CHN-Editorial and NYT-Editorial are news editorials, and ArgEssay is earlier work by Bao et al. 2022). Data processing removed non-argumentative essays and separated prompts from essays by hand (Sec. 3). The GPT-4 judge (gpt-4-0613) writes feedback and then picks a 1-5 score per aspect from criteria descriptions, which the paper calls reference-guided (App. B, Fig. 5; prompts in data/evluate_guide.py); the three aspects come from Lauscher et al. (2020). Human raters were three master's students, not described as educators; their ratings are not released. The repository (CHE-Essay.json in data/zh_ArgEssay) has no license file. Authors are at Harbin Institute of Technology, Shenzhen."

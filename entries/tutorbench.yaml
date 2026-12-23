@@ -1,0 +1,59 @@
+id: tutorbench
+name: TutorBench (Scale AI)
+kind: benchmark
+year: 2025
+summary: 1,490 expert-curated high-school and AP STEM tutoring items (adaptive explanation, feedback on student work, hints), over half with images, each with its own rubric scored pass/fail by an LLM judge.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2510.02663
+  arxiv: '2510.02663'
+  doi: 10.48550/arxiv.2510.02663
+  huggingface:
+  - ScaleAI/TutorBench
+  - ScaleAI/TutorBench_sample
+  - tutorbench/tutorbench
+  report: https://scale.com/blog/tutorbench
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+  curricula:
+  - Advanced Placement (AP)
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - educator_written
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - science
+  - computer_science
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 1,490 samples, 15,220 rubric criteria (1,473 rows on Hugging Face)
+provenance:
+  records:
+  - r_5355d49ba0
+  - r_a8daa41ad2
+  - r_ca154e4b6a
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The full ScaleAI/TutorBench card states no license; the 30-item samples are CC BY-NC 4.0. The paper says follow-up turns were drafted with LLM help and edited by experts (per the Scale blog). Three human ratings per criterion on 250 samples were used to validate the judge (F1 0.81) but are not released. Question writers held at least a bachelor's degree with tutoring or professional experience. Other projects named TutorBench are separate entries.

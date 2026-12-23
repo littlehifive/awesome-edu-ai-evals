@@ -1,0 +1,54 @@
+id: oak-autoeval-lesson-benchmarks
+name: Oak AI auto-evaluation lesson benchmarks
+kind: eval_framework
+year: 2024
+summary: 24 LLM-as-judge quality, accuracy and safety benchmarks (19 scored 1-5 and 5 true/false) for AI-generated lesson plans and classroom resources on England's national curriculum, from Oak National Academy, with judge agreement checked against 20 teachers on multiple-choice quiz distractors.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2502.10410
+  arxiv: '2502.10410'
+  code: https://github.com/oaknational/oak-ai-autoeval-tools
+  report: https://www.thenational.academy/blog/how-do-we-ensure-our-ai-generated-resources-are-high-quality
+license: MIT
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GBR
+  localization: native
+  lead_institution_countries:
+  - GBR
+  rater_countries:
+  - GBR
+  curricula:
+  - National Curriculum for England
+origin:
+  builder_types:
+  - implementer
+  item_provenance:
+  - not_applicable
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 24 benchmarks (19 Likert, 5 boolean); validation case study on 311 quiz questions
+provenance:
+  records:
+  - r_3efa9297a6
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Lessons spanned key stages 1-4 (ages 5-16) in maths, English, history, geography and science. The study scored 4,985 Aila-generated lessons; neither the lessons nor the teacher ratings were found released, so the entry is the judge framework. The repo (MIT, per its LICENSE) holds the evaluation tool; its sample_prompts.csv was not usable as a prompt list, so the full prompt set was not checked there. Raters were teachers working at Oak National Academy (UK). The blog link comes from the screening record and was not read.

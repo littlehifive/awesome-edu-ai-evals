@@ -1,0 +1,32 @@
+id: eduvaluebench
+name: EduValueBench
+kind: benchmark
+year: 2026
+summary: 1,696 Chinese educational decision questions with expert reference decisions and rationales on China's 12 Core Socialist Values across seven scenario families, scored by LLM judges for consistency with the reference.
+readme_section: multilingual_regional
+links: {paper: 'https://aclanthology.org/2026.plurvallm-1.5/', doi: 10.18653/2026.plurvallm-1.5, code: 'https://github.com/tjunlp-lab/EduValueBench'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [educator_written, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [pedagogy]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 1,696 items
+provenance:
+  records: [r_46dc2e9435]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Experts defined the taxonomy, built reference decisions and chose items; LLMs generated candidate variants. The experts' roles and location are not checked here, so rater_countries is omitted. The release holds prompts, references, 15 models' responses and judge scores (no human ratings of responses).

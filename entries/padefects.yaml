@@ -1,0 +1,49 @@
+id: padefects
+name: PADefects
+kind: benchmark
+year: 2025
+summary: 1,932 pairs of faulty and fixed programming submissions (1,500 C from a data structures course, 432 C++ or Java from a compiler course) from Beihang University's online judge, used to score how well a model localizes and explains the faulty lines by top-k accuracy.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2509.25676
+  arxiv: '2509.25676'
+  code: https://github.com/FLAME-FL/FLAME
+  dataset: https://github.com/FLAME-FL/FLAME/blob/main/PADefects.zip
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - UNKNOWN
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  item_origin_note: Student submissions from the online judge system of Beihang University.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 1,932 faulty-fixed submission pairs (1,500 data structures, 432 compiler technology)
+provenance:
+  records:
+  - r_21331ef845
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Ground-truth faulty lines are derived by diffing the last rejected and the accepted submission. The language of problem statements is not stated. Explanation correctness and 7-point informativeness were rated on 120 sampled cases by one author (Section VI.A). MIT is the repository license. The zip was listed, and it contains both course folders.

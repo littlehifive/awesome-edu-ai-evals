@@ -1,0 +1,52 @@
+id: human-ai-difficulty-alignment
+name: Human-AI Difficulty Alignment
+kind: benchmark
+year: 2025
+summary: A protocol that asks over 20 LLMs, with and without student proficiency personas, to estimate item difficulty on Cambridge reading (793 questions), SAT reading and writing (1,338), SAT math (1,385) and USMLE items, scored by Spearman correlation with difficulty from student field testing.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2512.18880
+  arxiv: '2512.18880'
+  doi: 10.18653/v1/2026.findings-acl.1270
+  code: https://github.com/MingLiIII/Difficulty_Alignment
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  - GBR
+  item_origin_note: SAT items are from the US admission test and Cambridge items from Cambridge English reading exams; the USMLE part (professional medical licensing) is out of scope.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  - math
+  - language_learning
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3,516 in-scope questions (plus 667 USMLE items)
+provenance:
+  records:
+  - r_629616dd36
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repository README describes a data/ directory with the formatted datasets, but it is not in the repository file tree; code and model responses are there. No license file. GBR is taken from the Cambridge exam source. upper_secondary reflects the SAT; the paper gives no level for the Cambridge items. The source datasets have no catalog entries.

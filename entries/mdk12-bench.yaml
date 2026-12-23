@@ -1,0 +1,57 @@
+id: mdk12-bench
+name: MDK12-Bench
+kind: benchmark
+year: 2025
+summary: 141,320 text and image questions in six subjects from Chinese K-12 exams (2016-2025), translated into English, scored against answer keys with GPT-assisted parsing and partial credit, with a dynamic setting that rewrites questions and images.
+readme_section: multilingual_regional
+links:
+  paper: https://ojs.aaai.org/index.php/AAAI/article/view/40134
+  arxiv: '2504.05782'
+  huggingface:
+  - IntJudge/MDK12
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  localization: translated
+  lead_institution_countries:
+  - CHN
+  - SGP
+origin:
+  builder_types:
+  - academic
+  - research_or_funder
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  - social_studies
+  - computer_science
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 141,320 questions (77,857 text-only, 63,463 multimodal); MDK12-mini release of 11,951 rows
+provenance:
+  records:
+  - r_b9fe6e3dee
+  - r_4fe0c5cd4f
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: arXiv 2508.06851 is a longer version of the same benchmark (6,225 knowledge points against 6,827 in 2504.05782). The official repository https://github.com/LanceZPF/MDK12 returned 404 on 2026-12-23. open_data rests on the Hugging Face dataset IntJudge/MDK12, which holds only the MDK12-mini subsets and says it re-hosts the official repository's archives (11,951 rows in three zip files) and links the technical report and evaluation code. Review found the official repository still 404 on 2026-12-23; the IntJudge organization also hosts the OpenING generator outputs and UniHall, which points to the first author's Shanghai AI Laboratory group, but the card does not state who uploaded it. China as item origin is inferred from the source text being Chinese; the paper names no country for the exams. No license stated. First and last authors are at Shanghai AI Laboratory (last author also Shanghai Innovation Institute); SGP comes from a co-senior author at NUS.

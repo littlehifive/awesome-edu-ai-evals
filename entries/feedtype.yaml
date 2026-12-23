@@ -1,0 +1,36 @@
+id: feedtype
+name: FeedType
+kind: benchmark
+year: 2026
+summary: 1,793 paragraph-feedback pairs from three first-year university writing courses, with teacher comments from the SEFORA corpus and feedback from six LLMs labeled with seven feedback focus types; models are scored on how their focus-type coverage, distribution and adaptivity match the teachers'.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2026.aimecon-main.7/
+  arxiv: "2609.28026"
+  code: https://github.com/nia135/feedtype
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Essays and teacher comments from first-year college courses in the SEFORA corpus; the FeedType paper and README do not name the country or institution where they were collected.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [writing, language_learning]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,793 paragraph-feedback pairs
+provenance:
+  records: [r_7e84b1c360, r_e3e6547c6f]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Pair count and license from the repo README (CC BY-NC 4.0 for the annotations; SEFORA terms also apply). Focus-type labels on the full corpus were assigned by Gemini 2.0 Flash, validated against human annotators (kappa 0.78), so LLM feedback labels are not human ratings and rated_responses is false. Courses are composition, ESL composition and introduction to fiction. Lead institution is the University of Pittsburgh. SEFORA (arXiv 2607.00274) was not checked for the collection site."

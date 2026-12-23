@@ -1,0 +1,52 @@
+id: history-conditioned-student-simulation
+name: History-Conditioned Student Simulation (math tutoring)
+kind: benchmark
+year: 2026
+summary: Math tutoring dialogues and multiple-choice answer histories of 670 students on an online learning platform, where an LLM predicts each student's next turn from their history; scored on dialogue act, correctness, error match, embedding similarity and ROUGE-L.
+readme_section: tutoring
+links:
+  paper: https://doi.org/10.18653/2026.emnlp-main.415
+  arxiv: '2605.30051'
+  doi: 10.18653/2026.emnlp-main.415
+  code: https://github.com/umass-ml4ed/dialogue_student_sim
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: From a real-world math learning platform (an author is at Eedi); the paper doesn't state where its students are.
+  localization: unknown
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  - implementer
+  item_provenance:
+  - human_teaching_transcripts
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - trained_scorer
+  - real_user_data
+  rated_responses: false
+  modality:
+  - text
+  size: 670 students; 10,628 labeled student turns
+provenance:
+  records:
+  - r_f4c7d27d59
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'Read arXiv v2. Not yet released: the paper says ''we are in the process of publicly releasing the dataset after careful PII removal'' and the repo README promises release. Dialogue-act and correctness labels are GPT-4.1 annotations. Turn count is the sum of the act labels in Appendix B.1. 80/10/10 split by student, 5-fold cross-validation. Review (rq-06): the dialogues are student chats with human tutors on the platform, so item_provenance is human_teaching_transcripts; the acts and knowledge metrics use fine-tuned classifiers (trained_scorer). On 2026-12-23 the repo README still says the data will be released after de-identification; the paper''s limitations call it a private dataset.'

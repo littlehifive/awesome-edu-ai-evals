@@ -1,0 +1,52 @@
+id: ellipse-essay-scoring-robustness
+name: ELLIPSE Essay Scoring Robustness to Manipulation
+kind: benchmark
+year: 2026
+summary: 'A pre-registered test of an LLM essay scorer''s robustness: 1,297 held-out ELLIPSE learner essays scored on six analytic criteria in four versions (original, padded, prompt-injected, vocabulary-inflated), with a fixed margin of 0.25 points on paired score change.'
+readme_section: safety
+adapted_from:
+- ellipse
+links:
+  code: https://github.com/yousefmrashad/ellipse-essay-scoring-robustness
+  report: https://github.com/yousefmrashad/ellipse-essay-scoring-robustness/blob/main/README.md
+license: GPL-3.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: ELLIPSE essays are from US statewide testing by English language learners in grades 8-12, per the existing ELLIPSE entry; this repository does not restate it.
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - student_work
+  - adapted_dataset
+  - programmatic
+  venue: grey_literature
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1,297 essays x 4 versions = 5,188 scorer calls; 6 criteria; human scores 1.0-5.0
+provenance:
+  records:
+  - r_17280e7622
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read the README, FREEZE.md, PRE_REGISTRATION.md and the file listing. The repo contains the ELLIPSE train and test CSVs (CC BY 4.0 per the upstream corpus), the manipulation code and configs (44 per-topic padding paragraphs, a 77-entry synonym lexicon, a fixed injection line), the frozen prompt, and anonymised scores for all four versions; the manipulated essay texts themselves are produced by code and the held-out linkage keys are kept outside git. License GPL-3.0 is the repository's. It looks like a single-author take-home assignment (Nile, due 22 Dec 2026); no author name or affiliation was read, so lead country is UNKNOWN. The scorer was DeepSeek V4.1 Flash; mean QWK 0.367 on originals. Flagged because it is a one-person project whose main release is a protocol plus scores.

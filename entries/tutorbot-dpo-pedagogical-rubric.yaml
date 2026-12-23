@@ -1,0 +1,48 @@
+id: tutorbot-dpo-pedagogical-rubric
+name: Tutor utterance pedagogical rubric (Scarlatos et al.)
+kind: eval_framework
+year: 2025
+summary: A rubric of six binary items (accuracy, progress, error identification, strategic hinting, withholding the answer, encouragement) plus a 1-10 overall score for judging the next math tutor utterance in a dialogue, applied by GPT-4o and checked against two university student annotators.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2503.06424
+  doi: 10.1007/978-3-031-98414-3_18
+  arxiv: '2503.06424'
+  code: https://github.com/umass-ml4ed/tutorbot-dpo
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - USA
+  item_origin_note: Rubric with no items of its own; applied to MathDial dialogues.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+provenance:
+  records:
+  - r_484b990b2b
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Criteria are in Table 1; the authors say they hand-crafted them, drawing on earlier feedback-assessment rubrics. Evaluation in the paper uses the MathDial test split (see mathdial) and also an LLM student model for predicted correctness. The human check covered 50 instances. The repository holds code; its data folder is empty.

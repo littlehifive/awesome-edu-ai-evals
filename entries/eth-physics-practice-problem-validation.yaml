@@ -1,0 +1,50 @@
+id: eth-physics-practice-problem-validation
+name: ETH Zurich Physics Practice-Problem Validation Set
+kind: benchmark
+year: 2025
+summary: 543 physics practice problems that an LLM chatbot generated on request for 34 ETH Zurich introductory-physics students, expert-labeled on validity and quality criteria; LLM judges are scored by macro F1 against the expert labels.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2508.03085
+  arxiv: '2508.03085'
+  doi: 10.1103/9hh9-vt4d
+  code: https://gitlab.ethz.ch/geislert/mt-exercise-eval-pipeline/-/tree/main
+license: null
+open_data: open
+geography:
+  item_languages:
+  - German
+  item_origin_countries:
+  - CHE
+  localization: native
+  lead_institution_countries:
+  - CHE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - real_user_queries
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - educator_rating
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 543 generated problems from 34 students
+provenance:
+  records:
+  - r_32ee54e089
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'Read arXiv v2. open_data rests on the Data Availability statement (''Data, code, templates, and prompts are available from'' the ETH GitLab link); the repository shows a bot check to automated access, so its contents and license were not checked. German is taken from the students'' prompts, which the paper says it translated from German; the language of the generated problems is not stated. Ground-truth labels come from one author who taught introductory physics for over two decades. Criteria with definitions and levels are in Tables 1-4. Judges tested: GPT-4o, GPT-4o-mini, o3-mini.'

@@ -1,0 +1,39 @@
+id: mv-math
+name: MV-MATH
+kind: benchmark
+year: 2025
+summary: 2,009 K-12 mathematics problems with multiple interleaved images (multiple-choice, free-form and multi-step) with answers and analyses, on which multimodal models are scored for accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2502.20808
+  arxiv: '2502.20808'
+  doi: 10.1109/cvpr52734.2025.01820
+  huggingface: [PeijieWang/MV-MATH]
+  code: https://github.com/eternal8080/MV-MATH
+  website: https://eternal8080.github.io/MV-MATH.github.io/
+license: MIT
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Problems were collected from PDFs described only as authentic K-12 sources; no country is named.
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 2,009 problems
+provenance:
+  records: [r_e6937aba85, r_ef2b11fd08]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The main set is English; the paper says a translated Chinese version is also provided (its files were not checked). MIT is from the dataset card. The paper's 'grade 12 scenarios' wording is read as grades 1-12, matching the card's Elementary, Junior and Senior labels. curriculum_textbook is the nearest provenance label for the unnamed sources. The second record (IEEE TAI 2026, a visual-prompting method) also presents MV-MATH.

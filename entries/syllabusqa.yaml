@@ -1,0 +1,52 @@
+id: syllabusqa
+name: SyllabusQA
+kind: benchmark
+year: 2024
+summary: 5,078 open-ended course-logistics question-answer pairs written by crowdworkers over 63 real university course syllabi, for testing automated teaching assistants with text similarity and an LLM-based factuality metric (Fact-QA).
+readme_section: learner_qa
+links:
+  paper: https://aclanthology.org/2024.acl-long.557/
+  arxiv: '2403.14666'
+  doi: 10.18653/v1/2024.acl-long.557
+  code: https://github.com/umass-ml4ed/SyllabusQA
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+  rater_countries:
+  - USA
+  - CAN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - role_play
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 5,078 QA pairs over 63 syllabi (3,018 train, 957 validation, 1,103 test)
+provenance:
+  records:
+  - r_fba24d5126
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'The paper says the dataset and code are at github.com/umass-ml4ed/SyllabusQA. The README''s Data section reads ''TODO'', but review found the files in the repository tree: data/dataset_split/{train,val,test}.{csv,json} and the redacted syllabi PDFs under syllabi/. The repository states no license, so license is null. No Hugging Face copy was found. Syllabi come from 12 universities whose countries are not stated; QA writers were AMT and Prolific crowdworkers with a bachelor''s degree or above in the US or Canada. item_provenance is role_play: crowdworkers wrote questions and answers simulating students and course staff.'

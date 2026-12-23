@@ -1,0 +1,54 @@
+id: unigeo
+name: UniGeo
+kind: benchmark
+year: 2022
+summary: 4,998 school geometry calculation problems (from GeoQA, translated into English) and 9,543 geometry proving problems crawled from the IXL education site, each with a diagram, for scoring solvers on calculation answers and generated proof sequences.
+readme_section: multilingual_regional
+adapted_from:
+- geoqa
+links:
+  paper: https://aclanthology.org/2022.emnlp-main.218/
+  arxiv: '2212.02746'
+  doi: 10.18653/v1/2022.emnlp-main.218
+  code: https://github.com/chen-judge/UniGeo
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  - UNKNOWN
+  item_origin_note: Calculation problems come from GeoQA (Chinese middle-school problems); the country of the IXL proving problems' source is not stated.
+  localization: mixed
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 14,541 problems (4,998 calculation, 9,543 proving; proving split 6,675 train, 1,421 validation, 1,447 test)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Found through the missed-candidates list (search/missed_candidates.txt). Sections 3.1.1-3.1.2: proving problems were crawled from IXL (ixl.com/math/geometry, described as high-school textbook geometry) and checked by trained workers; the calculation problems are GeoQA''s, translated from Chinese by five college students. The paper tested its own and earlier neural solvers, no prompted generative LLM. Data is on Google Drive (link in the repository README; the files were not opened). The repository states no license. Rights to the IXL content are not addressed in the paper.'

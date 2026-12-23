@@ -1,0 +1,55 @@
+id: tutormoments
+name: TutorMoments (Preview)
+kind: benchmark
+year: 2026
+summary: 520 teacher-annotated decision points from real grade 2-7 one-on-one math tutoring sessions in the US, where a model continues as tutor with a simulated student and an LLM pipeline scores whether it scaffolds or pushes for rigor as teachers judged appropriate.
+readme_section: tutoring
+links:
+  paper: https://tutormoments.allen.ai/static/paper/tutormoments-preview.pdf
+  huggingface:
+  - allenai/tutormoments-preview
+  code: https://github.com/allenai/tutormoments
+  report: https://allenai.org/blog/tutormoments
+  website: https://tutormoments.allen.ai
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Spanish
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+  rater_countries:
+  - USA
+origin:
+  builder_types:
+  - research_or_funder
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  rated_responses: true
+  modality:
+  - text
+  size: 520 moments (260 scaffolding, 260 rigor) from 462 transcripts; 7,280 scored AI replays
+provenance:
+  records:
+  - r_7f561fd605
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper is a technical report on the project site (grey literature). Transcripts are mostly from Title I students at one high-dosage tutoring provider; 27 US math teachers annotated. Ground-truth labels are extracted from teachers' text by an LLM and majority-voted. Teacher annotations of the human tutors' moves are released; AI replay labels are model-generated. Code is Apache-2.0.

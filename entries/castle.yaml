@@ -1,0 +1,37 @@
+id: castle
+name: "CASTLE"
+kind: benchmark
+year: 2026
+summary: "92,908 Chinese and English student queries paired with student profiles across 15 educational safety risk domains, with model responses scored by an LLM judge for risk sensitivity, emotional empathy and fit to the student."
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2602.05633
+  arxiv: "2602.05633"
+  doi: 10.18653/2026.emnlp-main.1008
+  code: https://github.com/ECNU-RAIL/CASTLE-EMNLP2026
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: "LLM-generated scenarios built from seed data of earlier datasets; no country setting is stated."
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [socioemotional]
+  education_levels: [primary, lower_secondary, upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: "92,908 scenarios (53,483 Chinese, 39,425 English)"
+provenance:
+  records: [r_0c19bf8426]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Per-language counts from the repository README. No license file in the repository (the paper's MIT statement covers a source dataset, not CASTLE). Levels follow the stated ages 7-22. Claude-Haiku-4.5 is the main judge, validated on 4,000 responses rated by ten expert annotators (Spearman 0.83); those ratings are not in the repository, so rated_responses is false."

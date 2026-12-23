@@ -1,0 +1,33 @@
+id: formal-program-specification-rubric
+name: Formal Program Specification Rubric
+kind: eval_framework
+year: 2026
+summary: An analytic rubric that scores LLM-written Input, Output, Precondition and Postcondition specifications for introductory programming tasks on semantic correctness and formal notation (12 points per task), applied to 200 expert-curated summation and counting tasks.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2612.20965', arxiv: '2612.20965', doi: 10.48550/arxiv.2612.20965}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [HUN]
+  item_origin_note: Tasks follow the terminology of a Programming Patterns course at Eotvos Lorand University, inspired by MBPP and CSEPrompts.
+  localization: native
+  lead_institution_countries: [HUN]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 8 rubric cells (4 components by 2 dimensions, 0-1.5 each); 200 tasks not released
+provenance:
+  records: [r_c8cd6e8927]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The rubric is printed with level descriptions (Tables 2-3). No data availability statement or release of the 200 tasks was found. Two annotators with knowledge of the course conventions scored a subset (weighted kappa 0.78 for semantic correctness); one scored the rest. Their roles as educators are not clearly stated, so annotator_rating is used. Compared only a base and a LoRA-tuned Gemma 2 2B.

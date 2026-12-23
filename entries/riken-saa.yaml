@@ -1,0 +1,59 @@
+id: riken-saa
+name: RIKEN Dataset for Short Answer Assessment (RIKEN-SAA)
+kind: benchmark
+year: 2019
+summary: Japanese high-school students' short answers to 29 written Japanese-language questions from commercial
+  mock exams, about 500 to 2,000 per question, annotated with holistic scores, per-criterion analytic
+  scores and justification spans, against which automatic graders are scored.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/W19-4433/
+  doi: 10.18653/v1/W19-4433
+  dataset: https://www.nii.ac.jp/dsc/idr/rdata/RIKEN-SAA/
+license: custom
+open_data: gated
+geography:
+  item_languages:
+  - Japanese
+  item_origin_countries:
+  - JPN
+  localization: native
+  lead_institution_countries:
+  - JPN
+origin:
+  builder_types:
+  - academic
+  - research_or_funder
+  item_provenance:
+  - exam_questions
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 29 questions, about 500 to 2,000 answers each
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list (r2-b003). Distributed by NII's Informatics Research Data Repository
+    on application, for academic research only, mainly to university, public and non-profit researchers.
+    The IDR page says the answers are from 2014-2015 Yoyogi Seminar mock exams; 9 questions with about
+    2,000 answers each (one annotator) were released in July 2020, with further annotations and questions
+    added in January and December 2022. Mizumoto et al. (2019) introduced the dataset with six prompts
+    of 2,100 answers each and said it was publicly available for research; its holistic scores come from
+    raters of the education company. Funayama et al. (2020, 2022) are also listed by the page. No generative
+    model was tested in the 2019 paper. The entry ste-japanese-english mentions that its authors planned
+    to release its English-translation data under this name; the IDR page listed only the Japanese-language
+    data.

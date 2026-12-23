@@ -1,0 +1,49 @@
+id: contextual-informativeness-child-stories
+name: Contextual Informativeness in Children's Stories
+kind: benchmark
+year: 2024
+summary: 765 target words in 153 LLM-generated children's stories, each scored for how well the story conveys the word's meaning from three people's cloze guesses; a system predicts these scores and is measured by correlation.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2412.17427
+  arxiv: '2412.17427'
+  code: https://github.com/mariavale/contextual_inform
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - USA
+  - DEU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - reading_literacy
+  - language_learning
+  education_levels:
+  - early_childhood
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 765 target words across 153 stories
+provenance:
+  records:
+  - r_7675d9af9e
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Gold scores are cosine similarity between annotators' guesses and the target word, averaged over three of six university-level fluent English speakers. Stories come from Valentini et al. (2023). The repository states no license. The repository also has adult-directed data derived from an earlier dataset (Kapelner et al. 2018). Lead countries follow the listed affiliations (Colorado, Mainz); the extracted text does not tie each author to one.

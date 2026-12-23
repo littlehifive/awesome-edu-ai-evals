@@ -1,0 +1,49 @@
+id: korean-elementary-textbook-qa
+name: Korean elementary science and social studies textbook QA
+kind: benchmark
+year: 2023
+summary: 3,278 Korean question-answer pairs from teachers' guides for elementary science and social studies (grades 3 to 6), used as the test set for fine-tuned LLMs whose answers GPT-4 scores from 1 to 5.
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.18421/tem134-14
+  doi: 10.18421/tem134-14
+  huggingface:
+  - JosephLee/science_textbook_elementary_kor_seed
+  - JosephLee/society_textbook_elementary_kor_seed
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Korean
+  item_origin_countries:
+  - KOR
+  localization: native
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  - social_studies
+  education_levels:
+  - primary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 3,278 QA pairs (1,061 science, 2,217 social studies)
+provenance:
+  records:
+  - r_7ec65ea5c9
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Counts from Table 1 and the downloaded seed files. The paper calls the seed sets the test data but its accuracy procedure samples 20% of them. 112 of the 1,061 science seed questions also appear verbatim in the science training set (social studies not checked). The amplified GPT-4 self-instruct sets are training data and are not counted. No license on the dataset cards. GPT-4 scoring is repeated five times and averaged; it was not checked against people. The seed data appear to come from an earlier paper by the same author (Lee, RAAI 2023), which was not read.

@@ -1,0 +1,37 @@
+id: malaymmlu
+name: MalayMMLU
+kind: benchmark
+year: 2024
+summary: 24,213 Malay multiple-choice questions from Malaysian primary (Year 1-6) and secondary (Form 1-5) practice exams across 22 subjects, scored by answer accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2024.findings-emnlp.36/
+  doi: 10.18653/v1/2024.findings-emnlp.36
+  huggingface: [UMxYTLAILabs/MalayMMLU]
+  code: https://github.com/UMxYTL-AI-Labs/MalayMMLU
+license: BSD-3-Clause
+open_data: open
+geography:
+  item_languages: [Malay]
+  item_origin_countries: [MYS]
+  localization: native
+  lead_institution_countries: [MYS]
+  curricula: [Malaysian Ministry of Education curriculum]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [educator_written, exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 24,213 questions
+provenance:
+  records: [r_9f6ab35277]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The questions are exam-style practice questions that teachers uploaded to an online learning platform widely used in Malaysian schools; option letters were generated where missing. BSD-3-Clause is the GitHub repository's LICENSE.txt; the Hugging Face card states none, and the paper says the benchmark is designed for research purposes.

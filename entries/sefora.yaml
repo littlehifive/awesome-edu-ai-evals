@@ -1,0 +1,37 @@
+id: sefora
+name: SEFORA
+kind: benchmark
+year: 2026
+summary: 564 drafts of 371 first-year college essays with rubrics, scores and 8,240 instructor annotations from a US-university English department, with the UniMatch metric that scores LLM feedback by matching its feedback units to the instructor's.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2607.00274
+  arxiv: '2607.00274'
+  huggingface: [ShayanPey/SEFORA]
+  code: https://github.com/ShayanPey/SEFORA
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+  item_origin_note: Essays from undergraduate courses in the English Department at the authors' university (University of Pittsburgh, inferred from 'the university').
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: preprint
+facets:
+  subjects: [writing]
+  education_levels: [higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 564 drafts (371 essays, 155 students), 5,684 inline annotations
+provenance:
+  records: [r_c79fc4299c]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper says 'the university's English Department'; the location as the University of Pittsburgh is inferred from the author affiliation. License CC BY-NC 4.0 from the repo LICENSE and HF card. Instructors' location is not stated beyond the courses, so rater_countries is omitted. UniMatch uses an LLM to segment feedback and score unit similarity, validated against graduate-student annotators.

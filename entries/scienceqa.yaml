@@ -1,0 +1,59 @@
+id: scienceqa
+name: ScienceQA
+kind: benchmark
+year: 2022
+summary: 21,208 multimodal multiple-choice questions on natural, social and language science from US elementary and high school curricula (via IXL), with lectures and explanations, scored by answer accuracy and explanation quality.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2209.09513
+  arxiv: '2209.09513'
+  doi: 10.52202/068431-0182
+  code: https://github.com/lupantech/ScienceQA
+  website: https://scienceqa.github.io/
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+  curricula:
+  - California Common Core Content Standards
+  item_origin_note: Questions taken from IXL Learning's online resources, which the paper says align with California Common Core Content Standards.
+origin:
+  builder_types:
+  - academic
+  - research_or_funder
+  item_provenance:
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  - social_studies
+  - reading_literacy
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 21,208 questions (12,726 train, 4,241 validation, 4,241 test)
+provenance:
+  records:
+  - r_6aaf765d21
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: About 90% of questions are from grades 3 to 8 and about 10% from grades 9 to 12. Generated explanations are scored with BLEU, ROUGE-L, sentence similarity and human rating of relevance, correctness and completeness. The paper states the copyright of the questions belongs to IXL; the dataset is released as CC BY-NC-SA 4.0 (repo README). 'Language science' is mapped to reading_literacy.

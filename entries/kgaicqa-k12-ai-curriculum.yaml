@@ -1,0 +1,51 @@
+id: kgaicqa-k12-ai-curriculum
+name: KGAICQA (K-12 AI curriculum questions)
+kind: benchmark
+year: 2025
+summary: 1,098 open-ended third-grade questions on artificial intelligence built from Guangzhou K-12 AI textbooks, in Chinese with an English version, whose LLM answers are scored by an LLM judge (G-Eval) on fluency, coherence, topicality, general quality and domain relevance.
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.3390/app16073552
+  doi: 10.3390/app16073552
+  code: https://github.com/ZhangShuranscnu/KGAICQA
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  curricula:
+  - Guangzhou K-12 AI curriculum textbooks
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - educator_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - primary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 1,098 questions (364 simple, 367 moderate, 367 difficult)
+provenance:
+  records:
+  - r_c3e78ebe2b
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The paper's data link (https://github.com/Lflyeo/KGAICQA) is dead; the files were found in ZhangShuranscnu/KGAICQA, which names itself the paper's official repository. That repository was created in December 2025 (year) and states no license; it also holds an earlier 123-question set. Counts and grade (third grade, both volumes) checked in the JSON files. The paper says only K-12. Subject-matter experts wrote the questions; the paper does not say whether an LLM helped. The English files are taken to be translations. G-Eval uses DeepSeek-V3 with 1-5 ratings; three AI experts rated 100 sampled questions' answers, with moderate correlation (average r about 0.34 to 0.49). No reference answers.

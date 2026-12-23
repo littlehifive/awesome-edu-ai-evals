@@ -1,0 +1,37 @@
+id: eduvisbench
+name: EduVisBench
+kind: benchmark
+year: 2025
+summary: 1,154 math, physics and chemistry questions, drawn from Illustrative Mathematics, MATH-500 and Chinese and high-school science sets, for which models produce explanatory visualizations that GPT-4o scores on a five-dimension pedagogical rubric (0-5).
+readme_section: teaching_materials
+adapted_from: [c-mhchem]
+links:
+  paper: https://arxiv.org/abs/2505.16832
+  arxiv: '2505.16832'
+  huggingface: [Lekr0/EduVisBench, Lekr0/Edu_visualization_benchmark]
+  code: https://github.com/aiming-lab/EduVisBench
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: mixed
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 1,154 questions (732 math, 215 chemistry, 207 physics)
+provenance:
+  records: [r_24c01a8fbc, r_01e7993db4]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: 'Published at ICLR 2026. Counts per subject and source from data.json: 532 Illustrative Mathematics, 200 MATH-500, 215 C-MHChem (translated from Chinese), 207 high-school physics. Levels are inferred from the source sets; the paper speaks of K-12 settings without giving grades for the mathematics items. Lekr0/Edu_visualization_benchmark (gated, auto-approval, May 2025) is the same uploader''s earlier copy with the same 1,154 problems and subject counts; merged here at review.'

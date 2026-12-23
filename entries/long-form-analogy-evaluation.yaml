@@ -1,0 +1,46 @@
+id: long-form-analogy-evaluation
+name: Long-Form Analogy Evaluation Criteria
+kind: eval_framework
+year: 2024
+summary: Seven ordinal criteria for rating LLM-written analogies that explain science and computer science concepts (target coverage, accessibility, source and target accuracy, mapping soundness, coherence, repetition), proposed with a shared task on automatic metrics.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2024.inlg-genchal.1/
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - educator_rating
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 7 criteria; at least 1,000 rated analogies planned
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Found through the missed-candidates list (search/missed_candidates.txt). INLG 2024 Generation Challenges proposal. The rated dataset (at least 1,000 analogies, three raters with teaching experience each, half for validation and half for test) was planned, and no release was found. Automatic metrics would be compared with human ratings by Kendall's tau-b, pairwise accuracy, Krippendorff's alpha and mean squared error, with a GPT-4 baseline. The paper's pre-pilot reuses two earlier rating sets with other criteria. The Hugging Face analogy-evaluation datasets are the same organizers' later video-analogy shared task (analogy-video-evaluation-challenge).

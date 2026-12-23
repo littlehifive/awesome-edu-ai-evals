@@ -1,0 +1,37 @@
+id: mixassist
+name: MixAssist
+kind: benchmark
+year: 2025
+summary: Audio-grounded dialogue turns from seven sessions in which experienced music producers coached amateurs through mixing songs (431 instances, 156 held out for test in the paper), for testing audio-language models that respond with mixing instruction, scored by LLM judges ranking outputs and by music producers comparing them with the expert replies.
+readme_section: voice
+links:
+  paper: https://arxiv.org/abs/2507.06329
+  arxiv: '2507.06329'
+  doi: 10.52202/087201-0056
+  huggingface: [mclemcrew/MixAssist]
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The paper excerpts read do not say where the sessions took place; songs come from the Mix Evaluation Dataset.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [human_teaching_transcripts]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [adult_vocational]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, annotator_rating, automatic_metric]
+  rated_responses: false
+  modality: [voice, text]
+  size: 431 instances (241 train, 34 development, 156 test) from 7 sessions with 12 producers
+provenance:
+  records: [r_4f39981943]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Published at COLM 2025. The Hugging Face card lists 340 train, 250 test and 50 validation rows, which does not match the paper split. No license on the card; the arXiv paper is CC BY 4.0, which covers the paper. Level adult_vocational is inferred: adult amateurs learning mixing outside school. Model input audio is music; the dialogue was spoken and transcribed with Whisper.'

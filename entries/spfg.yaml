@@ -1,0 +1,33 @@
+id: spfg
+name: SPFG (Spoken Pedagogical Feedback Generation)
+kind: benchmark
+year: 2026
+summary: Learner English utterances from the Speak & Improve corpus paired with grammar corrections and GPT-4o teacher-style feedback checked by a language-education annotator, on which models correct and explain errors, scored by WER, ERRANT and a GPT-4o judge on four feedback dimensions.
+readme_section: voice
+adapted_from: [speak-improve-2025]
+links: {paper: 'https://arxiv.org/abs/2604.14177', arxiv: '2604.14177', doi: 10.48550/arxiv.2604.14177}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [ARE]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, student_work, llm_generated]
+  venue: preprint
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text, voice]
+  size: 4,285 train, 500 dev and 2,793 eval utterances, with preferred/rejected feedback pairs
+provenance:
+  records: [r_d7e5429c07]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The release link in the paper (https://github.com/Skywalker-Harrison/spfg) returned 404 on 2026-12-23. The source audio and transcripts are under the Speak & Improve corpus licence. Experiments use transcripts only. The annotator's acceptance of GPT-4o feedback was checked on a random sample of 100 (91% accepted), so 'human-verified' may not cover every item. The annotator also scored 80 outputs to check the judge (Pearson 0.42-0.58); these ratings are not known to be released.

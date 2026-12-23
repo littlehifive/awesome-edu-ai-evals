@@ -1,0 +1,36 @@
+id: villm-eval-exam-vi
+name: ViLLM-Eval Exam Vietnamese (exams_vi)
+kind: benchmark
+year: 2023
+summary: 19,150 four-option multiple-choice questions in Vietnamese from middle- and high-school mock and past exams across school subjects, scored by accuracy; the exam part of the VLSP 2023 ViLLM-Eval suite.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2404.11086
+  arxiv: '2404.11086'
+  huggingface: [vlsp-2023-vllm/exams_vi, vlsp-2023-vllm/ViLLM-Eval, danganhdat/high-school-exams-vi]
+  website: https://vlsp.org.vn/vlsp2023
+license: null
+open_data: open
+geography:
+  item_languages: [Vietnamese]
+  item_origin_countries: [VNM]
+  localization: native
+  lead_institution_countries: [VNM, JPN]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 19,150 questions
+provenance:
+  records: [r_14318fc95a]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list (round 2). Only the exam set is in scope; the rest of ViLLM-Eval (LAMBADA, general knowledge quiz, comprehension) is not included here. Rows sampled from the HF dataset carry grades 7, 10, 11 and 12. The paper also mentions a 'general' level. No license on the HF card. JPN is from the last author's second and third affiliations (Ha Noi and Tokyo). danganhdat/high-school-exams-vi (record r_14318fc95a) is a re-upload of exams_vi with the same 19,150 rows, credited to VLSP; folded in here as a mirror during review.

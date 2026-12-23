@@ -1,0 +1,53 @@
+id: rubric-based-feedback-evaluation-rfe
+name: Rubric-based Feedback Evaluation (RFE)
+kind: eval_framework
+year: 2026
+summary: 166 prompt-specific binary rubric items in four dimensions (coverage, evidence, faithfulness, safety) that an LLM judge uses to score essay feedback on the eight ASAP writing prompts.
+readme_section: frameworks
+adapted_from:
+- asap-aes
+links:
+  paper: https://arxiv.org/abs/2607.19219
+  arxiv: '2607.19219'
+  doi: 10.48550/arxiv.2607.19219
+  code: https://github.com/hellomuyi/RLAES
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 166 binary rubric items across 8 essay prompts
+provenance:
+  records:
+  - r_b549d8cde6
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The 166 items are not printed and the GitHub repository holds only a README saying code and datasets will be released upon acceptance, although the abstract calls them public. The paper (Section 3) says the rubrics will be released with the code, so open_data is unknown, not closed (review rq-11; the repository still held only a README, last pushed 2026-07-22). Rubrics were drafted and refined by LLM agents and then revised manually. Two algorithm engineers scored 20 responses with the rubric (ICC 0.774), and expert preference agreement is reported. Item origin follows the asap-aes entry; the paper does not state it. Grades 7, 8 and 10 come from the paper's dataset table.

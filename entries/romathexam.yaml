@@ -1,0 +1,51 @@
+id: romathexam
+name: RoMathExam
+kind: benchmark
+year: 2026
+summary: 10,592 problems from official Romanian high-school mathematics exams and ministry training variants (1895 to 2025), with marking schemes for 4,333 and topic tags, used to study difficulty across three reasoning models' solutions.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2604.16392
+  arxiv: '2604.16392'
+  doi: 10.1007/978-3-032-29755-6_5
+  huggingface:
+  - RoMathExam/RoMathExam
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - Romanian
+  item_origin_countries:
+  - ROU
+  rater_countries:
+  - ROU
+  localization: native
+  lead_institution_countries:
+  - ROU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 10,592 problems in 600+ exam sets
+provenance:
+  records:
+  - r_92ae6a2fbd
+  - r_a673e113e8
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'The paper does not score model accuracy: it measures solution length as a complexity proxy. eval_methods is inferred from the marking schemes. rater_countries refers to the teacher and 12th-grade volunteers who checked the digitised data. The paper also cites a Zenodo copy.'

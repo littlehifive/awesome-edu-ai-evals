@@ -1,0 +1,32 @@
+id: indigec
+name: IndiGEC Corpus
+kind: benchmark
+year: 2025
+summary: 2,199 Hindi grammatical error correction sentence pairs taken from Grade 5-10 students' handwritten notebooks and corrected by trained annotators, with dev and test splits, scored by GLEU against the corrections; the corpus's Bengali, Marathi and Tamil pairs come from Wikipedia edits and are not learner writing.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2025.emnlp-main.1139/', doi: 10.18653/v1/2025.emnlp-main.1139, code: 'https://github.com/ujjwalsharmaIITB/IndiGEC'}
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages: [Hindi]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [IND]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [writing, language_learning]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 2,199 Hindi student sentence pairs (the full corpus has 8,131 pairs, adding 2,801 Bengali, 2,260 Marathi and 871 Tamil Wikipedia-edit pairs)
+provenance:
+  records: [r_4836a31373]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Only the Hindi subset is student writing; Bengali, Marathi and Tamil pairs are Wikipedia revision edits checked by annotators (master's degrees in the languages, some high school teachers). The schools' country is not stated. The models tested are trained sequence-to-sequence GEC systems, not LLMs. Education levels apply to the Hindi subset. Review rq-06 found that only the Hindi student-notebook part is in scope, so summary, languages, provenance and size now describe it; the Wikipedia-edit subsets in Bengali, Marathi and Tamil remain in the same release. License CC BY-SA 4.0 is from the paper.

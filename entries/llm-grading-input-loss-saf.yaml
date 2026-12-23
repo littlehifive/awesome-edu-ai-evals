@@ -1,0 +1,51 @@
+id: llm-grading-input-loss-saf
+name: LLM Grading Input-Loss Test on SAF
+kind: benchmark
+year: 2026
+summary: 2,112 English short answers from the SAF dataset, each presented complete, cut to 75%, 50% or 25% of its words, empty, or with an instruction referring to a missing input, to test whether an LLM grader's three-way correctness labels hold up against the human label of the complete answer.
+readme_section: assessment_feedback
+adapted_from:
+- saf-short-answer-feedback
+links:
+  paper: https://doi.org/10.5281/zenodo.24215738
+  doi: 10.5281/zenodo.24215738
+  website: https://doi.org/10.5281/zenodo.24215738
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Answers come from the SAF dataset (Filighera et al. 2022); the deposit doesn't say where they were collected.
+  localization: native
+  lead_institution_countries:
+  - TWN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  - programmatic
+  venue: grey_literature
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 2,112 answers (22 questions x 96) under 6 input conditions; 50,688 recorded GPT-4o calls
+provenance:
+  records:
+  - r_0a2993e208
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: "Read the Zenodo record and the README inside study2_materials.zip (record version of 2026-12-13); the manuscript isn't public. Included as a released robustness protocol for an AI grader (perturbed inputs, run script, requests and responses), although the deposit presents it as a study. The 22 questions match SAF's English communication-networks portion (university course), hence computer_science and higher_education. The SAF license copy in the deposit is MIT; the deposit is CC BY 4.0. Review (rv-09): Zenodo metadata re-checked (single author, National Taipei University of Business; isDerivedFrom the SAF ACL 2022 paper); added adapted_from saf-short-answer-feedback."

@@ -1,0 +1,33 @@
+id: turkish-anomaly-suite
+name: Turkish Anomaly Suite (TAS)
+kind: benchmark
+year: 2026
+summary: 10 Turkish edge-case questions built on false premises, calques, invented facts and appeals to authority, for heritage-language learners, with a per-question 10-point rubric on factual accuracy, hallucination control and pedagogical tone.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2603.09996', arxiv: '2603.09996', code: 'https://github.com/edibeselvi/SillyQuestions', website: 'https://edibeselvi.github.io/sq'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [Turkish]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The authors wrote the scenarios for learners of Turkish as a heritage language (one is set in Germany, several concern Turkey); no authoring country is stated.
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [academic]
+  item_provenance: [researcher_written]
+  venue: preprint
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 10 scenarios with per-question rubrics; 14 models evaluated
+provenance:
+  records: [r_46a60e6a20]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper does not say who scored the responses; annotator_rating is inferred. Model responses are in the repo and per-question scores only in the paper's Table IV, so rated_responses is false. The repo cites a 2026 conference proceedings version (ICADA 2026); recorded as preprint because its review status is unclear. Neither the arXiv nor the repo PDF gives author affiliations. builder_types academic is an assumption from the research-paper setting.

@@ -1,0 +1,38 @@
+id: mmtutorbench
+name: MMTutorBench
+kind: benchmark
+year: 2025
+summary: 770 math tutoring problems built from key steps in YouTube instructional videos, with images of the handwritten work, where a multimodal model must give the insight, the operation to use and its execution, scored by an LLM judge against per-problem rubrics on six dimensions.
+readme_section: tutoring
+links:
+  paper: https://doi.org/10.18653/v1/2026.acl-long.1068
+  arxiv: '2510.23477'
+  doi: 10.18653/v1/2026.acl-long.1068
+  huggingface: [Tangchiu/mmtutorbench]
+  code: https://github.com/TangciuYueng/MMTutorBench
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Videos from 11 mathematics YouTube channels; their countries are not stated.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [human_teaching_transcripts, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 770 problems with 1,414 images (the arXiv text reports 685 problems)
+provenance:
+  records: [r_608d05904e]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Size is from the release and the record abstract; the arXiv full text read gives 685 problems and 1,370 images. Levels follow the paper's "K-12" framing, although the videos also cover calculus. The LLM judge correlates with human expert scores at Pearson r=0.725.

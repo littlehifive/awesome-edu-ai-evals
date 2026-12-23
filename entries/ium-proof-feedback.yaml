@@ -1,0 +1,52 @@
+id: ium-proof-feedback
+name: IUM Proof Grading and Feedback Dataset
+kind: benchmark
+year: 2026
+summary: 65 proof solutions written by student co-authors to first-year university mathematics exercises at Imperial College London, each with a reconciled 0-5 grade and short feedback from human markers, used to score LLM feedback by how well grades derived from it correlate with the human grades.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2601.03458
+  arxiv: '2601.03458'
+  code: https://github.com/agohr/math_tutor
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  - German
+  item_origin_countries:
+  - GBR
+  item_origin_note: Exercises come from Imperial College London's Introduction to University Mathematics module. One of the five extra stress-test cases is in German.
+  localization: native
+  lead_institution_countries:
+  - GBR
+  curricula:
+  - Imperial College London Introduction to University Mathematics
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - researcher_written
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 65 graded solutions (main test set), plus 5 stress-test cases
+provenance:
+  records:
+  - r_c862c73783
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Checked tests/test/test.json in the repo (65 items with prompt, output, rating, feedback). No license file in the repo; the arXiv paper is CC BY 4.0. Solutions were written by three students who had completed the module and are co-authors, some with deliberately planted errors, so they are recorded as researcher_written rather than student_work. Three human markers graded; inter-grader Pearson correlation on the 65 items was 0.49. Their location isn't stated. The repo also holds a 32-item train file and a copy of the Frieder et al. grading dataset (tests/ghosts_9jan), which is not counted here.

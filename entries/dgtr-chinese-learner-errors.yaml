@@ -1,0 +1,33 @@
+id: dgtr-chinese-learner-errors
+name: DGTR Chinese Learner Error Annotations
+kind: benchmark
+year: 2026
+summary: 500 edits to Chinese learner sentences from MuCGEC, which models label with a multi-layer grammatical error taxonomy, scored by agreement among models and with two experts' consensus labels on 150 test edits.
+readme_section: assessment_feedback
+adapted_from: [mucgec]
+links: {paper: 'https://arxiv.org/abs/2612.02935', arxiv: '2612.02935', code: 'https://github.com/open-writing-evaluation/taxonomy-refinement'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA, KOR]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 500 learner edits (300 development, 200 test; 297 and 197 after removing extraction errors); 150 expert-labeled
+provenance:
+  records: [r_b3036ed214]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper's main contribution is a taxonomy-revision method; the entry is for the released labeled edits and taxonomy. Venue from the repo README (Findings of EACL 2027, to appear). License is the repo's MIT; the source MuCGEC data is described as publicly released for research use. The two experts are authors. Item origin of the MuCGEC learner sentences is not stated. Edits come from the MuCGEC development split (first reference correction), hence adapted_from mucgec.

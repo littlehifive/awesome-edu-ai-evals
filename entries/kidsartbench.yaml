@@ -1,0 +1,37 @@
+id: kidsartbench
+name: KidsArtBench
+kind: benchmark
+year: 2025
+summary: "1,046 artworks by children aged 5 to 15, mostly from schools in Eastern China, scored 1 to 5 on nine rubric dimensions by art educators with written comments, for testing multimodal models' art assessment against the educator scores."
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2026.eacl-long.267/
+  arxiv: "2512.12503"
+  doi: 10.18653/v1/2026.eacl-long.267
+  code: https://github.com/bigrayss/KidsArtBench
+license: custom
+open_data: gated
+geography:
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [CHN]
+  item_origin_note: Artworks come from primary and middle schools mainly in Eastern China and from summer-camp programs across the country; educator comments are in Chinese with English translations.
+  localization: native
+  lead_institution_countries: [GBR]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [primary, lower_secondary]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [image, text]
+  size: 1,046 artworks, 9 dimensions each (80/10/10 split)
+provenance:
+  records: [r_f3e61b9be2, r_9481e5ab6d]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Annotation files are in the GitHub repository (MIT license); the images need a signed data usage agreement. Scores are compared by Spearman and Pearson correlation, accuracy, MSE and QWK; two art teachers re-annotated the test set as a human reference. The abstract says 12 expert educators."

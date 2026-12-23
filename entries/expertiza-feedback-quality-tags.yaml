@@ -1,0 +1,36 @@
+id: expertiza-feedback-quality-tags
+name: Peer-review feedback quality tags for LLM feedback
+kind: eval_framework
+year: 2025
+summary: Eleven yes/no criteria from student peer-review tagging (such as identifies problems, offers solutions, localized, consistent with scoring), used to judge LLM-written feedback on graduate software design projects, with fine-tuned LLMs or instructors as taggers.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2508.08277
+  arxiv: "2508.08277"
+  doi: 10.5281/zenodo.15870300
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Tags and peer reviews come from a graduate object-oriented design course run on Expertiza; the paper does not say where the course was taught (the authors are at North Carolina State University).
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [trained_scorer, rubric_llm_judge, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 11 criteria
+provenance:
+  records: [r_1650766b62]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: medium
+  notes: "Definitions are in Table 2 (one short line each). The tags were already used by students in Expertiza since 2018 (credibility work by Akinpalli et al.); this paper moves them to judging LLM-generated feedback. No data release was found; the Zenodo record holds only the paper PDF (EDM 2025 short paper). Review (rq-04) kept it as the paper's own framework, since applying the tags to LLM-generated feedback is a new use and the source tagging has no entry; item origin changed from USA to UNKNOWN because the course location was only inferred from the authors' institution. Item language is inferred from the examples."

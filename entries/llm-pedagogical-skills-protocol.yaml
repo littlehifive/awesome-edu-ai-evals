@@ -1,0 +1,37 @@
+id: llm-pedagogical-skills-protocol
+name: Protocol for Evaluating LLMs in Pedagogical Skills
+kind: eval_framework
+year: 2025
+summary: A protocol in which human judges play beginner C programmers over 25 exercises and rate LLM teaching conversations on criteria for three strategies (examples, explanations and analogies, Socratic method), released with six judges' scores.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2603.26673
+  arxiv: '2603.26673'
+  huggingface: [tpcyprianos/edu-llm-protocol]
+  code: https://github.com/tpcyprianos/edu-llm-protocol
+  website: https://tpcyprianos.github.io/edu-llm-protocol/
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [BRA, USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [human_role_play, educator_rating, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 25 exercises, 3 strategies; 1,350 judge evaluations of 3 LLMs
+provenance:
+  extracted: '2026-12-23'
+  records: [r_b40c377919, r_870d5dba58, r_735375657a]
+  read_full_text: true
+  confidence: high
+  notes: Exercises are from Backes (2013), a C programming textbook. Judges were two teachers and four computer science students. The release has per-evaluation scores and comments (in Portuguese); the GitHub repository's interactions folder also holds one judge's Gemini and DeepSeek conversation transcripts, which can be matched to that judge's scores (no ChatGPT transcripts seen). The paper prints exercises and prompts in English; the released Gemini transcripts opened with the English prompt. Criteria are scored 0 to 5. No license file or card license. Year is the first repository and dataset release (2025); the paper is from 2026.

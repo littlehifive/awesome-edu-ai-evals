@@ -1,0 +1,47 @@
+id: chain-of-illocution-textbook-adherence
+name: Chain-of-Illocution textbook adherence benchmark
+kind: benchmark
+year: 2026
+summary: 90 popular Stack Overflow programming questions (Java, Python, Pharo) paired with three open textbooks, used to measure how far LLM explanations stay grounded in the textbook with a FActScore-style clause-matching score.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2604.06211
+  arxiv: '2604.06211'
+  code: https://github.com/Francesco-Sovrano/chain-of-illocution
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - CHE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - web_forum
+  - curriculum_textbook
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  modality:
+  - text
+  size: 90 questions (30 per language) and 3 textbooks
+  rated_responses: false
+provenance:
+  records:
+  - r_a89ac9048e
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: A replication package for a prompting method; kept because it releases the question set, textbooks and scoring code. Source adherence is the share of answer clauses whose text-embedding-3-large similarity to a textbook clause is above 0.7. The user study ratings are separate from the benchmark score. No repository license; the questions are Stack Overflow content and the textbooks keep their own terms.

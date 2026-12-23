@@ -1,0 +1,33 @@
+id: educlaw-bench
+name: EduClaw-Bench
+kind: benchmark
+year: 2026
+summary: 55 thirty-day tutoring scenarios in which an agent tutor works with a knowledge-tracing-grounded LLM student on elementary math, scored on learning gain, responsiveness, and LLM-judged helpfulness and curriculum design.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2608.03206', arxiv: '2608.03206', doi: 10.48550/arxiv.2608.03206, code: 'https://anonymous.4open.science/r/educlaw-bench-anonymous-ED3F'}
+license: null
+open_data: open
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [CHN]
+  item_origin_note: Math items and the learner data behind the simulated student come from XES3G5M (a Chinese online learning platform) and its English translation KCQRL; the paper does not say which text the scenarios use.
+  localization: unknown
+  lead_institution_countries: [KOR]
+origin:
+  builder_types: [academic, implementer, government]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 55 scenarios (11 learner personas x 5 study schedules)
+provenance:
+  records: [r_0c3d3094e8]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: open_data rests on the paper's code and data release link (anonymous.4open.science), which refused automated access, so contents were not checked. Grades roughly 5-8. Two domain experts validated the judge panel on about 40 items per axis. CHN origin follows XES3G5M, whose country the excerpts do not state explicitly. Affiliations include Korea University, Opentutorials (implementer), Indiana University and the Gyeonggi Institute of Education (government).

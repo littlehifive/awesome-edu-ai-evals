@@ -1,0 +1,32 @@
+id: codetutor
+name: CodeTutor
+kind: benchmark
+year: 2026
+summary: 33 Python CS1 problems with 374 tests and 97 known-wrong solutions, including 54 hidden-only-bug situations for testing whether an AI tutor's hints help a simulated student fix code without giving the answer away.
+readme_section: tutoring
+links: {code: "https://github.com/najeeb101/codetutor", website: "https://github.com/najeeb101/codetutor"}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: 33 problems, 374 tests, 97 buggy solutions, 54 hint situations
+provenance:
+  records: [r_52bfe25472]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Personal repository with no paper. The tutor eval report says the teacher hints, buggy files and course notes were written by Claude. Scoring: fix rate of a small-model simulated student with each hint versus none, a guardrail check for code or solution lines in hints, and pass@k for code generation on the 33 problems. MIT license from the repository listing. Read the README, docs/tutor.md excerpts and tutor_eval.md. Review: re-read the README and lab/tutor/reports/tutor_eval.md. Kept: the 54 hidden-only-bug situations with three levels of teacher hints and a simulated-student fix-rate protocol are a released, rerunnable tutoring eval (MIT). education_levels set to higher_education because the bank follows a CS1 (intro to programming) course."

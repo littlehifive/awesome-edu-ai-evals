@@ -1,0 +1,49 @@
+id: ai-tutor-feedback-engagement-metrics
+name: Engagement-based evaluation of AI tutor feedback (relevance and success scores)
+kind: eval_framework
+year: 2026
+summary: An evaluation framework that adds to pedagogical ratings two behavioral scores of an AI tutor's feedback on student code, whether the student's next revision uses it (relevance) and applies it correctly (success), judged by an LLM and applied to 10,235 submissions from an introductory programming course.
+readme_section: frameworks
+adapted_from:
+- mrbench
+links:
+  paper: https://arxiv.org/abs/2605.05648
+  arxiv: '2605.05648'
+  doi: 10.1007/978-3-032-29755-6_26
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - real_user_data
+  rated_responses: false
+  modality:
+  - text
+  size: 2 engagement metrics, used with MRBench's 8 pedagogical dimensions; submissions not released
+provenance:
+  records:
+  - r_71f0d486d3
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'AIED 2026 per the arXiv comment. LLM-human agreement on 20 sampled interactions: kappa 0.67-0.76 for relevance, 0.80-1.00 for success. No data release statement found. The pedagogical half of the framework is MRBench''s taxonomy.'

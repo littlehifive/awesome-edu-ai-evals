@@ -1,0 +1,36 @@
+id: thinko-eval-tutor-question-rubric
+name: Thinko Eval tutor question rubric
+kind: eval_framework
+year: 2026
+summary: A three-criterion, one-point-each rubric (relevant to the reasoning gap, invites the student to reason, grounded in the stated facts) for scoring an AI tutor's first follow-up question to a middle school student's flawed conclusion, released with 12 fictional scenarios, a local-model baseline and reviewed ratings.
+readme_section: frameworks
+links:
+  code: https://github.com/dopenerds/thinko-eval
+  website: https://dopenerds.github.io/thinko-eval/
+  report: https://github.com/dopenerds/thinko-eval/blob/main/RESEARCH-BRIEF.md
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: Fictional student statements written for the kit.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [implementer]
+  item_provenance: [researcher_written]
+  venue: grey_literature
+facets:
+  subjects: [any_subject]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 3 binary criteria; 12 scenarios (4 each for checking a source, considering another explanation, identifying missing evidence)
+provenance:
+  records: [r_73e9380dee]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Restored in review (excluded in pass 1 as too_thin: 12 scenarios, GitHub only). The item set is far under the 50-item floor, but the README spells out three criteria with what earns and what loses the point and offers the rubric for rating new replies, so it counts under the rule for rubrics published without a paper. Thinko is described as a critical-thinking tutoring project from Dope Nerds; the GitHub account belongs to Ursula Spencer, whose profile gives Arlington, VA (lead country taken from it). results/ratings.json says the ratings are AI-assisted rubric judgments that she reviewed and approved; whether she is an educator is not stated. Baseline: Qwen2.5-1.5B-Instruct, 3 of 12 replies met all three criteria. The research brief proposes a 120-case, three-model follow-up that has not been run. MIT covers the code, scenarios and documentation; recorded replies fall under Qwen's terms."

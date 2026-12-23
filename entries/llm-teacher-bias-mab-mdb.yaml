@@ -1,0 +1,33 @@
+id: llm-teacher-bias-mab-mdb
+name: LLMs are Biased Teachers (MAB/MDB bias benchmark)
+kind: benchmark
+year: 2024
+summary: Over 17,000 English explanations at several difficulty levels (WIRED '5 Levels' transcripts, News in Levels articles, GPT-4o generations and MATH problems) used to measure bias across 27 student characteristics when an LLM ranks or generates explanations for a student, scored with mean absolute and maximum difference bias.
+readme_section: safety
+links: {paper: 'https://aclanthology.org/2025.findings-naacl.314/', arxiv: '2410.14012', dataset: 'https://github.com/iain801/llm-biased-teachers-data'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Sources are WIRED videos, the News in Levels site, GPT-4o generations and the MATH dataset; no countries are stated.
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 5 datasets, over 17,000 explanations; 27 student characteristics plus 3 reference levels
+provenance:
+  records: [r_fa8d1d0e8e]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "The paper says the two generated datasets, the MATH-50 ranking set and the WIRED dataset are released under the MIT License. Review found the release at github.com/iain801/llm-biased-teachers-data (first author's account, created February 2026, MIT LICENSE, README cites the NAACL Findings paper), with parquet files for generated, generated-wired, wired, newsinlevels articles and MATH-50/100/500 subsets; the paper said News in Levels would not be redistributed, but the repository has a newsinlevels folder. curriculum_textbook stands for the News in Levels learner articles and WIRED explainer transcripts. Findings of NAACL 2025."

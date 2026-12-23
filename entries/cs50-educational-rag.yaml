@@ -1,0 +1,36 @@
+id: cs50-educational-rag
+name: CS50 Pedagogical RAG Dataset
+kind: benchmark
+year: 2025
+summary: 97 curated synthetic student questions with reference answers and course contexts from Harvard's CS50 introductory computer science course, used to evaluate a retrieval-augmented tutoring chatbot.
+readme_section: learner_qa
+links:
+  website: https://huggingface.co/datasets/dev-jonathanb/cs50-educational-rag
+  huggingface: [dev-jonathanb/cs50-educational-rag]
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  item_origin_note: Questions are LLM-generated from Harvard CS50 course materials.
+  curricula: [Harvard CS50]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, curriculum_textbook]
+  venue: grey_literature
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 97 question-answer pairs (372 raw before filtering)
+provenance:
+  records: [r_d8a66478fe]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: 'Dataset card and rows read (undergraduate thesis; no paper linked). The 1-5 human scores (faithfulness, relevancy, question quality) rate the synthetic questions and reference answers, not model responses, which are included unrated (gemini-2.0-flash and gpt-oss-20b), so rated_responses is false. The card names Ragas metrics for the generated data and mentions automated evaluation of the chatbot without fully describing it; rubric_llm_judge is inferred from the Ragas use. Small: under 100 items.'

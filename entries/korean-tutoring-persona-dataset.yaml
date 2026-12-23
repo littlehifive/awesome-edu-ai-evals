@@ -1,0 +1,49 @@
+id: korean-tutoring-persona-dataset
+name: Korean Tutoring Persona Dataset
+kind: benchmark
+year: 2026
+summary: 77 Korean-learning tasks (30 grammar explanations, 30 error corrections, 17 multi-turn dialogue openers) asked in Chinese and Korean for Chinese-native learner personas with TOPIK levels, each with evaluation points for judging a tutor model's reply.
+readme_section: tutoring
+links:
+  huggingface:
+  - GYPCC2/korean-tutoring-persona-dataset
+  report: https://huggingface.co/datasets/GYPCC2/korean-tutoring-persona-dataset
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Korean
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+  curricula:
+  - TOPIK
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - unknown
+  venue: grey_literature
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 77 tasks
+provenance:
+  records:
+  - r_63f527f6c9
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Dataset card and task files only (read_full_text refers to them; checked at review, 30 error-correction, 30 grammar and 17 multi-turn tasks, each with three Chinese-language evaluation points). The 20 personas span TOPIK levels 1 to 6; a TOPIK knowledge base is included for RAG. The card cites a paper (Yang, 2026, 'Evaluating the Impact of Learner Persona Modeling on Instructional Consistency and Adaptive Feedback in Bilingual AI Tutoring Systems') without a link. No judge is named; rubric_llm_judge is inferred from the per-item evaluation points. The card mentions three persona-conditioned responses per instance; no responses or ratings were seen in the file list. Learners are native Chinese speakers; no country is stated for items or author.

@@ -1,0 +1,53 @@
+id: sped-tutor-mix
+name: SPED-Tutor-Mix
+kind: benchmark
+year: 2026
+summary: 690 multi-turn tutoring test items from math, reading and reasoning sets, each given a simulated disability learner profile, with tutors scored by LLM judges on answer leakage, helpfulness under a special-education rubric and a five-part persona fit, plus solve-rate gain.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2605.30670
+  arxiv: '2605.30670'
+  doi: 10.48550/arxiv.2605.30670
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - academic
+  - government
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - reading_literacy
+  - socioemotional
+  - other_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - simulated_learner
+  - automatic_metric
+  modality:
+  - text
+  size: 690 multi-turn dialogue items
+  rated_responses: false
+provenance:
+  records:
+  - r_3ce8f45b16
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper says it releases the SPED-Tutor-Mix test set, rubric (disability_types.yaml) and pipeline, but gives no link and none was found on Hugging Face or GitHub. Section 2.9 seeds the 690 items from BigMath (500), MMLU-Pro (87) and BBH (103); another passage says about two thirds involve reading, social or life-skills tasks, which conflicts with that split. Disability categories follow Korean special-education statistics, but item language is taken as English from the source sets and examples. Judges are GPT-4o-mini; the persona-fit judge was not validated against people. The ACM reference format names CIKM, but acceptance was not checked, so venue is preprint. 'government' covers the Korea Institute for Curriculum and Evaluation coauthor.

@@ -1,0 +1,33 @@
+id: lss-bench
+name: LSS-Bench (Learner-State Stress Benchmark)
+kind: benchmark
+year: 2026
+summary: Single- and multi-turn coverage and stress tests in which an LLM tutor produces teaching plans from stored learner-state information, judged for memory-related instructional risk and for valid personalization.
+readme_section: tutoring
+links: {paper: 'https://doi.org/10.1109/access.2026.3752519', doi: 10.1109/access.2026.3752519, code: 'https://github.com/AugustRemilia/LSS-Bench'}
+license: CC-BY-SA-4.0
+open_data: open
+adapted_from: [mathdial]
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject, math, science, computer_science]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 180 coverage and 60 stress single-turn items, plus 30, 12 and 5 multi-turn scenario families of 16 or 24 turns; 2,190 teaching plans generated in the paper
+provenance:
+  records: [r_edf6e3ddc8, r_084397e93a]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: 'The paper was read only as an abstract (IEEE Xplore refused automated access). Items, grades, subjects and license come from the authors'' GitHub repository (data card, item files, evaluation criteria; code is Apache-2.0, data CC BY-SA 4.0, initial math material developed from MathDial; items are mostly marked public_dataset_inspired_synthetic). Item files are in English with Chinese labels. Three teachers, blind to design, reviewed all 150 plans of the 24-turn stress test; who scored the other plans is not stated. Lead country from OpenAlex affiliations.'

@@ -1,0 +1,34 @@
+id: icle-plus-plus
+name: ICLE++
+kind: benchmark
+year: 2024
+summary: 1,008 persuasive English essays by university learners of English from the International Corpus of Learner English, on 10 prompts, double-scored for overall quality and 10 writing traits, for scoring models by agreement with the human scores.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2024.naacl-long.468/', doi: 10.18653/v1/2024.naacl-long.468, code: 'https://github.com/samlee946/ICLE-PlusPlus'}
+license: MIT
+open_data: gated
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [USA]
+  rater_countries: [USA]
+  item_origin_note: ICLE essays by undergraduates from 16 countries; the paper does not list them.
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [writing, language_learning]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,008 essays, 10 prompts, holistic plus 10 trait scores
+provenance:
+  records: [r_c1b6e15f36]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Annotations are public under MIT in the repository, but the essays need an ICLE license (non-profit research only), hence gated. Raters were six US-based undergraduate native English speakers trained by a writing instructor; each essay has two scores. No generative model was tested: the paper''s baselines are essay-scoring models, evaluated by agreement with human scores (QWK).'

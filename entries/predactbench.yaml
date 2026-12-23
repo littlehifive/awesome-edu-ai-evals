@@ -1,0 +1,44 @@
+id: predactbench
+name: PredActBench
+kind: benchmark
+year: 2026
+summary: Benchmark in which an LLM acting as course instructor questions a tool-using LLM assistant with deliberately noisy grade predictions before deciding which students are at risk, on UK Open University records and 60 computer science courses with real final grades and synthetic weekly scores; decisions are scored by F1 and reliance-calibration metrics against true outcomes.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2608.02372
+  arxiv: '2608.02372'
+  doi: 10.48550/arxiv.2608.02372
+  code: https://github.com/aalrabah/PredAct_bench
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GBR, UNKNOWN]
+  item_origin_note: OULAD comes from the UK Open University; PredAct-CS from a large public research university whose country the paper doesn't state.
+  localization: native
+  lead_institution_countries: [USA]
+  subsets:
+  - name: OULAD
+    countries: [GBR]
+    size: 32,593 students, 7 modules, 22 presentations (downloaded separately)
+  - name: PredAct-CS
+    countries: [UNKNOWN]
+    size: 53,401 students, 60 courses, 776 test files
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, programmatic]
+  venue: preprint
+facets:
+  subjects: [computer_science, multi_subject]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: PredAct-CS 53,401 students in 60 courses (776 course-and-week test files) plus OULAD 32,593 students
+provenance:
+  records: [r_045592a817]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'PredAct-CS is in the repository under CC BY 4.0; OULAD is not redistributed there. Weekly PredAct-CS scores are synthetic. The paper also reports a study with 13 instructors and teaching assistants. item_languages is inferred from the English paper and repository. Scope edge case: the task is at-risk prediction, but the thing evaluated is generative dialogue that supports an instructor.'

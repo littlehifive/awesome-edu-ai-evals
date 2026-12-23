@@ -1,0 +1,55 @@
+id: tutor-reward-preference-pairs
+name: Math mistake remediation human preference pairs (Petukhova and Kochmar)
+kind: benchmark
+year: 2026
+summary: Human-labelled pairs of math tutor responses to student mistakes, drawn from MRBench, for testing whether reward models and LLM judges pick the response that people prefer, scored by pairwise accuracy.
+readme_section: tutoring
+adapted_from:
+- mrbench
+links:
+  paper: https://arxiv.org/abs/2603.24375
+  arxiv: '2603.24375'
+  doi: 10.63317/5i2e38498j4m
+  code: https://github.com/Kpetyxova/Towards_Reward_Modeling_for_Tutors
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - ARE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - human_teaching_transcripts
+  - role_play
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  - trained_scorer
+  rated_responses: true
+  modality:
+  - text
+  size: 414 preference pairs in the paper (337 annotated plus inferred); 337 rows in the released file
+provenance:
+  records:
+  - r_40a6069eda
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'The paper''s test set has 414 pairs: 337 annotated pairs plus transitive ones. The released data/human_preference_data/human_preference.csv has 337 rows. Four annotators with at least a Master''s in NLP or computer science (Fleiss'' kappa 0.72). The repository also holds synthetic and MRBench-derived training data. No license file or statement for the data was found. Education levels follow MRBench.'

@@ -1,0 +1,50 @@
+id: fce-cep-open-cloze
+name: FCE-CEP Open Cloze Test Dataset
+kind: benchmark
+year: 2022
+summary: 36 expert-written open cloze tests at CEFR B2 from Cambridge's FCE exam, with accepted answers, plus a system's proposed gaps labeled good or bad by three test experts; gap selection is scored by precision, recall and F1 and by expert judgment.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2022.findings-acl.100/
+  arxiv: '2204.07237'
+  doi: 10.18653/v1/2022.findings-acl.100
+  code: https://github.com/CambridgeALTA/fce-cep-oc
+license: custom
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GBR
+  localization: native
+  lead_institution_countries:
+  - GBR
+  curricula:
+  - Cambridge FCE (B2 First)
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 36 test tasks (360 gold gaps), with expert labels on system-proposed gaps
+provenance:
+  records:
+  - r_688715c1e1
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'The evaluated system is a fine-tuned ELECTRA tagger, not a generative LLM; included as a released item set for exam question generation. The tests were provided by Cambridge University Press & Assessment; GBR reflects the exam''s owner. Licence: University of Cambridge non-commercial research and education licence (licence.txt). The raters were CUP&A test experts; their location isn''t stated.'

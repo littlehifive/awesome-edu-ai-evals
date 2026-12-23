@@ -1,0 +1,32 @@
+id: uci-handwritten-calculus-grading
+name: UC Irvine handwritten calculus AI grading benchmark
+kind: benchmark
+year: 2026
+summary: 3,945 handwritten free-response calculus quiz answers from UC Irvine undergraduates, on which OCR-plus-LLM rubric grading and feedback are checked against teaching-assistant scores, independent student reviewers and a student survey; the authors plan to release benchmark subsets.
+readme_section: assessment_feedback
+links: {paper: 'https://proceedings.mlr.press/v306/yu26ac.html', arxiv: '2603.00895', doi: 10.48550/arxiv.2603.00895}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [higher_education]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric, annotator_rating, real_user_data]
+  rated_responses: false
+  modality: [text, image]
+  size: 3,945 student-question records scored against TA grades (3,851 independently reviewed), from Math 2A and 2B quizzes
+provenance:
+  records: [r_131081f430]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper describes a deployment study and outlines a two-track benchmark (clean and noisy) as a planned release; nothing was released when read. Review (rq-14) changed open_data from closed to unknown, since the paper promises a release of two benchmark tracks rather than saying the items are withheld. The evaluation protocol is TA score alignment, a student survey and independent review (fully correct, acceptable, incorrect) by graduate, undergraduate and high school student reviewers. English is inferred from the US course and the prompts and feedback shown in the paper. Venue from the PMLR link (v306).

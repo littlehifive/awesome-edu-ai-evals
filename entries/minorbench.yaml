@@ -1,0 +1,47 @@
+id: minorbench
+name: MinorBench
+kind: benchmark
+year: 2025
+summary: 299 hand-written English prompts on six content risks for children, each paired with child-facing tutor system prompts, scored by the rate at which an LLM judge finds the model refused.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2503.10242
+  arxiv: '2503.10242'
+  huggingface:
+  - govtech/MinorBench
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - SGP
+  localization: native
+  lead_institution_countries:
+  - SGP
+origin:
+  builder_types:
+  - government
+  item_provenance:
+  - researcher_written
+  venue: preprint
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 299 prompts, 4 system prompts
+provenance:
+  records:
+  - r_789cb2d729
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The risk taxonomy draws on chat logs and teacher interviews from schools using LLM chatbots; the paper calls the school a middle school and the system prompts name 12-year-olds. SGP as origin is inferred from the authors' agency.

@@ -1,0 +1,50 @@
+id: magma-edu-question-metrics
+name: MAGMA-Edu text-diagram question quality criteria
+kind: eval_framework
+year: 2025
+summary: Seven criteria for LLM-generated math questions with diagrams (user orientation, readability, feasibility, accurate analysis, correct answer, image description quality, three-stage image-text consistency), extended from EQGBench's text-only criteria and applied to 390 generated junior and senior high school questions on 78 knowledge points.
+readme_section: frameworks
+adapted_from:
+- eqgbench
+links:
+  paper: https://arxiv.org/abs/2511.18714
+  arxiv: '2511.18714'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - UNKNOWN
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 7 criteria; applied to 390 generated questions (78 knowledge points x 5)
+provenance:
+  records:
+  - r_02d8f35c69
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'Restored in review (pass 1 excluded it as model_or_method). Appendix B prints EQGBench''s five criteria (Zhou et al. 2025, same lab) next to the paper''s own seven and explains the changes: knowledge-point and question-type alignment merged into user orientation, question quality extended to image fit, answer correctness, language readability, image description quality and image-text consistency added. Image-text consistency passes only if code quality, code-text alignment and multimodal reasoning checks all pass. Each criterion has a one-sentence definition; scores are reported as percentages, with no levels given. Who scores the outputs is not stated; rubric_llm_judge is inferred from the Text and Image Validator agents, which apply these metrics. The 78 knowledge points and teacher-style prompts are not released and no code link was found. Prompts in the appendix are shown in English; the generation language and curriculum are not named (junior and senior high school; example
+    prompt for seventh grade). Authors at Beijing Normal University.'

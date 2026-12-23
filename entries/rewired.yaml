@@ -1,0 +1,52 @@
+id: rewired
+name: ReWIRED
+kind: benchmark
+year: 2024
+summary: Explanatory dialogues from WIRED's 5 Levels videos, in which an expert explains a topic to listeners from child to colleague, span-labelled with teaching acts by education experts; models are scored on labelling the acts, and explanation quality is rated with the IXQUISITE metrics, including an LLM judge.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2025.codi-1.15/
+  doi: 10.18653/v1/2025.codi-1.15
+  code: https://github.com/nfelnlp/InstruX
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - DEU
+origin:
+  builder_types:
+  - academic
+  - research_or_funder
+  item_provenance:
+  - adapted_dataset
+  - human_teaching_transcripts
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 130 dialogues on 26 topics
+provenance:
+  records:
+  - r_2e5c397e01
+  - r_a501a9fd86
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: First version is the GoodIT 2024 paper (doi 10.1145/3677525.3678665, not read); counts and methods are from the CODI 2025 paper. It reports 130 dialogues, while the repository data README says 110. Explainees are a child, teenager, undergraduate, graduate student and colleague, so no single school level applies. Four annotators with a Master of Education or equivalent labelled teaching acts (Fleiss' kappa 0.44). Source is the WIRED corpus (Wachsmuth and Alshomary 2022) plus 13 added topics. No license seen in the repository.

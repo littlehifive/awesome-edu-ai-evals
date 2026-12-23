@@ -1,0 +1,32 @@
+id: digitala-l2-speaking
+name: DigiTala L2 Finnish and Finland Swedish speaking benchmark
+kind: benchmark
+year: 2023
+summary: Over 4,000 read-aloud and free-form recordings per language from upper secondary and university learners of Finnish and Finland Swedish, transcribed and rated by trained raters for CEFR-like proficiency and five analytic dimensions, with four-fold benchmarks for speech recognition and speaking assessment.
+readme_section: voice
+links: {paper: 'https://www.isca-archive.org/slate_2023/kurimo23_slate.pdf', doi: 10.21437/SLaTE.2023-32, website: 'https://www.kielipankki.fi/?p=26641'}
+license: custom
+open_data: gated
+geography:
+  item_languages: [Finnish, Swedish]
+  item_origin_countries: [FIN]
+  localization: native
+  lead_institution_countries: [FIN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [upper_secondary, higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [voice]
+  size: over 4,000 rated recordings by over 300 students per language; more than 9,000 ratings per language
+provenance:
+  records: [r_8485cb9d42]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'No generative model was tested: baselines are fine-tuned wav2vec2.0 systems scored with WER, CER, UAR, MAE, weighted kappa and Spearman correlation. The paper says only three of the four subsets can be distributed (the upper secondary Swedish set cannot). Access from the Language Bank of Finland records returned by web search on 2026-12-23: individual application under the CLARIN RES end-user license. Raters were language teachers and assessment experts.'

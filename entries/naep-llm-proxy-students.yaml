@@ -1,0 +1,37 @@
+id: naep-llm-proxy-students
+name: "NAEP LLM-as-Student Proxy Benchmark"
+kind: benchmark
+year: 2025
+summary: "489 NAEP mathematics and reading items for grades 4, 8 and 12 with real students' percent correct, used to test whether LLMs prompted to act as students of a given grade match that grade's ability on an item response theory scale."
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2025.bea-1.75/
+  arxiv: "2507.08232"
+  doi: 10.18653/v1/2025.bea-1.75
+  code: https://github.com/kvadityasrivatsa/IRT-for-LLMs-as-Students
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [ARE]
+  curricula: [NAEP]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [math, reading_literacy]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [mcq_exact_match, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: "489 multiple-choice items"
+provenance:
+  records: [r_96bb52dbe3]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The repository holds model responses with NAEP question IDs, gold option and national percent correct (488 distinct IDs in naep_consolidated_responses.csv), and IRT results; it does not contain the question text, which comes from NCES's public NAEP item release. License MIT is the repository's. Simulated students count as an educational role (docs/plan.md). The intended user (developers of tutors and test forms) is recorded as teacher."

@@ -1,0 +1,32 @@
+id: socratic-debugging-reasoning-trajectories
+name: Reasoning Trajectories for Socratic Debugging
+kind: benchmark
+year: 2025
+summary: 227 problem, buggy Python solution and misconception triplets for which a model writes a reasoning trajectory contradicting the misconception and a Socratic instructor dialogue, judged by an LLM on logical and elicitation criteria; 10 trajectories are handwritten.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2511.00371', arxiv: '2511.00371', code: 'https://github.com/taisazero/debugging_rts'}
+license: MIT
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated, researcher_written]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 227 triplets; 10 handwritten reasoning trajectories (57 steps); 22,506 LLM-generated trajectory steps from 14 model configurations
+provenance:
+  records: [r_3ac41fb3ed]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: As of extraction the repository only says the code and data are to be released soon (its LICENSE is MIT, stated to cover all data), so open_data is unknown. The problems and misconceptions come from the McMining dataset (Al-Hossami and Bunescu, 2025), which has no catalog entry. The judge was checked by hand on 30 trajectory samples. Higher education is inferred from the novice-programmer framing.

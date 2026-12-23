@@ -1,0 +1,50 @@
+id: comta
+name: CoMTA (Conversation-Based Math Tutoring Accuracy Dataset)
+kind: benchmark
+year: 2024
+summary: 188 anonymized and rewritten Khan Academy tutoring conversations in math, each cut at a student's claim and labeled for whether the tutor should accept it; an LLM judge checks whether the model's reply does so.
+readme_section: tutoring
+links:
+  paper: https://doi.org/10.35542/osf.io/5zwv3
+  doi: 10.35542/osf.io/5zwv3
+  code: https://github.com/Khan/tutoring-accuracy-dataset
+  report: https://blog.khanacademy.org/introducing-a-new-dataset-to-further-the-field-of-ai-research/
+license: custom
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - implementer
+  item_provenance:
+  - real_user_queries
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 188 conversations
+provenance:
+  records:
+  - r_c9edb6d47b
+  - r_cba4cc4156
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Khan Academy Evaluation Dataset License: internal non-commercial evaluation only, no training or redistribution. The paper''s tables give 106 accept and 82 not-accept cases; the released JSON has 108 and 80. Math levels are Elementary, Algebra, Geometry, Trigonometry and Calculus; the ISCED mapping is our reading. Conversations start from Khanmigo piloting and were modified for privacy; users'' countries aren''t stated.'

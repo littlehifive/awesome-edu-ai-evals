@@ -1,0 +1,57 @@
+id: streamtutor-judge-eval
+name: StreamTutor LLM-as-Judge Evaluation Dataset
+kind: benchmark
+year: 2026
+summary: 144 English tutor responses (excellent, borderline and critically flawed variants) to 48 question
+  turns in 16 multi-turn conversations on a master's Data Mining course, used to test whether an LLM judge
+  scores tutor answers as expected on five-point rubric dimensions whose provisional labels are AI-generated.
+readme_section: tutoring
+links:
+  code: https://github.com/AmitaKashid/streamtutor_thesis
+  website: https://github.com/AmitaKashid/streamtutor_thesis/tree/main/data/judge_evaluation/streamtutor_judge_dataset_v3
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - DEU
+  item_origin_note: Built from eight lecture slide decks of a Data Mining course; the project is a master's
+    thesis at Otto von Guericke University Magdeburg.
+  localization: native
+  lead_institution_countries:
+  - DEU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  - llm_generated
+  venue: grey_literature
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 144 response cases on 48 question turns, plus 14 contrast pairs and 35 rubric anchor examples
+provenance:
+  records:
+  - r_29d6f516e5
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'Facts from the repository''s dataset README, rubric_v3.json and methodology file (version 3.0.0,
+    created 2026-11-07). Dimensions: correctness, groundedness, completeness, clarity, pedagogy, learner
+    appropriateness, conversational context, plus retrieval relevance scored separately. The included
+    labels are provisional AI-generated annotations, not human ratings, so rated_responses is false. The
+    files don''t say who or what wrote the conversations and response variants; item_provenance is a best
+    reading. The text stands in for a voice tutor, with ASR-like wording. The primary planned metric is
+    quadratic-weighted kappa against human ratings not yet collected. No license file seen; the source
+    slide decks are not part of the dataset folder, though the repository holds PDFs and retrieved chunks.'

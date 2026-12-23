@@ -1,0 +1,38 @@
+id: cmmu
+name: CMMU
+kind: benchmark
+year: 2024
+summary: 3,603 Chinese multimodal multiple-choice, multiple-response and fill-in-the-blank questions from primary to high school exams in seven subjects, scored by accuracy with option rotation and GPT-4 judging of blanks.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2401.14011
+  arxiv: '2401.14011'
+  doi: 10.24963/ijcai.2024/92
+  code: https://github.com/FlagOpen/CMMU
+  huggingface: [BAAI/CMMU]
+  website: https://flageval.baai.ac.cn/
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [research_or_funder, academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science, social_studies]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 3,603 questions (1,800 validation, 1,803 test)
+provenance:
+  records: [r_ec4edbbc34]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Only the 1,800-question validation set is downloadable; the test set is scored on the FlagEval platform. Source exams are described as Chinese exams (repo README). License Apache-2.0 from the HF card. Primary school covers math only.

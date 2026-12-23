@@ -1,0 +1,52 @@
+id: samer-arabic-simplification-corpus
+name: SAMER Arabic Text Simplification Corpus
+kind: benchmark
+year: 2024
+summary: About 159K words from 15 Arabic fiction novels with document and word readability levels and two human simplifications (for grades 6-8 and 4-5), split into train, dev and test, for scoring Arabic text simplification and readability models against the human references.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2404.18615
+  arxiv: '2404.18615'
+  doi: 10.63317/4utogfe9ntvc
+  website: https://camel.abudhabi.nyu.edu/samer-simplification-corpus/
+license: custom
+open_data: open
+geography:
+  item_languages:
+  - Arabic
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: 15 publicly available Arabic fiction novels, mostly published 1865-1955; the authors' countries were not checked in the sources.
+  localization: native
+  lead_institution_countries:
+  - ARE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  - language_learning
+  education_levels:
+  - primary
+  - lower_secondary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 159K words of source text from 15 novels, each with two simplified versions; test split 23,509 words
+provenance:
+  records:
+  - r_1b3cb6e042
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'No model was evaluated in the paper; automatic_metric is inferred from the parallel references and readability labels. Splits: train 113,476, dev 22,280, test 23,509 words. Download after agreeing on the CAMeL Lab page to a license allowing internal research and evaluation only, with no redistribution or modification. Simplifications were written by three native-Arabic computational linguists hired through an annotation firm (country not stated). adapted_dataset refers to the existing novels; researcher_written to the simplifications. Language-learning facet reflects graded reading in Arabic.'

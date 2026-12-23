@@ -1,0 +1,52 @@
+id: klickd-subject-aware-benchmark
+name: klickdskill subject-aware LLM-judge benchmark
+kind: benchmark
+year: 2026
+summary: Question bank of 190 student questions across 38 subject keys, in French, English, German and Luxembourgish, asked with and without a portable student-profile file; an LLM judge scores each answer out of 10 on continuity, pedagogical precision, adaptation and language.
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.5281/zenodo.20313317
+  doi: 10.5281/zenodo.20313317
+  code: https://github.com/Davincc77/klickdskill
+  website: https://zenodo.org/records/20313317
+license: CC0-1.0
+open_data: open
+geography:
+  item_languages:
+  - French
+  - English
+  - German
+  - Luxembourgish
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - LUX
+origin:
+  builder_types:
+  - implementer
+  item_provenance:
+  - researcher_written
+  venue: grey_literature
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 190 questions (38 subject keys, 5 each)
+provenance:
+  records:
+  - r_ba49290497
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Read the preprint metadata, scorer_v35.py, run_bloc_a.py and the benchmark READMEs inside the Zenodo archive. The question and subject-key counts were counted from QUESTIONS_V35 in scorer_v35.py. The judge is llama-3.3-70b-versatile with a /10 grid (3+3+2+2). The student profile files used per lot were not checked in the archive; education levels come from the profiles listed in the v3.1.2 benchmark README (CM2 to Master). Item provenance is not stated (researcher_written inferred). The benchmark is built to show the value of the vendor's own file format. License CC0 from the Zenodo record and repository LICENSE.

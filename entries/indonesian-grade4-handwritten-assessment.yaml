@@ -1,0 +1,55 @@
+id: indonesian-grade4-handwritten-assessment
+name: Indonesian Grade 4 Handwritten Student Assessment Dataset
+kind: benchmark
+year: 2025
+summary: 646 handwritten math and English answer sheets (over 14,000 answers) from grade 4 pupils in six Indonesian schools, transcribed and graded by teachers; models are scored on transcription, grading error against teacher scores and feedback quality.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2506.04822
+  arxiv: '2506.04822'
+  doi: 10.1007/978-3-032-29755-6_33
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - Indonesian
+  - English
+  item_origin_countries:
+  - IDN
+  localization: native
+  lead_institution_countries:
+  - USA
+  - ARE
+  curricula:
+  - Kurikulum Merdeka
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - educator_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - language_learning
+  education_levels:
+  - primary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  rated_responses: false
+  modality:
+  - image
+  - text
+  size: 646 answer sheets, over 14,000 answers
+provenance:
+  records:
+  - r_143f969f97
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper (arXiv v3, accepted at AIED 2026) says it releases the dataset, but no download link was found in v2 or v3, and Hugging Face dataset searches found nothing, so open_data is unknown. Teachers also rated model feedback on a 1-5 scale (correctness, personalization, clarity, helpfulness); whether those ratings are released is not stated. The English assessment is treated as language_learning. Rater location is not stated explicitly.

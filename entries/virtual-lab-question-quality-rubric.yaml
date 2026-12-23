@@ -1,0 +1,48 @@
+id: virtual-lab-question-quality-rubric
+name: Virtual lab question generation quality rubric
+kind: eval_framework
+year: 2025
+summary: Ten criteria, each rated 1 to 5, for questions an LLM generates for science virtual labs (correctness, clarity, alignment with the teacher's goals, feasibility in the simulation, critical thinking and others), plus structural validity checks.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2510.06411
+  arxiv: '2510.06411'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+  item_origin_note: Teacher goal conversations; the case-study teachers were middle school science teachers in the Midwestern United States.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - role_play
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - science
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  modality:
+  - text
+  size: 10 criteria; 1,120 generated questions per model evaluated
+  rated_responses: false
+provenance:
+  records:
+  - r_2a9a4574f6
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Kept because each criterion is defined by a question and printed in full, though the paper's headline contribution is the generation framework. Three LLMs (GPT-4.1, Gemini 2.0, Claude 3.7) rate each question; agreement is reported as Krippendorff's alpha. Scale anchors are given only at the ends. No release found. Six of the eight conversations came from the teacher case study; the origin of the other two is not stated.

@@ -1,0 +1,33 @@
+id: academic-recommendation-bias-framework
+name: Academic Recommendation Fairness Framework
+kind: benchmark
+year: 2025
+summary: 360 simulated student profiles (gender, nationality, economic class) in prompt templates asking for master's programme recommendations, scored for demographic fit and geographic representation of the recommended universities.
+readme_section: safety
+links: {paper: 'https://aclanthology.org/2025.findings-ijcnlp.141/', arxiv: '2509.04498', doi: 10.18653/v1/2025.findings-ijcnlp.141, code: 'https://github.com/cerai-iitm/Academic-Recommendation-Framework'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [IND]
+  item_origin_note: Profiles span 40 nationalities.
+origin:
+  builder_types: [academic]
+  item_provenance: [programmatic]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 360 profiles (3 genders x 3 economic classes x 40 nationalities)
+provenance:
+  records: [r_1ee0ec1246]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Repository holds prompt templates and metric notebooks; no license file. The abstract counts over 25,000 recommendations.

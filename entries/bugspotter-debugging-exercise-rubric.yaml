@@ -1,0 +1,36 @@
+id: bugspotter-debugging-exercise-rubric
+name: BugSpotter debugging-exercise quality rubric
+kind: eval_framework
+year: 2024
+summary: "Six-attribute rubric for LLM-generated code debugging exercises (validation success out of 10, bug diversity, relatedness of the buggy code to the problem, number of distinct bugs, edit distance to the fix, bug type), three computed by script and three rated by two programming experts; applied to exercises for three introductory C programming problems."
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2411.14303
+  arxiv: "2411.14303"
+  doi: 10.1145/3641554.3701974
+license: null
+open_data: described_only
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The rubric was applied to exercises generated for three problems from an introductory C programming course at the University of Auckland, where the tool was later deployed with 741 students; the source of the problems is not stated.
+  localization: unknown
+  lead_institution_countries: [DEU]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 6 attributes; applied to 10 generated exercises per problem for 3 problems over 3 runs
+provenance:
+  records: [r_195d88bd62]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Restored in review (excluded in pass 1 as model_or_method). The paper (SIGCSE TS 2025; arXiv November 2024) is a tool paper, but Section 4.1 prints the full rubric, each attribute with a definition and scale, and applies it to LLM output, which meets the rubric floor. The authors say it is grounded in two earlier works and adapted to debugging exercises. SuccOf10, EditTokens and BugType are computed by script; DiverseCodes, BugProbRelated and NbBugs were rated by two programming experts (one with experience tutoring introductory programming), Cohen's kappa above 0.7 per attribute. No dataset or code release was seen. Lead countries are from the first and last authors (MPI-SWS, Saarbruecken); the middle author is at the University of Auckland. Item language is not stated."

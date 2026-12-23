@@ -1,0 +1,37 @@
+id: asdiv
+name: ASDiv
+kind: benchmark
+year: 2020
+summary: 2,305 English elementary-school math word problems, mostly from worksheet and school practice websites, annotated with grade level (1 to 6), problem type, equation and answer, and scored by answer accuracy.
+readme_section: knowledge_exam
+links:
+  paper: https://aclanthology.org/2020.acl-main.92/
+  arxiv: "2106.15772"
+  doi: 10.18653/v1/2020.acl-main.92
+  code: https://github.com/chaochun/nlu-asdiv-dataset
+  huggingface: [EleutherAI/asdiv]
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [TWN]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 2,305 problems
+provenance:
+  records: []
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: high
+  notes: "From the missed-candidates list. The Source attributes in ASDiv.xml point mainly to k5learning.com (678), commoncoresheets.com (660), mathplayground.com, ck12.org and ixl.com; 44 are marked as created by an annotator, and some problems were revised to reduce similarity. Grade levels not given by a source were assigned by one annotator with reference to Common Core. The paper's experiments used pre-LLM solvers; EleutherAI/asdiv is a copy packaged for evaluating language models."

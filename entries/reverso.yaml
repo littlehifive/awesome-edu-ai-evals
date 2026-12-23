@@ -1,0 +1,35 @@
+id: reverso
+name: "REVERSO"
+kind: benchmark
+year: 2025
+summary: "100 GSM8K math questions with detailed instructions to play high- or low-performing students, testing whether LLMs can follow instructions to perform worse, scored by accuracy change and an LLM-judged degree of contrast between the two personas."
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2504.06460
+  arxiv: "2504.06460"
+  code: https://github.com/Ziyu-Yao-NLP-Lab/Counterfactual-Persona-Simulation
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [teacher]
+  eval_methods: [mcq_exact_match, automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: "100 math questions, each with high- and low-performing persona instructions"
+provenance:
+  records: [r_998eb6a912]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Scope edge case: items are a GSM8K subset and the authors say the goal is counterfactual instruction following rather than realistic student behaviour; kept as a simulated-student evaluation in an education setting. Level follows the prompts ('middle school student'). data/dataset.json has 100 question-answer pairs. An intersectional setting adds the persona's race. The GPT-4o contrast score (1-3) correlated r=0.77 with human annotation. License from the repository."

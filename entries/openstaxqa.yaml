@@ -1,0 +1,36 @@
+id: openstaxqa
+name: OpenStaxQA
+kind: benchmark
+year: 2024
+summary: 18,332 problem-solution pairs in English, Spanish and Polish scraped from 43 OpenStax college textbooks, with model answers on the test split rated 1 to 5 by GPT-4.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2510.06239
+  arxiv: '2510.06239'
+  doi: 10.48550/arxiv.2510.06239
+  huggingface: [pranav-gupta/openstax-qa]
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English, Spanish, Polish]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [individual]
+  item_provenance: [curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 18,332 problem-solution pairs (70:30 train-test split)
+provenance:
+  records: [r_27e2e0dbec]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The paper withholds links for anonymity; pranav-gupta/openstax-qa (author name matches, created May 2024, hence year 2024) is taken to be its dataset; in review (2026-12-23) its single file openstax_processed_data.json held 21,464 rows with language, book, chapter, problem and solution fields, more than the paper's 18,332 pairs after deduplication, so it looks like the pre-deduplication scrape and has no train-test split column. License from that card. The author lists Lowe's as affiliation, with no location; USA is the headquarters. builder_types individual is approximate for a company-affiliated sole author with no stated company role.

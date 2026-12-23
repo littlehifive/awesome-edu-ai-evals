@@ -1,0 +1,49 @@
+id: calculus-tutor-help-eval
+name: Calculus Tutor help evaluation
+kind: benchmark
+year: 2026
+summary: 66 authored help requests (hints, mistake feedback, explanations) on OpenStax Calculus I derivative problems, split into 42 development and 24 holdout cases, with tutor responses scored by an LLM judge rubric, leak guards and release gates.
+readme_section: tutoring
+links:
+  code: https://github.com/tgragossian/tutor
+  report: https://github.com/tgragossian/tutor/blob/main/evals/help/README.md
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Problems and textbook passages come from OpenStax Calculus Volume 1; the repository states no country.
+  localization: unknown
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - curriculum_textbook
+  - llm_generated
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 66 help cases (42 dev, 24 holdout), plus 40 textbook retrieval queries
+provenance:
+  records:
+  - r_8c30d16a38
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read the repository README, evals/help/README.md, rubric/v1.md, case files, one run summary and the head of one audit file. evals/help/results/*/audit.csv holds model responses with judge labels and the author's labels on a sample (hence rated_responses). Item provenance of llm_generated is inferred from the README statement that code was written by AI agents and the cases being described as drafted and then reviewed by the author. No license file. The report link is the repository itself; the set is built for the author's own system (cases assume its retrieval corpus, abstention rules and hint levels), so reuse needs adaptation; kept because it releases 66 cases with a rubric and judge, above the 50-item floor for a repository without a paper.

@@ -1,0 +1,65 @@
+id: teanga-bench
+name: Teanga Bench
+kind: benchmark
+year: 2026
+summary: 2,260 language-tutoring items in two suites, grammar, exercises, translation and learner-error correction for six Celtic languages and English-learner tasks for four first-language groups, scored by answer lists, chrF++, rules and two LLM judges.
+readme_section: tutoring
+links:
+  website: https://research.blasapp.com
+  report: https://github.com/johnway114/teanga-bench/blob/HEAD/docs/methodology.md
+  code: https://github.com/johnway114/teanga-bench
+  huggingface:
+  - johnconway114/teanga-bench
+  doi: 10.5281/zenodo.24305705
+license: custom
+open_data: closed
+geography:
+  item_languages:
+  - Irish
+  - Welsh
+  - Scottish Gaelic
+  - Manx
+  - Breton
+  - Cornish
+  - English
+  - French
+  - Portuguese
+  - Spanish
+  - Vietnamese
+  - Japanese
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - implementer
+  item_provenance:
+  - curriculum_textbook
+  - llm_generated
+  - adapted_dataset
+  - programmatic
+  venue: grey_literature
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 2,260 items in 7 tests (Blas 1,500, Tonada 760); v2 core leaderboard uses 4 tests, 1,260 items; 20 public sample items per test
+provenance:
+  records:
+  - r_7c588ad2ec
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Full item sets are private; only 20 samples per test (140 items) are public, so open_data is closed. Counts from data/build-reports. No person reviewed the items; app content is largely machine-authored. French is the other language in the Breton corpus translation items; Portuguese, Spanish, Vietnamese and Japanese are the Tonada learners' instruction languages. The harness is Apache-2.0, sample items carry per-item licences (CC BY, CC BY-SA, OGL, GPL-3.0, private app content). Builder type implementer is inferred from the items coming from the Blas and Tonada language-learning apps; no country is stated.

@@ -1,0 +1,50 @@
+id: nctb-bangla-passage-qa
+name: Textbook Dataset from NCTB (Bangla passage question answering)
+kind: benchmark
+year: 2023
+summary: About 3,000 Bangla passage-based question-answer pairs selected by human annotators from Bangladesh's NCTB textbooks for classes 6-10, with passages, scored by F1 and exact match against the reference answers.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2412.18440
+  arxiv: '2412.18440'
+  doi: 10.48550/arXiv.2412.18440
+  website: https://data.mendeley.com/datasets/gktc5y2sy2/1
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Bengali
+  item_origin_countries:
+  - BGD
+  localization: native
+  lead_institution_countries:
+  - BGD
+  curricula:
+  - NCTB
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  venue: preprint
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: about 3,000 question-answer pairs
+provenance:
+  records:
+  - r_a2c0e90d82
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper cites the data only as reference 13 (Mendeley Data, 2023, doi 10.17632/gktc5y2sy2.1); the link, the CC BY 4.0 license and the CSV file (about 4 MB) come from the DataCite record and the Mendeley listing. The CSV itself was not opened. Only extractive BERT-family models were tested, no generative model. The data is split into training and validation subsets.

@@ -1,0 +1,50 @@
+id: math-open-ended-feedback-rubric-turkish
+name: Expert-rated AI feedback on open-ended mathematics responses (Boduroglu and Yigiter)
+kind: benchmark
+year: 2026
+summary: 120 Turkish student answers (incorrect, partially correct and correct) to four open-ended math questions, each with GPT feedback scored by three experts on a six-dimension, four-level rubric (mathematical and diagnostic accuracy, specificity, next-step guidance, clarity, level appropriateness).
+readme_section: assessment_feedback
+links:
+  paper: https://www.nature.com/articles/s41598-026-81660-1
+  doi: 10.1038/s41598-026-81660-1
+  dataset: https://osf.io/2bzky
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Turkish
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: The paper does not say where the responding students were; both authors have Turkish affiliations and the ethics approval is from an Ankara university.
+  localization: unknown
+  lead_institution_countries:
+  - TUR
+  - GBR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - educator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 120 student responses with AI feedback, each scored on 6 dimensions (4 levels) by 3 experts
+provenance:
+  records:
+  - r_68f1002c72
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Full text from the publisher's article-in-press PDF; the rubric is Table 10 (Appendix 1). Review reached the OSF project (osf.io/2bzky, public, no license set) through the OSF API: it holds All_Data.xlsx (120 rows with content area, student response, AI feedback, the six dimension scores, sum and quality score; responses and feedback are in Turkish), the rubric, the feedback prompt and a questions PDF (not opened). Because the release pairs the student work and AI feedback with expert ratings, review changed the kind from eval_framework to benchmark. The paper says the original item texts are restricted for copyright. No student grade is stated; the TIMSS eighth-grade framework is only the reference for choosing content areas. The article itself is CC BY 4.0."

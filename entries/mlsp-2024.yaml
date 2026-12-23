@@ -1,0 +1,68 @@
+id: mlsp-2024
+name: MLSP 2024 Multilingual Lexical Simplification Pipeline (MultiLS)
+kind: benchmark
+year: 2024
+summary: About 5,600 test instances of a marked word in a sentence in 10 languages, each rated for complexity and given simpler substitutes by at least 10 annotators, for scoring complexity prediction (correlation) and lexical simplification (accuracy and MAP).
+readme_section: teaching_materials
+adapted_from:
+- multils-japanese
+links:
+  paper: https://aclanthology.org/2024.bea-1.51/
+  doi: 10.18653/v1/2024.bea-1.51
+  huggingface:
+  - MLSP2024/MLSP2024
+  code: https://github.com/MLSP2024/MLSP_Data
+license: CC-BY-SA-4.0
+open_data: gated
+geography:
+  item_languages:
+  - Catalan
+  - English
+  - Filipino
+  - French
+  - German
+  - Japanese
+  - Italian
+  - Portuguese
+  - Sinhala
+  - Spanish
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Sentences come from language-specific sources (for example Filipino early-grade books, a French-as-a-foreign-language text collection, Catalan news, English WikiBooks); the paper does not give one country per subset.
+  rater_countries:
+  - GBR
+  - BEL
+  - BRA
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - GBR
+  - ESP
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - adapted_dataset
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - reading_literacy
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 5,627 test and 300 trial instances across 10 languages
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list. Counts from the shared task paper; the Hugging Face card says 5,624 test instances. The cleaned gold labels are on an auto-gated Hugging Face dataset; unlabelled test files and trial data are on GitHub. License from the Hugging Face card tags. Item provenance is a summary of mixed sources (books, news, Wikipedia, religious and biomedical texts). Rater countries are only those the paper states (English annotators at Manchester, French in Belgium, Portuguese in Brazil). Lead countries are those of the first and last authors. The Japanese part has its own entry, multils-japanese. Systems in the task included prompted LLMs.

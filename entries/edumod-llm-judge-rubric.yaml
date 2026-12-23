@@ -1,0 +1,49 @@
+id: edumod-llm-judge-rubric
+name: EduMod-LLM TA-aligned judge rubric
+kind: eval_framework
+year: 2025
+summary: A rubric, written with two teaching assistants, for judging LLM answers to university course-forum questions on factuality (1-5), relevance (1-5) and style (1-3), applied by LLM judges validated against TA scores on 1,000 questions from a data science course.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2511.21742
+  arxiv: '2511.21742'
+  website: https://chancharikmitra.github.io/EduMod-LLM-website/
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+  rater_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 3 criteria; applied to 1,000 student questions
+provenance:
+  records:
+  - r_3c07cc771e
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "The student questions come from consented forum posts and no release link was found, despite a statement that dataset splits are released. Appendix A.2 prints the full judge prompt (few-shot examples removed): each criterion has a one-line definition and a scale (factuality and relevance 1-5, style 1-3) but no level descriptors. The criteria build on the taxonomy of Miroyan et al. (2025), refined with two TAs. Review (rq-04): kept as a close call; the rubric is generic but printed in full and validated against TA scores (two Berkeley TAs, 180 responses)."

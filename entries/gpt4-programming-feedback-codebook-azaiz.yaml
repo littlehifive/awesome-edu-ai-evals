@@ -1,0 +1,52 @@
+id: gpt4-programming-feedback-codebook-azaiz
+name: GPT-4 programming feedback codebook (Azaiz et al.)
+kind: eval_framework
+year: 2024
+summary: A codebook for characterizing model feedback on students' Java submissions (content, code representation, correctness of corrections, fault localization, optimization, style, inconsistency and redundancy), applied by three researchers to GPT-4 Turbo.
+readme_section: frameworks
+adapted_from:
+- gpt35-programming-feedback-characteristics-azaiz
+links:
+  paper: https://arxiv.org/abs/2403.04449
+  arxiv: '2403.04449'
+  doi: 10.1145/3649217.3653594
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  - German
+  item_origin_countries:
+  - DEU
+  localization: native
+  lead_institution_countries:
+  - DEU
+  item_origin_note: Submissions from a first-year Java course at LMU Munich (winter term 2021/22); not released by this paper. Comments or variable names were sometimes in German.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: codebook of binary feedback categories; 55 submissions, each given feedback three times (not released)
+provenance:
+  records:
+  - r_4badc88a01
+  - r_39c817133e
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Table 1 prints each code with a description; some codes started from the authors' earlier GPT-3.5 study and others were developed inductively. Accuracy, precision and recall of the model's correctness classification were checked against unit tests. The student data was reused from that earlier study with consent; no release is stated. The language of the task descriptions is not stated. A follow-up (Azaiz et al., Open, Small, Rigmarole, arXiv 2504.01054) reuses the codebook with an added inductive category (only false error correction) on Llama 3.2 3B feedback for the same submissions.

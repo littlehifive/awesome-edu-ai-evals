@@ -1,0 +1,33 @@
+id: socratiq
+name: SocratiQ
+kind: benchmark
+year: 2023
+summary: About 110,000 English (context, Socratic question) pairs mined from Reddit's r/changemyview, with crowd-labeled question types for a subset, on which models generate probing questions of a given type and are scored with n-gram and learned similarity metrics and crowdworker ratings.
+readme_section: tutoring
+links: {paper: 'https://aclanthology.org/2023.eacl-main.12/', doi: 10.18653/v1/2023.eacl-main.12, code: 'https://github.com/NUS-IDS/eacl23_soqg'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [SGP]
+  rater_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [web_forum]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [unspecified]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 110,050 (context, question) pairs; 3,600 crowd-labeled for question type
+provenance:
+  records: [r_66c3881f7a]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Scope edge case: the contexts are opinion posts on a public forum, not educational material; the paper motivates Socratic questioning for critical thinking in education and counseling and names both as applications. Subject ''writing'' (argumentation) is a judgement call. The repository has train, validation and test CSVs and the MTurk type labels; no license file. Raters were MTurk workers located in the United States (they labeled question types and rated model questions).'

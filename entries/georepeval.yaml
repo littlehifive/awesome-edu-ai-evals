@@ -1,0 +1,33 @@
+id: georepeval
+name: GeoRepEval
+kind: benchmark
+year: 2026
+summary: 158 high-school geometry problems drawn from Indian textbooks, each written in Euclidean, coordinate and vector form (474 instances), scored by exact answer match and by invariance and consistency across the three forms.
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/2604.16421', arxiv: '2604.16421', code: 'https://github.com/vedjaw/GeoRepEval'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [IND]
+  localization: native
+  lead_institution_countries: [IND]
+  curricula: [NCERT]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 158 problems, 474 instances
+provenance:
+  records: [r_18027bc8cf]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Sources are NCERT (Classes IX-XII), RD Sharma and RS Aggarwal textbooks; parallel forms generated with Gemini Pro and checked by math experts. The repository (dataset_specs/dataset.py, per its README) has 160 problems and 480 prompts, against 158 and 474 in the paper. No license stated. Item language inferred from the README examples.

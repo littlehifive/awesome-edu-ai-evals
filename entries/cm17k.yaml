@@ -1,0 +1,33 @@
+id: cm17k
+name: CM17K
+kind: benchmark
+year: 2021
+summary: 17,035 Chinese math word problems for grades 6 to 12, of four equation types, collected from two education websites and scored by answer accuracy.
+readme_section: multilingual_regional
+links: {paper: 'https://aclanthology.org/2021.acl-long.456/', doi: 10.18653/v1/2021.acl-long.456, code: 'https://github.com/QinJinghui/NS-Solver'}
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Collected from zxxk.com and jyeoo.com, Chinese-language education websites; the paper does not state the country of the problems.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 17,035 problems (8:1:1 split; 1,704 test)
+provenance:
+  records: [r_2a4cbf1637]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'No generative LLM was tested: the paper evaluates trained math word problem solvers by answer accuracy. The paper''s ethics statement says the data is for academic research only and copyright belongs to the original websites; the repository states no license. item_provenance curriculum_textbook stands for online school exercise banks. Test file count of 1,704 checked in dataset/cm17k/test.json.'

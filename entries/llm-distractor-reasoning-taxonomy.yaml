@@ -1,0 +1,51 @@
+id: llm-distractor-reasoning-taxonomy
+name: Distractor-Generation Reasoning Strategy Taxonomy
+kind: eval_framework
+year: 2026
+summary: A ten-strategy taxonomy, grounded in learning-science literature, for annotating how LLMs reason about student misconceptions when writing multiple-choice distractors, applied to traces on Eedi math and SciQ science questions.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2026.findings-emnlp.2382/
+  arxiv: '2603.15547'
+  doi: 10.18653/2026.findings-emnlp.2382
+  code: https://github.com/eth-lre/llm-student-modeling-strategies
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - CHE
+  item_origin_note: The taxonomy itself has no items; it was applied to Eedi and SciQ questions.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - primary
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 10 strategies
+provenance:
+  records:
+  - r_e3b7a0cdbe
+  - r_49b2cbce1f
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The arXiv title ends at 'Distractor Generation' and reports 8 strategies and 240 traces; the EMNLP Findings version (described here) has 10. Code is MIT; datasets are not bundled. education_levels from the paper's 'grade-school' math; SciQ level not stated. Lead country covers first and last authors (ETH Zurich).

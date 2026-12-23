@@ -1,0 +1,39 @@
+id: portuguese-narrative-essays
+name: Brazilian Portuguese Narrative Essays
+kind: benchmark
+year: 2024
+summary: 1,235 narrative essays by Brazilian public elementary school students, scored 1-5 by human evaluators on formal register, thematic coherence, narrative structure and cohesion, split for automated essay scoring.
+readme_section: assessment_feedback
+links:
+  paper: https://pmc.ncbi.nlm.nih.gov/articles/PMC12008585/
+  doi: 10.1016/j.dib.2025.111526
+  pmcid: PMC12008585
+  dataset: https://www.kaggle.com/datasets/aibox-lab/portuguese-narrative-essays
+  huggingface: [MTEB-BR/narrative-essays]
+  report: https://aclanthology.org/2024.propor-2.1/
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [Portuguese]
+  item_origin_countries: [BRA]
+  localization: native
+  lead_institution_countries: [BRA, USA]
+  rater_countries: [BRA]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [primary, lower_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,235 essays (740 train, 125 validation, 370 test)
+provenance:
+  records: [r_c22630575b]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list (round 2). The Data in Brief article says 5th-grade students aged 10-14; the PROPOR 2024 competition paper says 5th to 9th year, so both levels are listed. The old moesiof Kaggle URL now redirects to aibox-lab. License from Kaggle's Croissant metadata; the MTEB-BR repackaging (an embedding regression task in the MTEB-BR suite, arXiv 2607.04581, record r_c22630575b) tags CC BY 4.0. Rater country is inferred from the Brazilian teams (evaluators are described as trained teachers). Scored by Cohen's kappa and weighted F1 in the PROPOR 2024 competition.

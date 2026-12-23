@@ -1,0 +1,51 @@
+id: cefr-sp
+name: CEFR-SP
+kind: benchmark
+year: 2022
+summary: 17,676 English sentences from Wikipedia, Newsela and a learner textbook corpus, each labeled with a CEFR level (A1 to C2) by two English-teaching professionals, for scoring sentence difficulty assessment with macro-F1 and weighted kappa.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2022.emnlp-main.416/
+  arxiv: '2210.11766'
+  doi: 10.18653/v1/2022.emnlp-main.416
+  code: https://github.com/yukiar/CEFR-SP
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - JPN
+  curricula:
+  - CEFR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - reading_literacy
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 17,676 sentences; public test sets of 698 (SCoRE) and 762 (Wiki-Auto)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list. The SCoRE part is CC BY-NC-SA 4.0 and the Wiki-Auto part CC BY-SA 3.0; the Newsela part is given only to holders of a Newsela license. Test counts are line counts of the public files. The paper evaluates trained classifiers, not generative models; later work uses the corpus with LLMs (see cefr-sp-test). Annotator countries are not stated.

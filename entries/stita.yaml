@@ -1,0 +1,47 @@
+id: stita
+name: STITA
+kind: benchmark
+year: 2022
+summary: 333 university students' answers to six open statistics questions, written in Italian and released in machine-translated English with reference answers and scores, for automatic short-answer grading scored by error against the human scores.
+readme_section: assessment_feedback
+links:
+  paper: https://link.springer.com/article/10.1007/s10115-023-01892-9
+  doi: 10.1007/s10115-023-01892-9
+  code: https://github.com/edgresearch/dataset-automaticgrading-2022
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Higher-education statistics answers originally in Italian; the paper passages read don't name the institution or course.
+  localization: translated
+  lead_institution_countries:
+  - ITA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 333 answers to 6 questions
+provenance:
+  records:
+  - r_e3b31a6195
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Introduced in the GradeAid paper (a grading system; the released dataset is the benchmark). Count and question number from stita.xlsx. Only the English translation (EasyNMT) is public. The other four files in the repository (ASAP, CU-NLP, SAG, SciEntsBank) are reworked copies of earlier datasets. The paper tested regressors, not a generative model. Year is that of the GitHub release (June 2022). Who assigned the scores was not found, so rater_countries is omitted.

@@ -1,0 +1,47 @@
+id: stackoverflow-difficulty-adaptation
+name: Stack-Overflow text-difficulty adaptation set
+kind: benchmark
+year: 2024
+summary: 1,000 Stack Overflow programming question-answer pairs used to test whether LLMs implicitly match the difficulty of their answers to the asker's text, scored by rank correlation of readability and length between question and response and by BERTScore against the human answer.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2402.14453
+  arxiv: '2402.14453'
+  code: https://github.com/satoshi-2000/llms-suitable
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Posts scraped from Stack Overflow as of 1 July 2023; the paper states no country for its users.
+  localization: native
+  lead_institution_countries:
+  - JPN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - web_forum
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1,000 question-answer pairs
+provenance:
+  records:
+  - r_162c1fd3bd
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Construction from Appendix D and metrics from Section 2.4. The repo README still says code and dataset will be released soon, but datasets/QA holds the files (qa-pairs-extracted-tags-1000.csv has 1,000 rows); no license file. The paper also evaluates on the earlier Teacher-Student Chatroom Corpus, which is not part of this set. Scope is borderline: the paper frames the task as adapting explanations to a learner''s level, but the items are general programmer help questions.'

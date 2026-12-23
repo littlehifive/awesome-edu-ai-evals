@@ -1,0 +1,50 @@
+id: tactbench
+name: TACTBench
+kind: benchmark
+year: 2026
+summary: '78 next-teacher-turn contexts from TSCC v2 English lessons, where a model writes the tutor''s reply and an LLM judge scores it on five dimensions: pedagogical move, learner agency, content accuracy, rapport and cognitive load.'
+readme_section: tutoring
+adapted_from:
+- tscc-v2
+links:
+  paper: https://arxiv.org/abs/2608.03952
+  arxiv: '2608.03952'
+  huggingface:
+  - Taxonomy-Aligned-Conversational-Tutor/TACTBench-Samples
+license: null
+open_data: closed
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - HKG
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 78 tutoring contexts (5 public demonstration examples)
+provenance:
+  records:
+  - r_a187053e5c
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper says the benchmark is released, but the dataset card (read 2026-12-23) holds only five demonstration examples and says the rest of the evaluation set stays hidden. The samples are under the TSCC user agreement. A 50-learner blinded study rated the tutors separately from the benchmark.

@@ -1,0 +1,70 @@
+id: hindi-aes
+name: H-AES Hindi essay scoring corpora (ASAP-Hindi and travel essays)
+kind: benchmark
+year: 2023
+summary: About 13,000 machine-translated Hindi versions of ASAP essays with their original scores, plus 126 Hindi essays written by 18- to 20-year-old students on one travel prompt and scored by three Hindi academics, with automated scoring measured by quadratic weighted kappa.
+readme_section: assessment_feedback
+adapted_from:
+- asap-aes
+links:
+  paper: https://arxiv.org/abs/2302.14635
+  arxiv: '2302.14635'
+  doi: 10.1609/aaai.v37i13.26894
+  code: https://github.com/midas-research/hindi-aes
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Hindi
+  item_origin_countries:
+  - USA
+  - UNKNOWN
+  item_origin_note: ASAP-Hindi translates the ASAP-AES essays from US state assessments; the paper does not say where the writers of the 126 travel essays were.
+  localization: mixed
+  lead_institution_countries:
+  - IND
+  subsets:
+  - name: ASAP-Hindi
+    languages:
+    - Hindi
+    countries:
+    - USA
+    localization: translated
+    size: 12,978 essays, 8 prompts
+  - name: Organic travel corpus
+    languages:
+    - Hindi
+    countries:
+    - UNKNOWN
+    localization: native
+    size: 126 essays, 1 prompt
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 12,978 translated essays and 126 original Hindi essays
+provenance:
+  records:
+  - r_c569856bda
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'ASAP-Hindi count summed from the paper''s table of per-prompt counts; the 126 organic essays confirmed in travel.xlsx. No license file in the repository. Education levels: the ASAP grades for the translated part and the writers'' ages (18-20) for the organic part, mapped by us. No generative model was tested (feature-based, LSTM and transformer scorers).'

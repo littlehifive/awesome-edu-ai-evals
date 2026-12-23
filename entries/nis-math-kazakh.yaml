@@ -1,0 +1,36 @@
+id: nis-math-kazakh
+name: NIS Math (Kazakh)
+kind: benchmark
+year: 2024
+summary: 100 four-option math word problems in Kazakh from the entrance tests of Kazakhstan's Nazarbayev Intellectual Schools at sixth-grade level, released with a pilot evaluation of seven LLMs on Kazakh and scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2024.sigturk-1.8/
+  doi: 10.18653/v1/2024.sigturk-1.8
+  code: https://github.com/akylbekmaxutov/LLM-eval-using-Kazakh
+license: null
+open_data: open
+geography:
+  item_languages: [Kazakh]
+  item_origin_countries: [KAZ]
+  localization: native
+  lead_institution_countries: [KAZ]
+  curricula: [Nazarbayev Intellectual Schools admission tests]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 100 problems
+provenance:
+  records: [r_5f425cb9dc]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The paper evaluates six Kazakh datasets; only NIS Math is in scope (school entrance-test items) and this entry describes it alone. The others are general NLP tasks (Belebele, kkCOPA, KazQAD, Flores-101) and kkWikiSpell, a spelling-correction set made from Wikipedia sentences. Problems were parsed from PDF entrance tests, checked by hand, and limited to text-only items; the paper reports that one item (#44) had a wrong answer key. No license in the repository. The README calls the source the schools' curriculum; the paper says entrance tests. Distinct from the 2026 SIST paper on the 7th-grade NIS admission exam (other authors; no release found, not in the catalog). The sixth-grade level is mapped to lower_secondary by the schema rule."

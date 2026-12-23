@@ -1,0 +1,50 @@
+id: parastudent
+name: ParaStudent simulated-student evaluation
+kind: eval_framework
+year: 2025
+summary: A framework for checking LLM student simulators in introductory Python against real submission histories on functionality, style, code-embedding and engagement-with-tutor-feedback measures, the last labelled by an LLM judge.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2507.12674
+  arxiv: '2507.12674'
+  doi: 10.18653/2026.emnlp-main.2488
+  code: https://github.com/rosensh/parastudent
+license: MIT
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  - simulated_learner
+  rated_responses: false
+  modality:
+  - text
+  size: 'paper test split: 1,546 submission streams, 6,316 submissions (private)'
+provenance:
+  records:
+  - r_baae7f3562
+  - r_518dd866dd
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper's UC Berkeley student data is private; the repo (MIT) has the evaluation code and invented example data only. Year is the first arXiv version (July 2025), then titled 'Generating and Evaluating Realistic Student Code by Teaching LLMs to Struggle' with a different data split; the facts here follow the latest version. Two human annotators checked the judge on 50 feedback-edit pairs. Intended user is the tutor developer or instructor testing feedback before deployment.

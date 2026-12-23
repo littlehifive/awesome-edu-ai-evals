@@ -1,0 +1,35 @@
+id: hsm3k-cn-problem-generation-rubric
+name: HSM3K-CN math problem generation rubric
+kind: eval_framework
+year: 2026
+summary: "Nine-dimension, 0-10 rubric for LLM-generated Chinese high school math problems and solutions (requirement fit, problem and solution correctness, fluency, optimality, coverage, innovation, computability, discrimination), applied by an LLM judge to 90 problem design requirements (SIMU-90)."
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2601.11792
+  arxiv: "2601.11792"
+license: null
+open_data: described_only
+geography:
+  item_languages: [Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: The paper calls the underlying data a Chinese high school mathematics dataset built from textbooks, reference books and other materials; the SIMU-90 requirements are random combinations of chapter, difficulty and problem type.
+  localization: native
+  lead_institution_countries: [CHN, AUS, HUN]
+origin:
+  builder_types: [academic]
+  item_provenance: [programmatic, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [rubric_llm_judge, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 9 scoring dimensions (0-10); SIMU-90 test set of 90 problem design requirements; HSM3K-CN holds 3,160 problems
+provenance:
+  records: [r_25a90c9c6f]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "The data availability statement says data and models can be made available upon request; no download link. The judge prompt with per-dimension score bands is printed in the appendix, so the entry is the rubric. The human comparison used 18 students with strong math scores on five dimensions with 5-point Likert ratings, recorded as annotator_rating. Teacher as intended user is inferred from the problem generation task. The evaluator prompt is described as having ten dimensions while the judge prompt lists nine."

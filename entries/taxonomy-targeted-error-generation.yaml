@@ -1,0 +1,48 @@
+id: taxonomy-targeted-error-generation
+name: Taxonomy-Targeted Error Generation (TEGSR)
+kind: benchmark
+year: 2026
+summary: A simulated-student task in which an LLM must produce a wrong worked answer of a requested type, from a five-class Bloom-informed error taxonomy, to TheoremQA science and math questions; released with 1,800 generated records labeled by an author for being incorrect and on-class.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2605.29007
+  arxiv: '2605.29007'
+  code: https://github.com/junli-cuny/taxonomy-targeted-error-generation
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 1,800 labeled generation records released (20 TheoremQA questions, 5 error classes); 2,700 cells in the paper's pilot
+provenance:
+  records:
+  - r_664f1bf3fc
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: In scope as an evaluation of LLMs playing students who make errors; the questions (TheoremQA) are not from a school source. Labels are a single unblinded author's judgment (incorrect and class-consistent). The release omits the o3+GPT-4o records and Tier-2 runs. License from dataset/LICENSE.

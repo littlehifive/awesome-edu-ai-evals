@@ -1,0 +1,33 @@
+id: csfqgd
+name: CSFQGD
+kind: benchmark
+year: 2021
+summary: 20.5K Chinese fill-in-the-blank sentences from real examinations across subjects such as medicine, computing, economics and engineering, for generating exam questions by choosing what to blank, scored with automatic metrics against the original blanks.
+readme_section: teaching_materials
+links: {paper: 'https://doi.org/10.1109/cscwd49262.2021.9437824', doi: 10.1109/cscwd49262.2021.9437824, code: 'https://github.com/tianlin668/CSFQGD'}
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Real examinations in Chinese; the abstract names no country or exam.
+  localization: native
+  lead_institution_countries: [GBR, CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 20.5K questions
+provenance:
+  records: [r_6426873bab]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: "Abstract, repository README and file listing read. No license in the repository. Subject folders are Computing, Economics, Engineering, Medicine and Training; levels not stated. Lead countries from OpenAlex affiliations. The abstract names no generative LLM; baselines are question-generation methods of 2021. Review (rv-03): sampled the raw files; items are single Chinese sentences with the answer spans in brackets, e.g. computing-exam facts (networks, Visual Basic), medical facts, and a Training folder drawn from Chinese-language (Yuwen) curriculum standards for teacher training; the exams are not named. The repository gives train, dev and test splits for a sequence-labeling form and a source-target generation form. Kept: question generation for exams is an in-scope task even though the domains lean professional and no generative LLM was tested."

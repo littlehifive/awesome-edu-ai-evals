@@ -1,0 +1,33 @@
+id: evalconvolearn
+name: EvalConvoLearn
+kind: benchmark
+year: 2026
+summary: Evaluates LLM learner simulations in math tutoring by running scenario-based conversations and comparing solution rates, talk moves, error types, question rate and turn length with real student dialogues from the Eedi platform.
+readme_section: tutoring
+links: {paper: 'https://proceedings.mlr.press/v339/moreau-pernet26a.html', arxiv: '2608.07497', doi: 10.48550/arxiv.2608.07497, code: 'https://github.com/RenaissancePhilanthropy/EvalConvoLearn'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+  curricula: [Florida B.E.S.T. Standards]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [human_teaching_transcripts, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric, rubric_llm_judge, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: 28 practice items over 14 skills in the repository; paper results use 66 Eedi conversations
+provenance:
+  records: [r_f34109d9c3]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repository ships practice-item CSVs and a script that pulls Eedi dialogues from Hugging Face (Eedi/Question-Anchored-Tutoring-Dialogues-2k); the sampled conversations are not in it. The workshop paper (PMLR 339) says the framework is work in progress. Lead country is the organization headquarters (Renaissance Philanthropy, USA), and English is inferred from the Eedi examples and README.

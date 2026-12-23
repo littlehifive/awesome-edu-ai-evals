@@ -1,0 +1,58 @@
+id: eli-why
+name: ELI-Why
+kind: benchmark
+year: 2025
+summary: 13,392 LLM-generated "why" questions across STEM and non-STEM fields, with model and web explanations and human labels of which education level each explanation suits, used to test whether models tailor explanations to elementary, high-school and graduate readers.
+readme_section: learner_qa
+links:
+  paper: https://aclanthology.org/2025.findings-acl.1306/
+  arxiv: '2506.14200'
+  doi: 10.18653/v1/2025.findings-acl.1306
+  code: https://github.com/INK-USC/ELI-Why
+  website: https://inklab.usc.edu/eli-why
+  huggingface:
+  - INK-USC/eli-why
+  - INK-USC/eli-why-only-questions
+  - INK-USC/eli-why-perceived-background-match
+  - INK-USC/eli-why-manually-web-retrieved
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - USA
+  rater_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 13,392 questions; 1,200 human background-match labels on GPT-4 explanations
+provenance:
+  records:
+  - r_3772813cd2
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Education levels stand for adults by highest degree (elementary, high school, graduate), in a US context. User studies were run with participants from the US. License from the Hugging Face cards.

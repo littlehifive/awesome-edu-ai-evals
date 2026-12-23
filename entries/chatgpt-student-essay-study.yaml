@@ -1,0 +1,55 @@
+id: chatgpt-student-essay-study
+name: ChatGPT vs student argumentative essays (Herbold et al.)
+kind: benchmark
+year: 2023
+summary: 270 English argumentative essays on 90 topics (90 by non-native students from an essay forum, 180 by ChatGPT-3 and ChatGPT-4) with 658 secondary-school teacher ratings on seven seven-point criteria.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2304.14276
+  arxiv: '2304.14276'
+  code: https://github.com/sherbold/chatgpt-student-essay-study
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - DEU
+  curricula:
+  - Lower Saxony Ministry of Education essay assessment guidelines
+  item_origin_note: Student essays come from essayforum.com (Stab and Gurevych corpus); writers are non-native speakers, described as high-school students, and the forum is said to be frequented by German high-school students; no country is stated per essay.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - llm_generated
+  - adapted_dataset
+  - web_forum
+  venue: preprint
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - educator_rating
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 270 essays, 658 ratings
+provenance:
+  records:
+  - r_373c530293
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Counts and criteria from the paper (topics from Stab and Gurevych; 111 teachers; most essays rated two or three times). The license is the repository LICENSE file (Apache-2.0). Teachers work at secondary schools and use Lower Saxony criteria, but their country is not stated outright, so rater_countries is omitted. The arXiv preprint was later published in a journal (not checked), so venue is recorded as preprint.

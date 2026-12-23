@@ -1,0 +1,38 @@
+id: artmentor
+name: ArtMentor
+kind: benchmark
+year: 2025
+summary: 380 evaluation sessions in which five art teachers corrected GPT-4o's entity tags, 1-5 scores, reviews and suggestions on 20 primary-school student artworks across nine dimensions, with metrics for how far the model's assessment is accepted.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2502.13832
+  arxiv: '2502.13832'
+  doi: 10.1145/3706598.3713274
+  code: https://github.com/SAL-Lab-ECNU/ArtMentor
+  website: https://artmentor.github.io/
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  lead_institution_countries: [CHN]
+  localization: unknown
+  item_origin_note: Artworks come from first and second graders; the paper excerpts don't state the school's country.
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [primary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, educator_rating]
+  rated_responses: true
+  modality: [image, text]
+  size: 20 artworks, 9 dimensions, 380 teacher-model sessions
+provenance:
+  records: [r_6540f5fd75]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Published at CHI 2025 (DOI prefix 10.1145/3706598). The repo's ArtMentorAnalysis/Dataset folder holds entity and score_Review JSON files with initial GPT scores and teacher-edited scores and reviews; the released review seen is in English. No license file. item_languages refers to that released text. Rater location is not stated.

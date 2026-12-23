@@ -41,8 +41,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-import openai
-from openai import OpenAI
+try:
+    import openai
+    from openai import OpenAI
+except ImportError:  # the site build reads decisions only and has no openai package
+    openai = OpenAI = None
 
 import costs
 import sources

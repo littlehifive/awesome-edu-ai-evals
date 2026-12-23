@@ -1,0 +1,33 @@
+id: mcmining
+name: McMining benchmark
+kind: benchmark
+year: 2025
+summary: 339 bags of 4-8 Python solutions (1,675 code samples) with LLM-injected programming misconceptions from a bank of 67, or none; models describe the misconception and an LLM judge scores matches (precision, recall, F1, accuracy).
+readme_section: tutoring
+links: {paper: 'https://aclanthology.org/2026.eacl-short.10/', arxiv: '2510.08827', doi: 10.18653/v1/2026.eacl-short.10, code: 'https://github.com/taisazero/mcminer'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Problems from MBPP and programming-course sources with synthetic student code.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, adapted_dataset, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [teacher, learner]
+  eval_methods: [rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 339 bags, 1,675 code samples, 67 misconceptions
+provenance:
+  records: [r_8619f52a6a]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Student errors are simulated (injected by Claude Sonnet 4.5), with a manual check of 88 samples. Judge also credits validated novel misconceptions. License MIT from the repository; some source problems have their own terms. Education level not stated.

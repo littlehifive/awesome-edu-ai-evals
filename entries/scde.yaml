@@ -1,0 +1,49 @@
+id: scde
+name: SCDE
+kind: benchmark
+year: 2020
+summary: 5,959 passages with 29,731 sentence-level blanks from middle and high school English examinations in China, where a model fills each blank from a shared set of teacher-written candidates, scored by blank and passage accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2020.acl-main.502/
+  arxiv: '2004.12934'
+  doi: 10.18653/v1/2020.acl-main.502
+  code: https://github.com/shawnkx/SCDE
+  website: https://vgtomahawk.github.io/sced.html
+license: custom
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 5,959 passages, 29,731 blanks (4,790 train, 511 validation, 658 test passages)
+provenance:
+  records:
+  - r_f45f7052a4
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Access by Google form, non-commercial research only (project page). China is stated on the project page; the paper says public school English examinations crawled from websites that curate them. The MIT license of the GitHub repository covers code. No generative LLM was tested at release. Human performance estimated by US and UK crowdworkers on 144 test examples.

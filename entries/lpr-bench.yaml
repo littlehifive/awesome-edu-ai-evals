@@ -1,0 +1,32 @@
+id: lpr-bench
+name: LPR-Bench
+kind: benchmark
+year: 2026
+summary: 407 buggy Python programs from 306 learners on 65 programming problems, paired with fixed versions and programmer-refined bug descriptions, on which a model must repair the code and explain the bugs, scored by test-case execution and LLM matching of the descriptions.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2601.08545', arxiv: '2601.08545', code: 'https://github.com/PandaAB/LSGen'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset, llm_generated]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 407 samples, 65 problems, average 89 test cases per problem
+provenance:
+  records: [r_c403c16fba]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The GitHub repo has problem statements, test cases, a 1,668-pair test.json without bug descriptions and the evaluation code, but the 407-sample set with bug descriptions was not found (the README says to download test cases without giving a link), so open_data is unknown. Source data is the ACPR test set and CodeNet submissions. Python is inferred from the repo's RepairData-PythonLevel folder. English from the repo's English problem file. The automatic description metric was checked on 189 samples (Pearson 0.848).

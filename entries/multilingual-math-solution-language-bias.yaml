@@ -1,0 +1,37 @@
+id: multilingual-math-solution-language-bias
+name: Multilingual Math Solution Language-Bias Evaluation
+kind: benchmark
+year: 2025
+summary: 628 LLM-generated math exercises aligned to the German K-10 curriculum (grades 2-10), in English, German and Arabic; step-by-step solutions in the three languages are ranked against each other by a panel of LLM judges on clarity, accuracy and pedagogical criteria.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2509.17701
+  arxiv: "2509.17701"
+  code: https://github.com/iug-htw/solution_evaluator
+license: null
+open_data: open
+geography:
+  item_languages: [English, German, Arabic]
+  item_origin_countries: [DEU]
+  item_origin_note: Exercises were generated with ChatGPT-4o from topics of the German K-10 mathematics curriculum, written in English and machine-translated into German and Arabic.
+  localization: mixed
+  lead_institution_countries: [DEU]
+  curricula: [German K-10 mathematics curriculum]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 628 exercises in each of 3 languages
+provenance:
+  records: [r_1bcb4b2649]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: high
+  notes: "Read paper excerpts, repository README and file list. The repository holds the three exercise CSVs, model solutions and LLM-judge rankings; no human ratings. The repository has no license file (the paper itself is CC BY 4.0). Published at the Edu4AI 2025 workshop at ECAI (CEUR-WS vol. 4114)."

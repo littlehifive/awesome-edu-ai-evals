@@ -1,0 +1,36 @@
+id: codebuddy-tutor-id
+name: CodeBuddy Tutor ID
+kind: benchmark
+year: 2026
+summary: 120 beginner Python programs with Indonesian hints, tutor feedback and corrected code, for evaluating an Indonesian coding tutor on diagnosis, hint quality, fix correctness and tone.
+readme_section: tutoring
+links:
+  huggingface: [adindamochamad/codebuddy-tutor-id]
+  website: https://huggingface.co/datasets/adindamochamad/codebuddy-tutor-id
+  code: https://github.com/adindamochamad/codebuddy
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Indonesian]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Written by one author for Indonesian junior and senior high school beginners; where the author is based is not stated.
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [researcher_written]
+  venue: grey_literature
+facets:
+  subjects: [computer_science]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 120 examples (90 train, 30 test)
+provenance:
+  records: [r_9e43cea3bb]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "Dataset card and the companion GitHub README read; no paper. All 120 rows were hand-written for the dataset by one author (Adinda Panca Mochamad, no affiliation stated) for a Gemma 4 Good Hackathon 2026 project (CodeBuddy); OCR-correction items are synthetic reconstructions. The card names diagnosis clarity, hint quality, fix correctness and tone as evaluation targets and gives gold corrected code and reference hints and feedback, but no scoring procedure or evaluation script; automatic_metric against the gold references is inferred. Review: builder_types changed to individual, item_provenance to researcher_written."

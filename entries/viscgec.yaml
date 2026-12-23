@@ -1,0 +1,50 @@
+id: viscgec
+name: VisCGEC
+kind: benchmark
+year: 2025
+summary: 2,451 sentence-level images of handwritten Chinese by foreign learners of Chinese, each with the recognized erroneous sentence and an expert correction, for visual Chinese grammatical error correction, scored by F0.5 on edits.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2025.naacl-long.261/
+  doi: 10.18653/v1/2025.naacl-long.261
+  code: https://github.com/xiaoAugenstern/VisCGEC
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Handwritten essays from 303 Chinese-as-a-foreign-language learners from 39 countries (HSK4 to HSK6); the paper lists no per-country counts and does not say where they were collected.
+  rater_countries:
+  - CHN
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - image
+  - text
+  size: 2,451 sentence images (1,960 train, 245 dev, 246 test) from 581 handwritten essays
+provenance:
+  records:
+  - r_acbf9a534e
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Read the NAACL 2025 paper and the GitHub README. Annotation: 18 Chinese undergraduate students with foreign-Chinese teaching experience and 3 senior experts, with character bounding boxes and X marking for faked characters. rater_countries CHN reflects only that the annotators are described as Chinese students (nationality, not stated location). Label agreement 89.83% with the senior experts. License Apache-2.0 is the repository license and the README does not give a separate data license. Education level is unspecified: the paper names HSK proficiency but not a school stage or adult programme. Baselines include two-stage OCR plus CGEC pipelines and end-to-end GPT-4o; the best approach reaches F0.5 28.9%. The task is grammatical correction of learner writing (automatic feedback), and the paper evaluates generative LLMs (GPT-4, GPT-4o, Qwen).'

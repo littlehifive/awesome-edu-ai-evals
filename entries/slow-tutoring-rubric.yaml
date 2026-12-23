@@ -1,0 +1,33 @@
+id: slow-tutoring-rubric
+name: SLOW personalized tutoring quality rubric
+kind: eval_framework
+year: 2026
+summary: A seven-dimension 0-100 rubric (clarity, goal clarity, emotion sensitivity, self-comparison, personalization, actionability, overall) for single tutor responses, averaged over two blind human experts and an LLM judge on 100 expert-validated instances.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2603.28062', arxiv: '2603.28062', doi: 10.1007/978-3-032-29744-0_40, code: 'https://github.com/PhilrainV/SLOW'}
+license: null
+open_data: described_only
+geography:
+  item_languages: &id001 [UNKNOWN]
+  item_origin_countries: *id001
+  item_origin_note: Built from real student-teacher interaction corpora whose source isn't named.
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [human_teaching_transcripts, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [any_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [educator_rating, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 7 dimensions; 100 evaluation instances (not released)
+provenance:
+  records: [r_27ac4a5017]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Rubric definitions are in Table 1. The 100 instances mix real student-teacher interactions with LLM-generated samples; the GitHub repository holds only a README, so no items are released. Reported ICC(2,1) 0.78 between two experts, Spearman 0.72 human-LLM. venue peer_reviewed from the DOI (AIED 2026 proceedings). Instance language and education level aren't stated.

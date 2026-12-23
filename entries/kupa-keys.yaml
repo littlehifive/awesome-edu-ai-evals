@@ -1,0 +1,36 @@
+id: kupa-keys
+name: KUPA-KEYS
+kind: benchmark
+year: 2024
+summary: Free-text English essays with keystroke logs from 1,006 crowdsourced native and non-native writers, each graded on a CEFR-mapped scale by three qualified assessors and the Write&Improve automarker, for research on automated essay assessment and writing support.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2024.lrec-main.938/
+  doi: 10.63317/46u76s9rbrvw
+  huggingface: [ALTACambridge/KUPA-KEYS]
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Writers were recruited on Prolific; country of residence was collected as metadata but the paper's text read here does not summarize it. 42 first languages among non-native writers, mostly Polish, Portuguese and Spanish.
+  localization: native
+  lead_institution_countries: [GBR, FRA]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [learner_written]
+  venue: peer_reviewed
+facets:
+  subjects: [writing, language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,006 essays with keystroke logs and three human CEFR grades each
+provenance:
+  records: [r_564c59d6e9]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "No generative model was tested; the paper reports agreement among three human assessors and the W&I automarker (Gwet's AC 0.854, Section 6). eval_methods automatic_metric is inferred from that score-agreement use. The release also holds a copy-typing task. industry_lab stands for English Language iTutoring (ELiT), an author affiliation. About 17% of writers are native speakers."

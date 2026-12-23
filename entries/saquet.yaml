@@ -1,0 +1,32 @@
+id: saquet
+name: Scalable Automatic Question Usability Evaluation Toolkit (SAQUET)
+kind: eval_framework
+year: 2023
+summary: An open-source toolkit that judges multiple-choice questions against the 19 Item-Writing Flaws criteria with rules, NLP models and GPT-4, checked against two human experts on 271 questions from five domains.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2405.20529', arxiv: '2405.20529', doi: 10.1007/978-3-031-64299-9_3, code: 'https://github.com/StevenJamesMoore/SAQUET'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA, IRL]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [any_subject]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, trained_scorer, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 19 criteria; validated on 271 multiple-choice questions
+provenance:
+  records: [r_c47e08aca1, r_e4b71933c2]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper says the code and a dataset of 271 expert-labeled questions are public, with footnote link https://github.com/StevenJamesMoore/AIED24. That repo and the newer SAQUET repo hold a notebook, README and requirements only; the mcqs.csv the notebook reads was not found, so the data is treated as not released. No LICENSE file. The 19-criteria rubric is from earlier work (Table 1 of the paper). Questions come from Coursera and edX courses and student-written chemistry and statistics items; country and education level are not stated. Item language English is read from the examples. Merged in review. The authors' earlier EC-TEL 2023 paper (arXiv 2307.08161, DOI 10.1007/978-3-031-42682-7_16, code https://github.com/StevenJamesMoore/ECTEL23) introduced the rule-based and GPT-4 method on the same 19 criteria, validated against two expert raters on 200 student-written questions from four courses (data private), so year is 2023.

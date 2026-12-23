@@ -1,0 +1,33 @@
+id: jades
+name: JADES
+kind: benchmark
+year: 2022
+summary: 3,907 Japanese complex-simple sentence pairs from news text, simplified by an Easy Japanese expert for non-native speakers at roughly CEFR B1, with system simplifications scored by BLEU, SARI, BERTScore and human ratings of fluency, meaning preservation and simplicity.
+readme_section: teaching_materials
+links: {paper: 'https://aclanthology.org/2022.tsar-1.17/', doi: 10.18653/v1/2022.tsar-1.17, code: 'https://github.com/naist-nlp/jades'}
+license: null
+open_data: open
+geography:
+  item_languages: [Japanese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Source sentences are WMT20 Japanese-English news development and test sentences, about half originally Japanese and half manually translated; countries aren't stated.
+  localization: mixed
+  lead_institution_countries: [JPN]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, reading_literacy]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 3,907 sentence pairs (2,959 train, 448 validation, 500 test)
+provenance:
+  records: [r_b5118c5b56]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Targets former JLPT Level 3 vocabulary and grammar (Section 3.1). The repository holds jades.json and jades_manual_scores.json and states no license. Manual scores come from six in-house native Japanese speakers, three per sentence, on 1-4 scales (Cohen's kappa about 0.23-0.26); their location isn't stated. Source text is news, not learning material, so scope rests on the learner-level target.

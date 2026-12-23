@@ -1,0 +1,31 @@
+id: math-feedback-rubric-scarlatos
+name: Math Feedback Correctness and Alignment Rubric (Scarlatos et al.)
+kind: eval_framework
+year: 2024
+summary: A five-item binary rubric (correct, not revealing the answer, suggestion, diagnostic, positive) for feedback on wrong answers to middle-school math multiple-choice questions, applied by GPT-4 and checked against two human annotators.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2403.01304', arxiv: '2403.01304', doi: 10.1007/978-3-031-64302-6_20, code: 'https://github.com/umass-ml4ed/feedback-gen-dpo'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, annotator_rating]
+  rated_responses: false
+  modality: [text]
+provenance:
+  records: [r_339f3a6582]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Published at AIED 2024. The Eedi question and feedback data (1,418 questions) are private per the repo README. Final score is 0 if incorrect, otherwise it rises by 0.2 per satisfied aspect. Human agreement on 80 messages: kappa 0.29 to 0.53; GPT-4 correlation with humans 0.56.'

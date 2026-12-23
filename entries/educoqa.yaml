@@ -1,0 +1,35 @@
+id: educoqa
+name: EduCoQA
+kind: benchmark
+year: 2026
+summary: 511 Vietnamese university-admission counseling questions from high-school students and parents, with advisor answers and 262 official university passages, used to score retrieval of the supporting passage.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2026.findings-eacl.110/
+  huggingface: [longstnguyen/vire-educoqa]
+  code: https://github.com/longstnguyen/ViRE
+license: CC-BY-NC-4.0
+open_data: gated
+geography:
+  item_languages: [Vietnamese]
+  item_origin_countries: [VNM]
+  localization: native
+  lead_institution_countries: [VNM]
+origin:
+  builder_types: [academic]
+  item_provenance: [real_user_queries]
+  venue: peer_reviewed
+facets:
+  subjects: [other_subject]
+  education_levels: [upper_secondary, higher_education]
+  intended_users: [learner, parent_caregiver]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 511 questions, 262 passages
+provenance:
+  records: [r_54850e7077]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Review read the ViRE paper (Findings of EACL 2026, HCMUT and VinUniversity). EduCoQA is one of ten datasets in the ViRE Vietnamese retrieval benchmark; its questions were collected by a RAG chatbot deployed at education fairs and advising events, from high-school students and parents (appendix D.2; the main text says university students), and aligned with official university documents and advisor answers. The paper evaluates only lexical, sparse, dense and hybrid retrievers (P@1, R@10, MRR@10, nDCG@10, R@20); no generative model is tested, though the advisor answers support scoring RAG answers. Kept as learner-facing admission counseling, as with other advising entries. The paper states CC BY-NC 4.0; the HF dataset is gated with automatic approval after a form."

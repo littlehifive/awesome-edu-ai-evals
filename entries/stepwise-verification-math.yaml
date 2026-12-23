@@ -1,0 +1,56 @@
+id: stepwise-verification-math
+name: Stepwise Verification of Student Math Solutions
+kind: benchmark
+year: 2024
+summary: 1,002 multi-step math solutions from MathDial's LLM-simulated students, each with the first erroneous step, error category and description annotated by teachers recruited on Prolific, used to score models on locating errors and on generating targeted tutor responses.
+readme_section: tutoring
+adapted_from:
+- mathdial
+links:
+  paper: https://aclanthology.org/2024.emnlp-main.478/
+  arxiv: '2407.09136'
+  doi: 10.18653/v1/2024.emnlp-main.478
+  code: https://github.com/eth-lre/verify-then-generate
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Problems are from GSM8K and dialogues from MathDial; student solutions are LLM-generated. Neither paper states a country for the items.
+  localization: native
+  lead_institution_countries:
+  - DEU
+  - CHE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  - role_play
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 1,002 stepwise student solutions
+provenance:
+  records:
+  - r_a9a859194f
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: dataset/dataset.json in the repository holds 1,002 records (checked), although the README still says the data will be uploaded. License CC BY 4.0 from the README badge and the paper. Annotators are teachers who are native English speakers with on average 12 years of teaching (Appendix A); their country isn't stated, so rater_countries is omitted. Agreement on the first error step is Cohen's kappa 0.75 on 10% of samples. Tutor responses are scored with sBLEU, BERTScore and knowledge F1 against MathDial teacher turns, a Llama-3-70B judge, and four expert annotators (40 conversations); those human ratings aren't in the release. Education level follows the MathDial entry.

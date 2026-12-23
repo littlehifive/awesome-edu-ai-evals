@@ -1,0 +1,33 @@
+id: os-course-grading-dataset
+name: OS (operating systems course grading dataset)
+kind: benchmark
+year: 2024
+summary: 240 student answers to 6 questions from a City University of Hong Kong undergraduate operating systems course, each scored by three teaching assistants against reference answers and criteria; LLM grades are compared with the mean human score.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2405.19694', arxiv: '2405.19694', doi: 10.1145/3769002.3769962, code: 'https://github.com/wenjing1170/llm_grader'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [HKG]
+  rater_countries: [HKG]
+  localization: native
+  lead_institution_countries: [HKG]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 6 questions, 240 scored student answers
+provenance:
+  records: [r_51788ecfc7]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Paper title: Grade Like a Human: Rethinking Automated Assessment with Large Language Models. Counts from Section 4 (6 questions, 40 students each, three TA scores) and the repository''s dataset_os folder. outlier.json files add artificial outlier scores for testing post-grading review. The repository states no license. rater_countries assumes the course TAs were at the university.'

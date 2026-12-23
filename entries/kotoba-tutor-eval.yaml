@@ -1,0 +1,49 @@
+id: kotoba-tutor-eval
+name: kotoba-tutor-eval
+kind: benchmark
+year: 2026
+summary: 300 Japanese learner-style sentences for a tutor's error correction, half correct Tatoeba sentences and half with one rule-injected particle, conjugation, politeness or word-choice error, scored by false-correction rate, per-type recall and exact correction.
+readme_section: assessment_feedback
+links:
+  huggingface:
+  - raihan-js/kotoba-tutor-eval
+  code: https://github.com/raihan-js/kotoba-tutor
+  report: https://huggingface.co/datasets/raihan-js/kotoba-tutor-eval
+license: CC-BY-2.0
+open_data: open
+geography:
+  item_languages:
+  - Japanese
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Base sentences are from Tatoeba; contributor countries are not stated.
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - adapted_dataset
+  - programmatic
+  venue: grey_literature
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 300 sentences (150 correct, 150 with one injected error)
+provenance:
+  records:
+  - r_3dd25b7254
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Sources are the dataset card, result files and repository README; no paper. The errors are injected by rules and no fluent speaker checked the items (the author says so). The extra evaluation on TEC-JL uses research-only data that is not redistributed and is not part of this set.

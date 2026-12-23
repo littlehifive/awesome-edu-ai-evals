@@ -1,0 +1,51 @@
+id: chatgpt-calculus-grading-benchmark
+name: ChatGPT calculus solving and grading benchmark (Gandolfi)
+kind: benchmark
+year: 2024
+summary: Calculus exercises from a textbook, a high-school math tournament and a university course, with rubrics, student or synthetic submissions and expected scores, for testing how well LLMs solve the problems and grade the submissions.
+readme_section: assessment_feedback
+links:
+  paper: https://link.springer.com/article/10.1007/s40593-024-00403-3
+  doi: 10.1007/s40593-024-00403-3
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - ARE
+  item_origin_note: Course exercises and student answers are from New York University Abu Dhabi; the others come from the Stewart textbook and the Stanford Math Tournament.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - exam_questions
+  - student_work
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: three exercise sets (textbook, tournament, and 10 from the university course) with graded submissions
+provenance:
+  records:
+  - r_41d58ca77e
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Items are in the online supplementary material, six PDFs linked from the Springer article page (checked in review; files not opened). Appendix 3 lists their contents per exercise set (exercise text, GPT solutions, grading prompt with rubric, correct solution and submissions, expected scores, GPT scores) plus a score spreadsheet; the paper presents them as evidence for its results rather than as a benchmark, so this is a small one-off release kept because items and gold scores are public. Stewart and Stanford exercises each have four author-made synthetic answers (correct, correct in another form, partial, wrong); the 10 course exercises have real student answers. The author set the gold scores, some as intervals. Its license is not stated separately; the article is CC BY 4.0. The course set draws on answers collected in Ibrahim et al. 2023. Three senior students also graded the course submissions. Year is the online publication year (DOI 2024; issue 2025). Exact counts for the textbook and tournament sets not recorded.

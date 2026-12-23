@@ -1,0 +1,53 @@
+id: leaf-plus-plus
+name: LEAF++
+kind: benchmark
+year: 2025
+summary: "The LEAF learner essays with added scores on four traits (alignment with topic; spelling, grammar and style; clarity of viewpoint; arguments and supporting details) and an overall score, used with the original feedback to test LLM essay feedback generation by similarity to the reference and by score gains after revision."
+readme_section: assessment_feedback
+adapted_from:
+- leaf
+links:
+  paper: https://doi.org/10.1109/access.2025.3646052
+  doi: 10.1109/access.2025.3646052
+  code: https://github.com/misgna/leaf-plusplus
+license: CC0-1.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  - web_forum
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 4,917 essays (4,018 train, 400 dev, 499 test)
+provenance:
+  records:
+  - r_bdcae85fac
+  - r_db5fb7bcb2
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: low
+  notes: Only the abstracts and repository were read; the IEEE Access full text (gold open access) was not, because IEEE Xplore refused automated access at review (HTTP 418). The abstract names four validation approaches (Score2Feedback, Feedback2Score, FeedbackviaReference, FeedbackviaScore) with prompted and fine-tuned open models. Authors are at Kunsan National University and Yeungnam University (Korea). The sources read do not say who assigned the trait scores (people or a model). The released CSVs hold IDs, source URLs, essay type and scores, without essay or feedback text, which comes from LEAF. eval_methods inferred from the abstract.

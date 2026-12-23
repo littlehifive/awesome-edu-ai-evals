@@ -1,0 +1,37 @@
+id: calsa
+name: CALSA (Counter-Argument Logical Structure Analysis)
+kind: benchmark
+year: 2024
+summary: "778 English debate counterarguments annotated sentence by sentence with ten logic-pattern templates and slot fillers, on which language models are scored for choosing templates (F1) and filling slots (precision), as a step toward feedback on learners' arguments."
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2024.findings-emnlp.661/
+  doi: 10.18653/v1/2024.findings-emnlp.661
+  code: https://github.com/cl-tohoku/CALSA
+license: CC-BY-SA-4.0
+open_data: open
+adapted_from: [typic]
+geography:
+  item_languages: [English]
+  item_origin_countries: [JPN, UNKNOWN]
+  item_origin_note: Extends TYPIC (debaters in Japan and Mechanical Turk workers) with 288 counterarguments on a third topic whose writers' location was not found.
+  localization: native
+  lead_institution_countries: [JPN]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, learner_written]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: "778 counterarguments, 5,172 sentences (516 train, 128 dev, 134 test)"
+provenance:
+  records: [r_9a93ff70cc]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Read from Chapter 4 of Naito's 2025 Tohoku University thesis (https://tohoku.repo.nii.ac.jp/records/2006342) and the repository README, not the EMNLP Findings paper itself. Annotations were collected from three non-expert crowdworkers per counterargument (Krippendorff's alpha 0.50). Lead country is the authors' university."

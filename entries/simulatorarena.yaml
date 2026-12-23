@@ -1,0 +1,34 @@
+id: simulatorarena
+name: SimulatorArena
+kind: benchmark
+year: 2025
+summary: 909 multi-turn conversations between Mechanical Turk workers and nine LLMs on math tutoring (450) and document writing (459) with human ratings, used to score how well LLM user simulators reproduce human messages and ratings and to benchmark assistants.
+readme_section: tutoring
+links: {paper: 'https://doi.org/10.18653/v1/2025.emnlp-main.1786', arxiv: '2510.05444', doi: 10.18653/v1/2025.emnlp-main.1786, code: 'https://github.com/microsoft/SimulatorArena', website: 'https://www.simulatorarena.ai/'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA, GBR, AUS]
+  localization: native
+  lead_institution_countries: [USA]
+  rater_countries: [USA, GBR, AUS]
+  item_origin_note: Conversations were written by AMT Master workers required to be in the United States, Great Britain or Australia; math problems come from the MATH dataset.
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [role_play, llm_generated, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math, writing]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, annotator_rating, rubric_llm_judge, automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 909 conversations (450 math tutoring, 459 document creation)
+provenance:
+  records: [r_6180403824]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Half of the benchmark is general document writing (emails, blogs, creative writing), not education; the math tutoring half and its simulated students are what put it in scope. Math problems are MATH levels 3-5 used with adult workers, so no education level is given. License MIT from the repo.

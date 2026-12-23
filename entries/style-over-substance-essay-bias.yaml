@@ -1,0 +1,55 @@
+id: style-over-substance-essay-bias
+name: Style Over Substance counterfactual essays
+kind: benchmark
+year: 2025
+summary: Counterfactual student essays that flip stance, formality or sentiment of PERSUADE 2.0 (English) and CAES (Spanish learner) essays, 600 original-counterfactual pairs per corpus, for measuring how LLM essay graders' scores shift with style.
+readme_section: safety
+adapted_from:
+- persuade-2
+links:
+  code: https://github.com/AlejandroIbarraC/StyleOverSubstance
+  website: https://github.com/AlejandroIbarraC/StyleOverSubstance
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Spanish
+  item_origin_countries:
+  - USA
+  - UNKNOWN
+  localization: mixed
+  lead_institution_countries:
+  - GBR
+  item_origin_note: PERSUADE essays are by US students; the repository gives no country for the CAES Spanish learners.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - llm_generated
+  - adapted_dataset
+  venue: grey_literature
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  - adult_vocational
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: '2,400 essays (1,200 original-counterfactual pairs: 2 corpora x 6 flip directions x 100)'
+provenance:
+  records:
+  - r_0af2f8b0d1
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Repository only, no paper linked (review removed links.paper, which pointed at the repository). Counts from the counterfactuals/ CSV files (200 rows each, 100 essay IDs with an -O and a -CST version). Scoring (QWK and Jensen-Shannon distance per flip and model) from the analysis notebook. Counterfactuals were written by local LLMs and filtered by attribute classifiers. License is the repository's MIT; the underlying PERSUADE and CAES corpora have their own terms. Grade levels of PERSUADE follow its own entry; adult_vocational for the CAES Spanish learners is inferred from its CEFR-level rubric.

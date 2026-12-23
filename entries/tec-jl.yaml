@@ -1,0 +1,36 @@
+id: tec-jl
+name: TMU Evaluation Corpus for Japanese Learners (TEC-JL)
+kind: benchmark
+year: 2020
+summary: Sentences written by learners of Japanese as a second language on the Lang-8 site, re-corrected with minimal edits by native Japanese university students to give multiple references, for scoring grammatical error correction by GLEU.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2020.lrec-1.26/
+  code: https://github.com/koyama-aomi/TEC-JL
+license: null
+open_data: gated
+geography:
+  item_languages: [Japanese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Entries come from Lang-8, an online language-exchange site; learners' countries are not stated.
+  rater_countries: [JPN]
+  localization: native
+  lead_institution_countries: [JPN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,469 evaluation sentences (806 development, 663 test) from 2,042 annotated-source sentences
+provenance:
+  records: [r_a5e162ef07]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Download is through a Google Form linked from the paper and repository. The 139 articles (2,042 sentences) sampled for annotation yield the 806 development and 663 evaluation sentences reported in the experiments. The annotators are described as native Japanese university students; rater_countries follows from that description and the authors' institution. The CC-BY-NC notice in the PDF covers the proceedings, not necessarily the data. The original evaluation used SMT and NMT systems; no generative LLM was tested."

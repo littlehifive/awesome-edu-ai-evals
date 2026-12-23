@@ -1,0 +1,35 @@
+id: kazmmlu
+name: KazMMLU
+kind: benchmark
+year: 2025
+summary: "23,000 multiple-choice questions in Kazakh and Russian from Kazakhstan's national exams, textbooks and test-preparation sites, 19,399 at high-school level and 3,601 university or professional (Russian only), scored by accuracy."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2502.12829
+  arxiv: "2502.12829"
+  huggingface: [MBZUAI/KazMMLU]
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Kazakh, Russian]
+  item_origin_countries: [KAZ]
+  localization: native
+  lead_institution_countries: [ARE]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: "23,000 questions (19,399 high school: 9,906 Kazakh and 9,493 Russian; 3,601 university or professional in Russian)"
+provenance:
+  records: [r_f5e5613815]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Level and language counts tallied from the dev and test CSVs on Hugging Face. The university and professional part (law, medicine, economics and so on) is a knowledge test outside the catalog's scope; the high-school part is the in-scope part. Sources include national exams, textbooks, professional certification repositories and sites such as iTest.kz; 85 percent was collected by automated crawling, then checked by two annotators."

@@ -1,0 +1,53 @@
+id: check-mat
+name: CHECK-MAT (EGE-Math Solutions Assessment Benchmark)
+kind: benchmark
+year: 2025
+summary: 122 scanned handwritten solutions to written-answer tasks of the Russian Unified State Exam (EGE) in mathematics, with official expert grades, on which vision-language models are scored by how closely their grades match the experts.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2507.22958
+  arxiv: '2507.22958'
+  doi: 10.48550/arxiv.2507.22958
+  code: https://github.com/Karifannaa/Auto-check-EGE-math
+  huggingface:
+  - Karifannaa/EGE_Math_Solutions_Assessment_Benchmark
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - Russian
+  item_origin_countries:
+  - RUS
+  localization: native
+  lead_institution_countries:
+  - RUS
+  curricula:
+  - Russian Unified State Exam (EGE)
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 122 solutions across 7 task types (tasks 13-19)
+provenance:
+  records:
+  - r_162544767c
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Solutions and grades come from the official EGE expert guide. Scores are exact-match accuracy, a normalized closeness score and mean score distance. The paper and repo README state MIT for code and data; the Hugging Face card says license other.

@@ -1,0 +1,34 @@
+id: socratdataset
+name: SocratDataset and KELE Socratic teaching evaluation system
+kind: benchmark
+year: 2025
+summary: 6,803 Chinese multi-turn Socratic dialogues on primary-school science questions, simulated by GPT-4o, with a nine-dimension evaluation of teacher turns (four yes/no single-turn rates and five 1-5 multi-turn ratings) plus ROUGE and BLEU.
+readme_section: tutoring
+adapted_from: [csq]
+links: {paper: 'https://aclanthology.org/2025.findings-emnlp.888/', doi: 10.18653/v1/2025.findings-emnlp.888, code: 'https://github.com/yuanpan1020/KELE'}
+license: null
+open_data: open
+geography:
+  item_languages: [Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+  item_origin_note: Questions come from the CSQ dataset (6,000) and real Chinese primary-school science exam papers (800); dialogues are GPT-4o generated.
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, exam_questions, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: '6,803 dialogues, over 42,000 turns (10% test split: 680 dialogues)'
+provenance:
+  records: [r_d3176ce0c8]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: SocratDataset.json in the repository holds 6,803 records (checked); no license file and no marked train/test split. Graduate students with educational backgrounds rated 620 single turns and checked GPT-4o multi-turn scores (ICC 0.68-0.83); those ratings are not in the file list. The paper says 6,000 CSQ plus 800 exam questions but 6,803 entries.

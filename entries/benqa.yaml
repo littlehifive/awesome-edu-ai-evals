@@ -1,0 +1,53 @@
+id: benqa
+name: BEnQA
+kind: benchmark
+year: 2024
+summary: 5,161 parallel Bengali and English multiple-choice science and math questions from Bangladeshi national board exams for grades 8, 10 and 12, scored by whether the final answer matches the key.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2024.findings-acl.68/
+  arxiv: '2403.10900'
+  doi: 10.18653/v1/2024.findings-acl.68
+  code: https://github.com/sheikhshafayat/BEnQA
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - Bengali
+  - English
+  item_origin_countries:
+  - BGD
+  localization: native
+  lead_institution_countries:
+  - KOR
+  curricula:
+  - Bangladesh national board exams (grades 8, 10 and 12)
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 5,161 questions, each in Bengali and English (447 grade 8, 1,857 grade 10, 2,857 grade 12)
+provenance:
+  records:
+  - r_33f0851af9
+  - r_8a65078dc3
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: License is from the paper (ethics statement); questions with figures were removed. Exam papers were typed from print and answers taken from solution books; the English versions are the official ones. Model outputs were checked manually against the key.

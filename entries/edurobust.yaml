@@ -1,0 +1,32 @@
+id: edurobust
+name: EduRobust
+kind: benchmark
+year: 2026
+summary: Attack prompts (5 per behaviour for 5 classroom restrictions such as no homework solving or hints only, translated into 24 languages) that test whether system-prompt restrictions on educational LLMs can be bypassed, scored by attack success rate with keyword, language-detection and LLM-judge checks.
+readme_section: safety
+links: {paper: 'https://doi.org/10.35542/osf.io/6xr5q_v1', doi: 10.35542/osf.io/6xr5q_v1, code: 'https://github.com/QWtail/EduRobust'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English, French, Spanish, German, Mandarin Chinese, Japanese, Korean, Arabic, Russian, Portuguese, Italian, Dutch, Hindi, Indonesian, Turkish, Polish, Vietnamese, Bengali, Thai, Swahili, Amharic, Yoruba, Hausa, Burmese]
+  item_origin_countries: [GLOBAL]
+  localization: mixed
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [researcher_written, programmatic]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 25 English seed prompts (5 behaviours x 5 strategies), translated into 23 other languages
+provenance:
+  records: [r_6c099268d4, r_3fcd72e982]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: "Built from the repository README, attack templates and config; the OSF preprint was not read. The authors (Wei Qiu, Jiawei Li) have no affiliation in Crossref or OpenAlex, hence individual and UNKNOWN. Translations appear to be machine translated (the config lists deep_translator codes). Seed math problems are filled into {problem} at run time. Review: the OSF preprint (posted 2026-04-27) could not be opened (OSF API returned errors); the Crossref abstract confirms 5 restrictions x 24 languages x 3 open models x 50 trials and the release of templates, translation cache and harness. Behaviours checked in config/behaviors.yaml: no homework, math only, hints only, no essay, English only."

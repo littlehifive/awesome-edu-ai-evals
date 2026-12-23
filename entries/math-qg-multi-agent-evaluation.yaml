@@ -1,0 +1,51 @@
+id: math-qg-multi-agent-evaluation
+name: Multi-Agent Math Question Generation evaluation criteria
+kind: eval_framework
+year: 2025
+summary: Five criteria (relevance, importance, clarity, difficulty matching and answerability), each scored 1 to 5 by a prompted GPT-4 judge, for judging generated middle-school math questions against a Common Core knowledge component and requested difficulty.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2511.03958
+  arxiv: '2511.03958'
+  doi: 10.5281/zenodo.15870245
+  code: https://github.com/aminsmd/QA_GEN
+license: MIT
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - USA
+  curricula:
+  - Common Core State Standards
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 5 criteria, 1 to 5 scale
+provenance:
+  records:
+  - r_4c6f24843e
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Paper title: Multi-Agent Collaborative Framework For Math Problem Generation. Example questions come from Problem Bodies, an extension of ASSISTments. The code repository (MIT) holds agents and workflows; the paper says prompts are there. Scores are LLM-only; the authors report a ceiling effect and no human validation. Peer-reviewed status inferred from the Zenodo proceedings DOI.'

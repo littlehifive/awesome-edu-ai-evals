@@ -1,0 +1,33 @@
+id: mucgec
+name: MuCGEC
+kind: benchmark
+year: 2022
+summary: 7,063 sentences written by learners of Chinese as a second language, drawn from three sources and re-corrected with multiple references (2.3 per sentence), on which grammatical error correction outputs are scored with character-level F0.5.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2022.naacl-main.227/', arxiv: '2204.10994', doi: 10.18653/v1/2022.naacl-main.227, code: 'https://github.com/HillZhang1999/MuCGEC'}
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Sentences come from the NLPCC18 test set (PKU Chinese Learner Corpus), CGED-2018/2020 test sets (HSK writing exam) and Lang8, a language-learning website; the paper does not say where the writers were.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [adapted_dataset, student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 7,063 sentences (1,125 dev, 5,938 test)
+provenance:
+  records: [r_faea33e0d7]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Annotators were 21 native-Chinese undergraduates, with senior reviewers; their location is not stated. The repository releases dev references and test inputs only, with test scoring on an online leaderboard; its README counts 1,137 dev and 6,000 test lines including unannotatable sentences. License is from the repository LICENSE file. The paper tested sequence-to-edit and sequence-to-sequence models, not prompted generative models.

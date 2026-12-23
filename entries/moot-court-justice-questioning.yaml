@@ -1,0 +1,37 @@
+id: moot-court-justice-questioning
+name: AI-Assisted Moot Courts (Oral Arguments Arena)
+kind: benchmark
+year: 2026
+summary: 168 U.S. Supreme Court oral-argument sections from 62 cases, plus semi-synthetic adversarial and 176-item logical-fallacy sets, for testing AI simulators of justice questioning in moot court practice, scored on realism (adversarial tests, law-student preferences) and pedagogical usefulness (issue coverage, question diversity, fallacy detection, tone), mostly by an LLM judge.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2603.04718
+  arxiv: "2603.04718"
+  doi: 10.1145/3788646.3789536
+  huggingface: [ai-law-society-lab/oral-args-data-and-results]
+  code: https://github.com/princeton-polaris-lab/ai-assisted-moot-courts
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [social_studies]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 168 argument sections from 62 cases (test set), 176 logical-fallacy samples, plus adversarial DECORUM, RAGE-BAIT and SWITCHING-SIDES sets
+provenance:
+  records: [r_b27fb99532]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Reviewed from the arXiv full text (2603.04718; ACM CSLAW 2026), the GitHub README and the Hugging Face file list and card (CC BY 4.0). Transcripts come from the Oyez API (Boyle's scrape); adversarial and fallacy items were generated with GPT-4o and manually reviewed. Qwen3-32B judges most metrics, checked against 144 hand-annotated samples; realism pairwise preferences came from law students or AI-and-law graduate researchers, whose location is not stated, and their annotations are in the Hugging Face release. Scope note: moot courts serve law schools and practicing attorneys; kept as higher education because the paper frames the simulator as a training tool and scores pedagogical usefulness. The code repository has no license file."

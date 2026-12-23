@@ -1,0 +1,32 @@
+id: edudial
+name: EduDial
+kind: benchmark
+year: 2025
+summary: Teacher-student dialogue evaluation on K-12 math knowledge points, where each model teaches three simulated students across 36 scenarios and is scored on 11 teaching-quality dimensions by GPT-4o and five experts.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2510.12899', arxiv: '2510.12899', code: 'https://github.com/ECNU-RAIL/EduDial-EMNLP2026'}
+license: null
+open_data: closed
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, rubric_llm_judge, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 36 test chapters (70 knowledge points); 34,250 dialogue sessions in the corpus
+provenance:
+  records: [r_b57029fe01]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The repository (Apache-2.0 code) says the paper's private datasets are not bundled. Item language and country of the surveyed schools are not stated in the excerpts read. DOI in the screening record (10.18653/2026.findings-emnlp.148) looks malformed and is omitted.

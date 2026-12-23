@@ -1,0 +1,52 @@
+id: sc-ques
+name: SC-Ques
+kind: benchmark
+year: 2022
+summary: 289,148 multiple-choice English sentence completion questions written by teaching staff of a Chinese education technology company for K-12 learners of English as a second language, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2206.12036
+  arxiv: '2206.12036'
+  doi: 10.1007/978-3-031-32883-1_59
+  code: https://github.com/ai4ed/SC-Ques
+  dataset: https://www.dropbox.com/s/lzznin2hxt6rmft/SC-Ques.tar.gz?dl=0
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  item_origin_note: Real assignment questions for K-12 students, developed by a large Chinese educational technology company (Section 2.1).
+origin:
+  builder_types:
+  - implementer
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 289,148 questions (241,195 train, 47,953 test)
+provenance:
+  records:
+  - r_2a6b5be16d
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper evaluates fine-tuned encoder models (BERT, RoBERTa, XLNet, BART, DeBERTaV3); no generative model was tested. The abstract says the items come from real standardized English examinations, Section 2.1 says assignment questions; item_provenance follows Section 2.1. Download link from the GitHub README (link redirects, archive not downloaded). No license stated in the repository.

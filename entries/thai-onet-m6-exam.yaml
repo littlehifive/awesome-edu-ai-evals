@@ -1,0 +1,51 @@
+id: thai-onet-m6-exam
+name: Thai O-NET Exams (openthaigpt)
+kind: benchmark
+year: 2024
+summary: 1,375 questions from Thailand's grade-12 O-NET national exam (Thai, English, mathematics, science, social studies) with answer keys, scored as exam questions.
+readme_section: multilingual_regional
+links:
+  website: https://huggingface.co/datasets/openthaigpt/thai-onet-m6-exam
+  huggingface:
+  - openthaigpt/thai-onet-m6-exam
+  - matichon/thai-onet-m6-exam
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Thai
+  - English
+  item_origin_countries:
+  - THA
+  localization: native
+  lead_institution_countries:
+  - THA
+  curricula:
+  - O-NET
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - exam_questions
+  venue: grey_literature
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 1,375 questions (940 train from 2016-2020, 435 test from 2021)
+provenance:
+  records:
+  - r_a713969e6c
+  - r_b73238974c
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: 'Row counts from the CSV files. The card names no scoring method; exact match is inferred from the answer keys, and some items are not single-choice (isMultipleChoice flags). matichon/thai-onet-m6-exam has the same card and file sizes and is treated as a mirror. builder_types and country are inferred from the OpenThaiGPT organization and maintainer (iApp). Source named: NIETS. Some questions need figures that are absent (isAnswerable). ThaiExam (thai-exam) also includes O-NET 2021 questions; no link between the two is stated.'

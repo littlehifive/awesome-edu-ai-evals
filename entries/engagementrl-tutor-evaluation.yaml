@@ -1,0 +1,49 @@
+id: engagementrl-tutor-evaluation
+name: EngagementRL tutor evaluation with quitting students
+kind: eval_framework
+year: 2026
+summary: A protocol for evaluating LLM math tutors against simulated students that can lose interest and leave, scoring judged engagement, learning (solution progress, understanding, misconception repair), quit rate, length and answer leakage.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2612.14193
+  arxiv: '2612.14193'
+  code: https://github.com/xueyan-lii/EngagementRL2026
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - CHE
+  - DEU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - simulated_learner
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 3 engagement and 3 learning dimensions on 0-4 scales; 500 test problems per student simulator
+provenance:
+  records:
+  - r_783ea0ebba
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: A tutor-training method paper; the entry is its evaluation rubrics and protocol, printed in Appendix B. The repo (no license file) includes the 500-problem Big-Math and OpenR1-Math test splits, which are reused general math sets. Twenty Prolific raters compared dialogue pairs; their location is not stated.

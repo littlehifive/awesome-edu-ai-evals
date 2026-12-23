@@ -1,0 +1,32 @@
+id: indocl
+name: IndoCL (Indonesian Corpus of L2 Learners)
+kind: benchmark
+year: 2024
+summary: 212 Indonesian essays written over time by 35 Chinese-speaking undergraduates majoring in Indonesian, turned into essay-fragment pairs where a model judges which was written later (a proxy for writing development), scored by accuracy and F1.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2024.findings-emnlp.280/', doi: 10.18653/v1/2024.findings-emnlp.280, code: 'https://github.com/GKLMIP/IndoCL'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [Indonesian]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 212 essays (733 sub-paragraphs); 620 test pairs
+provenance:
+  records: [r_bbf7c07384]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper says code and corpus are at github.com/GKLMIP/IndoCL, but the repository was empty when checked, so open_data is unknown. The university's country isn't stated (authors are in China, students' first language is Chinese). Labels come from writing order, not human quality scores. Test pair count is from Table 2. ChatGPT (gpt-3.5-turbo) is the one generative model evaluated (Table 4).

@@ -1,0 +1,35 @@
+id: dual-paper-math-tutor-agent-benchmark
+name: Dual-Paper Math Tutor Agent Benchmark
+kind: eval_framework
+year: 2026
+summary: A Chinese-language rubric for AI math tutors that mark one student's two exam papers and plan practice for a parent, scoring paper reading, math checking, diagnosis, teaching and transfer, and follow-up questions out of 100.
+readme_section: frameworks
+links:
+  code: https://github.com/imini-pku/math-tutor-evaluation
+  website: https://imini-pku.github.io/math-tutor-evaluation/
+license: null
+open_data: described_only
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The two papers are a grade 11 final exam and a grade 12 diagnostic paper from one student; the scans are withheld for privacy and no country is stated.
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [not_applicable]
+  venue: grey_literature
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [learner, parent_caregiver]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: five weighted dimensions (100 points), with 37 fine-grained criteria for the 90 non-reading points
+provenance:
+  records: [r_ddc5824057]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "Read the README, benchmark design file, part of the annotation manual and the criteria list. Exam papers, transcripts and full model replies are not released; per-item judgments are. No license file. Parts of the rubric are tied to these two papers. The authors say AI helped design the evaluation."

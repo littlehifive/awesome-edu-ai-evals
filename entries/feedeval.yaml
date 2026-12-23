@@ -1,0 +1,33 @@
+id: feedeval
+name: FeedEval
+kind: eval_framework
+year: 2026
+summary: A framework that judges LLM-generated essay feedback on specificity, helpfulness and validity with dimension-specific fine-tuned LLM evaluators, checked against three educational experts' pairwise preferences on ASAP++ essays.
+readme_section: frameworks
+adapted_from: [asap-plus-plus]
+links: {paper: 'https://aclanthology.org/2026.findings-acl.615/', arxiv: '2601.04574', doi: 10.18653/v1/2026.findings-acl.615, code: 'https://github.com/BBeeChu/FeedEval'}
+license: MIT
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [KOR]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [trained_scorer, educator_rating, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 3 dimensions; applied to feedback on ASAP++ essays (six prompts)
+provenance:
+  records: [r_32baf3f54a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The GitHub repository holds code, essay folds with generated feedback labels and rubric files; its README badge says MIT but there is no LICENSE file. The experts' judgments were not seen in the repository listing. SpecEval (41K pairs) is training data for the specificity evaluator. ASAP++ essays' country is not stated; their grade levels are 8 and 10 (Table 7).

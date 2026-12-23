@@ -1,0 +1,35 @@
+id: crisis-literary-chinese
+name: CRISIS
+kind: benchmark
+year: 2025
+summary: 4,415 four-option reading comprehension questions on literary Chinese passages, gathered from six earlier datasets and 2021-2024 Gaokao papers, scored by answer accuracy.
+readme_section: multilingual_regional
+adapted_from: [e-eval, acre, wyweb]
+links: {paper: 'https://aclanthology.org/2025.emnlp-main.177/', doi: 10.18653/v1/2025.emnlp-main.177, code: 'https://github.com/fip-lab/VIRTUAL'}
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese, Literary Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: Passages are literary Chinese with modern Chinese questions and options; sources are public Chinese datasets and Gaokao papers.
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [Gaokao]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [unspecified]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 4,415 questions (8:1:1 split); the repository has a 407-question test file
+provenance:
+  records: [r_b8fdd57d10]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: 'Sources (Section 3.1, Table 1): ACRE 3,655, CCLUE 414, WYWEB 323, GaoKao 9, AGIEval 8, AC-Eval 5, E-Eval 1. The paper doesn''t say all ACRE questions come from exams; it mentions the deliberate design of examinations (Section 5.9). No education level is stated for the set. Modern Chinese translations and profile annotations are LLM-generated augmentations. The repository (no license) holds a test file of 407 questions and a data/train_data.json that looks truncated (does not parse); whether the 407 are the paper''s full test split was not confirmed. The paper states most source datasets have unspecified licenses.'

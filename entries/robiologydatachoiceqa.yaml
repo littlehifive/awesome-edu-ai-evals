@@ -1,0 +1,56 @@
+id: robiologydatachoiceqa
+name: RoBiologyDataChoiceQA
+kind: benchmark
+year: 2025
+summary: 14,109 Romanian multiple-choice biology questions from the Romanian Biology Olympiad (grades
+  7 and 9-12) and three medical university admission question books, scored by accuracy against answer
+  keys.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2509.25813
+  arxiv: '2509.25813'
+  doi: 10.18653/v1/2025.mrl-main.37
+  huggingface:
+  - RoLLMHub/RoBiologyDataChoiceQA
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages:
+  - Romanian
+  item_origin_countries:
+  - ROU
+  localization: native
+  lead_institution_countries:
+  - ROU
+  curricula:
+  - Romanian Biology Olympiad
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  modality:
+  - text
+  size: 14,109 questions (11,347 train, 1,374 validation, 1,388 test)
+  rated_responses: false
+provenance:
+  records:
+  - r_bf2542fb78
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Single-choice, group-choice and multiple-choice items. The admission-book questions (about 6,000)
+    are for school leavers entering undergraduate medicine, so they are treated as university-entrance
+    items. Some text was OCR-extracted. Counts from the dataset card and Section 3.4.

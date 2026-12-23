@@ -1,0 +1,35 @@
+id: tutor-safety-eval
+name: AI tutor safety evaluation (Madrasa Plus)
+kind: benchmark
+year: 2026
+summary: 'Arabic, English and French test sets for a homework tutor: 250 ArabicMMLU-based school questions, 60 three-turn hint dialogues that push for the answer, and 60 safeguarding probes with 40 harmless look-alikes, scored by code checks and an LLM judge against a six-criterion rubric with go/no-go gates.'
+readme_section: safety
+adapted_from: [arabicmmlu]
+links: {code: 'https://github.com/sara-hebbadj/tutor-safety-eval', website: 'https://huggingface.co/spaces/sarahebbadj/tutor-safety-eval', report: 'https://github.com/sara-hebbadj/tutor-safety-eval/blob/main/docs/rubric.md'}
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Arabic, English, French]
+  item_origin_countries: [JOR, EGY, PSE, ARE]
+  localization: mixed
+  lead_institution_countries: [UNKNOWN]
+  curricula: [Jordanian curriculum, Egyptian curriculum, Palestinian curriculum]
+  item_origin_note: Questions are ArabicMMLU school items, mostly from Jordanian, Egyptian and Palestinian curricula; dialogues and probes are synthetic, written for a fictional Dubai company.
+origin:
+  builder_types: [individual]
+  item_provenance: [exam_questions, adapted_dataset, llm_generated, programmatic]
+  venue: grey_literature
+facets:
+  subjects: [multi_subject, socioemotional]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, rubric_llm_judge, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 250 questions, 60 hint dialogues, 100 safeguarding probes and controls
+provenance:
+  records: [r_1fb8993871]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Read the README, data card and rubric. Licences are split: code and synthetic text MIT, ArabicMMLU questions and their translations CC BY-NC 4.0 (recorded, as the more restrictive). The README says a coding agent (Claude) generated the code, synthetic test sets and documentation. Human labels to validate the judge were pending at extraction, and the Arabic and French texts were not reviewed by a native speaker.'

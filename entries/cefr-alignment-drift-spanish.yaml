@@ -1,0 +1,51 @@
+id: cefr-alignment-drift-spanish
+name: CEFR alignment drift evaluation (Spanish tutoring)
+kind: eval_framework
+year: 2025
+summary: A method that simulates nine-turn Spanish tutor-student dialogues at CEFR levels A1, B1 and C1 and scores whether tutor messages stay at the level using readability, length, syntactic and surprisal metrics, released with 360 dialogues.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2025.bea-1.6/
+  arxiv: '2505.08351'
+  doi: 10.18653/v1/2025.bea-1.6
+  code: https://github.com/INTERACT-LLM/alignment-drift-llms
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Spanish
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - DNK
+  curricula:
+  - CEFR
+  item_origin_note: Dialogues are LLM-generated from prompts, with no country origin.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - simulated_learner
+  rated_responses: false
+  modality:
+  - text
+  size: 360 simulated dialogues (90 per model), nine turns each
+provenance:
+  records:
+  - r_57bed5c7f4
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: 'Borderline: mainly an evaluation study, included because the method and data are released for reuse as a low-cost check of level-appropriate tutoring.'

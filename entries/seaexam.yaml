@@ -1,0 +1,60 @@
+id: seaexam
+name: SeaExam
+kind: benchmark
+year: 2024
+summary: 5,451 multiple-choice questions in Indonesian, Thai and Vietnamese from primary, middle and high school graduation exams in Southeast Asia, scored by answer accuracy.
+readme_section: multilingual_regional
+adapted_from:
+- m3exam
+links:
+  paper: https://arxiv.org/abs/2502.06298
+  arxiv: '2502.06298'
+  doi: 10.18653/v1/2025.findings-naacl.341
+  huggingface:
+  - SeaLLMs/SeaExam
+  code: https://github.com/DAMO-NLP-SG/SeaExam
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Indonesian
+  - Thai
+  - Vietnamese
+  item_origin_countries:
+  - IDN
+  - THA
+  - VNM
+  localization: native
+  lead_institution_countries:
+  - SGP
+origin:
+  builder_types:
+  - industry_lab
+  - academic
+  item_provenance:
+  - exam_questions
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 5,451 questions (1,580 Indonesian, 2,126 Thai, 1,745 Vietnamese)
+provenance:
+  records:
+  - r_0a41b955dc
+  - r_98ff82968e
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The Hugging Face dataset (first released 2024) also holds M3Exam English and Chinese questions and machine-translated MMLU; its m3exam Indonesian, Thai and Vietnamese test splits match the paper's Table 1 totals. The card calls these M3Exam with adjustments (four options, shuffled), so the Thai and Vietnamese items appear to reuse M3Exam, while M3Exam's paper does not list Indonesian. The paper's companion SeaBench (300 general instruction prompts) is not educational and is not covered.

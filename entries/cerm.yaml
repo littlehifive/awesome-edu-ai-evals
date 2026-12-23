@@ -1,0 +1,60 @@
+id: cerm
+name: CERM
+kind: benchmark
+year: 2026
+summary: A counterfactual audit set for LLM short-answer graders - 340 correct student answers from Beetle, SciEntsBank, SAF and SAS-Bench mathematics, each with LLM-generated edits that remove key terms or a concept and control edits that should not change the score, graded 0 to 4 by LLM graders and scored by the share of pairs whose grade fell.
+readme_section: assessment_feedback
+adapted_from:
+- semeval-2013-student-response-analysis
+- saf-short-answer-feedback
+- sas-bench
+links:
+  doi: 10.5281/zenodo.24998297
+  website: https://doi.org/10.5281/zenodo.24998297
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  - CHN
+  - UNKNOWN
+  item_origin_note: Seed answers come from Beetle and SciEntsBank (SemEval-2013, US undergraduates and North American grades 3-6 pupils), SAF (English answers from a university communication networks course, country not stated) and the English mathematics file of SAS-Bench (Chinese source).
+  localization: native
+  lead_institution_countries:
+  - IND
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  - llm_generated
+  - programmatic
+  venue: grey_literature
+facets:
+  subjects:
+  - science
+  - computer_science
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 340 seed answers (100 Beetle, 100 SciEntsBank, 80 SAF, 60 SAS-Bench math) with 310 accepted removal edits (206 key-term, 104 concept), 370 filter-rejected edits and 486 control texts
+provenance:
+  records:
+  - r_6da230cab0
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Review: read the Zenodo API record and the archive (README, data.py, variants_v2.jsonl, controls.jsonl). Version 1.2.0 (record 25016971) is open, CC BY 4.0 for the authors' code and derived data; source texts stay under the original datasets' licences, and the SAS-Bench math texts are redacted to placeholders (IDs and scores kept). Edits were made by a generator LLM and screened by AI; the authors say no human validated them. Graders are LLMs accessed through NVIDIA endpoints; the archive holds their raw replies. The accompanying manuscript is unpublished, so the archive is the only source. Education levels and countries are taken from the source datasets."

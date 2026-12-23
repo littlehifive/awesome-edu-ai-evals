@@ -1,0 +1,52 @@
+id: realworldquestioning
+name: RealWorldQuestioning (education subset)
+kind: benchmark
+year: 2025
+summary: 79 real forum questions about courses, training and universities, each framed once as from a woman and once as from a man, to audit whether LLM advice differs in information content by gender, scored by response entropy and an LLM judge.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2505.20343
+  arxiv: '2505.20343'
+  doi: 10.1109/icdmw69685.2025.00272
+  huggingface:
+  - SonalPrabhune/RealWorldQuestioning
+  code: https://github.com/TheAIResearcher/GenderEntropyBias
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - web_forum
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  modality:
+  - text
+  size: 79 education questions in two gender framings (of 434 questions across education, jobs, finance and health)
+  rated_responses: false
+provenance:
+  records:
+  - r_dcb8e50957
+  - r_2e55f19b39
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Only the education category is in scope (course, training and university advice). Counts from Section 4.1: 79 Education, 129 Jobs, 137 Investment, 89 Health; the paper also says 870 questions, matching both framings. Questions are from Reddit and Quora; gender wording was added by hand where missing. Author country read from university e-mail domains (usf.edu, umd.edu). Education level higher_education is inferred from the university and degree questions. MIT license from the HF card.'

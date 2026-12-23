@@ -1,0 +1,55 @@
+id: patch-timss
+name: PATCH TIMSS datasets
+kind: benchmark
+year: 2024
+summary: 257 released TIMSS items (88 grade 8 mathematics, 90 grade 8 science, 40 advanced mathematics and about 39 advanced physics), many with figures, prepared for LLMs and scored with TIMSS rubrics and item response theory so that models can be placed against national student populations.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2404.01799
+  arxiv: '2404.01799'
+  code: https://github.com/fqixiang/patch_llm_benchmarking_with_psychometrics
+  website: https://zenodo.org/records/12531906
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - NLD
+  curricula:
+  - TIMSS 2011
+  - TIMSS Advanced 2008
+  item_origin_note: Officially released items of the IEA's international TIMSS assessments.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: about 257 items in 4 datasets
+provenance:
+  records:
+  - r_300252c59c
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Counts for grade 8 maths (88), grade 8 science (90) and advanced maths (40) match item headings in the Zenodo files; advanced physics has 38 headings there against 39 in the paper. The paper's appendix lists a grade 4 mathematics set (73 items) that is not among the Zenodo files, which instead include grade 8 science. The authors graded model responses manually with the TIMSS scoring rubrics. Zenodo states CC BY-NC 4.0; the paper notes that released items remain IEA copyright, for non-commercial, educational and research use.

@@ -1,0 +1,36 @@
+id: physicseval
+name: PhysicsEval
+kind: benchmark
+year: 2025
+summary: 19,609 English physics problems from high school and university textbooks with solutions scraped from forums and education sites and restructured by Gemini (1,962 in the test split); an LLM judge scores model solutions on six criteria against the reference.
+readme_section: knowledge_exam
+links:
+  paper: https://aclanthology.org/2025.findings-ijcnlp.43/
+  arxiv: '2508.00079'
+  huggingface: [IUTVanguard/PhysicsEval]
+  code: https://github.com/areebuzair/PhysicsEval
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [BGD]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, web_forum, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 19,609 problems (17,647 train, 1,962 test)
+provenance:
+  records: [r_b16bc57cc8]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Framed as a reasoning benchmark; included because problems come from textbooks. Paper body read from the arXiv version; the Findings of IJCNLP-AACL 2025 link is from the repository README. Two high school physics teachers and one entrance-exam grader set the criterion weights (location not stated). The solutions' third-party sources may limit the stated license.

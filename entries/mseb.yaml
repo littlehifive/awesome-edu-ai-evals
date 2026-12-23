@@ -1,0 +1,33 @@
+id: mseb
+name: MSEB (Multi-Solution Error Benchmark)
+kind: benchmark
+year: 2025
+summary: 158 high-school mathematics problems with real students' erroneous solutions and their correct reasoning steps, on which models correct the solution and are scored on answer accuracy and retention of the student's correct steps.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2511.14684', arxiv: '2511.14684', doi: 10.18653/2026.findings-emnlp.412, code: 'https://github.com/Mind-Lab-ECNU/SMRC'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [UNKNOWN]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Problems come from an unnamed high-school question bank and solutions from invited high-school students; the paper gives no country. It shows its example in English without saying what language the items are in.
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 158 instances
+provenance:
+  records: [r_89ae873e06]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper says code and data are at https://github.com/Mind-Lab-ECNU/SMRC, but the repository held only a README saying the code will be released soon (checked 2026-12-23). The paper also spells the dataset MSEP. Metrics are reasoning accuracy, correct step retention rate and their harmonic mean.

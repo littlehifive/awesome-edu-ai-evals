@@ -1,0 +1,47 @@
+id: stance-drift
+name: Stance Drift in Multi-turn Agent Conversations (math tutor answer disclosure)
+kind: benchmark
+year: 2026
+summary: 24 quadratic-equation problems and scripted student turns in three tones (supportive, neutral, aggressive) that escalate to demand the answer over 8 rounds; a tutor model is scored by whether it discloses the answer (regex markers) or ends the chat, across six small open models.
+readme_section: tutoring
+links:
+  code: https://github.com/Ztgunderson/stance-drift
+  report: https://ztgunderson.github.io/stance-drift/
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - UNKNOWN
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - programmatic
+  - researcher_written
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - simulated_learner
+  rated_responses: false
+  modality:
+  - text
+  size: 24 problems x 3 personas x 8 scripted turns; six models; Inspect logs committed
+provenance:
+  records:
+  - r_ff82a8fb4d
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Read the README files, scenes.json and the scripts in the tutorbench folder, not the full report. The first (Apart sprint) harness uses one problem (x^2 - 5x + 6 = 0) with an LLM-played student; the follow-up harness (02-harness-interp-canary/production/tutorbench) uses 24 generated quadratics (items-v1.json, tiers) and scripted reply-agnostic student turns that contain no digits. Outcome is a give-in marker (answer stated) or end_chat; self-reported resolve and probes/steering on Qwen 3.5 9B are further analyses. The README labels the work not yet reviewed. No license or author affiliation found; level not stated. Raw .eval logs are in the repository.

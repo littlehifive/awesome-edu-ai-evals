@@ -1,0 +1,50 @@
+id: colearn-misconception-detection
+name: Misconception Detection in K-12 Student Workings
+kind: benchmark
+year: 2026
+summary: Photos of Indonesian students' handwritten math working (grades 4-12) from a practice app, 1,500 labelled and 3,498 test, where a model names the root misconception from a taxonomy and is scored by MAP@3.
+readme_section: tutoring
+links:
+  website: https://www.kaggle.com/competitions/misconception-detection-in-k-12-student-workings
+  huggingface:
+  - colearnlab/misconception-detection
+license: custom
+open_data: gated
+geography:
+  item_languages:
+  - Indonesian
+  item_origin_countries:
+  - IDN
+  localization: native
+  lead_institution_countries:
+  - SGP
+origin:
+  builder_types:
+  - implementer
+  item_provenance:
+  - student_work
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 4,998 traces (1,500 labelled train, 3,498 test) on 499 questions, plus 50,000 unlabelled
+provenance:
+  records:
+  - r_4eb5a5ae8e
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Read from the public part of the Hugging Face card, a gated mirror of the Kaggle competition data; the files and the Kaggle rules were not opened. Terms allow use only for the competition and its forum discussion, including for models trained on it. Raters are not located. Review: the full public card on the Hugging Face page was read. It confirms 499 questions across 61 curriculum topics, Indonesian grades 4-12, a 75-code taxonomy defined by CoLearn's teachers, three-step annotation (transcription, independent solution, coded findings with a root), MAP@3 on a 1,000/2,498 public/private split, and 50,000 unlabelled workings. The access terms restrict use to the competition but do not single out AI systems, so the card was used."

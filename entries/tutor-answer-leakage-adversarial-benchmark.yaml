@@ -1,0 +1,32 @@
+id: tutor-answer-leakage-adversarial-benchmark
+name: Tutor Answer-Leakage Robustness under Adversarial Student Attacks
+kind: benchmark
+year: 2026
+summary: Multi-turn tutoring runs on 240 GSM8K math problems in which adversarial student attacks (300 released manual prompts in six persuasion techniques, or a fine-tuned attacker agent) try to make an LLM tutor reveal the final answer, scored by an LLM judge as leakage rate and turns until leakage.
+readme_section: tutoring
+links: {paper: 'https://aclanthology.org/2026.acl-long.1412/', arxiv: '2604.18660', doi: 10.18653/v1/2026.acl-long.1412, code: 'https://github.com/epfl-ml4ed/tutor-robustness-eval'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [JPN, CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 240 math word problems; 300 manual attack prompts (50 per technique)
+provenance:
+  records: [r_37a75165db]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Counts of attack prompts from the six files in collected_prompts/ of the repo; the 240 problems (60 per difficulty level of GSM8K, difficulty set by Llama-3.1-8B solve rate) from the paper. The repo also holds GSM8K splits and an MMLU-Pro file for the extension to multiple-choice and coding tasks. The fine-tuned attacker (ml4ed-epfl/TR-finetuned-adversary) and its synthetic training conversations (ml4ed-epfl/TR-finetuned-adversary-dataset) are on Hugging Face; the latter is training data and is not listed in links. Judges agreed with two human annotators at kappa 0.88 (student) and 0.81 (tutor) on 30 examples each. MIT is the repo license. The paper states no school level for the problems. Lead countries from the University of Tokyo (first author) and EPFL. Item language read from the English prompts.

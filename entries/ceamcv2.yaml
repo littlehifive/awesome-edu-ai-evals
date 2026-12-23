@@ -1,0 +1,50 @@
+id: ceamcv2
+name: CEAMCv2 (Chinese essay argument components, relations and grading)
+kind: benchmark
+year: 2025
+summary: 226 Chinese high-school exam argumentative essays with sentence-level argument components, 14 types of argument and discourse relations and four-level essay grades, for testing LLMs and encoders on component detection, relation prediction and essay grading by F1 and quadratic weighted kappa.
+readme_section: assessment_feedback
+adapted_from:
+- ceamc
+links:
+  paper: https://aclanthology.org/2025.acl-long.696/
+  doi: 10.18653/v1/2025.acl-long.696
+  arxiv: '2505.12028'
+  code: https://github.com/cubenlp/CEAMCv2
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - Chinese
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 226 essays, 4,726 sentences, 3,458 argument units, 3,923 relations
+provenance:
+  records:
+  - r_16b28a9aa1
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Extends the CEAMC corpus (component labels and essay scores) with relation annotations by three undergraduates, three postgraduates and two Chinese-teaching experts. On 2026-12-23 github.com/cubenlp/CEAMCv2 held only a README and a GPL-3.0 LICENSE file, no data, so open_data is unknown and no data license is recorded. The exams' country is not named. Split is about 8:1:1.

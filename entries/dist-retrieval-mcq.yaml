@@ -1,0 +1,53 @@
+id: dist-retrieval-mcq
+name: Distractor reuse benchmark (dist-retrieval)
+kind: benchmark
+year: 2022
+summary: 298 multiple-choice questions for secondary school students in six subjects with their manually created distractors and a 77,000-item multilingual distractor pool, used to test models that suggest distractors, scored with automated ranking metrics and teacher ratings.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2210.13964
+  arxiv: '2210.13964'
+  doi: 10.1109/tlt.2022.3226523
+  code: https://github.com/semerekiros/dist-retrieval
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - Dutch
+  - English
+  - French
+  item_origin_countries:
+  - BEL
+  localization: native
+  item_origin_note: The four factoid subjects come from WeZooz Academy, a Flanders-based platform of digital teaching materials for secondary schools, with distractors added by teachers; the English and French language-learning items come from the held-out test split of Televic Education's assessmentQ platform (a Belgian e-assessment company).
+  lead_institution_countries:
+  - BEL
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - educator_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 298 test questions (50 per subject, 48 for French); 77k distractor pool
+provenance:
+  records:
+  - r_d4d46a4f09
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Review: full text read via the arXiv version (2210.13964). Test set: 298 MCQs (50 per subject; English had two duplicates removed, leaving 48). English and French items are language-learning exercises drawn from the Televic assessmentQ test split; natural sciences, geography, biology and history come from WeZooz Academy (Flanders) and are in Dutch. The 77k distractor pool comes from the 62k-item Televic training data, which mixes secondary-school and workplace-training items. Eight teachers rated the candidate distractors on a four-level scheme (true answer, good, poor, nonsense); those ratings are not in the repository. The models tested are multilingual BERT retrieval and feature-based ranking models, not generative ones."

@@ -1,0 +1,33 @@
+id: context-masked-replay-answer-key-audit
+name: Context-masked replay audit for answer-key dependence in LLM tutors
+kind: eval_framework
+year: 2026
+summary: A truncated chain-of-thought audit that probes how early an LLM tutor explanation yields the answer under question-only, correct-key and wrong-key contexts, with the private key masked at verification, demonstrated on 1,000 GSM8K test problems.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2607.04572', arxiv: '2607.04572'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Demonstrated on GSM8K test problems; the paper gives no country for them.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [individual, academic]
+  item_provenance: [not_applicable]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: Three paired context conditions plus masked replay; TRACE AUC, Pass@10 and first-pass metrics (1,000 problems in the study)
+provenance:
+  records: [r_04018cf246]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: arXiv v3 (5 Sep 2026) is described; v1 had a different title and no context masking. No code or data release found in the text. The audit does not judge pedagogical quality. Education level follows the v1 wording "grade-school word problems". item_languages is inferred from GSM8K.

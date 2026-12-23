@@ -1,0 +1,38 @@
+id: mathspatial-bench
+name: MathSpatial-Bench
+kind: benchmark
+year: 2026
+summary: 2,000 spatial-geometry problems with diagrams from Chinese textbooks and exam banks at primary to high-school level, released in Chinese and English; multimodal models are scored on answer accuracy in three categories and eleven subtypes.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2602.11635
+  arxiv: '2602.11635'
+  huggingface: [shuolucs/MathSpatial]
+  code: https://github.com/shuolucs/MathSpatial
+  website: https://shuolucs.github.io/MathSpatial
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Chinese source problems from Baidu Wenku, Zujuan and other exam banks; the paper names no country. English versions were machine-translated.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 2,000 benchmark problems (plus 8,000 training problems)
+provenance:
+  records: [r_76e89a13d6]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper says code and data will be released on acceptance, but the Hugging Face dataset (benchmark and corpus splits) is already public. AnnieLKY/MathSpatial is an apparent copy. Accuracy as the metric is from the paper results tables.

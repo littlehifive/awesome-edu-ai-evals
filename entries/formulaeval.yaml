@@ -1,0 +1,36 @@
+id: formulaeval
+name: FormulaEval
+kind: benchmark
+year: 2026
+summary: Chinese and English physics, chemistry and mathematics formulas with reference spoken forms and audio, on which speech models are asked to read each formula aloud for blind or low-vision learners and are scored with character-level and semantic metrics.
+readme_section: voice
+links:
+  paper: https://link.springer.com/chapter/10.1007/978-3-032-29744-0_6
+  doi: 10.1007/978-3-032-29744-0_6
+  huggingface: [Stephen-Lee/FormulaEval_datasets]
+  code: https://github.com/ai4ed/FormulaEval
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [unknown]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [voice, text]
+  size: 3,710 formulas (Physics700 710, ChemEquation 1,000, MixMath 2,000)
+provenance:
+  records: [r_fb16de74c6]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Read the Springer abstract, GitHub README and HF card; the chapter is paywalled. Item counts are line counts of the three JSONL files. Item sources are described only as educational content, and education level and country are not stated. The card says reference audio is human-recorded. The abstract names character-level and semantics-level metrics; the README lists WER, instruction following and optional API judge models, so an LLM judge may also be used (not confirmed). License from the HF card. Reviewer re-checked the README and card and added implementer, since OpenAlex lists a TAL Education Group co-author alongside the Jinan University (Guangdong Institute of Smart Education) authors.

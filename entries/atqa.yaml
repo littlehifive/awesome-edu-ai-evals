@@ -1,0 +1,35 @@
+id: atqa
+name: ATQA (Arabic Textbook Question Answering)
+kind: benchmark
+year: 2026
+summary: "11,068 expert-written Arabic multiple-choice questions, 4,152 of them needing a diagram, on 695 lessons from official grade 1 to 6 mathematics, science and digital skills textbooks, scored against answer keys."
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.1162/tacl.a.832
+  doi: 10.1162/tacl.a.832
+license: null
+open_data: unknown
+geography:
+  item_languages: [Arabic]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The abstract says the lessons and figures come from official education textbooks but does not name the country.
+  localization: native
+  lead_institution_countries: [SAU]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science, computer_science]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: "11,068 multiple-choice questions (695 lessons, 7,616 images)"
+provenance:
+  records: [r_231ed3a35f]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: low
+  notes: "Facts from the abstract (Crossref) and OpenAlex affiliations only. Re-checked at review: the MIT Press landing page and the Crossref syndication PDF both return HTTP 403 to automated fetches, the paper is not yet in the ACL Anthology TACL 2026 volume, and no arXiv, Hugging Face or GitHub copy was found, so the release location and license are unknown (the abstract puts a footnote after the name, probably a release link, which could not be seen). The article itself is CC BY 4.0; that is not a data license. The questions were written by 'specialist researchers' and reviewed by domain specialists, recorded as educator_written. Textbook country is not named ('official Education textbooks'). Several co-authors are at Triple A Technology, a company (OpenAlex mislabels it as a Colombian utility). Confidence lowered to low because access, license and item country are unknown."

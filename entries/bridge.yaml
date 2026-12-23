@@ -1,0 +1,38 @@
+id: bridge
+name: Bridge
+kind: benchmark
+year: 2023
+summary: 700 text excerpts from real online math tutoring of US grade 1-5 students in Title I schools in which a student makes a mistake, annotated by expert math teachers with the error type, remediation strategy, intention and a rewritten tutor response, on which LLMs generate remediating responses that teachers compare with the original tutor's.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2024.naacl-long.120/
+  arxiv: '2310.10648'
+  doi: 10.18653/v1/2024.naacl-long.120
+  huggingface: [rose-e-wang/bridge]
+  code: https://github.com/rosewang2008/bridge
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+  rater_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [human_teaching_transcripts]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [teacher, learner]
+  eval_methods: [educator_rating, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 700 conversations (420 train, 70 validation, 210 test)
+provenance:
+  records: [r_affe1b52d7]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Transcripts come from a tutoring provider serving a Southern US school district (Sec. 3). Dataset license CC BY-NC 4.0 from the HF card; the GitHub code LICENSE is MIT. The paper says its experts are US-based; the location of the Prolific teachers who did the pairwise ratings is not stated, and those ratings are not in the released files seen, so rated_responses is false (the release does include expert labels and model outputs). automatic_metric covers agreement of model decisions with expert decisions.

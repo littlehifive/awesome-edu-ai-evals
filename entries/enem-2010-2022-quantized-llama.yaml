@@ -1,0 +1,44 @@
+id: enem-2010-2022-quantized-llama
+name: ENEM 2010-2022 question database (Santos and Campelo)
+kind: benchmark
+year: 2023
+summary: 1,006 text-only multiple-choice questions from Brazil's ENEM school-leaving exams of 2010 to 2022, in Portuguese with machine translations into English, scored by answer accuracy.
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/2309.12071', arxiv: '2309.12071', doi: 10.21528/cbic2023-177, code: 'https://github.com/wineone/tcc-matheus-lisboa'}
+license: null
+open_data: open
+geography:
+  item_languages: [Portuguese, English]
+  item_origin_countries: [BRA]
+  localization: mixed
+  lead_institution_countries: [BRA]
+  curricula: [ENEM]
+  subsets:
+  - name: Portuguese originals
+    languages: [Portuguese]
+    countries: [BRA]
+    localization: native
+    size: 1,006 questions
+  - name: English translations
+    languages: [English]
+    countries: [BRA]
+    localization: translated
+    size: machine translations of the same questions
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 1,006 questions
+provenance:
+  records: [r_effe34bdca]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Questions with images, tables or equations were removed; answers were annotated by hand from the official answer keys. English versions were made with the Google Translate API through TextBlob. The repository (checked through the GitHub file listing) holds per-year JSON files and CSVs in both languages and states no license.

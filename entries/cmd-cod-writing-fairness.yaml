@@ -1,0 +1,33 @@
+id: cmd-cod-writing-fairness
+name: Conditional Mean and Odds Disparity (CMD, COD)
+kind: eval_framework
+year: 2026
+summary: Two model-level indices of how much automated writing scores differ between student groups after accounting for human-rated proficiency, demonstrated on PERSUADE 2.0 essays with statistical, deep-learning and LLM scorers.
+readme_section: frameworks
+adapted_from: [persuade-2]
+links: {paper: 'https://doi.org/10.31234/osf.io/ursq5', doi: 10.31234/osf.io/ursq5}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: preprint
+facets:
+  subjects: [writing]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 2 indices
+provenance:
+  records: [r_22353e5d6b]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: low
+  notes: "Abstract only; OSF returned server errors for the preprint file. Levels and item origin follow the PERSUADE 2.0 corpus. Author affiliations were not checked. builder_types is assumed. PsyArXiv licence (CC BY 4.0) covers the preprint. Review: OSF API still returns HTTP 500 and paperclip has no copy, so only the abstract was read; OpenAlex lists authors Guanyu Chen, Sirui Wu, Chiyu Zhang and Amery D. Wu with no affiliations. Kept as a reusable fairness-evaluation method for AI writing scorers; it is two statistical indices rather than a criteria rubric, which a human may want to confirm is in scope."

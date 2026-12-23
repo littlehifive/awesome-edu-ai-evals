@@ -1,0 +1,36 @@
+id: yaclc
+name: YACLC (Yet Another Chinese Learner Corpus)
+kind: benchmark
+year: 2021
+summary: "Sentences written by learners of Chinese as a foreign language on lang-8, each revised by 10 annotators with an acceptability score and grammatical and fluency corrections; correction outputs are scored with F0.5."
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2112.15043
+  arxiv: "2112.15043"
+  code: https://github.com/blcuicall/YACLC
+license: custom
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Sentences come from essays on the lang-8 language-exchange site; the sources do not say where the writers were.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: preprint
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [unspecified]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: "32,124 sentences from 2,421 essays in the paper; V1.0 release has 8,000 train, 1,000 validation and 1,000 test sentences"
+provenance:
+  records: [r_9e85979020]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "No generative model was tested. The repository ships the 1,000-sentence validation set with all corrections (valid.jsonl) and the 1,000 test sentences without them (test_public.jsonl; gold M2 file held back for scoring with eval.py, as on the CUGE benchmark), both downloadable without approval, so open_data is open; only the 8,000-sentence training set is sent on request by email. Terms in the README: academic research only, commercial use must be purchased, no redistribution of downloaded data. F0.5 is from the README. The paper reports average Cohen's kappa of 0.38 for acceptability scores."

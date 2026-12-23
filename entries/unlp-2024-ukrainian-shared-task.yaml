@@ -1,0 +1,54 @@
+id: unlp-2024-ukrainian-shared-task
+name: UNLP 2024 Shared Task on Fine-Tuning LLMs for Ukrainian
+kind: benchmark
+year: 2024
+summary: 751 test multiple-choice questions on Ukrainian history and Ukrainian language and literature from the ZNO school-leaving exam (2020-2023), scored by accuracy, plus 100 hand-written open prompts about Ukrainian culture and knowledge judged by side-by-side human comparison.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2024.unlp-1.9/
+  doi: 10.63317/57pbivswb65o
+  code: https://github.com/unlp-workshop/unlp-2024-shared-task
+  huggingface:
+  - osyvokon/zno
+  website: https://www.codabench.org/competitions/2046/
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - Ukrainian
+  item_origin_countries:
+  - UKR
+  localization: native
+  lead_institution_countries:
+  - UKR
+  curricula:
+  - ZNO
+origin:
+  builder_types:
+  - industry_lab
+  - academic
+  item_provenance:
+  - exam_questions
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 751 test and 3,063 training exam questions; 100 test and 20 sample open prompts
+provenance:
+  records:
+  - r_ddaae72cd9
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The exam questions are the in-scope part; the 100 open prompts (summaries, stories, poems, question answering) are general instruction tasks. The MIT license is from the osyvokon/zno Hugging Face card; the GitHub repository states none, and the paper is CC BY-NC 4.0. Human pairwise judgments were collected from community volunteers but only the annotation guidelines are released. ZNO data is also used by zno-eval, a separate collection.

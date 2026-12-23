@@ -1,0 +1,34 @@
+id: mpeab-2430
+name: MPEAB-2430
+kind: benchmark
+year: 2026
+summary: 2,430 student essays in Malay, Hindi and Arabic from Malaysian, Indian and Arabic-curriculum examination settings, annotated by two curriculum experts each with sub-scores, error lists and teacher comments, for scoring essays by agreement with the human scores and rating generated feedback.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2026.findings-emnlp.883/', doi: 10.18653/v1/2026.findings-emnlp.883, code: 'https://github.com/TW-NLP/MPEAB'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [Malay, Hindi, Arabic]
+  item_origin_countries: [MYS, IND, UNKNOWN]
+  item_origin_note: MYS and IND are taken from the named curricula (SPM/UEC, CBSE); the country of the Arabic MOE curriculum is not stated.
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [SPM, UEC, CBSE, MOE]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 2,430 essays (1,701 train, 243 dev, 486 test)
+provenance:
+  records: [r_a6170df113]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The code link in the paper points to an empty GitHub repository (checked 2026-12-23), so no data release was found. The paper reports inter-rater QWK of 0.81-0.86. Feedback conformance was rated 1-5 by one curriculum consultant per language. The paper states no school level.

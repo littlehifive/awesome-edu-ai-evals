@@ -1,0 +1,36 @@
+id: book2dial-dialogue-quality-criteria
+name: Book2Dial quality criteria for textbook-grounded teacher-student dialogues
+kind: eval_framework
+year: 2024
+summary: Seven quality criteria (answer relevance, informativeness, groundedness, coherence, factual consistency, answerability and specificity) with yes/no annotator questions and automatic metrics for judging synthetic teacher-student dialogues generated from textbooks, applied to dialogues from OpenStax math, business, science and social science books.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2024.findings-acl.578/
+  arxiv: "2403.03307"
+  doi: 10.18653/v1/2024.findings-acl.578
+  code: https://github.com/eth-lre/book2dial
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHE]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [annotator_rating, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 7 criteria; 889 released dialogues
+provenance:
+  records: [r_e88a28bc1a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Criteria are defined in Section 3.2 and the annotator questions in Table 12 (Appendix F mentions eight criteria, Table 12 lists seven). Four annotators with master's degrees rated the dialogues; they have educational backgrounds in Europe and Asia and are not described as educators. The repository releases 889 LLM role-play dialogues (Persona, high information) and metric code, without human ratings; the dialogues are mainly meant for pre-training chatbots. License from the repository README badge."

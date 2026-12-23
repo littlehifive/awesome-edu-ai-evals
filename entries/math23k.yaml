@@ -1,0 +1,36 @@
+id: math23k
+name: Math23K
+kind: benchmark
+year: 2017
+summary: 23,161 Chinese elementary-school math word problems with one unknown, crawled from online education websites and labeled with equations and answers, scored by answer accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/D17-1088/
+  doi: 10.18653/v1/D17-1088
+  code: https://github.com/SCNU203/Math23k
+  huggingface: [SUSTech/math23k]
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [industry_lab]
+  item_provenance: [curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 23,161 problems
+provenance:
+  records: []
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: medium
+  notes: "From the missed-candidates list. Released in 2017, before the 2019 window; included because it is used to evaluate LLMs (see entries gradingattack and reat-tutoring-rubric). The paper only says the authors plan to release the data; the download links here are third-party copies (SCNU203/Math23k has train and test files under an MIT repository license; SUSTech/math23k has one CSV and no card), so no dataset license from the authors is recorded. The Tencent AI Lab project page (ai.tencent.com/ailab/Deep_Neural_Solver_for_Math_Word_Problems.html) now redirects to an unrelated Tencent product page (checked in review, 2026-12-23), so it was removed from links. The paper does not name the websites or a country. curriculum_textbook stands for the online education sites. Scoring is answer accuracy against the labeled answers, recorded as exact match (changed in review from automatic_metric, as for ape210k). Lead country is from Tencent AI Lab's headquarters."

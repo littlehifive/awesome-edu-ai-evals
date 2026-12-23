@@ -1,0 +1,38 @@
+id: physicsmate
+name: PhysicsMate
+kind: benchmark
+year: 2026
+summary: 1,834 Bengali question-answer pairs generated from the Bangladeshi NCTB grade 9 and 10 physics textbook (275 in the test split); answers are scored by token F1, BERTScore and a binary LLM judge.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2610.00664
+  arxiv: '2610.00664'
+  doi: 10.48550/arxiv.2610.00664
+  huggingface: [JAHIN7/PhysicsMate]
+  code: https://github.com/jahin-7/physicsmate
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [Bengali]
+  item_origin_countries: [BGD]
+  localization: native
+  lead_institution_countries: [BGD]
+  curricula: [NCTB]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 1,834 QA pairs (1,374 train, 185 validation, 275 test)
+provenance:
+  records: [r_f091910d17]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Accepted at IEEE CSDE 2026 (conference header on the arXiv PDF). The license covers the authors' contributions only, not NCTB textbook material. Questions were not human-validated and the judge was not checked against people.

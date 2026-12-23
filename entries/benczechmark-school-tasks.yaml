@@ -1,0 +1,49 @@
+id: benczechmark-school-tasks
+name: BenCzechMark school tasks (CERMAT and Umíme to)
+kind: benchmark
+year: 2024
+summary: "The school-test part of the BenCzechMark Czech LLM benchmark: 2,052 Czech-language and math questions from official CERMAT secondary-school admission and maturita exams (2016-2023) plus 700 two-choice questions from the Umíme to school practice platform in seven subjects, scored by accuracy against answer keys on a public leaderboard."
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2412.17933
+  arxiv: "2412.17933"
+  doi: 10.1162/tacl.a.32
+  huggingface: [CZLC/cermat_czech_mc, CZLC/cermat_czech_open, CZLC/cermat_czech_tf, CZLC/cermat_math_mc, CZLC/cermat_math_open, CZLC/umimeto-qa]
+  website: https://huggingface.co/spaces/CZLC/BenCzechMark
+license: null
+open_data: open
+geography:
+  item_languages: [Czech]
+  item_origin_countries: [CZE]
+  localization: native
+  lead_institution_countries: [CZE, USA]
+  curricula: [CERMAT secondary-school admission tests (6-year and 9-year), Czech maturita]
+  subsets:
+    - name: CERMAT exam tasks
+      languages: [Czech]
+      countries: [CZE]
+      localization: native
+      size: "2,052 questions (Czech language 649 multiple choice, 312 open answer, 647 true/false; math 126 multiple choice, 318 open answer)"
+    - name: Umíme to practice tasks
+      languages: [Czech]
+      countries: [CZE]
+      localization: native
+      size: 700 test questions (100 each in biology, chemistry, Czech, history, informatics, math, physics), plus train splits
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: "2,752 test questions (2,052 CERMAT, 700 Umíme to) out of BenCzechMark's 50 tasks"
+provenance:
+  records: [r_cdbed1e7cf]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Restored in review from an out_of_scope exclusion (general Czech suite). BenCzechMark has 50 tasks, mostly general Czech NLP (NER, sentiment, NLI, propaganda, language modelling, translated TriviaQA and HellaSwag); only the newly collected school tasks are described here, under the separable-part rule. They are separate Hugging Face datasets. CERMAT items were semi-manually extracted from official CERMAT PDFs (2016-2023); the CERMAT cards name three tiers, the 6-year and 9-year admission tests and the maturita school-leaving exam, so levels run from primary (6-year gymnasium entrance after grade 5) to upper secondary. Umíme to (umimeto.org) is a Czech practice platform covering first grade to high school graduation; each item has a grade field. Counts are the Hugging Face test-split row counts (datasets-server). Scoring (Table 4) - all CERMAT and Umíme to tasks use accuracy; multiple-choice and true/false items are scored by token-average log-likelihood of the choice, open-answer items by matching listed answers. The leaderboard aggregates per-task results with a duel scoring scheme based on significance tests. Klokan QA (Klokánek math competition, 2004-2022) is also in BenCzechMark but was adopted from Kydlíček and Nocar (2023) and is not counted here. License - the paper says the datasets are on Hugging Face under non-commercial research licenses, but the CERMAT and Umíme to cards state no license and note that CZLC does not own the CERMAT assignments, so license is null. Lead countries - first author Brno University of Technology (CZE); last author Hynek Kydlíček at Hugging Face, which the paper does not place (HQ New York, USA). The CERMAT cards cite the CERMAT part separately as CermatQA (Kapsa et al. 2024). No educational use is evaluated; intended_users is unspecified."

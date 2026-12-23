@@ -1,0 +1,33 @@
+id: gakucho-benchmark
+name: Japan National Assessment Multimodal Benchmark (gakucho-benchmark)
+kind: benchmark
+year: 2026
+summary: 44 Japanese Grade 9 science, mathematics and Japanese language items from the 2022 National Assessment of Academic Ability, with diagrams and nationwide student response distributions, scored by exact match (multiple choice) and character-level F1 (open-ended).
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/2605.11663', arxiv: '2605.11663', code: 'https://github.com/KyosukeTakami/gakucho-benchmark'}
+license: null
+open_data: open
+geography:
+  item_languages: [Japanese]
+  item_origin_countries: [JPN]
+  localization: native
+  lead_institution_countries: [JPN]
+  curricula: [National Assessment of Academic Ability]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [math, science, reading_literacy]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 44 items (21 science, 14 mathematics, 9 Japanese)
+provenance:
+  records: [r_902ea0e756]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Counts from Table 1; human averages come from 928,509 students. The paper prints the repository as KyosukeTakami/gakuchu-benchmark, which returns 404; the live repository is gakucho-benchmark. No license file in the repository. Two authors hand-checked open-ended outputs and GPT-4o served as LLM judge (Section 8); those ratings are not noted as released.

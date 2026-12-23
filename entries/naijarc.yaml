@@ -1,0 +1,35 @@
+id: naijarc
+name: NaijaRC
+kind: benchmark
+year: 2023
+summary: Multiple-choice reading comprehension questions on passages from Nigerian high-school examinations (West African Examinations Council) in Hausa, Igbo and Yoruba, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2308.09768
+  arxiv: '2308.09768'
+  huggingface: [Davlan/NaijaRC]
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Hausa, Igbo, Yoruba]
+  item_origin_countries: [NGA]
+  localization: native
+  lead_institution_countries: [DEU, GBR]
+origin:
+  builder_types: [academic, research_or_funder]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [reading_literacy]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 357 test questions (82 Hausa, 84 Igbo, 191 Yoruba), plus 50 train and 25 dev in Yoruba
+provenance:
+  records: [r_5846bbe2bf]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Counts are from the Hugging Face CSV files; the paper''s table gives slightly different test counts for Hausa and Igbo. Native speakers and linguists validated the data; their location is not stated. aremuadeolajr/NaijaRC is another upload under the same name. Lead institutions: Masakhane with Saarland University (first author) and University College London (last).'

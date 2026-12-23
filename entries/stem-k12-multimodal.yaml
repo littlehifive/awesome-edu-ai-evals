@@ -1,0 +1,61 @@
+id: stem-k12-multimodal
+name: STEM (K-12 vision-language STEM skills)
+kind: benchmark
+year: 2024
+summary: 1,073,146 multiple-choice questions with images across 448 K-12 science, technology, engineering and math skills, mostly from IXL Learning, scored by accuracy and a simulated IXL SmartScore.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/2402.17205
+  arxiv: '2402.17205'
+  huggingface:
+  - stemdataset/STEM
+  code: https://github.com/stemdataset/STEM
+  website: https://huggingface.co/spaces/stemdataset/stem-leaderboard
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - CHN
+  - USA
+  curricula:
+  - California Common Core Content Standards
+  - U.S. National Education standards
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - web_forum
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  - computer_science
+  - other_subject
+  education_levels:
+  - early_childhood
+  - primary
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 1,073,146 questions (214,077 test) across 448 skills
+provenance:
+  records:
+  - r_34d54859aa
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The paper's ethics statement says the STEM dataset is under CC BY-NC-SA 4.0 for non-commercial research and that copyright stays with the original data owners; the Hugging Face card and the GitHub repository say Apache-2.0. The license field keeps the paper's dataset-specific statement. Test answers are withheld and scored through a leaderboard. The technology subset comes from Triviaplaza computer quizzes, including tech-interview questions. USA as origin is inferred from the US platform and standards. Peer review (ICLR 2024) is as stated on the dataset card.

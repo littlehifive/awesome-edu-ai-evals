@@ -1,0 +1,53 @@
+id: fairytaleqa-sp-answer-validation
+name: FairytaleQA-Sp short-answer validation set
+kind: benchmark
+year: 2026
+summary: Human-written and AI-generated answers to open reading comprehension questions from FairytaleQA-Sp, a Spanish FairytaleQA corpus, used to test classifiers, similarity metrics and LLMs on judging whether a short answer is correct.
+readme_section: assessment_feedback
+adapted_from:
+- fairytaleqa
+- fairytaleqa-translated
+links:
+  paper: https://doi.org/10.1007/978-3-032-17933-3_6
+  doi: 10.1007/978-3-032-17933-3_6
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - Spanish
+  item_origin_countries:
+  - UNKNOWN
+  localization: translated
+  lead_institution_countries:
+  - MEX
+  item_origin_note: Built on FairytaleQA (classic fairytales from Project Gutenberg, no single country); who wrote the added human answers and where is not stated in the abstract.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - unknown
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - early_childhood
+  - primary
+  - lower_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: not stated in the abstract
+provenance:
+  records:
+  - r_03a4b91acf
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: low
+  notes: Only the Springer landing page (abstract and reference links) was read; the chapter is paywalled. Item counts, the labelling procedure and any release are unknown. The Spanish base corpus is taken to be the machine translation at huggingface.co/datasets/benjleite/FairytaleQA-translated-spanish, which the chapter's references link; that dataset is not the enriched set, so it is not listed in links. Education levels are those of the source FairytaleQA (kindergarten to grade 8). eval_methods assumes agreement metrics against correctness labels. Reviewer re-read the Springer abstract (2026-02-20, LNCS; OpenAlex marks it closed, no repository copy) and found no release on Hugging Face or GitHub; added fairytaleqa-translated to adapted_from since the chapter links that Spanish translation. Kept on the abstract-only rule, since the abstract presents the enriched answer set as the first contribution, though it gives it no separate name.

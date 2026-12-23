@@ -1,0 +1,49 @@
+id: storyfeedback
+name: StoryFeedback
+kind: benchmark
+year: 2025
+summary: About 1,300 English short stories (326 originals plus versions with deliberately introduced writing problems) on which LLMs give writing feedback, scored by automatic metrics and by human ratings of validity, correctness, identification of the biggest problem and specificity.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2025.acl-long.1254/
+  doi: 10.18653/v1/2025.acl-long.1254
+  code: https://github.com/google-deepmind/igen
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+  item_origin_note: Seed stories come from the ROCStories validation set and three BIG-bench story datasets; the paper gives no country for them.
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - adapted_dataset
+  - programmatic
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 1,304 stories; 83,456 story-feedback pairs; 1,920 pairs rated by three annotators each
+provenance:
+  records:
+  - r_fe6c22ac3a
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Read from the ACL Anthology PDF and the repository README; data.zip holds generated_feedback.jsonl and human_ratings.jsonl. The repository licenses software under Apache 2.0 and all other materials under CC BY 4.0. Stories are not student work. Annotators' background and location are not stated beyond fair pay. Lead country is Google DeepMind's headquarters, since the paper gives no location.

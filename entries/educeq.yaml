@@ -1,0 +1,36 @@
+id: educeq
+name: EduCEQ
+kind: benchmark
+year: 2024
+summary: 236.3k Chinese learner-style questions in 12 categories, phrased with varied cognitive expressions and language styles (internet slang, dialects), about topics in an educational knowledge graph (sub-topics, prerequisites, follow-on topics, discipline), for scoring knowledge-graph question answering by the retrieved answer entities.
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.1109/tai.2025.3595531
+  doi: 10.1109/tai.2025.3595531
+  code: https://github.com/eduzrh/EduCEQ
+  dataset: https://doi.org/10.6084/m9.figshare.26965384.v4
+license: null
+open_data: closed
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [unknown]
+  venue: peer_reviewed
+facets:
+  subjects: [unspecified]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 236.3k questions in 12 categories
+provenance:
+  records: [r_b31a24d715]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: low
+  notes: "Abstract, GitHub README and the figshare record only (IEEE TAI article is closed access; no arXiv preprint found). The figshare record (posted September 2024, no license) holds only a few sample lines per category split (8 lines in total/qa_test.txt), each a question with the topic masked as an entity ID and the answer as entity IDs; the README says the full set would be released on acceptance, but the repository (last pushed September 2024) holds code only, so open_data is closed with samples public. Year is the figshare sample release; the paper is 2025. Item origin and how the questions were written are not stated in what could be read (the samples look templated, with slang prefixes). Scoring is inferred as standard KGQA answer-matching metrics."

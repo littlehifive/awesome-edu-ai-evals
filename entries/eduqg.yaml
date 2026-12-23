@@ -1,0 +1,32 @@
+id: eduqg
+name: EduQG
+kind: benchmark
+year: 2022
+summary: 3,397 multiple-choice questions from OpenStax textbooks in normal and cloze form, with distractors, sentence-level source annotations and Bloom labels for 903, scoring question and distractor generation by BLEU, ROUGE-L, METEOR, F1 and exact match.
+readme_section: teaching_materials
+links: {paper: 'https://arxiv.org/abs/2210.06104', arxiv: '2210.06104', doi: 10.1109/access.2023.3248790, code: 'https://github.com/hadifar/question-generation'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [BEL]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [science, social_studies, other_subject]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 3,397 questions (2,726 train, 671 test)
+provenance:
+  records: [r_a63ed73051]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The journal abstract says over 3,000 entries; Section III says 5,018 crawled questions, while the arXiv abstract and conclusion give 3,397 (671 test plus 2,726 train). Data are in the repository raw_data folder (qg_train_v0.json, qg_valid_v0.json). The repository states no license; the paper says OpenStax content is under a Creative Commons license. higher_education is inferred from OpenStax college textbooks (the 13 retained books).

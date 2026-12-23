@@ -1,0 +1,36 @@
+id: trace-bn
+name: TRACE-BN
+kind: benchmark
+year: 2026
+summary: 4,099 Gemini-generated Bangla-to-English tutoring traces (glosses, translations, grammar notes, a likely learner error, a practice question) from Bangladesh's grades 9-10 English curriculum, with a 432-item held-out split scored by chrF++, BLEU, schema validity and two LLM judges.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2608.15223
+  arxiv: '2608.15223'
+  huggingface: [RaiyanKhaan/Trace-BN]
+license: MIT
+open_data: open
+geography:
+  item_languages: [Bengali, English]
+  item_origin_countries: [BGD]
+  localization: native
+  lead_institution_countries: [BGD]
+  curricula: [NCTB]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: preprint
+facets:
+  subjects: [language_learning]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge, educator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 4,099 traces (3,667 train, 367 validation, 432 test)
+provenance:
+  records: [r_8280b435a8]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Counts from the paper and dataset card. The judges score model outputs against teacher-model references, which are not human-written. Human ratings cover 100 generated traces (three bilingual language educators, five 1-5 dimensions, released under experiments/human_evaluation), not the tuned model's outputs. Source sentences were OCRed from the NCTB Class 9-10 grammar textbook; the card targets CEFR A1-A2. The HF card carries an 'emnlp' tag but no venue was confirmed.

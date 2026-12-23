@@ -1,0 +1,36 @@
+id: algorag
+name: AlgoRAG test set
+kind: benchmark
+year: 2026
+summary: 179 exam-style theoretical computer science questions on algorithm analysis and complexity with reference answers, for scoring explanations to university students by n-gram and embedding similarity and a six-criterion pedagogical quality score.
+readme_section: learner_qa
+links:
+  paper: https://arxiv.org/abs/2609.14572
+  arxiv: "2609.14572"
+  doi: 10.48550/arxiv.2609.14572
+  code: https://github.com/Sushan-Adhikari/AlgoRAG
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [NPL]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 179 questions (89 asymptotic analysis, 21 graph algorithms, 21 NP-completeness, 17 recurrences, 17 dynamic programming, 8 divide and conquer, 6 sorting)
+provenance:
+  records: [r_224abcb979]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "The file evaluation/test_datasets/exam_questions/evaluation_dataset.json has 179 items; each item's source field cites a textbook chapter, while the paper says the questions come from past exams, practice tests and problem sets, with reference answers by domain instructors. MIT is stated in the README; there is no LICENSE file. The pedagogical score is the mean of six binary criteria; automatic_metric assumes it is computed by the repository's heuristic code."

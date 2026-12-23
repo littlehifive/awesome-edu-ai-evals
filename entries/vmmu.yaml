@@ -1,0 +1,40 @@
+id: vmmu
+name: VMMU
+kind: benchmark
+year: 2025
+summary: "2,548 Vietnamese multiple-choice questions rendered as images with charts, diagrams or tables; 1,941 in scope are maths, science and geography items from graduation, sample and mock exams (the rest driving and IQ tests). Scored by accuracy."
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2026.findings-aacl.44/
+  arxiv: "2508.13680"
+  doi: 10.18653/2026.findings-aacl.44
+  huggingface: [anvo25/vmmu]
+  code: https://github.com/vytuongdang/VMMU
+  website: https://vmmu-bench.github.io/
+license: MIT
+open_data: open
+geography:
+  item_languages: [Vietnamese]
+  item_origin_countries: [VNM]
+  item_origin_note: "Exam questions from Vietnam's High School Graduation Examination, Ministry of Education and Training sample tests and provincial mock exams, collected from public Vietnamese education sites."
+  localization: native
+  lead_institution_countries: [KOR, ARE]
+  curricula: [Vietnamese National High School Graduation Examination]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [math, science, social_studies]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [image]
+  size: "1,941 exam questions in scope (456 maths, 361 physics, 302 chemistry, 341 biology, 481 geography), of 2,548 in all"
+provenance:
+  records: [r_446f40279c]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Read the dataset card, the project page and the ACL Anthology PDF (Sections on data curation and release, Appendix D). The 367 driving-test and 240 IQ questions are outside the catalog's scope. Earlier arXiv versions call the benchmark ViExam. The Hugging Face card says MIT, while the paper (Appendix D.8) says CC BY-NC 4.0 with copyright staying with the exam creators; the card value is recorded. Prompts are also given in English, but the question images are Vietnamese. Answer keys were checked by three native-speaker co-authors. Lead institutions are KAIST (KOR) and MBZUAI (ARE)."

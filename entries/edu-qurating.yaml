@@ -1,0 +1,36 @@
+id: edu-qurating
+name: Edu-QuRating
+kind: eval_framework
+year: 2026
+summary: Twenty pairwise-comparison rubric criteria for judging educational text (six general ones, plus seven each for student-facing and teacher-facing foundational literacy material), applied by an LLM judge and distilled into small scoring models.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2609.09425
+  arxiv: "2609.09425"
+  code: https://github.com/AI-for-Education/edu-qurating
+  website: https://huggingface.co/collections/AI-for-Education/edu-qurating-models
+license: MIT
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [GBR]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [not_applicable]
+  venue: preprint
+facets:
+  subjects: [any_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [rubric_llm_judge, trained_scorer]
+  rated_responses: false
+  modality: [text]
+  size: 20 criteria in three rubric families
+provenance:
+  records: [r_a224bd4394]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "The paper is mainly about filtering pretraining data and GRPO rewards; the entry is for the rubrics and scorers. The literacy rubrics follow the GEEAP reading report on low- and middle-income countries. The scorers are validated only against GPT-4.1-mini judgements (mean accuracy 0.917), not against people. The GRPO evaluation set (73 teacher tasks, grades 0-3) is not released as far as seen. License is the repository's MIT. The paper gives the affiliation (Fab AI) without a country; GBR is the organization's headquarters as known to the extractor, not from the paper."

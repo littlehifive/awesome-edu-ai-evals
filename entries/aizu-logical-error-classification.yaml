@@ -1,0 +1,47 @@
+id: aizu-logical-error-classification
+name: Novice logical error classification dataset (Aizu Online Judge)
+kind: benchmark
+year: 2024
+summary: 86 incorrect C++ submissions to introductory Aizu Online Judge problems, labeled with ten logical error types on which two annotators agreed, used to test whether LLMs can diagnose a novice's logical error.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2404.19336
+  arxiv: '2404.19336'
+  code: https://github.com/SChaeck/llm-logical-error-detection
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - KOR
+  item_origin_note: Submissions come from the public Aizu Online Judge API (ITP 1 course); the submitters' countries are not stated.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  modality:
+  - text
+  size: 86 labeled submissions across 10 error types
+  rated_responses: false
+provenance:
+  records:
+  - r_7671217f8c
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Count from Table 2; results report accuracy and false positive rate per type. Items are code; item_languages records the language of the prompts and error descriptions, inferred. The repository also holds 111 GPT-3.5 augmented samples experiments. No license file found.

@@ -1,0 +1,32 @@
+id: cengtriad
+name: CENGTriad
+kind: benchmark
+year: 2026
+summary: Scenario-based multiple-choice cybersecurity questions (UAV, autonomous driving, robotics; 80 to 9,998 per configuration) for university engineering courses, used to score learner models before and after self-reflection or LLM tutor hints, with answer-revealing hints screened out.
+readme_section: tutoring
+links: {code: 'https://github.com/maferrag/CENGTriad', website: 'https://github.com/maferrag/CENGTriad'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: four configurations of 80, 500, 2,000 and 9,998 questions
+provenance:
+  records: [r_2ae3fa8233]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: "Read the README and file listing only; the cited manuscript was not reached. Data/ holds the four JSON files. No LICENSE file appears in the repository tree although the README links one. Authors' affiliations are not given. Item generation by LLM is inferred from the README's 'assessment generation' pipeline stage. Re-checked at review: the full repository tree holds only README.md, one figure and Data/GENGTriad_{80,500,2000,10000}.json (question, four options, solution key); the LICENSE, CITATION.cff and docs/ the README names are absent, and the manuscript (Ferrag, Lakas, Debbah 2026) is not linked. Tutoring placement stands: tutor agents' hints are judged by leakage-free learner correction, with simulated learner models."

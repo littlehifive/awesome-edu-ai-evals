@@ -1,0 +1,58 @@
+id: semeval-2013-student-response-analysis
+name: SemEval-2013 Student Response Analysis (SciEntsBank and Beetle)
+kind: benchmark
+year: 2013
+summary: About 3,000 student answers to 56 basic electricity questions from a tutorial dialogue system and about 10,000 answers to 197 science assessment questions from grades 3-6, each labelled against a reference answer as correct, partially correct, contradictory, irrelevant or non-domain, with graders scored by accuracy and F1 on unseen answers, questions and domains.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/S13-2045/
+  code: https://github.com/myrosia/semeval-2013-task7
+  huggingface:
+  - nkazi/SciEntsBank
+  - nkazi/Beetle
+license: CC-BY-SA
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  - UNKNOWN
+  item_origin_note: Beetle answers come from undergraduate volunteers at a southeastern US university; SciEntsBank answers from grades 3-6 pupils in schools across North America on Lawrence Hall of Science ASK assessments (Dzikovska et al. 2012, N12-1021), so some may not be from the USA.
+  localization: native
+  lead_institution_countries:
+  - GBR
+  - USA
+  curricula:
+  - Full Option Science System (FOSS)
+origin:
+  builder_types:
+  - academic
+  - research_or_funder
+  - government
+  item_provenance:
+  - student_work
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  education_levels:
+  - primary
+  - lower_secondary
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: about 13,000 student answers to 253 questions
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list. Released before 2019 and kept because it is used to evaluate LLM graders (for example asag2024, s-grades and gradingattack in this catalog). Counts from Section 3 of the task paper after filtering; student populations from Dzikovska et al. 2012. License is from the task organizers' GitHub repository (myrosia/semeval-2013-task7), whose README says Creative Commons Attribution-Share Alike with no version; the Hugging Face datasets are third-party uploads by nkazi whose cards state CC BY 4.0, which does not match the original. Also includes a facet-level partial entailment pilot on SciEntsBank. No generative model was tested in the paper.

@@ -1,0 +1,77 @@
+id: s-grades
+name: S-GRADES
+kind: benchmark
+year: 2026
+summary: A unified benchmark of 14 essay scoring and short-answer grading datasets with standard splits, withheld test labels and a leaderboard, scoring models' grades against human scores by quadratic weighted kappa and other metrics.
+readme_section: assessment_feedback
+adapted_from:
+- asap-aes
+- asap-plus-plus
+- asap-2
+- persuade-2
+- csee
+- ricechem
+- asap-sas
+- mohler-asag
+- semeval-2013-student-response-analysis
+- os-course-grading-dataset
+links:
+  paper: https://arxiv.org/abs/2603.10233
+  arxiv: '2603.10233'
+  doi: 10.48448/9xmk-2p90
+  code: https://github.com/nlpatunt/sgrades
+  website: https://sgrades.eng.unt.edu
+  huggingface:
+  - nlpatunt/D_ASAP2
+  - nlpatunt/D_ASAP-SAS
+  - nlpatunt/D_CSEE
+  - nlpatunt/D_SciEntSBank
+  - nlpatunt/D_BEEtlE
+  - nlpatunt/D_Mohlar
+  - nlpatunt/D_Rice_Chem
+  - nlpatunt/D_OS_Dataset
+  - nlpatunt/D_Ielts_Writing_Dataset
+  - nlpatunt/D_Ielts_Writing_Task_2_Dataset
+  - nlpatunt/D_Regrading_Dataset_J2C
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  - science
+  - computer_science
+  - language_learning
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 14 datasets
+provenance:
+  records:
+  - r_354573f9a4
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: An aggregation of earlier datasets with a new protocol; the items are not new. The repository says it was published at LREC 2026. The experiments repository mentions 23 datasets; the paper's 14 is used. Test labels are held by the leaderboard. Education levels are inferred from the source datasets. No license seen; source datasets carry their own terms. The nlpatunt copies of ASAP-AES, ASAP++ and PERSUADE 2.0 are linked from those entries, so they are not repeated here.

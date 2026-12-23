@@ -1,0 +1,50 @@
+id: race-c
+name: RACE-C
+kind: benchmark
+year: 2019
+summary: 14,122 English multiple-choice reading comprehension questions on 2,708 passages from college English examinations in China, scored by accuracy.
+readme_section: multilingual_regional
+adapted_from:
+  - race
+links:
+  paper: http://proceedings.mlr.press/v101/liang19a/liang19a.pdf
+  code: https://github.com/mrcdata/race-c
+license: custom
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  curricula:
+  - China college English examinations
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - reading_literacy
+  education_levels:
+  - higher_education
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 14,122 questions on 2,708 passages
+provenance:
+  records:
+  - r_d0d3c94e03
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Released for non-commercial research. The paper tested no generative model. It extends RACE with new college-level items (together called RACE++); RACE has its own entry. Kept as a national college English exam (checkpoint-1 exception for China's College English Test). Counts are from data.zip.

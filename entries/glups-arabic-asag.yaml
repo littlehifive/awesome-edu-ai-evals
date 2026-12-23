@@ -1,0 +1,46 @@
+id: glups-arabic-asag
+name: GLUPS-ASAG Arabic Short Answer Grading Dataset
+kind: benchmark
+year: 2023
+summary: 1,276 Arabic short answers by Moroccan sixth-grade pupils to 18 Islamic education questions, each graded 0 to 2 by a teacher; automatic graders are scored by accuracy, precision, recall and Cohen's kappa against the teacher's grades.
+readme_section: assessment_feedback
+links:
+  paper: https://ijece.iaescore.com/index.php/IJECE/article/download/31253/17141
+  doi: 10.11591/ijece.v14i1.pp841-853
+  code: https://github.com/FSTT-LIST/GLUPS-ASAG-Dataset
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - Arabic
+  item_origin_countries:
+  - MAR
+  localization: native
+  lead_institution_countries:
+  - MAR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - other_subject
+  education_levels:
+  - primary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1,276 graded answers to 18 questions
+provenance:
+  records:
+  - r_2841db77b1
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Year is the GitHub repository's creation (2023); the paper appeared in IJECE vol. 14 (2024). Religious education is filed as other_subject. The paper tests LSTM, transformer and BERT classifiers only, no generative model. The paper calls the questions part of the Islamic education course and its conclusion mentions one chapter of the fifth-grade curriculum while participants were sixth graders. The repository holds one .ods file; the paper's train/test split is not stated as released. The grading teacher's location is not stated separately.

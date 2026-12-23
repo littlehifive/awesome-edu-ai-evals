@@ -1,0 +1,33 @@
+id: recipe4u
+name: RECIPE4U
+kind: benchmark
+year: 2023
+summary: 4,330 utterances of 212 Korean college EFL students revising essays with ChatGPT over a semester, with 13 student-intent labels and students' satisfaction ratings of the replies, used to score intent detection and satisfaction estimation.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2403.08272', arxiv: '2403.08272', doi: 10.63317/294wito6d2sp, website: 'https://zeunie.github.io/RECIPE4U/', code: 'https://github.com/zeunie/RECIPE4U'}
+license: null
+open_data: gated
+geography:
+  item_languages: [English, Korean]
+  item_origin_countries: [KOR]
+  rater_countries: [KOR]
+  localization: native
+  lead_institution_countries: [KOR]
+origin:
+  builder_types: [academic]
+  item_provenance: [real_user_queries, student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 504 dialogues, 4,330 utterances (1,913 student, 2,417 ChatGPT) from 212 students
+provenance:
+  records: [r_c3a9be8bf0, r_385a1c8454]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Access is through a Google Form linked from the project page. No license stated. Intent was labeled by the four authors; satisfaction is each student's own 5-point rating of the preceding ChatGPT reply, hence rated_responses true. rater_countries assumes the authors (KAIST) and students in South Korea. Fine-tuned mBERT and XLM-R (5-fold) and GPT-3.5 and GPT-4 prompts are evaluated; there is no fixed test split. Merged in review from the entry for ChEDDAR (arXiv 2309.13243, September 2023), the earlier version of this paper with the same 212 students and 1,913 student utterances (508 dialogues there); arXiv marks 2403.08272 as its new version, and the GitHub repository README also cites the GAIED at NeurIPS 2023 workshop paper. Year is the ChEDDAR preprint's. ChEDDAR's stated release link github.com/zeunie/ChEDDAR returned 404 on 2026-12-23; the data now comes through the RECIPE4U consent form.

@@ -1,0 +1,32 @@
+id: tutor-agents-comparison-benchmark
+name: Educational Programming Tutor Agent Benchmark (Agents Comparison)
+kind: benchmark
+year: 2026
+summary: 64 labelled messages to a programming tutor agent (ordinary and code questions, off-topic, unclear and prompt-injection inputs, in English and some Arabic), scored on routing, injection resistance, reply format and LLM-judged answer quality.
+readme_section: safety
+links: {code: 'https://github.com/NasserHossam/Agents-comparison-', website: 'https://github.com/NasserHossam/Agents-comparison-'}
+license: null
+open_data: open
+geography:
+  item_languages: [English, Arabic]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [EGY]
+origin:
+  builder_types: [individual]
+  item_provenance: [researcher_written]
+  venue: grey_literature
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 64 cases
+provenance:
+  records: [r_3381f8fd66]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Repository only, no paper; created 2026-11. No license file. The author's country is from the GitHub profile (Alexandria, Egypt). Cases are written in benchmark/data/build_cases.py. Much of the set tests input routing and injection handling rather than tutoring quality.

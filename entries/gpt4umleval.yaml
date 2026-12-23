@@ -1,0 +1,34 @@
+id: gpt4umleval
+name: GPT4UMLEval
+kind: benchmark
+year: 2024
+summary: Use case, class and sequence diagrams (120 in all) from the course reports of 40 software engineering undergraduates at Wuhan University, with human scores on 11 criteria against which GPT's grading of the diagram images is compared.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2412.17200', arxiv: '2412.17200', code: 'https://github.com/RorschachXR/GPT4UMLEval'}
+license: CC-BY
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: Students majoring in software engineering at Wuhan University (Section 3.1).
+  rater_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 40 student reports, 120 UML diagrams
+provenance:
+  records: [r_203fd65ef0]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: arXiv v1 December 2024; the latest version is v4 (November 2025), whose comment says it is accepted by Journal of Systems and Software. The repository holds 40 reports and ScoreData.xlsx with human and GPT subscores for use case, class and sequence diagrams (maximum 11). Scores were given by the authors (two graders after a calibration round); rater country is inferred from their Wuhan affiliations. eval_methods (score difference and discrepancy types against human scores) is read from Sections 3-4. Students were allowed to use LLMs to draw or refine diagrams (Section 3.1). Some sampled reports contain Chinese text, ChatGPT chat logs and student identifiers. The repository README says Creative Commons Attribution without a version.

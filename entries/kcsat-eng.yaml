@@ -1,0 +1,51 @@
+id: kcsat-eng
+name: KCSAT-ENG
+kind: benchmark
+year: 2024
+summary: "About 3,300 English-section questions from Korea's College Scholastic Ability Test (CSAT) and its mock exams, in 22 question types, with passages, options, answers and Korean explanations, built to fine-tune and evaluate LLMs that generate CSAT-style test questions, answers and explanations."
+readme_section: teaching_materials
+links:
+  paper: https://doi.org/10.1109/access.2025.3570567
+  doi: 10.1109/access.2025.3570567
+  code: https://github.com/pullwall/KCSAT-ENG
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Korean
+  item_origin_countries:
+  - KOR
+  curricula:
+  - CSAT
+  localization: native
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 3,301 question-generation instances in 22 task types; about 3,300 explanation-generation instances in 21 task types (same exam items, second format)
+provenance:
+  records:
+  - r_41c479744d
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: low
+  notes: "Restored in review (rq-30). Pass 1 excluded it as model_or_method with no release seen; the GitHub repository pullwall/KCSAT-ENG (created August 2024, README: the dataset was released publicly) holds the items as JSON instruction files: Question_Generation (fields question, source passage, passage, options, answer) and Explanation_Generation (question, passage, options, Korean translation and explanation). Counts were taken from the files; one explanation file (summary-completion type) is malformed JSON, about 154 instances counted by pattern. No train/test split is marked in the repository. The IEEE Access paper (2025, gold open access) could not be read: IEEE Xplore refused the automated request (HTTP 418), so only the abstract was used. The abstract reports QG and answer-generation gains over non-fine-tuned LLaMA-3-8B-Instruct without naming the metric; eval_methods are inferred from the answer keys and reference questions. Who wrote the explanations (human or LLM) is not stated. Lead institution (Hongik University, Korea) taken from OpenAlex author affiliations. Repository has no license; the exam items' terms are not stated. Year is the repository release; the paper is 2025."

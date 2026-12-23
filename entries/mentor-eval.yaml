@@ -1,0 +1,65 @@
+id: mentor-eval
+name: MentorEval
+kind: benchmark
+year: 2025
+summary: 57,444 student essays and short answers in English, Portuguese and Arabic from six earlier public datasets under one schema, where a model grades them and is scored against the human grades.
+readme_section: assessment_feedback
+adapted_from:
+- asap-aes
+- asap-2
+- ellipse
+- ar-asag
+- mohler-asag
+- pt-asag-2018
+links:
+  paper: https://hdl.handle.net/20.500.14468/31689
+  report: https://hdl.handle.net/20.500.14468/31689
+  huggingface:
+  - alvaro-francisco-gil/mentor-eval
+  code: https://github.com/alvaro-francisco-gil/mentor-eval
+  website: https://alvaro-francisco-gil.github.io/mentor-eval/
+license: GPL
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Portuguese
+  - Arabic
+  item_origin_countries:
+  - USA
+  - BRA
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - ESP
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  venue: grey_literature
+facets:
+  subjects:
+  - writing
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 57,444 responses across 6 datasets
+provenance:
+  records:
+  - r_524791610a
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: 'UNED master''s thesis. It aggregates ASAP, ASAP 2.0, ELLIPSE, Mohler, PT-ASAG 2018 and AR-ASAG with no new items; kept as its own entry for the unified schema, tasks and leaderboard. The dataset card gives conflicting split sizes (metadata: 53,084 train, 4,270 benchmark, 90 dev; text: 11,489 train, 45,955 test). Source datasets keep their own licenses (GPL, CC BY 4.0, CC BY-NC). The thesis record gives only the abstract.'

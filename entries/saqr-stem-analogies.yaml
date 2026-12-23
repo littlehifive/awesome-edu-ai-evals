@@ -1,0 +1,47 @@
+id: saqr-stem-analogies
+name: STEM Analogy Quality Rubric (SAQR) analogy evaluation set
+kind: benchmark
+year: 2026
+summary: 64 grade 8-12 physics, chemistry, biology and math concepts (20 also in Hindi), each with a standard explanation and a comprehension question, for generating teaching analogies that a panel of LLM judges scores on the five-dimension STEM Analogy Quality Rubric (SAQR), with planted good-to-wrong probe analogies to check the judges.
+readme_section: teaching_materials
+links:
+  paper: https://www.preprints.org/manuscript/202610.0397/v1
+  doi: 10.20944/preprints202610.0397.v1
+  code: https://github.com/Sriharsha-Meduri/Automatic-Analogy-Generation-STEM
+license: null
+open_data: open
+geography:
+  item_languages: [English, Hindi]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: Concepts are general school STEM topics written for "Class 8 to 12" students; no curriculum or exam is named. The Hindi set is a paired 20-concept subset of the English one.
+  localization: mixed
+  lead_institution_countries: [IND]
+  subsets:
+  - name: English
+    languages: [English]
+    countries: [GLOBAL]
+    localization: native
+    size: 64 concepts (16 each in physics, chemistry, mathematics and biology), one multiple-choice comprehension question each, plus 5 probe concepts with good, decent, vague and wrong analogies
+  - name: Hindi
+    languages: [Hindi]
+    countries: [GLOBAL]
+    localization: translated
+    size: 20 concepts
+origin:
+  builder_types: [academic, unknown]
+  item_provenance: [researcher_written]
+  venue: preprint
+facets:
+  subjects: [science, math]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [rubric_llm_judge, mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 64 English concepts and 20 Hindi concepts, with 5 probe sets of planted analogies
+provenance:
+  records: [r_bca89cb429]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: "Restored in review from an excluded candidate (r1-c1845). The preprint on preprints.org returned 403, so the entry rests on the abstract and the GitHub repository (README, data/rubric.json, data/concepts_all.json, data/concepts_hi.json, data/probe_discrimination.json). SAQR v1.1 has five dimensions (conceptual accuracy, clarity, memorability, absence of misleading simplification, overall usefulness), each scored 1-5 with anchored descriptions at 1, 3 and 5. Scoring in the study: a four-model judge panel of small open models gives comparative rankings (primary) and absolute SAQR scores (secondary); the probe sets test whether judges catch a deliberately wrong analogy; the comprehension questions are answered by LLM student models with and without the analogy. No human ratings are included. Grades in the concept file run 8 to 12 (mostly 10 and 11). The README does not say who wrote the concepts, explanations and questions; researcher_written is inferred, and the probe analogies were planted by the authors. Authors are from Oviqo (India; organization type not stated) and IIM Shillong. The repository states no license."

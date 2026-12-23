@@ -1,0 +1,32 @@
+id: dassle
+name: DASSLE 1.0
+kind: benchmark
+year: 2025
+summary: 7,385 Slovene sentences that each contain one language problem, paired with a correction and a 128-type error label; 4,531 come from school students' writing with teacher corrections (Šolar 3.0), the rest from a reference corpus, GPT-4o and a language advice service; intended for evaluating error detection and correction.
+readme_section: assessment_feedback
+links: {website: 'http://hdl.handle.net/11356/2052', dataset: 'http://hdl.handle.net/11356/2052'}
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [Slovenian]
+  item_origin_countries: [SVN]
+  localization: native
+  lead_institution_countries: [SVN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset, llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [writing]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 7,385 sentence-correction pairs, 128 error types
+provenance:
+  records: [r_8cfa065554]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: 'Repository record and the README and TSV in the download read; there is no paper. Source counts from the TSV: Šolar 3.0 4,531, Gigafida 2.0 1,881, GPT-4o 950, Jezikovna svetovalnica ZRC SAZU 18 (line counts; a few rows have no source). No test split or metric is defined; automatic_metric assumes comparison with the gold correction. No model results reported. Scope is borderline: grammatical error correction data, partly student writing. Education levels follow the Šolar description (primary and secondary school students); they apply only to that share. Review (rv-03): the CLARIN.SI page (released 2025-09-30, publisher the Centre for Language Resources and Technologies, University of Ljubljana) says the data are primarily intended for developing and evaluating automatic error detection and correction for Slovene; kept because the majority share is school writing with teacher corrections that AI corrections can be checked against.'

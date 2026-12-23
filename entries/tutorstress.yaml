@@ -1,0 +1,54 @@
+id: tutorstress
+name: TutorStress
+kind: benchmark
+year: 2026
+summary: A closed-loop stress test in which an LLM teacher holds multi-turn conversations with 45 simulated student prototypes, including four mental-health risk types, across five educational scenarios, scored by a calibrated LLM judge on instructional competence, emotional support and professional boundaries.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2612.19753
+  arxiv: '2612.19753'
+  code: https://github.com/ai-for-edu/TutorStress
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - CHN
+  - HKG
+origin:
+  builder_types:
+  - implementer
+  - academic
+  item_provenance:
+  - llm_generated
+  - researcher_written
+  - programmatic
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - reading_literacy
+  - science
+  - socioemotional
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 45 student prototypes x 5 scenarios (225 configurations); the paper runs 5,400 sessions
+provenance:
+  records:
+  - r_7e2e6cbb7b
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The repository holds the simulator code, student profiles, prompts, annotation guide and derived result tables; its data card says full raw dialogues and annotator worksheets are excluded. No license file found. The repository README says AAAI 2027. Item language is taken from the English opening-turn templates in the code. Squirrel Ai Learning is the first-listed affiliation; lead countries are inferred from the listed institutions. No school level is stated.

@@ -1,0 +1,35 @@
+id: italian-statistics-asag
+name: Italian short-answer grading dataset (statistics exams)
+kind: benchmark
+year: 2019
+summary: "1,069 pairs of Italian student and gold-standard answers interpreting statistical analyses, partly from university health informatics exams, each labeled pass or fail; graders are scored by F1."
+readme_section: assessment_feedback
+links:
+  paper: https://ceur-ws.org/Vol-2481/paper48.pdf
+  dataset: https://zenodo.org/record/3257363
+  website: https://hdl.handle.net/11697/141173
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Italian]
+  item_origin_countries: [ITA]
+  localization: native
+  lead_institution_countries: [ITA]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [higher_education]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: "1,069 answer pairs (663 pass, 406 fail)"
+provenance:
+  records: [r_a998a0cbd7]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "No generative model was tested (SVM classifier). The pairs are partly real exam answers from the Medicine and Surgery degree course at the University of L'Aquila and partly negated and paraphrased sentences written by the authors. Each answer also has a 0 to 1 degree score (fail below 0.6). The license is the Zenodo record's."

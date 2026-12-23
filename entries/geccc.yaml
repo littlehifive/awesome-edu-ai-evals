@@ -1,0 +1,56 @@
+id: geccc
+name: Grammar Error Correction Corpus for Czech (GECCC)
+kind: benchmark
+year: 2022
+summary: 83,058 Czech sentences from essays by native pupils, Romani children and teenagers and non-native learners, plus informal website discussions, with expert corrections and train, development and test splits, for grammatical error correction scored on edits against the gold corrections.
+readme_section: assessment_feedback
+adapted_from:
+- akces-gec
+links:
+  paper: https://arxiv.org/abs/2201.05590
+  arxiv: '2201.05590'
+  doi: 10.1162/tacl_a_00470
+  website: http://hdl.handle.net/11234/1-4639
+  code: https://github.com/ufal/errant_czech
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages:
+  - Czech
+  item_origin_countries:
+  - CZE
+  item_origin_note: Learner essays come from the Czech AKCES corpora and MERLIN; web texts from Czech Facebook and news site discussions.
+  localization: native
+  lead_institution_countries:
+  - CZE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - web_forum
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 83,058 sentences (66,673 train, 8,478 development, 7,907 test)
+provenance:
+  records:
+  - r_297e8a600b
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Re-annotates and extends AKCES-GEC (see akces-gec), whose splits are kept. Five senior humanities undergraduates annotated development and test data; test sentences have two annotations. Their location isn't stated. Human judgements of five GEC systems' outputs were collected for a metric meta-evaluation (Section 5), but no statement that they are released was found, so rated_responses is false. The paper tested GEC systems including Transformers, not chat LLMs. Education levels follow the native essays (elementary and secondary schools); the second-learner ages aren't stated. License from the LINDAT record.

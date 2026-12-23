@@ -1,0 +1,59 @@
+id: edupersona
+name: EduPersona
+kind: benchmark
+year: 2025
+summary: 1,308 classroom dialogue rounds (12,814 teacher-student turns) in Chinese and English from junior secondary and elementary classrooms and online lessons, expanded into ten student personas, testing LLM virtual students on behavior labels, student realism and persona consistency.
+readme_section: tutoring
+adapted_from:
+- ncte-transcripts
+- tscc-v2
+links:
+  paper: https://arxiv.org/abs/2510.04648
+  arxiv: '2510.04648'
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - CHN
+  - USA
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - SGP
+  item_origin_note: Chinese lessons from China's Smart Education platform; math from TIMSS videos (seven countries) and the US NCTE corpus; English from TSCC v2.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - human_teaching_transcripts
+  - llm_generated
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - reading_literacy
+  - language_learning
+  education_levels:
+  - primary
+  - lower_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  - simulated_learner
+  rated_responses: false
+  modality:
+  - text
+  size: 1,308 dialogue rounds (12,814 turns), about 10x with persona variants
+provenance:
+  records:
+  - r_1de954f381
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: 'The authors say code and data will be released upon acceptance. Levels: junior secondary (Chinese lessons) and elementary (NCTE); the level of the English online lessons is not stated. Review (rq-04): no public release found on GitHub; adapted_from lists the NCTE and TSCC v2 source corpora (TIMSS video transcripts have no entry).'

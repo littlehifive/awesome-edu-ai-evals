@@ -1,0 +1,51 @@
+id: koch-cohesion-writing-feedback-ptbr
+name: Koch textual-cohesion writing-feedback benchmark (Brazilian Portuguese)
+kind: benchmark
+year: 2026
+summary: 13 synthetic Brazilian Portuguese student texts for grades 8-9, each with a planted cohesion problem (three are positive controls), on which a tutor model's feedback is scored for output-format conformance and metalinguistic focus, with teachers' reference feedback and two teachers' codings released.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.5753/jbcs.2026.8589
+  doi: 10.5753/jbcs.2026.8589
+  code: https://github.com/RandMelville/slm-writing-feedback-tutor-ptbr
+  dataset: https://doi.org/10.5281/zenodo.20388846
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Portuguese
+  item_origin_countries:
+  - BRA
+  localization: native
+  lead_institution_countries:
+  - BRA
+  item_origin_note: Researcher-written scenarios based on works of Brazilian literature used in the lower-secondary curriculum.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  - educator_written
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 13 scenarios; 65 teacher feedback turns; 312 model responses, 39 of them coded by two teachers
+provenance:
+  records:
+  - r_9159ab773a
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Data are CC BY 4.0 and code MIT per the paper's availability statement. The automatic adherence screen is a lexical match on Koch's terminology; the paper reports it agrees poorly with the two teachers (kappa 0.28 and 0.43; teachers 0.72). Teacher panel and coder countries are not stated, so rater_countries is omitted. The llm_generated provenance refers to the released model responses.

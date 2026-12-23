@@ -1,0 +1,33 @@
+id: geosqa
+name: GeoSQA
+kind: benchmark
+year: 2019
+summary: 4,110 Chinese multiple-choice geography questions on 1,981 scenarios with diagrams, from Gaokao and mock exams, with hand-written diagram descriptions, scored by answer accuracy.
+readme_section: multilingual_regional
+links: {paper: 'https://aclanthology.org/D19-1597/', doi: 10.18653/v1/d19-1597, website: 'http://ws.nju.edu.cn/gaokao/geosqa/1.0/'}
+license: null
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [Gaokao]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [social_studies]
+  education_levels: [upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: 4,110 questions on 1,981 scenarios
+provenance:
+  records: [r_db175284ce]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'No generative model was tested: the paper''s baselines are retrieval, entailment and reading-comprehension methods. Diagram descriptions were written by 30 undergraduates and audited by 3 senior annotators. Download links are on the project page; no license stated there or in its README.'

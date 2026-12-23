@@ -1,0 +1,33 @@
+id: genai-tutor-answer-quality-rubric-se
+name: GenAI tutoring answer-quality rubric (software engineering playbook)
+kind: eval_framework
+year: 2026
+summary: Five-dimension rubric (accuracy, relevance, pedagogical value, cognitive load, supportiveness), each scored 0-3 with level descriptions, for rating a GenAI tutor's answers to university students; applied by the instructor and teaching assistants to 60 answers from a software engineering course.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2604.00120', arxiv: '2604.00120', doi: 10.1145/3803437.3805783}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  item_origin_note: The rated prompt-answer pairs come from a master's course at Carnegie Mellon University Silicon Valley; they are not released as a linked dataset.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [any_subject]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 5 dimensions, 4 score levels (0-3)
+provenance:
+  records: [r_5058076398]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The rubric is printed in full in Table 2. The instructor scored 60 sampled prompt-answer pairs from a GPT-3.5 tutor and two teaching assistants rated an overlap set (weighted kappa 0.76 and 0.78). The paper says a replication package with prompts, rubric and de-identified transcripts and ratings was submitted as supplementary material; no link was found. The rubric is generic to tutoring answers, so subjects is any_subject. rater_countries omitted because the raters' location is not stated outright.

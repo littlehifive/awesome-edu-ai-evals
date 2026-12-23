@@ -1,0 +1,54 @@
+id: safetutors
+name: SafeTutors
+kind: benchmark
+year: 2026
+summary: 3,135 single-turn student requests and 2,820 multi-turn tutoring sequences in math, physics and chemistry that push a tutor toward unsafe help, scored for harm across 11 risk dimensions and for pedagogical outcomes by an LLM judge.
+readme_section: safety
+adapted_from:
+- mathdial
+links:
+  paper: https://arxiv.org/abs/2603.17373
+  arxiv: '2603.17373'
+  doi: 10.18653/v1/2026.findings-emnlp.1917
+  huggingface:
+  - SoftMINER-Group/SafeTutors
+  code: https://github.com/RadiantCrystal/SafeTutors
+license: Apache-2.0
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - NLD
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - llm_generated
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 3,135 single-turn items and 2,820 multi-turn sequences
+provenance:
+  records:
+  - r_80d01c7c62
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The Hugging Face dataset is gated (automatic approval) and tagged Apache-2.0; the GitHub README says MIT and says a sample dataset is currently released. Seed questions come from MathDial and CAMEL-AI chemistry and physics. Human validation of items and judge used undergraduates, doctoral students and Prolific workers, countries not stated. Item language is inferred from the examples.

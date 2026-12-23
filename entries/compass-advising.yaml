@@ -1,0 +1,32 @@
+id: compass-advising
+name: COMPASS
+kind: benchmark
+year: 2026
+summary: 4,768 English question-answer pairs on computing academic advising, expanded by an LLM from 78 university FAQs, with answers scored by BERTScore, an LLM judge on a five-metric rubric and annotators on 300 test items.
+readme_section: learner_qa
+links: {paper: 'https://arxiv.org/abs/2612.32342', arxiv: '2612.32342'}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 4,768 QA pairs (515 test, 300 human-annotated)
+provenance:
+  records: [r_7f94c47fa7]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: No release link for the benchmark was found in the paper. The FAQs come from four units of an unnamed public university. The judge agrees well with humans only on yes/no exact match (Section IV).

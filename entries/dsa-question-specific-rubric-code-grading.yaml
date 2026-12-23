@@ -1,0 +1,49 @@
+id: dsa-question-specific-rubric-code-grading
+name: Question-specific rubric code grading dataset (DSA)
+kind: benchmark
+year: 2025
+summary: 150 student code submissions to 25 data structures and algorithms problems from GeeksforGeeks, with question-specific rubrics and two human graders' marks and feedback; LLM graders are scored by correlation, agreement and leniency against the human marks.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2503.23989
+  arxiv: '2503.23989'
+  doi: 10.1145/3702652.3744220
+  code: https://github.com/codeeval18/rubric-code-eval
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Problems and submissions come from the GeeksforGeeks practice website; submitter locations are not stated.
+  localization: unknown
+  lead_institution_countries:
+  - IND
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 150 submissions (25 problems, 6 each)
+provenance:
+  records:
+  - r_cd4b677e52
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read paper excerpts (arXiv v3) and listed the repository. Only the DSA set is released (DSA-Dataset.zip, with separate Grader-1 and Grader-2 folders); the paper's second set of 80 undergraduate object-oriented programming submissions is not in the repository. No license file. Graders are described as final-year students; their location is not stated. The DSA submissions are called student submissions but were selected from a practice website by outcome category (correct, wrong, time limit, compile error). curriculum_textbook covers the exercise-bank problems.

@@ -1,0 +1,64 @@
+id: edugpt-grading-benchmark
+name: EduGPT paired grading benchmark
+kind: benchmark
+year: 2026
+summary: 15,938 pairs of human-graded student answers (31,876 answers) in seven languages, drawn from public short-answer grading datasets, on which an LLM grader is scored by how consistently it ranks each pair as human graders did and by weighted RMSE.
+readme_section: assessment_feedback
+adapted_from:
+- bea-2026-german-short-answer
+- ar-asag
+- pt-asag-2018
+- jorgpt-student-answers
+- sas-bench
+- asap-sas
+- semeval-2013-student-response-analysis
+- saf-short-answer-feedback
+- mohler-asag
+links:
+  paper: https://doi.org/10.1016/j.ipm.2026.105027
+  doi: 10.1016/j.ipm.2026.105027
+  dataset: https://doi.org/10.6084/m9.figshare.31292422
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Chinese
+  - English
+  - German
+  - Portuguese
+  - Spanish
+  - Hindi
+  - Arabic
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - CHN
+  item_origin_note: Reuses answers from PT_ASAG, a BEA 2026 set, jorGPT, SAS-Bench, ScAA-Hindi, ASAP-SAS, AR-ASAG, Powergrading, SciEntsBank, ADS, LE, Beetle, SAF and Mohler; the figshare record gives no countries.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - student_work
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 15,938 answer pairs (31,876 graded answers), 7 languages
+provenance:
+  records:
+  - r_3e9fa35eba
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: "The figshare record's citation file names the paper, EduGPT (Information Processing & Management 64(1), 2027, DOI 10.1016/j.ipm.2026.105027; closed access, not read). Authors are at East China Normal University per OpenAlex. The benchmark is one part of the paper, built to validate its LLM grading step. Review counted Benchmark.csv: 31,876 graded answers by data_source (PT_ASAG_2018 6,994; BEA 2026 German 6,516; jorGPT 2,980; SAS-Bench 2,928; ScAA-Hindi 2,744; ASAP-SAS 2,274; AR-ASAG 2,106; Powergrading 1,652; SciEntsBank 1,362; ADS 1,208; LE 514; Beetle 270; SAF 186; Mohler 142), with group_id pairing and weights. Education levels are left unspecified because the sources span school and university. No license value in the figshare record. data.rar (course deployment data) was not opened."

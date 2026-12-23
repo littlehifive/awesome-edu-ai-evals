@@ -1,0 +1,53 @@
+id: enem-2022-2024
+name: ENEM 2022-2024 (Maritaca)
+kind: benchmark
+year: 2023
+summary: 540 multiple-choice questions from Brazil's 2022 to 2024 ENEM exams, with image files and accessibility-booklet text descriptions of figures for text-only models, scored by answer accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2303.17003
+  arxiv: '2303.17003'
+  huggingface:
+  - maritaca-ai/enem
+  code: https://github.com/piresramon/gpt-4-enem
+  report: https://arxiv.org/abs/2311.14169
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Portuguese
+  - English
+  item_origin_countries:
+  - BRA
+  localization: native
+  lead_institution_countries:
+  - BRA
+  curricula:
+  - ENEM
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 540 questions (180 per year)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list (round 3). The ENEM 2022 set was introduced by Nunes et al. (arXiv 2303.17003); arXiv 2311.14169 (Pires et al.) added figures and descriptions, and the repository later added 2023 and 2024. License is from the Hugging Face card (the GitHub repository is MIT). Counts from the Hugging Face size endpoint. English is for foreign-language questions seen in the 2024 file. The same exams are in enem-vl (gated); this set is kept for its open download and figure descriptions. The relevant parts of 2303.17003 were read, not 2311.14169.

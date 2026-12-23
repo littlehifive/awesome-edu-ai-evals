@@ -1,0 +1,32 @@
+id: math-nation-rag-qa
+name: Math Nation RAG tutoring responses (DigitalHarborFoundation)
+kind: benchmark
+year: 2023
+summary: 51 real student algebra and geometry questions from the Math Nation discussion board with LLM tutor answers under three textbook-grounding conditions, ranked for preference and rated for groundedness by 9 educators and ed-tech designers.
+readme_section: learner_qa
+links: {paper: 'https://arxiv.org/abs/2310.03184', arxiv: '2310.03184', doi: 10.48550/arxiv.2310.03184, code: 'https://github.com/DigitalHarborFoundation/rag-for-math-qa'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [implementer, academic]
+  item_provenance: [real_user_queries]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [educator_rating, automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 51 student questions; 153 ranked and groundedness-rated responses with 3-4 ratings per question
+provenance:
+  records: [r_6dd385fc7b]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper is a study of retrieval-augmented generation rather than a named benchmark; included because questions, generations and human ratings are released (data/derived). Venue is the NeurIPS 2023 GAIED workshop, per the repo README. Automated groundedness metrics are K-F1++, BERTScore and BLEURT. Rater locations are not stated. MIT license from the repo. Lead country from the first author (Digital Harbor Foundation) and last (University of Florida).

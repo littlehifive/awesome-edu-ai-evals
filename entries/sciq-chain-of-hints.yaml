@@ -1,0 +1,51 @@
+id: sciq-chain-of-hints
+name: SciQ Chain-of-Hints Evaluation
+kind: benchmark
+year: 2025
+summary: Hint-chain generation on science question-answer pairs taken from SciQ (1,000 for automatic scoring on information gain, redundancy, consistency, readability and answer leakage, and 30 for a study in which 41 participants rated hints), for tutoring that guides learners without revealing the answer.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2510.21087
+  arxiv: '2510.21087'
+  code: https://github.com/anubhav-jangra/scientific-hint-generation
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Questions come from the SciQ dataset; the paper does not state their country.
+  rater_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - science
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  - annotator_rating
+  rated_responses: true
+  modality:
+  - text
+  size: 1,000 question-answer pairs for automatic evaluation; 30 questions and 1,149 rated hints in the human study
+provenance:
+  records:
+  - r_10b2d0b3e7
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Latest arXiv version (v2, February 2026) is titled ''Designing and Evaluating Chain-of-Hints for Scientific Question Answering''. The repository has data/SciQ-HintGen/valid.json (1,000 items) and test.json (1,000 items) with pre-generated hints, the metric code and the study responses. Which file serves which split was not checked beyond the count. No license file for the repository (only the bundled AlignScore code has one). Education level: the paper targets secondary/high school science, though it says SciQ spans elementary to introductory college. Participants were recent high school graduates and university students living in the United States. rated_responses is true because the release includes participants'' feedback on model hints.'

@@ -1,0 +1,49 @@
+id: iep-material-adaptation-rubric
+name: Constraint-grounded IEP material adaptation rubric
+kind: eval_framework
+year: 2026
+summary: Six-dimension rubric (sensory load, language fit, structural predictability, cognitive chunking, interest integration, content fidelity) with literature anchors and machine-checkable proxies, plus a per-student constraint checker, for LLM adaptations of lessons to a student's IEP; a three-LLM panel scores 1-5 on 20 materials x 6 profiles in Chinese and English.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2612.20010
+  arxiv: '2612.20010'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+  item_origin_note: The six student profiles were hand-written from interviews with teachers at a college of special education whose location is not stated; Chinese is called the deployment language.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: preprint
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 6 rubric dimensions; test grid of 20 source materials x 6 student profiles x 2 languages
+provenance:
+  records:
+  - r_7863df1e1c
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Restored in review (pass 1 excluded it as model_or_method). Table 1 prints the five critic dimensions and the judge-only content-fidelity dimension, each with its literature anchor (e.g. TEACCH, cognitive load theory, WCAG 2.1) and machine proxy; score levels beyond the 1-5 range are not given. Rule-verified constraint pass rate is computed by a deterministic checker compiled from each profile; quality is rated by a panel of three Gemini models. Judge scores correlate with rule pass rate (Pearson r about 0.54 over 1,395 Chinese-side cells) and panelists rate within one point on 96% of cells; no human expert rating yet (a blind teacher study is described as underway). The abstract says code and data are in the supplementary materials; no supplement or repository link was found on arXiv, so open_data is described_only for the rubric. Subjects and school levels of the 20 source materials are not stated. Authors at Northeast Normal University and Southwestern University of Finance and
+    Economics.

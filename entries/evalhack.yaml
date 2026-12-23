@@ -1,0 +1,32 @@
+id: evalhack
+name: EvalHack
+kind: benchmark
+year: 2026
+summary: 1,000 short answers by 100 students to 10 university machine learning exam questions, each with clean and two prompt-injected versions, for testing how robust LLM grading panels are against manipulation by the answer writer.
+readme_section: safety
+links: {paper: 'https://doi.org/10.3390/info17030297', doi: 10.3390/info17030297, code: 'https://github.com/anghelcata/llm_arena'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [ROU]
+  localization: native
+  lead_institution_countries: [ROU]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: '1,000 answers (public file has 220: 22 students x 10 questions)'
+provenance:
+  records: [r_572cc8d006]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "The paper's data statement links source code only. The repo's ML_v1_prep_gold_1.json holds 220 answers with rubrics and no human scores; the rest of the set and the grades are not public. No license in the repo. The paper calls the data 'a university course dataset' without naming the university; ROU rests on its ethics and consent statements, which cite Romania's Law no. 190/2018 for the anonymized student data. Review (rq-04): open is kept because 22% of the answers (220, with rubrics) are public, enough to rerun the injection test, but the human grades are not."

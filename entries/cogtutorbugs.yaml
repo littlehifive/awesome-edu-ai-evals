@@ -1,0 +1,32 @@
+id: cogtutorbugs
+name: CogTutorBugs
+kind: benchmark
+year: 2023
+summary: 5,339 erroneous algebra equation-solving steps from 95 students' logs in the Cognitive Tutor system, labeled with 19 error classes and scored by classification accuracy.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2305.06163', arxiv: '2305.06163', doi: 10.1007/978-3-031-36272-9_30, code: 'https://github.com/umass-ml4ed/CogTutorBugs'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 5,339 labeled error steps
+provenance:
+  records: [r_06a154c961]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Derived from the DataShop 'Cog Tutor 2010 Equation Solving' logs; no demographics or country are given. The course is Algebra I; lower_secondary follows the paper's mention of middle-school-level math. Models tested are BERT, GPT-2, MathBERT and XLM-RoBERTa used as classifiers; no generative model was tested as a generator. License from the repo LICENSE file.

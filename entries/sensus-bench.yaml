@@ -1,0 +1,36 @@
+id: sensus-bench
+name: SENSUS Bench 1.0
+kind: benchmark
+year: 2026
+summary: 76 synthetic grade 4 and 5 fraction and decimal cases, each with a learner's work and explanation, where a tutor model's single reply is marked against a case-specific checklist by two LLM graders.
+readme_section: tutoring
+links:
+  huggingface: [Lorm-Labs/sensus-bench-v1]
+  code: https://github.com/lorm-labs/sensus-bench-1.0
+  website: https://github.com/lorm-labs/sensus-bench-1.0
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [USA]
+  curricula: [Common Core]
+origin:
+  builder_types: [industry_lab, academic]
+  item_provenance: [llm_generated]
+  venue: grey_literature
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 76 evaluation cases (plus 1,015 synthetic training conversations)
+provenance:
+  records: [r_0175f4a053]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: "From the GitHub README, evaluation README and HF card. The technical report is on lorm.ai, whose site terms bar automated access, so it was not used (listed in data/claude_off_limits.yaml). The card says learners, questions and replies are synthetic but not how they were produced; llm_generated is inferred. lead_institution_countries USA rests on the card's citation of an author at Georgetown University; Lorm Labs' own location was not taken from a permitted source. Review (2026-12-23) re-read the GitHub README and evaluation README only: the technical report's citation lists its author's institution as Georgetown University, so academic was added to builder_types; each case carries a Common Core standard code, a checklist, critical errors and a reference reply; recorded replies carry LLM grader marks only."

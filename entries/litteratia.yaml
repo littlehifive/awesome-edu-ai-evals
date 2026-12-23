@@ -1,0 +1,33 @@
+id: litteratia
+name: LitteratIA L2 French feedback evaluation
+kind: benchmark
+year: 2026
+summary: Queries from adult learners of French with pairs of LLM answers that learners and French teachers compared, rated on a 1-5 scale and tagged with six pedagogical labels, plus a synthetic set of 1,604 prompts with 16,040 model responses, used to score LLM feedback and LLM judges.
+readme_section: multilingual_regional
+links: {paper: 'https://hal.science/hal-05843852v2', code: 'https://github.com/mi-1000/LitteratIA_Evaluation'}
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [French, English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [FRA]
+  item_origin_note: Learners were recruited mostly through informal networks; their country is not stated. Synthetic prompts come from French Stack Exchange and the WIF and FLLOC learner-French corpora.
+origin:
+  builder_types: [academic]
+  item_provenance: [real_user_queries, web_forum, adapted_dataset, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [higher_education, adult_vocational]
+  intended_users: [learner]
+  eval_methods: [educator_rating, annotator_rating, rubric_llm_judge, automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: 49 learner conversations with pairs of model answers; 1,604 synthetic prompts (8,020 items with two outputs each, 16,040 responses)
+provenance:
+  records: [r_b2f0026634]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Read the HAL PDF (NLP4CALL 2026) and the repository README. The paper says the data are CC BY-SA; the README puts Stack Exchange-derived data under CC BY-SA 4.0 and everything else under CC BY-NC-SA 4.0 (the LICENSE files themselves carry 3.0 texts). Several data files are Git LFS pointers. Learners (23, mostly adults aged 20-45) gave the first annotation layer and three French teachers the second; teachers' agreement was very low. Levels are inferred from adult learners at or near B2 and the project's focus on university language centres. Learners query in French, English and other languages; the split is not reported. Teachers' country is not stated. The paper cites a GitLab repository for the collection platform code.

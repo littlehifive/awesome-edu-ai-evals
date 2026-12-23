@@ -1,0 +1,53 @@
+id: askgap-bench
+name: AskGap-Bench
+kind: benchmark
+year: 2026
+summary: 55 frozen Chinese K-12 math tutoring transcripts (plus 26 added in v1.1) where a model must diagnose the unstated prerequisite gap behind a student's error and ask a guiding question without leaking the answer, scored against 211 binary criteria by a human-validated LLM judge.
+readme_section: tutoring
+links:
+  report: https://github.com/zty552252kevin-code/askgap/blob/main/docs/REPORT.md
+  code: https://github.com/zty552252kevin-code/askgap
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  item_origin_countries:
+  - CHN
+  lead_institution_countries:
+  - UNKNOWN
+  localization: native
+  curricula:
+  - Zhongkao
+  - Gaokao
+  item_origin_note: Problems are adapted from public Chinese zhongkao and gaokao exam questions or written by the author (bench/AUTHORING.md); misconceptions are mapped to the Chinese curriculum standard.
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - exam_questions
+  - researcher_written
+  - llm_generated
+  venue: grey_literature
+facets:
+  subjects:
+  - math
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: true
+  modality:
+  - text
+  size: 55 tasks (40 diagnose, 15 distractor; 211 criteria), plus 26 tasks in v1.1
+provenance:
+  records:
+  - r_66ae8aee0a
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'Individual project by a self-described K-12 student (Tianyi Zhao), with no stated affiliation; country not stated. Re-checked at review: README, LICENSE and bench/AUTHORING.md. Tasks are adapted from public zhongkao/gaokao exam questions plus author-built items, with student transcripts written by the author; the author reports AI assistance (Claude) in task drafting, hence llm_generated. LICENSE is MIT for code and CC BY 4.0 for bench tasks, docs and annotation archives, so the dataset license is CC-BY-4.0 (GitHub reports NOASSERTION). Judge agreement with the author''s blind labels is kappa 0.895 and 0.766 (n=60 each); agreement with a second human was about 0.40. annotation*/ folders release the judged model responses (kappa_items.jsonl) with human pass/fail labels per criterion (kappa_answers_*.csv), so rated_responses is true. The judge prompts are in judge/prompts/.'

@@ -1,0 +1,38 @@
+id: e-eval
+name: E-EVAL
+kind: benchmark
+year: 2023
+summary: 4,351 Chinese multiple-choice questions from primary, middle and high school homework, practice and mock exams across 23 school subjects, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2401.15927
+  arxiv: '2401.15927'
+  doi: 10.18653/v1/2024.findings-acl.462
+  code: https://github.com/AI-EDU-LAB/E-EVAL
+  huggingface: [E-EVAL/E-EVAL]
+  website: https://eevalbenchmark.com/
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese, English]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 4,351 questions (115 dev, 424 validation, 3,812 test)
+provenance:
+  records: [r_6b8b6b812f, r_784e40b28a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Test answers are withheld; predictions are submitted to the website. The GitHub README says 4,391 questions, the paper 4,351. License from the Hugging Face card. English is listed for the English subject questions. Gaokao and Zhongkao papers are deliberately avoided.

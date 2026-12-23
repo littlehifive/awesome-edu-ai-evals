@@ -1,0 +1,52 @@
+id: llm-judge-code-feedback
+name: Beyond Consensus code feedback judge dataset
+kind: benchmark
+year: 2025
+summary: 366 buggy Python programs from high school assignments with feedback written by 14 LLMs, judgments of that feedback by the same models, and human valid or invalid labels for six generators, used to measure how well LLM judges catch bad feedback.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2510.11822
+  arxiv: '2510.11822'
+  code: https://github.com/ai-cet/llm-judge-calibration
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Programs come from the high school Python benchmark of Sahai et al. (2023); the paper doesn't say where the students were.
+  localization: unknown
+  lead_institution_countries:
+  - USA
+  - SGP
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - llm_generated
+  - adapted_dataset
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: true
+  modality:
+  - text
+  size: 366 programs (69 assignments); feedback from 14 LLMs, human labels for 6 generators
+provenance:
+  records:
+  - r_5460c0bb33
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Human labels were made by 'human experts' (about 200 person-hours); their role isn't stated, so annotator_rating is used. The data are a data.tar.gz stored with Git LFS in the repository; it was not downloaded. The MIT license is the repository's. Judges are scored by true positive and true negative rates and by error in estimated precision. The base dataset (Sahai et al. 2023) isn't in the catalog.

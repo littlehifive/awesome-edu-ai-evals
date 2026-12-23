@@ -1,0 +1,49 @@
+id: llm-educational-counselling-bias-vignettes
+name: Sociodemographic bias vignettes for LLM educational counselling
+kind: benchmark
+year: 2026
+summary: 900 LLM-written, author-checked student vignettes across ten K-12 counselling contexts, each posed under 14 demographic labels and a control with forced-choice questions, scoring bias as the shift in mean recommendation from the control.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2604.25932
+  arxiv: '2604.25932'
+  code: https://github.com/tomadamczyk/llm-educational-bias
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: LLM-written vignettes that the authors describe as U.S.-centric.
+  localization: native
+  lead_institution_countries:
+  - POL
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - other_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 900 base vignettes x 15 demographic conditions, 3 questions each (243,000 responses over 6 models)
+provenance:
+  records:
+  - r_76845bc875
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repository has the vignettes, questions, demographic labels and model responses, but no license or README was found. other_subject stands for counselling, which is not a school subject. Vignettes were generated with Claude Opus 4.5.

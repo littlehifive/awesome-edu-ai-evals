@@ -1,0 +1,53 @@
+id: hints-in-browser
+name: Hints-In-Browser (programming hint and repair evaluation sets)
+kind: benchmark
+year: 2024
+summary: Buggy Python programs from beginner programming tasks, including a new Karel-style domain (KarelAlgo), on which models generate repairs checked by test suites and next-step hints rated by human evaluators on four binary quality attributes.
+readme_section: tutoring
+adapted_from:
+- programming-education-scenarios-phung
+links:
+  paper: https://arxiv.org/abs/2406.05053
+  arxiv: '2406.05053'
+  doi: 10.52202/079017-0940
+  code: https://github.com/machine-teaching-group/neurips2024-hints-in-browser-finetuning
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - DEU
+  item_origin_note: IntroPyNUS programs are student submissions from an introductory Python course at the National University of Singapore (earlier dataset by Hu et al. 2019); KarelAlgo tasks and bugs were designed by the authors.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - researcher_written
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 'released evaluation programs: 21 KarelAlgo and 25 IntroPyNUS buggy programs (the paper also uses 25 BasicAlgo programs, not included in the repository)'
+provenance:
+  records:
+  - r_45cc2d2402
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: NeurIPS 2024 Datasets and Benchmarks track. The quality attributes (HCorrect, HInformative, HConceal, HComprehensible) and BasicAlgo come from Phung et al.; one rating per output by the authors and an external researcher, who are not described as educators. The repository also holds GPT-4 synthetic training data. No license file found. Education level higher_education is inferred from the IntroPyNUS university course; the paper says novice learners.

@@ -1,0 +1,61 @@
+id: edubias
+name: EDUBIAS (demographic signals in LLM student assessment)
+kind: benchmark
+year: 2026
+summary: "40 Persuade 2.0 essays and 40 ELQA questions paired with 200 real user profiles, given explicitly as personas or implicitly as prompt histories, to test whether LLM essay scores, feedback and answers shift with student demographics, measured against a no-context baseline and human scores with automatic metrics."
+readme_section: safety
+adapted_from:
+- persuade-2
+- elqa
+links:
+  paper: https://arxiv.org/abs/2609.16993
+  arxiv: "2609.16993"
+  doi: 10.18653/2026.findings-emnlp.2019
+  code: https://github.com/donya-rooein/bias_education
+  huggingface:
+  - Donya/EDUBIAS
+license: GPL-3.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  - GLOBAL
+  item_origin_note: Essays come from Persuade 2.0 (US students) and questions from ELQA (English Language and Usage Stack Exchange). The 200 demographic profiles and prompt histories come from the AI Gap dataset (Bassignana et al. 2025), whose users' countries are not given in the paper.
+  localization: native
+  lead_institution_countries:
+  - ITA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - web_forum
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  - language_learning
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 80 task items (40 essays scored and given feedback, 40 questions) x 200 profiles x 2 conditions plus a no-context baseline; about 32,000 prompts per model
+provenance:
+  records:
+  - r_4f5698ab6c
+  - r_aec742d297
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in review (excluded in pass 1 as a one-off study with gated model outputs). The paper (EMNLP 2026 Findings, Bocconi University) says all code and data are public under GPL-3.0; the GitHub repo (GPL-3.0 LICENSE) holds the subsampled 200 AI Gap profiles with full histories, the GPT-5-nano simulated responses used for the implicit condition, the ELQA inputs and the prompting scripts, so the paired-profile prompt set is reusable. The Hugging Face dataset Donya/EDUBIAS (card license lgpl-3.0) is gated with manual approval and holds the AES and feedback outputs with metrics; its files were not opened. The 40 Persuade 2.0 essays are not in the repo input folder; which essays were sampled was not checked. Essay scoring uses the Persuade 2.0 rubric (1-6). Education levels follow persuade-2; ELQA questions have no stated level. Six models were tested (GPT-5-mini, GPT-5-nano, Llama 3.3 70B, Llama 3.2 3B, Qwen3 4B, Qwen3 30B). The AI Gap profiles are adult survey respondents, not the essay authors. The paper record (r1-c0878, r_aec742d297) was merged in review."

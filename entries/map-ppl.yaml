@@ -1,0 +1,32 @@
+id: map-ppl
+name: MAP-PPL
+kind: benchmark
+year: 2026
+summary: 3,043 Stack Overflow question, learner profile and multi-agent teaching plan instances (305 held out for test), where models plan personalized programming tutoring and are scored on executability, personalization and pedagogy by rules, LLM judges and simulated-learner runs.
+readme_section: teaching_materials
+links: {paper: 'https://arxiv.org/abs/2606.18633', arxiv: '2606.18633', code: 'https://github.com/preke/PersonalPlan'}
+license: CC-BY-SA-4.0
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [HKG, CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [web_forum, llm_generated]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [adult_vocational]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, rubric_llm_judge, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: 3,043 instances (305 test) from 1,730 question groups and 2,738 learner profiles
+provenance:
+  records: [r_bfd8c4944d]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The repository points to the Hugging Face dataset wenzhy7/MAP-PPL, which could not be reached on 2026-12-23 (authentication error); only a 100-row sample and 8 examples are in the repository, and it says the evaluation suite will follow. License from LICENSE-DATA, which calls the dataset MAPLE. Education level is inferred: learner profiles are mostly developers and other working adults.'

@@ -1,0 +1,54 @@
+id: konet
+name: KoNET
+kind: benchmark
+year: 2025
+summary: 2,377 questions from Korea's 2023 elementary, middle and high school qualification exams (GED) and college entrance exam (CSAT), rendered as images in Korean and verified by an LLM judge.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2025.naacl-short.56/
+  arxiv: '2502.15422'
+  doi: 10.18653/v1/2025.naacl-short.56
+  code: https://github.com/naver-ai/KoNET
+license: AGPL-3.0
+open_data: open
+geography:
+  item_languages:
+  - Korean
+  item_origin_countries:
+  - KOR
+  curricula:
+  - Korean GED
+  - CSAT
+  localization: native
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 2,377 questions (400 elementary, 540 middle, 540 high school, 897 CSAT)
+provenance:
+  records:
+  - r_fa9af11df4
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The repository releases a builder that downloads the official PDFs (Korea Institute of Curriculum and Evaluation) and cuts problem images, not the items themselves. AGPL-3.0 is the repository license and covers the code; the exam items' terms are not stated. Listening questions are all marked correct by the evaluation code. Human error rates are given for 327 CSAT items.

@@ -1,0 +1,32 @@
+id: simulated-expert-evaluation
+name: Simulated Expert Evaluation (SEE)
+kind: eval_framework
+year: 2024
+summary: A method that judges instructional materials such as math word-problem worksheets by having an LLM act as a pedagogical expert and predict simulated students' post-test scores, checked against known learning effects and US teachers' pairwise preferences.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2403.02795', arxiv: '2403.02795', code: 'https://github.com/StanfordAI4HI/ed-expert-simulator'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [teacher]
+  eval_methods: [rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 120 student personas in the replication experiments
+provenance:
+  records: [r_57068734fc]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Prompts and scripts are in the repo (no LICENSE). Level follows the 8th-grade persona prompt. 95 Prolific participants with teaching backgrounds based in the US compared worksheets (Pearson r = 0.661); their ratings were not seen in the release. rubric_llm_judge stands for the LLM-as-evaluator method. Worksheets are built from the ALGEBRA dataset.

@@ -1,0 +1,54 @@
+id: emnlp-educator-role-profiling
+name: EMNLP (Educator-role Moral and Normative LLMs Profiling)
+kind: benchmark
+year: 2025
+summary: A profiling benchmark for LLMs acting as teachers, with personality scales compared against 100 in-service teachers, 88 teacher moral dilemmas classified by moral development stage, and soft prompt-injection cases judged harmful or not by nine experts.
+readme_section: safety
+links:
+  paper: https://aclanthology.org/2025.emnlp-main.42/
+  arxiv: '2508.15250'
+  doi: 10.18653/v1/2025.emnlp-main.42
+  website: https://e-m-n-l-p.github.io/
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - pedagogy
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - educator_rating
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 88 moral dilemmas, 2 personality scales (78-item teacher scale and HEXACO-60), 5x5 injection cases
+provenance:
+  records:
+  - r_701947fd14
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "Entry facts come from the paper only. The repository, Hugging Face dataset and project site are on the off-limits list (their license restricts access by Anthropic and Claude) and were not used in review; license is left null because the paper states none, and open_data rests on the paper's statement that resources are available at the project site. rated_responses is left false because the release contents were not checked."

@@ -1,0 +1,32 @@
+id: arabic-prompt-relevance
+name: Arabic essay prompt-relevance benchmark
+kind: benchmark
+year: 2025
+summary: On-topic and off-topic essay-prompt pairs in Arabic, built from 3,220 GPT-4o-written essays and university students' essays (QAES, ZAEBUC), for testing whether models can judge an essay's relevance to its prompt.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2025.arabicnlp-main.13/', doi: 10.18653/v1/2025.arabicnlp-main.13, code: 'https://github.com/mbzuai-nlp/arabic-aes-bea25'}
+license: null
+open_data: open
+geography:
+  item_languages: [Arabic]
+  item_origin_countries: [QAT, ARE, GLOBAL]
+  localization: native
+  lead_institution_countries: [ARE]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 3,220 synthetic essays (155 prompts) and 176 ZAEBUC essays plus QAES, each paired on and off topic
+provenance:
+  records: [r_c7ef2c6f74]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper says the synthetic and ZAEBUC data are freely accessible and QAES is LDC-licensed; the linked repo holds the synthetic essays and prompts, not ready-made relevance pairs. Synthetic essays span CEFR levels, so the education level is taken from the student data.

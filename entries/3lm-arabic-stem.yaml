@@ -1,0 +1,55 @@
+id: 3lm-arabic-stem
+name: 3LM (Arabic STEM)
+kind: benchmark
+year: 2025
+summary: Arabic multiple-choice STEM questions, 865 taken from middle and high school worksheets, textbooks and question banks and 1,744 LLM-generated from the same kinds of material, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2507.15850
+  arxiv: '2507.15850'
+  doi: 10.18653/v1/2025.arabicnlp-main.4
+  huggingface:
+  - tiiuae/NativeQA
+  - tiiuae/SyntheticQA
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Arabic
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - ARE
+  item_origin_note: Collected from Arabic educational websites; countries not stated.
+origin:
+  builder_types:
+  - industry_lab
+  item_provenance:
+  - exam_questions
+  - curriculum_textbook
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  - math
+  - social_studies
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 2,609 questions (865 native, 1,744 synthetic)
+provenance:
+  records:
+  - r_ee036464fd
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The suite's third part, Arabic translations of HumanEval+ and MBPP+ (tiiuae/evalplus-arabic), is general code generation and out of scope. SyntheticQA card names the Falcon LLM Licence; NativeQA card states no license.

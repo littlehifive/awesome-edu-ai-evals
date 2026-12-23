@@ -1,0 +1,33 @@
+id: aes-robustness-toolkit
+name: Evaluation Toolkit for Robustness Testing of Automatic Essay Scoring Systems
+kind: benchmark
+year: 2020
+summary: A model-agnostic suite of 15 adversarial perturbations (adding, deleting, modifying and generating text) of ASAP essays and short answers, released as a test-case notebook and pre-generated adversarial responses, with metrics on how often and how far an automatic scorer's score moves, checked against a 200-person rating survey.
+readme_section: safety
+adapted_from: [asap-aes, asap-sas]
+links: {paper: 'https://arxiv.org/abs/2007.06796', arxiv: '2007.06796', doi: 10.1145/3493700.3493765, code: 'https://github.com/midas-research/calling-out-bluff', website: 'https://sites.google.com/view/callingoutbluff/'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [IND, USA]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [adapted_dataset, programmatic]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 15 perturbation tests over the 8 ASAP-AES prompts, with pre-generated adversarial cases for ASAP-AES and ASAP-SAS
+provenance:
+  records: [r_b8a6654fc4]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Review: the code is at github.com/midas-research/calling-out-bluff (MIT LICENSE, default branch models_test), whose README links the generated adversarial test cases for ASAP-AES and ASAP-SAS on Google Drive and the test-case notebook; the Drive files were not opened and carry no separate license, and the original ASAP essays must be downloaded from Kaggle. No generative model was tested (five earlier scoring models). Year is the arXiv v1 (July 2020, earlier titled 'Calling Out Bluff'). The published version is CODS-COMAD (DOI). ASAP item origin taken as USA from the catalog's ASAP source. Raters' location isn't stated. ASAP grades 7-10."

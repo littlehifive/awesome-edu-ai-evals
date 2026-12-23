@@ -1,0 +1,37 @@
+id: realmath-eval
+name: RealMath-Eval
+kind: benchmark
+year: 2026
+summary: 224 real high-school student solutions to 14 math exam problems with expert scores and step-wise labels, plus a matched set of LLM-written solutions, used to score LLM judges against human grades by mean squared error and failure rate.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2606.10254
+  arxiv: '2606.10254'
+  huggingface: [RicharMd/RealMath-Eval]
+  code: https://github.com/RicharMd/RealMath-Eval
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Three batches of high-school assessments from 2025; the school and country are not stated. Problems and handwritten responses were OCR-processed and translated into English.
+  localization: unknown
+  lead_institution_countries: [USA, CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, exam_questions, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 224 student responses (16 for each of 14 problems) plus 224 synthetic solutions
+provenance:
+  records: [r_6887427998]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The release holds English translations (Appendix A.2), so localization and the original language are unknown. The Hugging Face card says the synthetic control file has 219 solutions, while the paper and repo say 224. A second evaluator re-scored 50 responses (82% exact match, MSE 0.18). Lead countries are from the first author (University of Wisconsin-Madison) and last author (East China Normal University). MIT license from the repo and dataset card.

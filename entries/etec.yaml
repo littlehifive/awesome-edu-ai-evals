@@ -1,0 +1,53 @@
+id: etec
+name: ETEC
+kind: benchmark
+year: 2024
+summary: 1,887 Arabic multiple-choice questions from tests run by Saudi Arabia's Education and Training Evaluation Commission, including Qudurati aptitude items for grades 3 to 10 and subject and pedagogy questions, scored by answer-key match.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2407.15390
+  arxiv: '2407.15390'
+  huggingface:
+  - humain-ai/Etec
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Arabic
+  item_origin_countries:
+  - SAU
+  localization: native
+  lead_institution_countries:
+  - SAU
+  curricula:
+  - ETEC tests
+  - Qudurati
+origin:
+  builder_types:
+  - government
+  item_provenance:
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  - pedagogy
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 1,887 test questions (plus 5 validation)
+provenance:
+  records:
+  - r_8c6009227c
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: ETEC is described as an in-house benchmark in the ALLaM paper (SDAIA, ICLR 2025), which gives 1,891 questions; the Hugging Face card gives 1,887 test rows. The paper says the training team had no access to it. The card says the items are drawn from over 42 qualification tests across all levels, including Qudurati (grades 3 to 10); levels of the other items are not stated. Sampled rows include science, history, Islamic studies, Arabic, grade-school mathematics and teaching-practice questions. No license on the card. Scoring by answer key is inferred from the card and the paper's 0-shot accuracy tables.

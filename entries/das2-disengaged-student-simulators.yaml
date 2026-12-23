@@ -1,0 +1,48 @@
+id: das2-disengaged-student-simulators
+name: DAS2 (Disengagement-Aware Student Simulators)
+kind: eval_framework
+year: 2026
+summary: A protocol that tests AI tutors against simulated students in five engagement states (engaged, gaming, wheel-spinning, off-task, mixed) derived from tutoring logs, with an LLM judge scoring relevance, scaffolding and engagement recovery on 1 to 5 scales.
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2609.12331
+  arxiv: '2609.12331'
+  code: https://github.com/GEMLabHKU/DAS---supplement
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - UNKNOWN
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - HKG
+  item_origin_note: Simulators are built from ASSISTments, Eedi and EdNet-KT1 logs.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: preprint
+facets:
+  subjects:
+  - unspecified
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 5 learner states, 3 judged dimensions
+provenance:
+  records:
+  - r_1201654b17
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Paper excerpts and the supplement repository, which holds only an appendix (definitions, detector rules, judge audit) and no simulator code, sessions or judge prompt that we saw. The authors report the judge reached rho 0.82 with human raters, below their 0.85 benchmark. Paper says accepted at ICCE 2026 in the supplement. Subject and level of the simulated sessions are not stated in the passages read.

@@ -1,0 +1,37 @@
+id: van-hiele-teacher-geometry-responses
+name: Van Hiele teacher geometry responses
+kind: benchmark
+year: 2026
+summary: 226 open-ended Hebrew answers (with an English translation) by 31 Israeli pre-service mathematics teachers to geometry problems, labeled by experts with Van Hiele reasoning level and 33 reasoning skills, and used to score automatic level classification by F1, MAE and quadratic weighted kappa.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2604.13666
+  arxiv: "2604.13666"
+  code: https://github.com/zivfenig/Van-Hiele-Level-Classification
+license: null
+open_data: open
+geography:
+  item_languages: [Hebrew, English]
+  item_origin_countries: [ISR]
+  item_origin_note: The repository says the study was run in Israel with Israeli pre-service teachers in Hebrew; the English files are translations.
+  rater_countries: [ISR]
+  localization: native
+  lead_institution_countries: [ISR, GBR]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math, pedagogy]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 226 question-response pairs from 31 teachers, over a bank of 59 problems
+provenance:
+  records: [r_adcc150b7a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Questions are open-ended adaptations of Usiskin's Van Hiele geometry test. The data README reports two independent experts with Cohen's kappa 0.84 on levels; skills were set by consensus. Models are compared by 5-fold cross-validation (Gemini with retrieval, fine-tuned Gemma-3-4B). No license file in the repository. Venue is AIED 2026 according to the repository README. rater_countries is inferred from the README statement that expert annotation was done in Hebrew for research conducted in Israel."

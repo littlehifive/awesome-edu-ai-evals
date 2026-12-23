@@ -1,0 +1,51 @@
+id: studenteval
+name: StudentEval
+kind: benchmark
+year: 2023
+summary: 1,749 English descriptions of 48 Python problems written by 80 students who had completed one semester of programming at three US colleges, on which code LLMs are scored by hidden unit tests (pass@1).
+readme_section: learner_qa
+links:
+  paper: https://aclanthology.org/2024.findings-acl.501/
+  arxiv: '2306.04556'
+  doi: 10.18653/v1/2024.findings-acl.501
+  huggingface:
+  - wellesley-easel/StudentEval
+license: openrail
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - USA
+  item_origin_note: Students were recruited from Northeastern University, Wellesley College and Oberlin College.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - learner_written
+  - curriculum_textbook
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1,749 prompts for 48 problems (1,675 rows in the released test split)
+provenance:
+  records:
+  - r_80b6f37e5d
+  - r_2d102d1224
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Scope edge case: the model is a code assistant answering beginning students'' natural-language requests; the benchmark was built to study that educational setting. The paper reports 1,749 prompts; the Hugging Face card says 1,675. The card gives license openrail and automatic gating. Problems are mostly taken from CS1 course materials. The record r_2d102d1224 (huggingface nuprl-staging/studenteval_index_tags, 4,748 rows of word tags per item index, empty card) appears to be derived analysis data for StudentEval, not the benchmark itself, so it is not listed in links.'

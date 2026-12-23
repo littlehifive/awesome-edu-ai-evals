@@ -1,0 +1,53 @@
+id: visscience
+name: VisScience
+kind: benchmark
+year: 2024
+summary: 3,000 bilingual (Chinese and English) K-12 math, physics and chemistry questions with images across 21 subjects and five difficulty levels, scored by GPT-4o judging answers against the standard answer.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2409.13730
+  arxiv: '2409.13730'
+  doi: 10.48550/arxiv.2409.13730
+  code: https://github.com/THUDM/VisScience
+open_data: unknown
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: The paper says questions were gathered from K-12 education (450,000 collected, 3,000 selected) and are bilingual Chinese and English, but names no country or source.
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  - industry_lab
+  item_provenance:
+  - curriculum_textbook
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - image
+  - text
+  size: 3,000 questions (1,000 each math, physics, chemistry; 2,053 multiple-choice, 947 free-form)
+provenance:
+  records:
+  - r_6bcabbfe58
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'Read the arXiv full-text excerpts in the bundle and the THUDM/VisScience README. The README is only a description (dataset summary, leaderboard image, citation); no download link, data file or license was found in the repo or on Hugging Face, so open_data is unknown. The paper says the 3,000 questions were picked by clustering 150,000 questions per discipline, checked by manual review and LLM assessment, and levelled 1 to 5 by an LLM plus manual verification. Scoring: models answer zero-shot or 2-shot CoT, then GPT-4o compares each response with the standard answer (a prompted LLM judge, not a rubric). The question source (website, exam or textbook) is not named, so item_provenance is a loose choice. Lead institutions are Tsinghua University and Zhipu AI. Flagged for the missing data link.'

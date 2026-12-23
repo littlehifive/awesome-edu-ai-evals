@@ -1,0 +1,65 @@
+id: kummlu
+name: KuMMLU
+kind: benchmark
+year: 2026
+summary: 3,272 Central Kurdish (Sorani) multiple-choice questions in 18 subjects, 2,256 from the Kurdistan Region of Iraq's grade 9 and 12 national exams and 1,016 translated from MMLU, scored by accuracy against official or original keys.
+readme_section: multilingual_regional
+links:
+  paper: https://aclanthology.org/2026.winlp-main.15/
+  doi: 10.18653/v1/2026.winlp-main.15
+  huggingface:
+  - akam-ot/KuMMLU
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages:
+  - Central Kurdish
+  item_origin_countries:
+  - IRQ
+  - UNKNOWN
+  item_origin_note: Native questions are from the Kurdistan Region of Iraq's national exams; the 1,016 translated questions are from MMLU, whose item origin the paper does not give.
+  subsets:
+  - name: native
+    languages:
+    - Central Kurdish
+    countries:
+    - IRQ
+    localization: native
+    size: 2,256 questions, 12 subjects
+  - name: translated MMLU
+    languages:
+    - Central Kurdish
+    localization: translated
+    size: 1,016 questions, 6 subjects
+  localization: mixed
+  lead_institution_countries:
+  - IRQ
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 3,272 questions
+provenance:
+  records:
+  - r_b6d1acccf9
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: DOI in the screening record was 10.18653/2026.winlp-main.15. Higher_education covers the translated MMLU college subjects. Two native Sorani speakers checked OCR and translations (location not stated). The sole author gives an Ovanya address and a University of Kurdistan Hewler email; builder_types academic is a judgment.

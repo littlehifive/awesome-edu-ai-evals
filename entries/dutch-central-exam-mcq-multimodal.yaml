@@ -1,0 +1,35 @@
+id: dutch-central-exam-mcq-multimodal
+name: Dutch Central Exam MCQ (multimodal subset and text set)
+kind: benchmark
+year: 2025
+summary: Dutch multiple-choice questions from the Netherlands central school-leaving exams (1999-2024) in biology, economics, history and civics, social studies, geography and physics, released as 249 hand-checked questions with images and a companion text-only set of 1,604 questions with train, dev and test splits, scored against the answer key.
+readme_section: multilingual_regional
+links:
+  huggingface: [jjzha/dutch-central-exam-mcq-multimodal-subset, jjzha/dutch-central-exam-mcq]
+  website: https://huggingface.co/datasets/jjzha/dutch-central-exam-mcq-multimodal-subset
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Dutch]
+  item_origin_countries: [NLD]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+  curricula: [Dutch Central Exam]
+origin:
+  builder_types: [individual]
+  item_provenance: [exam_questions]
+  venue: grey_literature
+facets:
+  subjects: [science, social_studies]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: 249 questions with images; 1,604 text-only questions (1,206 train, 11 dev, 387 test)
+provenance:
+  records: [r_cc2afbbd82]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Count and level breakdown of the multimodal subset from dutch_exam_subset.json: VMBO-BB 128, VMBO-KB 106, VWO 8, HAVO 7. VMBO is pre-vocational secondary (mostly lower_secondary), HAVO and VWO upper secondary. The card calls it a subset still being hand-validated; no paper. Review: added the same uploader's text-only companion, jjzha/dutch-central-exam-mcq (1,604 questions from alleexamens.nl, CC-BY-4.0 in the card metadata; its card has no prose): VMBO-KB 617, VMBO-BB 359, HAVO 205, VWO 112, the rest with unparsed file names; mostly biology, economics, social studies and history. The card says exam rights belong to the State of the Netherlands. The Dutch exams also appear among Kaleidoscope's languages; the overlap was not checked."

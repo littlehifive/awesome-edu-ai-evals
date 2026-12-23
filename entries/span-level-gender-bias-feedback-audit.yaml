@@ -1,0 +1,33 @@
+id: span-level-gender-bias-feedback-audit
+name: Span-level audit of gender-conditioned LLM writing feedback
+kind: eval_framework
+year: 2026
+summary: A counterfactual audit protocol for gender bias in LLM writing feedback that aligns and localizes differing spans and annotates them for feedback module, pedagogical function, learner positioning and linguistic features.
+readme_section: frameworks
+adapted_from: [llm-feedback-gender-bias-benchmark]
+links: {paper: 'https://arxiv.org/abs/2612.09188', arxiv: '2612.09188', code: 'https://github.com/Yishandu13/Span-Level-Learning-Analytics-of-Gender-Conditioned-LLM-Feedback'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [GBR]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, programmatic]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [unspecified]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 600 essays with counterfactual conditions; 3 models
+provenance:
+  records: [r_92db1ed2d3]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The paper says it was accepted at LAK27. The repository holds pipeline code, a prompt template and an annotation-bank example. Essays are the Kaggle AES 2.0 corpus; the paper gives no grade or country. Span annotations are rule-based, checked against two human coders on 1,000 spans.

@@ -1,0 +1,53 @@
+id: conv-vs-ped-tutor-audit
+name: Conversational vs pedagogical tutor audit testbed
+kind: benchmark
+year: 2026
+summary: 19 authored algebra mixture problems with a fixed weak simulated student, answer-leakage and
+  student-independence detectors, and LLM judge rubrics for helpfulness and pedagogy, used to compare
+  tutoring policies over multi-turn sessions.
+readme_section: tutoring
+links:
+  paper: https://arxiv.org/abs/2607.28128
+  arxiv: '2607.28128'
+  code: https://github.com/bydeng01/conv-vs-ped-tutor
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  - automatic_metric
+  modality:
+  - text
+  size: 19 problems (6 training, 13 probe)
+  rated_responses: false
+provenance:
+  records:
+  - r_df5efbc7af
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The pedagogy rubric (scaffolding, productive struggle, assistance calibration, elicitation, overall;
+    1-5) is printed in the repository supplement and was applied post hoc (exploratory). The repository
+    releases judge ratings and per-turn tables; full transcripts are in a separate archive. No human ratings.
+    License is the repository MIT license.

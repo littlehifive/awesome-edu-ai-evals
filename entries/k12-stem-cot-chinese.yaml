@@ -1,0 +1,34 @@
+id: k12-stem-cot-chinese
+name: K12-STEM-CoT-Chinese
+kind: benchmark
+year: 2026
+summary: "10,025 Chinese math, physics and chemistry questions from school exams for grades 7 to 12, about 61% with diagrams, each with an answer and step-by-step solution, split into train, validation and test for evaluating STEM reasoning."
+readme_section: multilingual_regional
+links:
+  website: https://huggingface.co/datasets/lfaviate/China-K12-STEM-10K-CoT-Reasoning
+  huggingface: [lfaviate/China-K12-STEM-10K-CoT-Reasoning, a13905873166/China-K12-STEM-10K-CoT-Reasoning]
+license: CC-BY-NC-SA-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [exam_questions]
+  venue: grey_literature
+facets:
+  subjects: [math, science]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: "10,025 questions (9,023 train, 501 validation, 501 test; 4,006 math, 3,005 physics, 3,014 chemistry)"
+provenance:
+  records: [r_3b0c604ce5, r_9eaefc07fe]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Dataset card only. The card calls this a free sample of a 1.54M-problem commercial API, mainly pitched for training; that solutions are human-written and questions come from real exams is the uploader's claim and was not checked. Diagrams are CDN URLs. No scoring method is named; answer-key scoring is inferred. The two repositories have the same card; lfaviate is the earlier upload. Uploader's country and source rights are not stated."

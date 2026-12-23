@@ -1,0 +1,36 @@
+# Sources whose license or terms bar access or use by Anthropic, Claude or AI systems.
+# Claude agents (extraction, review, pass-2 terms) must not open these. Catalog entries for them are
+# built only from sources without that restriction (usually the paper). scripts/sources.py refuses to
+# fetch, read from cache, or pass on any URL listed here (a site root covers its subdomains), so the
+# card step never sends these sources to a model.
+- entry: emnlp-educator-role-profiling
+  match: The GitHub repository and Hugging Face dataset of "EMNLP" (Educator-role Moral and Normative LLMs Profiling, arXiv 2508.15250), and its project site.
+  urls:
+  - https://e-m-n-l-p.github.io/
+  note: Repository LICENSE is MIT plus a clause reserving all rights against Anthropic and Claude, including access and indexing. The paper (ACL Anthology, arXiv) carries no such restriction.
+- entry: eduguardbench
+  match: The GitHub repository of EduGuardBench (arXiv 2511.06890), YL1N/EduGuardBench.
+  urls:
+  - https://github.com/YL1N/EduGuardBench
+  - https://github.com/YLIN/EduGuardBench
+  note: Repository LICENSE is MIT plus a clause reserving all rights against Anthropic and Claude, including access and indexing. Use the paper (AAAI, arXiv) only.
+- entry: sensus-bench
+  match: The website of Lorm Labs (lorm.ai), including the SENSUS Bench technical report.
+  urls:
+  - https://lorm.ai/
+  - https://lorm.ai/research/teaching-models-to-read-learner-reasoning
+  note: Site terms bar automated access to the Site other than through published APIs and bar scraping benchmark materials. Use the CC BY 4.0 GitHub repository and Hugging Face dataset only.
+- entry: null
+  match: The websites of Common Sense Media (commonsensemedia.org and institute.commonsensemedia.org), including the AI risk assessment pages and PDFs.
+  urls:
+  - https://www.commonsensemedia.org/
+  - https://institute.commonsensemedia.org/
+  - https://institute.commonsensemedia.org/risk-assessments/ai-teacher-assistants
+  note: Site Terms of Use bar any automatic device or process from retrieving or gathering site content. No entry was built from them.
+- entry: null
+  match: Quill.org websites, including labs.quill.org / litlab.quill.org (Quill Labs "AI Evaluations", Productive Coaching pages and rulebook).
+  urls:
+  - https://www.quill.org/
+  - https://labs.quill.org/ai-evals
+  - https://litlab.quill.org/
+  note: Quill.org Terms of Use bar scripts, robots and crawlers from scraping the Services, and bar using the website or its content to develop, test or improve AI models. Use other sources (Learning Commons docs) only.

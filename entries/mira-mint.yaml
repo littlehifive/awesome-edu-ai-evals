@@ -1,0 +1,55 @@
+id: mira-mint
+name: MIRA-MINT
+kind: benchmark
+year: 2026
+summary: 280 German STEM items for grades 7-10 where a model writes learning tasks or explanations, gives feedback on a misconception, finds false statements in textbook passages or checks task-objective fit, scored by a three-model judge panel and answer keys.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2612.29149
+  arxiv: '2612.29149'
+  huggingface:
+  - pietrusky/mira-mint
+  code: https://github.com/stefanpietrusky/mira-mint
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - German
+  item_origin_countries:
+  - DEU
+  localization: native
+  lead_institution_countries:
+  - DEU
+  curricula:
+  - German national education standards
+  rater_countries:
+  - DEU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - researcher_written
+  venue: preprint
+facets:
+  subjects:
+  - math
+  - science
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - rubric_llm_judge
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 280 items (240 public, 40 held out)
+provenance:
+  records:
+  - r_fc2c86baa0
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Items were drafted with Claude, reviewed by a GPT model and inspected by the author. Model outputs and judge-panel ratings are released; the author's human ratings were not seen in the repository, so rated_responses is false.

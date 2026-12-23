@@ -1,0 +1,36 @@
+id: readability-controlled-text-modification
+name: Readability-Controlled Text Modification
+kind: benchmark
+year: 2023
+summary: A task and metric set in which a model rewrites each English passage from the CLEAR readability corpus at 8 target Flesch reading-ease levels, scored on how well measured readability matches the targets and is decoupled from the source, plus lexical and semantic similarity.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2309.12551
+  arxiv: "2309.12551"
+  doi: 10.63317/3egeietg337n
+  code: https://github.com/asma-faraji/text-readability-control
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [GBR]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [unspecified]
+  intended_users: [teacher, learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 4,724 CLEAR passages, 8 target levels each
+provenance:
+  records: [r_7740fcd095]
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: medium
+  notes: "Passage count from Table 2; a fine-tuning ablation splits CLEAR into 2,834 train and 1,890 test passages. The items are the existing CLEAR corpus; the new parts are the task and metrics. The repository holds code, not passages, and no CLEAR download link was checked, so open_data is unknown. No license file seen. Published at LREC-COLING 2024; arXiv first posted 2023. Target levels run from 5th grade to professional, so no single education level is given."

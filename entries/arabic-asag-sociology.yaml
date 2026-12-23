@@ -1,0 +1,32 @@
+id: arabic-asag-sociology
+name: Arabic Short-Answer Grading Dataset (sociology course)
+kind: benchmark
+year: 2026
+summary: Arabic answers by third-year secondary students to sociology-course questions, paired with model answers and scored 0 to 5 by the average of two graders, for evaluating automatic short-answer grading and similarity.
+readme_section: assessment_feedback
+links: {website: 'https://doi.org/10.5281/zenodo.18621766', doi: 10.5281/zenodo.18621766}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Arabic]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [EGY]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: grey_literature
+facets:
+  subjects: [social_studies]
+  education_levels: [upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 6,600 rows over 22 question ids in the released CSV (the record describes 270 responses)
+provenance:
+  records: [r_39c8acdfb7]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Read the Zenodo record and CSV (latest version 10.5281/zenodo.18630360, published 2026-02-12). The description says 270 responses (27 questions x 10), but dataset.csv has 6,600 rows, 22 ids and 4,289 distinct rows, so the description is out of date or partial. It extends the dataset of Shehab et al. 2018 (IJACSA 9(3); review pass read it): 210 answers (21 questions x 10 students) from a general sociology course taken by secondary level 3 students, scored 0-5 by two independent judges and averaged; that paper released no data. The Zenodo creator (Shehab) has no affiliation in the record; lead country and builder type follow the 2018 paper's Mansoura University (Egypt) affiliation. The students' country is not stated in either source. The CSV columns are id, TeacherAnswer, StudentAnswer, degree, with many repeated rows (possibly augmentation for the cited 2026 CMC paper)."

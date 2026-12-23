@@ -1,0 +1,37 @@
+id: all-that-glitters-classroom-rating-eval
+name: All that Glitters (evaluating LLM ratings of classroom teaching)
+kind: eval_framework
+year: 2024
+summary: "A framework for judging model ratings of classroom teaching quality when human labels are unreliable, on six dimensions (concordance, confidence, validity, bias, fairness and helpfulness), shown on MQI and CLASS ratings of math lessons."
+readme_section: frameworks
+adapted_from: [chatgpt-teacher-coaching]
+links:
+  paper: https://arxiv.org/abs/2411.15634
+  arxiv: "2411.15634"
+  doi: 10.18653/v1/2025.findings-naacl.120
+  code: https://github.com/hardy-education/LLM-Psychometrics
+license: MIT
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, human_teaching_transcripts]
+  venue: peer_reviewed
+facets:
+  subjects: [math, pedagogy]
+  education_levels: [primary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: "6 evaluation dimensions, applied to MQI and CLASS items"
+provenance:
+  records: [r_2d186543fe]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Published in Findings of NAACL 2025 under the title 'Techniques for Evaluations with Unreliable Model and Human Annotations' (matched through OpenAlex). The analysis reuses NCTE transcripts and ratings and the GPT ratings of Wang and Demszky. Primary level and US origin follow the NCTE dataset. License is the code repository's."

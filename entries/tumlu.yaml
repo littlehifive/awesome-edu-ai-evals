@@ -1,0 +1,38 @@
+id: tumlu
+name: TUMLU
+kind: benchmark
+year: 2025
+summary: 38,139 native multiple-choice middle- and high-school questions in eight Turkic languages over 11 subjects, many from university entrance exam material, scored by answer accuracy; the released TUMLU-mini subset is the evaluation set.
+readme_section: multilingual_regional
+adapted_from: [turkishmmlu]
+links:
+  paper: https://arxiv.org/abs/2502.11020
+  arxiv: '2502.11020'
+  huggingface: [jafarisbarov/TUMLU-mini, yasalma/tatar-exams]
+  code: https://github.com/ceferisbarov/TUMLU
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Azerbaijani, Crimean Tatar, Karakalpak, Kazakh, Tatar, Turkish, Uyghur, Uzbek, Kyrgyz]
+  item_origin_countries: [AZE, KAZ, TUR, UZB, UKR, UNKNOWN]
+  item_origin_note: Questions come from public books and websites; most are sample or official university entrance exam questions of the respective countries. Crimean Tatar exam material came from the Ukrainian Center for Educational Quality Assessment. The paper names no country for the Karakalpak, Tatar and Uyghur sets; Kyrgyz appears only in the later release.
+  localization: native
+  lead_institution_countries: [AZE, USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 38,139 questions in the full set (8 languages); the Hugging Face TUMLU-mini release has 6,017 rows including dev examples and Kyrgyz
+provenance:
+  records: [r_36eb571022]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Accepted to ACL 2025 (arXiv comments). Only TUMLU-mini (up to 100 manually verified questions per subject) and the evaluation scripts are released; the full 38,139-question set is not. The Turkish part is TurkishMMLU (Yuksel et al. 2024), hence adapted_from. The paper's countries are inferred from 'university entrance exams of respective countries' for Azerbaijani, Kazakh, Turkish and Uzbek. License CC BY 4.0 from the Hugging Face cards; the GitHub repo states none. yasalma/tatar-exams is the Tatar part (auto-gated; card read through the API). Kyrgyz (785 rows) was added after the paper's 8-language count. About 10% of community-written questions (e.g. Azerbaijani) were invalid or mis-keyed before mini verification.

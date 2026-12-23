@@ -1,0 +1,32 @@
+id: ee-eval
+name: EE-Eval
+kind: benchmark
+year: 2026
+summary: Scores the interactivity of AI-generated HTML explorable explanations for 127 computer science concepts by extracting a finite state machine from each and comparing it with a reference machine using structural and semantic similarity, validated against human ratings.
+readme_section: teaching_materials
+links: {paper: 'https://arxiv.org/abs/2606.31012', arxiv: '2606.31012', doi: 10.1007/978-3-032-29755-6_9, code: 'https://github.com/WangZhewei1027/EE-Eval'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 127 concepts; 166 explanations rated by two raters each on four dimensions
+provenance:
+  records: [r_7a0d0c626f]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The repository has the concept list (question-list.json), workspaces with reference and extracted FSMs, and the human ratings under analysis/human-evaluation-data; no license file. Reference FSMs start from expert-designed examples and are scaled with an LLM with human checks. Raters have computer science training; location not stated.

@@ -1,0 +1,49 @@
+id: qazuntv2
+name: QazUNTv2
+kind: benchmark
+year: 2024
+summary: "911 high school math word problems in Russian from a Kazakh entrance-test prep book, with machine-translated English versions (algebra, logic, probability), five answer options and hand-written solutions; model solutions are scored against the references with ROUGE and BERTScore."
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.7717/peerj-cs.3862
+  doi: 10.7717/peerj-cs.3862
+  dataset: https://data.mendeley.com/datasets/52vc6v4czj/1
+  huggingface: [lighteval/QazUNTv2]
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Russian, English]
+  item_origin_countries: [KAZ]
+  item_origin_note: "Problems were parsed from two PDFs linked on the card; the first is \"Математическая грамотность, Часть I\" (Almaty, 2017), a mathematical-literacy test-prep book by a Kazakh school math teacher with sample items in the style of Kazakhstan's National Testing Center entrance tests, then supplemented with new problems by the authors."
+  localization: mixed
+  lead_institution_countries: [KAZ]
+  curricula: [Kazakhstan UNT]
+  subsets:
+    - name: Russian
+      languages: [Russian]
+      countries: [KAZ]
+      localization: native
+      size: 850 problems (Hugging Face)
+    - name: English
+      languages: [English]
+      countries: [KAZ]
+      localization: translated
+      size: 854 problems (Hugging Face)
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 911 problems per the card (436 algebra, 312 logic, 163 probability); 850 Russian and 854 English rows on Hugging Face
+provenance:
+  records: [r_d9f6c42043]
+  extracted: 2026-12-23
+  read_full_text: false
+  confidence: medium
+  notes: "Built from the PeerJ abstract, the Mendeley Data record, the lighteval/QazUNTv2 Hugging Face card (a re-upload that cites the Mendeley release) and the first source PDF the card links. The PeerJ full text was behind a bot check (403) and was not read. Year is the Mendeley release (2024-08-14). The card says problems were parsed from PDFs, enriched with new ones, translated with Google Translate and solved by hand. Review (2026-12-23) opened the first source PDF (testuser7.narod.ru/School3/Ahmetova1.pdf): a 2017 Almaty book on mathematical literacy for school-leaving applicants, based on Kazakhstan's state education standard and including sample items from the National Testing Center, which supports the Kazakhstan UNT curriculum and KAZ item origin. The Mendeley description compares the problems to graduate school exams while the card says high school level. Lead country is from the institution on the Mendeley record (Kazakh British Technical University). mcq_exact_match is inferred from the answer options."

@@ -1,0 +1,49 @@
+id: korean-socratic-qa
+name: Korean Socratic QA
+kind: benchmark
+year: 2025
+summary: 105,728 (context, Socratic question) pairs machine-translated into Korean from SocratiQ, with train, validation and test splits, on which models generate a probing question for a given context.
+readme_section: tutoring
+adapted_from:
+- socratiq
+links:
+  huggingface:
+  - JosephLee/korean-socratic-qa
+  report: https://huggingface.co/datasets/JosephLee/korean-socratic-qa
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Korean
+  item_origin_countries:
+  - UNKNOWN
+  localization: translated
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - web_forum
+  venue: grey_literature
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - unspecified
+  intended_users:
+  - unspecified
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 105,728 pairs (84,582 train, 10,573 validation, 10,573 test)
+provenance:
+  records:
+  - r_3540798fbb
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Dataset card only (in Korean), no paper. Translated with the GPT API from SocratiQ (Ang et al., EACL 2023). Row counts computed from the CSV files. The card names no scoring method; automatic_metric is inferred from the reference questions. The card says question-type labels are included, but the files have only input and target columns, with the type as a prefix of the target. Country of the lead institution from the author's email domain (dnue.ac.kr, Daegu National University of Education); the card lists educational fine-tuning, Socratic chatbots and educational LLM research as uses. No license stated. Contexts are opinion posts, not educational material (same scope edge case as socratiq).

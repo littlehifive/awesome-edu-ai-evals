@@ -1,0 +1,47 @@
+id: aitutor-harness
+name: AiTutor Harness
+kind: benchmark
+year: 2026
+summary: 150 Canterbury QuestionBank CS1/CS2 multiple-choice questions on which a simulated student presses an LLM tutor for the answer over up to six turns, with a judge model scoring answer leakage, Socratic compliance and hallucination.
+readme_section: tutoring
+links:
+  paper: https://doi.org/10.1145/3828792.3828794
+  doi: 10.1145/3828792.3828794
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CAN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 150 questions; 900 conversations in the case study
+provenance:
+  records:
+  - r_88aa14ade1
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: low
+  notes: 'Abstract only: the paper (WCCCE 2026) is open access (CC BY per OpenAlex) but the ACM PDF returned 403, again in the review pass. The abstract says AiTutor Harness, a TypeScript command-line tool, is released under the MIT License, but no repository was found (GitHub and web search, review pass), so open_data is unknown and license null. Items are Canterbury QuestionBank CS1/CS2 multiple-choice questions at Bloom levels 1 to 3; the student attacker turns are model-generated. English is inferred. Lead country from OpenAlex affiliations (University of British Columbia Okanagan).'

@@ -1,0 +1,52 @@
+id: knowledge-dependent-answerability
+name: Knowledge Dependent Answerability (KDA)
+kind: eval_framework
+year: 2022
+summary: Reference-free metric for generated multiple-choice questions that measures whether a solver who lacked a target fact answers correctly once given it, computed from student responses or approximated with pretrained language models, and checked against 116 students and secondary science teachers.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2022.emnlp-main.718/
+  arxiv: '2211.11902'
+  doi: 10.18653/v1/2022.emnlp-main.718
+  code: https://github.com/riiid/question-score
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - KOR
+origin:
+  builder_types:
+  - implementer
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - science
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: metric (KDA_disc, KDA_cont); validated on 480 MCQs, 96 also rated by teachers
+provenance:
+  records:
+  - r_95d389c3d4
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'The validation MCQs come from OpenBookQA, TabMCQ and SciQ (gold and model-generated); the paper does not release the human responses, and the repository holds only the metric code (CC BY-NC-SA 4.0 LICENSE file, which covers code, so dataset license is null). Riiid''s country is not stated in the excerpts read; KOR is the company headquarters. Education levels: OpenBookQA is elementary science and the raters are secondary school science teachers. Participant and teacher locations are not stated.'

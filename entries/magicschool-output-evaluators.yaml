@@ -1,0 +1,49 @@
+id: magicschool-output-evaluators
+name: MagicSchool K-12 Output Evaluators
+kind: eval_framework
+year: 2026
+summary: 21 LLM-as-judge evaluators, each for one failure mode in K-12 AI outputs (student safety, tone and instructional role, pedagogical value, output quality), calibrated with repeated-judge panels and softened rubrics on withheld synthetic test pools.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2026.emnlp-industry.193/
+  doi: 10.18653/2026.emnlp-industry.193
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - implementer
+  item_provenance:
+  - llm_generated
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - any_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 21 evaluators; 2,482 benchmark and 570 egregious synthetic cases (not released)
+provenance:
+  records:
+  - r_000b0f63d2
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The paper gives evaluator names, the failure each detects, calibration settings and anonymised rubric excerpts; full rubrics and case sets are withheld. item_languages (English) is inferred from the English examples. The test pools measure the judges rather than a tutor model. Criteria are only partly reproducible from the paper.

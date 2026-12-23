@@ -1,0 +1,33 @@
+id: gerte
+name: GerTE
+kind: benchmark
+year: 2025
+summary: 117 German argumentative essays written by crowdworkers in response to three news articles (a secondary-school text-bound argumentation task), each sentence labeled with a functional content zone; models predict the zones, scored against the human labels.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2025.konvens-1.7/', code: 'https://github.com/XYB1001/GerTE-Konvens-25'}
+license: null
+open_data: open
+geography:
+  item_languages: [German]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [DEU]
+  item_origin_note: Essays were written by Prolific crowdworkers on German news articles; the sentences read don't state where the writers were based.
+origin:
+  builder_types: [academic]
+  item_provenance: [learner_written]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 117 essays (about 1,700 sentences)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'From the missed-candidates list (round 2). The writers are crowdworkers standing in for students, recorded as learner_written. Sentence counts differ between the paper (1682 and 1713 in different places) and the repo README''s label table. The paper''s Llama 3.1 baselines prompt for zone labels. The repo states ''License: TBD'', so license is null. Inter-annotator kappa 0.78. Intended as data for a tutoring system giving formative feedback.'

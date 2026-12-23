@@ -1,0 +1,32 @@
+id: aes-individual-fairness
+name: Individual Fairness Evaluation Methodology for Automated Essay Scoring
+kind: eval_framework
+year: 2022
+summary: A method for testing whether automated essay scorers treat similar essays similarly, using text-representation distances, the share of essay pairs meeting a fairness inequality and score-difference correlations, demonstrated on Grade 7 ASAP essays.
+readme_section: frameworks
+adapted_from: [asap-aes]
+links: {paper: 'https://zenodo.org/records/6853151', doi: 10.5281/zenodo.6853150}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  localization: native
+  lead_institution_countries: [NLD]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [lower_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+provenance:
+  records: [r_c37884e4a3]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Published at EDM 2022. No generative model was tested: the scorers are regression models on BOW, TF-IDF, Sentence-BERT and LASER features. Kept as a fairness framework for AI grading; scope is debatable. USA origin follows the asap-aes entry.'

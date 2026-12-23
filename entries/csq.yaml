@@ -1,0 +1,33 @@
+id: csq
+name: Chinese Science Question (CSQ)
+kind: benchmark
+year: 2026
+summary: 12,000 Chinese primary-school science questions with answers and grade-appropriate solution processes, scored by answer accuracy, BLEU, ROUGE and expert ratings of the generated reasoning.
+readme_section: multilingual_regional
+links: {paper: 'https://www.nature.com/articles/s41597-026-06618-4', doi: 10.1038/s41597-026-06618-4, dataset: 'https://doi.org/10.57760/sciencedb.22816', code: 'https://github.com/D-Lee419/CSQ'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [China Science Curriculum Standards for Compulsory Education (2022)]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook, web_forum, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric, educator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 12,000 questions (80/10/10 split)
+provenance:
+  records: [r_fca78ef35b]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The README states CC BY 4.0 for the dataset while the repository's LICENSE file is Apache-2.0; the ScienceDB record was not checked. Sources are the 2022 science curriculum standard, primary-school exams and online encyclopedias (web_forum is the closest value). Solutions were written by graduate students. 'Expert' raters' background was not checked.

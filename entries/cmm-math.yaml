@@ -1,0 +1,37 @@
+id: cmm-math
+name: CMM-Math
+kind: benchmark
+year: 2024
+summary: 28,069 Chinese multimodal math problems from real primary to high school exam papers, with a test part of over 5,000 items scored by exact accuracy and a GPT-4o judge.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2409.02834
+  arxiv: '2409.02834'
+  doi: 10.1145/3746027.3758193
+  huggingface: [ecnu-icalk/cmm-math]
+  code: https://github.com/ECNU-ICALK/EduChat-Math
+license: BSD-3-Clause
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 28,069 problems (22k+ training, 5k+ evaluation)
+provenance:
+  records: [r_8394e00df7]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Split sizes are from the dataset card. Choice and yes-no items use accuracy; fill-in-the-blank and analysis items use a GPT-4o score.

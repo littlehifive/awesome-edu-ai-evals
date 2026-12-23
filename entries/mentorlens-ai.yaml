@@ -1,0 +1,32 @@
+id: mentorlens-ai
+name: MentorLens AI
+kind: benchmark
+year: 2026
+summary: 50 broken Python exercises with reference fixes, tests and two authored hint styles (guiding question and line-specific cue), in a blind lab where a reviewer rates each hint for accuracy and guidance, flags answer reveals and picks a preference.
+readme_section: tutoring
+links: {code: 'https://github.com/aryanharit14-ux/mentorlens-ai', website: 'https://mentorlens-ai.vercel.app/evaluation'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [researcher_written]
+  venue: grey_literature
+facets:
+  subjects: [computer_science]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 50 debugging exercises (20 development, 30 held out)
+provenance:
+  records: [r_853f6e4c43]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: From the repository README, docs/release.md, frontend/app/cases.json and backend/benchmark.py. Accuracy and guidance are each scored 0 to 2. The default set compares authored hints; benchmark.py can generate model hint pairs for the same cases, but the committed pairs.json is empty and the docs say no live model benchmark has been run. Who wrote the exercises is not stated (researcher_written is an inference). No license file stated.

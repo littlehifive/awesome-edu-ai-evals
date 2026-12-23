@@ -1,0 +1,33 @@
+id: slef
+name: SLEF (Synthetic Learner Evaluation Framework)
+kind: benchmark
+year: 2026
+summary: 1,100 Italian fraction tutoring dialogues between five AI tutor conditions and 44 synthetic learner profiles, scored by how well a blinded LLM extractor recovers the assigned knowledge, misconception, metacognition and transfer labels.
+readme_section: tutoring
+links: {paper: 'https://osf.io/preprints/edarxiv/esmx2_v2/', doi: 10.35542/osf.io/esmx2_v2, code: 'https://github.com/SLEF-Project/SLEF-Reference-Evaluation-Dataset', website: 'https://doi.org/10.5281/zenodo.23068043'}
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Italian]
+  item_origin_countries: [ITA]
+  item_origin_note: Fully synthetic sessions written for Italian middle-school mathematics.
+  localization: native
+  lead_institution_countries: [UNKNOWN]
+origin:
+  builder_types: [individual]
+  item_provenance: [llm_generated]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,100 dialogues (44 learner profiles x 5 sessions x 5 tutor conditions; 220 per condition); 30 exercises
+provenance:
+  records: [r_060a1b800e, r_dc90e59039]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Single author (Marco Iannacone); the preprint gives Independent Researcher as affiliation and no country, so lead_institution_countries is UNKNOWN (review, 2026-12-23, replaced an inferred ITA). His OSF profile lists him as founder and lead researcher of Proxima ZSP, and the release names the Proxima maieutic tutor as the primary system under evaluation. Data license CC BY 4.0 from the repo LICENSE; code Apache 2.0. Exercises were generated with Mistral for a first-year Italian lower-secondary topic. The release (Zenodo v1.1.0) measures learner-state recoverability and says it does not establish tutor quality or learning gain. Merged in review from slef-reference-evaluation (record r_dc90e59039), which described the same GitHub/Zenodo release."

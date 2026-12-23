@@ -1,0 +1,54 @@
+id: rc-inference-question-evaluation
+name: Inference-question generation taxonomy and rubric for reading comprehension
+kind: eval_framework
+year: 2025
+summary: A taxonomy of bridging-inference reading-comprehension questions and a three-criterion rubric (general item quality, inference-type accuracy, reasoning quality) that reading-assessment experts use to judge LLM-generated multiple-choice items for grades 3 to 12, released with 58 expert-written example questions on six passages.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2025.bea-1.31/
+  arxiv: '2506.08260'
+  doi: 10.18653/v1/2025.bea-1.31
+  code: https://github.com/maafiah/InferenceQuestionsAQG
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - GLOBAL
+  item_origin_note: The six example passages were adapted from Simple English Wikipedia.
+  rater_countries:
+  - USA
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  - research_or_funder
+  item_provenance:
+  - educator_written
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - educator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: 3 criteria; 58 example questions (19 pronominal bridging, 23 gap-filling, 16 text-connecting) on 6 passages
+provenance:
+  records:
+  - r_0823a464ba
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Rubric is Table 2 (binary 1/0 per criterion). The three raters are the authors (Stanford and ETS Research Institute); rater_countries comes from those affiliations. 357 GPT-4o items were rated but neither they nor the ratings are in the repository, which holds the prompts and the example item bank. The paper''s 192-item operational bank is withheld for test security. Reported: 93.8% good quality, 42.6% matching the requested inference type.'

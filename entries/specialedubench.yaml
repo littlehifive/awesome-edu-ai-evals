@@ -1,0 +1,32 @@
+id: specialedubench
+name: SpecialEduBench
+kind: benchmark
+year: 2026
+summary: 'Language-intervention teaching competence for autistic children: 4,537 multiple-choice knowledge items (mostly from public medical and psychology benchmarks), 200 teaching-response items grounded in intervention clips, and 68 professional-attitude items, the open responses scored 1-10 by LLM judges checked against special-education experts.'
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2609.26090', arxiv: '2609.26090', doi: 10.48550/arxiv.2609.26090}
+license: CC-BY-4.0
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [KOR]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated, researcher_written]
+  venue: preprint
+facets:
+  subjects: [other_subject, pedagogy]
+  education_levels: [early_childhood]
+  intended_users: [teacher, learner]
+  eval_methods: [mcq_exact_match, rubric_llm_judge, trained_scorer]
+  rated_responses: false
+  modality: [text, image]
+  size: 4,537 knowledge items, 200 skill items, 68 attitude items (192 cells), 200 preference pairs
+provenance:
+  records: [r_4f71dddeb8]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The release link in the paper (https://github.com/LEAP-LABKUS/SpecialEduBench) returned 404 on 2026-12-23 and again at review (the LEAP-LABKUS account does not exist on GitHub), so open_data is unknown; the CC BY 4.0 license is from the paper's Dataset Release appendix (collected items keep their source licenses). Knowledge items are mostly medical and psychology questions from public benchmarks, plus Pedagogy Benchmark special-needs items and 500 generated items. Education level early_childhood is inferred from the paper's framing around early intervention. The skill judges did not reach expert-expert agreement. rated_responses is false because the expert scores could not be found.

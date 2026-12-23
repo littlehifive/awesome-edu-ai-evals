@@ -1,0 +1,32 @@
+id: estela-physics-isomorphic-banks
+name: ESTELA-Physics isomorphic problem banks and LM-based validation
+kind: eval_framework
+year: 2026
+summary: A protocol that checks whether AI-generated isomorphic introductory physics problem banks are equally difficult by having 17 open-source language models solve every variant, released with 666 problems and compared with university students’ exam performance.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2602.05114', arxiv: '2602.05114', code: 'https://github.com/Zhongzhou/ESTELA-physics-problem-bank'}
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: preprint
+facets:
+  subjects: [science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, mcq_exact_match]
+  rated_responses: false
+  modality: [text, image]
+  size: 666 problems across 12 topics
+provenance:
+  records: [r_f80e241896]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'The kind is a judgment call: the paper presents generation and pre-deployment validation of problem banks, with language models as proxies for students (Pearson correlation with student accuracy, Fisher''s exact test for homogeneity). The student data (over 200 students at a US public university) was not seen in the release. The repo has been updated since the paper and may hold more banks than the 666 items. License from the repo LICENSE file.'

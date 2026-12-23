@@ -1,0 +1,34 @@
+id: dft-gen-dyslexia-diagnostics
+name: DCFI and B-DVAS-VL diagnostics (DFT-GEN)
+kind: eval_framework
+year: 2026
+summary: A fidelity-and-task-safety scorecard (DCFI) and a rendered visual-accessibility pairwise judge (B-DVAS-VL) for dyslexia-friendly rewrites of educational texts, run on 2,280 Chinese Gaokao-style and Hong Kong DSE-style items.
+readme_section: frameworks
+links: {paper: 'https://arxiv.org/abs/2608.13583', arxiv: '2608.13583', code: 'https://github.com/MorrisYUJQ/DFT-GEN'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English, Mandarin Chinese]
+  item_origin_countries: [CHN, HKG]
+  item_origin_note: Gaokao-style Chinese items and HKDSE-style English items.
+  localization: native
+  lead_institution_countries: [HKG]
+  curricula: [Gaokao, HKDSE]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: preprint
+facets:
+  subjects: [social_studies, science]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [rubric_llm_judge, automatic_metric, educator_rating, real_user_data]
+  rated_responses: false
+  modality: [text, image]
+  size: Two diagnostics; 1,117 Chinese and 1,163 English items in the study
+provenance:
+  records: [r_624bcf558c]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The GitHub repository releases pipeline and evaluation code, prompts and aggregate tables, not the item set (restricted source passages are excluded), and states no license. The pilot readers were adults with dyslexia reading exam-style passages.

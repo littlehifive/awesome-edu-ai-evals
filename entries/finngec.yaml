@@ -1,0 +1,35 @@
+id: finngec
+name: FinnGEC
+kind: benchmark
+year: 2026
+summary: Finnish grammatical error correction data built from errors made by second-language learners in the Revita exercise platform, with a 17,854-instance test set on which corrections are scored with a Finnish adaptation of ERRANT.
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2026.bea-1.33/
+  doi: 10.18653/v1/2026.bea-1.33
+license: null
+open_data: unknown
+geography:
+  item_languages: [Finnish]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Errors come from learners of Finnish as a second language using the Revita platform; the paper does not say where they are.
+  localization: native
+  lead_institution_countries: [FIN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, programmatic]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, writing]
+  education_levels: [unspecified]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 17,854 test instances from about 1,000 snippets (9,981 with errors); 10,668 training and 1,372 validation pairs
+provenance:
+  records: [r_295bc36ad6]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "The paper says training and test data are released, but it gives no link in the text extracted from the PDF, and none was found on the Anthology page, Hugging Face or GitHub. Instances are built by combining real learner error variants into cloze-exercise contexts. The corpus has about 3.7K snippets and 23K distinct errors from 890 texts."

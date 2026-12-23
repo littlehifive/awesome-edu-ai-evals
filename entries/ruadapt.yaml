@@ -1,0 +1,35 @@
+id: ruadapt
+name: RuAdapt
+kind: benchmark
+year: 2021
+summary: Russian literary and other texts paired with versions adapted by experts for learners of Russian as a foreign language, automatically aligned by paragraph and sentence with CEFR levels, for scoring text simplification by BLEU and SARI.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2021.bsnlp-1.8/
+  code: https://github.com/Digital-Pushkin-Lab/RuAdapt
+license: null
+open_data: open
+geography:
+  item_languages: [Russian]
+  item_origin_countries: [RUS]
+  item_origin_note: Russian literature adapted for the Zlatoust publishing house, plus encyclopedic entries and fairytales adapted by researchers at Russian institutions.
+  localization: native
+  lead_institution_countries: [FIN]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, reading_literacy]
+  education_levels: [unspecified]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: About 11,000 aligned paragraph pairs (7,614 literature, 3,517 encyclopedic, 134 fairytale)
+provenance:
+  records: [r_b50726ecf4]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "The workshop paper says open access was still being negotiated; the public GitHub release (which cites the paper) omits some books for copyright reasons and adds encyclopedic and fairytale subcorpora. Paragraph counts are from the repository README (CATS alignment for literature). The paper also describes a 302-segment hand-aligned set from grade 1-4 textbook exercises, and its test sets are 1,000 or 1,500 held-out paragraphs; whether those exact splits are in the release was not checked. No license file. Only the authors' own seq2seq models were evaluated, no generative LLM."

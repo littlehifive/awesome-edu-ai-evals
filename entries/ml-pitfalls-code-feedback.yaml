@@ -1,0 +1,32 @@
+id: ml-pitfalls-code-feedback
+name: ML Pitfalls code feedback set
+kind: benchmark
+year: 2025
+summary: 20 semi-synthetic Python machine-learning programs, each containing one common practice pitfall, on which LLMs are asked to find the problem and give feedback to university learners, scored by recall and by human coding of whether feedback explains the mistake and how to proceed.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2505.18220', arxiv: '2505.18220', code: 'https://github.com/ssk705/ML_Pitfalls'}
+license: Apache-2.0
+open_data: gated
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  localization: native
+  lead_institution_countries: [ARE, GBR]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, researcher_written]
+  venue: preprint
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 20 code samples (one per pitfall)
+provenance:
+  records: [r_10a8d7d219]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Repository README (read 2026-12-23): prompts, scripts and results are in an encrypted folder, password on request; the paper says the protection is to prevent use in LLM training. The encrypted archive was not opened. Code samples were generated with Google Gemini and checked by a human expert, with some errors introduced by hand. The license is the repository''s. The 1,600 coded responses are in the protected archive, so rated_responses is false.'

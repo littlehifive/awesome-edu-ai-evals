@@ -1,0 +1,48 @@
+id: verifiable-literary-classrooms
+name: 'Verifiable Classroom: Classical-Literature Quotation Fidelity Benchmark'
+kind: benchmark
+year: 2026
+summary: Classroom literary-explanation tasks (quotation retrieval, attribution and grounded mini-lessons) on six public-domain English works, plus a Chinese probe on classical texts, in which a model's quotations, speakers and locators are checked deterministically against frozen source texts.
+readme_section: teaching_materials
+links:
+  paper: https://doi.org/10.1145/3846069.3846136
+  doi: 10.1145/3846069.3846136
+  dataset: https://doi.org/10.5281/zenodo.22137805
+  code: https://github.com/fanwei110/verifiable-literary-classrooms
+license: MIT
+open_data: open
+geography:
+  item_languages: [English, Mandarin Chinese, Classical Chinese]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: Tasks were written by the authors around Project Gutenberg texts (Hamlet, Austen, The Odyssey and others); the Chinese probe uses classical texts such as the Analects.
+  localization: native
+  lead_institution_countries: [CHN]
+  subsets:
+    - name: English literature tasks
+      languages: [English]
+      countries: [GLOBAL]
+      localization: native
+      size: 18 task specifications (6 works x 3 task types)
+    - name: Chinese probe
+      languages: [Mandarin Chinese, Classical Chinese]
+      countries: [GLOBAL]
+      localization: native
+      size: 6 task specifications
+origin:
+  builder_types: [academic]
+  item_provenance: [researcher_written, programmatic]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 18 English task specifications (6 works x 3 task types) under 4 prompt conditions with persona-simulated classroom phrasings, 6 Chinese probe tasks, 40 adversarial verifier-validation cases; 2,160 generations in the conference study
+provenance:
+  records: [r_842fcfe742, r_3f5d2b34e7]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: "Review: merged verifiable-classroom (the ACM AIDH 2026 conference paper 'Can LLMs Teach Classical Literature Live?', Guo and Fan, Henan University of Technology and Zhengzhou University) into this entry. The Zenodo/GitHub replication package (MIT, Guo, Fan, Yang, Zhang) accompanies the extended IEEE Access article 'Toward Verifiable Literary Classrooms', whose DOI was not found; both papers describe the same 6 textual-grounding units x 3 task types. Facts are from the repository README, CITATION.cff, task files and Crossref; neither article was read (dl.acm.org refuses automated requests). The package also holds a two-judge LLM experiment on 360 judgments. The Crossref CC BY-NC 4.0 license is the ACM article's. No education level is stated."

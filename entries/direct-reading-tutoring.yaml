@@ -1,0 +1,52 @@
+id: direct-reading-tutoring
+name: DIRECT
+kind: benchmark
+year: 2022
+summary: English dialogue-based reading comprehension tutoring set built on RACE middle-school passages, with tutor questions, feedback and chat, student answer labels and key sentences; used for question, feedback and dialogue generation and answer assessment.
+readme_section: tutoring
+adapted_from: [race]
+links:
+  paper: https://doi.org/10.1109/access.2022.3233224
+  doi: 10.1109/access.2022.3233224
+  code: https://github.com/DIRECTDataset/DIRECT
+  dataset: https://nanum.etri.re.kr/share/jxhuang/DIRECT?lang=en_US
+license: custom
+open_data: gated
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - CHN
+  localization: unknown
+  lead_institution_countries:
+  - KOR
+  item_origin_note: Passages and exercises come from RACE-M, English exams for middle school students in China (per the RACE paper); the tutoring dialogues were built by ETRI in Korea.
+origin:
+  builder_types:
+  - research_or_funder
+  item_provenance:
+  - adapted_dataset
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - reading_literacy
+  - language_learning
+  education_levels:
+  - lower_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  - annotator_rating
+  rated_responses: false
+  modality:
+  - text
+  size: '5,668 dialogues (the release holds the dev and test sets and part of train: 2,707 train, 301 dev, 301 test)'
+provenance:
+  records:
+  - r_9f02f9a88f
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: "Review: the IEEE PDF (open access per OpenAlex) returned an HTML page to automated access, so the full text was still not read; item origin China comes from the RACE entry the DIRECT README cites. IEEE full text was not reached; facts from the abstract, the GitHub README and LICENSE.md (non-commercial, ETRI) and the counts in the DIRECTFeedback README. Download needs registration at ETRI Nanum. The same group released DIRECT-F (https://github.com/DIRECTDataset/DIRECTFeedback, EMNLP 2024, new human-written wrong answers and feedback) and DIRECT-M (https://github.com/DIRECTDataset/DIRECTManual, ranked feedback candidates, ACL 2025); neither has its own record here. eval_methods assumes the paper's reported human evaluation used non-teacher raters. ETRI is a government-funded research institute, coded research_or_funder."

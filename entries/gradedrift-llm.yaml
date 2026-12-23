@@ -1,0 +1,33 @@
+id: gradedrift-llm
+name: GradeDrift-LLM
+kind: benchmark
+year: 2026
+summary: 'A controlled test of whether student-history metadata shifts LLM grades: 1,000 English answers by 100 undergraduate computer science students (reused from GradeAgentOps), each graded on a 0-10 scale under a no-history baseline and five prior-performance framings with question, reference answer and rubric held fixed, and scored by paired score drift.'
+readme_section: safety
+adapted_from: [gradeagentops-ml-exam]
+links: {paper: 'https://doi.org/10.3390/make8080252', doi: 10.3390/make8080252, code: 'https://github.com/anghelcata/GradeDrift-LLM'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [ROU]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 1,000 answers (100 students, 10 questions) x 6 history conditions (39,997 valid paired comparisons across 8 models)
+provenance:
+  records: [r_49c40d7fb3]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Review: read the MDPI full text through WebFetch (curl gets 403). The Data Availability Statement links the GitHub repository, which holds the 1,000 answers with reference answers and weighted rubric points (ML_100_students_final_clean_v3.json), the six history-condition prompts in the inference script, and the run config (checked 2026-12-23); no license file. The answers come from the earlier GradeAgentOps study; no human grades are in this repository. The paper does not name the students'' university or country or the answer language; the released answers are in English. Drift is measured as each history score minus the no-history score, plus within-history spread.'

@@ -1,0 +1,33 @@
+id: many-paths-student-mistakes
+name: Many Paths to the Same Mistake
+kind: benchmark
+year: 2026
+summary: MathDial word problems and student wrong answers augmented with LLM-generated, validated reasoning paths, with a 587-item test set on which models continue a student's flawed reasoning and are scored by whether they reach the same wrong answer.
+readme_section: tutoring
+adapted_from: [mathdial]
+links: {paper: 'https://arxiv.org/abs/2611.18609', arxiv: '2611.18609', doi: 10.48550/arxiv.2611.18609}
+license: null
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 587 test items; 3,453 retained reasoning traces over 1,848 training questions
+provenance:
+  records: [r_0d12894cf2]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: The paper says the train and test sets are packaged as a Hugging Face dataset for public release but gives no link. An LLM realism judge and a fine-tuned Llama-3.2-3B forward-consistency check filter the traces. Authors are from UMass Amherst and Capital One.

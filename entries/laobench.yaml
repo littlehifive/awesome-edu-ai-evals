@@ -1,0 +1,57 @@
+id: laobench
+name: LaoBench
+kind: benchmark
+year: 2025
+summary: 17,000+ Lao-language items, including curriculum-aligned K-12 multiple-choice questions (3,000 in the public Lao-7k set), alongside Lao knowledge and Lao-Chinese-English translation items, scored by accuracy and BLEU.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2511.11334
+  arxiv: '2511.11334'
+  doi: 10.18653/v1/2026.acl-long.1088
+  huggingface:
+  - BAAI/LaoBench
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - Lao
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - LAO
+  localization: native
+  lead_institution_countries:
+  - CHN
+  curricula:
+  - Lao national curriculum
+origin:
+  builder_types:
+  - industry_lab
+  - research_or_funder
+  item_provenance:
+  - curriculum_textbook
+  - researcher_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3,000 public K-12 MCQs (of 7,000 in Lao-7k); 10,000+ held-out MCQs and 500 open-ended prompts across all dimensions
+provenance:
+  records:
+  - r_14e2f2716a
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: 'In-scope part is the K-12 Foundational Education category (3,000 rows in the Hugging Face Lao-7k parquet: Humanities and Arts, Health and Environment, Thinking and Philosophy, Social Sciences, Natural Sciences). Knowledge application (2,000) and translation (2,000) are outside education. Experts wrote questions from K-12 textbooks and curriculum guidelines among other sources; Chinese and English occur in the translation part. The held-out Lao-10k set is scored through a black-box service. The Lao-500 prompts were not seen in the Hugging Face repo. Rater countries not stated. Builders: China-ASEAN Information Harbor Co. and Beijing Academy of Artificial Intelligence.'

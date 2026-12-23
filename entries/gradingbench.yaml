@@ -1,0 +1,57 @@
+id: gradingbench
+name: GradingBench
+kind: benchmark
+year: 2026
+summary: Full-page exam papers from Chinese K-12 schooling with 3,284 sub-questions in five subjects, on which multimodal models locate, read and judge students' answers, at single-question, specified-question and full-page levels, scored by end-to-end grading accuracy.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.1007/978-3-032-37467-7_12
+  doi: 10.1007/978-3-032-37467-7_12
+  huggingface:
+  - ERRORSEMI/GradingBench
+  code: https://github.com/ERRORSEMI/GradingBench
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - CHN
+  item_origin_note: The abstract describes the pages as from real Chinese K-12 educational settings.
+  localization: native
+  lead_institution_countries:
+  - CHN
+origin:
+  builder_types:
+  - academic
+  - implementer
+  item_provenance:
+  - student_work
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 3,284 sub-questions; 1,579 single-question crops and full pages (L1, L2) and 300 pages (L3)
+provenance:
+  records:
+  - r_5cdcd10997
+  - r_fcf5e1fd80
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: Only the abstract of the paper was readable (paywalled); details from the dataset card, annotation files and GitHub README. In answer-free mode a text LLM checks answer equivalence. Affiliations are Harbin Institute of Technology and Tomorrow Advancing Life; implementer stands for the latter, an education company. Languages from the card tags. License from the Hugging Face card.

@@ -1,0 +1,36 @@
+id: dgen-cloze-distractors
+name: DGen cloze distractor generation dataset
+kind: benchmark
+year: 2021
+summary: "2,880 English cloze-style multiple-choice questions in science, vocabulary, common sense and trivia, compiled from open question sets and websites, for generating wrong answer options scored against the original distractors and by human judges."
+readme_section: teaching_materials
+links:
+  paper: https://ojs.aaai.org/index.php/AAAI/article/view/16559
+  doi: 10.1609/aaai.v35i5.16559
+  code: https://github.com/DRSY/DGen
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Compiled from SciQ, MCQL, AI2 science questions and trivia and vocabulary questions crawled from websites.
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [science, language_learning]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: "2,880 questions (8:1:1 train/valid/test)"
+provenance:
+  records: [r_55d5248d54]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "No generative language model was tested; the paper uses knowledge-base candidate generation and learning-to-rank. The train and test files are in the repository's Layer1/dataset folder; no license is stated."

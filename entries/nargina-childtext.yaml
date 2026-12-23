@@ -1,0 +1,37 @@
+id: nargina-childtext
+name: NarGINA Children's Narrative Assessment Corpus
+kind: benchmark
+year: 2025
+summary: 543 transcribed Chinese oral narratives of a wordless picture book, mostly by children aged 3 to 13, scored by two experts on overall narrative ability and three traits, which models predict (quadratic weighted kappa).
+readme_section: assessment_feedback
+links:
+  paper: https://aclanthology.org/2025.findings-acl.767/
+  doi: 10.18653/v1/2025.findings-acl.767
+  huggingface: [JlexZzz/NarGINA-corpus]
+  code: https://github.com/JlexZzz/NarGINA
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The paper does not say where the children were recorded.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [early_childhood, primary, lower_secondary]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 543 narratives (40 of them by adults, as a reference)
+provenance:
+  records: [r_038030a512]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'student_work is the nearest label: the narratives were elicited for the study, not schoolwork. Education levels are mapped from ages 3 to 13. The GitHub repository has score files with 380 train, 55 validation and 109 test rows (544, against 543 in the paper). Apache-2.0 is the Hugging Face card''s license. Experts had clinical or educational experience; their location is not stated.'

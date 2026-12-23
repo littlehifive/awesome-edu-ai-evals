@@ -1,0 +1,54 @@
+id: mcqg-assessment-framework
+name: Multiple-choice question generation assessment framework
+kind: eval_framework
+year: 2022
+summary: Automated criteria for generated English reading-comprehension multiple-choice questions (grammatical correctness, answerability, diversity of question types and complexity), computed with trained models on RACE++ passages.
+readme_section: frameworks
+adapted_from:
+- race-c
+links:
+  paper: https://arxiv.org/abs/2209.11830
+  arxiv: '2209.11830'
+  doi: 10.48550/arxiv.2209.11830
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - GBR
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: preprint
+facets:
+  subjects:
+  - reading_literacy
+  - language_learning
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - trained_scorer
+  rated_responses: false
+  modality:
+  - text
+  size: 4 criteria; applied to T5 and GPT-3 questions on RACE++ evaluation passages
+provenance:
+  records:
+  - r_7076d7fa68
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: 'Paper title: Multiple-Choice Question Generation: Towards an Automated Assessment Framework. No release link for code or generated questions was found. Levels follow RACE++ (middle school, high school, college). The country of RACE++ passages is not stated in this paper.'

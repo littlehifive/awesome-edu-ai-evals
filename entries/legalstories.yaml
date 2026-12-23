@@ -1,0 +1,50 @@
+id: legalstories
+name: LegalStories
+kind: benchmark
+year: 2024
+summary: 294 legal doctrines from Wikipedia, each with LLM-generated stories and three types of multiple-choice comprehension questions for teaching legal concepts to non-experts, with human ratings of the stories and legal-expert answers and critiques on a sample.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2402.17019
+  arxiv: '2402.17019'
+  code: https://github.com/hjian42/LegalStories
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Definitions come from the English Wikipedia category of legal doctrines and principles; no country is stated.
+  localization: native
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - llm_generated
+  venue: peer_reviewed
+facets:
+  subjects:
+  - social_studies
+  education_levels:
+  - adult_vocational
+  intended_users:
+  - learner
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  - mcq_exact_match
+  modality:
+  - text
+  size: 294 doctrines with stories and questions; 101- and 20-doctrine subsets
+  rated_responses: true
+provenance:
+  records:
+  - r_f975cb5963
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Peer-reviewed at ACL 2024 (repository README). The README badge says MIT, but the LICENSE file is Apache 2.0, which is recorded. item_provenance adapted_dataset stands for definitions crawled from Wikipedia. Story quality was rated by Prolific workers with law education on eight criteria; two legal experts answered and critiqued questions for 20 concepts. The paper also reports randomized trials with legal novices on 10 concepts. education_levels adult_vocational is read from the aim of general legal literacy for non-experts; legal education for the public rather than a professional exam is treated as in scope.

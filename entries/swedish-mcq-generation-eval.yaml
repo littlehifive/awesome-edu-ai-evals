@@ -1,0 +1,33 @@
+id: swedish-mcq-generation-eval
+name: Swedish reading comprehension MCQ generation evaluation (SST and Plugga)
+kind: benchmark
+year: 2024
+summary: 'Swedish texts for testing multiple-choice reading comprehension question generation aimed at adult second-language learners: 23 single-sentence texts and 10 texts from SFI national exams (Plugga), with generated questions manually annotated for grammaticality, answerability, distractor relevance and a single correct key.'
+readme_section: teaching_materials
+links: {paper: 'https://nejlt.ep.liu.se/article/view/4886', doi: 10.3384/nejlt.2000-1533.2024.4886, code: 'https://github.com/dkalpakchi/MCQ-Gen'}
+license: null
+open_data: open
+geography:
+  item_languages: [Swedish]
+  item_origin_countries: [SWE]
+  localization: native
+  lead_institution_countries: [SWE]
+  curricula: [Swedish for Immigrants (SFI)]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, reading_literacy]
+  education_levels: [adult_vocational]
+  intended_users: [teacher]
+  eval_methods: [annotator_rating, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 33 input texts (23 single-sentence texts, 10 SFI exam texts)
+provenance:
+  records: [r_c855ce086b]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Read the NEJLT article and the repository file list; data/plugga.jsonl (10 lines) and data/sst.yaml are in the repo, which states no license (the article is CC BY 4.0). The authors annotated the generated questions themselves; automatic 'badness' metrics were used to select checkpoints. No human ratings of model outputs were confirmed in the release. Flagged for the small size.

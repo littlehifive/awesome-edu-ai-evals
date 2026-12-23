@@ -1,0 +1,37 @@
+id: mathwizards-mwp
+name: Mathwizards MWP error-annotation set
+kind: benchmark
+year: 2025
+summary: About 4,000 LLM-generated grade 1-6 math word problems requested by Common Core grade and section, labeled for 12 error types by human evaluators and LLM judges; generators are scored by the share of problems free of each error.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2506.05950
+  arxiv: '2506.05950'
+  huggingface: [MathWizards/MathWizard-mathword-problem-dataset-with-grade-section]
+license: CC-BY-4.0
+open_data: unknown
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Written and generated for the US Common Core.
+  localization: native
+  lead_institution_countries: [LKA]
+  curricula: [Common Core State Standards]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated, researcher_written]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [primary, lower_secondary]
+  intended_users: [teacher, learner]
+  eval_methods: [annotator_rating, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: about 4,000 error-annotated word problems
+provenance:
+  records: [r_f6ab5d47ed]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: The paper says both the error-annotated set and a hand-written corpus are public, but the Hugging Face files (train.csv 3,191 and validation.csv 808 rows) contain only a prompt column with request and question, no error labels, so open_data is unknown for the evaluation set and rated_responses false. The license is the card's, for those files. Seven computer-science students and graduates evaluated, checked against two math teachers; their location is not stated.

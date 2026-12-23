@@ -1,0 +1,32 @@
+id: tutorgym
+name: TutorGym
+kind: benchmark
+year: 2025
+summary: A testbed of 223 math tutor domains from CTAT, Apprentice Tutors and OATutor where LLMs, as tutors, label step-level student actions correct or incorrect and demonstrate next steps against the tutoring systems' answers, and, as simulated students, are compared with human learning curves.
+readme_section: tutoring
+links: {paper: 'https://arxiv.org/abs/2505.01563', arxiv: '2505.01563', doi: 10.1007/978-3-031-98420-4_26, code: 'https://github.com/Teachable-AI-Lab/tutor_gym', website: 'https://tutorgym.ai'}
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, programmatic, student_work, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [unspecified]
+  intended_users: [teacher, learner]
+  eval_methods: [mcq_exact_match, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 223 tutor domains; released profiles with incorrect-action augmentation hold 7,553 tutor states (4,896 Apprentice, 1,584 CTAT, 1,073 OATutor)
+provenance:
+  records: [r_9fc02a80b2]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: State counts are line counts of the *_compl-aug.prof files in tutorgym/eval; the paper counts 223 domains (10 CTAT, 30 Apprentice, 188 OATutor, plus two hard-coded), and the OATutor profile covers 164. No education level is stated; CTAT domain IDs begin 6_ and 8_, which may be grades. Student actions for Apprentice Tutors come from a study dataset of about 15,000 transactions. License is the repository's MIT.

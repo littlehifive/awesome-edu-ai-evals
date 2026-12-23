@@ -1,0 +1,38 @@
+id: dream
+name: DREAM
+kind: benchmark
+year: 2019
+summary: 10,197 three-option reading comprehension questions on 6,444 multi-turn dialogues, taken from English-as-a-foreign-language exams for Chinese learners, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/1902.00164
+  arxiv: "1902.00164"
+  doi: 10.1162/tacl_a_00264
+  code: https://github.com/nlpdata/dream
+  website: https://dataset.org/dream/
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [USA]
+  curricula: [National College Entrance Examination, College English Test, Public English Test]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, reading_literacy]
+  education_levels: [lower_secondary, upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 10,197 questions for 6,444 dialogues (train, dev and test splits)
+provenance:
+  records: [r_f30371587e]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "No LLM of the current kind was tested in the paper (rule-based, feature-based and early neural readers). License file says non-commercial research only. Levels follow the paper's high schools and colleges, ages 12-22. Lead country from the first and last authors' US university affiliations."

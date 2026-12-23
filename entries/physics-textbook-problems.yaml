@@ -1,0 +1,37 @@
+id: physics-textbook-problems
+name: PHYSICS
+kind: benchmark
+year: 2025
+summary: Physics problems from over 100 textbooks and exercise books, high school to graduate level, translated between English and Chinese (8,284 originals, 16,568 with translations; 2,000-item test set); answers are checked by rules and a fine-tuned verifier model.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2506.00022
+  arxiv: '2506.00022'
+  doi: 10.52202/085713-5370
+  huggingface: [desimfj/PHYSICS]
+  code: https://github.com/Zhengsh123/PHYSICS
+license: MIT
+open_data: open
+geography:
+  item_languages: [English, Chinese]
+  item_origin_countries: [UNKNOWN]
+  localization: mixed
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [curriculum_textbook, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, trained_scorer]
+  rated_responses: false
+  modality: [text]
+  size: 16,568 questions including translations; 2,000 in the released test set
+provenance:
+  records: [r_e58bbc23ff]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Framed as a reasoning dataset; included because items come from textbooks, though only part is high school level. The Hugging Face card releases only the test split so far. llm_generated refers to the machine translation and model-assisted extraction. Textbook countries are not stated.

@@ -1,0 +1,33 @@
+id: courseevalai
+name: CourseEvalAI
+kind: eval_framework
+year: 2025
+summary: A dual-layer rubric framework that scores LLM answers to university computer science exam questions (four technical or four argumentative criteria) and their explanations (clarity, accuracy, usefulness) on 1-10 scales with human raters and LLM judges.
+readme_section: frameworks
+links: {paper: 'https://www.mdpi.com/2073-431X/14/10/431', doi: 10.3390/computers14100431, code: 'https://github.com/anghelcata/courseevalai'}
+license: null
+open_data: described_only
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: Exam data come from an undergraduate machine learning course; the institution is not named.
+  localization: unknown
+  lead_institution_countries: [ROU]
+origin:
+  builder_types: [academic]
+  item_provenance: [not_applicable]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner, teacher]
+  eval_methods: [annotator_rating, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: Technical and argumentative answer rubrics (4 criteria each) and an explanation rubric (3 criteria); 20 questions in the study
+provenance:
+  records: [r_c599d54573, r_58839b02c7]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read the MDPI Computers article (first 100,000 characters). Criteria have one-line definitions; only Dialecticality has score-band descriptors. The repository holds 20 questions with multiple-choice options (questions_all.jsonl) and 643 fine-tuning pairs but no rubric-scored responses or license; the article says the 20 evaluation questions are open-ended. The second record (ISEEE 2025, doi 10.1109/iseee67817.2025.11304842) applies the framework to an AI course and was read from its abstract only. The raters are not described, so their scoring is recorded as annotator_rating. intended_users is inferred.

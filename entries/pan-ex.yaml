@@ -1,0 +1,38 @@
+id: pan-ex
+name: Pan-Ex (Greek Panhellenic exams)
+kind: benchmark
+year: 2026
+summary: 1,540 questions from Greek Panhellenic university entrance exams (2020 to 2026) in ten subjects, 1,318 public, scored by exact match on closed items and by BERTScore and an LLM judge on open answers.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2609.34800
+  arxiv: '2609.34800'
+  doi: 10.48550/arxiv.2609.34800
+  huggingface: [ilsp/panellinies-exams-dataset]
+  code: https://github.com/PK9811-hub/panellines_exams_dataset
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [Modern Greek, Ancient Greek, Latin]
+  item_origin_countries: [GRC]
+  localization: native
+  lead_institution_countries: [GRC]
+  curricula: [Panhellenic Examinations]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [multi_subject]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 1,540 questions (454 closed-ended, 1,086 open-ended); 1,318 public test, 222 from 2026 withheld
+provenance:
+  records: [r_392d46d06a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Paper covers this and Prot-Ex (entry prot-ex). Official solutions were published by OEFE, the federation of private education tutors. LLM judge is Gemma-3-27b-it. Image descriptions are LLM-generated. The HF card also has a 165-row dev split. Athena RC is a research centre, recorded as research_or_funder. Kept separate from prot-ex in fixup review - the two cover different exams and school levels, each with its own items, Hugging Face dataset and repository.

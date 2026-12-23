@@ -1,0 +1,36 @@
+id: interactscience
+name: InteractScience
+kind: benchmark
+year: 2025
+summary: 150 specifications for interactive science demonstrations (math, physics, chemistry, earth science, computer science) that a model must implement as HTML, scored by browser unit tests, CLIP similarity and a vision-language judge with checklists against reference snapshots.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2510.09724
+  arxiv: '2510.09724'
+  huggingface: [internlm/InteractScience]
+  code: https://github.com/open-compass/InteractScience
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: preprint
+facets:
+  subjects: [math, science, computer_science]
+  education_levels: [unspecified]
+  intended_users: [unspecified]
+  eval_methods: [automatic_metric, rubric_llm_judge]
+  rated_responses: false
+  modality: [text, image]
+  size: 150 problems (30 per discipline)
+provenance:
+  records: [r_7ff4a2006a]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Seed demonstrations come from the Wolfram Demonstrations Project; implementation plans, tests and checklists are model-synthesized. Scope edge: the paper frames the demonstrations as useful for education and research, with no grade level or classroom user. Language is from the dataset card.'

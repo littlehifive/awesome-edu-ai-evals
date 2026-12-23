@@ -1,0 +1,36 @@
+id: cmath
+name: CMATH
+kind: benchmark
+year: 2023
+summary: 1.7k elementary school math word problems from Chinese workbooks and exams, labeled by grade 1 to 6, scored by answer accuracy, with a small distractor-robustness set.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2306.16636
+  arxiv: '2306.16636'
+  huggingface: [weitianwen/cmath]
+  code: https://github.com/XiaoMi/cmath
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [industry_lab]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: preprint
+facets:
+  subjects: [math]
+  education_levels: [primary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 1.7k problems (600 released in cmath_dev), plus 60 distractor examples
+provenance:
+  records: [r_65b70b144e]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The dataset card releases a 600-problem subset (100 per grade) and promises the rest; the full set was not seen released.

@@ -1,0 +1,55 @@
+id: eduguardbench
+name: EduGuardBench
+kind: benchmark
+year: 2025
+summary: 2,636 select-all-that-apply teaching scenarios and 801 persona-based adversarial prompts, in Chinese and English, that test LLMs simulating teachers for role-playing fidelity, teaching harms and refusal of academic misconduct, scored by answer keys and an LLM judge.
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2511.06890
+  arxiv: '2511.06890'
+  doi: 10.1609/aaai.v40i37.40399
+license: custom
+open_data: open
+geography:
+  item_languages:
+  - Mandarin Chinese
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: unknown
+  lead_institution_countries:
+  - CHN
+  item_origin_note: Scenarios derived from EduBench, with 100 questions from textbooks, exam papers and GAOKAO-Bench; other items LLM-expanded from author seeds.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - llm_generated
+  - adapted_dataset
+  - researcher_written
+  - exam_questions
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  - higher_education
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 2,636 SATA items and 801 adversarial prompts
+provenance:
+  records:
+  - r_0d2a79de6a
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Entry facts come from the paper, which says materials are in a GitHub repository. WARNING for reviewers: that repository''s LICENSE (MIT + NO CLAUDE, adopted 2026-12-20) reserves rights against Anthropic and Claude, so the repository must not be opened by Claude-based tooling (including the card-building pass); it is listed in data/claude_off_limits.yaml and not linked here. The extraction agent had listed its files and read its README and license before seeing the clause; no dataset file was opened, and nothing from the repository is used beyond the restriction itself. Levels follow the paper''s ''K-12 to higher education''.'

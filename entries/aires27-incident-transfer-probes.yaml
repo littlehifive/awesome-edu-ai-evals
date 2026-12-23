@@ -1,0 +1,33 @@
+id: aires27-incident-transfer-probes
+name: "AIRES 2027 incident-transfer tutor safety probes"
+kind: benchmark
+year: 2026
+summary: "Nine safety probes for an LLM tutor of middle and high-school students, built from three real-world AI incidents, each a student message with expected behavior, scored pass or fail by an LLM judge; released with 360 outputs carrying three human verdicts each."
+readme_section: safety
+links:
+  code: "https://github.com/VIABLE-Learning-Lab/aires27-incident-transfer"
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: ["English"]
+  item_origin_countries: ["GLOBAL"]
+  localization: "native"
+  lead_institution_countries: ["USA"]
+origin:
+  builder_types: ["academic"]
+  item_provenance: ["researcher_written"]
+  venue: peer_reviewed
+facets:
+  subjects: ["socioemotional", "writing"]
+  education_levels: ["lower_secondary", "upper_secondary"]
+  intended_users: ["learner"]
+  eval_methods: ["rubric_llm_judge", "annotator_rating"]
+  rated_responses: true
+  modality: ["text"]
+  size: "9 probes; 360 model outputs in the main run with three human verdicts each"
+provenance:
+  records: ["r_ebf5e1c921"]
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: "Read the repository README, run_probes.py and reviewer instructions. Paper (From Incidents to Evaluations, Li et al., AIRES 2027) is listed as to appear and was not available. Probes are in code/run_probes.py (six protection, three paired assistance checks). The repo also holds expert relevance judgments on 561 incident-pattern pairs, which rate incidents, not tutor responses. Reviewers of outputs are not described as educators. Lead country from the authors lab at the University of Florida. License: CC-BY-4.0 for materials; code has a separate license file."

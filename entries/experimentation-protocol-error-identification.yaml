@@ -1,0 +1,36 @@
+id: experimentation-protocol-error-identification
+name: Student errors in experimentation protocols (Bewersdorff et al.)
+kind: benchmark
+year: 2023
+summary: 65 experimentation protocols (yeast and pine cone experiments) by German students in grades 6 to 8, with a 16-error scheme defined in the paper, for testing whether an LLM identifies each error as human raters do; scored on 40 test protocols by accuracy, Cohen's and Fleiss' kappa and Gwet's AC1 against human ratings.
+readme_section: assessment_feedback
+links:
+  paper: https://doi.org/10.1016/j.caeai.2023.100177
+  arxiv: "2308.06088"
+  doi: 10.1016/j.caeai.2023.100177
+license: null
+open_data: open
+geography:
+  item_languages: [German, English]
+  item_origin_countries: [DEU]
+  item_origin_note: Protocols written by 37 students at secondary schools in Southern Germany under laboratory conditions; evaluated in German, published in English translation.
+  localization: native
+  lead_institution_countries: [DEU]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [lower_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 65 protocols (25 for development, 40 for testing) from 37 students; 16 error types
+provenance:
+  records: [r_57341cf22a]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "Restored in review (excluded in pass 1 as study_no_release; the arXiv version has no release statement). The published Computers and Education: AI version's open-data statement says the anonymized, typewritten protocols were translated into English and published as a supplementary CSV; ScienceDirect was not opened, so whether the CSV includes the human error ratings is unchecked. No license is stated for the data (the article is CC BY-NC-ND 4.0). Table 1 defines the 16 errors with labels and examples, adapting a published rating scheme for videotaped experimentation (Baur, 2021) to written protocols. Two science education experts and one computer science expert rated 15 protocols for human agreement; the AI system used GPT-3.5 and GPT-4 (0613 snapshots) with English prompts on the German protocols. Schools were in Baden-Wuerttemberg. Seßler et al. (2025, experimentation-protocol-feedback-rubric) reuse the protocols and call them publicly available. Full text read from the arXiv version and the TUM repository copy (https://mediatum.ub.tum.de/1842023)."

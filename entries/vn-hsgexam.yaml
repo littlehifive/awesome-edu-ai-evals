@@ -1,0 +1,49 @@
+id: vn-hsgexam
+name: VN-HSGExam
+kind: benchmark
+year: 2026
+summary: 818 text-evaluable multiple-choice items from the official Vietnamese High School Graduation Examination (2019-2024) in history, geography, civics and biology, scored by accuracy, with four open-weight LLMs tested on a balanced 516-item subset.
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.5281/zenodo.20687384
+  doi: 10.5281/zenodo.20687384
+  report: https://zenodo.org/records/20687385
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - Vietnamese
+  item_origin_countries:
+  - VNM
+  localization: native
+  lead_institution_countries:
+  - UNKNOWN
+  curricula:
+  - Vietnamese High School Graduation Examination
+origin:
+  builder_types:
+  - individual
+  item_provenance:
+  - exam_questions
+  venue: grey_literature
+facets:
+  subjects:
+  - social_studies
+  - science
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  size: 818 usable MCQs (history 240, civics 240, biology 209, geography 129); 516-item balanced Tier 1 subset (129 per subject)
+provenance:
+  records:
+  - r_efc8285fa9
+  extracted: '2026-12-23'
+  read_full_text: false
+  confidence: medium
+  notes: 'Built from the Zenodo record, its file list and the abstract; the paper is the Zenodo record''s description and no separate PDF was read. Files are tier1_balanced.json (516 items, checked: 129 per subject, 2019-2024), tier2_extended.json and vn_hsgexam_usable.json (818 items, checked by subject). Each item has stem, four choices, answer key, difficulty and exclusion tag. License CC BY 4.0 and open access from the Zenodo metadata. The single creator has no stated affiliation, so builder is individual and lead institution UNKNOWN. Models: Vistral 7B, Llama 3.1 8B, GPT-OSS 120B and Qwen3 235B under four prompting strategies (16 conditions, 8,256 calls). Scoring is accuracy against the answer key. The Zenodo record is versioned (concept DOI 10.5281/zenodo.20687384; version 20687385).'

@@ -1,0 +1,33 @@
+id: sketchjudge
+name: SketchJudge
+kind: benchmark
+year: 2026
+summary: 1,015 hand-drawn student answers to 300 geometry, physics, chart and flowchart problems, which a multimodal model grades as correct or incorrect and diagnoses with 23 error types, scored by accuracy and example-based F1 against annotator labels.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2601.06944', arxiv: '2601.06944', code: 'https://github.com/yuhangsu82/SketchJudge'}
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+  item_origin_note: Geometry and physics problems come mainly from past exams and textbooks, and some chart and flowchart items are synthetic; no country is stated for problems or for the 18 sketch contributors.
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook, programmatic, student_work]
+  venue: preprint
+facets:
+  subjects: [math, science, computer_science]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 300 problems, 1,015 hand-drawn answers (470 correct, 545 incorrect)
+provenance:
+  records: [r_d801de2e63]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Read paper excerpts and the repo README. Data is on Google Drive and Baidu Netdisk links in the README (not downloaded); the Apache-2.0 license is the repository's and may not cover the data. The repo question schema has query_en and an optional query_zh, so some or all questions may also exist in Chinese; only English is recorded. computer_science was chosen for the flowchart tasks. The paper calls the answers student-drawn but gives no background for the 18 contributors.

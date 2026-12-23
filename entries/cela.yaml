@@ -1,0 +1,36 @@
+id: cela
+name: "CELA (Cloze Quality Estimation)"
+kind: benchmark
+year: 2023
+summary: "English multiple-choice cloze questions from Chinese senior-high exam passages, with expert or automatically generated distractors, labelled by crowdworkers for reliability (2,597) and validity (1,730), for evaluating automatic judgement of cloze test quality."
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2023.findings-eacl.39/
+  doi: 10.18653/v1/2023.findings-eacl.39
+  code: https://github.com/zz-zhang/cloze-quality-estimation
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [CHN]
+  rater_countries: [USA]
+  localization: native
+  lead_institution_countries: [JPN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: true
+  modality: [text]
+  size: "150 cloze tests (3,000 questions); 2,597 reliability and 1,730 validity instances"
+provenance:
+  records: [r_2803e0465d]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Source passages are from CLOTH (Xie et al. 2018); four of the five distractor sets come from automatic methods (random, Hill, Jiang, Panda), so rated_responses reflects human quality labels on generated questions. Raters were Mechanical Turk native English speakers living in the US; disagreed annotations were discarded (Fleiss kappa 0.67 reliability, 0.45 validity). No generative LLM was tested. CyberAgent is recorded as industry_lab. License MIT from the repository."

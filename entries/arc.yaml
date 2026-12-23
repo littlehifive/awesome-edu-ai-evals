@@ -1,0 +1,38 @@
+id: arc
+name: ARC (AI2 Reasoning Challenge)
+kind: benchmark
+year: 2018
+summary: 7,787 multiple-choice science questions for grades 3 to 9 from standardized tests, mostly US state and national assessments, split into Easy and Challenge sets and scored against the answer key.
+readme_section: knowledge_exam
+links:
+  paper: https://arxiv.org/abs/1803.05457
+  arxiv: "1803.05457"
+  huggingface: [allenai/ai2_arc]
+  website: https://allenai.org/data/arc
+license: CC-BY-SA-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [USA]
+  item_origin_note: Most sources are US state assessments and NAEP; TIMSS items come from an international study, and the largest source is an anonymous content partner whose country is not stated.
+  localization: native
+  lead_institution_countries: [USA]
+  curricula: [NY Regents, MCAS, NAEP, TIMSS, Virginia Standards of Learning, California Standards Test]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [science]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: "7,787 questions (Easy 5,197, Challenge 2,590; 3,548 in the test splits)"
+provenance:
+  records: []
+  extracted: "2026-12-23"
+  read_full_text: true
+  confidence: high
+  notes: "From the missed-candidates list. Released in 2018, before the 2019 window; included because it is used to evaluate LLMs (per the candidate note and docs/plan.md; no specific LLM report was checked here). Counts from Table 1, sources from Table 7. License from the Hugging Face card tags; the paper says the partner-provided questions (Mercury, the largest source) were given for non-commercial research."

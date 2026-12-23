@@ -1,0 +1,36 @@
+id: m3ke
+name: M3KE
+kind: benchmark
+year: 2023
+summary: 20,122 Chinese four-option multiple-choice test questions in 71 tasks following the levels of the Chinese education system, including 4,909 primary, junior high and high school questions in the school subjects of entrance exams, scored by accuracy in zero- and few-shot settings.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2305.10263
+  arxiv: "2305.10263"
+  huggingface: [TJUNLP/M3KE]
+  code: https://github.com/tjunlp-lab/M3KE
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions, web_forum]
+  venue: preprint
+facets:
+  subjects: [multi_subject, math, science, social_studies]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 4,909 school-level test questions out of 20,122 (71 tasks), plus 5 few-shot questions per task
+provenance:
+  records: [r_f3907a0be2]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "Only the school-level part is treated as in scope; the college tasks follow master's entrance exam subjects and the rest are civil service, computer grade, arts and other knowledge tasks. School-level count computed from data/M3KE.zip (primary 681, junior high 2,167, high school 2,061). The paper says questions were collected from public websites, preferring entrance exam questions where possible; web_forum stands for those websites. License apache-2.0 from the Hugging Face card; the GitHub repository states none."

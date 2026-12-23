@@ -1,0 +1,68 @@
+id: imageclef-2026-multimodal-reasoning
+name: ImageCLEF 2026 Multimodal Reasoning
+kind: benchmark
+year: 2026
+summary: '5,026 school exam questions in six languages, shown to vision-language models as images: 2,770 multiple-choice scored by accuracy and 2,256 open-ended scored mainly by COMET, across four visual and textual tracks.'
+readme_section: multilingual_regional
+adapted_from:
+- exams-v
+links:
+  paper: https://ceur-ws.org/Vol-4283/paper235.pdf
+  huggingface:
+  - SU-FMI-AI/ImageCLEF-MR2026-MCQ-Visual
+  - SU-FMI-AI/ImageCLEF-MR2026-MCQ-Textual
+  - SU-FMI-AI/ImageCLEF-MR2026-OpenQA-Visual
+  - SU-FMI-AI/ImageCLEF-MR2026-OpenQA-Textual
+license: CC-BY-NC-4.0
+open_data: gated
+geography:
+  item_languages:
+  - English
+  - Mandarin Chinese
+  - Bulgarian
+  - Croatian
+  - Italian
+  - Serbian
+  item_origin_countries:
+  - SGP
+  - CHN
+  - BGR
+  - HRV
+  localization: mixed
+  lead_institution_countries:
+  - BGR
+  - ARE
+  item_origin_note: English from Singaporean primary and secondary school test papers, Chinese from Gaokao, Bulgarian from high-school exams and primary and middle-school olympiads, Croatian from national high-school exams; Italian and Serbian are parallel versions of the Croatian exams.
+  curricula:
+  - Gaokao
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - unspecified
+  eval_methods:
+  - mcq_exact_match
+  - automatic_metric
+  modality:
+  - text
+  - image
+  size: 5,026 questions (2,770 multiple-choice, 2,256 open-ended)
+  rated_responses: false
+provenance:
+  records:
+  - r_0e5e8e7e3c
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Training data for the open-ended tracks repurposes EXAMS-V multiple-choice items; the test questions are new. Question boxes, answers and metadata were extracted with Gemini 3 and then checked by hand. Hugging Face datasets use automatic gating. CEUR working notes.

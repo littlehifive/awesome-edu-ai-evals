@@ -1,0 +1,52 @@
+id: reading-item-text-informativity
+name: Text informativity protocol for reading comprehension items
+kind: eval_framework
+year: 2024
+summary: A protocol for judging generated multiple-choice reading comprehension items by having humans or LLMs answer them with and without the text (answerability minus guessability), plus 1-to-5 quality ratings, demonstrated on German B1-level items from Deutsche Welle language courses.
+readme_section: frameworks
+links:
+  paper: https://aclanthology.org/2024.readi-1.3/
+  arxiv: '2404.07720'
+  doi: 10.63317/3d27vuenh2qr
+  code: https://github.com/saeub/item-evaluation
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - German
+  - English
+  item_origin_countries:
+  - DEU
+  item_origin_note: The demonstration items are from the Deutsche Welle Learn German online courses; English is supported by the released evaluation code.
+  localization: native
+  lead_institution_countries:
+  - CHE
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - reading_literacy
+  education_levels:
+  - adult_vocational
+  intended_users:
+  - teacher
+  - learner
+  eval_methods:
+  - annotator_rating
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1 protocol (demonstrated on 50 texts; 10 texts rated by 6 annotators)
+provenance:
+  records:
+  - r_03ebfa35fe
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The German DWLG item set is not licensed for redistribution; github.com/saeub/dwlg holds scripts to scrape and rebuild it. github.com/saeub/item-evaluation (MIT, code license) holds the automatic evaluation code with English and German prompts. Annotators were university students or recent graduates who are native German speakers. Education level is adult_vocational because the items are for CEFR B1 language courses outside school.

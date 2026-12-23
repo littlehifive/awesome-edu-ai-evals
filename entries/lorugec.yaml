@@ -1,0 +1,33 @@
+id: lorugec
+name: LORuGEC
+kind: benchmark
+year: 2025
+summary: 960 Russian sentence pairs (348 validation, 612 test) illustrating 48 school grammar, punctuation, spelling and lexis rules, built from textbook and reference sources with planted errors, on which grammatical error correction by models is scored with precision, recall and F0.5.
+readme_section: assessment_feedback
+links: {paper: 'https://aclanthology.org/2025.bea-1.38/', doi: 10.18653/v1/2025.bea-1.38, code: 'https://github.com/ReginaNasyrova/LORuGEC', website: 'https://github.com/AlexeySorokin/LORuGEC'}
+license: null
+open_data: open
+geography:
+  item_languages: [Russian]
+  item_origin_countries: [RUS]
+  item_origin_note: Sentences come from Russian grammar reference books, teacher manuals, textbooks following Russian educational standards and educational websites (Section 3.2).
+  localization: native
+  lead_institution_countries: [RUS]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [curriculum_textbook, researcher_written]
+  venue: peer_reviewed
+facets:
+  subjects: [writing]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 960 sentence pairs (348 validation, 612 test), 48 rules
+provenance:
+  records: [r_a2bd10b184]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Data repo ReginaNasyrova/LORuGEC holds the M2 and XLSX files and states no license; the Apache-2.0 license of AlexeySorokin/LORuGEC covers the code repo. Errors were planted by hand by linguistics students (synthetic learner errors). The rules are described as difficult for Russian high school students, hence upper_secondary. The abstract calls the 348-sentence split 'train' in one version; Section 3 calls it validation.

@@ -1,0 +1,36 @@
+id: c-mhchem
+name: C-MHChem
+kind: benchmark
+year: 2024
+summary: Chinese single-choice chemistry questions collected from middle and high school tests, including Zhongkao and Gaokao, of the past 25 years, scored by accuracy against the answer key.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2402.06852
+  arxiv: '2402.06852'
+  huggingface: [AI4Chem/C-MHChem-Benchmark-Chinese-Middle-high-school-Chemistry-Test]
+license: MIT
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  localization: native
+  lead_institution_countries: [CHN]
+  curricula: [Zhongkao, Gaokao]
+origin:
+  builder_types: [industry_lab]
+  item_provenance: [exam_questions]
+  venue: preprint
+facets:
+  subjects: [science]
+  education_levels: [lower_secondary, upper_secondary]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 488 questions in the released file (the card says 600)
+provenance:
+  records: [r_fc411fe72d]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Introduced inside the ChemLLM paper (General Evaluation, 5-shot). The released C-MHChem.jsonl has 488 question objects although the card says 600 entries. Lead institution is Shanghai AI Laboratory; builder type industry_lab is a judgment (a lab that trains its own models). The paper's ChemBench (chemistry tasks on molecules and reactions) is not an education set and is not covered.

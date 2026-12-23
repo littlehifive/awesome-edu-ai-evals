@@ -1,0 +1,39 @@
+id: mmmg
+name: MMMG
+kind: benchmark
+year: 2025
+summary: 4,456 expert-checked prompts in ten disciplines and six education levels from preschool to PhD that ask a text-to-image model for an explanatory knowledge image (chart, diagram, mind map), scored by MMMG-Score, which compares an LLM-extracted knowledge graph of the image with a reference graph and weighs visual readability.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2506.10963
+  arxiv: '2506.10963'
+  doi: 10.52202/085713-3193
+  huggingface: [MMMGBench/MMMG]
+  code: https://github.com/MMMGBench/MMMG
+  website: https://mmmgbench.github.io/
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GLOBAL]
+  item_origin_note: Prompts are generated from level and discipline keywords and tied to no country.
+  localization: native
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [early_childhood, primary, lower_secondary, upper_secondary, higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 4,456 prompt-image pairs
+provenance:
+  records: [r_d0a9b184a9]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Scope edge case: a text-to-image benchmark, kept because the images are teaching material graded by education level. Prompts were generated with OpenAI o3 and filtered by domain experts; reference images were gathered and filtered in the same pipeline. Expert 0-10 ratings were used to check the metric; their release is not stated. License from the Hugging Face card.'

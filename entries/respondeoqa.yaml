@@ -1,0 +1,33 @@
+id: respondeoqa
+name: RespondeoQA
+kind: benchmark
+year: 2026
+summary: About 7,800 Latin-English question-answer and translation pairs from the National Latin Exam, Certamen quiz-bowl questions and 19th-century textbooks, scored by multiple-choice accuracy, exact match and BLEU.
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/2604.20738', arxiv: '2604.20738', doi: 10.63317/58p5htfv3nad, code: 'https://github.com/slanglab/RespondeoQA'}
+license: null
+open_data: open
+geography:
+  item_languages: [Latin, English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: The National Latin Exam and Certamen are US-based student contests, but the sources read do not state the country; textbooks are 19th-century English-language ones. The paper says the focus is English-language and Western pedagogy.
+  localization: native
+  lead_institution_countries: [USA]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions, curriculum_textbook]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: about 7,800 question-answer pairs (about 1,150 textbook pairs in the repository files checked)
+provenance:
+  records: [r_576fba87b6]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: No license stated. The paper says some subsets are copyrighted and have distinct terms of use and access; the repository's final_dataset folder holds only the textbook subsets, so the exam and Certamen items are not openly downloadable there. Terms for those subsets were not found.

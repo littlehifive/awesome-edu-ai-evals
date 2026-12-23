@@ -1,0 +1,58 @@
+id: r2c-essay-creativity-rubric
+name: R2C essay creativity rubric
+kind: eval_framework
+year: 2025
+summary: A rubric scoring student essay creativity on nine traits (content, organization, expression,
+  author voice, reader response), each 1-5 and averaged, applied by three writing experts to 5,048 ASAP
+  and Korean AI Hub essays.
+readme_section: frameworks
+adapted_from:
+- asap-aes
+links:
+  paper: https://aclanthology.org/2025.findings-naacl.292/
+  doi: 10.18653/v1/2025.findings-naacl.292
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  - Korean
+  item_origin_countries:
+  - KOR
+  - UNKNOWN
+  localization: mixed
+  lead_institution_countries:
+  - KOR
+  item_origin_note: AI Hub essays are by Korean-native students in grades 4-12; the paper does not state
+    the country of the ASAP essays.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: peer_reviewed
+facets:
+  subjects:
+  - writing
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  modality:
+  - text
+  size: 9 traits in 5 categories, 1-5 each (5,048 essays scored, not released)
+  rated_responses: false
+provenance:
+  records:
+  - r_1be07a66a5
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The rubric is printed in full (Table 1), developed with high school teachers and college professors
+    from Han 2015. Three trained writing experts scored the essays (Kendall 0.827); no release of the
+    scores was found, so only the rubric is reusable. The models trained are mostly non-generative classifiers,
+    with a GPT-4o comparison (Table 16). Education levels follow the AI Hub grades.

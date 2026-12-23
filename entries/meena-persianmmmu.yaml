@@ -1,0 +1,56 @@
+id: meena-persianmmmu
+name: MEENA (PersianMMMU)
+kind: benchmark
+year: 2025
+summary: 7,483 Persian multiple-choice questions with images from Iranian school exercises and university entrance exams, plus 3,067 of them in English, scored by accuracy.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2508.17290
+  arxiv: '2508.17290'
+  doi: 10.48448/17pj-tn56
+  huggingface:
+  - raia-center/meena
+license: CC-BY-ND-4.0
+open_data: gated
+geography:
+  item_languages:
+  - Persian
+  - English
+  item_origin_countries:
+  - IRN
+  localization: native
+  lead_institution_countries:
+  - IRN
+  curricula:
+  - Iran 12-year school curriculum
+  - Iranian national university entrance exam
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - primary
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - mcq_exact_match
+  rated_responses: false
+  modality:
+  - text
+  - image
+  size: 7,483 Persian and 3,067 English multiple-choice questions
+provenance:
+  records:
+  - r_d0c68bc981
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "The paper says the dataset is on Hugging Face (with a leaderboard) and the code on GitHub but gives no link. Review found raia-center/meena, a manually gated dataset (license cc-by-nd-4.0, matching the paper's 'Creative Commons No Derivatives'); the same organization hosts the Khayyam Challenge (PersianMMLU) dataset from Sharif University and leaderboard results and requests sets, so it is taken to be the authors' release. Only the public API metadata was read (the card itself is behind the gate). No GitHub repository was found. English items are translations."

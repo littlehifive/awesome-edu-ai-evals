@@ -1,0 +1,35 @@
+id: mathcog
+name: MathCog
+kind: benchmark
+year: 2025
+summary: Korean middle-school handwritten math responses (639) with 3,036 teacher diagnostic verdicts on expert-reviewed cognitive-skill checklists; LLMs judge each checklist item and are scored by macro F1 and accuracy against the teachers.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2504.00843', arxiv: '2504.00843', doi: 10.48550/arxiv.2504.00843, code: 'https://github.com/kixlab/MathCog'}
+license: null
+open_data: gated
+geography:
+  item_languages: [Korean, English]
+  item_origin_countries: [KOR]
+  item_origin_note: Problems and handwritten student responses are from AI-Hub (South Korea).
+  rater_countries: [KOR]
+  localization: native
+  lead_institution_countries: [KOR]
+  curricula: [TIMSS 2019 assessment framework]
+origin:
+  builder_types: [academic, implementer]
+  item_provenance: [student_work, adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [math]
+  education_levels: [lower_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text, image]
+  size: 639 student responses, 3,036 teacher verdicts, 57 checklist questions
+provenance:
+  records: [r_e1bb6865ff]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Teacher verdicts, checklists and prompts are openly downloadable from the GitHub repository, but problems and student work must be obtained from AI-Hub under its usage policy, hence gated. The repository says it accompanies a LAK 2027 paper. Model inputs were machine-translated from Korean to English; checklists are released in both. The arXiv abstract mentions 110 problems and 639 responses while the body describes 12 problem types; counts of verdicts are from the repository. No license file.

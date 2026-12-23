@@ -1,0 +1,54 @@
+id: tree-instruct-multi-debug
+name: MULTI-DEBUG (TreeInstruct)
+kind: benchmark
+year: 2024
+summary: 150 buggy Python solutions to 50 LeetCode-style problems, each with one to three injected bugs, fixes and descriptions, used to test Socratic debugging tutors in multi-turn dialogue with a simulated student.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2024.findings-emnlp.553/
+  arxiv: '2406.11709'
+  doi: 10.18653/v1/2024.findings-emnlp.553
+  code: https://github.com/agarwalishika/TreeInstruct
+  dataset: https://drive.google.com/file/d/1ZFc7XfPoOShD3KZef3Z1DVHJU1fj_1LN/view
+license: Apache-2.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - USA
+  rater_countries:
+  - USA
+  item_origin_note: Problems and solutions come from a public LeetCode solutions repository; bugs were injected by two computer science teaching assistants in the USA.
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - adapted_dataset
+  - educator_written
+  venue: peer_reviewed
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - learner
+  eval_methods:
+  - simulated_learner
+  - automatic_metric
+  - educator_rating
+  modality:
+  - text
+  size: 150 buggy programs (50 problems at 1, 2 and 3 bugs)
+  rated_responses: false
+provenance:
+  records:
+  - r_efbbc59ee5
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Scores are success rate (share of ground-truth bug fixes the simulated student reaches), number of turns, and manual binary ratings of relevance, indirectness and logical flow by two teaching assistants (Section 4.4, Appendix D). Rating labels are not in the data download, so rated_responses is false. The Apache-2.0 license is the repository's; the Drive download has no separate statement. The paper also evaluates on the earlier Socratic Debugging Benchmark.

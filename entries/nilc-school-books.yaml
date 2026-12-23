@@ -1,0 +1,37 @@
+id: nilc-school-books
+name: NILC school-level text complexity corpus
+kind: benchmark
+year: 2019
+summary: About 2,070 Brazilian Portuguese text extracts (300-600 words) from textbooks, children's news, SAEB and ENEM exams and Wikibooks, each labeled with one of four school stages from Ensino Fundamental I to Ensino Superior, for readability classification scored by F-measure; a third-party Hugging Face copy has 41,602 sentence-level rows with splits.
+readme_section: teaching_materials
+links:
+  paper: https://repositorio.usp.br/bitstreams/3e04fd96-8f7f-4fb3-9a57-ba0676e1413d
+  code: https://github.com/gazzola/corpus_readability_nlp_portuguese
+  website: http://www.nilc.icmc.usp.br/nilc/index.php/tools-and-resources
+  huggingface: [tiagoblima/nilc-school-books]
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [Portuguese]
+  item_origin_countries: [BRA]
+  localization: native
+  lead_institution_countries: [BRA]
+  curricula: [SAEB, ENEM]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy]
+  education_levels: [primary, lower_secondary, upper_secondary, higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 2,067 extracts in the paper (296 EF I, 325 EF II, 627 Ensino Medio, 819 Ensino Superior); 2,076 files in the GitHub release; 41,602 rows in the Hugging Face copy (29,952 train, 3,329 validation, 8,321 test)
+provenance:
+  records: [r_2923e12d48]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Reviewed from the STIL 2019 paper (Gazzola, Leal and Aluisio, USP repository copy), the original GitHub release and the Hugging Face card and viewer. The corpus was built by NILC (ICMC-USP) to predict the school stage of open educational resources on MEC-RED; models were Weka classifiers on 79 linguistic metrics, scored by F-measure, and no generative model was tested. The GitHub README states CC BY 4.0 while its LICENSE file is GPL-3.0; the Hugging Face copy (uploaded by tiagoblima in 2022) is sentence-level, carries the uploader's MIT license and its own splits. Rights to the textbook excerpts are not addressed."

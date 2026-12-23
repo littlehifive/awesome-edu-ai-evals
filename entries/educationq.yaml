@@ -1,0 +1,37 @@
+id: educationq
+name: EducationQ
+kind: benchmark
+year: 2025
+summary: 1,498 GPQA Diamond and MMLU-Pro questions on which an evaluated LLM teacher holds five-round dialogues with an LLM student, scored by the student's pre-to-post-test learning gain and by an evaluator LLM on teaching behaviors.
+readme_section: tutoring
+links:
+  paper: https://aclanthology.org/2025.acl-long.1576/
+  arxiv: '2504.14928'
+  doi: 10.18653/v1/2025.acl-long.1576
+  huggingface: [SunriserFuture/EducationQ]
+  code: https://github.com/SunriserFuture/EducationQ
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic, research_or_funder]
+  item_provenance: [adapted_dataset]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [simulated_learner, mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 1,498 questions across 13 disciplines
+provenance:
+  records: [r_65ab0ae299, r_26472182da]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Items come from general suites (GPQA, MMLU-Pro); in scope because what is evaluated is the model's teaching. License from the HF card. Seven educators and one author validated the evaluator agent on 50 dialogue pairs (78% agreement). The HF card's languages field is en.

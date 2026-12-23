@@ -1,0 +1,65 @@
+id: ro-oji
+name: Ro-OJI
+kind: benchmark
+year: 2024
+summary: 304 Romanian county informatics olympiad programming problems for grades 5 to 12 (2002 to 2023), on which LLM solutions in C++ and Python are scored by running the judge's tests on the Kilonova platform.
+readme_section: multilingual_regional
+links:
+  paper: https://arxiv.org/abs/2409.09054
+  arxiv: '2409.09054'
+  huggingface:
+  - OpenLLM-Ro/Ro-OJI
+  website: https://kilonova.ro/
+license: null
+open_data: open
+geography:
+  item_languages:
+  - Romanian
+  - English
+  item_origin_countries:
+  - ROU
+  localization: mixed
+  lead_institution_countries:
+  - ROU
+  subsets:
+  - name: Romanian originals
+    languages:
+    - Romanian
+    countries:
+    - ROU
+    localization: native
+    size: 304 problems
+  - name: English translations
+    languages:
+    - English
+    countries:
+    - ROU
+    localization: translated
+    size: all OJI problems (per the translation paper)
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - lower_secondary
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 304 problems
+provenance:
+  records:
+  - r_ca675c6dbb
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Found through the missed-candidates list (search/missed_candidates.txt). The Hugging Face set holds the problem statements and example input and output only; the card says full tests run on kilonova.ro. No license on the card. Items are school olympiad (competition) problems. lower_secondary and upper_secondary follow grades V to XII. Review pass merged the same team's follow-up, 'Exploring Large Language Models for Translating Romanian Computational Problems into English' (Dumitran, Badea, Muscalu et al., INISTA 2024, arXiv 2501.05601, doi 10.1109/inista62901.2024.10683837). It translated the OJI statements into English with GPT-4o and then checked and corrected them by hand, and released them in github.com/stefdasca/statement-translator (BSD-3-Clause). That repository is an unofficial collection of over 6,000 Romanian competitive-programming statements from Kilonova and Infoarena, filed by Kilonova problem number, and has no tests of its own. The paper scored translations by having GPT-4o solve 44 problems from one grade against the Kilonova tests and by an expert comparison with the OJI committee's human translations. The English subset's size is taken from the paper's statement that all OJI problems were translated; it was not counted."

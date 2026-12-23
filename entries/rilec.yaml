@@ -1,0 +1,56 @@
+id: rilec
+name: RILEC (Russian L1 Interference Learner English Corpus)
+kind: benchmark
+year: 2026
+summary: 18,830 sentences of learner English by Russian speakers, expert-annotated from the REALEC essay corpus or synthetically augmented, labelled with five types of native-language interference error, for scoring error detection by F1.
+readme_section: assessment_feedback
+links:
+  paper: https://arxiv.org/abs/2603.07366
+  arxiv: '2603.07366'
+  doi: 10.63317/5bas35hntskv
+  huggingface:
+  - Zlovoblachko/RILEC
+  - Zlovoblachko/L1_true_errors
+  code: https://github.com/harlamovads/RILEC
+license: MIT
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - RUS
+  localization: native
+  lead_institution_countries:
+  - RUS
+  - FRA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - student_work
+  - llm_generated
+  - programmatic
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  - writing
+  education_levels:
+  - higher_education
+  intended_users:
+  - learner
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 18,830 sentences (6,086 from REALEC)
+provenance:
+  records:
+  - r_3c2f59e87b
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "The paper's footnote link https://github.com/harlavovads/RILEC is a typo (404); review found the code at github.com/harlamovads/RILEC and the data on Hugging Face: Zlovoblachko/RILEC (augmented subsets, MIT, ungated) and Zlovoblachko/L1_true_errors (the real-error evaluation data, MIT), both linked from the RILEC card. Item origin RUS is inferred from REALEC, essays by native Russian speakers in IELTS-like tasks, linked to the Higher School of Economics; the higher_education level is also inferred from that. Country order in lead_institution_countries follows the author affiliations (HSE, Lyon). Main experiments fine-tune RoBERTa classifiers; LLMs were used to generate and annotate data. Review (rq-11): kept as student work with expert error labels that a feedback model can be checked against, though the paper's detectors are RoBERTa classifiers."

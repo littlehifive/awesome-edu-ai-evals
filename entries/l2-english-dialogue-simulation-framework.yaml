@@ -1,0 +1,36 @@
+id: l2-english-dialogue-simulation-framework
+name: "L2-English Dialogue Simulation Framework (L1-dependent biases)"
+kind: eval_framework
+year: 2025
+summary: "A framework of eight defined linguistic features (agreement, modal verbs, quantifiers, collocations, reference words, speech acts) with information-theoretic measures for judging how closely LLM-simulated second-language English dialogues match those of real learners with a given first language, using ICNALE."
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2502.14507
+  arxiv: "2502.14507"
+  code: https://github.com/RenaGao/LLMPirorknowledge
+license: MIT
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  item_origin_note: "Human reference dialogues are from ICNALE, a corpus of Asian learners of English; the paper gives first languages, not countries."
+  localization: mixed
+  lead_institution_countries: [AUS]
+origin:
+  builder_types: [academic]
+  item_provenance: [adapted_dataset, llm_generated]
+  venue: preprint
+facets:
+  subjects: [language_learning]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, simulated_learner]
+  rated_responses: false
+  modality: [text]
+  size: "8 features; about 2,600 LLM-generated dialogues compared with 4,250 ICNALE dialogues"
+provenance:
+  records: [r_95b7c8a813]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "Counts from Table 2. The repository ships LLM outputs and code; ICNALE itself must be obtained from its site. Feature spans are annotated by GPT-4o and 15% were checked by three NLP PhD students (84.1% accuracy). Education level higher_education is inferred from ICNALE's college-student learners, which the excerpts read do not state; treat as uncertain. License MIT from the repository."

@@ -209,9 +209,12 @@ def search_stats() -> dict[str, int]:
             return list(csv.DictReader(f))
 
     from screen import KEEP, latest_decisions  # imported here: screen imports this module
+    records = rows("records.csv")
+    ids = {r["id"] for r in records}
     decided = latest_decisions() if (SEARCH / "screening.csv").exists() else {}
+    decided = {k: v for k, v in decided.items() if k in ids}  # drop ids that a later dedup merged away
     return {
-        "records": len(rows("records.csv")),
+        "records": len(records),
         "screened": len(decided),
         "kept": sum(1 for r in decided.values() if r["label"] in KEEP),
         "candidates": len(rows("candidates.csv")),

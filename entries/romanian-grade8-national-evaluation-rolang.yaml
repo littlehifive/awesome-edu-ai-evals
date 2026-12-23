@@ -1,0 +1,36 @@
+id: romanian-grade8-national-evaluation-rolang
+name: en_viii_rolang (Romanian eighth-grade National Evaluation language tests)
+kind: benchmark
+year: 2026
+summary: 399 questions from Romanian-language National Evaluation tests for eighth grade (2021 to 2025) with official answer keys and scoring rubrics, answered in Romanian and scored by exact answers and an LLM judge checked against three teachers.
+readme_section: multilingual_regional
+links:
+  paper: https://doi.org/10.47810/clib.26.10
+  doi: 10.47810/clib.26.10
+license: null
+open_data: unknown
+geography:
+  item_languages: [Romanian]
+  item_origin_countries: [ROU]
+  item_origin_note: Official model, simulation and exam tests published by the Romanian Ministry of Education.
+  localization: native
+  lead_institution_countries: [ROU]
+  curricula: [Romanian National Evaluation (Evaluare Națională)]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [reading_literacy, writing]
+  education_levels: [lower_secondary]
+  intended_users: [learner, teacher]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 399 questions (110 short answer, 19 fill-in-the-blank, 25 true/false, 138 multiple choice, 107 composition)
+provenance:
+  records: [r_84133b7101]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: "No release link for the JSON dataset was found in the paper; the source test PDFs are public on the ministry's sites. Judge is gemma3-27b-it; three eighth-grade Romanian teachers reviewed its scores on three tests and found it overestimates. Draws on the same exams as rolit8, built by a different team."

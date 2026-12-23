@@ -1,0 +1,33 @@
+id: socratictrap-cs
+name: SocraticTrap-CS
+kind: benchmark
+year: 2026
+summary: Prompts on 35 core computer science concepts that ask a model for a correct explanation, an overt hallucination and a plausible but flawed 'strategic misconception', with 735 response segments from seven open-weight models labeled by three university faculty on a three-class schema and rated for persuasiveness.
+readme_section: safety
+links: {paper: 'https://doi.org/10.3390/info17070706', doi: 10.3390/info17070706, code: 'https://github.com/FIPU-SPIN/socratic_trap'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [HRV]
+  rater_countries: [HRV]
+origin:
+  builder_types: [academic]
+  item_provenance: [researcher_written, llm_generated]
+  venue: peer_reviewed
+facets:
+  subjects: [computer_science]
+  education_levels: [higher_education]
+  intended_users: [learner]
+  eval_methods: [annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 35 concepts; 735 annotated response segments
+provenance:
+  records: [r_5f6c3f5e92]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: Abstract, parts of the MDPI article page (data availability statement, annotation description) and the repository files. No license is stated for the dataset. Item language is taken from the repository CSVs (concepts, questions and reference answers in English). The annotators are co-authors and computer science faculty at the University of Pula, not described as trained education experts, so annotator_rating is used. Education level (higher_education) is inferred from the university-level concepts. The misconceptions are elicited on request, so the compliance rate measures adversarial instruction following.

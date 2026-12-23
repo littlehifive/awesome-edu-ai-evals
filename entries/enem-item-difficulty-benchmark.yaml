@@ -1,0 +1,48 @@
+id: enem-item-difficulty-benchmark
+name: ENEM Item Difficulty Benchmark
+kind: benchmark
+year: 2026
+summary: 1,031 multiple-choice questions from Brazil's 2017 to 2022 ENEM exams on which LLMs estimate item difficulty on a 1 to 10 scale, scored against official IRT parameters by error and rank correlation, with a country-cue probe of how estimates shift by student background.
+readme_section: teaching_materials
+links:
+  paper: https://arxiv.org/abs/2602.06631
+  arxiv: '2602.06631'
+  doi: 10.48550/arXiv.2602.06631
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - BRA
+  localization: translated
+  lead_institution_countries:
+  - LUX
+  curricula:
+  - ENEM
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - exam_questions
+  venue: preprint
+facets:
+  subjects:
+  - multi_subject
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 1,031 questions (393 with visual content)
+provenance:
+  records:
+  - r_59618fedb8
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "No release of the compiled corpus, code or prompts' data was found in the paper or arXiv page; the underlying ENEM items and IRT metadata are published by INEP. Section 3 says all items were machine-translated from Portuguese to English with DeepL to standardize inputs, after visual content was transcribed to text by GPT-4o or Gemini (review rq-04 set item_languages to English and localization to translated). The five foreign-language items per year were removed. LLM visual items were transcribed to text for text-only models."

@@ -1,0 +1,32 @@
+id: khanq
+name: KhanQ
+kind: benchmark
+year: 2022
+summary: 1,034 deep questions that Khan Academy learners asked about STEM course content, each with a context paragraph and a learner prompt; models generate the question, scored by BLEU, METEOR, ROUGE-L and human ratings.
+readme_section: teaching_materials
+links: {paper: 'https://aclanthology.org/2022.coling-1.518/', code: 'https://github.com/Huanli-Gong/KhanQ'}
+license: null
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [USA, SGP]
+origin:
+  builder_types: [academic]
+  item_provenance: [web_forum]
+  venue: peer_reviewed
+facets:
+  subjects: [science]
+  education_levels: [unspecified]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 1,034 questions (Biology 515, Chemistry 401, Physics 88, other 30)
+provenance:
+  records: []
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: From the missed-candidates list (round 2). Learner questions come from Khan Academy's course question-and-answer sections; contexts are tutors' answers revised by annotators (US high school diploma or equivalent, location not stated). Human evaluation rates appropriateness, coverage, coherence and complexity 1-5; those ratings are not released. intended_users inferred from the paper's aim of automating question creation. No license in the repository.

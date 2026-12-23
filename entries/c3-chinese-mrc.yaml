@@ -1,0 +1,34 @@
+id: c3-chinese-mrc
+name: C³
+kind: benchmark
+year: 2019
+summary: 19,577 free-form multiple-choice reading-comprehension questions on 13,369 dialogues and mixed-genre texts from Chinese-as-a-second-language examinations (HSK and MHK, real and practice), scored by accuracy.
+readme_section: multilingual_regional
+links: {paper: 'https://arxiv.org/abs/1904.09679', arxiv: '1904.09679', doi: 10.1162/tacl_a_00305, code: 'https://github.com/nlpdata/c3', website: 'https://dataset.org/c3/'}
+license: custom
+open_data: open
+geography:
+  item_languages: [Mandarin Chinese]
+  item_origin_countries: [CHN]
+  item_origin_note: Hanyu Shuiping Kaoshi (HSK) and Minzu Hanyu Kaoshi (MHK) real and practice exam problems that are freely accessible online.
+  localization: native
+  lead_institution_countries: [USA]
+  curricula: [HSK, MHK]
+origin:
+  builder_types: [academic, industry_lab]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning, reading_literacy]
+  education_levels: [unspecified]
+  intended_users: [learner]
+  eval_methods: [mcq_exact_match]
+  rated_responses: false
+  modality: [text]
+  size: 19,577 questions on 13,369 documents (60/20/20 train/dev/test)
+provenance:
+  records: [r_6371b8b614]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: 'Year is the arXiv preprint (April 2019); published in TACL 2020. license.txt says the dataset is for non-commercial research purposes only, hence custom. Test-takers are international students, overseas Chinese and ethnic minorities (Section 3.1); no school level is given, so education_levels is unspecified. No generative LLM was tested: the paper evaluates rule-based and pre-LLM neural readers (best 68.5%, humans 96.0%).'

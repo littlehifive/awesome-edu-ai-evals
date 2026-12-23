@@ -1,0 +1,36 @@
+id: plan10k
+name: Plan10k
+kind: benchmark
+year: 2025
+summary: 10,024 Chinese and English lesson plans for primary to high school topics, drafted by GPT-4 from textbooks and refined by teachers, split 8:2 into train and test; generated plans are scored with BLEU-4, METEOR, ROUGE-L, BERTScore, a GPT score and human ratings.
+readme_section: teaching_materials
+links:
+  paper: https://doi.org/10.3390/info17020197
+  doi: 10.3390/info17020197
+  code: https://github.com/ssakana/LANG
+  report: https://doi.org/10.21203/rs.3.rs-6808103/v1
+license: null
+open_data: closed
+geography:
+  item_languages: [Chinese, English]
+  item_origin_countries: [UNKNOWN]
+  localization: unknown
+  lead_institution_countries: [CHN]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, llm_generated, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [multi_subject]
+  education_levels: [primary, lower_secondary, upper_secondary]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, rubric_llm_judge, annotator_rating]
+  rated_responses: false
+  modality: [text]
+  size: 10,024 lesson plans (8:2 train/test)
+provenance:
+  records: [r_f30535e20b, r_3ef2ca8769]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: Read the Research Square preprint (LANG, 2025); the published MDPI version (LessonAgent, 2026) refused automated access. The preprint says code and data are public, but the repository holds only 10 English and 10 Chinese samples, so open_data is closed. Textbooks date from 2012 to 2022 from a basic-education platform (URL not read, country not stated). Who gave the human scores is not clearly stated, so annotator_rating is used. Built mainly to train the authors' system.

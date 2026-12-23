@@ -1,0 +1,33 @@
+id: latvian-centralized-exams
+name: Latvian centralized high school exams (VTI)
+kind: benchmark
+year: 2024
+summary: 2023 Latvian centralized school-leaving exam questions in biology, chemistry, geography, physics and Latvian (72 multiple-choice) plus a text-analysis essay task scored by the official exam criteria.
+readme_section: multilingual_regional
+links: {paper: 'https://aclanthology.org/2024.nlp4dh-1.28/', doi: 10.18653/v1/2024.nlp4dh-1.28, code: 'https://github.com/LUMII-AILab/VTI-Data'}
+license: null
+open_data: open
+geography:
+  item_languages: [Latvian]
+  item_origin_countries: [LVA]
+  localization: native
+  lead_institution_countries: [LVA]
+  curricula: [Latvian centralized exams]
+origin:
+  builder_types: [academic]
+  item_provenance: [exam_questions]
+  venue: peer_reviewed
+facets:
+  subjects: [science, social_studies, writing]
+  education_levels: [upper_secondary]
+  intended_users: [unspecified]
+  eval_methods: [mcq_exact_match, annotator_rating]
+  rated_responses: true
+  modality: [text]
+  size: 72 multiple-choice questions and 1 writing task
+provenance:
+  records: [r_941a201ad0]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Counts are from the lv-exams/2023 files (biology 10, chemistry 14, geography 16, latvian 17, physics 15). Human scores of model essays are in lv-exams/NLG/Eval. The same repo holds translated general benchmarks not counted here. No license seen for the exam files.

@@ -1,0 +1,47 @@
+id: adaptive-guidance-feedback-criteria
+name: Adaptive Guidance Feedback Criteria (knowledge-graph tutoring)
+kind: eval_framework
+year: 2024
+summary: 'Four 5-point expert criteria for LLM feedback adapted to a student''s knowledge state on math problems: correctness, precision in addressing the student''s impasse, hallucination, and variability between feedback for different student profiles.'
+readme_section: frameworks
+links:
+  paper: https://arxiv.org/abs/2412.03856
+  arxiv: '2412.03856'
+license: null
+open_data: described_only
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Three Algebra 2 textbook questions; the textbook's country is not stated.
+  localization: unknown
+  lead_institution_countries:
+  - JPN
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - not_applicable
+  venue: preprint
+facets:
+  subjects:
+  - math
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - educator_rating
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 4 criteria with 5-level anchors
+provenance:
+  records:
+  - r_307a286062
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: The rubric is printed in the evaluation metrics section with anchors for every level. The study applies it to only three questions, rated by three experts; no items or ratings are released. ROUGE between feedback variants is used as a personalization measure.

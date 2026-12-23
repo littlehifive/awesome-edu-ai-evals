@@ -1,0 +1,32 @@
+id: obe-handwritten-exam-grading
+name: OBE handwritten examination grading
+kind: benchmark
+year: 2026
+summary: 485 scanned handwritten answers by undergraduates, with 12 questions across nine subjects, model answers, analytic rubrics and examiner marks, for scoring vision-language models' criterion-level grading by agreement with examiner and faculty marks.
+readme_section: assessment_feedback
+links: {paper: 'https://arxiv.org/abs/2609.14284', arxiv: '2609.14284', report: 'https://arxiv.org/abs/2608.22346', website: 'https://doi.org/10.5281/zenodo.22058761', code: 'https://github.com/Khalidsyfullah/Vision-Language-Models-for-Outcome-Based-Assessment'}
+license: custom
+open_data: gated
+geography:
+  item_languages: [English]
+  item_origin_countries: [UNKNOWN]
+  localization: native
+  lead_institution_countries: [BGD]
+origin:
+  builder_types: [academic]
+  item_provenance: [student_work, educator_written]
+  venue: preprint
+facets:
+  subjects: [computer_science, other_subject]
+  education_levels: [higher_education]
+  intended_users: [teacher]
+  eval_methods: [automatic_metric, educator_rating]
+  rated_responses: false
+  modality: [image, text]
+  size: '485 answers from 415 students, 1,982 criterion-level records (test: 72 answers, 291 criteria)'
+provenance:
+  records: [r_5b42080299]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: The corpus is described in a separate data article (arXiv 2608.22346) and is restricted to research use on request (Zenodo record 22058761; its metadata shows CC BY 4.0 under restricted access). The evaluation repository (Apache-2.0) openly includes the 72 test answer images with rubrics and second-marker scores. The Hugging Face ID in its README (khalidsyfullah/obe-exam-grading) did not resolve publicly. Students come from four institutions; their country is not stated, though the authors and funder are in Bangladesh. English is inferred from the released grading sheet. The evaluation paper's limitations mention one institution, which conflicts with the four reported elsewhere.

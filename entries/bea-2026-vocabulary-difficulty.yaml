@@ -1,0 +1,50 @@
+id: bea-2026-vocabulary-difficulty
+name: BEA 2026 Shared Task on Vocabulary Difficulty Prediction for English Learners
+kind: benchmark
+year: 2026
+summary: English vocabulary test items with Spanish, German or Mandarin prompts from the British Council's Knowledge-based Vocabulary Lists, where systems predict each item's Rasch difficulty for learners and are scored by RMSE.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2026.bea-1.65/
+  doi: 10.18653/v1/2026.bea-1.65
+  code: https://github.com/britishcouncil/bea2026st
+  website: https://www.britishcouncil.org/data-science-and-insights/bea2026st
+license: null
+open_data: open
+geography:
+  item_languages:
+  - English
+  - Spanish
+  - German
+  - Mandarin Chinese
+  item_origin_countries:
+  - UNKNOWN
+  localization: native
+  lead_institution_countries:
+  - GBR
+origin:
+  builder_types:
+  - research_or_funder
+  item_provenance:
+  - adapted_dataset
+  venue: peer_reviewed
+facets:
+  subjects:
+  - language_learning
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 22,548 items (20,304 train and development, 2,244 test)
+provenance:
+  records:
+  - r_4a71c0e88f
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: high
+  notes: Data files are in the British Council GitHub repository, which states no license. The items come from the KVL, whose difficulty estimates derive from about 3.3 million responses by over 100,000 learners; their countries are not stated. Scored output is a difficulty value rather than natural language; included as support for item writing.

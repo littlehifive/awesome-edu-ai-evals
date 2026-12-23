@@ -1,0 +1,37 @@
+id: tsar-2025-rcts
+name: TSAR 2025 Readability-Controlled Text Simplification
+kind: benchmark
+year: 2025
+summary: 100 English paragraph-level texts from British Council LearnEnglish readings with 200 teacher-written A2 and B1 simplifications, scoring systems on CEFR-level compliance (RMSE from a trained classifier) and MeaningBERT meaning preservation.
+readme_section: teaching_materials
+links:
+  paper: https://aclanthology.org/2025.tsar-1.8/
+  doi: 10.18653/v1/2025.tsar-1.8
+  huggingface: [cardiffnlp/TSAR2025_SharedTask_RCTS_Trial-Data, cardiffnlp/TSAR2025_SharedTask_RCTS_Test-Data]
+  code: https://github.com/tsar-workshop/tsar-2025-shared-task
+  website: https://tsar-workshop.github.io/shared-task/
+license: CC-BY-NC-4.0
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [GBR]
+  localization: native
+  lead_institution_countries: [GBR]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook, educator_written]
+  venue: peer_reviewed
+facets:
+  subjects: [language_learning]
+  education_levels: [adult_vocational]
+  intended_users: [teacher, learner]
+  eval_methods: [trained_scorer, automatic_metric]
+  rated_responses: false
+  modality: [text]
+  size: 100 source texts (20 trial, 80 test), 200 reference simplifications
+provenance:
+  records: [r_3dbbac5e64]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: Counts and metrics from Sections 4 and 5 of the findings paper. CC BY-NC 4.0 is the GitHub repository's LICENSE; the HF dataset cards state none. The British Council granted permission for research use and distribution. Education level adult_vocational is inferred (general learners of English; no school stage named). The repository also holds system submissions without human ratings.

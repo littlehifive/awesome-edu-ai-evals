@@ -1,0 +1,36 @@
+id: luganda-linguistic-knowledge
+name: Luganda Linguistic Knowledge (LLK) Benchmark
+kind: benchmark
+year: 2026
+summary: 100 questions, in English and in a Luganda translation (51 multiple choice, 47 short answer, 2 true/false), testing whether a model assisting Ugandan literacy teachers knows Luganda language rules across CEFR levels, scored by answer matching and an LLM judge.
+readme_section: multilingual_regional
+links:
+  website: https://huggingface.co/datasets/AI-for-Education/Luganda-Linguistic-Knowledge-Benchmark
+  huggingface: [AI-for-Education/Luganda-Linguistic-Knowledge-Benchmark]
+  code: https://github.com/AI-for-Education/luganda-linguistic-benchmarks
+license: null
+open_data: open
+geography:
+  item_languages: [Luganda, English]
+  item_origin_countries: [UGA]
+  localization: native
+  lead_institution_countries: [GBR]
+  curricula: [CEFR]
+origin:
+  builder_types: [research_or_funder]
+  item_provenance: [unknown]
+  venue: grey_literature
+facets:
+  subjects: [reading_literacy, language_learning]
+  education_levels: [primary]
+  intended_users: [teacher]
+  eval_methods: [mcq_exact_match, rubric_llm_judge]
+  rated_responses: false
+  modality: [text]
+  size: 100 questions per language (51 multiple choice, 47 short-form, 2 true/false)
+provenance:
+  records: [r_48a7fab3cb]
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "Review (rv-09): read the public Hugging Face card, the GitHub README and the item file evals/llk_eval.json. The Hugging Face copy is gated (automatic approval), but the GitHub repository ships the items openly (no license file), so open_data is open. Built by AI for Education with Crane AI Labs for a small model that assists teachers in Uganda; lead country is the organization's headquarters (Fab Inc, GBR), as in linguistic-knowledge-benchmark, not stated in these sources. Items cite Pilkington's Handbook of Luganda and carry an SVR component and a CEFR level; who wrote them is not stated. Multiple-choice and true/false items are scored by regex, short-form items by an LLM judge (Claude Sonnet by default). The English config is written in English about Luganda; the Luganda config is a translation. education_levels primary is inferred from the project's early-grade literacy setting."

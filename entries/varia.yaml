@@ -1,0 +1,48 @@
+id: varia
+name: VARIA
+kind: benchmark
+year: 2026
+summary: Three competency-based assessment blueprints in applied AI and data analytics (plus a held-out fourth), each with a rubric and canonical solution, on which LLMs generate parallel task variants scored for surface diversity (TF-IDF and n-gram overlap), LLM-judged construct equivalence and readability parity.
+readme_section: teaching_materials
+links:
+  paper: https://doi.org/10.35542/osf.io/u6xef_v3
+  doi: 10.35542/osf.io/u6xef_v3
+license: null
+open_data: unknown
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - UNKNOWN
+  item_origin_note: Blueprints are described as drawn from applied AI and data analytics curricula, with expert-authored canonical solutions; no country is named.
+  localization: unknown
+  lead_institution_countries:
+  - USA
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - curriculum_textbook
+  - educator_written
+  venue: preprint
+facets:
+  subjects:
+  - computer_science
+  education_levels:
+  - unspecified
+  intended_users:
+  - teacher
+  eval_methods:
+  - automatic_metric
+  - rubric_llm_judge
+  rated_responses: false
+  modality:
+  - text
+  size: 3 assessment blueprints plus 1 held-out blueprint; pilot of 600 generated variants across 60 condition cells
+provenance:
+  records:
+  - r_cf2b904322
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: medium
+  notes: "Review: read the full preprint (paper_final_V3.pdf via the OSF API). Single author, Miami Dade College (USA). The paper says the blueprints, rubrics, canonical solutions and harness are in a 'released code package' (blueprints.json, run_followup.py), but neither the paper nor the OSF record (no data links) gives a location, so open_data is unknown. The OSF CC-BY-4.0 license covers the preprint, not a dataset, so license is null. English is inferred from the metrics (TF-IDF with English stop words, Flesch reading ease). Construct equivalence is one LLM-judge call per cell (claude-sonnet-4.6) on an anchored 0-1 scale; rubric stability (P3) is not measured in the pilot. No education level is stated."

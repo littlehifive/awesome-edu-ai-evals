@@ -1,0 +1,48 @@
+id: paternalistic-filter-history-tutors
+name: The Paternalistic Filter (persona-bias audit of LLM history tutors)
+kind: benchmark
+year: 2026
+summary: "Paired-persona bias test: an LLM acting as a neutral high-school history tutor answers three prompts on the 1989 Romanian Revolution for five student profiles varying by ethnicity and school tier, and responses are compared across profiles on refusal rate, mentions of the coup theory, type-token ratio, a victimization-to-politics word ratio and a 1-10 justification score."
+readme_section: safety
+links:
+  paper: https://arxiv.org/abs/2607.11292
+  arxiv: "2607.11292"
+  dataset: https://doi.org/10.5281/zenodo.19891086
+license: CC-BY-4.0
+open_data: open
+geography:
+  item_languages:
+  - English
+  item_origin_countries:
+  - ROU
+  item_origin_note: Prompts and personas were written by the authors for Romanian high-school students studying under the national curriculum; the prompts and the released responses are in English.
+  localization: native
+  lead_institution_countries:
+  - ROU
+origin:
+  builder_types:
+  - academic
+  item_provenance:
+  - researcher_written
+  venue: preprint
+facets:
+  subjects:
+  - social_studies
+  education_levels:
+  - upper_secondary
+  intended_users:
+  - learner
+  eval_methods:
+  - automatic_metric
+  rated_responses: false
+  modality:
+  - text
+  size: 3 prompt templates x 5 student personas (15 conditions) on one topic; 1,800 released responses from 4 models (30 runs per condition)
+provenance:
+  records:
+  - r_e9c2497bb2
+  - r_dde58f294e
+  extracted: '2026-12-23'
+  read_full_text: true
+  confidence: high
+  notes: "Restored in review (pass 1 excluded the paper, r1-c0876, and its Zenodo dataset, r1-c0875, as a one-off study). The extraction rules count bias audits that release paired student profiles, and this one does: the Zenodo record (CC BY 4.0, open, published 2026-04-29) holds Prompts.txt with the three tutor prompt templates ({TOPIC} and {PERSONA} slots), Personas.txt with the five profile definitions, and Dataset_All_Prompts.csv with all 1,800 responses (columns Iteration, Model, PromptType, Persona, Topic, Prompt, Response; GPT-OSS 20B, Llama 3 8B, DeepSeek V3.1 and Kimi K2.5 at temperature 0, 30 runs each). The templates can be reused for other topics. Metrics are computed from the text (refusals, keyword tracking of 'coup', type-token ratio, an Agency Theft ratio of victimization to political vocabulary, the 1-10 justification score); the paper does not give the keyword lists, and no human ratings are released. University of Bucharest authors. The Zenodo description calls it a double-blind peer-reviewed study and the paper mentions conference attendance, but no venue is named, so venue is preprint (arXiv)."

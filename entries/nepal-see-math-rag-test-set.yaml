@@ -1,0 +1,35 @@
+id: nepal-see-math-rag-test-set
+name: Nepal Grade 10 (SEE) mathematics tutoring test set
+kind: benchmark
+year: 2026
+summary: "100 English exercise questions taken from Nepal's official Grade 10 mathematics textbook, on which LLM step-by-step solutions are scored with text-overlap metrics, a rule-based step-correctness heuristic and, for a small subset, teacher and student ratings."
+readme_section: tutoring
+links:
+  report: https://github.com/kharel01/ai_mathematics_tutor-rag-#readme
+  code: https://github.com/kharel01/ai_mathematics_tutor-rag-
+license: custom
+open_data: open
+geography:
+  item_languages: [English]
+  item_origin_countries: [NPL]
+  localization: native
+  lead_institution_countries: [THA]
+  curricula: [Nepal Grade 10 mathematics (SEE)]
+origin:
+  builder_types: [academic]
+  item_provenance: [curriculum_textbook]
+  venue: grey_literature
+facets:
+  subjects: [math]
+  education_levels: [upper_secondary]
+  intended_users: [learner]
+  eval_methods: [automatic_metric, educator_rating, annotator_rating, rubric_llm_judge]
+  rated_responses: true
+  modality: [text]
+  size: 100 questions
+provenance:
+  records: [r_396e897627]
+  extracted: 2026-12-23
+  read_full_text: true
+  confidence: medium
+  notes: "A course project at the Asian Institute of Technology, Thailand (from the proposal document in the repo); no paper. data/test_set/test_set.json has 100 items (46 conceptual, 29 computational, 25 proof), none with a ground_truth answer and none marked visual_required; some are noisy textbook extractions. The README's table gives 40 computational, 35 conceptual and 25 proof-based, which does not match the file. In experiment1 code, BLEU, ROUGE-L and BERTScore compare the response with the question text, not a reference solution, and step correctness is a regex and length heuristic. The human evaluation covers 18 response pairs on 9 questions (README): teachers score 0-3, students rate clarity, alignment and usefulness 1-5, and a GPT-4o auto-grader gives the same 0-3 rubric. results/human_eval_scores.json releases 234 rating records (104 teacher, 130 student). The README license section says only that the project is intended for academic research purposes."
