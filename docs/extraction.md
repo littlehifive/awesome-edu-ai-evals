@@ -23,7 +23,8 @@ its GitHub repo, a blog post or report about it.
    - `$PC` is `uv run -q --no-project --python 3.12 --with requests,pyyaml,click,rookiepy python ~/.local/bin/paperclip`.
      If paperclip reports a rate limit, wait 60 seconds and retry.
 
-2. **Decide.** It is an entry if it is in scope (the scope and edge cases in `docs/plan.md`: a
+2. **Decide.** It is an entry if it is in scope (the scope, edge cases and "Edge cases settled at
+   checkpoint 1" in `docs/plan.md`: a
    generative model plays an educational role in natural language, in text or voice) and is either
    - a **benchmark**: test items plus a scoring method, released or described for reuse; or
    - an **evaluation framework**: a framework, rubric or taxonomy for judging a model's educational
@@ -110,6 +111,9 @@ for a paper that the card doesn't link.
 The anchor entries in `entries/` (`mathdial.yaml`, `mrbench.yaml`, `m3exam.yaml`,
 `persuade-2.yaml` and the others with `provenance.records` from the anchor set) show the expected
 level of detail.
+
+Bundles can be long: read a bundle with `head -c 20000` or `sed -n` ranges rather than all at once
+when it is large, so the batch fits in your context.
 
 Spend about three to five tool calls per candidate when the bundle is good, up to eight when it
 isn't, so 50 to 90 for a batch of 15; go further only for benchmarks that are clearly in scope and

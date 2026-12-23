@@ -60,6 +60,33 @@ or knowledge benchmarks not built for education (GSM8K, MATH, MMLU).
   the paper or dataset is the entry and the post is a link.
 - **Time window.** 2019 onward, plus older datasets still used to evaluate LLMs (`pre_2019`).
 
+### Edge cases settled at checkpoint 1
+
+The calibration agents raised these; the defaults below were proposed in the screening PR and
+apply from extraction on.
+
+- **Reasoning sets drawn from real school sources.** In when the items were collected from real
+  school curricula, textbooks, workbooks or school practice platforms (TabMWP, FineMath, Conic10K),
+  even if the paper calls itself a reasoning benchmark. Out when items are generated and only
+  "curriculum-inspired", or translations of GSM8K-style sets.
+- **University-entrance exams taken by school leavers** (SAT, ACT, and national ones such as
+  Gaokao, ENEM, the Vietnamese and Indonesian exams) count like school-leaving exams. Graduate and
+  professional admission and licensing exams (GRE, GMAT, LSAT, bar, medical) stay out.
+- **Higher education.** University course items count when the model plays an educational role on
+  them (grading, feedback, tutoring, explaining) and the items or scored work are released. A bare
+  university exam question set used only as a knowledge test is out, except a national education
+  exam of a school or university system (Brazil's ENADE, China's College English Test).
+- **Released datasets that fit an in-scope task count even when their paper tested no generative
+  model**: student work with human scores, children's read-aloud or learner speech with expert
+  scores, textbook question answering. Record the original evaluation in `eval_methods` and say in
+  `provenance.notes` that no generative model was tested.
+- **Child safety.** Benchmarks of chatbot safety for child users count as safety entries
+  (`readme_section: safety`) even outside a classroom, since children are learners of school age.
+- **Simulated learners.** Evaluations of LLMs playing students (for teacher training or tutor
+  testing) count; the educational role is the simulated learner's.
+- **Mirrors and vendor samples.** A Hugging Face mirror or re-upload folds into the original entry
+  (`mirror`). A commercial listing that shows a few sample rows and sells the rest is `too_thin`.
+
 ## What each entry records
 
 As in health: facts are recorded, labels are derived. The health schema carries over (identity,
